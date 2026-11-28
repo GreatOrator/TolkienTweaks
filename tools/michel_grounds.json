@@ -1,0 +1,9551 @@
+{
+ "pin": [
+  -40,
+  -2740
+ ],
+ "pin_ground": 103,
+ "site": {
+  "n": 122880,
+  "low": 95,
+  "high": 108,
+  "middle": 102,
+  "mean": 101.5,
+  "corners": [
+   108,
+   106,
+   96,
+   98
+  ],
+  "countries": {
+   "ERIADOR": 122880
+  },
+  "flags": {
+   "land": 122880
+  },
+  "water": 25
+ },
+ "pieces": {
+  "market@-24,-18": {
+   "piece": "market",
+   "kind": "house",
+   "corner": [
+    -24,
+    -18
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -24,
+    -18,
+    48,
+    36
+   ],
+   "size": [
+    48,
+    10,
+    36
+   ],
+   "box_ground": {
+    "n": 1728,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.6
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    102,
+    102,
+    103,
+    102
+   ],
+   "doors": []
+  },
+  "well@27,-20": {
+   "piece": "well",
+   "kind": "house",
+   "corner": [
+    27,
+    -20
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    27,
+    -20,
+    12,
+    14
+   ],
+   "size": [
+    12,
+    11,
+    14
+   ],
+   "box_ground": {
+    "n": 168,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "town_hall@-67,-57": {
+   "piece": "town_hall",
+   "kind": "house",
+   "corner": [
+    -67,
+    -57
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -67,
+    -57,
+    39,
+    27
+   ],
+   "size": [
+    39,
+    28,
+    27
+   ],
+   "box_ground": {
+    "n": 1053,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": {
+    "n": 27,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.8
+   },
+   "ground": 103,
+   "y": 102,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      27,
+      5,
+      6
+     ],
+     "world": [
+      -40,
+      5,
+      -51
+     ],
+     "facing": "south",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      27,
+      9,
+      6
+     ],
+     "world": [
+      -40,
+      9,
+      -51
+     ],
+     "facing": "south",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      27,
+      5,
+      18
+     ],
+     "world": [
+      -40,
+      5,
+      -39
+     ],
+     "facing": "north",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      27,
+      9,
+      18
+     ],
+     "world": [
+      -40,
+      9,
+      -39
+     ],
+     "facing": "north",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      29,
+      5,
+      4
+     ],
+     "world": [
+      -38,
+      5,
+      -53
+     ],
+     "facing": "east",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      29,
+      5,
+      20
+     ],
+     "world": [
+      -38,
+      5,
+      -37
+     ],
+     "facing": "east",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      30,
+      1,
+      4
+     ],
+     "world": [
+      -37,
+      1,
+      -53
+     ],
+     "facing": "west",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      30,
+      1,
+      20
+     ],
+     "world": [
+      -37,
+      1,
+      -37
+     ],
+     "facing": "west",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      31,
+      1,
+      12
+     ],
+     "world": [
+      -36,
+      1,
+      -45
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -28,
+      -45
+     ],
+     "ground": 103,
+     "step": 0
+    }
+   ]
+  },
+  "mathom_house@8,-57": {
+   "piece": "mathom_house",
+   "kind": "house",
+   "corner": [
+    8,
+    -57
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    8,
+    -57,
+    31,
+    19
+   ],
+   "size": [
+    31,
+    16,
+    19
+   ],
+   "box_ground": {
+    "n": 589,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": {
+    "n": 31,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "ground": 102,
+   "y": 101,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      16,
+      1,
+      2
+     ],
+     "world": [
+      24,
+      1,
+      -55
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      24,
+      -58
+     ],
+     "ground": 102,
+     "step": 0
+    },
+    {
+     "local": [
+      17,
+      1,
+      2
+     ],
+     "world": [
+      25,
+      1,
+      -55
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      25,
+      -58
+     ],
+     "ground": 102,
+     "step": 0
+    }
+   ]
+  },
+  "trading_hall@60,-57": {
+   "piece": "trading_hall",
+   "kind": "house",
+   "corner": [
+    60,
+    -57
+   ],
+   "rot": 0,
+   "floor": 6,
+   "front": "north",
+   "box": [
+    60,
+    -57,
+    23,
+    19
+   ],
+   "size": [
+    23,
+    21,
+    19
+   ],
+   "box_ground": {
+    "n": 437,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.8
+   },
+   "frontage": {
+    "n": 23,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "ground": 102,
+   "y": 96,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      6,
+      8
+     ],
+     "world": [
+      66,
+      6,
+      -49
+     ],
+     "facing": "north",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      7,
+      6,
+      8
+     ],
+     "world": [
+      67,
+      6,
+      -49
+     ],
+     "facing": "north",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    }
+   ]
+  },
+  "blockhouse@96,-117": {
+   "piece": "blockhouse",
+   "kind": "house",
+   "corner": [
+    96,
+    -117
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": "south",
+   "box": [
+    96,
+    -117,
+    25,
+    56
+   ],
+   "size": [
+    25,
+    26,
+    56
+   ],
+   "box_ground": {
+    "n": 1400,
+    "low": 102,
+    "high": 104,
+    "middle": 103,
+    "mean": 102.8
+   },
+   "frontage": {
+    "n": 25,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    104,
+    104,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "cottage@8,39": {
+   "piece": "cottage",
+   "kind": "house",
+   "corner": [
+    8,
+    39
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": "south",
+   "box": [
+    8,
+    39,
+    13,
+    18
+   ],
+   "size": [
+    13,
+    11,
+    18
+   ],
+   "box_ground": {
+    "n": 234,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.6
+   },
+   "frontage": {
+    "n": 13,
+    "low": 100,
+    "high": 101,
+    "middle": 101,
+    "mean": 100.9
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    102,
+    102,
+    101,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      5,
+      0,
+      15
+     ],
+     "world": [
+      13,
+      0,
+      54
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      13,
+      57
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "smial@40,41": {
+   "piece": "smial",
+   "kind": "house",
+   "corner": [
+    40,
+    41
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    40,
+    41,
+    19,
+    16
+   ],
+   "size": [
+    19,
+    11,
+    16
+   ],
+   "box_ground": {
+    "n": 304,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": {
+    "n": 19,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "ground": 102,
+   "y": 101,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      8,
+      1,
+      13
+     ],
+     "world": [
+      48,
+      1,
+      54
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      48,
+      57
+     ],
+     "ground": 102,
+     "step": 0
+    },
+    {
+     "local": [
+      9,
+      1,
+      13
+     ],
+     "world": [
+      49,
+      1,
+      54
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      49,
+      57
+     ],
+     "ground": 102,
+     "step": 0
+    }
+   ]
+  },
+  "granary@64,42": {
+   "piece": "granary",
+   "kind": "house",
+   "corner": [
+    64,
+    42
+   ],
+   "rot": 0,
+   "floor": 3,
+   "front": "south",
+   "box": [
+    64,
+    42,
+    13,
+    15
+   ],
+   "size": [
+    13,
+    13,
+    15
+   ],
+   "box_ground": {
+    "n": 195,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.7
+   },
+   "frontage": {
+    "n": 13,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "ground": 101,
+   "y": 98,
+   "push": -2,
+   "corners": [
+    102,
+    101,
+    101,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      8,
+      3,
+      10
+     ],
+     "world": [
+      72,
+      3,
+      52
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      72,
+      57
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "mill@96,61": {
+   "piece": "mill",
+   "kind": "house",
+   "corner": [
+    96,
+    61
+   ],
+   "rot": 0,
+   "floor": 5,
+   "front": "north",
+   "box": [
+    96,
+    61,
+    29,
+    28
+   ],
+   "size": [
+    29,
+    41,
+    28
+   ],
+   "box_ground": {
+    "n": 812,
+    "low": 99,
+    "high": 101,
+    "middle": 100,
+    "mean": 99.8
+   },
+   "frontage": {
+    "n": 29,
+    "low": 100,
+    "high": 101,
+    "middle": 100,
+    "mean": 100.1
+   },
+   "ground": 100,
+   "y": 95,
+   "push": -3,
+   "corners": [
+    101,
+    100,
+    99,
+    100
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      9,
+      18
+     ],
+     "world": [
+      100,
+      9,
+      79
+     ],
+     "facing": "east",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      6,
+      9,
+      13
+     ],
+     "world": [
+      102,
+      9,
+      74
+     ],
+     "facing": "south",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      7,
+      9,
+      24
+     ],
+     "world": [
+      103,
+      9,
+      85
+     ],
+     "facing": "north",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      9,
+      5,
+      14
+     ],
+     "world": [
+      105,
+      5,
+      75
+     ],
+     "facing": "south",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    }
+   ]
+  },
+  "town_hole@-141,10": {
+   "piece": "town_hole",
+   "kind": "house",
+   "corner": [
+    -141,
+    10
+   ],
+   "rot": 0,
+   "floor": 9,
+   "front": "west",
+   "box": [
+    -141,
+    10,
+    55,
+    60
+   ],
+   "size": [
+    55,
+    49,
+    60
+   ],
+   "box_ground": {
+    "n": 3300,
+    "low": 100,
+    "high": 104,
+    "middle": 102,
+    "mean": 102.3
+   },
+   "frontage": {
+    "n": 60,
+    "low": 101,
+    "high": 105,
+    "middle": 103,
+    "mean": 102.9
+   },
+   "ground": 103,
+   "y": 94,
+   "push": 0,
+   "corners": [
+    104,
+    102,
+    100,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      18,
+      9,
+      32
+     ],
+     "world": [
+      -123,
+      9,
+      42
+     ],
+     "facing": "east",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      18,
+      9,
+      33
+     ],
+     "world": [
+      -123,
+      9,
+      43
+     ],
+     "facing": "east",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      23,
+      9,
+      37
+     ],
+     "world": [
+      -118,
+      9,
+      47
+     ],
+     "facing": "south",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      26,
+      9,
+      45
+     ],
+     "world": [
+      -115,
+      9,
+      55
+     ],
+     "facing": "north",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      26,
+      9,
+      46
+     ],
+     "world": [
+      -115,
+      9,
+      56
+     ],
+     "facing": "south",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      27,
+      9,
+      11
+     ],
+     "world": [
+      -114,
+      9,
+      21
+     ],
+     "facing": "north",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      28,
+      9,
+      11
+     ],
+     "world": [
+      -113,
+      9,
+      21
+     ],
+     "facing": "north",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      33,
+      9,
+      37
+     ],
+     "world": [
+      -108,
+      9,
+      47
+     ],
+     "facing": "south",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      37,
+      9,
+      28
+     ],
+     "world": [
+      -104,
+      9,
+      38
+     ],
+     "facing": "east",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      37,
+      4,
+      39
+     ],
+     "world": [
+      -104,
+      4,
+      49
+     ],
+     "facing": "west",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      38,
+      9,
+      28
+     ],
+     "world": [
+      -103,
+      9,
+      38
+     ],
+     "facing": "east",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      38,
+      9,
+      33
+     ],
+     "world": [
+      -103,
+      9,
+      43
+     ],
+     "facing": "east",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      40,
+      9,
+      35
+     ],
+     "world": [
+      -101,
+      9,
+      45
+     ],
+     "facing": "west",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      40,
+      9,
+      37
+     ],
+     "world": [
+      -101,
+      9,
+      47
+     ],
+     "facing": "south",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      41,
+      9,
+      35
+     ],
+     "world": [
+      -100,
+      9,
+      45
+     ],
+     "facing": "north",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      44,
+      4,
+      23
+     ],
+     "world": [
+      -97,
+      4,
+      33
+     ],
+     "facing": "north",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    },
+    {
+     "local": [
+      44,
+      4,
+      24
+     ],
+     "world": [
+      -97,
+      4,
+      34
+     ],
+     "facing": "east",
+     "opens": "inside",
+     "ground": null,
+     "step": null
+    }
+   ]
+  },
+  "hedge_gate@-6,-160": {
+   "piece": "hedge_gate",
+   "kind": "gate",
+   "corner": [
+    -6,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": "south",
+   "box": [
+    -6,
+    -160,
+    12,
+    7
+   ],
+   "size": [
+    12,
+    12,
+    7
+   ],
+   "box_ground": {
+    "n": 84,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.3
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    106,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_gate@-6,153": {
+   "piece": "hedge_gate",
+   "kind": "gate",
+   "corner": [
+    -6,
+    153
+   ],
+   "rot": 180,
+   "floor": 0,
+   "front": "north",
+   "box": [
+    -6,
+    153,
+    12,
+    7
+   ],
+   "size": [
+    12,
+    12,
+    7
+   ],
+   "box_ground": {
+    "n": 84,
+    "low": 95,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    95
+   ],
+   "doors": []
+  },
+  "hedge_gate@-192,-6": {
+   "piece": "hedge_gate",
+   "kind": "gate",
+   "corner": [
+    -192,
+    -6
+   ],
+   "rot": 270,
+   "floor": 0,
+   "front": "east",
+   "box": [
+    -192,
+    -6,
+    7,
+    12
+   ],
+   "size": [
+    12,
+    12,
+    7
+   ],
+   "box_ground": {
+    "n": 84,
+    "low": 104,
+    "high": 105,
+    "middle": 104,
+    "mean": 104.1
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    105,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "hedge_gate@185,-6": {
+   "piece": "hedge_gate",
+   "kind": "gate",
+   "corner": [
+    185,
+    -6
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": "west",
+   "box": [
+    185,
+    -6,
+    7,
+    12
+   ],
+   "size": [
+    12,
+    12,
+    7
+   ],
+   "box_ground": {
+    "n": 84,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    99,
+    99,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "hedge_wall@-187,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 107,
+    "high": 108,
+    "middle": 107,
+    "mean": 107.4
+   },
+   "frontage": null,
+   "ground": 107,
+   "y": 107,
+   "push": 4,
+   "corners": [
+    108,
+    108,
+    107,
+    107
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-171,-160": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -171,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -171,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 107,
+    "high": 108,
+    "middle": 107,
+    "mean": 107.1
+   },
+   "frontage": null,
+   "ground": 107,
+   "y": 107,
+   "push": 4,
+   "corners": [
+    107,
+    107,
+    107,
+    107
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-155,-160": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -155,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -155,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 106,
+    "high": 107,
+    "middle": 107,
+    "mean": 106.8
+   },
+   "frontage": null,
+   "ground": 107,
+   "y": 107,
+   "push": 4,
+   "corners": [
+    107,
+    107,
+    106,
+    107
+   ],
+   "doors": []
+  },
+  "hedge_wall@-139,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -139,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -139,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 106,
+    "high": 107,
+    "middle": 106,
+    "mean": 106.3
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    107,
+    106,
+    106,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-123,-160": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -123,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -123,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 106,
+    "high": 107,
+    "middle": 106,
+    "mean": 106.1
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-107,-160": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -107,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -107,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 106.0
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall@-91,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -91,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -91,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 106.0
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-75,-160": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -75,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -75,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 106,
+    "high": 107,
+    "middle": 106,
+    "mean": 106.2
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-59,-160": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -59,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -59,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.9
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    105,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall@-43,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -43,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -43,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.2
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-27,-160": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -27,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -27,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@11,-160": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    11,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    11,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.8
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall@27,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    27,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    27,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.5
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    105,
+    105,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@43,-160": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    43,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    43,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.4
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@59,-160": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    59,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    59,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.5
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall@75,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    75,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    75,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.2
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    106,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@91,-160": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    91,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    91,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.4
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@107,-160": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    107,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    107,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 106.0
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall@123,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    123,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    123,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.6
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@139,-160": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    139,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    139,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 106.0
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@155,-160": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    155,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    155,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.6
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    105,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall@171,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    171,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    171,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.5
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-187,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-171,155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -171,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -171,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "hedge_wall@-155,155": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -155,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -155,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.2
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    98,
+    97,
+    97,
+    98
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-139,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -139,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -139,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.8
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    96,
+    96,
+    97
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-123,155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -123,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -123,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall@-107,155": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -107,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -107,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-91,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -91,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -91,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-75,155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -75,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -75,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 95,
+    "high": 96,
+    "middle": 95,
+    "mean": 95.2
+   },
+   "frontage": null,
+   "ground": 95,
+   "y": 95,
+   "push": -8,
+   "corners": [
+    96,
+    95,
+    95,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall@-59,155": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -59,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -59,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 95,
+    "high": 95,
+    "middle": 95,
+    "mean": 95.0
+   },
+   "frontage": null,
+   "ground": 95,
+   "y": 95,
+   "push": -8,
+   "corners": [
+    95,
+    95,
+    95,
+    95
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-43,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -43,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -43,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 95,
+    "high": 96,
+    "middle": 95,
+    "mean": 95.0
+   },
+   "frontage": null,
+   "ground": 95,
+   "y": 95,
+   "push": -8,
+   "corners": [
+    95,
+    95,
+    95,
+    95
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-27,155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -27,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -27,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 95,
+    "high": 96,
+    "middle": 95,
+    "mean": 95.2
+   },
+   "frontage": null,
+   "ground": 95,
+   "y": 95,
+   "push": -8,
+   "corners": [
+    95,
+    96,
+    95,
+    95
+   ],
+   "doors": []
+  },
+  "hedge_wall@11,155": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    11,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    11,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 95,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@27,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    27,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    27,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@43,155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    43,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    43,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 96,
+    "mean": 96.1
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    97,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall@59,155": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    59,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    59,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.7
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@75,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    75,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    75,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@91,155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    91,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    91,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": []
+  },
+  "hedge_wall@107,155": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    107,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    107,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@123,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    123,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    123,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@139,155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    139,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    139,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.7
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    96,
+    97
+   ],
+   "doors": []
+  },
+  "hedge_wall@155,155": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    155,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    155,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.9
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@171,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    171,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    171,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 96,
+    "mean": 96.1
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-192,-155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -155
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -155,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 107,
+    "high": 108,
+    "middle": 107,
+    "mean": 107.4
+   },
+   "frontage": null,
+   "ground": 107,
+   "y": 107,
+   "push": 4,
+   "corners": [
+    108,
+    107,
+    107,
+    107
+   ],
+   "doors": []
+  },
+  "hedge_wall@-192,-139": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -139
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -139,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 106,
+    "high": 107,
+    "middle": 106,
+    "mean": 106.4
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    107,
+    107,
+    106,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-192,-123": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -123
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -123,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.7
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-192,-107": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -107
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -107,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall@-192,-91": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -91
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -91,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-192,-75": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -75
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -75,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-192,-59": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -59
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -59,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.7
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    105,
+    105,
+    106,
+    106
+   ],
+   "doors": []
+  },
+  "hedge_wall@-192,-43": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -43
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -43,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.3
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-192,-27": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -27
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -27,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.6
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-192,11": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    11
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    11,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    102
+   ],
+   "doors": []
+  },
+  "hedge_wall@-192,27": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    27
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    27,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 101,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.1
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    103,
+    102,
+    101
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-192,43": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    43
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    43,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.6
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    101,
+    102,
+    102,
+    101
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-192,59": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    59
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    59,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.7
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    101,
+    102,
+    101,
+    102
+   ],
+   "doors": []
+  },
+  "hedge_wall@-192,75": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    75
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    75,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 100,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    102,
+    101,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-192,91": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    91
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    91,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@-192,107": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    107
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    107,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 99,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    99,
+    100
+   ],
+   "doors": []
+  },
+  "hedge_wall@-192,123": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    123
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    123,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.1
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@-192,139": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    139
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    139,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.4
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    99,
+    99,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@187,-155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -155
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -155,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.8
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "hedge_wall@187,-139": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -139
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -139,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 103,
+    "high": 104,
+    "middle": 104,
+    "mean": 103.8
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@187,-123": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -123
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -123,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 103,
+    "high": 104,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@187,-107": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -107
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -107,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.7
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "hedge_wall@187,-91": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -91
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -91,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@187,-75": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -75
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -75,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.8
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    101,
+    101
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@187,-59": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -59
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -59,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 100,
+    "high": 101,
+    "middle": 101,
+    "mean": 100.8
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "hedge_wall@187,-43": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -43
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -43,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@187,-27": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -27
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -27,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.4
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    100,
+    100,
+    99,
+    99
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@187,11": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    187,
+    11
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    11,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.3
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    99,
+    99
+   ],
+   "doors": []
+  },
+  "hedge_wall@187,27": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    187,
+    27
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    27,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.1
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    99,
+    99,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@187,43": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    187,
+    43
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    43,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@187,59": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    187,
+    59
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    59,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 98,
+    "mean": 97.9
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    97
+   ],
+   "doors": []
+  },
+  "hedge_wall@187,75": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    187,
+    75
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    75,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 98,
+    "mean": 97.7
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    97,
+    97,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@187,91": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    187,
+    91
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    91,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.5
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    98,
+    98,
+    97,
+    97
+   ],
+   "doors": []
+  },
+  "hedge_wall_3@187,107": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    187,
+    107
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    107,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.3
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": []
+  },
+  "hedge_wall@187,123": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    187,
+    123
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    123,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": []
+  },
+  "hedge_wall_2@187,139": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    187,
+    139
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    139,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.8
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@-11,-160": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -11,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -11,
+    -160,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@6,-160": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    6,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    6,
+    -160,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.4
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@-11,155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -11,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -11,
+    155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 95,
+    "high": 96,
+    "middle": 95,
+    "mean": 95.5
+   },
+   "frontage": null,
+   "ground": 95,
+   "y": 95,
+   "push": -8,
+   "corners": [
+    96,
+    96,
+    95,
+    95
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@6,155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    6,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    6,
+    155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 96,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@-192,-11": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -11
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -11,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 104,
+    "high": 105,
+    "middle": 104,
+    "mean": 104.1
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    105,
+    104
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@-192,6": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    6
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    6,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 103,
+    "high": 104,
+    "middle": 104,
+    "mean": 103.7
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@187,-11": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -11
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -11,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@187,6": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    187,
+    6
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    6,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@-192,-160": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -160,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 107,
+    "high": 108,
+    "middle": 108,
+    "mean": 107.8
+   },
+   "frontage": null,
+   "ground": 108,
+   "y": 108,
+   "push": 5,
+   "corners": [
+    108,
+    108,
+    107,
+    108
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@187,-160": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -160,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.8
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@-192,155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "hedge_wall_5@187,155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    187,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 96,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": []
+  },
+  "road_5@-185,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -185,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -185,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 104,
+    "high": 105,
+    "middle": 104,
+    "mean": 104.1
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    105,
+    104,
+    104
+   ],
+   "doors": [],
+   "odd": [
+    -186,
+    -2,
+    1,
+    5
+   ]
+  },
+  "road_5@-175,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -175,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -175,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.8
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    104
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-165,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -165,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -165,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.9
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-155,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -155,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -155,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    104,
+    105,
+    105
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-145,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -145,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -145,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.5
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    104,
+    104,
+    104,
+    105
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-135,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -135,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -135,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-125,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -125,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -125,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 103,
+    "high": 104,
+    "middle": 103,
+    "mean": 103.3
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    104,
+    103,
+    103,
+    104
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-115,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -115,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -115,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-105,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -105,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -105,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.4
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    103,
+    102,
+    102,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-95,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -95,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -95,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-85,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -85,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -85,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-75,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -75,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -75,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-65,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -65,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -65,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-55,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -55,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -55,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-45,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -45,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -45,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.7
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    101,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-35,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, west",
+   "corner": [
+    -35,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -35,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.9
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@25,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    25,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    25,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.2
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    103,
+    102,
+    102,
+    103
+   ],
+   "doors": [],
+   "odd": [
+    184,
+    -2,
+    1,
+    5
+   ]
+  },
+  "road_5@35,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    35,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    35,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@45,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    45,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    45,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@55,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    55,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    55,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@65,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    65,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    65,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@75,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    75,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    75,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.2
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    102,
+    101,
+    101,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@85,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    85,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    85,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.5
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@95,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    95,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    95,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.4
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    102,
+    101,
+    101,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@105,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    105,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    105,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@115,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    115,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    115,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@125,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    125,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    125,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@135,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    135,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    135,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@145,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    145,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    145,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 100,
+    "high": 101,
+    "middle": 100,
+    "mean": 100.3
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    101,
+    100,
+    100,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@155,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    155,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    155,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 99,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@165,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    165,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    165,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 99,
+    "high": 100,
+    "middle": 100,
+    "mean": 99.6
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    99,
+    100,
+    100
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@175,-2": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the High, east",
+   "corner": [
+    175,
+    -2
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    175,
+    -2,
+    10,
+    5
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 98,
+    "high": 99,
+    "middle": 99,
+    "mean": 98.7
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    98,
+    98,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-148": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -148
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -148,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.7
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    104,
+    105,
+    104,
+    104
+   ],
+   "doors": [],
+   "odd": [
+    -2,
+    -155,
+    5,
+    7
+   ]
+  },
+  "road_5@-2,-138": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -138
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -138,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-128": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -128
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -128,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-118": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -118
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -118,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 103,
+    "high": 104,
+    "middle": 104,
+    "mean": 103.5
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-108": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -108
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -108,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 103,
+    "high": 104,
+    "middle": 103,
+    "mean": 103.1
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-98": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -98
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -98,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-88": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -88
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -88,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.3
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-78": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -78
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -78,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.5
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-68": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -68
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -68,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-58": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -58
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -58,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.7
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    102,
+    102,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-48": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -48
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -48,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-38": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -38
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -38,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.4
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    103,
+    103,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,-28": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, north",
+   "corner": [
+    -2,
+    -28
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    -28,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,23": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    23
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    23,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.4
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    103,
+    103,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": [
+    -2,
+    148,
+    5,
+    5
+   ]
+  },
+  "road_5@-2,33": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    33
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    33,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,43": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    43
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    43,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.4
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    102,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,53": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    53
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    53,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 100,
+    "high": 101,
+    "middle": 101,
+    "mean": 100.9
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    100,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,63": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    63
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    63,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 99,
+    "high": 100,
+    "middle": 100,
+    "mean": 99.9
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,73": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    73
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    73,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.1
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    100,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,83": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    83
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    83,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.1
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    100,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,93": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    93
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    93,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 98,
+    "high": 99,
+    "middle": 99,
+    "mean": 98.7
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    98,
+    98
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,103": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    103
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    103,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,113": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    113
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    113,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.2
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    98,
+    97,
+    97
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,123": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    123
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    123,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,133": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    133
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    133,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.6
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    96,
+    97,
+    96,
+    96
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_5@-2,143": {
+   "piece": "road_5",
+   "kind": "road",
+   "lane": "the Cross, south",
+   "corner": [
+    -2,
+    143
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -2,
+    143,
+    5,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    5
+   ],
+   "box_ground": {
+    "n": 50,
+    "low": 96,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@-19,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    -19,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -19,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": [
+    -26,
+    -61,
+    7,
+    4
+   ]
+  },
+  "road_4@-9,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    -9,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -9,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.5
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    103,
+    102,
+    102,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@1,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    1,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    1,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.2
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@11,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    11,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    11,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@21,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    21,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    21,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@31,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    31,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    31,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@41,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    41,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    41,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@51,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    51,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    51,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@61,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    61,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    61,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@71,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    71,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    71,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@81,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    81,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    81,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@91,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    91,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    91,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@101,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    101,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    101,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@111,-61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the north lane",
+   "corner": [
+    111,
+    -61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    111,
+    -61,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@-18,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    -18,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -18,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 100,
+    "high": 101,
+    "middle": 100,
+    "mean": 100.3
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    101,
+    100,
+    100
+   ],
+   "doors": [],
+   "odd": [
+    -26,
+    57,
+    8,
+    4
+   ]
+  },
+  "road_4@-8,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    -8,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -8,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 100,
+    "high": 101,
+    "middle": 101,
+    "mean": 100.9
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    100
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@2,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    2,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    2,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 100,
+    "high": 101,
+    "middle": 100,
+    "mean": 100.3
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@12,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    12,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    12,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@22,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    22,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    22,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 100,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.2
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    102,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@32,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    32,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    32,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.8
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@42,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    42,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    42,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.9
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@52,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    52,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    52,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.6
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    101,
+    101,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@62,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    62,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    62,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@72,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    72,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    72,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@82,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    82,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    82,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@92,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    92,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    92,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 100,
+    "high": 101,
+    "middle": 101,
+    "mean": 100.8
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    100,
+    100,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@102,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    102,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    102,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@112,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    112,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    112,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@122,57": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the south lane",
+   "corner": [
+    122,
+    57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    122,
+    57,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_3@-28,-58": {
+   "piece": "road_3",
+   "kind": "road",
+   "lane": "the town hall close",
+   "corner": [
+    -28,
+    -58
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -28,
+    -58,
+    3,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    3
+   ],
+   "box_ground": {
+    "n": 30,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_3@-28,-48": {
+   "piece": "road_3",
+   "kind": "road",
+   "lane": "the town hall close",
+   "corner": [
+    -28,
+    -48
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -28,
+    -48,
+    3,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    3
+   ],
+   "box_ground": {
+    "n": 30,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.7
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_3@-28,-38": {
+   "piece": "road_3",
+   "kind": "road",
+   "lane": "the town hall close",
+   "corner": [
+    -28,
+    -38
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -28,
+    -38,
+    3,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    3
+   ],
+   "box_ground": {
+    "n": 30,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.5
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    102,
+    102,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_3@-28,-28": {
+   "piece": "road_3",
+   "kind": "road",
+   "lane": "the town hall close",
+   "corner": [
+    -28,
+    -28
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -28,
+    -28,
+    3,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    3
+   ],
+   "box_ground": {
+    "n": 30,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.2
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    103,
+    103,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@-145,1": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the burrow lane",
+   "corner": [
+    -145,
+    1
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -145,
+    1,
+    4,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.8
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    104,
+    104
+   ],
+   "doors": [],
+   "odd": [
+    -145,
+    -2,
+    4,
+    3
+   ]
+  },
+  "road_4@-145,11": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the burrow lane",
+   "corner": [
+    -145,
+    11
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -145,
+    11,
+    4,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 104,
+    "high": 105,
+    "middle": 104,
+    "mean": 104.3
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@-145,21": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the burrow lane",
+   "corner": [
+    -145,
+    21
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -145,
+    21,
+    4,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@-145,31": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the burrow lane",
+   "corner": [
+    -145,
+    31
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -145,
+    31,
+    4,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 103,
+    "high": 104,
+    "middle": 103,
+    "mean": 103.5
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    104,
+    104,
+    103,
+    103
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@-145,41": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the burrow lane",
+   "corner": [
+    -145,
+    41
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -145,
+    41,
+    4,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.5
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@-145,51": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the burrow lane",
+   "corner": [
+    -145,
+    51
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -145,
+    51,
+    4,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@-145,61": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the burrow lane",
+   "corner": [
+    -145,
+    61
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -145,
+    61,
+    4,
+    10
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.3
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    102,
+    102,
+    101,
+    101
+   ],
+   "doors": [],
+   "odd": null
+  }
+ },
+ "lanes": {
+  "the High, west": {
+   "name": "the High, west",
+   "box": [
+    -186,
+    -2,
+    161,
+    5
+   ],
+   "ground": {
+    "n": 805,
+    "low": 101,
+    "high": 105,
+    "middle": 103,
+    "mean": 103.1
+   },
+   "ends": [
+    104,
+    102
+   ],
+   "tiles": 16,
+   "low": 102,
+   "high": 105,
+   "steps": [
+    1,
+    0,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "biggest": 1
+  },
+  "the High, east": {
+   "name": "the High, east",
+   "box": [
+    24,
+    -2,
+    161,
+    5
+   ],
+   "ground": {
+    "n": 805,
+    "low": 98,
+    "high": 103,
+    "middle": 101,
+    "mean": 101.1
+   },
+   "ends": [
+    103,
+    98
+   ],
+   "tiles": 16,
+   "low": 99,
+   "high": 102,
+   "steps": [
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    -1
+   ],
+   "biggest": 1
+  },
+  "the Cross, north": {
+   "name": "the Cross, north",
+   "box": [
+    -2,
+    -155,
+    5,
+    137
+   ],
+   "ground": {
+    "n": 685,
+    "low": 102,
+    "high": 105,
+    "middle": 103,
+    "mean": 103.1
+   },
+   "ends": [
+    105,
+    102
+   ],
+   "tiles": 13,
+   "low": 102,
+   "high": 105,
+   "steps": [
+    -1,
+    0,
+    0,
+    -1,
+    0,
+    -1,
+    1,
+    -1,
+    1,
+    0,
+    -1,
+    0
+   ],
+   "biggest": 1
+  },
+  "the Cross, south": {
+   "name": "the Cross, south",
+   "box": [
+    -2,
+    18,
+    5,
+    135
+   ],
+   "ground": {
+    "n": 675,
+    "low": 96,
+    "high": 103,
+    "middle": 99,
+    "mean": 99.2
+   },
+   "ends": [
+    103,
+    96
+   ],
+   "tiles": 13,
+   "low": 96,
+   "high": 102,
+   "steps": [
+    0,
+    -1,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    -1,
+    -1,
+    0,
+    0,
+    -1
+   ],
+   "biggest": 1
+  },
+  "the north lane": {
+   "name": "the north lane",
+   "box": [
+    -26,
+    -61,
+    147,
+    4
+   ],
+   "ground": {
+    "n": 588,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.2
+   },
+   "ends": [
+    103,
+    102
+   ],
+   "tiles": 14,
+   "low": 102,
+   "high": 103,
+   "steps": [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "biggest": 1
+  },
+  "the south lane": {
+   "name": "the south lane",
+   "box": [
+    -26,
+    57,
+    158,
+    4
+   ],
+   "ground": {
+    "n": 632,
+    "low": 99,
+    "high": 102,
+    "middle": 101,
+    "mean": 100.8
+   },
+   "ends": [
+    100,
+    100
+   ],
+   "tiles": 15,
+   "low": 100,
+   "high": 102,
+   "steps": [
+    1,
+    -1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "biggest": 1
+  },
+  "the town hall close": {
+   "name": "the town hall close",
+   "box": [
+    -28,
+    -58,
+    3,
+    40
+   ],
+   "ground": {
+    "n": 120,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.6
+   },
+   "ends": [
+    103,
+    102
+   ],
+   "tiles": 4,
+   "low": 102,
+   "high": 103,
+   "steps": [
+    0,
+    0,
+    -1
+   ],
+   "biggest": 1
+  },
+  "the burrow lane": {
+   "name": "the burrow lane",
+   "box": [
+    -145,
+    -2,
+    4,
+    73
+   ],
+   "ground": {
+    "n": 292,
+    "low": 101,
+    "high": 105,
+    "middle": 104,
+    "mean": 103.2
+   },
+   "ends": [
+    104,
+    101
+   ],
+   "tiles": 7,
+   "low": 101,
+   "high": 105,
+   "steps": [
+    -1,
+    0,
+    -1,
+    0,
+    -1,
+    -1
+   ],
+   "biggest": 1
+  }
+ },
+ "mill": {
+  "box": [
+   96,
+   61,
+   29,
+   28
+  ],
+  "corner": [
+   96,
+   61
+  ],
+  "ground": 100,
+  "y": 95,
+  "floor": 5,
+  "surface_course": 0,
+  "water": 95,
+  "pond": [
+   [
+    109,
+    72
+   ],
+   [
+    118,
+    84
+   ]
+  ],
+  "pond_columns": 104,
+  "pond_ground": {
+   "n": 104,
+   "low": 99,
+   "high": 100,
+   "middle": 100,
+   "mean": 99.6
+  },
+  "cut": 5,
+  "deepest": 5,
+  "shallowest": 4,
+  "drawn_water": 25,
+  "plate_columns": 497,
+  "plate_deep": 4,
+  "race_cells": 20,
+  "race_top": 10,
+  "race_x": [
+   15
+  ]
+ },
+ "town_hole": {
+  "box": [
+   -141,
+   10,
+   55,
+   60
+  ],
+  "corner": [
+   -141,
+   10
+  ],
+  "ground": 103,
+  "y": 94,
+  "floor": 9,
+  "crown": 142,
+  "crown_at": [
+   -117,
+   38
+  ],
+  "box_ground": {
+   "n": 3300,
+   "low": 100,
+   "high": 104,
+   "middle": 102,
+   "mean": 102.3
+  },
+  "edge_columns": 226,
+  "edge_over": 199,
+  "edge_worst": 32,
+  "edge_under": 24,
+  "edge_buried": 2,
+  "west_low": 100,
+  "west_high": 122,
+  "west_face": [
+   -2,
+   20
+  ],
+  "lane": {
+   "n": 60,
+   "low": 101,
+   "high": 105,
+   "middle": 103,
+   "mean": 102.9
+  },
+  "over_ground": 2962,
+  "buried": 204
+ }
+}

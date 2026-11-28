@@ -24,6 +24,7 @@ facings are read from the templates themselves, so a reconverted piece cannot le
 lying about its footprint, and a door that no longer opens where the table says fails the check.
 """
 import argparse
+import json
 import pathlib
 import sys
 
@@ -34,9 +35,10 @@ import doors as D  # noqa: E402
 
 FOLDER = HERE / "src/main/resources/data/tolkienmobs/structure/micheldelving"
 DOC = HERE / "docs/michel-delving-plots.md"
+SURVEY = HERE / "tools/michel_grounds.json"
 
-PIN = (-40, -2740)                  # Pins.SOURCE micheldelving; its ground is 103
-GROUND = 103                        # the pin's own ground - nothing is surveyed further out
+PIN = (-40, -2740)                  # Pins.SOURCE micheldelving; its own column stands at 103
+GROUND = 103                        # the pin's column, and the fallback before the site is surveyed
 
 # The bound: 384 by 320, which is 24 and 20 hedge tiles, and each side reads
 # corner(5) + 11 tiles(176) + pier(5) + gate(12) + pier(5) + 11 tiles(176) + corner(5),
@@ -141,6 +143,22 @@ def template(name):
         SIZES[name] = size
         CELLS[name] = cells
     return SIZES[name], CELLS[name]
+
+
+def load_survey():
+    """What `michel_survey.py` read under each plot, or None before the site has been surveyed."""
+    if not SURVEY.exists():
+        return None
+    return json.loads(SURVEY.read_text(encoding="utf-8"))
+
+
+def survey_ground(survey, row):
+    """The ground the survey read under one instance, or None when it has none."""
+    if survey is None:
+        return None
+    piece = row.get("piece") or row["template"]
+    entry = survey["pieces"].get("%s@%d,%d" % (piece, row["corner"][0], row["corner"][1]))
+    return entry["ground"] if entry else None
 
 
 def rect(corner, size, rot):
@@ -353,6 +371,21 @@ def main(argv):
     rows = solid_rows()
     roads = road_rows()
 
+    # The ground each plot stands on, read off the drawing by tools/michel_survey.py. A y is the
+    # course the piece's own floor stands at: the piece is set down its floor course below the
+    # ground it meets, so its floor lands on that ground and its doors step out onto it.
+    survey = load_survey()
+    unsurveyed = []
+    for row in rows + roads:
+        ground = survey_ground(survey, row)
+        if ground is None:
+            unsurveyed.append("%s at %d, %d" % (row.get("piece") or row["template"],
+                                                row["corner"][0], row["corner"][1]))
+            ground = GROUND
+        row.setdefault("floor", 0)
+        row["ground"] = ground
+        row["y"] = ground - row["floor"]
+
     # --- every piece is a file, and there are nineteen of them ---------------------------------
     missing = [p for p in PIECES if not (FOLDER / (p + ".nbt")).exists()]
     if missing:
@@ -376,6 +409,13 @@ def main(argv):
             problems.append("%s: the table says floor %d, its doors are at %s"
                             % (row["piece"], row["floor"],
                                ", ".join(str(b) for b in bottoms)))
+
+    # --- every plot has a surveyed ground, and its y is that ground less its floor ------------
+    if survey is not None and unsurveyed:
+        problems.append("the survey has no ground under: " + ", ".join(unsurveyed))
+    if survey is None:
+        notes.append("the site has not been surveyed, so every y here is the pin's own ground "
+                     "less the piece's floor course; run `tools/michel_survey.py --write`")
 
     # --- lanes are 3 to 5 wide, and each lane's tile is that wide ------------------------------
     for name, lane, tpl in LANES:
@@ -531,9 +571,11 @@ def main(argv):
     add("# The Michel Delving plot table")
     add()
     add("Every piece of the town on the redrawn site, as `tools/michel_plots.py` checks it. "
-        "Coordinates are blocks from the pin at %d, 104, %d, x east and z south; the pin's ground "
-        "is %d, and no ground at the town's own corners has been surveyed yet." % (PIN[0], PIN[1],
-                                                                                  GROUND))
+        "Coordinates are blocks from the pin at %d, 104, %d, x east and z south. Each piece's **y** "
+        "is the ground `tools/michel_survey.py` read under its plot, less the course its own floor "
+        "stands at: the piece is set down that far, so its floor stands on the ground it meets. "
+        "The pin's own column is %d, and the survey says how far the town's ground is from it."
+        % (PIN[0], PIN[1], GROUND))
     add()
     add("**The site is 384 by 320**, ringed by a five-deep fangorn oak hedge. Each side reads "
         "corner block + 11 tiles of 16 + a five-block pier + the twelve-wide gate + a pier + 11 "
@@ -548,29 +590,34 @@ def main(argv):
         "the end away from the gate so that the blocks which do not divide by ten fall at the "
         "gate end, where the gate's own ground covers them, or at a junction, where the next "
         "lane's tiles meet them. Those odd blocks are pavement the assembly lays by hand from "
-        "the square's section.")
+        "the square's section. **Each lane's y is its own surveyed ground**, so a lane on a slope "
+        "is laid as a stair of ten-block treads, a course or two at a time, rather than as one "
+        "flat run.")
     add()
     add("## Lanes")
     add()
-    add("| lane | rect (x, z, w, d) | width | length | tile | tiles | odd blocks |")
-    add("| --- | --- | --- | --- | --- | --- | --- |")
+    add("| lane | rect (x, z, w, d) | width | length | tile | tiles | odd blocks | ground | y |")
+    add("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     by_lane = {}
     for road in roads:
         by_lane.setdefault(road["lane"], []).append(road)
     for name, lane, tpl in LANES:
         laid = by_lane.get(name, [])
         odd = [r["odd"] for r in laid if r.get("odd")]
-        add("| %s | %d, %d, %d, %d | %d | %d | %s | %d | %s |"
+        read = (survey or {}).get("lanes", {}).get(name)
+        add("| %s | %d, %d, %d, %d | %d | %d | %s | %d | %s | %s | %s |"
             % (name, lane[0], lane[1], lane[2], lane[3], min(lane[2], lane[3]),
                max(lane[2], lane[3]), tpl, len(laid),
                ("%d at %d, %d" % (min(odd[0][2], odd[0][3]), odd[0][0], odd[0][1]))
-               if odd else "-"))
+               if odd else "-",
+               read["ground"]["middle"] if read else "-",
+               ("%d..%d" % (read["low"], read["high"])) if read else "-"))
     add()
     add("## The pieces")
     add()
-    add("| piece | corner (x, z) | rot | floor course | box (w x d) | front | frontage | doors: "
-        "paved / inside |")
-    add("| --- | --- | --- | --- | --- | --- | --- | --- |")
+    add("| piece | corner (x, z) | rot | floor course | ground | y | box (w x d) | front | "
+        "frontage | doors: paved / inside |")
+    add("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     for row in rows:
         if row["kind"] == "hedge" and row["piece"] != "hedge_wall_5":
             continue
@@ -578,9 +625,10 @@ def main(argv):
             continue
         stats = per_piece.get(row["piece"])
         span = frontage.get(id(row))
-        add("| %s | %d, %d | %d | %d | %d x %d | %s | %s | %s |"
+        add("| %s | %d, %d | %d | %d | %d | %d | %d x %d | %s | %s | %s |"
             % (row["piece"], row["corner"][0], row["corner"][1], row["rot"], row["floor"],
-               row["box"][2], row["box"][3], row.get("front") or "-",
+               row["ground"], row["y"], row["box"][2], row["box"][3],
+               row.get("front") or "-",
                ("%d/%d" % span) if span else "-",
                ("%d / %d" % (stats["paved"], stats["interior"])) if stats else "no door"))
     add()
@@ -589,25 +637,36 @@ def main(argv):
         "is under it: the trading hall's six, the mill's five, the Town Hole's nine below its "
         "entrance. Every one of those is a course the piece's own doors stand at, read back from "
         "the file, except the Town Hole's nine, which is the upper of its two floors - its lower "
-        "level has doors at course 4 and 9 both.")
+        "level has doors at course 4 and 9 both. So **y is the corner the piece is set at**, and "
+        "**ground is the survey's middle of the row it opens onto** - its frontage, the row a "
+        "lane paves; the market and the well, which open onto paved yards, take the middle of "
+        "their own box, and a gate, walked through, the middle of its passage.")
     add()
     add("### The tiling pieces")
     add()
-    add("| piece | where | corner (x, z) | rot | floor | tiles |")
-    add("| --- | --- | --- | --- | --- | --- |")
+    add("| piece | where | corner (x, z) | rot | floor | ground | y | tiles |")
+    add("| --- | --- | --- | --- | --- | --- | --- | --- |")
+    def span_of(group):
+        return ("%d..%d" % (min(r["ground"] for r in group),
+                             max(r["ground"] for r in group)),
+                "%d..%d" % (min(r["y"] for r in group), max(r["y"] for r in group)))
+
     for tpl in ("hedge_wall", "hedge_wall_2", "hedge_wall_3"):
         tiles = [r for r in rows if r["piece"] == tpl]
-        add("| %s | the bound, in the three-crown cycle | first at %d, %d | 0 / 90 | 0 | %d |"
-            % (tpl, tiles[0]["corner"][0], tiles[0]["corner"][1], len(tiles)))
+        add("| %s | the bound, in the three-crown cycle | first at %d, %d | 0 / 90 | 0 | %s | %s | "
+            "%d |" % ((tpl, tiles[0]["corner"][0], tiles[0]["corner"][1]) + span_of(tiles)
+                      + (len(tiles),)))
     piers = [r for r in rows if r["piece"] == "hedge_wall_5"]
-    add("| hedge_wall_5 | 8 gate piers and 4 corner blocks | first at %d, %d | 0 | 0 | %d |"
-        % (piers[0]["corner"][0], piers[0]["corner"][1], len(piers)))
+    add("| hedge_wall_5 | 8 gate piers and 4 corner blocks | first at %d, %d | 0 | 0 | %s | %s | "
+        "%d |" % ((piers[0]["corner"][0], piers[0]["corner"][1]) + span_of(piers)
+                  + (len(piers),)))
     for tpl in ("road_5", "road_4", "road_3"):
         laid = [r for r in roads if r["template"] == tpl]
         lanes = sorted({r["lane"] for r in laid})
         first = laid[0]
-        add("| %s | %s | first at %d, %d | 0 / 90 | 0 | %d |"
-            % (tpl, ", ".join(lanes), first["corner"][0], first["corner"][1], len(laid)))
+        add("| %s | %s | first at %d, %d | 0 / 90 | 0 | %s | %s | %d |"
+            % ((tpl, ", ".join(lanes), first["corner"][0], first["corner"][1])
+               + span_of(laid) + (len(laid),)))
     add()
     add("Every tile of a run is placed from the one before it: 16 blocks further along the "
         "bound's side for the hedge, 10 along the lane for the road, in the rotation the run "
@@ -638,6 +697,15 @@ def main(argv):
             "piece - a room door, or a courtyard door that a wall stops before the box's edge "
             "- and %d are set in a wall, with no open cell on any side at their own course."
             % (doors_checked, doors_checked - interiors - sealed, interiors, sealed))
+        if survey is not None:
+            pushes = sorted({r["ground"] - GROUND for r in rows
+                             if r["kind"] in ("house", "gate")})
+            add("- **Every y comes from the survey, not from the pin**: %d boxes and %d road "
+                "tiles read, the ground %d to %d, and the houses and gates stand %+d to %+d of "
+                "the pin's %d. The plots the ground pushed are in "
+                "`docs/michel-delving-ground.md`."
+                % (len(rows), len(roads), min(r["ground"] for r in rows + roads),
+                   max(r["ground"] for r in rows + roads), pushes[0], pushes[-1], GROUND))
     if no_exterior:
         add()
         add("**Three pieces with doors open to the site through an opening rather than a door, "
@@ -674,10 +742,10 @@ def main(argv):
                     "piece is the repair, and it is a piece's job rather than the site's."
                     % (name, len(s["mismatch"]), s["doors"], shown, more))
     add()
-    add("**Not seen in a world:** nothing is placed, and no ground at the town's own corners "
-        "has been surveyed, so every y here is the pin's ground plus the piece's floor course "
-        "and not a read height. No door has been walked through, no lane has been stood on, and "
-        "the mill's pond, which is part of its own plate, has not met the ground round it.")
+    add("**Not seen in a world:** the ground is read off the drawing by `tools/michel_survey.py` "
+        "and not walked, and nothing is placed. No door has been walked through, no lane stood on, "
+        "and the mill's pond has not been cut into the ground the survey found under it - see "
+        "`docs/michel-delving-ground.md`.")
     text = "".join(out)
 
     # --- stdout ---------------------------------------------------------------------------------
@@ -696,9 +764,11 @@ def main(argv):
             continue
         stats = per_piece.get(row["piece"])
         span = frontage.get(id(row))
-        print("  %-14s %5d,%-6d rot %3d  floor %d  %3d x %-3d  %-6s %-7s %s"
+        print("  %-14s %5d,%-6d rot %3d  floor %d  ground %3d  y %3d  %3d x %-3d  %-6s "
+              "%-7s %s"
               % (row["piece"], row["corner"][0], row["corner"][1], row["rot"], row["floor"],
-                 row["box"][2], row["box"][3], row.get("front") or "-",
+                 row["ground"], row["y"], row["box"][2], row["box"][3],
+                 row.get("front") or "-",
                  ("%d/%d" % span) if span else "-",
                  ("doors %d paved, %d inside" % (stats["paved"], stats["interior"]))
                  if stats else ""))

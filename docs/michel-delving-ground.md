@@ -1,0 +1,115 @@
+# The ground under Michel Delving
+
+What the drawing puts under the town, read off the game's own map with no world: `ArdaMap.sample` at every block of the 384 by 320 site, one column to the sample, from `tools/sampleprobe.gradle`'s raster. Coordinates are blocks from the pin at -40, 104, -2740, x east and z south. The pin's own column stands at 103; the site is not one column, and that is what this survey is for.
+
+The raster is written with `map -232 -2900 151 -2581 1 build/michel-survey.bin` - the bound moved by the pin - and read back by `tools/michel_survey.py`, whose `--write` also writes `tools/michel_grounds.json`. The plot table reads its y values from that file.
+
+## The site
+
+| | blocks |
+| --- | --- |
+| ground | 95 at the lowest, 108 at the highest, 102 at the middle, 101.5 on average |
+| the bound's corners | 108 north-west, 106 north-east, 96 south-east, 98 south-west |
+| fall across the site | 13 blocks |
+| countries | ERIADOR 100% |
+| the Shire's drawn cells | 8..11 by 19..21, whose northern edge is 2068 blocks south of the site's southern edge |
+| water | no river, shore or sea in the bound; the drawn waterline is 25 |
+
+**The town stands on a slope, not a plate**: 12 blocks from the north-west corner of the bound to the south-east one. The pin's 103 is one column of it, and that column happens to stand at the town's middle height - which is why it read plausibly and was wrong.
+
+**The drawing reads the whole site as Eriador, not the Shire.** The Shire's own cells are 8 to 11 by 19 to 21, and their northern edge is at z -512 - 2068 blocks south of this site's southern edge. Hobbiton's pin at 866, -2917 falls in the same row of cells, so this is the drawing's own state and not a Michel Delving mistake; but the ground here answers with Eriador's biome, and a town that should be Shire ground needs the drawing moved, not the pin.
+
+## What the ground did to the table
+
+The plot table's y was the pin's ground, 103, less the piece's floor course. It is now the middle of the ground along the row the piece opens onto - its frontage, the row a lane paves - less the same course: the piece's floor course lands on the ground it meets, and the table reads the height it is set at instead of the height of one column. A piece with no front in the table (the market and the well, in paved yards) takes the middle of its own box, and a gate, which is walked through, the middle of its passage.
+
+| piece | corner (x, z) | rot | floor | corners nw/ne/se/sw | box ground | frontage | ground | y | vs 103 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| market | -24, -18 | 0 | 0 | 102/102/103/102 | 102..103 | - | 103 | 103 | same |
+| well | 27, -20 | 0 | 0 | 102/102/102/102 | 102..102 | - | 102 | 102 | -1 |
+| town_hall | -67, -57 | 0 | 1 | 103/103/103/102 | 102..103 | 102..103 | 103 | 102 | same |
+| mathom_house | 8, -57 | 0 | 1 | 102/102/102/102 | 102..103 | 102..102 | 102 | 101 | -1 |
+| trading_hall | 60, -57 | 0 | 6 | 102/102/102/102 | 101..102 | 102..102 | 102 | 96 | -1 |
+| blockhouse | 96, -117 | 0 | 0 | 104/104/102/102 | 102..104 | 102..102 | 102 | 102 | -1 |
+| cottage | 8, 39 | 0 | 0 | 102/102/101/101 | 101..102 | 100..101 | 101 | 101 | -2 |
+| smial | 40, 41 | 0 | 1 | 102/102/102/102 | 102..102 | 102..102 | 102 | 101 | -1 |
+| granary | 64, 42 | 0 | 3 | 102/101/101/101 | 101..102 | 101..101 | 101 | 98 | -2 |
+| mill | 96, 61 | 0 | 5 | 101/100/99/100 | 99..101 | 100..101 | 100 | 95 | -3 |
+| town_hole | -141, 10 | 0 | 9 | 104/102/100/101 | 100..104 | 101..105 | 103 | 94 | same |
+| hedge_gate | -6, -160 | 0 | 0 | 105/106/105/105 | 105..106 | - | 105 | 105 | +2 |
+| hedge_gate | -6, 153 | 180 | 0 | 96/96/96/95 | 95..96 | - | 96 | 96 | -7 |
+| hedge_gate | -192, -6 | 270 | 0 | 104/105/104/104 | 104..105 | - | 104 | 104 | +1 |
+| hedge_gate | 185, -6 | 90 | 0 | 99/99/98/98 | 98..99 | - | 98 | 98 | -5 |
+
+**12 of the 15 houses and gates move**: 10 down and 2 up. market at -24, -18 and town_hall at -67, -57 and town_hole at -141, 10 stay on the pin's column. The three the ground pushes furthest are hedge_gate at -6, 153 by 7, hedge_gate at 185, -6 by 5, mill at 96, 61 by 3. The Town Hole keeps 103 because its frontage's middle is the pin's own height, but its box runs 100 to 104, so its hill's foot has four blocks of ground to deal with under it.
+
+## The lanes
+
+| lane | ground | ends (nw / se) | tiles | y | worst step |
+| --- | --- | --- | --- | --- | --- |
+| the High, west | 101..105, middle 103 | 104 and 102 | 16 | 102..105 | +1 |
+| the High, east | 98..103, middle 101 | 103 and 98 | 16 | 99..102 | -1 |
+| the Cross, north | 102..105, middle 103 | 105 and 102 | 13 | 102..105 | -1 |
+| the Cross, south | 96..103, middle 99 | 103 and 96 | 13 | 96..102 | -1 |
+| the north lane | 102..103, middle 102 | 103 and 102 | 14 | 102..103 | -1 |
+| the south lane | 99..102, middle 101 | 100 and 100 | 15 | 100..102 | +1 |
+| the town hall close | 102..103, middle 103 | 103 and 102 | 4 | 102..103 | -1 |
+| the burrow lane | 101..105, middle 104 | 104 and 101 | 7 | 101..105 | -1 |
+
+A lane's tiles are each set on their own ground, so a lane is a stair of ten-block treads rather than one flat run. The Cross loses 9 blocks between the north gate and the south, and no lane's worst step is more than 1.
+
+## The hedge
+
+| run | corner (x, z) | tiles | y | worst step |
+| --- | --- | --- | --- | --- |
+| along x | -187, -160 | 11 | 105..107 | 1 |
+| along x | 11, -160 | 11 | 105..106 | 1 |
+| along x | -187, 155 | 11 | 95..98 | 1 |
+| along x | 11, 155 | 11 | 96..97 | 1 |
+| along z | -192, -155 | 9 | 105..107 | 1 |
+| along z | -192, 11 | 9 | 98..103 | 1 |
+| along z | 187, -155 | 9 | 99..105 | 1 |
+| along z | 187, 11 | 9 | 97..98 | 1 |
+
+The twelve piers and corner blocks are surveyed with the tiles: `hedge_wall_5` reads 95..108 across its twelve, so the bound's own corners are 13 blocks apart in height. The ring is laid a tile at a time, each on its own ground, which is what the five-block depth of the tiles is for.
+
+## The mill's pond
+
+| | blocks |
+| --- | --- |
+| the mill's y (floor course 5) | 95 |
+| the pond's surface, template course 0 | 95 |
+| ground over the pond | 99..100, middle 100 |
+| cut to the water | 5 at the middle, 5 at the deepest column |
+| the piece's plate below its floor | 497 columns, down to course 4 |
+| drawn water under the pond | 25 |
+
+**The pond does not meet the ground, and the piece says so itself.** Its water is the mill's lowest course, the yard round it is grass and dirt on courses 0 to 4, and the table sets the mill's floor course 5 at the plot's ground: the whole plate - 497 columns, the pond included - is under the site by up to five courses. Cutting the basin to the water is a 5-block hole over the pond's 104 columns; cutting the plate as well is a five-block cut at its deepest over the whole 29 by 28. The other reading is the piece's own ground: set course 0 on the site (y 100) and the yard and pond are on the ground, the mill's floor stands five over it, and its doors at course 5 are five steps up. That is a question for the mill's own piece, not the site; the survey's part is that the pond cannot be laid at y 95 without a cut.
+
+The 20 water cells standing above the pond - template courses 1 to 10, at local x 15 - are the mill's own race, not the drawing: the drawn waterline under the pond is 25.
+
+## The Town Hole's bank
+
+| | blocks |
+| --- | --- |
+| the Town Hole's y (floor course 9) | 94 |
+| its hill's crown, at -117, 38 | 142 |
+| its west face's top | 100..122, against the lane's middle 103 |
+| the west face against the ground under it | -2..20 |
+| the lane under the face | 101..105, middle 103 |
+| the box's edge | 226 columns: 199 over the ground by 32, 24 under it by 2 |
+| the hill against the ground | 2962 columns over it, 204 under it |
+
+**The bank is carried, not found.** The drawing under the 55 by 60 plot is 100 to 104, and the piece's hill rises to 142, 39 over the lane's middle. So the Town Hole stands as a mound with a lane cut into its west face, and what the ground does is take its foot: the west face's top runs -2 to 20 against the ground beneath it, so the lane covers its foot for part of the run and the bank shows 20 blocks at its highest. 199 of the box's edge columns stand over the ground by up to 32, and 24 are buried by up to 2: those are the seams the assembly has to dress.
+
+## What the checks found
+
+- **Every plot is on the survey's ground**: 107 solid instances and 98 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
+- **The site is all dry land**: no river, shore or sea column anywhere in the bound, and the drawn waterline is 25 - the mill's pond is dug, not drawn.
+- **Every plot's ground lies inside its own box's range**, give or take two, so no plot is set on a height its footprint does not reach.
+
+**What the ground makes the assembly do:**
+
+- town_hole's west frontage falls 4 blocks (101..105), so the lane along it is a graded run, not a flat one.
+
+**Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts from but with no warp and no dress, so it is the ground the site will stand on only as nearly as the drawing can say. No chunk of it has been generated, nothing has been placed, and no block of the town has been walked.
