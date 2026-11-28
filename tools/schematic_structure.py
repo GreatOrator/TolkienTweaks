@@ -258,9 +258,9 @@ DROP = {"minecraft:cobweb", "minecraft:spawner", "minecraft:magenta_wool", "mine
 
 # A hearth keeps its fire, but as a block that will not spread: a structure template's fire is lit
 # on nothing and would go out, or run.
-REPLACE = {"minecraft:fire": ("minecraft:campfire", (("facing", "north"), ("lit", "true"),
-                                                    ("signal_fire", "false"),
-                                                    ("waterlogged", "false")))}
+FIRE = ("minecraft:campfire", (("facing", "north"), ("lit", "true"), ("signal_fire", "false"),
+                               ("waterlogged", "false")))
+REPLACE = {"minecraft:fire": FIRE}
 
 
 def read_schematic(path):
@@ -310,6 +310,8 @@ def main(argv):
                         help="drop blocks with no neighbour: the box's own measuring marks")
     parser.add_argument("--crop", action="store_true",
                         help="cut the box down to the build itself, so its corner is the template's")
+    parser.add_argument("--smoke", action="store_true",
+                        help="a plume of cobweb over a chimney pot becomes a lit campfire in the pot")
     args = parser.parse_args(argv[1:])
 
     width, height, length, cells, unknown = read_schematic(pathlib.Path(args.source))
@@ -344,6 +346,31 @@ def main(argv):
         if args.shire and named[0] in DROP:
             continue
         blocks[(x, y - low, z)] = named
+    if args.smoke:
+        # These builds draw their chimney smoke as cobwebs drifting up off the roof. A cobweb does
+        # not smoke; a campfire does, and lit it is the answer the author was drawing towards.
+        lit = 0
+        for (x, y, z), (block_id, _) in cells.items():
+            if block_id != 30:
+                continue
+            mouth = None
+            for below in range(y - low - 1, -1, -1):
+                if (x, below, z) in blocks:
+                    mouth = (x, below, z)
+                    break
+            if mouth and blocks[mouth][0] == "minecraft:flower_pot":
+                blocks[mouth] = FIRE
+                lit += 1
+        # A chimney head is capped with a run of pots, and the plume rises off one or two of them;
+        # the fire belongs in the whole mouth, not in a fire-pot-fire row.
+        lit_cells = [pos for pos, named in blocks.items() if named is FIRE]
+        for pos in lit_cells:
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                beside = (pos[0] + dx, pos[1], pos[2] + dz)
+                if blocks.get(beside, ("",))[0] == "minecraft:flower_pot":
+                    blocks[beside] = FIRE
+                    lit += 1
+        print("lit %d campfire(s) in the chimney pots" % lit)
     if args.drop_islands:
         loose = [pos for pos in blocks
                  if not any((pos[0] + dx, pos[1] + dy, pos[2] + dz) in blocks
