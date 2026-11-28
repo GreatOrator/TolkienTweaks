@@ -121,6 +121,10 @@ def state(block_id, meta):
         return ("minecraft:%s_stairs" % base,
                 (("facing", DIRS[meta & 3]), ("half", "top" if meta & 4 else "bottom"),
                  ("shape", shape)))
+    if block_id == 26:
+        return ("minecraft:red_bed", (("facing", ["south", "west", "north", "east"][meta & 3]),
+                                      ("part", "head" if meta & 8 else "foot"),
+                                      ("occupied", "true" if meta & 4 else "false")))
     if block_id == 24:
         return ("minecraft:%s" % {1: "chiseled_sandstone", 2: "cut_sandstone"}.get(meta & 3, "sandstone"), ())
     if block_id == 37:
@@ -238,6 +242,8 @@ SHIRE = {
     "minecraft:glowstone": "minecraft:sea_lantern",
     "minecraft:netherrack": "minecraft:granite",
     "minecraft:infested_stone": "minecraft:stone",
+    # A jeweller's case, not a way out of the world.
+    "minecraft:end_portal_frame": "minecraft:emerald_block",
     "minecraft:quartz_slab": "minecraft:smooth_stone_slab",
     "minecraft:nether_brick_slab": "minecraft:smooth_stone_slab",
     "minecraft:nether_brick_fence": "minecraft:cobblestone_wall",
