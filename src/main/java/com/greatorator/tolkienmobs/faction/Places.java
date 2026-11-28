@@ -444,8 +444,16 @@ public final class Places extends SavedData {
      * four hundred blocks from the doorway at -470, 97, -123 - further than the town's own radius - so the first thing
      * a traveller does in Arda, stepping out of that doorway, was the one place the Shire was never announced. The
      * crossing is the same constant the portal itself crosses at, so the banner and the doorway cannot drift apart.
+     * <p>
+     * Bucklebury is walked into rather than stepped out of, and its pin is the cut's own low corner, 250 blocks from
+     * the gate the bridge road arrives on: a circle drawn there reaches that road and stops 200 blocks short of the
+     * town's east edge. So its name is drawn at the middle of the footprint, the point the map already writes it at,
+     * from which every block of the town and every road into it is inside the circle - the gate at 1379, -3183 is 264
+     * blocks away, so a traveller is announced as they step onto it, and the town's own halls are 85 and 163.
      */
-    private static final Map<String, BlockPos> ANNOUNCE = Map.of("hobbiton", ArdaMap.hobbitonGate());
+    private static final Map<String, BlockPos> ANNOUNCE = Map.of(
+            "hobbiton", ArdaMap.hobbitonGate(),
+            "bucklebury", ArdaMap.buckleburyCentre());
 
     /**
      * The towns stood where their pins are, with no player to ask.
