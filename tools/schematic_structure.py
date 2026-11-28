@@ -260,7 +260,11 @@ DROP = {"minecraft:cobweb", "minecraft:spawner", "minecraft:magenta_wool", "mine
 # on nothing and would go out, or run.
 FIRE = ("minecraft:campfire", (("facing", "north"), ("lit", "true"), ("signal_fire", "false"),
                                ("waterlogged", "false")))
-REPLACE = {"minecraft:fire": FIRE}
+REPLACE = {"minecraft:fire": FIRE,
+           # A hall is not a machine: these stand as timber, in the same cells, rather than as pistons
+           # waiting for a redstone signal in the middle of a market town.
+           "minecraft:piston": ("minecraft:oak_planks", ()),
+           "minecraft:piston_head": ("minecraft:oak_planks", ())}
 
 
 def read_schematic(path):
