@@ -260,6 +260,12 @@ DROP = {"minecraft:cobweb", "minecraft:spawner", "minecraft:magenta_wool", "mine
 # on nothing and would go out, or run.
 FIRE = ("minecraft:campfire", (("facing", "north"), ("lit", "true"), ("signal_fire", "false"),
                                ("waterlogged", "false")))
+
+# The owner's block for chimney smoke: a smoker reads as stone in a masonry chimney where a campfire
+# reads as a campfire, and it smokes lit. Its `lit` is all a template can carry - the fuel that keeps
+# it lit is a block entity, and a structure file has none - so a smoker placed from a template burns
+# out on its first tick and stops smoking; the campfire above is the block that never runs out.
+SMOKE = ("minecraft:smoker", (("facing", "north"), ("lit", "true")))
 REPLACE = {"minecraft:fire": FIRE,
            # A hall is not a machine: these stand as timber, in the same cells, rather than as pistons
            # waiting for a redstone signal in the middle of a market town.
@@ -363,18 +369,18 @@ def main(argv):
                     mouth = (x, below, z)
                     break
             if mouth and blocks[mouth][0] == "minecraft:flower_pot":
-                blocks[mouth] = FIRE
+                blocks[mouth] = SMOKE
                 lit += 1
         # A chimney head is capped with a run of pots, and the plume rises off one or two of them;
         # the fire belongs in the whole mouth, not in a fire-pot-fire row.
-        lit_cells = [pos for pos, named in blocks.items() if named is FIRE]
+        lit_cells = [pos for pos, named in blocks.items() if named is SMOKE]
         for pos in lit_cells:
             for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 beside = (pos[0] + dx, pos[1], pos[2] + dz)
                 if blocks.get(beside, ("",))[0] == "minecraft:flower_pot":
-                    blocks[beside] = FIRE
+                    blocks[beside] = SMOKE
                     lit += 1
-        print("lit %d campfire(s) in the chimney pots" % lit)
+        print("set %d smoker(s) in the chimney pots" % lit)
     if args.drop_islands:
         loose = [pos for pos in blocks
                  if not any((pos[0] + dx, pos[1] + dy, pos[2] + dz) in blocks
