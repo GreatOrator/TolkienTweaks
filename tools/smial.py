@@ -67,6 +67,20 @@ GRASS = "minecraft:grass_block"
 DIRT = "minecraft:dirt"
 PLANTS = ["minecraft:short_grass", "minecraft:fern", "minecraft:poppy", "minecraft:dandelion"]
 
+# The room's furniture, in the template's own courses: the hearth on the back wall opposite the
+# door, a table under it with a chair on each side, and the bed in the corner by the west wall.
+# Nothing here is a new kind of thing - it is stone brick from the walls, the oak of the floor,
+# the pack's own bench of a slab and an open trapdoor, a campfire that never goes out and a bed.
+FIRE = ("minecraft:campfire", (("facing", "north"), ("lit", "true"), ("signal_fire", "false"),
+                              ("waterlogged", "false")))
+SEAT = ("minecraft:oak_slab", (("type", "bottom"),))
+TABLE_TOP = ("minecraft:oak_slab", (("type", "bottom"),))
+LEG = ("minecraft:oak_fence", ())
+BACK = ("minecraft:oak_trapdoor", (("facing", "north"), ("half", "bottom"), ("open", "true"),
+                                  ("powered", "false"), ("waterlogged", "false")))
+BACK_S = ("minecraft:oak_trapdoor", (("facing", "south"), ("half", "bottom"), ("open", "true"),
+                                    ("powered", "false"), ("waterlogged", "false")))
+
 
 def load(path):
     """The face as drawn, through the same Shire pass every other piece here takes."""
@@ -187,6 +201,43 @@ def build(size, cells):
             if roll < 3:
                 out[(x, surface + 1, z)] = (PLANTS[roll % len(PLANTS)], ())
 
+    return furnish(out)
+
+
+def furnish(out):
+    """A hearth, a table with two chairs, and a bed - plain, and all of it out of what the room
+    is already built of. Coordinates are the template's own courses; the plinth is added here."""
+    def put(x, y, z, state):
+        out[(x, y + PLINTH, z)] = state
+
+    # The hearth: a hearthstone in the floor, two stone-brick cheeks, a fire between them and the
+    # breast carried up into the ceiling - all of it against the back wall, facing the door.
+    for x in range(7, 10):
+        put(x, 0, 5, (WALL, ()))
+        put(x, 2, 5, (WALL, ()))
+        put(x, 3, 5, (WALL, ()))
+    put(7, 1, 5, (WALL, ()))
+    put(9, 1, 5, (WALL, ()))
+    put(8, 1, 5, FIRE)
+    put(8, 4, 5, (WALL, ()))
+
+    # The table: three planks of oak slab laid on two fence legs, one course above the floor.
+    for x in range(6, 9):
+        put(x, 2, 8, TABLE_TOP)
+    put(6, 1, 8, LEG)
+    put(8, 1, 8, LEG)
+
+    # A chair on each side of it: a slab to sit on and an open trapdoor for a back.
+    put(7, 1, 7, SEAT)
+    put(7, 2, 7, BACK)
+    put(7, 1, 9, SEAT)
+    put(7, 2, 9, BACK_S)
+
+    # The bed in the corner: head against the west wall, foot towards the room.
+    put(4, 1, 11, ("minecraft:red_bed", (("facing", "west"), ("occupied", "false"),
+                                         ("part", "head"))))
+    put(5, 1, 11, ("minecraft:red_bed", (("facing", "west"), ("occupied", "false"),
+                                         ("part", "foot"))))
     return out
 
 
@@ -236,6 +287,14 @@ def main(argv):
              "sealed" if sealed else "%d cell(s) open to the outside" % leaking))
     doors = sum(1 for state in cells_out.values() if state[0] == DOOR)
     print("doors %d, wall-plane cells %d" % (doors, sum(1 for p in cells_out if p[2] == FACE_Z)))
+    furniture = {}
+    for (x, y, z), state in cells_out.items():
+        name = state[0]
+        if name in ("minecraft:campfire", "minecraft:oak_fence", "minecraft:red_bed") or (
+                name in ("minecraft:oak_slab", "minecraft:oak_trapdoor") and y >= PLINTH + 1):
+            furniture[(x, y - PLINTH, z)] = name
+    print("furniture %d cells: %s" % (len(furniture),
+          ", ".join(sorted(name.replace("minecraft:", "") for name in furniture.values()))))
     if not sealed:
         raise SystemExit("the room is not enclosed")
 
