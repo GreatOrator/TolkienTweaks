@@ -43,6 +43,7 @@ FACING = {2: "north", 3: "south", 4: "west", 5: "east"}
 
 SIMPLE = {
     1: "stone", 2: "grass_block", 3: "dirt", 4: "cobblestone", 7: "bedrock", 12: "sand",
+    24: "sandstone",
     13: "gravel", 14: "gold_ore", 15: "iron_ore", 16: "coal_ore", 20: "glass", 21: "lapis_ore",
     22: "lapis_block", 25: "note_block", 29: "sticky_piston", 30: "cobweb", 32: "dead_bush",
     33: "piston", 34: "piston_head", 36: "piston_head", 39: "brown_mushroom", 40: "red_mushroom",
@@ -120,6 +121,8 @@ def state(block_id, meta):
         return ("minecraft:%s_stairs" % base,
                 (("facing", DIRS[meta & 3]), ("half", "top" if meta & 4 else "bottom"),
                  ("shape", shape)))
+    if block_id == 24:
+        return ("minecraft:%s" % {1: "chiseled_sandstone", 2: "cut_sandstone"}.get(meta & 3, "sandstone"), ())
     if block_id == 37:
         return ("minecraft:dandelion", ())
     if block_id == 38:
@@ -173,7 +176,7 @@ def state(block_id, meta):
                 (("facing", FACING.get(meta & 3, "north")), ("open", "true" if meta & 4 else "false"),
                  ("in_wall", "false"), ("powered", "false")))
     if block_id == 139:
-        return ("minecraft:%swall" % ("mossy_cobblestone" if meta & 1 else "cobblestone"), ())
+        return ("minecraft:%s_wall" % ("mossy_cobblestone" if meta & 1 else "cobblestone"), ())
     if block_id == 23:
         return ("minecraft:dispenser", (("facing", {0: "down", 1: "up", 2: "north", 3: "south",
                                                       4: "west", 5: "east"}.get(meta & 7, "north")),))
@@ -231,6 +234,10 @@ SHIRE = {
     "minecraft:dark_oak_stairs": "minecraft:oak_stairs",
     "minecraft:jungle_stairs": "minecraft:oak_stairs",
     "minecraft:sandstone_slab": "minecraft:smooth_stone_slab",
+    # A Shire square is lit with iron and glass, not with a block of the Nether.
+    "minecraft:glowstone": "minecraft:sea_lantern",
+    "minecraft:netherrack": "minecraft:granite",
+    "minecraft:infested_stone": "minecraft:stone",
     "minecraft:quartz_slab": "minecraft:smooth_stone_slab",
     "minecraft:nether_brick_slab": "minecraft:smooth_stone_slab",
     "minecraft:nether_brick_fence": "minecraft:cobblestone_wall",
