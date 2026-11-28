@@ -41,6 +41,9 @@ FLOWERS = ["poppy", "blue_orchid", "allium", "azure_bluet", "red_tulip", "orange
            "white_tulip", "pink_tulip", "oxeye_daisy"]
 FACING = {2: "north", 3: "south", 4: "west", 5: "east"}
 
+FENCES = {85: "oak", 188: "spruce", 189: "birch", 190: "jungle", 191: "dark_oak", 113: "nether_brick"}
+GATES = {107: "oak", 183: "spruce", 184: "birch", 185: "jungle", 186: "dark_oak", 187: "acacia"}
+
 SIMPLE = {
     1: "stone", 2: "grass_block", 3: "dirt", 4: "cobblestone", 7: "bedrock", 12: "sand",
     24: "sandstone",
@@ -173,12 +176,21 @@ def state(block_id, meta):
                                             ("powered", "false")))
     if block_id == 65:
         return ("minecraft:ladder", (("facing", FACING.get(meta & 7, "north")), ("waterlogged", "false")))
-    if block_id == 85 or block_id == 188:
-        return ("minecraft:%sfence" % ("spruce_" if block_id == 188 else "oak_"), ())
-    if block_id in (107, 183):
-        return ("minecraft:%sfence_gate" % ("spruce_" if block_id == 183 else "oak_"),
+    if block_id in FENCES:
+        return ("minecraft:%s_fence" % FENCES[block_id], ())
+    if block_id in GATES:
+        return ("minecraft:%s_fence_gate" % GATES[block_id],
                 (("facing", FACING.get(meta & 3, "north")), ("open", "true" if meta & 4 else "false"),
                  ("in_wall", "false"), ("powered", "false")))
+    if block_id == 154:
+        return ("minecraft:hopper", (("facing", {0: "down", 2: "north", 3: "south", 4: "west",
+                                                 5: "east"}.get(meta & 7, "down")),))
+    # A button is how a 2012 hand caps a shingle dome's corners: the same six faces a stone button
+    # takes, and never left pressed, since a pressed one in a roof is a signal nobody sent.
+    if block_id == 143:
+        return ("minecraft:oak_button", (("facing", {0: "down", 1: "east", 2: "west",
+                                                     3: "south", 4: "north", 5: "up"}.get(meta & 7, "north")),
+                                         ("powered", "false")))
     if block_id == 139:
         return ("minecraft:%s_wall" % ("mossy_cobblestone" if meta & 1 else "cobblestone"), ())
     if block_id == 23:
@@ -228,15 +240,40 @@ SHIRE = {
     "minecraft:dead_bush": "minecraft:short_grass",
     "minecraft:soul_sand": "minecraft:coarse_dirt",
     # These hands had a plank of every wood and laid them in one wall; a Shire wall is one timber.
+    # Snow block's own repaint to birch planks is a single lookup, so a build's whitewash keeps it.
     "minecraft:acacia_planks": "minecraft:oak_planks",
     "minecraft:dark_oak_planks": "minecraft:oak_planks",
     "minecraft:jungle_planks": "minecraft:oak_planks",
+    "minecraft:birch_planks": "minecraft:oak_planks",
+    "minecraft:spruce_planks": "minecraft:oak_planks",
+    "minecraft:acacia_log": "minecraft:oak_log",
+    "minecraft:dark_oak_log": "minecraft:oak_log",
+    "minecraft:jungle_log": "minecraft:oak_log",
+    "minecraft:birch_log": "minecraft:oak_log",
+    "minecraft:spruce_log": "minecraft:oak_log",
     "minecraft:acacia_slab": "minecraft:oak_slab",
     "minecraft:dark_oak_slab": "minecraft:oak_slab",
     "minecraft:jungle_slab": "minecraft:oak_slab",
+    "minecraft:birch_slab": "minecraft:oak_slab",
+    "minecraft:spruce_slab": "minecraft:oak_slab",
     "minecraft:acacia_stairs": "minecraft:oak_stairs",
     "minecraft:dark_oak_stairs": "minecraft:oak_stairs",
     "minecraft:jungle_stairs": "minecraft:oak_stairs",
+    "minecraft:birch_stairs": "minecraft:oak_stairs",
+    "minecraft:spruce_stairs": "minecraft:oak_stairs",
+    "minecraft:acacia_fence": "minecraft:oak_fence",
+    "minecraft:dark_oak_fence": "minecraft:oak_fence",
+    "minecraft:jungle_fence": "minecraft:oak_fence",
+    "minecraft:birch_fence": "minecraft:oak_fence",
+    "minecraft:spruce_fence": "minecraft:oak_fence",
+    "minecraft:acacia_fence_gate": "minecraft:oak_fence_gate",
+    "minecraft:dark_oak_fence_gate": "minecraft:oak_fence_gate",
+    "minecraft:jungle_fence_gate": "minecraft:oak_fence_gate",
+    "minecraft:birch_fence_gate": "minecraft:oak_fence_gate",
+    "minecraft:spruce_fence_gate": "minecraft:oak_fence_gate",
+    # A button was how these hands capped a shingle dome's corners, and a button cannot hang in a
+    # roof: the corner of a dome wants the roof's own timber in it, which is what this puts there.
+    "minecraft:oak_button": "minecraft:oak_planks",
     "minecraft:sandstone_slab": "minecraft:smooth_stone_slab",
     # A Shire square is lit with iron and glass, not with a block of the Nether.
     "minecraft:glowstone": "minecraft:sea_lantern",
