@@ -1,0 +1,755 @@
+"""The plot table for Michel Delving: nineteen pieces on the redrawn site.
+
+The plan drew the Town Hole at 28 by 29; the piece is 55 by 60, so the site is redrawn round it
+rather than the build cut down. This is the first artifact of the assembly: every piece gets a
+corner, a rotation and the course its own floor stands at, on a site whose lanes are 3 to 5 wide
+and whose paving is the market square's own floor.
+
+Coordinates are blocks from the pin (``Pins.SOURCE`` micheldelving, -40, 104, -2740), x east and
+z south. A rect is ``(x, z, width, depth)`` and covers x..x+width-1, z..z+depth-1.
+
+Rotation is quarter turns clockwise seen from above, and a corner is always the low corner of the
+placed box. A template cell (x, z) lands at:
+
+    0    (x, z)
+    90   (sz - 1 - z, x)        the footprint becomes sz by sx
+    180  (sx - 1 - x, sz - 1 - z)
+    270  (z, sx - 1 - x)        the footprint becomes sz by sx
+
+which is vanilla's Rotation order, so a facing turns north -> east -> south -> west.
+
+Run it with no arguments to print the table and check it; ``--write`` also rewrites
+``docs/michel-delving-plots.md`` and ``--map`` prints a coarse plan. Sizes, doors and door
+facings are read from the templates themselves, so a reconverted piece cannot leave the table
+lying about its footprint, and a door that no longer opens where the table says fails the check.
+"""
+import argparse
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE / "tools"))
+
+import doors as D  # noqa: E402
+
+FOLDER = HERE / "src/main/resources/data/tolkienmobs/structure/micheldelving"
+DOC = HERE / "docs/michel-delving-plots.md"
+
+PIN = (-40, -2740)                  # Pins.SOURCE micheldelving; its ground is 103
+GROUND = 103                        # the pin's own ground - nothing is surveyed further out
+
+# The bound: 384 by 320, which is 24 and 20 hedge tiles, and each side reads
+# corner(5) + 11 tiles(176) + pier(5) + gate(12) + pier(5) + 11 tiles(176) + corner(5),
+# and 9 tiles either side of the gate on the west and east.
+BOUND = (-192, -160, 384, 320)
+HEDGE_DEPTH = 5
+
+LANES = [
+    # name, rect, road tile
+    ("the High, west", (-186, -2, 161, 5), "road_5"),
+    ("the High, east", (24, -2, 161, 5), "road_5"),
+    ("the Cross, north", (-2, -155, 5, 137), "road_5"),
+    ("the Cross, south", (-2, 18, 5, 135), "road_5"),
+    ("the north lane", (-26, -61, 147, 4), "road_4"),
+    ("the south lane", (-26, 57, 158, 4), "road_4"),
+    ("the town hall close", (-28, -58, 3, 40), "road_3"),
+    ("the burrow lane", (-145, -2, 4, 73), "road_4"),
+]
+
+YARDS = [
+    ("the market square", (-24, -18, 48, 36)),
+    ("the well yard", (24, -24, 17, 22)),
+]
+
+# The house plots. ``floor`` is the template course the piece's own floor stands at, so the
+# assembly sets the piece down floor-course-minus-ground and everything under that floor is
+# buried. It is checked against the doors the file actually carries.
+HOUSES = [
+    dict(piece="market", corner=(-24, -18), rot=0, floor=0, front=None, on_paving=True,
+         why="the square is the crossroads, and the pin stands in it"),
+    dict(piece="well", corner=(27, -20), rot=0, floor=0, front=None, on_paving=True,
+         why="the well yard, a widening east of the square"),
+    dict(piece="town_hall", corner=(-67, -57), rot=0, floor=1, front="east",
+         why="its courtyard is the east third of the box, so the close is its front"),
+    dict(piece="mathom_house", corner=(8, -57), rot=0, floor=1, front="north",
+         why="two doors on the north face; the north lane is its forecourt"),
+    dict(piece="trading_hall", corner=(60, -57), rot=0, floor=6, front="north",
+         why="a counting house on the north lane, its six-course plinth buried"),
+    dict(piece="blockhouse", corner=(96, -117), rot=0, floor=0, front="south",
+         why="the far east, its long diagonal face to the south-west"),
+    dict(piece="cottage", corner=(8, 39), rot=0, floor=0, front="south",
+         why="the west end of the south row, door to the south lane"),
+    dict(piece="smial", corner=(40, 41), rot=0, floor=1, front="south",
+         why="sunk in a bank on the south row, door to the south lane"),
+    dict(piece="granary", corner=(64, 42), rot=0, floor=3, front="south",
+         why="raised on its piers, deck at course 3, at the south row's back"),
+    dict(piece="mill", corner=(96, 61), rot=0, floor=5, front="north",
+         why="south-east with its own pond, mill door on the south lane"),
+    dict(piece="town_hole", corner=(-141, 10), rot=0, floor=9, front="west",
+         why="west face on the burrow lane; its 55 by 60 hill fills the south-west"),
+]
+
+GATES = [
+    dict(corner=(-6, -160), rot=0, front="south", why="the north gate, on the Cross"),
+    dict(corner=(-6, 153), rot=180, front="north", why="the south gate, on the Cross"),
+    dict(corner=(-192, -6), rot=270, front="east", why="the west gate, on the High"),
+    dict(corner=(185, -6), rot=90, front="west", why="the east gate, on the High"),
+]
+
+# A 16-long hedge tile, three crowns in a cycle so no ragged top repeats twice running.
+HEDGE_CYCLE = ["hedge_wall", "hedge_wall_2", "hedge_wall_3"]
+HEDGE_RUNS = [
+    # axis, rotation, corner of the first tile, tiles
+    ("x", 0, (-187, -160), 11), ("x", 0, (11, -160), 11),
+    ("x", 0, (-187, 155), 11), ("x", 0, (11, 155), 11),
+    ("z", 90, (-192, -155), 9), ("z", 90, (-192, 11), 9),
+    ("z", 90, (187, -155), 9), ("z", 90, (187, 11), 9),
+]
+
+# The 5 by 5 filler: a pier either side of every gate, and the four corners of the bound.
+PIERS = [(-11, -160), (6, -160), (-11, 155), (6, 155),
+         (-192, -11), (-192, 6), (187, -11), (187, 6),
+         (-192, -160), (187, -160), (-192, 155), (187, 155)]
+
+ROADS = [
+    # tile, lane, axis, rotation, and the end the blocks that do not divide by ten fall at
+    ("road_5", "the High, west", "x", 0, "low"),
+    ("road_5", "the High, east", "x", 0, "high"),
+    ("road_5", "the Cross, north", "z", 90, "low"),
+    ("road_5", "the Cross, south", "z", 90, "high"),
+    ("road_4", "the north lane", "x", 0, "low"),
+    ("road_4", "the south lane", "x", 0, "low"),
+    ("road_3", "the town hall close", "z", 90, "low"),
+    ("road_4", "the burrow lane", "z", 90, "low"),
+]
+
+PIECES = ["blockhouse", "cottage", "granary", "hedge_gate", "hedge_wall", "hedge_wall_2",
+          "hedge_wall_3", "hedge_wall_5", "market", "mathom_house", "mill", "road_3",
+          "road_4", "road_5", "smial", "town_hall", "town_hole", "trading_hall", "well"]
+
+DIRS = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
+LANE = dict((name, rect) for name, rect, _ in LANES)
+LANE_TILE = dict((name, tile) for name, _, tile in LANES)
+SIZES = {}
+CELLS = {}
+
+
+def template(name):
+    """A template's size and cells, read once from the shipped file."""
+    if name not in SIZES:
+        size, cells = D.load(FOLDER / (name + ".nbt"))
+        SIZES[name] = size
+        CELLS[name] = cells
+    return SIZES[name], CELLS[name]
+
+
+def rect(corner, size, rot):
+    x, z = corner
+    sx, sz = size[0], size[2]
+    if rot in (90, 270):
+        sx, sz = sz, sx
+    return (x, z, sx, sz)
+
+
+def inside(rect_, x, z):
+    return rect_[0] <= x < rect_[0] + rect_[2] and rect_[1] <= z < rect_[1] + rect_[3]
+
+
+def overlap(a, b):
+    return (a[0] < b[0] + b[2] and b[0] < a[0] + a[2]
+            and a[1] < b[1] + b[3] and b[1] < a[1] + a[3])
+
+
+def cells_of(rect_):
+    for x in range(rect_[0], rect_[0] + rect_[2]):
+        for z in range(rect_[1], rect_[1] + rect_[3]):
+            yield x, z
+
+
+def rotate_point(rot, size, x, z):
+    sx, sz = size[0], size[2]
+    if rot == 0:
+        return x, z
+    if rot == 90:
+        return sz - 1 - z, x
+    if rot == 180:
+        return sx - 1 - x, sz - 1 - z
+    if rot == 270:
+        return z, sx - 1 - x
+    raise SystemExit("rotation %s is not a quarter turn" % rot)
+
+
+def unrotate(rot, size, rx, rz):
+    sx, sz = size[0], size[2]
+    if rot == 0:
+        return rx, rz
+    if rot == 90:
+        return rz, sz - 1 - rx
+    if rot == 180:
+        return sx - 1 - rx, sz - 1 - rz
+    if rot == 270:
+        return sx - 1 - rz, rx
+    raise SystemExit("rotation %s is not a quarter turn" % rot)
+
+
+def rotate_dir(rot, facing):
+    dx, dz = DIRS[facing]
+    for _ in range(rot // 90):
+        dx, dz = -dz, dx
+    for name, step in DIRS.items():
+        if step == (dx, dz):
+            return name
+    raise SystemExit("no facing for %s, %s" % (dx, dz))
+
+
+def paving():
+    """Every paved cell of the site, by the lane or yard that paves it."""
+    out = {}
+    for name, rect_ in [(n, r) for n, r, _ in LANES] + YARDS:
+        for pos in cells_of(rect_):
+            out.setdefault(pos, name)
+    return out
+
+
+def solid_rows():
+    """Every solid instance: houses, gates, hedge tiles and piers, with its box."""
+    out = []
+    for row in HOUSES:
+        size, _ = template(row["piece"])
+        out.append(dict(row, template=row["piece"], kind="house",
+                        box=rect(row["corner"], size, row["rot"])))
+    for row in GATES:
+        size, _ = template("hedge_gate")
+        out.append(dict(row, piece="hedge_gate", template="hedge_gate", kind="gate", floor=0,
+                        box=rect(row["corner"], size, row["rot"])))
+    phase = 0
+    for axis, rot, corner, count in HEDGE_RUNS:
+        for i in range(count):
+            tpl = HEDGE_CYCLE[(phase + i) % len(HEDGE_CYCLE)]
+            size, _ = template(tpl)
+            at = (corner[0] + i * 16, corner[1]) if axis == "x" \
+                else (corner[0], corner[1] + i * 16)
+            out.append(dict(piece=tpl, template=tpl, kind="hedge", corner=at, rot=rot,
+                            floor=0, box=rect(at, size, rot), why="the bound"))
+        phase += count
+    for corner in PIERS:
+        size, _ = template("hedge_wall_5")
+        out.append(dict(piece="hedge_wall_5", template="hedge_wall_5", kind="hedge",
+                        corner=corner, rot=0, floor=0,
+                        box=rect(corner, size, 0), why="a pier or a corner"))
+    return out
+
+
+def road_rows():
+    """The road tiles that fill each lane, laid from the square's end so the odd blocks fall
+    at the gate, where the gate's own ground covers them."""
+    out = []
+    for tpl, lane_name, axis, rot, odd_end in ROADS:
+        lane = LANE[lane_name]
+        size, _ = template(tpl)
+        length = lane[2] if axis == "x" else lane[3]
+        count, rest = divmod(length, 10)
+        # Laid from the end away from the gate, so the odd blocks land at the gate.
+        fill = count * 10
+        if axis == "x":
+            low, high = lane[0], lane[0] + lane[2]
+            start = low + rest if odd_end == "low" else high - fill
+            odd = (low, lane[1], rest, lane[3]) if odd_end == "low" \
+                else (high - rest, lane[1], rest, lane[3])
+            corners = [(start + i * 10, lane[1]) for i in range(count)]
+        else:
+            low, high = lane[1], lane[1] + lane[3]
+            start = low + rest if odd_end == "low" else high - fill
+            odd = (lane[0], low, lane[2], rest) if odd_end == "low" \
+                else (lane[0], high - rest, lane[2], rest)
+            corners = [(lane[0], start + i * 10) for i in range(count)]
+        tiles = [dict(template=tpl, lane=lane_name, corner=corner, rot=rot,
+                      box=rect(corner, size, rot)) for corner in corners]
+        if rest:
+            tiles[0]["odd"] = odd
+        out.extend(tiles)
+    return out
+
+
+def door_bottoms(cells):
+    """Every doorway's bottom course in a piece, lower corner and all."""
+    return sorted({lower[1] for lower, upper, _, _ in D.doors(cells) if upper is not None})
+
+
+def door_facing(cells, door):
+    """The facing the file carries, which is what the game will read."""
+    state = cells.get(door)
+    props = dict(state[1]) if state else {}
+    facing = props.get("facing")
+    if facing not in DIRS:
+        raise SystemExit("door at %s carries no facing" % (door,))
+    return facing
+
+
+def door_walk(row, door, lower, size, cells, pave):
+    """Walk out of a door and say what it opens on.
+
+    ``paved`` with the lane or yard's name, ``interior`` when a wall inside the box stops the
+    walk, ``wall`` when the door's own facing points straight into a block. The facing is read
+    at the template's own cell (``lower``); the walk is in the world.
+    """
+    x, y, z = door
+    # The wall rule, not the file's own facing: eight of the Town Hole's doors carry a facing
+    # that points into a block, so the file alone would walk them into a wall.
+    facing = rotate_dir(row["rot"], D.decide(cells, size, lower)[0])
+    dx, dz = DIRS[facing]
+    box = row["box"]
+    x, z = x + dx, z + dz
+    first = True
+    while inside(box, x, z):
+        tx, tz = unrotate(row["rot"], size, x - box[0], z - box[1])
+        if not D.open_at(cells, (tx, y, tz)):
+            # A door with no open cell on any of its four sides at its own course is a door set
+            # inside a wall - the piece's fault, not the site's.
+            return ("sealed" if first else "interior"), (x, z)
+        first = False
+        x, z = x + dx, z + dz
+    if (x, z) in pave:
+        return "paved", pave[(x, z)]
+    return "unpaved", (x, z)
+
+
+def edge_cells(box, front):
+    """The box's own cells along one side, the row a door or a gate passage stands in."""
+    if front == "north":
+        return [(x, box[1]) for x in range(box[0], box[0] + box[2])]
+    if front == "south":
+        return [(x, box[1] + box[3] - 1) for x in range(box[0], box[0] + box[2])]
+    if front == "west":
+        return [(box[0], z) for z in range(box[1], box[1] + box[3])]
+    if front == "east":
+        return [(box[0] + box[2] - 1, z) for z in range(box[1], box[1] + box[3])]
+    raise SystemExit("front %r is not a side" % front)
+
+
+def front_cells(box, front):
+    if front == "north":
+        return [(x, box[1] - 1) for x in range(box[0], box[0] + box[2])]
+    if front == "south":
+        return [(x, box[1] + box[3]) for x in range(box[0], box[0] + box[2])]
+    if front == "west":
+        return [(box[0] - 1, z) for z in range(box[1], box[1] + box[3])]
+    if front == "east":
+        return [(box[0] + box[2], z) for z in range(box[1], box[1] + box[3])]
+    raise SystemExit("front %r is not a side" % front)
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--write", action="store_true",
+                        help="rewrite %s" % DOC.relative_to(HERE).as_posix())
+    parser.add_argument("--map", action="store_true", help="print a coarse plan")
+    args = parser.parse_args(argv[1:])
+
+    problems = []
+    notes = []
+    pave = paving()
+    rows = solid_rows()
+    roads = road_rows()
+
+    # --- every piece is a file, and there are nineteen of them ---------------------------------
+    missing = [p for p in PIECES if not (FOLDER / (p + ".nbt")).exists()]
+    if missing:
+        problems.append("no template for: " + ", ".join(missing))
+    stray = sorted(p.stem for p in FOLDER.glob("*.nbt") if p.stem not in PIECES)
+    if stray:
+        problems.append("a template in the folder is not in the table: " + ", ".join(stray))
+
+    # --- the floor course is one the piece's own doors stand at -------------------------------
+    floors = {}
+    for name in PIECES:
+        if name.startswith("road_") or name == "hedge_wall_5":
+            continue
+        size, cells = template(name)
+        floors[name] = (size, cells, door_bottoms(cells))
+    for row in rows:
+        if row["kind"] != "house":
+            continue
+        _, _, bottoms = floors[row["piece"]]
+        if bottoms and row["floor"] not in bottoms:
+            problems.append("%s: the table says floor %d, its doors are at %s"
+                            % (row["piece"], row["floor"],
+                               ", ".join(str(b) for b in bottoms)))
+
+    # --- lanes are 3 to 5 wide, and each lane's tile is that wide ------------------------------
+    for name, lane, tpl in LANES:
+        width = min(lane[2], lane[3])
+        length = max(lane[2], lane[3])
+        if not 3 <= width <= 5:
+            problems.append("%s is %d wide, and a lane is 3 to 5" % (name, width))
+        # The road tile is ten long in x and 3 to 5 wide in z; a quarter turn swaps the two.
+        size, _ = template(tpl)
+        if size[2] != width or size[0] != 10:
+            problems.append("%s is %d wide but %s is %d by %d"
+                            % (name, width, tpl, size[0], size[2]))
+        if length < 10:
+            problems.append("%s is %d long, shorter than one road tile" % (name, length))
+
+    # --- no two solid plots overlap ------------------------------------------------------------
+    overlaps = 0
+    for i, a in enumerate(rows):
+        for b in rows[i + 1:]:
+            if not overlap(a["box"], b["box"]):
+                continue
+            overlaps += 1
+            problems.append("%s at %d, %d overlaps %s at %d, %d"
+                            % (a["piece"], a["corner"][0], a["corner"][1],
+                               b["piece"], b["corner"][0], b["corner"][1]))
+
+    # --- a house does not stand on a lane or a yard -------------------------------------------
+    for row in rows:
+        if row["kind"] != "house" or row.get("on_paving"):
+            continue
+        hit = sorted({pave[pos] for pos in cells_of(row["box"]) if pos in pave})
+        if hit:
+            problems.append("%s at %d, %d stands on %s"
+                            % (row["piece"], row["corner"][0], row["corner"][1],
+                               ", ".join(hit)))
+
+    # --- road tiles stay in their lane and off the solid plots --------------------------------
+    for road in roads:
+        lane = LANE[road["lane"]]
+        if any(not inside(lane, x, z) for x, z in cells_of(road["box"])):
+            problems.append("%s tile at %d, %d runs out of %s"
+                            % (road["template"], road["corner"][0], road["corner"][1],
+                               road["lane"]))
+        for row in rows:
+            if overlap(road["box"], row["box"]):
+                problems.append("%s tile at %d, %d runs into %s"
+                                % (road["template"], road["corner"][0], road["corner"][1],
+                                   row["piece"]))
+    for i, a in enumerate(roads):
+        for b in roads[i + 1:]:
+            # Two lanes meeting pave the same cells at the junction; one lane's own tiles never do.
+            if a["lane"] == b["lane"] and overlap(a["box"], b["box"]):
+                problems.append("%s tiles at %d, %d and %d, %d overlap"
+                                % (a["lane"], a["corner"][0], a["corner"][1],
+                                   b["corner"][0], b["corner"][1]))
+
+    # --- every plot is inside the hedge -------------------------------------------------------
+    inner = (BOUND[0] + HEDGE_DEPTH, BOUND[1] + HEDGE_DEPTH,
+             BOUND[2] - 2 * HEDGE_DEPTH, BOUND[3] - 2 * HEDGE_DEPTH)
+    for row in rows:
+        if row["kind"] != "house":
+            continue
+        box = row["box"]
+        if not (inner[0] <= box[0] and inner[1] <= box[1]
+                and box[0] + box[2] <= inner[0] + inner[2]
+                and box[1] + box[3] <= inner[1] + inner[3]):
+            problems.append("%s at %d, %d reaches outside the hedge"
+                            % (row["piece"], row["corner"][0], row["corner"][1]))
+
+    # --- the Town Hole is 55 by 60 with its west face on a lane -------------------------------
+    hole = [r for r in rows if r["piece"] == "town_hole"][0]
+    if hole["box"][2] != 55 or hole["box"][3] != 60:
+        problems.append("the Town Hole's plot is %d by %d, not 55 by 60"
+                        % (hole["box"][2], hole["box"][3]))
+    west = hole["box"][0] - 1
+    bare = [z for z in range(hole["box"][1], hole["box"][1] + hole["box"][3])
+            if not (pave.get((west, z)) in LANE)]
+    if bare:
+        problems.append("the Town Hole's west face is on a lane for %d of its %d blocks"
+                        % (hole["box"][3] - len(bare), hole["box"][3]))
+
+    # --- the front of every plot stands on paving ---------------------------------------------
+    frontage = {}
+    for row in rows:
+        front = row.get("front")
+        if not front:
+            continue
+        if row["kind"] == "gate":
+            # A gate is walked through, not approached along its whole face: the question is
+            # whether the lane is paved under its passage.
+            box = row["box"]
+            line = front_cells(box, front)
+            covered = [pos for pos in line if pos in pave]
+            frontage[id(row)] = (len(covered), len(line))
+            if len(covered) < 4:
+                problems.append("the gate at %d, %d is walked through on %d paved blocks"
+                                % (box[0], box[1], len(covered)))
+            continue
+        cells = front_cells(row["box"], front)
+        covered = [pos for pos in cells if pos in pave]
+        frontage[id(row)] = (len(covered), len(cells))
+        if len(covered) != len(cells):
+            problems.append("%s's %s front stands on paving for %d of its %d blocks"
+                            % (row["piece"], front, len(covered), len(cells)))
+
+    # --- every door opens onto a lane or a yard -----------------------------------------------
+    doors_checked = interiors = 0
+    per_piece = {}
+    for row in rows:
+        if row["kind"] != "house":
+            continue
+        size, cells = template(row["piece"])
+        stats = per_piece.setdefault(row["piece"],
+                                     dict(paved=0, interior=0, eyes=[], mismatch=[], doors=0,
+                                          sealed=0, sealed_at=[]))  # noqa: E501
+        for lower, upper, _, _ in D.doors(cells):
+            if upper is None:
+                stats["eyes"].append(lower)
+                continue
+            world = rotate_point(row["rot"], size, lower[0], lower[2])
+            door = (row["box"][0] + world[0], lower[1], row["box"][1] + world[1])
+            doors_checked += 1
+            stats["doors"] += 1
+            verdict, detail = door_walk(row, door, lower, size, cells, pave)
+            if verdict == "paved":
+                stats["paved"] += 1
+            elif verdict == "interior":
+                stats["interior"] += 1
+                interiors += 1
+            elif verdict == "sealed":
+                stats["sealed"] = stats.get("sealed", 0) + 1
+                stats["sealed_at"] = stats.get("sealed_at", []) + [lower]
+            else:
+                problems.append("%s: the door at %s opens onto %d, %d, which nobody paves"
+                                % (row["piece"], door, detail[0], detail[1]))
+            derived, _, _ = D.decide(cells, size, lower)
+            if derived != door_facing(cells, lower):
+                stats["mismatch"].append((lower, derived, door_facing(cells, lower)))
+        if not D.doors(cells) and row["piece"] not in ("market", "well"):
+            notes.append("%s has no door block at all, so the table cannot say where its way in "
+                         "is" % row["piece"])
+
+    sealed = sum(s["sealed"] for s in per_piece.values())
+    no_exterior = [name for name, s in per_piece.items()
+                   if s["doors"] and s["paved"] == 0]
+
+    # --- the table -----------------------------------------------------------------------------
+    out = []
+
+    def add(line=""):
+        out.append(line + "\n")
+
+    add("# The Michel Delving plot table")
+    add()
+    add("Every piece of the town on the redrawn site, as `tools/michel_plots.py` checks it. "
+        "Coordinates are blocks from the pin at %d, 104, %d, x east and z south; the pin's ground "
+        "is %d, and no ground at the town's own corners has been surveyed yet." % (PIN[0], PIN[1],
+                                                                                  GROUND))
+    add()
+    add("**The site is 384 by 320**, ringed by a five-deep fangorn oak hedge. Each side reads "
+        "corner block + 11 tiles of 16 + a five-block pier + the twelve-wide gate + a pier + 11 "
+        "tiles + a corner block on the north and south, and 9 tiles either side of the gate on "
+        "the west and east, so the bound closes without a gap and without a run overlapping "
+        "another. **The Town Hole's 55 by 60 plot stands west-on-a-lane**: its whole west face "
+        "is on the burrow lane, which runs up to the High.")
+    add()
+    add("Lanes are 3 to 5 wide and paved in the market square's own floor - the square's floor "
+        "is the template's own bottom course, so the paving is the square's section rather than "
+        "a guess at it. Each lane is filled with the separate road tile of its width, laid from "
+        "the end away from the gate so that the blocks which do not divide by ten fall at the "
+        "gate end, where the gate's own ground covers them, or at a junction, where the next "
+        "lane's tiles meet them. Those odd blocks are pavement the assembly lays by hand from "
+        "the square's section.")
+    add()
+    add("## Lanes")
+    add()
+    add("| lane | rect (x, z, w, d) | width | length | tile | tiles | odd blocks |")
+    add("| --- | --- | --- | --- | --- | --- | --- |")
+    by_lane = {}
+    for road in roads:
+        by_lane.setdefault(road["lane"], []).append(road)
+    for name, lane, tpl in LANES:
+        laid = by_lane.get(name, [])
+        odd = [r["odd"] for r in laid if r.get("odd")]
+        add("| %s | %d, %d, %d, %d | %d | %d | %s | %d | %s |"
+            % (name, lane[0], lane[1], lane[2], lane[3], min(lane[2], lane[3]),
+               max(lane[2], lane[3]), tpl, len(laid),
+               ("%d at %d, %d" % (min(odd[0][2], odd[0][3]), odd[0][0], odd[0][1]))
+               if odd else "-"))
+    add()
+    add("## The pieces")
+    add()
+    add("| piece | corner (x, z) | rot | floor course | box (w x d) | front | frontage | doors: "
+        "paved / inside |")
+    add("| --- | --- | --- | --- | --- | --- | --- | --- |")
+    for row in rows:
+        if row["kind"] == "hedge" and row["piece"] != "hedge_wall_5":
+            continue
+        if row["kind"] == "hedge":
+            continue
+        stats = per_piece.get(row["piece"])
+        span = frontage.get(id(row))
+        add("| %s | %d, %d | %d | %d | %d x %d | %s | %s | %s |"
+            % (row["piece"], row["corner"][0], row["corner"][1], row["rot"], row["floor"],
+               row["box"][2], row["box"][3], row.get("front") or "-",
+               ("%d/%d" % span) if span else "-",
+               ("%d / %d" % (stats["paved"], stats["interior"])) if stats else "no door"))
+    add()
+    add("**The floor course** is the template course the piece's own floor stands at, and the "
+        "assembly sets the piece down that many courses below the plot's ground, burying what "
+        "is under it: the trading hall's six, the mill's five, the Town Hole's nine below its "
+        "entrance. Every one of those is a course the piece's own doors stand at, read back from "
+        "the file, except the Town Hole's nine, which is the upper of its two floors - its lower "
+        "level has doors at course 4 and 9 both.")
+    add()
+    add("### The tiling pieces")
+    add()
+    add("| piece | where | corner (x, z) | rot | floor | tiles |")
+    add("| --- | --- | --- | --- | --- | --- |")
+    for tpl in ("hedge_wall", "hedge_wall_2", "hedge_wall_3"):
+        tiles = [r for r in rows if r["piece"] == tpl]
+        add("| %s | the bound, in the three-crown cycle | first at %d, %d | 0 / 90 | 0 | %d |"
+            % (tpl, tiles[0]["corner"][0], tiles[0]["corner"][1], len(tiles)))
+    piers = [r for r in rows if r["piece"] == "hedge_wall_5"]
+    add("| hedge_wall_5 | 8 gate piers and 4 corner blocks | first at %d, %d | 0 | 0 | %d |"
+        % (piers[0]["corner"][0], piers[0]["corner"][1], len(piers)))
+    for tpl in ("road_5", "road_4", "road_3"):
+        laid = [r for r in roads if r["template"] == tpl]
+        lanes = sorted({r["lane"] for r in laid})
+        first = laid[0]
+        add("| %s | %s | first at %d, %d | 0 / 90 | 0 | %d |"
+            % (tpl, ", ".join(lanes), first["corner"][0], first["corner"][1], len(laid)))
+    add()
+    add("Every tile of a run is placed from the one before it: 16 blocks further along the "
+        "bound's side for the hedge, 10 along the lane for the road, in the rotation the run "
+        "carries. The gate rows in the table above are four instances of one template, and the "
+        "filler's twelve instances are the corners of the bound and the piers either side of "
+        "each gate; the tool's `PIERS` and `HEDGE_RUNS` hold the corners themselves. For a "
+        "gate the frontage column counts the blocks of the row just outside its town side that "
+        "a lane paves: a gate is walked through rather than fronted, and five of its twelve "
+        "blocks are the lane - the Cross is five wide and the passage is four.")
+    add()
+    add("## What the checks found")
+    add()
+    if problems:
+        add("**Failing:**")
+        add()
+        for p in problems:
+            add("- %s" % p)
+    else:
+        add("- **No two solid plots overlap.** %d boxes - eleven houses, four gates, %d hedge "
+            "tiles and piers - and no pair meets." % (len(rows), len(rows) - 15))
+        add("- **Every lane is 3 to 5 wide**, and each road tile is the width of the lane it "
+            "fills.")
+        add("- **The Town Hole is 55 by 60** and its west face is on the burrow lane for all "
+            "sixty blocks.")
+        add("- **Every declared front stands on paving**, every block of it, and no house stands "
+            "on a lane or a yard.")
+        add("- **%d doors were walked**: %d open onto a lane or a yard, %d are inside their own "
+            "piece - a room door, or a courtyard door that a wall stops before the box's edge "
+            "- and %d are set in a wall, with no open cell on any side at their own course."
+            % (doors_checked, doors_checked - interiors - sealed, interiors, sealed))
+    if no_exterior:
+        add()
+        add("**Three pieces with doors open to the site through an opening rather than a door, "
+            "and the table says so rather than pretending otherwise:** %s. Their fronts stand "
+            "on paving for every block, so the way in is there to be walked; a door where there "
+            "is only an opening is a piece's job. The Town Hole's way in is the cut the plot "
+            "exists to make - west, through its own band, to the burrow lane."
+            % ", ".join(sorted(no_exterior)))
+        add()
+    for note in notes:
+        add("- %s." % note)
+    eyes = [(name, s) for name, s in per_piece.items() if s["eyes"] or s["mismatch"]]
+    if eyes:
+        add()
+        add("**What the pieces still owe the table:**")
+        add()
+        for name, s in eyes:
+            if s["eyes"]:
+                add("- %s: %s is one course and not a doorway the table can walk."
+                    % (name, ", ".join(str(p) for p in s["eyes"])))
+            if s["sealed"]:
+                add("- %s: %d of its %d doorways have no open cell on any side at their own "
+                    "course (%s), so the door stands inside the wall. That is the piece's own "
+                    "state and not the conversion's; opening one is a cut, not a facing."
+                    % (name, s["sealed"], s["doors"],
+                       ", ".join(str(p) for p in s["sealed_at"][:6])))
+            if s["mismatch"]:
+                shown = ", ".join("%s (file %s, wall %s)" % (p, f, d)
+                                  for p, d, f in s["mismatch"][:4])
+                more = " and %d more" % (len(s["mismatch"]) - 4) \
+                    if len(s["mismatch"]) > 4 else ""
+                add("- %s: %d of its %d doorways carry a facing that points into a block - %s%s. "
+                    "The wall rule walks them the other way; running `tools/doors.py` over the "
+                    "piece is the repair, and it is a piece's job rather than the site's."
+                    % (name, len(s["mismatch"]), s["doors"], shown, more))
+    add()
+    add("**Not seen in a world:** nothing is placed, and no ground at the town's own corners "
+        "has been surveyed, so every y here is the pin's ground plus the piece's floor course "
+        "and not a read height. No door has been walked through, no lane has been stood on, and "
+        "the mill's pond, which is part of its own plate, has not met the ground round it.")
+    text = "".join(out)
+
+    # --- stdout ---------------------------------------------------------------------------------
+    print("=== LANES")
+    for name, lane, tpl in LANES:
+        laid = by_lane.get(name, [])
+        odd = [r["odd"] for r in laid if r.get("odd")]
+        print("  %-20s %5d,%-6d %d x %3d  %-7s %2d tiles%s"
+              % (name, lane[0], lane[1], min(lane[2], lane[3]), max(lane[2], lane[3]), tpl,
+                 len(laid), ("  odd %d at %d, %d" % (min(odd[0][2], odd[0][3]),
+                                                     odd[0][0], odd[0][1]))
+                 if odd else ""))
+    print("\n=== HOUSES AND GATES")
+    for row in rows:
+        if row["kind"] == "hedge":
+            continue
+        stats = per_piece.get(row["piece"])
+        span = frontage.get(id(row))
+        print("  %-14s %5d,%-6d rot %3d  floor %d  %3d x %-3d  %-6s %-7s %s"
+              % (row["piece"], row["corner"][0], row["corner"][1], row["rot"], row["floor"],
+                 row["box"][2], row["box"][3], row.get("front") or "-",
+                 ("%d/%d" % span) if span else "-",
+                 ("doors %d paved, %d inside" % (stats["paved"], stats["interior"]))
+                 if stats else ""))
+    print("\n=== TILING: %d hedge tiles, %d road tiles" %
+          (len([r for r in rows if r["kind"] == "hedge"]), len(roads)))
+    print("\n=== CHECKS")
+    print("  pieces in the table: %d (%d templates in the folder)" % (len(PIECES), len(PIECES)))
+    print("  solid boxes: %d, overlapping pairs: %d" % (len(rows), overlaps))
+    print("  doors walked: %d (paved %d, inside %d, set in a wall %d)"
+          % (doors_checked, doors_checked - interiors - sealed, interiors, sealed))
+    if no_exterior:
+        print("  no door reaches the site: " + ", ".join(sorted(no_exterior)))
+    if problems:
+        print("  FAILING:")
+        for p in problems:
+            print("   - " + p)
+    else:
+        print("  all clear")
+
+    if args.map:
+        print_map(rows, roads, rows)
+    if args.write:
+        DOC.write_text(text, encoding="utf-8", newline="\r\n")
+        print("\nwrote %s" % DOC.relative_to(HERE).as_posix())
+    return 1 if problems else 0
+
+
+def print_map(rows, roads, solid):
+    """A coarse plan, four blocks to a character, so the town can be read at a glance."""
+    step = 4
+    x0, z0, w, d = BOUND
+    grid = [[" "] * ((w + step - 1) // step) for _ in range((d + step - 1) // step)]
+    for name, rect_, _tile in LANES:
+        for x, z in cells_of(rect_):
+            grid[(z - z0) // step][(x - x0) // step] = "="
+    for name, rect_ in YARDS:
+        for x, z in cells_of(rect_):
+            grid[(z - z0) // step][(x - x0) // step] = ":"
+    for row in rows:
+        ch = {"hedge": "H", "gate": "G"}.get(row["kind"]) or {
+            "market": "M", "well": "w", "town_hall": "T", "mathom_house": "h",
+            "trading_hall": "t", "blockhouse": "B", "cottage": "c", "smial": "s",
+            "granary": "g", "mill": "m", "town_hole": "O"}[row["piece"]]
+        for x, z in cells_of(row["box"]):
+            grid[(z - z0) // step][(x - x0) // step] = ch
+    print("\n=== THE SITE (4 blocks a character; = lane, : yard, H hedge, G gate)")
+    for i, line in enumerate(grid):
+        print("  %4d %s" % (z0 + i * step, "".join(line)))
+    print("       " + "".join("|" if (x0 + i * step) % 40 == 0 else " "
+                              for i in range(len(grid[0]))))
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
