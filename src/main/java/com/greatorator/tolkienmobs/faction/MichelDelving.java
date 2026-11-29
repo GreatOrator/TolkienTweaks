@@ -6,19 +6,24 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,36 +37,50 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.zip.CRC32;
 
 import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
 
 /**
- * Michel Delving, raised on the ground the drawing actually puts under it.
+ * Michel Delving, raised by a hand and then settled into the ground it stands on.
  * <p>
- * The town is not a cut: it is nineteen templates placed at chosen corners, turned where the site wants them turned -
- * four gates, two hedge runs and every house - and each at its own surveyed height. So the plan is a file rather than a
- * folder of cut pieces: {@code data/tolkienmobs/structure/micheldelving/micheldelving.plots}, written by {@code
- * tools/michel_plots.py --write-plan}, one line a piece with its corner from the pin, its {@code dy} from the pin's own
- * block and its quarter turns. The dy is the survey's own work: {@code tools/michel_survey.py} reads the ground under
- * every plot out of the drawing ({@code ArdaMap.sample}, one block to the sample) and the plot table sets the block a
- * piece stands on into the ground's own top course, so the town's floors stand level with its lanes instead of on one
- * column's height.
+ * The town is not a cut: it is twenty templates placed at chosen corners, turned where the site wants them turned, each
+ * at its own surveyed height. So the plan is a file rather than a folder of cut pieces: {@code
+ * data/tolkienmobs/structure/micheldelving/micheldelving.plots}, written by {@code tools/michel_plots.py
+ * --write-plan}, one line a piece with its corner from the pin, its {@code dy} from the pin's own block and its quarter
+ * turns. The dy is the survey's own work: {@code tools/michel_survey.py} reads the ground under every plot out of the
+ * drawing ({@code ArdaMap.sample}, one block to the sample) and the plot table sets the block a piece stands on into
+ * the ground's own top course, so the town's floors stand level with its lanes.
  * <p>
- * This is the first stage of the assembly and it lays the town and nothing else: the lanes and the square, the houses,
- * the gates and the hedge, each piece with its chunks made first and one piece a tick at the same budget a raise gets.
- * It writes the note that says the plan has been laid, so a second start does not lay it again, and it leaves the
- * country where the country is. What it does not yet do is the ground: the clear that takes the country out of the
- * footprint, the drape that settles the ring to the town's outline, the mill's basin and the Town Hole's flank. A
- * template carries only its own blocks, so where the drawing stands over a piece's floor the piece is interred until
- * that pass exists; that is the next stage, and it is written down in {@code docs/next-up.md}.
+ * <strong>It is command-only.</strong> Nothing is raised because a world started or a player walked near: a town half
+ * buried in the country it was dropped on is worse than no town, and the note only says it stands once the ground has
+ * been settled too. {@code /micheldelving raise} is the whole of it, and {@code /micheldelving plan} reads the plan
+ * without laying a block. {@code /micheldelving drape} settles the ground round a town that already stands.
  * <p>
- * Nothing has to be asked for: a world holds the town as soon as a player walks within {@link #REACH} of the site, and
- * {@code /micheldelving raise} asks for it at any time. {@code /micheldelving plan} says what the plan holds without
- * laying a block of it. The pin is {@link Pins}'s own {@code micheldelving} entry, so a world that moves the town moves
- * every piece with it.
+ * The pass is {@link Bucklebury}'s four things in the same order, with a fifth for the earthworks this site needs:
+ * <ul>
+ * <li>the ground, asked for a chunk at a time over the site and the ring the drape works in;</li>
+ * <li>the pieces, at their plan corners, their own turns and their surveyed heights, a piece a tick;</li>
+ * <li>the country cleared off every column a piece stands in, above the piece's own top - a hill standing through a
+ * roof comes off, and the mill's pond opens because its water is its column's top and the ground over it is not. The
+ * pieces carry no air, so the clear does not sweep their hollows: what is under a floor is the ground the floor stands
+ * on, and what is inside a courtyard has no piece block and is left as the country made it;</li>
+ * <li>the ring outside the site eased back to the ground at the site's own edge, cut down where it stands over it and
+ * built up where it stands under it, water and trees left alone;</li>
+ * <li>the mill's basin, whose water is its own lowest course and whose ground is four courses over it, and the Town
+ * Hole's flank, whose hill ends in a wall up to 33 blocks high at the box's own edge - its rim is cut to a graded foot
+ * from the ground at the box's line to the hill's own height eight columns in, the west face kept because that is the
+ * lane's cut.</li>
+ * </ul>
+ * The note at {@code cuts/micheldelving/_stands.txt} is written when the last of those is done, so a world that holds
+ * it holds the whole town and not a half-buried one. What is not here is the pieces' own repair - the Town Hole's nine
+ * doorways that face a wall, the blockhouse's missing door - and the ground under a piece the drawing stands far over:
+ * the clear takes the country off the top, it does not lift the piece.
  */
 @EventBusSubscriber(modid = MODID)
 public final class MichelDelving {
@@ -75,28 +94,27 @@ public final class MichelDelving {
     private static final String TEMPLATES = NAME + "/";
     /** How much wall clock the pass may take from a tick, in milliseconds: the town's own budget. */
     private static final double BUDGET_MS = 5.0D;
-    /**
-     * How near a player has to be to the site for the town to be raised, in blocks.
-     * <p>
-     * Measured from the footprint rather than from the pin, as the village's and the town's are: the bound is 384 by
-     * 320, and a player standing at one wall is not far from the other.
-     */
-    private static final int REACH = 224;
-    /** How long after a start the pass waits before it will touch anything: a start is busy enough as it is. */
-    private static final int GRACE_TICKS = 200;
-    /** The note beside the cut: what plan, at what pin, in what version, so a world knows the town is up. */
+    /** How far outside the site the drape settles the ring, in blocks. */
+    private static final int DRAPE_REACH = 12;
+    /** How far in from the Town Hole's box its flank is cut to the ground, in columns. */
+    private static final int FLANK_BAND = 8;
+    /** How many columns of the site or the ring one unit of work takes. */
+    private static final int COLUMNS_PER_UNIT = 1000;
+    /** The note beside the cut: what plan, at what pin, in what version, so a world knows the town is done. */
     private static final String MARKER = "_stands.txt";
     /**
      * The version of this pass, as a number a hand bumps when it changes.
      * <p>
-     * The note's fingerprint answers for the plan; this answers for the code that lays it, so a fix to the pass reaches
-     * a world that already holds the town. One is the first: nothing has been raised under these rules yet.
+     * The note's fingerprint answers for the plan; this answers for the code that settles the ground round it. Two is
+     * the first that clears and drapes: a note written by one meant the pieces only, and there are none.
      */
-    private static final int PLAN_VERSION = 1;
+    private static final int PLAN_VERSION = 2;
+    /** What a column with no piece in it reads as. */
+    private static final int NONE = Integer.MIN_VALUE;
 
     /** The plan, read once from the jar: it does not change in a session. */
     private static Plan plan;
-    /** The town being raised, or null when there is one standing or nothing to raise. */
+    /** The town being raised, or null when there is nothing in hand. */
     @Nullable
     private static Standing standing;
 
@@ -114,12 +132,16 @@ public final class MichelDelving {
     record Plan(int siteX, int siteZ, int wide, int deep, List<Piece> pieces, String fingerprint) {
     }
 
+    /** One block of a template, at its own cell. */
+    private record Cell(String name, int x, int y, int z) {
+    }
+
     /**
      * Reads the plan, once.
      * <p>
-     * The first line is the site's own box from the pin, so the reach reads the footprint and not a constant; every
-     * other line is a piece. Comments and blank lines are the file's own, which is what makes it a plan a person can
-     * read rather than a table only the tool can.
+     * The first line is the site's own box from the pin, so the ground the pass works is the plan's and not a
+     * constant; every other line is a piece. Comments and blank lines are the file's own, which is what makes it a
+     * plan a person can read rather than a table only the tool can.
      */
     private static Plan plan() throws IOException {
         if (plan != null) return plan;
@@ -194,7 +216,136 @@ public final class MichelDelving {
         template.placeInWorld(level, at, at, settings, level.getRandom(), 2 | 16);
     }
 
-    /** Whether this world has laid the town: the note names this pin, this plan and this pass. */
+    /** Every block of a piece's file, palette and cell, as the file wrote them. */
+    private static List<Cell> cells(CompoundTag raw) {
+        List<Cell> out = new ArrayList<>();
+        ListTag palettes = raw.getList("palettes").orElseGet(ListTag::new);
+        if (palettes.size() > 0) {
+            for (int i = 0; i < palettes.size(); i++) {
+                CompoundTag palette = palettes.getCompoundOrEmpty(i);
+                out.addAll(cells(palette.getList("palette").orElseGet(ListTag::new),
+                        palette.getList("blocks").orElseGet(ListTag::new)));
+            }
+        } else {
+            out.addAll(cells(raw.getList("palette").orElseGet(ListTag::new),
+                    raw.getList("blocks").orElseGet(ListTag::new)));
+        }
+        return out;
+    }
+
+    private static List<Cell> cells(ListTag palette, ListTag blocks) {
+        String[] names = new String[palette.size()];
+        for (int i = 0; i < palette.size(); i++) {
+            names[i] = palette.getCompoundOrEmpty(i).getStringOr("Name", "");
+        }
+        List<Cell> out = new ArrayList<>(blocks.size());
+        for (int i = 0; i < blocks.size(); i++) {
+            CompoundTag block = blocks.getCompoundOrEmpty(i);
+            int state = block.getIntOr("state", 0);
+            if (state < 0 || state >= names.length) continue;
+            String name = names[state];
+            if (name.endsWith(":air") || name.endsWith("cave_air") || name.endsWith("void_air")) continue;
+            ListTag pos = block.getList("pos").orElseGet(ListTag::new);
+            if (pos.size() < 3) continue;
+            out.add(new Cell(name, pos.getIntOr(0, 0), pos.getIntOr(1, 0), pos.getIntOr(2, 0)));
+        }
+        return out;
+    }
+
+    /** One file of the town as the NBT it was written as, read once a session. */
+    private static final Map<String, CompoundTag> RAW = new HashMap<>();
+
+    private static CompoundTag raw(ServerLevel level, String piece) throws IOException {
+        CompoundTag cached = RAW.get(piece);
+        if (cached != null) return cached;
+        CompoundTag read = CutCommands.raw(level, NAME, piece);
+        RAW.put(piece, read);
+        return read;
+    }
+
+    /** A template's own size, read from its file. */
+    private static Vec3i size(CompoundTag raw) {
+        ListTag size = raw.getList("size").orElseGet(ListTag::new);
+        return new Vec3i(Math.max(1, size.getIntOr(0, 0)), Math.max(1, size.getIntOr(1, 0)),
+                Math.max(1, size.getIntOr(2, 0)));
+    }
+
+    /**
+     * The town's own shape over the site: the top of every column it fills, and which cells it fills.
+     * <p>
+     * Built from the plan and the files rather than from the world, so it says what the town <em>is</em> wherever it
+     * has been laid. The turning is the plan's own: a cell at (x, z) lands as vanilla's rotation puts it, which is the
+     * rule the laying reads too. A column's bottom is set to its top on purpose: the pieces carry no air, so the
+     * country under a floor is the ground the floor stands on and is not the clear's to take.
+     */
+    private static CutCommands.Shape shape(ServerLevel level, Plan read, int lowY) throws IOException {
+        int wide = read.wide();
+        int deep = read.deep();
+        int tall = 1;
+        for (Piece piece : read.pieces()) {
+            tall = Math.max(tall, piece.dy() + size(raw(level, piece.name())).getY() - lowY);
+        }
+        int[] top = new int[wide * deep];
+        int[] bottom = new int[wide * deep];
+        int[] foot = new int[wide * deep];
+        Arrays.fill(top, NONE);
+        Arrays.fill(foot, NONE);
+        long[] solid = new long[(wide * deep * tall + 63) >> 6];
+        for (Piece piece : read.pieces()) {
+            CompoundTag file = raw(level, piece.name());
+            Vec3i size = size(file);
+            int sx = size.getX();
+            int sz = size.getZ();
+            for (Cell cell : cells(file)) {
+                int rx = cell.x();
+                int rz = cell.z();
+                switch (piece.turn()) {
+                    case CLOCKWISE_90 -> {
+                        rx = sz - 1 - cell.z();
+                        rz = cell.x();
+                    }
+                    case CLOCKWISE_180 -> {
+                        rx = sx - 1 - cell.x();
+                        rz = sz - 1 - cell.z();
+                    }
+                    case COUNTERCLOCKWISE_90 -> {
+                        rx = cell.z();
+                        rz = sx - 1 - cell.x();
+                    }
+                    default -> {
+                    }
+                }
+                int x = piece.dx() + rx - read.siteX();
+                int z = piece.dz() + rz - read.siteZ();
+                int y = piece.dy() + cell.y() - lowY;
+                if (x < 0 || x >= wide || z < 0 || z >= deep || y < 0 || y >= tall) continue;
+                int column = z * wide + x;
+                if (y > top[column]) top[column] = y;
+                if (!tree(cell.name()) && y > foot[column]) foot[column] = y;
+                int at = column * tall + y;
+                solid[at >> 6] |= 1L << (at & 63);
+            }
+        }
+        for (int i = 0; i < top.length; i++) {
+            bottom[i] = top[i];
+        }
+        return new CutCommands.Shape(wide, deep, tall, 0, top, bottom, foot, solid);
+    }
+
+    /** Whether a name is wood rather than ground: the same reading the cut's clear and the drape use. */
+    private static boolean tree(String name) {
+        return name.endsWith("_leaves") || name.contains("leaves_") || name.endsWith("_log")
+                || name.contains("log_") || name.contains("_wood") || name.contains("wood_")
+                || name.contains("_stem") || name.contains("_hyphae");
+    }
+
+    private static boolean tree(BlockState state) {
+        if (state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS)) return true;
+        return tree(net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .getKey(state.getBlock()).toString());
+    }
+
+    /** Whether this world has settled the town: the note names this pin, this plan and this pass. */
     public static boolean complete(ServerLevel level) {
         BlockPos pin = Pins.at(level, NAME);
         if (pin == null) return false;
@@ -222,61 +373,54 @@ public final class MichelDelving {
         }
     }
 
-    /**
-     * Begins raising the town if this world does not already hold it.
-     *
-     * @return the town being raised, or null when it already stands or there is nothing to raise
-     */
-    @Nullable
-    private static Standing autospawn(MinecraftServer server) {
-        if (standing != null) return standing;
-        ServerLevel level = server.getLevel(TolkienDimensions.ARDA);
-        if (level == null) return null;
-        BlockPos pin = Pins.at(level, NAME);
-        if (pin == null) {
-            LOGGER.warn("Michel Delving: no pin, so there is no ground to lay the town on");
-            return null;
-        }
-        Plan read;
-        try {
-            read = plan();
-        } catch (IOException unreadable) {
-            LOGGER.warn("Michel Delving: {} - nothing is laid", unreadable.getMessage());
-            return null;
-        }
-        if (complete(level, pin, read)) return null;
-        standing = new Standing(read, pin, server.getTickCount());
-        LOGGER.info("Michel Delving: {} pieces on the surveyed ground are to be laid at {}, when somebody is within"
-                + " {} blocks", read.pieces().size(), pin.toShortString(), REACH);
-        return standing;
-    }
-
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal(NAME)
                 .requires(source -> Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source))
                 .then(Commands.literal("raise").executes(MichelDelving::raiseNow))
+                .then(Commands.literal("drape").executes(MichelDelving::drapeNow))
                 .then(Commands.literal("plan").executes(MichelDelving::planNow)));
     }
 
-    /** Lays the town now, wherever the players are, at the same budget a tick. */
+    /** Lays the town and settles its ground now, wherever the players are, at the same budget a tick. */
     private static int raiseNow(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        Standing work = autospawn(source.getServer());
+        Standing work = begin(source.getServer(), false);
         if (work == null) {
             source.sendFailure(Component.literal("Michel Delving already stands here, or its plan could not be"
                     + " read."));
             return 0;
         }
-        work.found = true;
         int pieces = work.plan.pieces().size();
         source.sendSuccess(() -> Component.literal("Raising Michel Delving: " + pieces + " pieces on the surveyed"
-                + " ground, at most " + BUDGET_MS + " ms a tick. The country is not cleared and the ground is not"
-                + " dressed yet."), true);
+                + " ground, then the country off them, the ring dressed and the mill's and the Town Hole's ground"
+                + " settled - at most " + BUDGET_MS + " ms a tick."), true);
         return pieces;
     }
 
-    /** Says what the plan holds without laying a block of it. */
+    /** Settles the ground round a town that already stands, and lays nothing of the town. */
+    private static int drapeNow(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        Standing work = standing;
+        if (work != null && work.stage > 0) {
+            source.sendFailure(Component.literal("Michel Delving is already being worked - wait for it to finish."));
+            return 0;
+        }
+        if (!complete(source.getLevel())) {
+            source.sendFailure(Component.literal("Michel Delving is not standing here: /micheldelving raise first."));
+            return 0;
+        }
+        Standing dressed = begin(source.getServer(), true);
+        if (dressed == null) {
+            source.sendFailure(Component.literal("The plan could not be read, so there is nothing to drape."));
+            return 0;
+        }
+        source.sendSuccess(() -> Component.literal("Dressing Michel Delving again: the ring, the mill's basin and"
+                + " the Town Hole's flank, no block of the town laid."), true);
+        return 1;
+    }
+
+    /** Says what the plan holds, and whether the note says it stands, without laying a block. */
     private static int planNow(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
         try {
@@ -285,7 +429,8 @@ public final class MichelDelving {
             String where = pin == null ? "no pin" : pin.toShortString();
             source.sendSuccess(() -> Component.literal("Michel Delving: " + read.pieces().size() + " pieces over "
                     + read.wide() + " by " + read.deep() + " from " + where + ", plan " + read.fingerprint()
-                    + ", pass " + PLAN_VERSION + (complete(source.getLevel()) ? " - standing" : " - not laid")), false);
+                    + ", pass " + PLAN_VERSION + (complete(source.getLevel()) ? " - standing" : " - not raised")),
+                    false);
             return read.pieces().size();
         } catch (IOException unreadable) {
             source.sendFailure(Component.literal("The plan could not be read: " + unreadable.getMessage()));
@@ -293,10 +438,34 @@ public final class MichelDelving {
         }
     }
 
-    @SubscribeEvent
-    public static void onServerStarted(ServerStartedEvent event) {
-        standing = null;
-        autospawn(event.getServer());
+    /**
+     * Begins the pass if there is one to begin.
+     *
+     * @param groundOnly true for the ground stages alone, over a town the note says already stands
+     * @return the pass in hand, or null when there is nothing to do
+     */
+    @Nullable
+    private static Standing begin(MinecraftServer server, boolean groundOnly) {
+        if (standing != null) return standing;
+        ServerLevel level = server.getLevel(TolkienDimensions.ARDA);
+        if (level == null) return null;
+        BlockPos pin = Pins.at(level, NAME);
+        if (pin == null) {
+            LOGGER.warn("Michel Delving: no pin, so there is no ground to raise the town on");
+            return null;
+        }
+        Plan read;
+        try {
+            read = plan();
+        } catch (IOException unreadable) {
+            LOGGER.warn("Michel Delving: {} - nothing is raised", unreadable.getMessage());
+            return null;
+        }
+        if (!groundOnly && complete(level, pin, read)) return null;
+        standing = new Standing(read, pin, groundOnly);
+        LOGGER.info("Michel Delving: {} pieces on the surveyed ground are to be {} at {}", read.pieces().size(),
+                groundOnly ? "settled" : "laid, cleared and dressed", pin.toShortString());
+        return standing;
     }
 
     @SubscribeEvent
@@ -305,12 +474,6 @@ public final class MichelDelving {
         if (work == null) return;
         ServerLevel level = event.getServer().getLevel(TolkienDimensions.ARDA);
         if (level == null) return;
-        if (work.began < 0) {
-            // A hand's ask is taken at once; the world's own waits for the start to settle and for somebody to be near.
-            if (!work.found && event.getServer().getTickCount() < work.grace) return;
-            if (!work.found && !watched(level, work)) return;
-            work.began = event.getServer().getTickCount();
-        }
         long started = System.nanoTime();
         try {
             boolean done = false;
@@ -319,36 +482,72 @@ public final class MichelDelving {
                 if (elapsedMs(started) >= BUDGET_MS) break;
             }
             work.ticks++;
-            if (done) {
-                standing = null;
-                note(level, work.pin, work.plan);
-                LOGGER.info("Michel Delving: the town stands at {} - {} pieces in {} ticks ({} s), nothing cleared"
-                                + " and nothing dressed yet", work.pin.toShortString(),
-                        work.plan.pieces().size(), work.ticks,
-                        String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D));
-            }
+            if (!done) return;
+            standing = null;
+            note(level, work.pin, work.plan);
+            LOGGER.info("Michel Delving: the town stands at {} - {} pieces laid, {} columns cleared, {} blocks of"
+                            + " ground moved in the ring, {} in the mill's basin and {} on the Town Hole's flank, in"
+                            + " {} ticks ({} s)", work.pin.toShortString(), work.plan.pieces().size(),
+                    work.cleared, work.draped, work.basin, work.flank, work.ticks,
+                    String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D));
         } catch (IOException unreadable) {
-            LOGGER.warn("Michel Delving: the town could not be laid: {}", unreadable.getMessage());
+            LOGGER.warn("Michel Delving: the town could not be raised: {}", unreadable.getMessage());
             standing = null;
         }
     }
 
-    /** Whether anybody is near enough, measured from the footprint rather than from the pin. */
-    private static boolean watched(ServerLevel level, Standing work) {
-        for (ServerPlayer player : level.players()) {
-            BlockPos at = player.blockPosition();
-            int dx = Math.max(0, Math.max(work.lowX - at.getX(), at.getX() - work.highX));
-            int dz = Math.max(0, Math.max(work.lowZ - at.getZ(), at.getZ() - work.highZ));
-            if (Math.hypot(dx, dz) <= REACH) return true;
+    /** The ground a column stands on, read down through whatever grows on it, or {@link #NONE}. */
+    private static int footing(ServerLevel level, int x, int z) {
+        int top = Math.max(level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z),
+                level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z)) - 1;
+        if (top <= level.getMinY()) return NONE;
+        int floor = Math.max(level.getMinY(), top - 64);
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        BlockState state = level.getBlockState(at.set(x, top, z));
+        while (top > floor && (tree(state) || (!state.isSolid() && state.getFluidState().isEmpty()))) {
+            state = level.getBlockState(at.set(x, --top, z));
         }
-        return false;
+        return top;
     }
 
-    private static double elapsedMs(long startNanos) {
-        return (System.nanoTime() - startNanos) / 1_000_000.0D;
+    /** How far a column stands outside a box: nought inside it and on its line. */
+    private static int outside(int xi, int zi, int wide, int deep) {
+        return Math.max(0, Math.max(Math.max(-xi, xi - wide + 1), Math.max(-zi, zi - deep + 1)));
     }
 
-    /** The town in the middle of being raised: its plan, its pin, the site's box, and how far through it is. */
+    /** A smooth step from nought to one, so a graded bank does not start or end in a crease. */
+    private static double ease(double share) {
+        return share * share * (3.0D - 2.0D * share);
+    }
+
+    /**
+     * Settles one column to a line: the ground cut down to it where it stands over, and built up to it where it
+     * stands under, with the top course grass when it is filled.
+     *
+     * @return how many blocks were moved
+     */
+    private static int settle(ServerLevel level, int x, int z, int ground, int line) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        int moved = 0;
+        if (ground > line) {
+            for (int y = ground; y > line; y--) {
+                BlockState state = level.getBlockState(at.set(x, y, z));
+                if (state.isAir() || !state.getFluidState().isEmpty()) continue;
+                level.setBlock(at, Blocks.AIR.defaultBlockState(), 2);
+                moved++;
+            }
+        } else if (ground < line) {
+            for (int y = ground + 1; y < line; y++) {
+                level.setBlock(at.set(x, y, z), Blocks.DIRT.defaultBlockState(), 2);
+                moved++;
+            }
+            level.setBlock(at.set(x, line, z), Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+            moved++;
+        }
+        return moved;
+    }
+
+    /** The town being raised: its plan, its pin, the site's box and shape, and how far through the pass it is. */
     private static final class Standing {
         private final Plan plan;
         private final BlockPos pin;
@@ -356,30 +555,279 @@ public final class MichelDelving {
         private final int lowZ;
         private final int highX;
         private final int highZ;
-        /** The tick the world's own ask may begin on, so a start is not spent laying a town. */
-        private final int grace;
-        private int piece;
+        /** The lowest course of any piece, as an offset from the pin and as the block it lands on. */
+        private final int lowDy;
+        private final int lowY;
+        private final BlockPos planted;
+        private CutCommands.Box box;
+        /** How many columns of the site have been cleared, of the ring draped, and how many blocks moved. */
+        private int cleared;
+        private int draped;
+        private int basin;
+        private int flank;
         private int ticks;
-        /** The tick the pass began on, -1 until it does. */
-        private int began = -1;
-        /** Whether a hand asked for it, rather than a player being near. */
-        private boolean found;
+        /** 0 ground, 1 laying, 2 clearing, 3 draping, 4 the earthworks. */
+        private int stage;
+        private int piece;
+        private int column;
+        private int grid;
+        private CutCommands.Shape shape;
+        private int chunk;
+        private boolean worked;
+        private int flankRow;
 
-        private Standing(Plan plan, BlockPos pin, int tick) {
+        private Standing(Plan plan, BlockPos pin, boolean groundOnly) {
             this.plan = plan;
             this.pin = pin;
             this.lowX = pin.getX() + plan.siteX();
             this.lowZ = pin.getZ() + plan.siteZ();
             this.highX = this.lowX + plan.wide() - 1;
             this.highZ = this.lowZ + plan.deep() - 1;
-            this.grace = tick + GRACE_TICKS;
+            this.lowDy = plan.pieces().stream().mapToInt(Piece::dy).min().orElse(0);
+            this.lowY = pin.getY() + this.lowDy;
+            this.planted = new BlockPos(this.lowX, this.lowY, this.lowZ);
+            this.stage = groundOnly ? 3 : 0;
         }
 
-        /** One piece; true when the whole town is up. */
+        /** One unit of the pass; true when the town and its ground are done. */
         private boolean step(ServerLevel level) throws IOException {
-            lay(level, this.plan.pieces().get(this.piece), this.pin);
-            return ++this.piece >= this.plan.pieces().size();
+            if (this.stage == 0) return awaitGround(level);
+            if (this.stage == 1) return layPiece(level);
+            if (this.stage == 2) return clearBand(level);
+            if (this.stage == 3) return drapeBand(level);
+            if (this.stage == 4) return earthworks(level);
+            return true;
         }
+
+        /**
+         * Asks vanilla for the ground over the site and the ring, a chunk a tick.
+         * <p>
+         * A ticket is what generates a chunk on the game's own threads; the level's own {@code getChunk} is what
+         * finishes it, its sections and its light. Asked for as one region that finishing is a single drain of
+         * tens of seconds, so it is paid a chunk's worth a tick here instead.
+         *
+         * @return false, always: the wait is the stage
+         */
+        private boolean awaitGround(ServerLevel level) {
+            int wide = ((this.highX + DRAPE_REACH) >> 4) - ((this.lowX - DRAPE_REACH) >> 4) + 1;
+            int deep = ((this.highZ + DRAPE_REACH) >> 4) - ((this.lowZ - DRAPE_REACH) >> 4) + 1;
+            if (this.chunk < wide * deep) {
+                int at = this.chunk++;
+                int cx = ((this.lowX - DRAPE_REACH) >> 4) + at / deep;
+                int cz = ((this.lowZ - DRAPE_REACH) >> 4) + at % deep;
+                level.getChunkSource().updateChunkForced(new ChunkPos(cx, cz), true);
+                level.getChunk(cx, cz);
+                return false;
+            }
+            this.stage = 1;
+            return false;
+        }
+
+        private boolean layPiece(ServerLevel level) throws IOException {
+            lay(level, this.plan.pieces().get(this.piece), this.pin);
+            if (++this.piece < this.plan.pieces().size()) return false;
+            this.stage = 2;
+            return false;
+        }
+
+        private boolean clearBand(ServerLevel level) throws IOException {
+            if (this.shape == null) this.shape = shape(level, this.plan, this.lowDy);
+            int total = this.plan.wide() * this.plan.deep();
+            int upto = Math.min(total, this.column + COLUMNS_PER_UNIT);
+            CutCommands.Cleared done = CutCommands.clearColumns(level, this.planted, box(), this.shape,
+                    this.column, upto);
+            this.cleared += done.columns();
+            this.column = upto;
+            if (this.column < total) return false;
+            this.stage = 3;
+            this.grid = 0;
+            return false;
+        }
+
+        private CutCommands.Box box() {
+            if (this.box != null) return this.box;
+            this.box = new CutCommands.Box(this.lowX, this.lowY, this.lowZ, this.highX,
+                    this.lowY + this.shape.tall() - 1, this.highZ);
+            return this.box;
+        }
+
+        /**
+         * Settles the ring outside the site to the ground at the site's own edge, over {@link #DRAPE_REACH}.
+         * <p>
+         * The same pass Bucklebury's ring gets: a column's line is the edge's ground at the box's line and the
+         * country's own at the ring's outer edge, so the join at the site is the town's height and the join at the
+         * ring is the country's. Water and trees are left alone - filling beside a river closes its mouth, and a tree
+         * is not ground - and the line is read with {@link #footing}, so a hedge's leaves are not mistaken for it.
+         */
+        private boolean drapeBand(ServerLevel level) {
+            int wide = this.plan.wide();
+            int deep = this.plan.deep();
+            int outerWide = wide + 2 * DRAPE_REACH;
+            int outerDeep = deep + 2 * DRAPE_REACH;
+            int total = outerWide * outerDeep;
+            int upto = Math.min(total, this.grid + COLUMNS_PER_UNIT);
+            for (int index = this.grid; index < upto; index++) {
+                int gx = index % outerWide;
+                int gz = index / outerWide;
+                int x = this.lowX - DRAPE_REACH + gx;
+                int z = this.lowZ - DRAPE_REACH + gz;
+                int xi = x - this.lowX;
+                int zi = z - this.lowZ;
+                int out = outside(xi, zi, wide, deep);
+                if (out <= 0 || out > DRAPE_REACH) continue;
+                int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
+                if (top <= level.getMinY()) continue;
+                BlockState skin = level.getBlockState(new BlockPos(x, top, z));
+                if (!skin.getFluidState().isEmpty() || tree(skin)) continue;
+                int country = footing(level, x, z);
+                int edge = footing(level, this.lowX + Math.max(0, Math.min(wide - 1, xi)),
+                        this.lowZ + Math.max(0, Math.min(deep - 1, zi)));
+                if (country == NONE || edge == NONE) continue;
+                this.draped += settle(level, x, z, country,
+                        (int) Math.round(edge + (country - edge) * ease(out / (double) DRAPE_REACH)));
+            }
+            this.grid = upto;
+            if (this.grid < total) return false;
+            this.stage = 4;
+            return false;
+        }
+
+        /**
+         * The two earthworks the survey left: the mill's basin and the Town Hole's flank, each run once.
+         * <p>
+         * The mill's water is its own lowest course and the clear opens it as it opens any column whose top is under
+         * the country's ground; the basin pass takes anything still standing over the water, so the cut cannot be
+         * left half made by a rim that took the country off to the wrong line. The Town Hole's hill ends at its box's
+         * edge in a wall up to 33 blocks high, so its rim is cut to a graded foot - the ground at the box's line,
+         * rising to the hill's own height {@link #FLANK_BAND} columns in. The west face is kept: that is the lane's
+         * own cut. The rim is cut two rows of its box at a time, the way the clear is banded.
+         */
+        private boolean earthworks(ServerLevel level) throws IOException {
+            if (!this.worked) {
+                this.worked = true;
+                this.basin = basin(level, this.plan, this.pin);
+            }
+            int rows = flankRows(level, this.plan);
+            int upto = Math.min(rows, this.flankRow + 2);
+            this.flank += flank(level, this.plan, this.pin, this.shape, this.lowX, this.lowZ, this.lowY,
+                    this.flankRow, upto);
+            this.flankRow = upto;
+            if (this.flankRow < rows) return false;
+            this.stage = 5;
+            return true;
+        }
+    }
+
+    /**
+     * Opens the mill's pond to the sky: anything over its water that is not water is taken off.
+     *
+     * @return how many blocks were moved
+     */
+    private static int basin(ServerLevel level, Plan read, BlockPos pin) throws IOException {
+        Piece mill = read.pieces().stream().filter(piece -> piece.name().equals("mill")).findFirst().orElse(null);
+        if (mill == null) return 0;
+        CompoundTag file = raw(level, mill.name());
+        List<Cell> cells = cells(file);
+        int surface = Integer.MAX_VALUE;
+        for (Cell cell : cells) {
+            if (cell.name().endsWith("water")) surface = Math.min(surface, cell.y());
+        }
+        if (surface == Integer.MAX_VALUE) return 0;
+        Vec3i size = size(file);
+        int waterY = pin.getY() + mill.dy() + surface;
+        int moved = 0;
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (Cell cell : cells) {
+            if (!cell.name().endsWith("water") || cell.y() != surface) continue;
+            int rx = cell.x();
+            int rz = cell.z();
+            switch (mill.turn()) {
+                case CLOCKWISE_90 -> {
+                    rx = size.getZ() - 1 - cell.z();
+                    rz = cell.x();
+                }
+                case CLOCKWISE_180 -> {
+                    rx = size.getX() - 1 - cell.x();
+                    rz = size.getZ() - 1 - cell.z();
+                }
+                case COUNTERCLOCKWISE_90 -> {
+                    rx = cell.z();
+                    rz = size.getX() - 1 - cell.x();
+                }
+                default -> {
+                }
+            }
+            int x = pin.getX() + mill.dx() + rx;
+            int z = pin.getZ() + mill.dz() + rz;
+            int ground = footing(level, x, z);
+            if (ground == NONE) continue;
+            for (int y = ground; y > waterY; y--) {
+                BlockState state = level.getBlockState(at.set(x, y, z));
+                if (state.isAir() || !state.getFluidState().isEmpty()) continue;
+                level.setBlock(at, Blocks.AIR.defaultBlockState(), 2);
+                moved++;
+            }
+        }
+        return moved;
+    }
+
+    /**
+     * Cuts the Town Hole's rim to a graded foot: the ground at the box's line and the hill's own height
+     * {@link #FLANK_BAND} columns in, eased between. The west face is left as it was cut, because that is the lane.
+     *
+     * @return how many blocks were moved
+     */
+    /** How many rows across the Town Hole's box the flank is cut in, or nought when there is no hole. */
+    private static int flankRows(ServerLevel level, Plan read) throws IOException {
+        Piece hole = read.pieces().stream().filter(piece -> piece.name().equals("town_hole")).findFirst()
+                .orElse(null);
+        if (hole == null) return 0;
+        Vec3i size = size(raw(level, hole.name()));
+        boolean turned = hole.turn() == Rotation.CLOCKWISE_90 || hole.turn() == Rotation.COUNTERCLOCKWISE_90;
+        return turned ? size.getZ() : size.getX();
+    }
+
+    private static int flank(ServerLevel level, Plan read, BlockPos pin, CutCommands.Shape shape,
+                             int lowX, int lowZ, int lowY, int fromDx, int toDx) throws IOException {
+        Piece hole = read.pieces().stream().filter(piece -> piece.name().equals("town_hole")).findFirst()
+                .orElse(null);
+        if (hole == null) return 0;
+        Vec3i size = size(raw(level, hole.name()));
+        boolean turned = hole.turn() == Rotation.CLOCKWISE_90 || hole.turn() == Rotation.COUNTERCLOCKWISE_90;
+        int wide = turned ? size.getZ() : size.getX();
+        int deep = turned ? size.getX() : size.getZ();
+        int lowHX = pin.getX() + hole.dx();
+        int lowHZ = pin.getZ() + hole.dz();
+        int moved = 0;
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int dx = Math.max(0, fromDx); dx < Math.min(wide, toDx); dx++) {
+            for (int dz = 0; dz < deep; dz++) {
+                if (dx == 0) continue;
+                int inset = Math.min(Math.min(dx, wide - 1 - dx), Math.min(dz, deep - 1 - dz));
+                if (inset >= FLANK_BAND) continue;
+                int x = lowHX + dx;
+                int z = lowHZ + dz;
+                int column = (z - lowZ) * read.wide() + (x - lowX);
+                if (column < 0 || column >= shape.top().length) continue;
+                int top = shape.top()[column];
+                if (top == NONE) continue;
+                int ceiling = lowY + top;
+                int ground = footing(level, x, z);
+                if (ground == NONE || ground >= ceiling) continue;
+                int line = ground + 1 + (int) Math.round((ceiling - ground - 1) * ease(inset / (double) FLANK_BAND));
+                for (int y = ceiling; y > line; y--) {
+                    BlockState state = level.getBlockState(at.set(x, y, z));
+                    if (state.isAir()) continue;
+                    level.setBlock(at, Blocks.AIR.defaultBlockState(), 2);
+                    moved++;
+                }
+            }
+        }
+        return moved;
+    }
+
+    private static double elapsedMs(long startNanos) {
+        return (System.nanoTime() - startNanos) / 1_000_000.0D;
     }
 
     /** Where this world's note about the town lives: beside its cuts, in the save's own folder. */
@@ -387,7 +835,7 @@ public final class MichelDelving {
         return CutCommands.folder(level).resolve(NAME).resolve(MARKER);
     }
 
-    /** Writes the note that says what the town was laid on, so the next start does not lay it again. */
+    /** Writes the note that says the town and its ground are done, so the next hand knows it stands. */
     private static void note(ServerLevel level, BlockPos pin, Plan read) {
         try {
             Path marker = marker(level);
