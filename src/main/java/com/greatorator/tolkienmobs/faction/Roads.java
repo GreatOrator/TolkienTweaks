@@ -94,7 +94,7 @@ public final class Roads {
      * <p>
      * <b>A road is added back one line at a time, in the order the owner walks them.</b> One {@link Named} entry is a
      * road whose two ends are known, and {@link RoadPlan} works out everything else - the way it takes, the bends, where
-     * it crosses water and how wide the span is - from the drawing. There is no switch in front of the table any more:
+     * it crosses water and how wide the span is - from the drawing. There is no switch in front of the table anymore:
      * it was {@code NETWORK_OPEN}, off from 24 November while Rivendell was re-scouted, and a switch is one more thing
      * to remember before a road added here lays anything. An empty table plans nothing; the first entry plans that road
      * and no other, which is what step by step means.
@@ -110,7 +110,7 @@ public final class Roads {
             // on from there to the bridge - because the arm after it begins on the block it ends on (28 November
             // 2026). It read the other way round for a day, from 597, -2787 to the village: the arm after it then
             // began on 868, -2518 as well, and a fresh world read the pair as two roads out of one block. That arm
-            // does not leave this block any more (see below), so the reason for the reversal went with it.
+            // does not leave this block anymore (see below), so the reason for the reversal went with it.
 
             /* Hobbiton -> Bucklebury */
             new Named("tolkienmobs:roads/planned_597_-2787_864_-2509", Kind.WILD, false, at(597, -2787),
@@ -363,7 +363,7 @@ public final class Roads {
     /**
      * How deep a road may be cut into the ground it crosses, by route; the caller's band where it says nothing.
      * <p>
-     * A road is laid within a few blocks of the ground under it, which is what keeps a track a track: a hollow is a dip
+     * A road is laid within a few blocks of the ground under it, which is what keeps a track: a hollow is a dip
      * it walks down into, a rise is a rise it climbs over. That rule is wrong on a face too steep to walk, where the
      * only road there is a shelf cut across the fall. The ground the line crosses there is tens of blocks over it at one
      * mark and under it at the next, and a band of four cannot hold a grade between them - so the pass lifts the line
@@ -399,7 +399,7 @@ public final class Roads {
     /**
      * A stretch of water a road has to be told about, and how it crosses it.
      * <p>
-     * The banks are two points on one axis, exactly as a bridge's are, because water does not always run the way the
+     * The banks are two points on one axis, exactly as a bridges are, because water does not always run the way the
      * road does: a pair that differs in x is a stretch lying along x with the road crossing it, and a pair that differs
      * in z is the same a quarter turn round. What the two banks share is the line the crossing runs on.
      * <p>
@@ -741,7 +741,7 @@ public final class Roads {
      * A city is laid a band at a time and its ground is dressed after the last of them, so a road that meets it early
      * grades country that is about to change under it: measured in Road Test 7, the road out of the valley began from
      * the ground it crosses while the city was still going up, and the strip from the first bridge to the road's own
-     * end was taken out with the ground the dressing settled afterwards - a gap no second laying filled, because the
+     * end was taken out with the ground the dressing settled afterward - a gap no second laying filled, because the
      * road believed it was down. So a road of a build's own waits for that build, the way a town's hall does
      * ({@link TownHalls#waits}), and begins from the same ground the moment the build is finished.
      * <p>
@@ -792,7 +792,7 @@ public final class Roads {
     /**
      * The route of the build standing on this ground, or null when nobody has walked one for it.
      * <p>
-     * Matched on the middle of the footprint rather than on its corner, because a route records the build as it was
+     * Matched in the middle of the footprint rather than on its corner, because a route records the build as it was
      * scouted and the footprint the dressing reads comes from the cut: a block of disagreement between them is a
      * piece that was re-cut, not a different city.
      */
