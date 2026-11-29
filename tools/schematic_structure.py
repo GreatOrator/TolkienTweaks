@@ -310,6 +310,34 @@ REPLACE = {"minecraft:fire": FIRE,
            "minecraft:piston_head": ("minecraft:oak_planks", ())}
 
 
+def lost_stairs(blocks):
+    """Say so when a piece came in with every stair turned the same way.
+
+    A stair's orientation is in the .schematic's Data nibble, and some of these files carry 0 there
+    for almost every stair - the Town Hall's 699 of 796, the Grainmill's 176 of 199. The converter is
+    right to write what it is given, and `state()` maps meta 0 to `facing=east`, so nothing here is
+    broken; what comes out, though, is a roof that steps east whichever way its slopes run, and a
+    roof like that reads as a staircase on three sides out of four. The turn cannot be recovered
+    here - it is the piece's shape that says it, and only an eye can overrule a shape that says
+    nothing - so the least this can do is refuse to let it pass quietly.
+    """
+    stairs = [(name, dict(props).get("facing")) for name, props in blocks.values()
+              if name.endswith("_stairs")]
+    if len(stairs) < 20:
+        return None
+    counts = {}
+    for _, facing in stairs:
+        counts[facing] = counts.get(facing, 0) + 1
+    facing, most = max(counts.items(), key=lambda kv: kv[1])
+    if most < 0.85 * len(stairs):
+        return None
+    return ("%d of %d stairs came in facing %s (%d different facings in the piece): the source "
+            "lost the stair halves, so this roof will step one way on every slope. Rebuilding the "
+            "roof is the only certain repair; the shape can only say which way a stair is set, "
+            "not which way its plane was drawn."
+            % (most, len(stairs), facing, len(counts)))
+
+
 def read_schematic(path):
     raw = path.read_bytes()
     if raw[:2] == b"\x1f\x8b":
@@ -443,6 +471,9 @@ def main(argv):
     print("%s: size %s, %d blocks, palette %d, DataVersion %s"
           % (out.name, tuple(root["size"]), len(root["blocks"]), len(root["palette"]),
              root["DataVersion"]))
+    warning = lost_stairs(blocks)
+    if warning:
+        print("\n  ! " + warning)
 
 
 def node_name(block_id, meta):
