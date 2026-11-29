@@ -122,10 +122,8 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_1477_-3271_1480_-3223", Kind.WILD, false, at(1477, -3271),
                     at(1480, -3223), null)
 
-            /* Bucklebury -> Bree is out on the owner's word of 29 November 2026. The leg that stood here ran from
-               1743, -3159 to 1942, -2897, which heads out of Bucklebury to the north-east and never reaches Bree, and
-               Bree has moved onto the drawing's own block at 2030, -3601 in the same change. He walks the new legs
-               in a world that holds the moved town rather than rerouting this one. */
+            /* Bucklebury -> Bree */
+
             );
     /**
      * Every road the world knows about, which is nothing until one is named.
