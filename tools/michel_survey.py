@@ -20,9 +20,11 @@ the column.
 A plot's ground is the middle of the ground along the row it opens onto - its frontage, the row a
 lane paves - because that is the row its floor meets. A piece with no front in the table (the market
 and the well, which stand in paved yards) takes the middle of its own box, and a gate, which is walked
-through rather than fronted, takes the middle of its passage. The piece is then set down its floor
-course below that ground, so its floor course stands at the ground: ``y = ground - floor``. That is
-the table's own convention, with 103 replaced by a read height.
+through rather than fronted, takes the middle of its passage. The piece is then set down so the block
+it stands on - the one under its doors, one course under the floor course the table records - lands
+in the ground's own top course: ``y = ground - stand``, where a piece with no door to read from
+stands on its own bottom course. That is the table's own convention, with 103 replaced by a read
+height and the door course read as the course it is.
 
 The survey is the drawing alone: no chunk of this site has been generated, so there is no warp, no
 surface rule and no feature in what is read here. What it cannot say is what the ground looks like
@@ -199,7 +201,7 @@ def solid_plots(ground):
         out.append(dict(piece=row["piece"], kind="house", corner=list(row["corner"]),
                         rot=row["rot"], floor=row["floor"], front=row["front"],
                         box=list(box), size=list(size), box_ground=box_read,
-                        frontage=front_read, ground=datum, y=datum - row["floor"],
+                        frontage=front_read, ground=datum, y=datum - P.stands_on(row),
                         push=datum - GROUND, corners=corners(ground, box),
                         doors=doors_of(ground, row, box, size, cells, datum)))
     for row in P.GATES:
@@ -209,7 +211,7 @@ def solid_plots(ground):
         out.append(dict(piece="hedge_gate", kind="gate", corner=list(row["corner"]),
                         rot=row["rot"], floor=0, front=row["front"], box=list(box),
                         size=list(size), box_ground=box_read, frontage=None,
-                        ground=box_read["middle"], y=box_read["middle"],
+                        ground=box_read["middle"], y=box_read["middle"] - P.stands_on(row),
                         push=box_read["middle"] - GROUND, corners=corners(ground, box),
                         doors=[]))
     phase = 0
@@ -224,7 +226,7 @@ def solid_plots(ground):
             out.append(dict(piece=tpl, kind="hedge", corner=list(at), rot=rot, floor=0,
                             front=None, box=list(box), size=list(size),
                             box_ground=box_read, frontage=None,
-                            ground=box_read["middle"], y=box_read["middle"],
+                            ground=box_read["middle"], y=box_read["middle"] - P.stands_on(row),
                             push=box_read["middle"] - GROUND, corners=corners(ground, box),
                             doors=[]))
         phase += count
@@ -235,7 +237,7 @@ def solid_plots(ground):
         out.append(dict(piece="hedge_wall_5", kind="hedge", corner=list(corner), rot=0,
                         floor=0, front=None, box=list(box), size=list(size),
                         box_ground=box_read, frontage=None, ground=box_read["middle"],
-                        y=box_read["middle"], push=box_read["middle"] - GROUND,
+                        y=box_read["middle"] - P.stands_on(row), push=box_read["middle"] - GROUND,
                         corners=corners(ground, box), doors=[]))
     return out
 
@@ -250,7 +252,8 @@ def road_plots(ground):
         out.append(dict(piece=tile["template"], kind="road", lane=tile["lane"],
                         corner=list(tile["corner"]), rot=tile["rot"], floor=0, front=None,
                         box=list(box), size=list(size), box_ground=box_read,
-                        frontage=None, ground=box_read["middle"], y=box_read["middle"],
+                        frontage=None, ground=box_read["middle"],
+                        y=box_read["middle"] - P.stands_on(tile),
                         push=box_read["middle"] - GROUND, corners=corners(ground, box),
                         doors=[], odd=tile.get("odd")))
     return out
@@ -402,10 +405,10 @@ def main(argv):
 
     # --- the ground and the floor course --------------------------------------------------------
     for row in surveyed + planned:
-        if row["y"] != row["ground"] - row["floor"]:
-            problems.append("%s at %d, %d: y %d is not ground %d less floor %d"
+        if row["y"] != row["ground"] - P.stands_on(row):
+            problems.append("%s at %d, %d: y %d is not ground %d less stand %d"
                             % (row["piece"], row["corner"][0], row["corner"][1], row["y"],
-                               row["ground"], row["floor"]))
+                               row["ground"], P.stands_on(row)))
         low, high = row["box_ground"]["low"], row["box_ground"]["high"]
         if not low - 2 <= row["ground"] <= high + 2:
             problems.append("%s at %d, %d: ground %d is outside its box's %d..%d"
@@ -516,10 +519,12 @@ def main(argv):
     add()
     add("The plot table's y was the pin's ground, 103, less the piece's floor course. It is now the "
         "middle of the ground along the row the piece opens onto - its frontage, the row a lane "
-        "paves - less the same course: the piece's floor course lands on the ground it meets, and "
-        "the table reads the height it is set at instead of the height of one column. A piece with "
-        "no front in the table (the market and the well, in paved yards) takes the middle of its "
-        "own box, and a gate, which is walked through, the middle of its passage.")
+        "paves - less the course of the block the piece stands on: that block is set into the "
+        "ground's own top course, which stands the floor's surface level with the lane. The table's "
+        "floor course is the course its doors stand at, one above that block, so y is the ground "
+        "less the door course plus one. A piece with no front in the table (the market and the "
+        "well, in paved yards) takes the middle of its own box, and a gate, which is walked "
+        "through, the middle of its passage.")
     add()
     add("| piece | corner (x, z) | rot | floor | corners nw/ne/se/sw | box ground | frontage | "
         "ground | y | vs 103 |")
@@ -583,7 +588,7 @@ def main(argv):
     add()
     add("| | blocks |")
     add("| --- | --- |")
-    add("| the mill's y (floor course 5) | %d |" % pond["y"])
+    add("| the mill's y (standing block course 4, doors 5) | %d |" % pond["y"])
     add("| the pond's surface, template course %d | %d |" % (pond["surface_course"],
                                                               pond["water"]))
     add("| ground over the pond | %d..%d, middle %d |" % (pond["pond_ground"]["low"],
@@ -597,16 +602,16 @@ def main(argv):
     add()
     add("**The pond does not meet the ground, and the piece says so itself.** Its water is the "
         "mill's lowest course, the yard round it is grass and dirt on courses 0 to 4, and the "
-        "table sets the mill's floor course 5 at the plot's ground: the whole plate - %d columns, "
-        "the pond included - is under the site by up to five courses. Cutting the basin to the "
-        "water is a %d-block hole over the pond's %d columns; cutting the plate as well is a "
-        "five-block cut at its deepest over the whole 29 by 28. The other reading is the piece's "
-        "own ground: set course 0 on the "
-        "site (y %d) and the yard and pond are on the ground, the mill's floor stands five over "
-        "it, and its doors at course 5 are five steps up. That is a question for the mill's own "
-        "piece, not the site; the survey's part is that the pond cannot be laid at y %d without a "
-        "cut." % (pond["plate_columns"], pond["cut"], pond["pond_columns"],
-                  pond["y"] + pond["floor"], pond["water"]))
+        "table sets the mill so the block under its floor (course 4) is the ground's own top "
+        "course: the whole plate - %d columns, the pond included - is under the site by up to four "
+        "courses. Cutting the basin to the water is a %d-block hole over the pond's %d columns; "
+        "cutting the plate as well is a four-block cut at its deepest over the whole 29 by 28. "
+        "The other reading is the piece's own ground: set course 0 on the site (y %d) and the "
+        "yard and pond are on the ground, the mill's floor stands four over it, and its doors at "
+        "course 5 are four steps up. That is a question for the mill's own piece, not the site; "
+        "the survey's part is that the pond cannot be laid at y %d without a cut."
+        % (pond["plate_columns"], pond["cut"], pond["pond_columns"],
+           pond["pond_ground"]["middle"], pond["water"]))
     add()
     add("The %d water cells standing above the pond - template courses 1 to %d, at local x %s - "
         "are the mill's own race, not the drawing: the drawn waterline under the pond is %d."
@@ -617,7 +622,7 @@ def main(argv):
     add()
     add("| | blocks |")
     add("| --- | --- |")
-    add("| the Town Hole's y (floor course 9) | %d |" % bank["y"])
+    add("| the Town Hole's y (standing block course 8, doors 9) | %d |" % bank["y"])
     add("| its hill's crown, at %d, %d | %d |" % (bank["crown_at"][0], bank["crown_at"][1],
                                                   bank["crown"]))
     add("| its west face's top | %d..%d, against the lane's middle %d |"
@@ -684,7 +689,7 @@ def main(argv):
     print("  note: the drawing reads the site as %s, not the Shire; the Shire's cells begin %d "
           "blocks south" % (", ".join(sorted(site_countries)),
                              -512 - (PIN[1] + P.BOUND[1] + P.BOUND[3])))
-    print("\n=== HOUSES AND GATES (ground -> y = ground - floor; vs the pin's %d)" % GROUND)
+    print("\n=== HOUSES AND GATES (ground -> y = ground - stand; vs the pin's %d)" % GROUND)
     for row in plots:
         front = row["frontage"]
         print("  %-13s %5d,%-6d rot %3d floor %d  corners %s  box %3d..%3d  front %-9s "

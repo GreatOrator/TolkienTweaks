@@ -18,10 +18,18 @@ placed box. A template cell (x, z) lands at:
 
 which is vanilla's Rotation order, so a facing turns north -> east -> south -> west.
 
+The **floor course** a piece is given is the course its doors stand at - the level a hobbit walks
+in at - so the block the piece stands on is one course under it. **y is that block**: a piece is
+set down so the block under its doors lands in the ground's own top course, which puts its floor's
+surface level with the lane's paving and its doors at the height a hobbit steps through them. A
+piece with no door to read from (the market and the well, which are their own paving, and the road
+and hedge tiles) stands on its own bottom course.
+
 Run it with no arguments to print the table and check it; ``--write`` also rewrites
-``docs/michel-delving-plots.md`` and ``--map`` prints a coarse plan. Sizes, doors and door
-facings are read from the templates themselves, so a reconverted piece cannot leave the table
-lying about its footprint, and a door that no longer opens where the table says fails the check.
+``docs/michel-delving-plots.md``, ``--write-plan`` writes the plan the `MichelDelving` assembly
+lays, and ``--map`` prints a coarse plan. Sizes, doors and door facings are read from the templates
+themselves, so a reconverted piece cannot leave the table lying about its footprint, and a door
+that no longer opens where the table says fails the check.
 """
 import argparse
 import json
@@ -36,9 +44,11 @@ import doors as D  # noqa: E402
 FOLDER = HERE / "src/main/resources/data/tolkienmobs/structure/micheldelving"
 DOC = HERE / "docs/michel-delving-plots.md"
 SURVEY = HERE / "tools/michel_grounds.json"
+PLAN = FOLDER / "micheldelving.plots"
 
 PIN = (-40, -2740)                  # Pins.SOURCE micheldelving; its own column stands at 103
 GROUND = 103                        # the pin's column, and the fallback before the site is surveyed
+PIN_Y = GROUND + 1                  # the pin itself stands on its column, one over it
 
 # The bound: 384 by 320, which is 24 and 20 hedge tiles, and each side reads
 # corner(5) + 11 tiles(176) + pier(5) + gate(12) + pier(5) + 11 tiles(176) + corner(5),
@@ -63,14 +73,16 @@ YARDS = [
     ("the well yard", (24, -24, 17, 22)),
 ]
 
-# The house plots. ``floor`` is the template course the piece's own floor stands at, so the
-# assembly sets the piece down floor-course-minus-ground and everything under that floor is
-# buried. It is checked against the doors the file actually carries.
+# The house plots. ``floor`` is the template course the piece's doors stand at, so the block the
+# piece stands on is one under it: the assembly sets that block into the ground's own top course,
+# burying everything under it. It is checked against the doors the file actually carries.
 HOUSES = [
     dict(piece="market", corner=(-24, -18), rot=0, floor=0, front=None, on_paving=True,
          why="the square is the crossroads, and the pin stands in it"),
     dict(piece="well", corner=(27, -20), rot=0, floor=0, front=None, on_paving=True,
          why="the well yard, a widening east of the square"),
+    dict(piece="auction_house", corner=(-85, 3), rot=0, floor=0, front="north",
+         why="on the High west of the square, its portico to the lane; it carries no door block"),
     dict(piece="town_hall", corner=(-67, -57), rot=0, floor=1, front="east",
          why="its courtyard is the east third of the box, so the close is its front"),
     dict(piece="mathom_house", corner=(8, -57), rot=0, floor=1, front="north",
@@ -125,9 +137,10 @@ ROADS = [
     ("road_4", "the burrow lane", "z", 90, "low"),
 ]
 
-PIECES = ["blockhouse", "cottage", "granary", "hedge_gate", "hedge_wall", "hedge_wall_2",
-          "hedge_wall_3", "hedge_wall_5", "market", "mathom_house", "mill", "road_3",
-          "road_4", "road_5", "smial", "town_hall", "town_hole", "trading_hall", "well"]
+PIECES = ["auction_house", "blockhouse", "cottage", "granary", "hedge_gate", "hedge_wall",
+          "hedge_wall_2", "hedge_wall_3", "hedge_wall_5", "market", "mathom_house", "mill",
+          "road_3", "road_4", "road_5", "smial", "town_hall", "town_hole", "trading_hall",
+          "well"]
 
 DIRS = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
 LANE = dict((name, rect) for name, rect, _ in LANES)
@@ -294,6 +307,24 @@ def door_bottoms(cells):
     return sorted({lower[1] for lower, upper, _, _ in D.doors(cells) if upper is not None})
 
 
+def stands_on(row):
+    """The template course of the block a piece stands on.
+
+    The floor course the table records is the course the piece's doors stand at - the air a hobbit
+    walks through, with the floor block under it - so the block the piece stands on is one course
+    lower. A piece with no doorway to read from (the market and the well, which are their own
+    paving, and the road and hedge tiles) has its own bottom course as the block it stands on.
+    """
+    floor = row.get("floor", 0)
+    piece = row.get("piece")
+    if piece:
+        _, cells = template(piece)
+        bottoms = door_bottoms(cells)
+        if bottoms and floor in bottoms:
+            return floor - 1
+    return floor
+
+
 def door_facing(cells, door):
     """The facing the file carries, which is what the game will read."""
     state = cells.get(door)
@@ -362,6 +393,8 @@ def main(argv):
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write", action="store_true",
                         help="rewrite %s" % DOC.relative_to(HERE).as_posix())
+    parser.add_argument("--write-plan", action="store_true",
+                        help="write %s" % PLAN.relative_to(HERE).as_posix())
     parser.add_argument("--map", action="store_true", help="print a coarse plan")
     args = parser.parse_args(argv[1:])
 
@@ -372,8 +405,8 @@ def main(argv):
     roads = road_rows()
 
     # The ground each plot stands on, read off the drawing by tools/michel_survey.py. A y is the
-    # course the piece's own floor stands at: the piece is set down its floor course below the
-    # ground it meets, so its floor lands on that ground and its doors step out onto it.
+    # block the piece stands on - one under the course its doors stand at - set down below the
+    # ground it meets, so that block lands in the ground's own top course.
     survey = load_survey()
     unsurveyed = []
     for row in rows + roads:
@@ -384,7 +417,7 @@ def main(argv):
             ground = GROUND
         row.setdefault("floor", 0)
         row["ground"] = ground
-        row["y"] = ground - row["floor"]
+        row["y"] = ground - stands_on(row)
 
     # --- every piece is a file, and there are nineteen of them ---------------------------------
     missing = [p for p in PIECES if not (FOLDER / (p + ".nbt")).exists()]
@@ -409,6 +442,19 @@ def main(argv):
             problems.append("%s: the table says floor %d, its doors are at %s"
                             % (row["piece"], row["floor"],
                                ", ".join(str(b) for b in bottoms)))
+
+    # --- the block under a doorway is the floor the piece stands on ----------------------------
+    sills = {}
+    for name, (_, cells, _) in floors.items():
+        pairs = [lower for lower, upper, _, _ in D.doors(cells) if upper is not None]
+        if not pairs:
+            continue
+        solid = sum(1 for lower in pairs if (lower[0], lower[1] - 1, lower[2]) in cells)
+        sills[name] = (solid, len(pairs))
+        if solid == 0:
+            notes.append("%s's doors stand on the site's own ground - not one has a block under "
+                         "its sill in the piece - so the course they stand at is the course the "
+                         "piece is laid into and its floor is the site's, not the file's" % name)
 
     # --- every plot has a surveyed ground, and its y is that ground less its floor ------------
     if survey is not None and unsurveyed:
@@ -572,10 +618,16 @@ def main(argv):
     add()
     add("Every piece of the town on the redrawn site, as `tools/michel_plots.py` checks it. "
         "Coordinates are blocks from the pin at %d, 104, %d, x east and z south. Each piece's **y** "
-        "is the ground `tools/michel_survey.py` read under its plot, less the course its own floor "
-        "stands at: the piece is set down that far, so its floor stands on the ground it meets. "
-        "The pin's own column is %d, and the survey says how far the town's ground is from it."
-        % (PIN[0], PIN[1], GROUND))
+        "is the ground `tools/michel_survey.py` read under its plot, less the course of the block it "
+        "stands on: the piece is set down so that block lands in the ground's own top course, which "
+        "stands its floor's surface level with the lane's paving. The table's **floor course** is "
+        "the course its doors stand at, one above that block. The pin's own column is %d, and the "
+        "survey says how far the town's ground is from it." % (PIN[0], PIN[1], GROUND))
+    add()
+    add("**The assembly's plan** is `micheldelving.plots` beside the templates, written by "
+        "`--write-plan`: one line a piece, with its corner from the pin, its dy from the pin's own "
+        "block and its quarter turns, in the order the pass lays them - the lanes, the square and "
+        "the well, the houses, the gates and the bound.")
     add()
     add("**The site is 384 by 320**, ringed by a five-deep fangorn oak hedge. Each side reads "
         "corner block + 11 tiles of 16 + a five-block pier + the twelve-wide gate + a pier + 11 "
@@ -632,15 +684,26 @@ def main(argv):
                ("%d/%d" % span) if span else "-",
                ("%d / %d" % (stats["paved"], stats["interior"])) if stats else "no door"))
     add()
-    add("**The floor course** is the template course the piece's own floor stands at, and the "
-        "assembly sets the piece down that many courses below the plot's ground, burying what "
-        "is under it: the trading hall's six, the mill's five, the Town Hole's nine below its "
-        "entrance. Every one of those is a course the piece's own doors stand at, read back from "
-        "the file, except the Town Hole's nine, which is the upper of its two floors - its lower "
-        "level has doors at course 4 and 9 both. So **y is the corner the piece is set at**, and "
-        "**ground is the survey's middle of the row it opens onto** - its frontage, the row a "
-        "lane paves; the market and the well, which open onto paved yards, take the middle of "
-        "their own box, and a gate, walked through, the middle of its passage.")
+    add("**The floor course** is the template course the piece's doors stand at - the air a "
+        "hobbit walks through, with the floor block under it - and it is read back from the file: "
+        "the trading hall's six, the mill's five, the Town Hole's nine, the granary's three, and "
+        "one for the town hall, the Mathom House and the smial. The Town Hole has two levels and "
+        "two courses, 4 and 9, and the table takes the upper. **The block the piece stands on is "
+        "one course under that**, and that is the block y measures to: the piece is set down so it "
+        "lands in the ground's own top course, which stands its floor's surface level with the "
+        "lane's paving and its doors at hobbit height. So **y is the corner the piece is set at**, "
+        "and **ground is the survey's middle of the row it opens onto** - its frontage, the row a "
+        "lane paves; the market and the well, which are their own paving, take the middle of their "
+        "own box, and a gate, walked through, the middle of its passage.")
+    add()
+    if sills:
+        stood = sum(1 for solid, total in sills.values() if solid == total)
+        add("**%d of the %d pieces with doors stand on a floor of their own**: every doorway has "
+            "a block under its sill in the file. %s"
+            % (stood, len(sills),
+               " ".join("%s reads %d of %d." % (name, solid, total)
+                        for name, (solid, total) in sills.items() if solid != total)
+               or "Every one of them reads all of its doors."))
     add()
     add("### The tiling pieces")
     add()
@@ -685,8 +748,11 @@ def main(argv):
         for p in problems:
             add("- %s" % p)
     else:
-        add("- **No two solid plots overlap.** %d boxes - eleven houses, four gates, %d hedge "
-            "tiles and piers - and no pair meets." % (len(rows), len(rows) - 15))
+        houses = len([r for r in rows if r["kind"] == "house"])
+        gates = len([r for r in rows if r["kind"] == "gate"])
+        add("- **No two solid plots overlap.** %d boxes - %d houses, %d gates, %d hedge tiles and "
+            "piers - and no pair meets."
+            % (len(rows), houses, gates, len(rows) - houses - gates))
         add("- **Every lane is 3 to 5 wide**, and each road tile is the width of the lane it "
             "fills.")
         add("- **The Town Hole is 55 by 60** and its west face is on the burrow lane for all "
@@ -793,7 +859,35 @@ def main(argv):
     if args.write:
         DOC.write_text(text, encoding="utf-8", newline="\r\n")
         print("\nwrote %s" % DOC.relative_to(HERE).as_posix())
+    if args.write_plan:
+        PLAN.write_text(plan_text(rows, roads), encoding="utf-8", newline="\n")
+        print("wrote %s" % PLAN.relative_to(HERE).as_posix())
     return 1 if problems else 0
+
+
+def plan_text(rows, roads):
+    """The plan the assembly lays: every piece, its corner from the pin, its stand and its turn.
+
+    The lanes come first, then the square and the well, then the houses, then the gates, then the
+    bound, so a pass that is stopped part-way has the ways in before the things they lead to. dy is
+    blocks from the pin's own block, so a world that pins the town on its own ground moves every
+    piece with it.
+    """
+    out = ["# Michel Delving, as the assembly lays it on the surveyed ground.",
+           "# One line a piece: name, then dx dy dz from the pin's own block at %d, %d, %d, then"
+           % (PIN[0], PIN_Y, PIN[1]),
+           "# quarter turns clockwise seen from above. y is the surveyed ground less the course of",
+           "# the block the piece stands on, one under the course its doors stand at.",
+           "# Written by tools/michel_plots.py --write-plan; do not edit it by hand.",
+           "site %d %d %d %d" % BOUND]
+    ordered = list(roads) + [r for r in rows if r["kind"] == "house"] \
+        + [r for r in rows if r["kind"] == "gate"] \
+        + [r for r in rows if r["kind"] == "hedge"]
+    for row in ordered:
+        out.append("%s %d %d %d %d" % (row.get("piece") or row["template"],
+                                       row["corner"][0] - PIN[0], row["y"] - PIN_Y,
+                                       row["corner"][1] - PIN[1], row["rot"]))
+    return "\n".join(out) + "\n"
 
 
 def print_map(rows, roads, solid):

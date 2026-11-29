@@ -1,6 +1,8 @@
 # The Michel Delving plot table
 
-Every piece of the town on the redrawn site, as `tools/michel_plots.py` checks it. Coordinates are blocks from the pin at -40, 104, -2740, x east and z south. Each piece's **y** is the ground `tools/michel_survey.py` read under its plot, less the course its own floor stands at: the piece is set down that far, so its floor stands on the ground it meets. The pin's own column is 103, and the survey says how far the town's ground is from it.
+Every piece of the town on the redrawn site, as `tools/michel_plots.py` checks it. Coordinates are blocks from the pin at -40, 104, -2740, x east and z south. Each piece's **y** is the ground `tools/michel_survey.py` read under its plot, less the course of the block it stands on: the piece is set down so that block lands in the ground's own top course, which stands its floor's surface level with the lane's paving. The table's **floor course** is the course its doors stand at, one above that block. The pin's own column is 103, and the survey says how far the town's ground is from it.
+
+**The assembly's plan** is `micheldelving.plots` beside the templates, written by `--write-plan`: one line a piece, with its corner from the pin, its dy from the pin's own block and its quarter turns, in the order the pass lays them - the lanes, the square and the well, the houses, the gates and the bound.
 
 **The site is 384 by 320**, ringed by a five-deep fangorn oak hedge. Each side reads corner block + 11 tiles of 16 + a five-block pier + the twelve-wide gate + a pier + 11 tiles + a corner block on the north and south, and 9 tiles either side of the gate on the west and east, so the bound closes without a gap and without a run overlapping another. **The Town Hole's 55 by 60 plot stands west-on-a-lane**: its whole west face is on the burrow lane, which runs up to the High.
 
@@ -25,21 +27,24 @@ Lanes are 3 to 5 wide and paved in the market square's own floor - the square's 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | market | -24, -18 | 0 | 0 | 103 | 103 | 48 x 36 | - | - | 0 / 0 |
 | well | 27, -20 | 0 | 0 | 102 | 102 | 12 x 14 | - | - | 0 / 0 |
-| town_hall | -67, -57 | 0 | 1 | 103 | 102 | 39 x 27 | east | 27/27 | 1 / 8 |
-| mathom_house | 8, -57 | 0 | 1 | 102 | 101 | 31 x 19 | north | 31/31 | 2 / 0 |
-| trading_hall | 60, -57 | 0 | 6 | 102 | 96 | 23 x 19 | north | 23/23 | 0 / 2 |
+| auction_house | -85, 3 | 0 | 0 | 102 | 102 | 44 x 24 | north | 44/44 | 0 / 0 |
+| town_hall | -67, -57 | 0 | 1 | 103 | 103 | 39 x 27 | east | 27/27 | 1 / 8 |
+| mathom_house | 8, -57 | 0 | 1 | 102 | 102 | 31 x 19 | north | 31/31 | 2 / 0 |
+| trading_hall | 60, -57 | 0 | 6 | 102 | 97 | 23 x 19 | north | 23/23 | 0 / 2 |
 | blockhouse | 96, -117 | 0 | 0 | 102 | 102 | 25 x 56 | south | 25/25 | 0 / 0 |
-| cottage | 8, 39 | 0 | 0 | 101 | 101 | 13 x 18 | south | 13/13 | 1 / 0 |
-| smial | 40, 41 | 0 | 1 | 102 | 101 | 19 x 16 | south | 19/19 | 2 / 0 |
-| granary | 64, 42 | 0 | 3 | 101 | 98 | 13 x 15 | south | 13/13 | 1 / 0 |
-| mill | 96, 61 | 0 | 5 | 100 | 95 | 29 x 28 | north | 29/29 | 0 / 4 |
-| town_hole | -141, 10 | 0 | 9 | 103 | 94 | 55 x 60 | west | 60/60 | 0 / 12 |
+| cottage | 8, 39 | 0 | 0 | 101 | 102 | 13 x 18 | south | 13/13 | 1 / 0 |
+| smial | 40, 41 | 0 | 1 | 102 | 102 | 19 x 16 | south | 19/19 | 2 / 0 |
+| granary | 64, 42 | 0 | 3 | 101 | 99 | 13 x 15 | south | 13/13 | 1 / 0 |
+| mill | 96, 61 | 0 | 5 | 100 | 96 | 29 x 28 | north | 29/29 | 0 / 4 |
+| town_hole | -141, 10 | 0 | 9 | 103 | 95 | 55 x 60 | west | 60/60 | 0 / 12 |
 | hedge_gate | -6, -160 | 0 | 0 | 105 | 105 | 12 x 7 | south | 5/12 | no door |
 | hedge_gate | -6, 153 | 180 | 0 | 96 | 96 | 12 x 7 | north | 5/12 | no door |
 | hedge_gate | -192, -6 | 270 | 0 | 104 | 104 | 7 x 12 | east | 5/12 | no door |
 | hedge_gate | 185, -6 | 90 | 0 | 98 | 98 | 7 x 12 | west | 5/12 | no door |
 
-**The floor course** is the template course the piece's own floor stands at, and the assembly sets the piece down that many courses below the plot's ground, burying what is under it: the trading hall's six, the mill's five, the Town Hole's nine below its entrance. Every one of those is a course the piece's own doors stand at, read back from the file, except the Town Hole's nine, which is the upper of its two floors - its lower level has doors at course 4 and 9 both. So **y is the corner the piece is set at**, and **ground is the survey's middle of the row it opens onto** - its frontage, the row a lane paves; the market and the well, which open onto paved yards, take the middle of their own box, and a gate, walked through, the middle of its passage.
+**The floor course** is the template course the piece's doors stand at - the air a hobbit walks through, with the floor block under it - and it is read back from the file: the trading hall's six, the mill's five, the Town Hole's nine, the granary's three, and one for the town hall, the Mathom House and the smial. The Town Hole has two levels and two courses, 4 and 9, and the table takes the upper. **The block the piece stands on is one course under that**, and that is the block y measures to: the piece is set down so it lands in the ground's own top course, which stands its floor's surface level with the lane's paving and its doors at hobbit height. So **y is the corner the piece is set at**, and **ground is the survey's middle of the row it opens onto** - its frontage, the row a lane paves; the market and the well, which are their own paving, take the middle of their own box, and a gate, walked through, the middle of its passage.
+
+**7 of the 8 pieces with doors stand on a floor of their own**: every doorway has a block under its sill in the file. cottage reads 0 of 1.
 
 ### The tiling pieces
 
@@ -57,15 +62,17 @@ Every tile of a run is placed from the one before it: 16 blocks further along th
 
 ## What the checks found
 
-- **No two solid plots overlap.** 107 boxes - eleven houses, four gates, 92 hedge tiles and piers - and no pair meets.
+- **No two solid plots overlap.** 108 boxes - 12 houses, 4 gates, 92 hedge tiles and piers - and no pair meets.
 - **Every lane is 3 to 5 wide**, and each road tile is the width of the lane it fills.
 - **The Town Hole is 55 by 60** and its west face is on the burrow lane for all sixty blocks.
 - **Every declared front stands on paving**, every block of it, and no house stands on a lane or a yard.
 - **38 doors were walked**: 7 open onto a lane or a yard, 26 are inside their own piece - a room door, or a courtyard door that a wall stops before the box's edge - and 5 are set in a wall, with no open cell on any side at their own course.
-- **Every y comes from the survey, not from the pin**: 107 boxes and 98 road tiles read, the ground 95 to 108, and the houses and gates stand -7 to +2 of the pin's 103. The plots the ground pushed are in `docs/michel-delving-ground.md`.
+- **Every y comes from the survey, not from the pin**: 108 boxes and 98 road tiles read, the ground 95 to 108, and the houses and gates stand -7 to +2 of the pin's 103. The plots the ground pushed are in `docs/michel-delving-ground.md`.
 
 **Three pieces with doors open to the site through an opening rather than a door, and the table says so rather than pretending otherwise:** mill, town_hole, trading_hall. Their fronts stand on paving for every block, so the way in is there to be walked; a door where there is only an opening is a piece's job. The Town Hole's way in is the cut the plot exists to make - west, through its own band, to the burrow lane.
 
+- cottage's doors stand on the site's own ground - not one has a block under its sill in the piece - so the course they stand at is the course the piece is laid into and its floor is the site's, not the file's.
+- auction_house has no door block at all, so the table cannot say where its way in is.
 - blockhouse has no door block at all, so the table cannot say where its way in is.
 
 **What the pieces still owe the table:**
