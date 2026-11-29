@@ -72,6 +72,9 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * canopy. What the piece fills stays as it was laid, and what is under its own lowest block in that column is the
  * ground it stands on, so a floor under a room keeps the block it was set into and a courtyard with no piece block in
  * it is the country's own;</li>
+ * <li>the country's own trees off the site: every wood and leaf block of a column the plan does not fill is taken -
+ * the oaks and cedars that stood in the lanes and courtyards and now grow through the roofs - while everything a
+ * piece plants is the town's and stays;</li>
  * <li>the ring outside the site eased back to the ground at the site's own edge, cut down where it stands over it and
  * built up where it stands under it, water and trees left alone;</li>
  * <li>the mill's basin, whose water is its own lowest course and whose ground is four courses over it, and the Town
@@ -99,7 +102,9 @@ public final class MichelDelving {
     /** How far outside the site the drape settles the ring, in blocks. */
     private static final int DRAPE_REACH = 12;
     /** How far in from the Town Hole's box its flank is cut to the ground, in columns. */
-    private static final int FLANK_BAND = 8;
+    private static final int FLANK_BAND = 10;
+    /** How much further in one column's flank may reach than its neighbours': the hill's foot wanders, a box's does not. */
+    private static final int FLANK_FEATHER = 6;
     /** How many columns of the site or the ring one unit of work takes. */
     private static final int COLUMNS_PER_UNIT = 1000;
     /** The note beside the cut: what plan, at what pin, in what version, so a world knows the town is done. */
@@ -375,6 +380,40 @@ public final class MichelDelving {
                 .getKey(state.getBlock()).toString());
     }
 
+    /**
+     * Sweeps the country's own trees out of a run of the site's columns.
+     * <p>
+     * The test is the shape, cell by cell: anything the plan fills is the town's - a hedge's leaves, a courtyard tree, a
+     * hall's own timber - and only wood and leaf in the columns and heights the town leaves empty is the country's and
+     * comes off. Both are taken because a crown left hanging over a cut trunk is the same tree, and waiting for the
+     * leaves to find their own way down is the wrong clock. The sweep starts at the sky rather than the heightmap, as
+     * the clear does, so a tree taller than the town is still read to its own top.
+     *
+     * @return how many blocks were taken
+     */
+    private static int sweepTrees(ServerLevel level, BlockPos planted, CutCommands.Box box,
+                                  CutCommands.Shape shape, int first, int upto) {
+        int wide = shape.wide();
+        int last = Math.min(upto, wide * shape.deep());
+        int taken = 0;
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int index = Math.max(0, first); index < last; index++) {
+            int x = box.lowX() + index % wide;
+            int z = box.lowZ() + index / wide;
+            level.getChunk(x >> 4, z >> 4);
+            int surface = Math.max(level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z), box.highY() + 16);
+            for (int y = surface; y > planted.getY(); y--) {
+                at.set(x, y, z);
+                if (!tree(level.getBlockState(at))) continue;
+                int course = y - planted.getY();
+                if (course < shape.tall() && shape.solid(index, course)) continue;
+                level.setBlock(at, Blocks.AIR.defaultBlockState(), 2);
+                taken++;
+            }
+        }
+        return taken;
+    }
+
     /** Whether this world has settled the town: the note names this pin, this plan and this pass. */
     public static boolean complete(ServerLevel level) {
         BlockPos pin = Pins.at(level, NAME);
@@ -550,7 +589,7 @@ public final class MichelDelving {
         // A town an older pass laid is laid again, not merely dressed: a pass can put down pieces it cannot vouch for -
         // four found that every piece a quarter turn off the plan's own frame was clipped to the column on its corner -
         // so the only pass that can call a town standing is one that laid it. Laying a piece twice is the same piece.
-        int from = groundOnly ? 3 : 0;
+        int from = groundOnly ? 4 : 0;
         standing = new Standing(read, pin, from);
         LOGGER.info("Michel Delving: {} pieces on the surveyed ground are to be {} at {}", read.pieces().size(),
                 groundOnly ? "settled" : "laid, cleared and dressed", pin.toShortString());
@@ -575,9 +614,10 @@ public final class MichelDelving {
             standing = null;
             note(level, work.pin, work.plan);
             LOGGER.info("Michel Delving: the town stands at {} - {} pieces laid, {} columns cleared, {} blocks of"
-                            + " ground moved in the ring, {} in the mill's basin and {} on the Town Hole's flank, in"
-                            + " {} ticks ({} s)", work.pin.toShortString(), work.plan.pieces().size(),
-                    work.cleared, work.draped, work.basin, work.flank, work.ticks,
+                            + " the country's trees taken out, {} blocks of ground moved in the ring, {} in the mill's"
+                            + " basin and {} on the Town Hole's flank, in {} ticks ({} s)",
+                    work.pin.toShortString(), work.plan.pieces().size(), work.cleared, work.trees,
+                    work.draped, work.basin, work.flank, work.ticks,
                     String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D));
         } catch (IOException unreadable) {
             LOGGER.warn("Michel Delving: the town could not be raised: {}", unreadable.getMessage());
@@ -655,10 +695,12 @@ public final class MichelDelving {
         private int basin;
         private int flank;
         private int ticks;
-        /** 0 ground, 1 laying, 2 clearing, 3 draping, 4 the earthworks; a drape starts at 3. */
+        /** 0 ground, 1 laying, 2 clearing, 3 the trees, 4 draping, 5 the earthworks; a drape starts at 4. */
         private int stage;
         private int piece;
         private int column;
+        private int treeColumn;
+        private int trees;
         private int grid;
         private CutCommands.Shape shape;
         private int chunk;
@@ -683,8 +725,9 @@ public final class MichelDelving {
             if (this.stage == 0) return awaitGround(level);
             if (this.stage == 1) return layPiece(level);
             if (this.stage == 2) return clearBand(level);
-            if (this.stage == 3) return drapeBand(level);
-            if (this.stage == 4) return earthworks(level);
+            if (this.stage == 3) return treeBand(level);
+            if (this.stage == 4) return drapeBand(level);
+            if (this.stage == 5) return earthworks(level);
             return true;
         }
 
@@ -729,7 +772,27 @@ public final class MichelDelving {
             this.column = upto;
             if (this.column < total) return false;
             this.stage = 3;
-            this.grid = 0;
+            this.treeColumn = 0;
+            return false;
+        }
+
+        /**
+         * Sweeps the country's own trees off the town's ground, a band of columns a tick.
+         * <p>
+         * A piece's planting is the town's and stays: the test is the shape, which knows every cell the plan fills, so
+         * a hedge's leaves, a courtyard tree or a hall's own timber is never the sweep's. What goes is what the country
+         * grew through the drawn town - the trunks and crowns standing in its lanes, its courtyards and its roofs - so a
+         * town is a town and not a wood with houses in it. Both wood and leaf come off, because a crown left hanging
+         * over a cut trunk is the same wood, and leaving it would only wait for the leaves to decay on their own clock.
+         */
+        private boolean treeBand(ServerLevel level) throws IOException {
+            if (this.shape == null) this.shape = shape(level, this.plan, this.lowDy);
+            int total = this.plan.wide() * this.plan.deep();
+            int upto = Math.min(total, this.treeColumn + COLUMNS_PER_UNIT);
+            this.trees += sweepTrees(level, this.planted, box(), this.shape, this.treeColumn, upto);
+            this.treeColumn = upto;
+            if (this.treeColumn < total) return false;
+            this.stage = 4;
             return false;
         }
 
@@ -803,7 +866,7 @@ public final class MichelDelving {
                     this.flankRow, upto);
             this.flankRow = upto;
             if (this.flankRow < rows) return false;
-            this.stage = 5;
+            this.stage = 6;
             return true;
         }
     }
@@ -893,10 +956,16 @@ public final class MichelDelving {
         for (int dx = Math.max(0, fromDx); dx < Math.min(wide, toDx); dx++) {
             for (int dz = 0; dz < deep; dz++) {
                 if (dx == 0) continue;
-                int inset = Math.min(Math.min(dx, wide - 1 - dx), Math.min(dz, deep - 1 - dz));
-                if (inset >= FLANK_BAND) continue;
                 int x = lowHX + dx;
                 int z = lowHZ + dz;
+                int inset = Math.min(Math.min(dx, wide - 1 - dx), Math.min(dz, deep - 1 - dz));
+                // The hill's foot wanders. A band of the same width on every side of the box is exactly a box, and the
+                // hole read as one because its cut was that box's four straight lines; each column takes its own reach
+                // now, so the foot of the slope runs in and out the way a hill's own does and no two neighbours end
+                // their cut on the same line.
+                int reach = Math.max(1, FLANK_BAND
+                        + Math.floorMod(CutCommands.wander(x, z), FLANK_FEATHER + 1));
+                if (inset >= reach) continue;
                 int column = (z - lowZ) * read.wide() + (x - lowX);
                 if (column < 0 || column >= shape.top().length) continue;
                 int top = shape.top()[column];
@@ -904,7 +973,7 @@ public final class MichelDelving {
                 int ceiling = lowY + top;
                 int ground = footing(level, x, z);
                 if (ground == NONE || ground >= ceiling) continue;
-                int line = ground + 1 + (int) Math.round((ceiling - ground - 1) * ease(inset / (double) FLANK_BAND));
+                int line = ground + 1 + (int) Math.round((ceiling - ground - 1) * ease(inset / (double) reach));
                 for (int y = ceiling; y > line; y--) {
                     BlockState state = level.getBlockState(at.set(x, y, z));
                     if (state.isAir()) continue;

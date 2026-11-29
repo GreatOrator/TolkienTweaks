@@ -8,6 +8,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -20,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -41,6 +43,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.IntPredicate;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 import java.util.stream.Stream;
@@ -472,7 +475,10 @@ public final class CutCommands {
             }
             // A column the cut draws nothing in is still sky over the build, and so is every block the cut does draw:
             // both are swept for trunks that stand on nothing. See {@link #strays}.
-            taken += strays(level, at, x, z, surface, planted.getY());
+            int columnAt = index;
+            taken += strays(level, at, x, z, surface, planted.getY(),
+                    y -> y >= planted.getY() && y - planted.getY() < shape.tall()
+                            && shape.solid(columnAt, y - planted.getY()));
             if (taken > 0) {
                 columns++;
                 removed += taken;
@@ -575,11 +581,24 @@ public final class CutCommands {
      *
      * @return how many blocks came off
      */
-    private static int strays(ServerLevel level, BlockPos.MutableBlockPos at, int x, int z, int surface, int floor) {
+    private static int strays(ServerLevel level, BlockPos.MutableBlockPos at, int x, int z, int surface, int floor,
+                              IntPredicate owned) {
         int taken = 0;
         for (int y = surface; y > floor; y--) {
             at.set(x, y, z);
-            if (!trunk(level.getBlockState(at))) continue;
+            BlockState state = level.getBlockState(at);
+            if (!trunk(state)) continue;
+            // A beam is not a trunk standing on nothing. The build's own frames lie level - a hall's roof is laid of
+            // courses of oak that have air under them by design - and reading those as strays took them out of the
+            // timber one block at a time, which is a roof with its rafters missing and its stairs hanging. Only a post
+            // that stands up the column is the sweep's business.
+            if (state.hasProperty(RotatedPillarBlock.AXIS)
+                    && state.getValue(RotatedPillarBlock.AXIS) != Direction.Axis.Y) {
+                continue;
+            }
+            // A block the build draws is the build's, whatever stands under it: a post set on a stair or a slab has half
+            // a block beneath it and is still a post, and the same goes for every length of trunk a template plants.
+            if (owned.test(y)) continue;
             at.set(x, y - 1, z);
             BlockState under = level.getBlockState(at);
             if (under.isSolid() || tree(under)) continue;
@@ -587,6 +606,7 @@ public final class CutCommands {
             for (int up = y; up <= surface + 1; up++) {
                 at.set(x, up, z);
                 if (!trunk(level.getBlockState(at))) break;
+                if (owned.test(up)) break;
                 level.setBlock(at, Blocks.AIR.defaultBlockState(), 2);
                 taken++;
             }
