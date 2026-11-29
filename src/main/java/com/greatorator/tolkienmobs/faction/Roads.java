@@ -119,7 +119,9 @@ public final class Roads {
                     at(1140, -3131), null),
             new Named("tolkienmobs:roads/planned_1140_-3131_1379_-3183", Kind.WILD, false, at(1140, -3131),
                     at(1379, -3183), "bucklebury"),
-            new Named("tolkienmobs:roads/planned_1379_-3183_1480_-3223", Kind.WILD, false, at(1379, -3183),
+
+            /* Bucklebury Muster hall */
+            new Named("tolkienmobs:roads/planned_1477_-3271_1480_-3223", Kind.WILD, false, at(1477, -3271),
                     at(1480, -3223), null),
 
             /* Bucklebury -> Bree */
@@ -129,7 +131,7 @@ public final class Roads {
                     at(2029, -3375), null),
 
             /* Hobbiton -> Michael Delving */
-            new Named("tolkienmobs:roads/planned_1831_-3061_2029_-3375", Kind.WILD, false, at(1831, -3061),
+            new Named("tolkienmobs:roads/planned_864_-2509_2029_-3375", Kind.WILD, false, at(864, -2509),
                     at(2029, -3375), null)
             );
     /**
