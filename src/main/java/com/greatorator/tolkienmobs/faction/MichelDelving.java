@@ -107,13 +107,15 @@ public final class MichelDelving {
     /**
      * The version of this pass, as a number a hand bumps when it changes.
      * <p>
-     * The note's fingerprint answers for the plan; this answers for the code that settles the ground round it. Three
-     * sweeps the pieces' own hollows, which two did not: two cleared only what stood over a piece and left the country
-     * the piece had swallowed. A note older than this one is not stale ground to be walked over - a world that laid the
-     * town under it has the pieces already down, so {@link #begin} starts that world at its clear and it gets the
-     * ground without laying a block twice.
+     * The note's fingerprint answers for the plan; this answers for the code that lays the pieces and settles the
+     * ground round them. Three sweeps the pieces' own hollows, which two did not: two cleared only what stood over a
+     * piece and left the country the piece had swallowed. Four lays a turned piece inside its own footprint, which
+     * three did not: three gave vanilla the plan's corner as the point a turned piece turns about, so every block of a
+     * quarter-turned piece landed behind that corner and the box clipped the piece to the one column on it. A note
+     * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
+     * plan's, and laying one twice is the same piece - and then settles its ground.
      */
-    private static final int PLAN_VERSION = 3;
+    private static final int PLAN_VERSION = 4;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
@@ -214,11 +216,22 @@ public final class MichelDelving {
             }
         }
         if (at.getY() >= level.getMaxY()) return;
+        // Vanilla turns a template about its own zero corner, so a quarter turn reaches back past the block it is
+        // placed at - CLOCKWISE_90 puts the cell at (x, z) on (-z, x) - and the box below, which is the turned
+        // footprint the plan names, keeps only the column standing on that block. The corner the piece turns about is
+        // therefore moved back by the depth the turn carries across, which is the same reading {@link #shape} takes of
+        // a cell: the piece lands inside its footprint, and the clear then reads the town that was actually laid.
+        BlockPos origin = switch (piece.turn()) {
+            case CLOCKWISE_90 -> at.offset(size.getZ() - 1, 0, 0);
+            case CLOCKWISE_180 -> at.offset(size.getX() - 1, 0, size.getZ() - 1);
+            case COUNTERCLOCKWISE_90 -> at.offset(0, 0, size.getX() - 1);
+            default -> at;
+        };
         StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(piece.turn());
         settings.setBoundingBox(new BoundingBox(at.getX(), Math.max(at.getY(), level.getMinY()), at.getZ(),
                 at.getX() + wide - 1, Math.min(at.getY() + size.getY() - 1, level.getMaxY() - 1),
                 at.getZ() + deep - 1));
-        template.placeInWorld(level, at, at, settings, level.getRandom(), 2 | 16);
+        template.placeInWorld(level, origin, origin, settings, level.getRandom(), 2 | 16);
     }
 
     /** Every block of a piece's file, palette and cell, as the file wrote them. */
@@ -382,8 +395,9 @@ public final class MichelDelving {
      * What a world wrote when it last settled the town: where, which plan, and by which pass.
      * <p>
      * The pass is read apart from the plan because the two say different things. A note whose fingerprint is this
-     * plan's but whose pass is older is not a town to lay again and not a town that stands: its pieces are down and its
-     * ground is not settled, which is exactly the world this pass exists to finish.
+     * plan's but whose pass is older is not a town this pass can call standing: its pieces are an older pass's work,
+     * and a pass can put down pieces it cannot vouch for - three laid every quarter-turned piece as a single column on
+     * the plan's corner - so a raise lays them again before it settles the ground.
      */
     private record Note(String dimension, int x, int y, int z, String fingerprint, int version) {
     }
@@ -418,23 +432,12 @@ public final class MichelDelving {
         return held != null && holds(held, level, pin, read) && held.version() < PLAN_VERSION;
     }
 
-    /** Whether this world's town was laid by an older pass, so a raise here is its ground and not its pieces. */
-    private static boolean laidByOlderPass(ServerLevel level) {
-        BlockPos pin = Pins.at(level, NAME);
-        if (pin == null) return false;
-        try {
-            return older(level, pin, plan());
-        } catch (IOException unreadable) {
-            return false;
-        }
-    }
-
     /** How a phrase says whether this world's town stands, was laid by an older pass, or was never raised. */
     private static String state(ServerLevel level, BlockPos pin, Plan read) {
         Note held = noteAt(level);
         if (held == null || !holds(held, level, pin, read)) return "not raised";
         if (held.version() == PLAN_VERSION) return "standing";
-        return "laid by pass " + held.version() + ", its ground not settled";
+        return "laid by pass " + held.version() + ", so this pass lays it again";
     }
 
     @SubscribeEvent
@@ -449,7 +452,6 @@ public final class MichelDelving {
     /** Lays the town and settles its ground now, wherever the players are, at the same budget a tick. */
     private static int raiseNow(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        boolean laid = laidByOlderPass(source.getLevel());
         Standing work = begin(source.getServer(), false);
         if (work == null) {
             source.sendFailure(Component.literal("Michel Delving already stands here, or its plan could not be"
@@ -457,13 +459,9 @@ public final class MichelDelving {
             return 0;
         }
         int pieces = work.plan.pieces().size();
-        source.sendSuccess(() -> Component.literal(laid
-                ? "Michel Delving's pieces are already laid by an older pass: settling the ground it did not - the"
-                + " country out of the pieces' hollows, the ring, the mill's basin and the Town Hole's flank - and"
-                + " writing the note again, at most " + BUDGET_MS + " ms a tick."
-                : "Raising Michel Delving: " + pieces + " pieces on the surveyed ground, then the country off them"
-                + " and out of their hollows, the ring dressed and the mill's and the Town Hole's ground settled - at"
-                + " most " + BUDGET_MS + " ms a tick."), true);
+        source.sendSuccess(() -> Component.literal("Raising Michel Delving: " + pieces + " pieces on the surveyed"
+                + " ground, then the country off them and out of their hollows, the ring dressed and the mill's and"
+                + " the Town Hole's ground settled - at most " + BUDGET_MS + " ms a tick."), true);
         return pieces;
     }
 
@@ -549,16 +547,13 @@ public final class MichelDelving {
             return null;
         }
         if (!groundOnly && complete(level, pin, read)) return null;
-        // A town an older pass laid is not laid again: its pieces are down, so the pass begins at the clear and settles
-        // the ground it was missing - the hollows this version sweeps, the ring, the basin and the flank.
-        Note held = noteAt(level);
-        boolean laid = held != null && holds(held, level, pin, read) && held.version() < PLAN_VERSION;
-        int from = laid ? 2 : groundOnly ? 3 : 0;
+        // A town an older pass laid is laid again, not merely dressed: a pass can put down pieces it cannot vouch for -
+        // four found that every piece a quarter turn off the plan's own frame was clipped to the column on its corner -
+        // so the only pass that can call a town standing is one that laid it. Laying a piece twice is the same piece.
+        int from = groundOnly ? 3 : 0;
         standing = new Standing(read, pin, from);
         LOGGER.info("Michel Delving: {} pieces on the surveyed ground are to be {} at {}", read.pieces().size(),
-                laid ? "settled, the pieces already laid by pass " + held.version()
-                        : groundOnly ? "settled" : "laid, cleared and dressed",
-                pin.toShortString());
+                groundOnly ? "settled" : "laid, cleared and dressed", pin.toShortString());
         return standing;
     }
 
@@ -660,7 +655,7 @@ public final class MichelDelving {
         private int basin;
         private int flank;
         private int ticks;
-        /** 0 ground, 1 laying, 2 clearing, 3 draping, 4 the earthworks; a world laid by an older pass starts at 2. */
+        /** 0 ground, 1 laying, 2 clearing, 3 draping, 4 the earthworks; a drape starts at 3. */
         private int stage;
         private int piece;
         private int column;
