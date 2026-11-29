@@ -4,6 +4,19 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**The street the owner laid inside Bucklebury is recorded, and it waits for the town.** Read out of the Michel Delving
+world's own `roads.dat` and `road_plans.dat`: `tolkienmobs:roads/planned_1477_-3271_1480_-3223`, dry, coarse dirt,
+fifty-one stations from 1477, -3271 north to 1480, -3223 - the stretch just south of the hall's box at 1473..1488 by
+-3221..-3206. It is one line in `Roads.NETWORK` now, so a fresh world plans it again, and one line in
+`Roads.BUILDS` naming `bucklebury`, so `Roads.waits` holds it until the town's own note says it is finished and the
+corridor's look asks again each second. **Recorded rather than cut into the build:** the second half of the owner's
+offer would have meant re-cutting the pieces to carry a street, and a street inside a town that stands is a road laid
+on the town's ground - so the easier way is also the one that leaves the cut alone. One thing it is not: the line
+the owner walked, exactly. The table plans a road from its two ends and the search takes its own way over the drawing,
+so forty-eight blocks of hall-side ground may come back a station or two off his own; if that matters, the fix is his
+survey written as bends, not a second road. **Not seen in a world:** no fresh world has planned this street yet, so
+nothing has been graded and nothing waits on a Bucklebury note in anger.
+
 **Bree has its people, and Barliman Butterbur is prepped but not yet placed.** `Bree.inhabit` stands twenty of them -
 twelve Men, four hobbits and four dwarves, each on a column within a block of the deck at 76 with clearance above and
 ground below, each tagged `tolkienmobs:bree_folk` and homed twenty-four blocks to its spot. The pass counts before it

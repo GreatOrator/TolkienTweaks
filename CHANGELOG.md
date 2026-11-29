@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The street the owner laid inside Bucklebury is in the road table, and it waits for the town.** The short stretch
+beside Bucklebury's hall was walked in the Michel Delving world on 29 November 2026 and is held there as
+`tolkienmobs:roads/planned_1477_-3271_1480_-3223` - dry, coarse dirt, its plan 51 stations from 1477, -3271 north to
+1480, -3223, which is the stretch just south of the hall's own box at 1473..1488 by -3221..-3206. **It is in
+`Roads.NETWORK` now**, because that plan is the save's and a fresh world has to plan it again, and **it is named under
+`Roads.BUILDS` as Bucklebury's own**, which is what holds it: `Roads.waits` answers for a road of a build's own, so the
+street is not graded until `Bucklebury.complete` says the town's cut is laid and its ring dressed, and `RoadCorridor`
+asks again every second until it is - a street laid into ground the pass is still clearing would be taken out with the
+country and then believed down, which is the trap the Shire leg fell into on 22 November. **Recorded rather than
+scanned into the cut:** the pieces are the build, and a street laid on a standing town's own ground after it stands is a
+road, not a piece - so the easier of the owner's two ways is also the one that keeps the cut untouched. The line is
+re-searched between the two recorded ends, so it may differ from his own by a station or two over 48 blocks. A world
+that already holds the plan keeps what it has, and nothing in the mod lifts a road. **Checked:** `compileJava` exit 0,
+diff-check clean, no lone LF, CRLF throughout. **Not seen in a world:** no fresh world has planned or laid it, so
+whether the search lands where the owner's own line does is arithmetic until one does.
+
 - **Bree has its people: twenty of them, three kinds, and Barliman Butterbur at his door.** The town's class said its
 folk were a later pass, and this is that pass: `Bree.inhabit` stands **twelve Men, four hobbits of the Shire and four
 dwarves** on columns whose top is within a block of the deck at 76, with clearance to stand and ground underfoot, each

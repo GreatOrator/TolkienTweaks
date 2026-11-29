@@ -68,6 +68,17 @@ handed over as one leg nothing can climb.
 The far end is ground rather than a deck, which is why a dry road needs no water numbers at all: the grade arrives
 on whatever the ground there is, so nothing has to be levelled onto a span.
 
+**What the table holds now, as of 29 November 2026.** Four roads, every one of them put back a line at a time after
+the emptying above: the owner's road out of Hobbiton to 597, -2787, the leg on from 597, -2787 to 1140, -3131, the
+crossing from 1140, -3131 to Bucklebury's west edge at 1379, -3183 with its stone span, and - new on the twenty-ninth -
+the street inside Bucklebury itself: `planned_1477_-3271_1480_-3223`, dry, coarse dirt, fifty-one stations from 1477,
+-3271 north to 1480, -3223, which is the short stretch south of the town's hall. That last one is the first road named
+in `Roads.BUILDS` since the emptying, and it is there to make it wait: a road of a build's own is held until that
+build's note says it stands, so a street laid into a town's own ground is graded after the cut is laid and the ring
+dressed rather than into country the pass is about to take away. It was read out of a save rather than surveyed - the
+Michel Delving world's `roads.dat` - and the two ends are the whole of what it needs, since the search is what finds
+the way between them.
+
 ## What a road has to be in the game
 
 - **Stateless.** Worldgen runs per chunk with no persistent state, so a road has to be a pure function of

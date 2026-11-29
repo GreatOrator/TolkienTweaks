@@ -155,7 +155,17 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_597_-2787_1140_-3131", Kind.WILD, false, at(597, -2787),
                     at(1140, -3131), null),
             new Named("tolkienmobs:roads/planned_1379_-3183_1140_-3131", Kind.WILD, false, at(1140, -3131),
-                    at(1379, -3183), "bucklebury"));
+                    at(1379, -3183), "bucklebury"),
+            // **The street inside Bucklebury, which the owner laid himself and this table now remembers.** He walked it
+            // in the Michel Delving world on 29 November 2026: `planned_1477_-3271_1480_-3223`, dry, coarse dirt, its
+            // plan 51 stations from 1477, -3271 north to 1480, -3223 - the short stretch beside the town's hall, whose
+            // box is 1473..1488 by -3221..-3206. It is a street of the town rather than a road to it, so it is written
+            // here because that plan is the save's and a fresh world has to plan it again, and it is named under
+            // {@link #BUILDS} as Bucklebury's own so that it waits for the town: a street graded before the cut is
+            // laid and its ground dressed would be taken out with the country the pass settles, which is the trap the
+            // Shire leg fell into on 22 November.
+            new Named("tolkienmobs:roads/planned_1477_-3271_1480_-3223", Kind.WILD, false, at(1477, -3271),
+                    at(1480, -3223), null));
 
     // What is not in the table, and why - written beside it rather than left to be guessed at:
     // `planned_1284_-3128_1166_-3126` was planned from 1284, -3128 to the same junction with no bridge word, so its
@@ -684,7 +694,12 @@ public final class Roads {
             // Empty with the network on 26 November 2026: the three roads out of the valley were here, under the ids
             // their own pinned ends gave them, and those ids are gone with the roads. A road re-surveyed out of
             // Rivendell is a new pair of ends and a new entry, and until it is walked there is nothing to name.
-            );
+            //
+            // Bucklebury's own street, added on 29 November 2026: the short stretch beside its hall that the owner
+            // walked in the Michel Delving world and that {@link #NETWORK} now plans again. Naming the town here is
+            // what holds it - a road of a build's own waits for that build - so its ground is graded once the town's
+            // cut is laid and its ring dressed, and not over the country the pass is about to take away.
+            "tolkienmobs:roads/planned_1477_-3271_1480_-3223", "bucklebury");
 
     /**
      * A town a road arrives on, and the block of that town's own ground the road meets: the gate a leg ends at, or the
