@@ -1064,7 +1064,12 @@ public final class Dressing {
             // the country by itself, 25 blocks out on a 25-block edge and 5 on a 5-block one, and the wander breaks
             // the contour so the foot does not draw a circle. The mountain's own ring keeps its ease, since its flank
             // is the mountain's and not the shoulder's.
-            double run = out + CutCommands.wander(x, z) * 0.25D;
+            // A deck's run is measured from the column at the wall, not from the first column outside it: a
+            // build whose edge is its own floor - a village's field, a town's plain - had its seam a block off
+            // either way, filled to one under the floor or cut to one over it, and the wander could put it two
+            // proud. The owner walked Bree on 29 November 2026 and found a lip up to three blocks round its
+            // lowest parts. So a deck's join starts on the deck, and the wall's own seam does as it always has.
+            double run = (banked ? Math.max(0.0D, out - 1.0D) : out) + CutCommands.wander(x, z) * 0.25D;
             // A shoulder is a slope, and a slope is straight. Easing the join - the smoothstep this used to be - held
             // the ring at the build's own height for the first four or five blocks out and then dropped the rest in the
             // middle of the reach: a flat plate of fill at the build's height with a cliff at its outer edge, which is
@@ -1080,6 +1085,9 @@ public final class Dressing {
                     ? (int) Math.round(wall + (top - wall) * share)
                     : (wall > top ? Math.max(top, (int) Math.round(wall - run))
                                   : Math.min(top, (int) Math.round(wall + run)));
+            // A deck's first ring column is the deck's own height whatever the wander says: the join meets the
+            // build's floor instead of stepping off it, and the slope begins with the second column out.
+            if (banked && out < 1.5D) cap = wall;
             if (onFlank) mounted++;
             // A deck is not a roofline, so the ground outside it is not cut - the trench that opened round every
             // face the build leaves open is why. A spring is a different column: its pool is the build's own top
@@ -1140,7 +1148,10 @@ public final class Dressing {
             // village's floor, and the country along its north edge stood four blocks over the edge the village
             // actually draws there - under the deck, so the deck's rule called it a groove and left a four-block
             // face round the whole side. Three over the build's own top is a face wherever the build's top is.
-            boolean bank = !spring && top - wall >= BANK_BLOCKS;
+            // Over a deck, any country standing over the build's floor is the lip: three is the city's number,
+            // where an open face is a street between walls, and a town whose whole edge is its own floor reads a
+            // single block of country left standing as a step down onto the plain.
+            boolean bank = !spring && (banked ? top > wall : top - wall >= BANK_BLOCKS);
             // Under the river the join only ever rises. The bed is the ground, and a shoulder that ran out before it
             // reached the bed's own height is not a cut of the bed's - there is nothing above the bed to take off but
             // the water, and the water is the river's. So a column whose line is at or under its bed is left as it

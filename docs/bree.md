@@ -122,12 +122,13 @@ side. What good looks like:
 | --- | --- | --- |
 | A trench along an open face | the deck is reading too low, so the town's floor was taken for a roofline | `BREE_DECK_LIFT` (5) - the number `Dressing` reads as the town's floor, and the one the fallback table in the cut is not needed for |
 | A wall of raw ground standing over the paving | the bank rule is too shallow for this country | `BANK_BLOCKS` 3 to 6 - the height the country has to stand over the floor before the ring cuts it |
+| **A lip up to three blocks high round the lowest parts of the boundary**, one off the floor either way, with country left standing a block or two over the plain | a deck's join began one column out rather than at the wall, so the first ring column outside a low edge was cut to one over the floor or filled to one under it, and the wander added its own block; and country one or two over a deck was left standing, because the bank rule asked for three | fixed on 29 November 2026 in `Dressing`'s join - a deck's run is measured from the column at the wall, its first ring column is carried to the deck itself, and any country over a deck at the seam is cut to it. `DRESS_VERSION` 2, so a world that holds the town dresses it again; `/bree drape` is enough, no piece has to be laid again |
 | A shelf where the ring meets the country, 32 out | the ring is too short for the drop it has to carry | `CityCommands.DRAPE_REACH` 32 to 48 - shared with the city and Hobbiton, so both are dressed again to it |
 | Leaf mats, or stone under each crown | the cut's trees were read as its shape | `Bree` passes `trees` true to `Dressing.begin`; if that is what you see, the flag did not reach |
 | A bare hole in the joined shoulder, a block or two across, its canopy gone - the ground of a tree's own column left at the country's level while every column round it was carried up to the join | the column's top was read from `MOTION_BLOCKING_NO_LEAVES`, which under a bough reaching out over air answers with the bough itself, not the ground: the crown above it was cleared, air was found under the bough, and the column was taken for one with nothing solid under it and left exactly as it stood | fixed in the draw - a column is now read from its blocks down to the first ground (`Dressing.ground`, up to `COLUMN_DEPTH` 40 under its top). If a hole still shows, its ground is deeper than that: a cave mouth rather than a crown |
 | No ring at all - the drawn hill still raw against the perimeter | the pass stopped before its last stage, which is the dress, or the note says the town is finished when it is not | `/bree raise` again; the note is only written when the whole pass is done |
 | The whole town rises again on each start, or on `/bree raise` | a probe column moved more than `PROBE_SLACK` (6) - a road, a ditch, a tree felled at one of the seven | move that probe in `PROBE`/`PROBES`, or delete `<save>/tolkienmobs/cuts/bree/_stands.txt` and raise once |
-| The ring's rules changed but a world keeps the old ring | the note records `DRESS_VERSION` | 1 to 2, which makes a world that holds the town dress it again |
+| The ring's rules changed but a world keeps the old ring | the note records `DRESS_VERSION` | 2 to 3, which makes a world that holds the town dress it again |
 | A town waterway reaches the perimeter and the ring opens it | the drape's outflow rule, the city's own: the mouth is taken out and the water laid back over the bed | nothing - unless the town's water is not supposed to leave it, in which case the channel is at the outline's top and the answer is the cut, not the drape |
 
 ## The numbers, and which sum each feeds
@@ -143,7 +144,7 @@ side. What good looks like:
 | `BREE_CRAG`, `BREE_CRAG_SCALE` | 8, 64 | the same | the noise on the flank | whether it reads as a hillside |
 | `BREE_EDGE_ZS`, `BREE_EDGE_TOPS` | 22 rows, 68 to 118 | the same | the build's own east edge, in the cut's own height | the crest along the whole flank |
 | `PROBE_SLACK`, `PROBES` | 6, seven columns | the same | when the world decides the town is gone | whether a town re-raises itself |
-| `DRESS_VERSION` | 1 | the same | what the drape's rules were when it was written | whether a held world dresses again |
+| `DRESS_VERSION` | 2 | the same | what the drape's rules were when it was written | whether a held world dresses again |
 | `CityCommands.DRAPE_REACH` | 32 | the same | how far out the ring dresses | the ring, city and Shire both |
 
 **What the re-base moved.** The drawing's own frame changed on 24 November 2026 - black to y 0, white to 318, water to

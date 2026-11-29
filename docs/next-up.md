@@ -4,6 +4,17 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**The deck's seam is flush now: a town whose edge is its own floor no longer carries a one-to-three block lip.** Bree's ring
+was cut or filled one block off its plain, because the shoulder's run began at the first column outside the wall rather
+than at the wall, and the wander added a block; country one or two over a deck was left standing because the bank rule
+asked for three. The owner walked it on 29 November 2026 and found the lip round the lowest parts. `Dressing`'s join
+now measures a deck's run from the wall, carries the first ring column to the deck itself, and cuts any country over a
+deck at the seam; the wall's own seam and a spring's pool are as they were. **Bree's `DRESS_VERSION` is 2** - `/bree
+drape` redresses a world that already holds the town and takes the old lip's fill back down to the plain, and the city
+and the village get the same seam whenever they are next dressed. **Not seen in a world:** the seam has not been
+walked since the change; the two numbers behind it are the cut's own outline (528 by 672, its edge at 76 on the plain)
+and the drawn ground one block out of the box.
+
 **Bree's page is in the re-based frame, and it says which of its heights are not.** `docs/bree.md` still gave the cut's
 corner as 1024, 117, -256 and the floor as 122; `ArdaMap` plants the same cut at 71, its grass line on 76, and `Pins`
 stands `bree` and `hall:bree` at 77. Both tables now carry a "before the re-base" column - x and z unchanged, the corner

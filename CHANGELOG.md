@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A deck's join starts on the deck: the ring no longer stands a lip of one to three blocks round a build's own
+floor.** The shoulder's run was measured from the first column *outside* the wall, so the ring column beside a low
+edge was cut to one over the build's floor or filled to one under it, and the contour's wander added a block of its
+own on top - and country standing one or two blocks over a deck was left exactly as it stood, because the bank rule
+asked for three before it would cut. The owner walked Bree on 29 November 2026 and found the result: a lip up to three
+blocks high round its lowest parts, the town's plain standing one block down or two up from the ground beside it.
+**The run is now measured from the column at the wall for a deck**, and a deck's first ring column is carried to the
+deck itself whatever the wander says, so the join meets the build's floor and the slope begins with the second column
+out. **The bank is measured from the deck too:** over a deck, any country standing over the floor is cut to the join,
+where three blocks was the city's number for a street between walls and reads wrong on a boundary that is the town's
+whole edge. What is not changed is the wall's own seam: a build whose edge stands three blocks or more over its floor
+joins to its top as it did, and a spring's pool is still the column's top. **Bree's `DRESS_VERSION` is 2**, so a world
+that holds the town dresses it again - `/bree drape` is enough, since no piece has to be laid a second time - and the
+city and the village get the same seam the next time they are dressed, their versions untouched. **Checked:**
+`compileJava` exit 0, diff-check clean, no lone LF, CRLF through the page. **Not seen in a world:** the seam has not
+been walked at any height - the numbers are the cut's outline and the drawn ground replayed against the join, not a
+measurement of the ring as it stands in a save.
+
 - **Bree's page is on the re-based drawing now, and says which of its heights are the old drawing's.** The numbers table
 still gave `BREE_X`, `BREE_Y`, `BREE_Z` as 1024, 117, -256 and the floor as 122, which is the frame before 24 November
 2026, when the drawing's black moved to y 0, its white to 318 and its water to 25; `ArdaMap` plants the same cut at 71
