@@ -9,28 +9,29 @@ a verdict at each stop, and with the line to change under each verdict that come
 
 | the thing | where | how high | before the re-base |
 | --- | --- | --- | --- |
-| the cut's corner (the marker course) | x 1024, z -256 | 71 | 117 |
-| the footprint | x 1024 to 1519, z -256 to 415 | 496 by 672 | the same |
-| the town's own grass line, and the drape's deck | over the whole town | 76 | 122 |
-| the rock's foot, four blocks inside the footprint | x 1515 to 1519 | 125 to 175, the build's own edge | 171 to 221 |
-| the flank, and where it meets the country | x 1515 eastward | 175 at 1515, falling east until it meets the drawn country | 220 at 1515, 30, meeting the country at x 1545 to 1607 |
-| the drape's ring | x 992 to 1551, z -288 to 447 | eased into the country 32 out | the same |
-| the drawn stream | x 1565 to 1647, z 300 to 416 | the drawing's own, not re-read at Bree since the re-base | 99 to 101 |
+| the cut's corner (the marker course) | x 2030, z -3601 | 119 | 117 |
+| the footprint | x 2030 to 2525, z -3601 to -2929 | 496 by 672 | the same |
+| the town's own grass line, and the drape's deck | over the whole town | 124 | 122 |
+| the rock's foot, four blocks inside the footprint | x 2521 to 2525 | 173 to 223, the build's own edge | 171 to 221 |
+| the flank, and where it meets the country | x 2521 eastward | 223 at 2521, falling east until it meets the drawn country | 220 at 1515, 30, meeting the country at x 1545 to 1607 |
+| the drape's ring | x 1998 to 2557, z -3633 to -2898 | eased into the country 32 out | the same |
+| the drawn water near it | the tarn at x 2664 to 2992, z -3736 to -3440 | the drawing's own, 139 blocks east of the footprint | the old site's stream, 99 to 101 |
 
-Two numbers matter more than the rest. The town's **floor is 76**, five over the marker course: over the footprint's
-1,376 columns the re-based drawing reads 48 to 140, a median of 76 with the tenth to ninetieth centiles at 62 to 82, so
-the grass line stands on the ground the site was read at rather than lifted to a mean of its two ends. It was 122 on the
-old drawing, seven over a reading of 101 to 130. And the **stream is 14 blocks clear of the drape's ring and 46 clear of
-the box**: nothing either pass does should reach it, and the rock is told never to stand on a drawn water column.
+Two numbers matter more than the rest. The town's **floor is 124**, five over the marker course: over the footprint's
+1,376 columns the drawing reads 92 to 152, a median of 124, so the grass line stands on the ground the site is read at
+rather than lifted to a mean of its two ends. It was 76 on the corner the town stood on until 29 November 2026, where
+the drawn ground read 48 to 140 - a country's own fall, and not the 101 to 130 the drawing read at Bree's first
+survey. And the **nearest drawn water is 139 blocks clear of the box**: the little hill-locked tarn the owner circled,
+whose sheet runs x 2664 to 2992 by z -3736 to -3440, stands east of the footprint's south-east corner, outside the
+drape's ring, and the rock is told never to stand on a drawn water column.
 
-**Bree's mustering hall stands four blocks further south than the site was marked.** The pin is `1024, 77, -28`, so the
-hall's 16 by 16 box runs x 1024 to 1039 by z -28 to -13 - its west wall still on the cut's own west edge, and its board
-face, which is the low-z one, four south of the two ammolite markers the site was marked with. The cut's own surface
-under the old box and under the new one both reads 76 (grass, bar the 48 gravel columns of a path through the strip the
-old box vacates), so the floor course is the same one and the y did not move with the pin. A world whose hall pin is
-its own takes the move from `/tmpin hall add bree` standing at the new spot; a world that has only the source pin moves
-it at the next start. Either way the hall comes up from where it stood - its own blocks only, its base course left as
-paving - so the town gets one hall four south, not the old one and a second beside it.
+**Bree's mustering hall carries the cut's own offset, so it moved with the town.** The pin is `2030, 125, -3373` - the
+corner's own x, 6 up and 228 south of it - so the hall's 16 by 16 box runs x 2030 to 2045 by z -3373 to -3358, its
+west wall on the cut's own west edge and its board face, the low-z one, on the line the two ammolite markers were set
+on when the town stood at 1024, -256. A world whose hall pin is its own takes the move from `/tmpin hall add bree`
+standing at the new spot; a world that has only the source pin moves it at the next start. Either way the hall comes up
+from where it stood - its own blocks only, its base course left as paving - so a town gets one hall and not the old one
+and a second beside it.
 
 ## Raising it
 
@@ -45,7 +46,7 @@ paving - so the town gets one hall four south, not the old one and a second besi
 A world raises Bree on its own, either at a start after 200 ticks or as soon as a player comes within 192 blocks of
 the footprint - the cut is in the jar, so there is nothing to put in the save first. A world that already holds the
 town does nothing. The log says so at every stage: the pieces and chunks to wait for, then `the town stands at
-1024,71,-256 in N ticks (M s), dressed to its own outline`. That line, and `<save>/tolkienmobs/cuts/bree/_stands.txt`
+2030,119,-3601 in N ticks (M s), dressed to its own outline`. That line, and `<save>/tolkienmobs/cuts/bree/_stands.txt`
 beside it, is the pass finishing. Anything short of that line means it stopped part way - `/bree raise` starts it again,
 and a town that was interrupted re-lays from the beginning, because the note is only written at the end.
 
@@ -169,7 +170,7 @@ was stood in and homed twenty-four blocks to it.
 
 | the number | now | before the re-base | what it does | what moves if it moves |
 | --- | --- | --- | --- | --- |
-| `BREE_X`, `BREE_Y`, `BREE_Z` | 1024, 71, -256 | 1024, 117, -256 | where the cut's corner is planted | the whole town, its hill's foot and the drape |
+| `BREE_X`, `BREE_Y`, `BREE_Z` | 2030, 119, -3601 | 1024, 117, -256 | where the cut's corner is planted | the whole town, its hill's foot, the drape, and both pins |
 | `BREE_DECK_LIFT` | 5 | 5 | the floor over the marker course: grass line 76 | the seat, and the drape's floor |
 | `BREE_BASE` | 14 | the same | the cut's marker course, for reading its heights | the hill's foot height |
 | `BREE_FOOT` | 4 | the same | how far the rock reaches into the footprint | the join at the build's east edge |
@@ -195,6 +196,16 @@ quotes that old drawing - the ground east of the box falling from 120 to 101, th
 and the frame it describes is arithmetic until the site is walked. **A world raised at 117 is not this town any more:**
 its note names the corner it was raised at, so it no longer reads as holding Bree, and the pass would lay a second town
 at 71 over the country beside the first - a fresh world is the clean one.
+
+**The corner moved onto the drawing on 29 November 2026.** The owner walked the ground round Bucklebury and found the
+town three kilometres from Bree's own place. The reference sheet puts Bree at pixel 858, 722, which the four-lake fit
+reads as 2,278, -3,265 - 802 east and 234 north of the sheet's own Bucklebury at 1,476, -3,031, and 522 west and 319
+north of the tarn he circled - while the corner stood 1,006 west and 3,345 south of it. The cut is 496 by 672, so the
+corner that puts its middle on that block is 2,030, -3,601; the ground there reads 92 to 152, a median of 124, against
+48 to 140 at the old corner, and the nearest drawn water is the tarn 139 blocks east. `BREE_Y` went 71 to 119 so the
+grass line still stands on the median, and the hill, the flank and the ring all follow the one corner. **A world that
+already holds the old town keeps it:** the note names the corner the town was raised at, so a start lays a second Bree
+at the new corner beside the first - a fresh world is the clean one.
 
 ## What has been seen, and what has not
 

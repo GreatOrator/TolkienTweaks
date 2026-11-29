@@ -115,67 +115,18 @@ public final class Roads {
             /* Hobbiton -> Bucklebury */
             new Named("tolkienmobs:roads/planned_597_-2787_864_-2509", Kind.WILD, false, at(864, -2509),
                     at(597, -2787), null),
-            // **The road leaves Hobbiton once, and this arm starts where the owner's road stops.** It began on
-            // 868, -2518 with the one above and could not get out of the junction southwards: the village's own
-            // water lies there - x 864 to 900 and wider, from the village's south end at z -2866 up to where it
-            // meets the town's channel at z -2630 - and the walk prices water at 220 a lane times its depth and the
-            // bank beside it at 400 a step, so it paid neither and went round to the west instead: out of 868,
-            // -2518 to x 706 by z -2782, back east to 820, -2900, and south from there. `Roads are Hard` laid it so
-            // on 28 November 2026 - 405 stations of hairpin, out of the village and back - and the owner
-            // photographed what that looks like: two roads out of Hobbiton where he laid one, the left one his own
-            // and stopping, the right one this arm coming back east across z -2878 on a line he never meant.
-            //
-            // His road already carries the line clear of that water - 868, -2518 to 597, -2787 is a section that
-            // crosses nothing - so the second arm begins on its far end, and asks the drawing nothing it has not
-            // already answered. **597, -2787 to 1140, -3131 is one dry section its whole length:** no water, no
-            // span, 543 blocks east and 344 south, which `tools/sampleprobe` reads as a single road. The bend at
-            // 820, -2900 was this arm's way round the village's water; it is gone with the old beginning, because
-            // there is nothing left on this line for it to go round.
-            //
-            // The crossing arm runs from 1140, -3131 to 1380, -3200: out of the block this arm ends on, across the
-            // river once, and on to Bucklebury's own west edge, where it stops and waits for the owner to lay the
-            // rest of the way into the town (his word, 28 November 2026). It read 1203, -3131 to 1271, -3131 when
-            // the owner first pinned it, and 1140 to 1320 when it was first lengthened; both planned badly, and the
-            // second is what a fresh world laid on 28 November 2026 (`Bucklebury Ferry`). **Two ends alone do not
-            // make a crossing:** a span takes the sixteen blocks either side of its banks into itself
-            // (`EXIT_REACH`), so an end ten blocks off the water plans its stretch of road *backwards* - that was
-            // the 1203 end, seven stations running back to 1197 - and that is why the west end stands 75 blocks off
-            // the near bank.
-            //
-            // **A due-east line crosses this river twice.** The channel runs north-north-east - its middle is
-            // x 1237 at z -3145 and x 1273 at z -3061 - so a leg along z -3131 runs *along* it, and the walk,
-            // which prices water at 220 a lane times its depth and the bank beside it at 400 a step, follows the
-            // channel: it crossed at z -3108 and again at z -3085, ran the road between them back west (1283,
-            // -3108 to 1215, -3085), and stood a `bucklebury` span on each - five sections, two stone bridges 23
-            // blocks apart, and a road that reads as two. The word is the road's, so every span it makes is the
-            // stone pair. Aimed at the town the leg crosses once: `tools/sampleprobe` plans three sections - a
-            // road in from 1140, -3131, **one** span of thirty-nine columns between the banks at 1239 and 1277 on
-            // z -3212 at deck 85, and a road on to 1380, -3200. Length on the old row mends nothing: 1320 gives
-            // the same two spans and 1400 still gives two.
             new Named("tolkienmobs:roads/planned_597_-2787_1140_-3131", Kind.WILD, false, at(597, -2787),
                     at(1140, -3131), null),
             new Named("tolkienmobs:roads/planned_1379_-3183_1140_-3131", Kind.WILD, false, at(1140, -3131),
                     at(1379, -3183), "bucklebury"),
-            // **The street inside Bucklebury, which the owner laid himself and this table now remembers.** He walked it
-            // in the Michel Delving world on 29 November 2026: `planned_1477_-3271_1480_-3223`, dry, coarse dirt, its
-            // plan 51 stations from 1477, -3271 north to 1480, -3223 - the short stretch beside the town's hall, whose
-            // box is 1473..1488 by -3221..-3206. It is a street of the town rather than a road to it, so it is written
-            // here because that plan is the save's and a fresh world has to plan it again, and it is named under
-            // {@link #BUILDS} as Bucklebury's own so that it waits for the town: a street graded before the cut is
-            // laid and its ground dressed would be taken out with the country the pass settles, which is the trap the
-            // Shire leg fell into on 22 November.
             new Named("tolkienmobs:roads/planned_1477_-3271_1480_-3223", Kind.WILD, false, at(1477, -3271),
-                    at(1480, -3223), null));
+                    at(1480, -3223), null)
 
-    // What is not in the table, and why - written beside it rather than left to be guessed at:
-    // `planned_1284_-3128_1166_-3126` was planned from 1284, -3128 to the same junction with no bridge word, so its
-    // span is the standard oak pair, and it crosses the same river 23 blocks north of the stone one (its banks at
-    // z -3108, the stone span's at -3131). The owner's word on the day is to remove it: a road that is not in this
-    // table is a road a fresh world does not plan, and a world that has already walked it keeps what it laid, because
-    // nothing in the mod lifts a road. The line that stood here before the 597 one, `planned_1200_-3500_871_-2510`,
-    // went with the same edit - he replaced it - and that save still holds it laid, 307 stations in its `_2` with its
-    // span begun and not finished.
-
+            /* Bucklebury -> Bree is out on the owner's word of 29 November 2026. The leg that stood here ran from
+               1743, -3159 to 1942, -2897, which heads out of Bucklebury to the north-east and never reaches Bree, and
+               Bree has moved onto the drawing's own block at 2030, -3601 in the same change. He walks the new legs
+               in a world that holds the moved town rather than rerouting this one. */
+            );
     /**
      * Every road the world knows about, which is nothing until one is named.
      * <p>

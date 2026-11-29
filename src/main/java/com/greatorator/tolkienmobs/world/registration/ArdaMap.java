@@ -540,24 +540,30 @@ public final class ArdaMap {
     /**
      * Bree's pin: the marker course of its low north-west corner, which is the corner its cut is planted on.
      * <p>
-     * Chosen on the ground rather than out of the drawing. The town is 496 by 672, so it does not fit a cell, and the
-     * middle of the drawn cell 12/20 - where the East-West Road and the Greenway are drawn to meet - puts its south end
-     * into the stream and its ground across 44 blocks of fall. At 1024, -256 the whole box stands in cells 12/19 and
-     * 12/20, the ground under it is 101 to 130 - a drop of 28, which is the Shire village's own - nothing inside it is
-     * water, and the stream is 58 blocks east at its southern end. The cell's middle, 1280, 256, still falls inside
-     * the box, in its south half, so both drawn roads meet the town.
-     */
-    public static final int BREE_X = 1024;
-    /**
-     * The y the cut's marker course is planted at: 71 puts the town's own grass line - five over that course - on 76.
+     * <b>Moved onto the drawing on 29 November 2026.</b> 1024, -256 was surveyed by hand on 22 November 2026,
+     * before the drawing was re-based, and it was never moved with it - the owner walked the ground round
+     * Bucklebury and found no Bree east of it. The reference sheet puts Bree at pixel 858, 722, which the four-lake
+     * fit reads as 2,278, -3,265: 802 east and 234 north of the same sheet's Bucklebury at 1,476, -3,031, and 522
+     * west and 319 north of the little hill-locked tarn he circled at 2,800, -3,600. The corner stood 1,006 west
+     * and 3,345 south of it. The corner is the footprint's middle taken back half its width and half its depth:
+     * 496 by 672 puts the box at 2,030..2,525 by -3,601..-2,929, its middle on the fit's own block.
      * <p>
-     * The town's site reads 48 to 140 over its footprint since the drawing was re-based on 24 November 2026, a median
-     * of 76 with the tenth to ninetieth centiles at 62 to 82, so the grass line stands on the ground the town was
-     * surveyed at rather than on the hill its own cut carries. It was 117 while the drawing's floor was 63 and its
-     * peaks reached 350.
+     * The ground under it reads 92 to 152 over the footprint, a median of 124, and nothing inside it is water. That
+     * is the drawn Bree's own hill country, and it is close to the 101 to 130 the drawing read when the town was
+     * first surveyed - the ground the old corner stands on has read 48 to 140 with a median of 76 since the
+     * re-base, which is the second sign the town was on the wrong hill.
      */
-    public static final int BREE_Y = 71;
-    public static final int BREE_Z = -256;
+    public static final int BREE_X = 2030;
+    /**
+     * The y the cut's marker course is planted at: 119 puts the town's own grass line - five over that course - on
+     * 124, the median the site reads.
+     * <p>
+     * The site reads 92 to 152 over its footprint, a median of 124, so the grass line stands on the ground the town
+     * is planted into rather than on the hill its own cut carries - the same rule the old corner followed, 71 on a
+     * median of 76. It was 117 while the drawing's floor was 63 and its peaks reached 350.
+     */
+    public static final int BREE_Y = 119;
+    public static final int BREE_Z = -3601;
     /** How wide and how deep the town's footprint is, from its four corner markers: 496 by 672. */
     public static final int BREE_WIDE = 496;
     public static final int BREE_DEEP = 672;

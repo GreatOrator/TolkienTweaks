@@ -4,6 +4,20 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Bree is on the drawing's own Bree now: the town's corner was 3.4 km south of where the sheet puts it.**
+The owner walked the ground east of Bucklebury on 29 November 2026 and found the town nowhere near the pond he had
+circled. `BREE_X`/`BREE_Z` were 1024, -256 from the 22 November survey, taken before the drawing was re-based and
+never moved with it; the sheet's own Bree label (pixel 858, 722) reads 2,278, -3,265 through the four-lake fit, which
+is 802 east and 234 north of the sheet's Bucklebury and 522 west and 319 north of the tarn at 2,800, -3,600. The
+corner that centres the 496 by 672 footprint on it is **2,030, 119, -3,601**: ground 92 to 152, a median of 124, dry
+throughout, nearest drawn water the tarn 139 blocks east, and `BREE_Y` at 119 keeps the grass line five over the
+marker course on that median. Both pins carry their own offsets with it - `bree` to 2,065, 125, -3,376 and
+`hall:bree` to 2,030, 125, -3,373, the box 2,030..2,045 by -3,373..-3,358. **The one leg towards Bree is out of
+`Roads.NETWORK`** on his word: `planned_1743_-3159_1942_-2897` ran north-east out of Bucklebury and never arrived, so
+the roads into the new town are his to walk once it stands. **Not seen in a world:** compiled only, nothing raised at
+the new corner - look first at the hill's foot where it meets the country east of the box, at the ring's edge all
+round, and at the hall's own plot on the west edge. A world that already holds the old town keeps it, so a start there
+lays a second Bree beside the first; a fresh world is the clean one.
 **Bree's north-west bank is cut now: the ring had been reading the town's own eastern stream across the whole west and north.** The owner's 29 November look at 1024, 77, -30 found the ground standing four tall with nothing dressing it. `Dressing.mapWater` floods the whole ring, so every column carries a distance to the nearest water *and* that water's level - Bree's stream at the east edge stands about a hundred over a plain of seventy-six - and the cut test asked only whether a distance existed. Every column of the west and north therefore read as ground the water holds up and was left as the land made it, which is why the seam was one-sided: the ring filled the south-west up to the plain and cut nothing where the plain stood under the land. A cut now only stops at the water's level within `SHORE_CUT` 24 of it. **What the save said:** the west ring's fills run 220 to 278 of 320 columns in every chunk row south of z 176 and none north of it, and the country outside the plain reads 79 to 81 against the town's 76 from z -250 to z 150. `DRESS_VERSION` 3, so a world that holds the town raises and dresses it again on its next start - the raise is 462 pieces and about 84 s, and the hall comes up from where it stood. **Not seen in a world:** compiled only; the ramp the west and north now take is arithmetic, not a look. Look at the west edge from 1024, 77, -30 north to -250 and at the north edge from 1180, -256, and at the south-west where the fills already worked, for the two ends meeting.
 
 **The street the owner laid inside Bucklebury is recorded, and it waits for the town.** Read out of the Michel Delving

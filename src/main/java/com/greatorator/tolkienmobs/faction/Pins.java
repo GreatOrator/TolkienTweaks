@@ -78,9 +78,10 @@ public final class Pins extends SavedData {
             // already holds the old village keeps its own saved pin, so nothing moves under it.
             Map.entry("hobbiton", new BlockPos(1103, 81, -2529)),
             // Bree, walked in the same world: the town's own arrival point at the head of the hall's front line, one
-            // over the ground the hall's markers were set in. It was the middle of the cut's footprint - 1272, 122, 80 -
-            // which is a fifth of the way across a 496 by 672 town from its west gate.
-            Map.entry("bree", new BlockPos(1059, 77, -31)),
+            // over the ground the hall's markers were set in - the cut's corner 35 east, 6 up and 225 south of it.
+            // The town moved onto the drawing's own Bree on 29 November 2026, so this is that block carried with
+            // it: 2,065, 125, -3,376.
+            Map.entry("bree", new BlockPos(2065, 125, -3376)),
             // Bucklebury, the first village east of the crossing, pinned for a build that does not exist yet: the east
             // bank 150 east and 60 south of the Brandywine bridge at 1230, -3490, ground 90, dry from the bridge's own
             // east foot and dry the whole 1,076 blocks to Bree. The town was lifted four blocks on 27 November 2026, so
@@ -103,19 +104,16 @@ public final class Pins extends SavedData {
             // 2026 by the same offsets it had in the cut - 171 east, 14 up and 438 south of the corner - so it stands in
             // the new footprint at 1037, 84, -2479 and not two thousand blocks from it, on the ground its old village left.
             Map.entry(TownHalls.key("hobbiton"), new BlockPos(1037, 84, -2479)),
-            // Bree's mustering hall, marked in the owner's Progress Check 3 world: two blocks of ammolite at 1031 and
-            // 1032, 122, -32, set into the grass on the town's west side and pointed at the middle two blocks of the
-            // hall's own front - the 16-block side the job board is on. The hall is laid turned half round from the
-            // pin's corner (TownHalls.TURNED), which puts its board on the box's low-z face, so the line the markers
-            // stand on is that face. The pin is the block a builder stands in, which is the course above the floor.
-            // The owner moved it four south on 29 November 2026: the box runs 1024..1039 by -28..-13, its west wall
-            // still on the cut's own west edge and its board face four south of the markers, which stay in the grass
-            // where he set them. The cut's own surface under both boxes reads 76 - grass, bar the 48 gravel columns of
-            // a path through the strip the old box leaves - so the y did not move with it: 77 is the standing block and
-            // the floor course is the same one, level with the ground round it. A world that already holds the hall
-            // takes it up when its pin moves (TownHalls lifts a hall pinned elsewhere), so this is a move and not a
-            // second hall four south.
-            Map.entry(TownHalls.key("bree"), new BlockPos(1024, 77, -28)),
+            // Bree's mustering hall, marked in the owner's Progress Check 3 world: two blocks of ammolite set into
+            // the grass on the town's west side and pointed at the middle two blocks of the hall's own front - the
+            // 16-block side the job board is on. The hall is laid turned half round from the pin's corner
+            // (TownHalls.TURNED), which puts its board on the box's low-z face, so the line the markers stand on is
+            // that face. The pin is the block a builder stands in, the course above the floor, and it carries the
+            // cut's own offset from the corner - its x, 6 up and 228 south - so with the town on the drawing's Bree
+            // the box runs 2030..2045 by -3373..-3358, its west wall still on the cut's own west edge. A world that
+            // already holds the hall takes it up when its pin moves (TownHalls lifts a hall pinned elsewhere), so
+            // this is a move and not a second hall; a world that holds the old town at 1024, -256 keeps that town.
+            Map.entry(TownHalls.key("bree"), new BlockPos(2030, 125, -3373)),
             // Bucklebury's mustering hall, sited on the owner's own block of 28 November 2026: 1481, 93, -3213, the grass
             // he stood on between the two arms of the town's lake, 92 under his feet. A 16 by 16 box hung east and south
             // of that block takes the water - the scan of `Road Construction - 2` puts 81 of its 256 columns in the lake -
