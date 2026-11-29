@@ -132,6 +132,12 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
             Identifier giver = GIVER_BY_ALLIANCE[renderState.giverSkin];
             if (giver != null && skinIsLoaded(giver, true)) return giver;
         }
+        // A human with a name over him wears the face drawn under it, which is the rule the hobbits and the dwarves
+        // already follow: Barliman Butterbur is the first of them, an ordinary townsman with art of his own. A name
+        // nobody has drawn keeps the clothes of his folk, which is the ordinary state of a pack whose art arrives by
+        // degrees - so a missing file is passed over in silence, as it is for every other named body.
+        Identifier own = namedGiverSkin(renderState.giverName);
+        if (own != null && skinIsLoaded(own, false)) return own;
         Map<TolkienVariant, Identifier> byVariant = renderState.winter ? WINTER_LOCATION_BY_VARIANT : LOCATION_BY_VARIANT;
         return byVariant.get(renderState.variant);
     }
@@ -403,10 +409,10 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
         renderState.winter = animatable.isWinter();
         renderState.giverSkin = animatable.giverSkin();
         renderState.campKeeper = animatable.isCampKeeper();
-        // Only a giver or a keeper has any use for a name - the two are the humans the pack names - and
-        // asking every human in a village for one would be a string a frame for something no texture
-        // lookup will ever ask about.
-        var name = renderState.giverSkin > 0 || renderState.campKeeper ? animatable.getCustomName() : null;
+        // A name is what the pack looks a face up by, so it is read for every human now that a town has named ones:
+        // Barliman Butterbur is an ordinary innkeeper with art of his own, and a giver or a keeper is read exactly as
+        // he was. An unnamed body is one null check and no string.
+        var name = animatable.getCustomName();
         renderState.giverName = name == null ? "" : name.getString();
         sceneData(animatable, renderState, partialTick);
     }

@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Bree has its people: twenty of them, three kinds, and Barliman Butterbur at his door.** The town's class said its
+folk were a later pass, and this is that pass: `Bree.inhabit` stands **twelve Men, four hobbits of the Shire and four
+dwarves** on columns whose top is within a block of the deck at 76, with clearance to stand and ground underfoot, each
+homed twenty-four blocks to its spot so a body walks its own street rather than setting off across Bree-land. The roll
+is the town's rather than the visit's - a body counts by its `tolkienmobs:bree_folk` tag, so a second pass tops up to
+twenty and never doubles - and the chunks are never asked for, so a column in ground the level does not hold is passed
+over rather than generated for a villager. **They come up when the town does**, after the hall, and `/bree folk` stands
+them in a town that already stands. **Barliman is the one with a name:** `customnpcs/clones/1/Barliman Butterbur.json`
+gives the name, the title (Bartender) and the face, `customskins/middleearth/barlimanbutterbur.png`, which is copied in
+as `middle-earth/barliman_butterbur.png`; he is stood where `Pins` holds `bree.barliman`, which is nowhere yet - the
+owner's coordinates are still to come - and not stood at all while that is empty. **A human now wears a face drawn
+under his name:** `HumanRender` only asked for a named skin for a giver or a keeper, so an ordinary named townsman fell
+back to his folk's clothes; the ask is made for every named human now, which is the rule the hobbits and the dwarves
+already followed, and an unnamed body costs one null check. **Checked:** `compileJava` exit 0, diff-check clean, no lone
+LF, CRLF throughout. **Not seen in a world:** nobody has been stood - the deck rule, the roll and the face are read off
+the cut's own pieces, the skin's 64 by 64 size and the code, so the first look is whether twenty people read as a town
+and whether Barliman's face lands on the human model.
+
 - **Bree's mustering hall stands four blocks south, and a hall whose pin moves is taken up from where it stood.**
 The pin was 1024, 77, -32, the box 1024..1039 by -32..-17, its board on the low-z face the two ammolite markers were
 set against; it is now **1024, 77, -28**, so the box runs 1024..1039 by -28..-13 - its west wall still on the cut's own

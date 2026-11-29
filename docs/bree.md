@@ -39,6 +39,7 @@ paving - so the town gets one hall four south, not the old one and a second besi
 /tmcut table bree                its size, read from the jar, and whether its table reads aright
 /bree raise                      raise, clear and dress the town now
 /bree drape                      dress the ring again, and lay nothing of the town
+/bree folk                       stand the town's twenty, and the innkeeper if he is pinned
 ```
 
 A world raises Bree on its own, either at a start after 200 ticks or as soon as a player comes within 192 blocks of
@@ -139,6 +140,29 @@ side. What good looks like:
 | The whole town rises again on each start, or on `/bree raise` | a probe column moved more than `PROBE_SLACK` (6) - a road, a ditch, a tree felled at one of the seven | move that probe in `PROBE`/`PROBES`, or delete `<save>/tolkienmobs/cuts/bree/_stands.txt` and raise once |
 | The ring's rules changed but a world keeps the old ring | the note records `DRESS_VERSION` | 2 to 3, which makes a world that holds the town dress it again |
 | A town waterway reaches the perimeter and the ring opens it | the drape's outflow rule, the city's own: the mouth is taken out and the water laid back over the bed | nothing - unless the town's water is not supposed to leave it, in which case the channel is at the outline's top and the answer is the cut, not the drape |
+
+## 4. Is the town lived in?
+
+**Walk in from the hall and up the town's own street.** Twenty of Bree's people stand in the town once it stands -
+twelve Men, four hobbits of the Shire and four dwarves - each on a flat column of the deck, each walking the street it
+was stood in and homed twenty-four blocks to it.
+
+- **The people are on the ground, not in it.** Every one of them stands on a column whose top is within a block of the
+  deck at 76, so a hobbit is on the paving and not up to its waist in it.
+- **Nobody is on a roof or the hill.** Roofs, tree crowns and the hillside outside the walls are all a block or ten over
+  the deck, and those columns are passed over.
+- **The roll is the town's, not the visit's.** A second pass tops the town up to twenty and no further, and a body is
+  counted by its tag, so no one is stood twice and a town re-raised over itself does not collect a crowd.
+- **Barliman is at his door, if the door is pinned.** `Bree.BARLIMAN` is `bree.barliman` in `Pins`, and with no pin in a
+  world he is not stood at all - a named body in a field is worse than one nobody has placed yet.
+
+| what you see | what it means | what to change |
+| --- | --- | --- |
+| Nobody in the town at all | the town stands but the folk have not been asked for; they come with a raise, and a town that was already standing needs the word | `/bree folk` - the pass that stands them, in a town whose note says it stands |
+| Fewer than twenty, and the command says nobody was owed a place | the columns it could read were taken ones, or the town is not loaded round the caller | walk into the town and `/bree folk` again - it tops up, it never doubles |
+| People standing in a doorway or inside a wall | the column under them is flat ground but not street: the town has open floors inside its buildings | the rule is the deck and the clearance above it, so a tighter one is a change in `Bree.inhabit` - the village's own rule is the same one |
+| Barliman standing in a field, some way from any door | the pin is the block he stands in, and it is the wrong block | move the pin: `bree.barliman` in `Pins` is one line |
+| Barliman with the wrong face, or the missing-texture checker | `middle-earth/barliman_butterbur.png` is not in the pack, or the name over him is spelled differently from the file | the file is `assets/tolkienmobs/textures/entity/middle-earth/barliman_butterbur.png`; a name is looked for by its slug, so `Barliman Butterbur` asks for `barliman_butterbur` |
 
 ## The numbers, and which sum each feeds
 

@@ -4,6 +4,21 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Bree has its people, and Barliman Butterbur is prepped but not yet placed.** `Bree.inhabit` stands twenty of them -
+twelve Men, four hobbits and four dwarves, each on a column within a block of the deck at 76 with clearance above and
+ground below, each tagged `tolkienmobs:bree_folk` and homed twenty-four blocks to its spot. The pass counts before it
+stands, so a town tops up to twenty and never doubles, and it never asks for a chunk: ground the level does not hold is
+passed over. They come up with the town, after its hall, and `/bree folk` stands them in a town that already stands -
+which is what the Michael Delving world needs, since its Bree was raised before this existed. **Barliman is the one
+with a name and a face of his own:** his clone gives the name, his title (Bartender) and the 64 by 64 skin, which now
+sits at `assets/tolkienmobs/textures/entity/middle-earth/barliman_butterbur.png` and is found by the name over his
+head - `HumanRender` had only asked for a named skin for a giver or a keeper, so that ask is made for every named human
+now, as `HobbitRender` and `DwarfRender` already did. **What he waits for is his ground:** `Bree.BARLIMAN` is
+`bree.barliman` in `Pins`, and it is not in `Pins.SOURCE` yet - the owner is generating a world to walk the door and
+send the coordinates, and until the pin exists no Barliman is stood. **Next:** the coordinates, one line in
+`Pins.SOURCE`; then a look at whether twenty reads as a town and whether the face lands on the human model. **Not seen
+in a world:** nobody stood, no face drawn, no count checked.
+
 **Bree's mustering hall is four blocks south, at 1024, 77, -28, and a hall whose pin moves is a move rather than a second
 hall.** The pin was 1024, 77, -32, the box 1024..1039 by -32..-17 with its board on the low-z face the two ammolite
 markers were set against; the new pin puts the box at 1024..1039 by -28..-13, its west wall still on the cut's own west

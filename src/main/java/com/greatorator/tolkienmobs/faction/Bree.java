@@ -1,5 +1,6 @@
 package com.greatorator.tolkienmobs.faction;
 
+import com.greatorator.tolkienmobs.init.TolkienEntities;
 import com.greatorator.tolkienmobs.world.registration.ArdaMap;
 import com.greatorator.tolkienmobs.world.registration.TolkienDimensions;
 import com.mojang.brigadier.context.CommandContext;
@@ -11,9 +12,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -51,8 +58,10 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * the town's own floor as its deck and its trees left out of its shape.</li>
  * </ul>
  * <p>
- * What is not here is the village's own folk and its hall: Bree's people and Bree's hall are a later pass, and the
- * town is worth standing before either is written into it.
+ * What comes after the pass is the town's hall and its people, in that order: the hall is one pinned per town and
+ * raised once the town is finished ({@link TownHalls}), and the twenty who live in Bree - twelve Men, four hobbits and
+ * four dwarves - are stood on the deck the drape dressed, with the innkeeper pinned by name and wearing the face drawn
+ * under it. Both come up when the town does, and `/bree folk` stands them in a town that already stands.
  */
 @EventBusSubscriber(modid = MODID)
 public final class Bree {
@@ -85,6 +94,30 @@ public final class Bree {
 
     /** What the note's probes answer: the ground is there, it is gone, or the level holds no chunk to ask. */
     private static final int PRESENT = 1, GONE = 0, UNASKED = -1;
+
+    /** How many of the town's people stand in it, and how far one of them may walk from where it was stood. */
+    private static final int FOLK = 20;
+    private static final String FOLK_TAG = "tolkienmobs:bree_folk";
+    private static final int FOLK_HOME = 24;
+    /**
+     * What the town's twenty are: twelve Men, four hobbits and four dwarves - the rest of the count being the third
+     * kind. Bree is where the three meet, and the road through it carries all of them, so a town of one kind would not
+     * be this town.
+     */
+    private static final int MEN = 12, HOBBITS = 4;
+    /** How many columns the town looks along to find its people a place to stand. */
+    private static final int FOLK_TRIES = 1600;
+    /**
+     * Barliman Butterbur, the innkeeper, and the pin his ground is written under.
+     * <p>
+     * He is the one of Bree's people with a name over him, and a name is what his face is found by: the renderer looks
+     * for {@code middle-earth/barliman_butterbur.png} by the name he is wearing, the same rule the pack's other named
+     * folk follow. The pin is the block he stands in - written under a key of its own rather than into the town's, so a
+     * door can be re-sited without a piece of the town being touched.
+     */
+    public static final String BARLIMAN = "bree.barliman";
+    private static final String BARLIMAN_NAME = "Barliman Butterbur";
+    private static final String BARLIMAN_TAG = "tolkienmobs:bree_barliman";
 
     /** One probe as the note keeps it: the top of a column and the block under it, or -1 and nothing when unread. */
     private record Probe(int top, @Nullable String block) {
@@ -212,7 +245,125 @@ public final class Bree {
         event.getDispatcher().register(Commands.literal("bree")
                 .requires(source -> Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source))
                 .then(Commands.literal("raise").executes(Bree::raiseNow))
-                .then(Commands.literal("drape").executes(Bree::drapeNow)));
+                .then(Commands.literal("drape").executes(Bree::drapeNow))
+                .then(Commands.literal("folk").executes(Bree::folkNow)));
+    }
+
+    /**
+     * Stands the town's own people on the deck it was dressed to, and answers how many were stood.
+     * <p>
+     * Twenty of them, which is what a town reads as inhabited from its own street: twelve Men of Bree, four hobbits of
+     * the Shire and four dwarves. Only the flat of the town will do - a column whose top is within a block of the deck,
+     * with room to stand and something to stand on - so the roofs and the hillside are passed over rather than filled
+     * with people. A town that already holds some of them is topped up to {@link #FOLK} and no further, and a body is
+     * counted by its tag, so a second word stands nobody twice.
+     * <p>
+     * The chunks are never asked for: a column in a chunk the level does not hold is passed over, because standing
+     * twenty people is not worth generating a town of thirteen hundred chunks for. That is why the count can come back
+     * short in a world where the town is not loaded round the caller, and why a second word tops it up.
+     */
+    private static int inhabit(ServerLevel level) {
+        BlockPos corner = ArdaMap.breePlan();
+        List<CutCommands.Part> parts;
+        try {
+            parts = CutCommands.parts(level, CUT);
+        } catch (IOException unreadable) {
+            LOGGER.warn("Bree: the town's people wait - its cut could not be read: {}", unreadable.getMessage());
+            return 0;
+        }
+        if (parts.isEmpty()) return 0;
+        CutCommands.Box box = CutCommands.Box.of(parts, corner);
+        int deck = corner.getY() + ArdaMap.BREE_DECK_LIFT + 1;
+        int there = level.getEntities((Entity) null, new AABB(box.lowX(), box.lowY(), box.lowZ(),
+                        box.highX() + 1, box.highY() + 1, box.highZ() + 1),
+                body -> body.entityTags().contains(FOLK_TAG)).size();
+        RandomSource random = level.getRandom();
+        int stood = 0;
+        for (int tries = 0; there + stood < FOLK && tries < FOLK_TRIES; tries++) {
+            int x = random.nextInt(box.lowX(), box.highX() + 1);
+            int z = random.nextInt(box.lowZ(), box.highZ() + 1);
+            if (!level.isLoaded(new BlockPos(x, deck, z))) continue;
+            int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (Math.abs(top - deck) > 1) continue;
+            BlockPos spot = new BlockPos(x, top, z);
+            if (!level.getBlockState(spot).getCollisionShape(level, spot).isEmpty()) continue;
+            if (!level.getBlockState(spot.above()).getCollisionShape(level, spot.above()).isEmpty()) continue;
+            if (level.getBlockState(spot.below()).getCollisionShape(level, spot.below()).isEmpty()) continue;
+            if (standFolk(level, spot, there + stood)) stood++;
+        }
+        if (stood > 0) {
+            LOGGER.info("Bree: {} of the town's folk are standing at {}, {} were there already",
+                    stood, corner.toShortString(), there);
+        }
+        return stood;
+    }
+
+    /**
+     * One of the town's people, of the kind its place in the roll gives it, standing where it was put and homed to it.
+     * <p>
+     * Homed rather than held still: a town's people walk the street they were stood in, and a body that wanders twenty
+     * blocks comes back rather than setting off across the Bree-land.
+     */
+    private static boolean standFolk(ServerLevel level, BlockPos spot, int index) {
+        EntityType<? extends Mob> kind = index < MEN ? TolkienEntities.ENTITY_TTM_HUMAN.get()
+                : index < MEN + HOBBITS ? TolkienEntities.ENTITY_TTM_HOBBIT.get()
+                : TolkienEntities.ENTITY_TTM_DWARF.get();
+        Entity body = kind.create(level, EntitySpawnReason.EVENT);
+        if (!(body instanceof Mob person)) return false;
+        person.snapTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D,
+                level.getRandom().nextFloat() * 360.0F, 0.0F);
+        person.setPersistenceRequired();
+        person.addTag(FOLK_TAG);
+        person.setHomeTo(spot, FOLK_HOME);
+        return level.addFreshEntity(person);
+    }
+
+    /**
+     * Stands Barliman Butterbur where this world has pinned him, once, and answers whether he was stood.
+     * <p>
+     * He is the town's innkeeper and the only one of its people with a name over him, so he is the only one whose face
+     * is looked for under that name - {@code middle-earth/barliman_butterbur.png}. The pin is the block he stands in,
+     * which is where the door of his inn will be, so the body and the build cannot drift apart. With no pin in this
+     * world he is not stood at all: a named body in a field is worse than one nobody has placed yet.
+     */
+    private static boolean standBarliman(ServerLevel level) {
+        BlockPos pin = Pins.at(level, BARLIMAN);
+        if (pin == null || !level.isLoaded(pin)) return false;
+        if (!level.getEntities((Entity) null, new AABB(pin).inflate(8),
+                body -> body.entityTags().contains(BARLIMAN_TAG)).isEmpty()) return false;
+        Entity body = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
+        if (!(body instanceof Mob man)) return false;
+        man.snapTo(pin.getX() + 0.5D, pin.getY(), pin.getZ() + 0.5D,
+                level.getRandom().nextFloat() * 360.0F, 0.0F);
+        man.setCustomName(Component.literal(BARLIMAN_NAME));
+        man.setCustomNameVisible(true);
+        man.setPersistenceRequired();
+        man.addTag(BARLIMAN_TAG);
+        man.setHomeTo(pin, FOLK_HOME / 2);
+        if (!level.addFreshEntity(man)) return false;
+        LOGGER.info("Bree: {} is at the door of his inn, {}", BARLIMAN_NAME, pin.toShortString());
+        return true;
+    }
+
+    /** Stands the town's people now, in a town that already stands. */
+    private static int folkNow(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        ServerLevel level = source.getServer().getLevel(TolkienDimensions.ARDA);
+        if (level == null) {
+            source.sendFailure(Component.literal("There is no Arda on this server."));
+            return 0;
+        }
+        if (!complete(level)) {
+            source.sendFailure(Component.literal("Bree does not stand here yet - its people come up with the town."));
+            return 0;
+        }
+        int stood = inhabit(level);
+        boolean barliman = standBarliman(level);
+        String tail = stood == 0 && !barliman
+                ? " Nobody was owed a place: every one the town has is taken, or its ground is not loaded here."
+                : barliman ? " Barliman stands at the door of his inn." : "";
+        source.sendSuccess(() -> Component.literal("Stood " + stood + " of Bree's folk." + tail), true);
+        return stood + (barliman ? 1 : 0);
     }
 
     /**
@@ -324,6 +475,10 @@ public final class Bree {
                 // footprint and dressed the ring, and a hall stood in that ground first would have been cleared with
                 // the country. After the note, so the raise finds the town finished rather than still coming up.
                 if (!work.dressOnly) TownHalls.raise(level, "bree");
+                // The town's people come last for the same reason its hall does: the pass has just laid the cut and
+                // dressed the ground round it, and a body stood in that ground first would have been left in the
+                // country it was cleared out of.
+                if (!work.dressOnly) inhabit(level);
                 if (work.dressOnly) {
                     LOGGER.info("Bree: the ground round the town is dressed in {} ticks ({} s)", work.ticks,
                             String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D));
