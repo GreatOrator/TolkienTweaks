@@ -77,10 +77,11 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * piece plants is the town's and stays;</li>
  * <li>the ring outside the site eased back to the ground at the site's own edge, cut down where it stands over it and
  * built up where it stands under it, water and trees left alone;</li>
- * <li>the mill's basin, whose water is its own lowest course and whose ground is four courses over it, and the Town
- * Hole's flank, whose hill ends in a wall up to 33 blocks high at the box's own edge - its rim is cut to a graded foot
- * from the ground at the box's line to the hill's own height eight columns in, the west face kept because that is the
- * lane's cut.</li>
+ * <li>the mill's basin, whose water is its own lowest course and whose ground is four courses over it, and the mayor's
+ * hill - the Town Hole is a 55 by 60 prism of earth whose sides stand in a wall up to 33 blocks high, so its north,
+ * east and south are given a fall <em>outside</em> the box, from the crown at the box's edge to the country's ground
+ * over 7, 17 and 30 columns, rounded at the corners; the west face is kept, because that is the burrow lane's cut and
+ * the door is in it.</li>
  * </ul>
  * The note at {@code cuts/micheldelving/_stands.txt} is written when the last of those is done, so a world that holds
  * it holds the whole town and not a half-buried one. What is not here is the pieces' own repair - the Town Hole's nine
@@ -101,10 +102,12 @@ public final class MichelDelving {
     private static final double BUDGET_MS = 5.0D;
     /** How far outside the site the drape settles the ring, in blocks. */
     private static final int DRAPE_REACH = 12;
-    /** How far in from the Town Hole's box its flank is cut to the ground, in columns. */
-    private static final int FLANK_BAND = 10;
-    /** How much further in one column's flank may reach than its neighbours': the hill's foot wanders, a box's does not. */
-    private static final int FLANK_FEATHER = 6;
+    /** How far outside the Town Hole's box its hill falls away, in columns, on its three open sides. */
+    private static final int HILL_NORTH = 7;
+    private static final int HILL_EAST = 17;
+    private static final int HILL_SOUTH = 30;
+    /** How many columns of the hill's skirt one unit of work takes. */
+    private static final int HILL_PER_UNIT = 400;
     /** How many columns of the site or the ring one unit of work takes. */
     private static final int COLUMNS_PER_UNIT = 1000;
     /** The note beside the cut: what plan, at what pin, in what version, so a world knows the town is done. */
@@ -121,11 +124,13 @@ public final class MichelDelving {
      * pulled the frames out of the roofs a block at a time, which left the mill 273 of its 508 oak logs short and the
      * town hall 72, so five asks the shape whether a cell is the town's before it takes a block - and a town four laid
      * has to be laid again to have its timber back, which is the one thing four's note, standing as it does, will not
-     * let a raise do. A note
+     * let a raise do. Six slopes the mayor's hill: five cut its rim inside the box, which is a chamfer on a prism and
+     * still reads as a box, so six builds the hill's fall away outside the box on its three open sides instead, and
+     * leaves the box's own wall buried under it. A note
      * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
      * plan's, and laying one twice is the same piece - and then settles its ground.
      */
-    private static final int PLAN_VERSION = 5;
+    private static final int PLAN_VERSION = 6;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
@@ -514,7 +519,7 @@ public final class MichelDelving {
      * <p>
      * A town laid by an older pass is dressed too, and that is the case this command is most useful for: its pieces are
      * down and its note says an older pass wrote them, so the ground stages run over it - the hollows cleared, the ring
-     * settled, the basin and the flank cut - and the note is written again by this pass.
+     * settled, the basin and the hill built - and the note is written again by this pass.
      */
     private static int drapeNow(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
@@ -543,9 +548,9 @@ public final class MichelDelving {
         }
         source.sendSuccess(() -> Component.literal(stale
                 ? "Settling Michel Delving's ground: the country out of its hollows, the ring, the mill's basin and"
-                + " the Town Hole's flank, no block of the town laid."
-                : "Dressing Michel Delving again: the ring, the mill's basin and the Town Hole's flank, no block of the"
-                + " town laid."), true);
+                + " the mayor's hill, no block of the town laid."
+                : "Dressing Michel Delving again: the ring, the mill's basin and the mayor's hill, no block of the town"
+                + " laid."), true);
         return 1;
     }
 
@@ -620,9 +625,9 @@ public final class MichelDelving {
             note(level, work.pin, work.plan);
             LOGGER.info("Michel Delving: the town stands at {} - {} pieces laid, {} columns cleared, {} blocks of"
                             + " the country's trees taken out, {} blocks of ground moved in the ring, {} in the mill's"
-                            + " basin and {} on the Town Hole's flank, in {} ticks ({} s)",
+                            + " basin and {} on the mayor's hill, in {} ticks ({} s)",
                     work.pin.toShortString(), work.plan.pieces().size(), work.cleared, work.trees,
-                    work.draped, work.basin, work.flank, work.ticks,
+                    work.draped, work.basin, work.hill, work.ticks,
                     String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D));
         } catch (IOException unreadable) {
             LOGGER.warn("Michel Delving: the town could not be raised: {}", unreadable.getMessage());
@@ -698,7 +703,7 @@ public final class MichelDelving {
         private int cleared;
         private int draped;
         private int basin;
-        private int flank;
+        private int hill;
         private int ticks;
         /** 0 ground, 1 laying, 2 clearing, 3 the trees, 4 draping, 5 the earthworks; a drape starts at 4. */
         private int stage;
@@ -710,7 +715,8 @@ public final class MichelDelving {
         private CutCommands.Shape shape;
         private int chunk;
         private boolean worked;
-        private int flankRow;
+        private int hillColumn;
+        private int hillColumns;
 
         private Standing(Plan plan, BlockPos pin, int from) {
             this.plan = plan;
@@ -850,27 +856,30 @@ public final class MichelDelving {
         }
 
         /**
-         * The two earthworks the survey left: the mill's basin and the Town Hole's flank, each run once.
+         * The two earthworks the survey left, each run once: the mill's basin and the mayor's hill.
          * <p>
          * The mill's water is its own lowest course and the clear opens it as it opens any column whose top is under
          * the country's ground; the basin pass takes anything still standing over the water, so the cut cannot be
-         * left half made by a rim that took the country off to the wrong line. The Town Hole's hill ends at its box's
-         * edge in a wall up to 33 blocks high, so its rim is cut to a graded foot - the ground at the box's line,
-         * rising to the hill's own height {@link #FLANK_BAND} columns in. The west face is kept: that is the lane's
-         * own cut. The rim is cut two rows of its box at a time, the way the clear is banded.
+         * left half made by a rim that took the country off to the wrong line. The Town Hole is a 55 by 60 prism of
+         * earth, and cutting its rim inside the box only chamfers a prism - five did that, and the hole still read as
+         * a box with a hobbit door in one face. Six builds the hill's fall <em>outside</em> the box instead: on the
+         * north, east and south the ground is raised to a line that starts at the hill's own crown at the box's edge
+         * and eases to the country's ground at {@link #HILL_NORTH}, {@link #HILL_EAST} and {@link #HILL_SOUTH}
+         * columns out, inside the circle that rounds the corners, so the box's wall becomes a hill's crown instead of
+         * its face. The west face is left alone: that is the burrow lane's own cut, and the door is in it.
          */
         private boolean earthworks(ServerLevel level) throws IOException {
             if (this.shape == null) this.shape = shape(level, this.plan, this.lowDy);
             if (!this.worked) {
                 this.worked = true;
                 this.basin = basin(level, this.plan, this.pin);
+                this.hillColumns = hillColumns(level, this.plan);
             }
-            int rows = flankRows(level, this.plan);
-            int upto = Math.min(rows, this.flankRow + 2);
-            this.flank += flank(level, this.plan, this.pin, this.shape, this.lowX, this.lowZ, this.lowY,
-                    this.flankRow, upto);
-            this.flankRow = upto;
-            if (this.flankRow < rows) return false;
+            int upto = Math.min(this.hillColumns, this.hillColumn + HILL_PER_UNIT);
+            this.hill += hill(level, this.plan, this.pin, this.shape, this.lowX, this.lowZ, this.lowY,
+                    this.hillColumn, upto);
+            this.hillColumn = upto;
+            if (this.hillColumn < this.hillColumns) return false;
             this.stage = 6;
             return true;
         }
@@ -929,24 +938,8 @@ public final class MichelDelving {
         return moved;
     }
 
-    /**
-     * Cuts the Town Hole's rim to a graded foot: the ground at the box's line and the hill's own height
-     * {@link #FLANK_BAND} columns in, eased between. The west face is left as it was cut, because that is the lane.
-     *
-     * @return how many blocks were moved
-     */
-    /** How many rows across the Town Hole's box the flank is cut in, or nought when there is no hole. */
-    private static int flankRows(ServerLevel level, Plan read) throws IOException {
-        Piece hole = read.pieces().stream().filter(piece -> piece.name().equals("town_hole")).findFirst()
-                .orElse(null);
-        if (hole == null) return 0;
-        Vec3i size = size(raw(level, hole.name()));
-        boolean turned = hole.turn() == Rotation.CLOCKWISE_90 || hole.turn() == Rotation.COUNTERCLOCKWISE_90;
-        return turned ? size.getZ() : size.getX();
-    }
-
-    private static int flank(ServerLevel level, Plan read, BlockPos pin, CutCommands.Shape shape,
-                             int lowX, int lowZ, int lowY, int fromDx, int toDx) throws IOException {
+    /** How many columns the mayor's hill's fall is built over, or nought when there is no hole. */
+    private static int hillColumns(ServerLevel level, Plan read) throws IOException {
         Piece hole = read.pieces().stream().filter(piece -> piece.name().equals("town_hole")).findFirst()
                 .orElse(null);
         if (hole == null) return 0;
@@ -954,38 +947,60 @@ public final class MichelDelving {
         boolean turned = hole.turn() == Rotation.CLOCKWISE_90 || hole.turn() == Rotation.COUNTERCLOCKWISE_90;
         int wide = turned ? size.getZ() : size.getX();
         int deep = turned ? size.getX() : size.getZ();
-        int lowHX = pin.getX() + hole.dx();
-        int lowHZ = pin.getZ() + hole.dz();
+        return (wide + HILL_EAST) * (deep + HILL_NORTH + HILL_SOUTH);
+    }
+
+    /**
+     * Builds the mayor's hill's fall away from its box, a band of columns at a time.
+     * <p>
+     * A column outside the box on its north, east or south takes the crown of the nearest box column and a line
+     * between that crown and its own ground: the crown at the box's edge and the ground at the side's reach, eased
+     * between, and inside a circle so the hill rounds at the corners instead of stepping. The ground is raised to the
+     * line and the block at the line is turf, which is what turns the prism's wall into a crown and buries it. The
+     * west is skipped: that face is the burrow lane's cut, and the door is in it.
+     *
+     * @return how many blocks were moved
+     */
+    private static int hill(ServerLevel level, Plan read, BlockPos pin, CutCommands.Shape shape,
+                            int lowX, int lowZ, int lowY, int from, int upto) throws IOException {
+        Piece hole = read.pieces().stream().filter(piece -> piece.name().equals("town_hole")).findFirst()
+                .orElse(null);
+        if (hole == null) return 0;
+        Vec3i size = size(raw(level, hole.name()));
+        boolean turned = hole.turn() == Rotation.CLOCKWISE_90 || hole.turn() == Rotation.COUNTERCLOCKWISE_90;
+        int wide = turned ? size.getZ() : size.getX();
+        int deep = turned ? size.getX() : size.getZ();
+        int holeX = pin.getX() + hole.dx();
+        int holeZ = pin.getZ() + hole.dz();
+        int gridWide = wide + HILL_EAST;
+        int gridDeep = deep + HILL_NORTH + HILL_SOUTH;
         int moved = 0;
-        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-        for (int dx = Math.max(0, fromDx); dx < Math.min(wide, toDx); dx++) {
-            for (int dz = 0; dz < deep; dz++) {
-                if (dx == 0) continue;
-                int x = lowHX + dx;
-                int z = lowHZ + dz;
-                int inset = Math.min(Math.min(dx, wide - 1 - dx), Math.min(dz, deep - 1 - dz));
-                // The hill's foot wanders. A band of the same width on every side of the box is exactly a box, and the
-                // hole read as one because its cut was that box's four straight lines; each column takes its own reach
-                // now, so the foot of the slope runs in and out the way a hill's own does and no two neighbours end
-                // their cut on the same line.
-                int reach = Math.max(1, FLANK_BAND
-                        + Math.floorMod(CutCommands.wander(x, z), FLANK_FEATHER + 1));
-                if (inset >= reach) continue;
-                int column = (z - lowZ) * read.wide() + (x - lowX);
-                if (column < 0 || column >= shape.top().length) continue;
-                int top = shape.top()[column];
-                if (top == NONE) continue;
-                int ceiling = lowY + top;
-                int ground = footing(level, x, z);
-                if (ground == NONE || ground >= ceiling) continue;
-                int line = ground + 1 + (int) Math.round((ceiling - ground - 1) * ease(inset / (double) reach));
-                for (int y = ceiling; y > line; y--) {
-                    BlockState state = level.getBlockState(at.set(x, y, z));
-                    if (state.isAir()) continue;
-                    level.setBlock(at, Blocks.AIR.defaultBlockState(), 2);
-                    moved++;
-                }
-            }
+        for (int index = Math.max(0, from); index < Math.min(upto, gridWide * gridDeep); index++) {
+            int dx = index / gridDeep;
+            int dz = index % gridDeep - HILL_NORTH;
+            if (dx < wide && dz >= 0 && dz < deep) continue;
+            int outX = dx < wide ? 0 : dx - (wide - 1);
+            int outZ = dz < 0 ? -dz : (dz >= deep ? dz - (deep - 1) : 0);
+            int reach;
+            if (dz < 0) reach = HILL_NORTH;
+            else if (dz >= deep) reach = HILL_SOUTH;
+            else reach = Integer.MAX_VALUE;
+            if (outX > 0) reach = Math.min(reach, HILL_EAST);
+            if (reach == Integer.MAX_VALUE) continue;
+            double distance = Math.sqrt((double) outX * outX + (double) outZ * outZ);
+            if (distance >= reach) continue;
+            int x = holeX + dx;
+            int z = holeZ + dz;
+            int sx = holeX - lowX + Math.min(wide - 1, Math.max(0, dx));
+            int sz = holeZ - lowZ + Math.min(deep - 1, Math.max(0, dz));
+            if (sx < 0 || sx >= read.wide() || sz < 0 || sz >= read.deep()) continue;
+            int top = shape.top()[sz * read.wide() + sx];
+            if (top == NONE) continue;
+            int crown = lowY + top;
+            int ground = footing(level, x, z);
+            if (ground == NONE || ground >= crown) continue;
+            int line = ground + (int) Math.round((crown - ground) * (1.0D - ease(distance / reach)));
+            moved += settle(level, x, z, ground, line);
         }
         return moved;
     }

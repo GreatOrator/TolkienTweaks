@@ -37,6 +37,7 @@ lays, and ``--map`` prints a coarse plan. Sizes, doors and door facings are read
 themselves, so a reconverted piece cannot leave the table lying about its footprint, and a door
 that no longer opens where the table says fails the check.
 """
+import os
 import argparse
 import json
 import pathlib
@@ -64,7 +65,7 @@ BOUND = (-192, -160, 384, 320)
 
 LANES = [
     # name, rect, road tile
-    ("the High, west", (-186, -2, 161, 5), "road_5"),
+    ("the High, west", (-186, -2, 162, 5), "road_5"),
     ("the High, east", (24, -2, 161, 5), "road_5"),
     ("the Cross, north", (-2, -155, 5, 137), "road_5"),
     ("the Cross, south", (-2, 18, 5, 135), "road_5"),
@@ -72,6 +73,9 @@ LANES = [
     ("the south lane", (-26, 57, 158, 4), "road_4"),
     ("the town hall close", (-28, -58, 3, 40), "road_3"),
     ("the burrow lane", (-145, -2, 4, 73), "road_4"),
+    # The lane through the south-east, so the burrows south of the market have a way in. It
+    # starts on the Cross and runs east between the south row and the hedge.
+    ("the low lane", (-2, 100, 122, 4), "road_4"),
 ]
 
 YARDS = [
@@ -87,8 +91,10 @@ HOUSES = [
          why="the square is the crossroads, and the pin stands in it"),
     dict(piece="well", corner=(27, -20), rot=0, floor=0, front=None, on_paving=True,
          why="the well yard, a widening east of the square"),
-    dict(piece="auction_house", corner=(-85, 3), rot=0, floor=0, front="north",
-         why="on the High west of the square, its portico to the lane; it carries no door block"),
+    dict(piece="auction_house", corner=(-68, 3), rot=0, floor=0, front="north",
+         why="on the High west of the square, its portico to the lane; it carries no door block, "
+             "and it stands 17 east of where it did, off the Town Hole's east foot so the hill "
+             "has room to fall away"),
     dict(piece="town_hall", corner=(-67, -57), rot=0, floor=1, front="east",
          why="its courtyard is the east third of the box, so the close is its front"),
     dict(piece="mathom_house", corner=(8, -57), rot=0, floor=1, front="north",
@@ -160,12 +166,17 @@ ROADS = [
     ("road_4", "the south lane", "x", 0, "low"),
     ("road_3", "the town hall close", "z", 90, "low"),
     ("road_4", "the burrow lane", "z", 90, "low"),
+    ("road_4", "the low lane", "x", 0, "low"),
 ]
 
 PIECES = ["auction_house", "blockhouse", "cottage", "granary", "hedge_gate", "hedge_wall",
           "hedge_wall_2", "hedge_wall_3", "hedge_wall_5", "market", "mathom_house", "mill",
           "road_3", "road_4", "road_5", "smial", "town_hall", "town_hole", "trading_hall",
-          "well"]
+          "well",
+          # the town's own additions: workshops, houses, burrows and street furniture
+          "house_a", "house_b", "house_c", "smithy", "bakery", "inn",
+          "hole_a", "hole_b", "hole_c", "lamp", "bench", "signpost",
+          "oak_tree", "pine_tree"]
 
 DIRS = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
 LANE = dict((name, rect) for name, rect, _ in LANES)
@@ -319,6 +330,47 @@ def hedge_rows():
     return out
 
 
+# --- the hill the Town Hole's earthwork builds ------------------------------------------------
+# The mayor's hole is a 55 by 60 prism of earth, so its three outer sides stand in a wall however
+# the rim is cut. The pass now builds a slope outside the box on the north, east and south - the
+# west is the burrow lane's own cut - falling from the hill's crown to the ground within the reach
+# of each side, and rounding at the corners. These are the same three numbers the Java pass uses,
+# and this is the reservation that keeps a house, a lamp or a tree off the slope.
+HILL_REACH = dict(north=7, east=17, south=30)
+
+
+def town_hole():
+    return [r for r in HOUSES if r["piece"] == "town_hole"][0]
+
+
+def hill_skirt_cells():
+    """The columns the hill's slope will stand on: outside the hole's box on three sides, within
+    each side's reach and inside the circle that rounds the corners."""
+    hole = town_hole()
+    size, _ = template("town_hole")
+    x0, z0, wide, deep = rect(hole["corner"], size, hole["rot"])
+    out = set()
+    for x in range(x0, x0 + wide + HILL_REACH["east"]):
+        for z in range(z0 - HILL_REACH["north"], z0 + deep + HILL_REACH["south"]):
+            if x < x0 + wide and z0 <= z < z0 + deep:
+                continue
+            dx = max(0, x - (x0 + wide - 1))
+            reach = None
+            if z < z0:
+                dz, reach = z0 - z, HILL_REACH["north"]
+            elif z >= z0 + deep:
+                dz, reach = z - (z0 + deep - 1), HILL_REACH["south"]
+            else:
+                dz = 0
+            if x >= x0 + wide:
+                reach = HILL_REACH["east"] if reach is None else min(reach, HILL_REACH["east"])
+            if reach is None:
+                continue
+            if (dx * dx + dz * dz) ** 0.5 < reach:
+                out.add((x, z))
+    return out
+
+
 def step(at, axis, base, inward, from_bay, count):
     """The piers that turn one bay into the next, in the five columns a tile starts on."""
     size, _ = template("hedge_wall_5")
@@ -361,7 +413,8 @@ def flood(blocked):
 
 
 def solid_rows():
-    """Every solid instance: houses, gates, hedge tiles and piers, with its box."""
+    """Every solid instance: houses, gates, hedge tiles and piers, the street furniture and the
+    trees, with its box."""
     out = []
     for row in HOUSES:
         size, _ = template(row["piece"])
@@ -372,6 +425,9 @@ def solid_rows():
         out.append(dict(row, piece="hedge_gate", template="hedge_gate", kind="gate", floor=0,
                         box=rect(row["corner"], size, row["rot"])))
     out.extend(hedge_rows())
+    for row in DRESSED:
+        size, _ = template(row["piece"])
+        out.append(dict(row, template=row["piece"], box=rect(row["corner"], size, row["rot"])))
     return out
 
 
@@ -404,6 +460,197 @@ def road_rows():
             tiles[0]["odd"] = odd
         out.extend(tiles)
     return out
+
+
+# --- the town's other buildings ---------------------------------------------------------------
+# The site is 384 by 320 and the twenty pieces of the survey stand in its middle, so the town's
+# edge was parkland. This is what turns a green with a hall in it into a town: a row of houses and
+# workshops along the east High, a street of hobbit holes south of the market, a lane through the
+# south-east so those burrows have a way in, and the things that stand in a street.
+ROT = {"south": 0, "north": 180, "east": 270, "west": 90}
+NEW_HOUSES = ("house_a", "house_b", "house_c", "smithy", "bakery", "inn",
+              "hole_a", "hole_b", "hole_c")
+
+
+def _ring():
+    """Every cell the hedge and the gates stand on, which is where nothing else may be placed."""
+    out = set()
+    for row in hedge_rows():
+        size, _ = template(row["piece"])
+        out.update(cells_of(rect(row["corner"], size, row["rot"])))
+    for gate in GATES:
+        size, _ = template("hedge_gate")
+        out.update(cells_of(rect(gate["corner"], size, gate["rot"])))
+    return out
+
+
+def neighbourhood():
+    """The new houses, workshops and burrows, each row placed along a lane's own paving edge.
+
+    A row starts at a given point and walks along its lane until the next piece fits clear of
+    everything already standing - the surveyed houses, the lanes and yards, the hedge and the
+    ground the hill's slope will take. A piece's front row is the lane itself, which is what
+    keeps every door on paving.
+    """
+    paved = [r for _, r, _ in LANES] + [r for _, r in YARDS]
+    blocked = _ring() | hill_skirt_cells()
+    taken = [rect(r["corner"], template(r["piece"])[0], r["rot"]) for r in HOUSES]
+    taken += [rect(r["corner"], template("hedge_gate")[0], r["rot"]) for r in GATES]
+    out = []
+
+    def fits(box):
+        if any(overlap(box, other) for other in taken):
+            return False
+        if any(overlap(box, lane) for lane in paved):
+            return False
+        return not any(cell in blocked for cell in cells_of(box))
+
+    def run(pieces, start, fixed, front, gap=3):
+        at = start
+        for name in pieces:
+            size, _ = template(name)
+            if front in ("south", "north"):
+                width, depth = size[0], size[2]
+            else:
+                width, depth = size[2], size[0]
+            for _ in range(400):
+                if front == "south":
+                    corner = (at, fixed - depth)
+                elif front == "north":
+                    corner = (at, fixed + 1)
+                elif front == "east":
+                    corner = (fixed - width, at)
+                else:
+                    corner = (fixed + 1, at)
+                box = rect(corner, size, ROT[front])
+                if fits(box):
+                    out.append(dict(piece=name, corner=corner, rot=ROT[front], floor=1,
+                                    front=front,
+                                    why="a %s fronting %s" %
+                                        (name.rstrip("_abc").replace("_", " "),
+                                         "the lane")))
+                    taken.append(box)
+                    at += (width if front in ("south", "north") else depth) + gap
+                    break
+                at += 1
+            else:
+                raise SystemExit("no room in the row for %s from %d" % (name, start))
+
+    # The Men's quarter: the east High, both sides, workshops nearest the market.
+    run(["smithy", "bakery", "house_a", "house_b", "house_c", "house_a", "house_b",
+         "house_c"], 40, -2, "south")
+    run(["inn", "house_a", "house_b", "house_c", "house_a", "house_b", "house_c",
+         "house_a"], 30, 2, "north")
+    # Hobbit holes: the Cross's north and south verges, and the low lane's two sides.
+    run(["hole_a", "hole_b", "hole_c", "hole_a", "hole_b"], -134, -2, "east")
+    run(["hole_a", "hole_b", "hole_c", "hole_a", "hole_b", "hole_c"], 26, -2, "east")
+    run(["hole_a", "hole_b", "hole_c", "hole_a"], 8, 100, "south")
+    run(["hole_b", "hole_c", "hole_a", "hole_b", "hole_c"], 10, 103, "north")
+    return out
+
+
+HOUSES.extend(neighbourhood())
+
+
+def dressed_rows():
+    """Lamps at the kerbs, benches and signposts at the junctions, and the trees in the green.
+
+    Furniture stands on the lane's own edge row, one block in from the grass, so a lamp never
+    blocks a lane and never stands inside a house. A tree is placed only where its whole box is
+    inside the ring, off every lane and building, and at least two blocks clear of a house, so no
+    crown hangs in a doorway; the scatter is the same every run.
+    """
+    pave = paving()
+    paved = [r for _, r, _ in LANES] + [r for _, r in YARDS]
+    blocked = _ring() | hill_skirt_cells()
+    taken = [rect(r["corner"], template(r["piece"])[0], r["rot"]) for r in HOUSES]
+    taken += [rect(r["corner"], template("hedge_gate")[0], r["rot"]) for r in GATES]
+    out = []
+
+    def free(corner, size, pad=0):
+        box = rect(corner, size, 0)
+        grown = (box[0] - pad, box[1] - pad, box[2] + 2 * pad, box[3] + 2 * pad)
+        if any(overlap(grown, other) for other in taken):
+            return False
+        if any(overlap(box, lane) for lane in paved):
+            return False
+        return not any(cell in blocked for cell in cells_of(box))
+
+    # lamps: the grass verge just outside each lane, one side at a time, one every eighteen
+    # blocks or the first free verge cell a gap between two houses offers.
+    for name, lane, _tile in LANES:
+        along_x = lane[2] >= lane[3]
+        length = lane[2] if along_x else lane[3]
+        kerbs = (lane[1] - 1, lane[1] + lane[3]) if along_x             else (lane[0] - 1, lane[0] + lane[2])
+        for i, at in enumerate(range(6, max(7, length - 6), 18)):
+            placed = False
+            for side in (i % 2, 1 - i % 2):
+                for off in range(0, 7):
+                    if placed:
+                        break
+                    spot = at + off
+                    corner = ((lane[0] + spot, kerbs[side]) if along_x
+                              else (kerbs[side], lane[1] + spot))
+                    if not free(corner, (1, 4, 1)):
+                        continue
+                    out.append(dict(piece="lamp", corner=corner, rot=0, floor=0,
+                                    kind="furniture", why="a lamp on %s" % name))
+                    taken.append(rect(corner, (1, 4, 1), 0))
+                    placed = True
+
+    # benches and signposts where the lanes meet the market and the yard
+    for piece, corner in (("bench", (3, -126)), ("bench", (3, -90)),
+                          ("bench", (3, 24)), ("bench", (3, 48)),
+                          ("signpost", (3, -150)), ("signpost", (3, -36)),
+                          ("signpost", (3, 18)), ("signpost", (3, 66))):
+        size, _ = template(piece)
+        if not free(corner, size):
+            if os.environ.get("MP_DEBUG"):
+                box = rect(corner, size, 0)
+                hit = [t for t in taken if overlap(box, t)]
+                lane = [l for l in paved if overlap(box, l)]
+                bad = [c for c in cells_of(box) if c in blocked]
+                print("skip %s %s: taken %s paved %s blocked %s"
+                      % (piece, corner, hit[:2], lane[:2], bad[:3]))
+            continue
+        out.append(dict(piece=piece, corner=corner, rot=0, floor=0, kind="furniture",
+                        why="street furniture"))
+        taken.append(rect(corner, size, 0))
+
+    # trees: a fixed lattice, thinned by its own arithmetic, accepted only with room round it
+    country = flood(blocked)
+    candidates = []
+    for xi in range(10, BOUND[2] - 10, 11):
+        for zi in range(10, BOUND[3] - 10, 11):
+            h = (xi * 7919 + zi * 104729) % 13
+            if h > 4:
+                continue
+            candidates.append((BOUND[0] + xi + (h * 3) % 9 - 4, BOUND[1] + zi + (h * 5) % 7 - 3, h))
+    candidates.sort(key=lambda c: (c[1], c[0]))
+    trees = 0
+    for x, z, h in candidates:
+        if trees >= 34:
+            break
+        name = "oak_tree" if h % 2 else "pine_tree"
+        size, _ = template(name)
+        box = rect((x, z), size, 0)
+        if any(overlap(box, other) for other in taken):
+            continue
+        if any(cell in country or cell in blocked for cell in cells_of(box)):
+            continue
+        if any(pos in pave for pos in cells_of(box)):
+            continue
+        if any(overlap((box[0] - 7, box[1] - 7, box[2] + 14, box[3] + 14), other)
+               for other in taken):
+            continue
+        out.append(dict(piece=name, corner=(x, z), rot=0, floor=0, kind="tree",
+                        why="a tree in the green"))
+        taken.append(box)
+        trees += 1
+    return out
+
+
+DRESSED = dressed_rows()
 
 
 def door_bottoms(cells):
@@ -644,6 +891,29 @@ def main(argv):
         problems.append("the hedge does not close: the country walks from the bound's edge to "
                         "%d, %d, the middle of the site" % middle)
 
+    # --- the hill's slope is left clear, and the town's trees stand inside the ring -------------
+    skirt = hill_skirt_cells()
+    for row in rows:
+        if row["kind"] not in ("house", "furniture", "tree"):
+            continue
+        on_slope = sorted(set(cells_of(row["box"])) & skirt)
+        if on_slope:
+            problems.append("%s at %d, %d stands on the Town Hole's slope: %d columns, the first "
+                            "at %d, %d"
+                            % (row["piece"], row["corner"][0], row["corner"][1], len(on_slope),
+                               on_slope[0][0], on_slope[0][1]))
+    for row in rows:
+        if row["kind"] != "tree":
+            continue
+        on_paving = sorted(pos for pos in cells_of(row["box"]) if pos in pave)
+        if on_paving:
+            problems.append("%s at %d, %d grows out of the paving"
+                            % (row["piece"], row["corner"][0], row["corner"][1]))
+        in_country = sorted(set(cells_of(row["box"])) & country)
+        if in_country:
+            problems.append("%s at %d, %d stands outside the hedge"
+                            % (row["piece"], row["corner"][0], row["corner"][1]))
+
     # --- the Town Hole is 55 by 60 with its west face on a lane -------------------------------
     hole = [r for r in rows if r["piece"] == "town_hole"][0]
     if hole["box"][2] != 55 or hole["box"][3] != 60:
@@ -802,9 +1072,7 @@ def main(argv):
         "frontage | doors: paved / inside |")
     add("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     for row in rows:
-        if row["kind"] == "hedge" and row["piece"] != "hedge_wall_5":
-            continue
-        if row["kind"] == "hedge":
+        if row["kind"] in ("hedge", "furniture", "tree"):
             continue
         stats = per_piece.get(row["piece"])
         span = frontage.get(id(row))
@@ -814,6 +1082,57 @@ def main(argv):
                row.get("front") or "-",
                ("%d/%d" % span) if span else "-",
                ("%d / %d" % (stats["paved"], stats["interior"])) if stats else "no door"))
+    add()
+    counts = {}
+    for row in rows:
+        if row["kind"] in ("house", "furniture", "tree"):
+            counts[row["piece"]] = counts.get(row["piece"], 0) + 1
+    new_houses = [r for r in rows if r["piece"] in NEW_HOUSES]
+    furniture = [r for r in rows if r["kind"] == "furniture"]
+    trees = [r for r in rows if r["kind"] == "tree"]
+    add()
+    add("## The town's other buildings, and its street")
+    add()
+    add("The twenty templates the site was drawn round are the town's landmarks and its 2013 shells; a "
+        "town is also the small buildings it runs on and the things that stand in its street. **%d more "
+        "pieces stand in this plan**: %d houses, workshops and burrows, %d lamps, benches and "
+        "signposts, and %d trees. The **east High is the Men's quarter** - the smithy, the bakery and "
+        "the inn nearest the market, a house either side of the road and the rest of the row in the "
+        "same three shapes so no two neighbours are the same size - while the **Cross's two verges and "
+        "the new low lane** carry the hobbit holes, and the trees keep to the greens between them. "
+        "Every lamp stands on the grass verge one block outside its lane and never on the paving; "
+        "every tree's whole box is inside the ring and off every lane, so no crown hangs in a lane or "
+        "a doorway. A tree and a lamp are templates like any other, so the plan lays them and the "
+        "checks read them: the same survey sets their y, the same flood says they are inside the "
+        "hedge, and the same overlap test says no two stand in one place."
+        % (len(new_houses) + len(furniture) + len(trees), len(new_houses), len(furniture), len(trees)))
+    add()
+    add("| piece | in the plan | what it is |")
+    add("| --- | --- | --- |")
+    for name, what in (("house_a", "a cottage: oak plinth, dark-oak roof, a gable to the street"),
+                       ("house_b", "a whitewashed cottage: wool infill, spruce roof"),
+                       ("house_c", "a stone cottage: stone-brick walls, oak roof"),
+                       ("smithy", "a forge porch, two blast furnaces, a chimney through the roof"),
+                       ("bakery", "a brick oven and chimney, a slab counter, flour in the corners"),
+                       ("inn", "a wide house with a board over the door and lanterns at its corners"),
+                       ("hole_a", "a burrow: stone face, round-headed door, two round windows, turf over"),
+                       ("hole_b", "a burrow with a sandstone face and a dark-oak frame"),
+                       ("hole_c", "a wider burrow, its crown a block higher"),
+                       ("lamp", "a stone base, a fence post and a lantern"),
+                       ("bench", "slab seat, fence legs, fence arms"),
+                       ("signpost", "a log post with a board on its face"),
+                       ("oak_tree", "an oak: five-block trunk, a crown of leaves"),
+                       ("pine_tree", "a spruce: seven-block trunk, a cone of leaves")):
+        add("| %s | %d | %s |" % (name, counts.get(name, 0), what))
+    add()
+    add("**The mayor's hill is sloped, and the auction house is 17 blocks off it.** The Town Hole is a "
+        "55 by 60 prism of earth whose three open sides stand in a wall up to 33 blocks high; cutting "
+        "its rim inside the box only chamfers a prism, so the pass now builds the hill's fall "
+        "*outside* the box - from the crown at the box's edge to the country's ground over 7 columns "
+        "north, 17 east and 30 south, inside a circle that rounds the corners - and the west face is "
+        "kept, because that is the burrow lane's cut and the door is in it. The auction house stood "
+        "against the box's east foot, which is why it has moved 17 east of where it was: every column "
+        "of the hill's east fall is now clear, and the table refuses any house, lamp or tree on it.")
     add()
     add("**The floor course** is the template course the piece's doors stand at - the air a "
         "hobbit walks through, with the floor block under it - and it is read back from the file: "
@@ -898,6 +1217,10 @@ def main(argv):
             "sixty blocks.")
         add("- **Every declared front stands on paving**, every block of it, and no house stands "
             "on a lane or a yard.")
+        add("- **The street and the greens are part of the plan**: every lamp stands on the verge "
+            "outside its lane and not on the paving, every tree's box is inside the ring and off "
+            "every lane and building, and no house, lamp or tree stands on the Town Hole's new "
+            "slope.")
         add("- **%d doors were walked**: %d open onto a lane or a yard, %d are inside their own "
             "piece - a room door, or a courtyard door that a wall stops before the box's edge "
             "- and %d are set in a wall, with no open cell on any side at their own course."
@@ -1026,6 +1349,7 @@ def plan_text(rows, roads):
            "# Written by tools/michel_plots.py --write-plan; do not edit it by hand.",
            "site %d %d %d %d" % BOUND]
     ordered = list(roads) + [r for r in rows if r["kind"] == "house"] \
+        + [r for r in rows if r["kind"] in ("furniture", "tree")] \
         + [r for r in rows if r["kind"] == "gate"] \
         + [r for r in rows if r["kind"] == "hedge"]
     for row in ordered:
@@ -1047,10 +1371,13 @@ def print_map(rows, roads, solid):
         for x, z in cells_of(rect_):
             grid[(z - z0) // step][(x - x0) // step] = ":"
     for row in rows:
-        ch = {"hedge": "H", "gate": "G"}.get(row["kind"]) or {
+        ch = {"hedge": "H", "gate": "G", "furniture": "l", "tree": "t"}.get(row["kind"]) or {
             "market": "M", "well": "w", "auction_house": "A", "town_hall": "T",
             "mathom_house": "h", "trading_hall": "t", "blockhouse": "B", "cottage": "c",
-            "smial": "s", "granary": "g", "mill": "m", "town_hole": "O"}[row["piece"]]
+            "smial": "s", "granary": "g", "mill": "m", "town_hole": "O",
+            "house_a": "n", "house_b": "n", "house_c": "n", "smithy": "S",
+            "bakery": "b", "inn": "i", "hole_a": "o", "hole_b": "o",
+            "hole_c": "o"}.get(row["piece"], "n")
         for x, z in cells_of(row["box"]):
             grid[(z - z0) // step][(x - x0) // step] = ch
     print("\n=== THE SITE (4 blocks a character; = lane, : yard, H hedge, G gate)")

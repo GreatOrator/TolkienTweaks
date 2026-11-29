@@ -214,6 +214,16 @@ def solid_plots(ground):
                         ground=box_read["middle"], y=box_read["middle"] - P.stands_on(row),
                         push=box_read["middle"] - GROUND, corners=corners(ground, box),
                         doors=[]))
+    for row in P.DRESSED:
+        size, _ = P.template(row["piece"])
+        box = P.rect(row["corner"], size, row["rot"])
+        box_read = stats(ground.heights(P.cells_of(box)))
+        out.append(dict(piece=row["piece"], kind=row["kind"], corner=list(row["corner"]),
+                        rot=row["rot"], floor=0, front=None, box=list(box), size=list(size),
+                        box_ground=box_read, frontage=None, ground=box_read["middle"],
+                        y=box_read["middle"] - P.stands_on(row),
+                        push=box_read["middle"] - GROUND, corners=corners(ground, box),
+                        doors=[]))
     for tile in P.hedge_rows():
         size, _ = P.template(tile["piece"])
         box = P.rect(tile["corner"], size, tile["rot"])

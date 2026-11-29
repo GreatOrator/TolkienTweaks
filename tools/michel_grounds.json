@@ -105,18 +105,18 @@
    ],
    "doors": []
   },
-  "auction_house@-85,3": {
+  "auction_house@-68,3": {
    "piece": "auction_house",
    "kind": "house",
    "corner": [
-    -85,
+    -68,
     3
    ],
    "rot": 0,
    "floor": 0,
    "front": "north",
    "box": [
-    -85,
+    -68,
     3,
     44,
     24
@@ -138,14 +138,14 @@
     "low": 101,
     "high": 102,
     "middle": 102,
-    "mean": 101.9
+    "mean": 101.7
    },
    "ground": 102,
    "y": 102,
    "push": -1,
    "corners": [
     102,
-    101,
+    102,
     101,
     101
    ],
@@ -1209,6 +1209,2418 @@
     }
    ]
   },
+  "smithy@41,-11": {
+   "piece": "smithy",
+   "kind": "house",
+   "corner": [
+    41,
+    -11
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    41,
+    -11,
+    11,
+    9
+   ],
+   "size": [
+    11,
+    10,
+    9
+   ],
+   "box_ground": {
+    "n": 99,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": {
+    "n": 11,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      5,
+      1,
+      8
+     ],
+     "world": [
+      46,
+      1,
+      -3
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      46,
+      -2
+     ],
+     "ground": 102,
+     "step": 0
+    }
+   ]
+  },
+  "bakery@55,-11": {
+   "piece": "bakery",
+   "kind": "house",
+   "corner": [
+    55,
+    -11
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    55,
+    -11,
+    9,
+    9
+   ],
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "box_ground": {
+    "n": 81,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": {
+    "n": 9,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      1,
+      8
+     ],
+     "world": [
+      59,
+      1,
+      -3
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      59,
+      -2
+     ],
+     "ground": 102,
+     "step": 0
+    }
+   ]
+  },
+  "house_a@67,-11": {
+   "piece": "house_a",
+   "kind": "house",
+   "corner": [
+    67,
+    -11
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    67,
+    -11,
+    9,
+    9
+   ],
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "box_ground": {
+    "n": 81,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.8
+   },
+   "frontage": {
+    "n": 9,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      1,
+      8
+     ],
+     "world": [
+      71,
+      1,
+      -3
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      71,
+      -2
+     ],
+     "ground": 102,
+     "step": 0
+    }
+   ]
+  },
+  "house_b@79,-11": {
+   "piece": "house_b",
+   "kind": "house",
+   "corner": [
+    79,
+    -11
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    79,
+    -11,
+    11,
+    9
+   ],
+   "size": [
+    11,
+    10,
+    9
+   ],
+   "box_ground": {
+    "n": 99,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.3
+   },
+   "frontage": {
+    "n": 11,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.1
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      5,
+      1,
+      8
+     ],
+     "world": [
+      84,
+      1,
+      -3
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      84,
+      -2
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "house_c@93,-11": {
+   "piece": "house_c",
+   "kind": "house",
+   "corner": [
+    93,
+    -11
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    93,
+    -11,
+    9,
+    9
+   ],
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "box_ground": {
+    "n": 81,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.8
+   },
+   "frontage": {
+    "n": 9,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.7
+   },
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    101,
+    101,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      1,
+      8
+     ],
+     "world": [
+      97,
+      1,
+      -3
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      97,
+      -2
+     ],
+     "ground": 102,
+     "step": 0
+    }
+   ]
+  },
+  "house_a@105,-11": {
+   "piece": "house_a",
+   "kind": "house",
+   "corner": [
+    105,
+    -11
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    105,
+    -11,
+    9,
+    9
+   ],
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "box_ground": {
+    "n": 81,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.5
+   },
+   "frontage": {
+    "n": 9,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    102,
+    102,
+    101,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      1,
+      8
+     ],
+     "world": [
+      109,
+      1,
+      -3
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      109,
+      -2
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "house_b@117,-11": {
+   "piece": "house_b",
+   "kind": "house",
+   "corner": [
+    117,
+    -11
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    117,
+    -11,
+    11,
+    9
+   ],
+   "size": [
+    11,
+    10,
+    9
+   ],
+   "box_ground": {
+    "n": 99,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": {
+    "n": 11,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      5,
+      1,
+      8
+     ],
+     "world": [
+      122,
+      1,
+      -3
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      122,
+      -2
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "house_c@131,-11": {
+   "piece": "house_c",
+   "kind": "house",
+   "corner": [
+    131,
+    -11
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    131,
+    -11,
+    9,
+    9
+   ],
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "box_ground": {
+    "n": 81,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": {
+    "n": 9,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      1,
+      8
+     ],
+     "world": [
+      135,
+      1,
+      -3
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      135,
+      -2
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "inn@30,3": {
+   "piece": "inn",
+   "kind": "house",
+   "corner": [
+    30,
+    3
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    30,
+    3,
+    13,
+    9
+   ],
+   "size": [
+    13,
+    11,
+    9
+   ],
+   "box_ground": {
+    "n": 117,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.5
+   },
+   "frontage": {
+    "n": 13,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    103
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      8
+     ],
+     "world": [
+      36,
+      1,
+      3
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      36,
+      2
+     ],
+     "ground": 102,
+     "step": 0
+    }
+   ]
+  },
+  "house_a@46,3": {
+   "piece": "house_a",
+   "kind": "house",
+   "corner": [
+    46,
+    3
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    46,
+    3,
+    9,
+    9
+   ],
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "box_ground": {
+    "n": 81,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": {
+    "n": 9,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      1,
+      8
+     ],
+     "world": [
+      50,
+      1,
+      3
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      50,
+      2
+     ],
+     "ground": 102,
+     "step": 0
+    }
+   ]
+  },
+  "house_b@58,3": {
+   "piece": "house_b",
+   "kind": "house",
+   "corner": [
+    58,
+    3
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    58,
+    3,
+    11,
+    9
+   ],
+   "size": [
+    11,
+    10,
+    9
+   ],
+   "box_ground": {
+    "n": 99,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": {
+    "n": 11,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [
+    {
+     "local": [
+      5,
+      1,
+      8
+     ],
+     "world": [
+      63,
+      1,
+      3
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      63,
+      2
+     ],
+     "ground": 102,
+     "step": 0
+    }
+   ]
+  },
+  "house_c@72,3": {
+   "piece": "house_c",
+   "kind": "house",
+   "corner": [
+    72,
+    3
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    72,
+    3,
+    9,
+    9
+   ],
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "box_ground": {
+    "n": 81,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.6
+   },
+   "frontage": {
+    "n": 9,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.4
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    102,
+    101,
+    101,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      1,
+      8
+     ],
+     "world": [
+      76,
+      1,
+      3
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      76,
+      2
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "house_a@84,3": {
+   "piece": "house_a",
+   "kind": "house",
+   "corner": [
+    84,
+    3
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    84,
+    3,
+    9,
+    9
+   ],
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "box_ground": {
+    "n": 81,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": {
+    "n": 9,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.4
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    102,
+    101,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      1,
+      8
+     ],
+     "world": [
+      88,
+      1,
+      3
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      88,
+      2
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "house_b@96,3": {
+   "piece": "house_b",
+   "kind": "house",
+   "corner": [
+    96,
+    3
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    96,
+    3,
+    11,
+    9
+   ],
+   "size": [
+    11,
+    10,
+    9
+   ],
+   "box_ground": {
+    "n": 99,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": {
+    "n": 11,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.3
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    102,
+    101,
+    101,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      5,
+      1,
+      8
+     ],
+     "world": [
+      101,
+      1,
+      3
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      101,
+      2
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "house_c@110,3": {
+   "piece": "house_c",
+   "kind": "house",
+   "corner": [
+    110,
+    3
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    110,
+    3,
+    9,
+    9
+   ],
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "box_ground": {
+    "n": 81,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": {
+    "n": 9,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      1,
+      8
+     ],
+     "world": [
+      114,
+      1,
+      3
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      114,
+      2
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "house_a@122,3": {
+   "piece": "house_a",
+   "kind": "house",
+   "corner": [
+    122,
+    3
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    122,
+    3,
+    9,
+    9
+   ],
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "box_ground": {
+    "n": 81,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": {
+    "n": 9,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      4,
+      1,
+      8
+     ],
+     "world": [
+      126,
+      1,
+      3
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      126,
+      2
+     ],
+     "ground": 101,
+     "step": 0
+    }
+   ]
+  },
+  "hole_a@-15,-134": {
+   "piece": "hole_a",
+   "kind": "house",
+   "corner": [
+    -15,
+    -134
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    -134,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": {
+    "n": 13,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      -128
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      -128
+     ],
+     "ground": 104,
+     "step": 0
+    }
+   ]
+  },
+  "hole_b@-15,-118": {
+   "piece": "hole_b",
+   "kind": "house",
+   "corner": [
+    -15,
+    -118
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    -118,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 103,
+    "high": 104,
+    "middle": 104,
+    "mean": 103.8
+   },
+   "frontage": {
+    "n": 13,
+    "low": 103,
+    "high": 104,
+    "middle": 103,
+    "mean": 103.2
+   },
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    104,
+    103,
+    103
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      -112
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      -112
+     ],
+     "ground": 103,
+     "step": 0
+    }
+   ]
+  },
+  "hole_c@-15,-102": {
+   "piece": "hole_c",
+   "kind": "house",
+   "corner": [
+    -15,
+    -102
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    -102,
+    13,
+    15
+   ],
+   "size": [
+    15,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 195,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": {
+    "n": 15,
+    "low": 102,
+    "high": 104,
+    "middle": 103,
+    "mean": 103.1
+   },
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    102,
+    103
+   ],
+   "doors": [
+    {
+     "local": [
+      7,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      -95
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      -95
+     ],
+     "ground": 103,
+     "step": 0
+    }
+   ]
+  },
+  "hole_a@-15,-84": {
+   "piece": "hole_a",
+   "kind": "house",
+   "corner": [
+    -15,
+    -84
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    -84,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.9
+   },
+   "frontage": {
+    "n": 13,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.7
+   },
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    102,
+    102,
+    103
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      -78
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      -78
+     ],
+     "ground": 103,
+     "step": 0
+    }
+   ]
+  },
+  "hole_b@-15,-57": {
+   "piece": "hole_b",
+   "kind": "house",
+   "corner": [
+    -15,
+    -57
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    -57,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": {
+    "n": 13,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.9
+   },
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    102,
+    103,
+    103
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      -51
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      -51
+     ],
+     "ground": 103,
+     "step": 0
+    }
+   ]
+  },
+  "hole_a@-15,26": {
+   "piece": "hole_a",
+   "kind": "house",
+   "corner": [
+    -15,
+    26
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    26,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 101,
+    "high": 103,
+    "middle": 102,
+    "mean": 101.7
+   },
+   "frontage": {
+    "n": 13,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.2
+   },
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    103,
+    102,
+    101
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      32
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      32
+     ],
+     "ground": 102,
+     "step": 0
+    }
+   ]
+  },
+  "hole_b@-15,42": {
+   "piece": "hole_b",
+   "kind": "house",
+   "corner": [
+    -15,
+    42
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    42,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 100,
+    "high": 102,
+    "middle": 101,
+    "mean": 100.9
+   },
+   "frontage": {
+    "n": 13,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.4
+   },
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    102,
+    101,
+    100
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      48
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      48
+     ],
+     "ground": 102,
+     "step": 1
+    }
+   ]
+  },
+  "hole_c@-15,61": {
+   "piece": "hole_c",
+   "kind": "house",
+   "corner": [
+    -15,
+    61
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    61,
+    13,
+    15
+   ],
+   "size": [
+    15,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 195,
+    "low": 99,
+    "high": 101,
+    "middle": 100,
+    "mean": 99.7
+   },
+   "frontage": {
+    "n": 15,
+    "low": 99,
+    "high": 101,
+    "middle": 100,
+    "mean": 99.9
+   },
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    101,
+    99,
+    99
+   ],
+   "doors": [
+    {
+     "local": [
+      7,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      68
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      68
+     ],
+     "ground": 100,
+     "step": 0
+    }
+   ]
+  },
+  "hole_a@-15,79": {
+   "piece": "hole_a",
+   "kind": "house",
+   "corner": [
+    -15,
+    79
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    79,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 98,
+    "high": 99,
+    "middle": 99,
+    "mean": 98.8
+   },
+   "frontage": {
+    "n": 13,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    98
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      85
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      85
+     ],
+     "ground": 99,
+     "step": 0
+    }
+   ]
+  },
+  "hole_b@-15,95": {
+   "piece": "hole_b",
+   "kind": "house",
+   "corner": [
+    -15,
+    95
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    95,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": {
+    "n": 13,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.4
+   },
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    99,
+    98,
+    98
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      101
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      101
+     ],
+     "ground": 98,
+     "step": 0
+    }
+   ]
+  },
+  "hole_c@-15,111": {
+   "piece": "hole_c",
+   "kind": "house",
+   "corner": [
+    -15,
+    111
+   ],
+   "rot": 270,
+   "floor": 1,
+   "front": "east",
+   "box": [
+    -15,
+    111,
+    13,
+    15
+   ],
+   "size": [
+    15,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 195,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.2
+   },
+   "frontage": {
+    "n": 15,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.1
+   },
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    98,
+    97,
+    97
+   ],
+   "doors": [
+    {
+     "local": [
+      7,
+      1,
+      12
+     ],
+     "world": [
+      -3,
+      1,
+      118
+     ],
+     "facing": "east",
+     "opens": "site",
+     "at": [
+      -2,
+      118
+     ],
+     "ground": 97,
+     "step": 0
+    }
+   ]
+  },
+  "hole_a@8,87": {
+   "piece": "hole_a",
+   "kind": "house",
+   "corner": [
+    8,
+    87
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    8,
+    87,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": {
+    "n": 13,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    100,
+    99,
+    99
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      14,
+      1,
+      99
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      14,
+      100
+     ],
+     "ground": 99,
+     "step": 0
+    }
+   ]
+  },
+  "hole_b@24,87": {
+   "piece": "hole_b",
+   "kind": "house",
+   "corner": [
+    24,
+    87
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    24,
+    87,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.2
+   },
+   "frontage": {
+    "n": 13,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    100,
+    100,
+    99,
+    99
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      30,
+      1,
+      99
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      30,
+      100
+     ],
+     "ground": 99,
+     "step": 0
+    }
+   ]
+  },
+  "hole_c@40,87": {
+   "piece": "hole_c",
+   "kind": "house",
+   "corner": [
+    40,
+    87
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    40,
+    87,
+    15,
+    13
+   ],
+   "size": [
+    15,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 195,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.5
+   },
+   "frontage": {
+    "n": 15,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    100,
+    100,
+    99,
+    99
+   ],
+   "doors": [
+    {
+     "local": [
+      7,
+      1,
+      12
+     ],
+     "world": [
+      47,
+      1,
+      99
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      47,
+      100
+     ],
+     "ground": 99,
+     "step": 0
+    }
+   ]
+  },
+  "hole_a@58,87": {
+   "piece": "hole_a",
+   "kind": "house",
+   "corner": [
+    58,
+    87
+   ],
+   "rot": 0,
+   "floor": 1,
+   "front": "south",
+   "box": [
+    58,
+    87,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 99,
+    "high": 100,
+    "middle": 100,
+    "mean": 99.7
+   },
+   "frontage": {
+    "n": 13,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    100,
+    100,
+    100,
+    99
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      64,
+      1,
+      99
+     ],
+     "facing": "south",
+     "opens": "site",
+     "at": [
+      64,
+      100
+     ],
+     "ground": 99,
+     "step": 0
+    }
+   ]
+  },
+  "hole_b@10,104": {
+   "piece": "hole_b",
+   "kind": "house",
+   "corner": [
+    10,
+    104
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    10,
+    104,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.1
+   },
+   "frontage": {
+    "n": 13,
+    "low": 98,
+    "high": 99,
+    "middle": 99,
+    "mean": 98.8
+   },
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      16,
+      1,
+      104
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      16,
+      103
+     ],
+     "ground": 99,
+     "step": 0
+    }
+   ]
+  },
+  "hole_c@26,104": {
+   "piece": "hole_c",
+   "kind": "house",
+   "corner": [
+    26,
+    104
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    26,
+    104,
+    15,
+    13
+   ],
+   "size": [
+    15,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 195,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.5
+   },
+   "frontage": {
+    "n": 15,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    98,
+    98
+   ],
+   "doors": [
+    {
+     "local": [
+      7,
+      1,
+      12
+     ],
+     "world": [
+      33,
+      1,
+      104
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      33,
+      103
+     ],
+     "ground": 99,
+     "step": 0
+    }
+   ]
+  },
+  "hole_a@44,104": {
+   "piece": "hole_a",
+   "kind": "house",
+   "corner": [
+    44,
+    104
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    44,
+    104,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.5
+   },
+   "frontage": {
+    "n": 13,
+    "low": 98,
+    "high": 99,
+    "middle": 99,
+    "mean": 98.9
+   },
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    98,
+    98
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      50,
+      1,
+      104
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      50,
+      103
+     ],
+     "ground": 99,
+     "step": 0
+    }
+   ]
+  },
+  "hole_b@60,104": {
+   "piece": "hole_b",
+   "kind": "house",
+   "corner": [
+    60,
+    104
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    60,
+    104,
+    13,
+    13
+   ],
+   "size": [
+    13,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 169,
+    "low": 98,
+    "high": 99,
+    "middle": 99,
+    "mean": 98.7
+   },
+   "frontage": {
+    "n": 13,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    98,
+    98
+   ],
+   "doors": [
+    {
+     "local": [
+      6,
+      1,
+      12
+     ],
+     "world": [
+      66,
+      1,
+      104
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      66,
+      103
+     ],
+     "ground": 99,
+     "step": 0
+    }
+   ]
+  },
+  "hole_c@76,104": {
+   "piece": "hole_c",
+   "kind": "house",
+   "corner": [
+    76,
+    104
+   ],
+   "rot": 180,
+   "floor": 1,
+   "front": "north",
+   "box": [
+    76,
+    104,
+    15,
+    13
+   ],
+   "size": [
+    15,
+    7,
+    13
+   ],
+   "box_ground": {
+    "n": 195,
+    "low": 98,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": {
+    "n": 15,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.1
+   },
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [
+    {
+     "local": [
+      7,
+      1,
+      12
+     ],
+     "world": [
+      83,
+      1,
+      104
+     ],
+     "facing": "north",
+     "opens": "site",
+     "at": [
+      83,
+      103
+     ],
+     "ground": 99,
+     "step": 0
+    }
+   ]
+  },
   "hedge_gate@-6,-160": {
    "piece": "hedge_gate",
    "kind": "gate",
@@ -1366,6 +3778,4126 @@
     99,
     98,
     98
+   ],
+   "doors": []
+  },
+  "lamp@-180,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -180,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -180,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "lamp@-162,3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -162,
+    3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -162,
+    3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "lamp@-144,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -144,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -144,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "lamp@-126,3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -126,
+    3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -126,
+    3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "lamp@-108,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -108,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -108,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "lamp@-90,3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -90,
+    3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -90,
+    3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@-72,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -72,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -72,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@-54,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -54,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -54,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@-36,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -36,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -36,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@52,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    52,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    52,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@66,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    66,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    66,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@90,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    90,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    90,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": []
+  },
+  "lamp@102,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    102,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    102,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": []
+  },
+  "lamp@120,3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    120,
+    3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    120,
+    3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": []
+  },
+  "lamp@140,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    140,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    140,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": []
+  },
+  "lamp@156,3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    156,
+    3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    156,
+    3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "lamp@174,-3": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    174,
+    -3
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    174,
+    -3,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": []
+  },
+  "lamp@-3,-149": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -3,
+    -149
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -3,
+    -149,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "lamp@3,-131": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    3,
+    -131
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    -131,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "lamp@3,-113": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    3,
+    -113
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    -113,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "lamp@3,-95": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    3,
+    -95
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    -95,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "lamp@-3,-71": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -3,
+    -71
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -3,
+    -71,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@3,-57": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    3,
+    -57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    -57,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@-3,-41": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -3,
+    -41
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -3,
+    -41,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "lamp@-3,24": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -3,
+    24
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -3,
+    24,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "lamp@3,42": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    3,
+    42
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    42,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@3,61": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    3,
+    61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    61,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "lamp@3,78": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    3,
+    78
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    78,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "lamp@3,96": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    3,
+    96
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    96,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": []
+  },
+  "lamp@3,114": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    3,
+    114
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    114,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "lamp@-3,132": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -3,
+    132
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -3,
+    132,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": []
+  },
+  "lamp@-20,-62": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -20,
+    -62
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -20,
+    -62,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "lamp@4,-57": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    4,
+    -57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    4,
+    -57,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@16,-62": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    16,
+    -62
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    16,
+    -62,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@39,-57": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    39,
+    -57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    39,
+    -57,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@52,-62": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    52,
+    -62
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    52,
+    -62,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@70,-62": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    70,
+    -62
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    70,
+    -62,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@88,-62": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    88,
+    -62
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    88,
+    -62,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@106,-57": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    106,
+    -57
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    106,
+    -57,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@-20,56": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -20,
+    56
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -20,
+    56,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "lamp@4,61": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    4,
+    61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    4,
+    61,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "lamp@21,56": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    21,
+    56
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    21,
+    56,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": []
+  },
+  "lamp@34,61": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    34,
+    61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    34,
+    61,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": []
+  },
+  "lamp@52,61": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    52,
+    61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    52,
+    61,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@70,61": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    70,
+    61
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    70,
+    61,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": []
+  },
+  "lamp@88,56": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    88,
+    56
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    88,
+    56,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": []
+  },
+  "lamp@106,56": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    106,
+    56
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    106,
+    56,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "lamp@124,56": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    124,
+    56
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    124,
+    56,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "lamp@-25,-52": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -25,
+    -52
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -25,
+    -52,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "lamp@-25,-34": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -25,
+    -34
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -25,
+    -34,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@-146,4": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -146,
+    4
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -146,
+    4,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "lamp@-146,22": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -146,
+    22
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -146,
+    22,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "lamp@-146,40": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -146,
+    40
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -146,
+    40,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "lamp@-146,58": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    -146,
+    58
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -146,
+    58,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "lamp@4,99": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    4,
+    99
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    4,
+    99,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "lamp@23,104": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    23,
+    104
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    23,
+    104,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": []
+  },
+  "lamp@41,104": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    41,
+    104
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    41,
+    104,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": []
+  },
+  "lamp@58,104": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    58,
+    104
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    58,
+    104,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": []
+  },
+  "lamp@76,99": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    76,
+    99
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    76,
+    99,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "lamp@94,104": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    94,
+    104
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    94,
+    104,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": []
+  },
+  "lamp@112,99": {
+   "piece": "lamp",
+   "kind": "furniture",
+   "corner": [
+    112,
+    99
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    112,
+    99,
+    1,
+    1
+   ],
+   "size": [
+    1,
+    4,
+    1
+   ],
+   "box_ground": {
+    "n": 1,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "bench@3,-126": {
+   "piece": "bench",
+   "kind": "furniture",
+   "corner": [
+    3,
+    -126
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    -126,
+    3,
+    1
+   ],
+   "size": [
+    3,
+    3,
+    1
+   ],
+   "box_ground": {
+    "n": 3,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "bench@3,-90": {
+   "piece": "bench",
+   "kind": "furniture",
+   "corner": [
+    3,
+    -90
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    -90,
+    3,
+    1
+   ],
+   "size": [
+    3,
+    3,
+    1
+   ],
+   "box_ground": {
+    "n": 3,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "bench@3,24": {
+   "piece": "bench",
+   "kind": "furniture",
+   "corner": [
+    3,
+    24
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    24,
+    3,
+    1
+   ],
+   "size": [
+    3,
+    3,
+    1
+   ],
+   "box_ground": {
+    "n": 3,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.3
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    103,
+    102,
+    102,
+    103
+   ],
+   "doors": []
+  },
+  "bench@3,48": {
+   "piece": "bench",
+   "kind": "furniture",
+   "corner": [
+    3,
+    48
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    48,
+    3,
+    1
+   ],
+   "size": [
+    3,
+    3,
+    1
+   ],
+   "box_ground": {
+    "n": 3,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": []
+  },
+  "signpost@3,-150": {
+   "piece": "signpost",
+   "kind": "furniture",
+   "corner": [
+    3,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    -150,
+    1,
+    2
+   ],
+   "size": [
+    1,
+    4,
+    2
+   ],
+   "box_ground": {
+    "n": 2,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "signpost@3,-36": {
+   "piece": "signpost",
+   "kind": "furniture",
+   "corner": [
+    3,
+    -36
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    -36,
+    1,
+    2
+   ],
+   "size": [
+    1,
+    4,
+    2
+   ],
+   "box_ground": {
+    "n": 2,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "signpost@3,18": {
+   "piece": "signpost",
+   "kind": "furniture",
+   "corner": [
+    3,
+    18
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    18,
+    1,
+    2
+   ],
+   "size": [
+    1,
+    4,
+    2
+   ],
+   "box_ground": {
+    "n": 2,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "signpost@3,66": {
+   "piece": "signpost",
+   "kind": "furniture",
+   "corner": [
+    3,
+    66
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    3,
+    66,
+    1,
+    2
+   ],
+   "size": [
+    1,
+    4,
+    2
+   ],
+   "box_ground": {
+    "n": 2,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": []
+  },
+  "pine_tree@-32,-153": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    -32,
+    -153
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -32,
+    -153,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "pine_tree@40,-150": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    40,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    40,
+    -150,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "pine_tree@-183,-147": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    -183,
+    -147
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -183,
+    -147,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 106,
+    "high": 107,
+    "middle": 107,
+    "mean": 106.8
+   },
+   "frontage": null,
+   "ground": 107,
+   "y": 107,
+   "push": 4,
+   "corners": [
+    107,
+    106,
+    107,
+    107
+   ],
+   "doors": []
+  },
+  "oak_tree@-153,-141": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    -153,
+    -141
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -153,
+    -141,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.8
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    105,
+    106
+   ],
+   "doors": []
+  },
+  "oak_tree@133,-141": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    133,
+    -141
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    133,
+    -141,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.9
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@-37,-139": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    -37,
+    -139
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -37,
+    -139,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 105,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    105,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@106,-139": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    106,
+    -139
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    106,
+    -139,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 105,
+    "middle": 104,
+    "mean": 104.4
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    105,
+    105,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "oak_tree@-73,-137": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    -73,
+    -137
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -73,
+    -137,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.6
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    104,
+    105,
+    105,
+    104
+   ],
+   "doors": []
+  },
+  "oak_tree@70,-137": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    70,
+    -137
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    70,
+    -137,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@-117,-136": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    -117,
+    -136
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -117,
+    -136,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "pine_tree@26,-136": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    26,
+    -136
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    26,
+    -136,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 105,
+    "middle": 104,
+    "mean": 104.3
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@169,-136": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    169,
+    -136
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    169,
+    -136,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 105,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    105,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "oak_tree@-87,-130": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    -87,
+    -130
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -87,
+    -130,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "oak_tree@56,-130": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    56,
+    -130
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    56,
+    -130,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    103,
+    104
+   ],
+   "doors": []
+  },
+  "oak_tree@-150,-126": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    -150,
+    -126
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -150,
+    -126,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "oak_tree@136,-126": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    136,
+    -126
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    136,
+    -126,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 105,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@-51,-125": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    -51,
+    -125
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -51,
+    -125,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.8
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@-120,-120": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    -120,
+    -120
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -120,
+    -120,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 105,
+    "middle": 104,
+    "mean": 104.2
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    105,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@23,-120": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    23,
+    -120
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    23,
+    -120,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 104,
+    "middle": 104,
+    "mean": 103.8
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    103,
+    103,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@166,-120": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    166,
+    -120
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    166,
+    -120,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 104,
+    "middle": 104,
+    "mean": 103.7
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "oak_tree@-164,-119": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    -164,
+    -119
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -164,
+    -119,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": []
+  },
+  "oak_tree@-84,-115": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    -84,
+    -115
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -84,
+    -115,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "oak_tree@59,-115": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    59,
+    -115
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    59,
+    -115,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 104,
+    "middle": 103,
+    "mean": 103.1
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    104,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "pine_tree@-54,-109": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    -54,
+    -109
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -54,
+    -109,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 104,
+    "middle": 104,
+    "mean": 103.9
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    103
+   ],
+   "doors": []
+  },
+  "oak_tree@-98,-108": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    -98,
+    -108
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -98,
+    -108,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "oak_tree@45,-108": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    45,
+    -108
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    45,
+    -108,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "pine_tree@-125,-106": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    -125,
+    -106
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -125,
+    -106,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@18,-106": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    18,
+    -106
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    18,
+    -106,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "pine_tree@161,-106": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    161,
+    -106
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    161,
+    -106,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "oak_tree@-161,-104": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    -161,
+    -104
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -161,
+    -104,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@81,-103": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    81,
+    -103
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    81,
+    -103,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "oak_tree@-32,-97": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    -32,
+    -97
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -32,
+    -97,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "pine_tree@-59,-95": {
+   "piece": "pine_tree",
+   "kind": "tree",
+   "corner": [
+    -59,
+    -95
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -59,
+    -95,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    8,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 104,
+    "middle": 103,
+    "mean": 103.5
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    104,
+    104,
+    103,
+    103
+   ],
+   "doors": []
+  },
+  "oak_tree@-95,-93": {
+   "piece": "oak_tree",
+   "kind": "tree",
+   "corner": [
+    -95,
+    -93
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -95,
+    -93,
+    7,
+    7
+   ],
+   "size": [
+    7,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 49,
+    "low": 103,
+    "high": 104,
+    "middle": 104,
+    "mean": 103.7
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    103,
+    104,
+    104,
+    104
    ],
    "doors": []
   },
@@ -7081,19 +13613,19 @@
    "run": null,
    "bay": 0
   },
-  "road_5@-185,-2": {
+  "road_5@-184,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -185,
+    -184,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -185,
+    -184,
     -2,
     10,
     5
@@ -7115,7 +13647,7 @@
    "y": 104,
    "push": 1,
    "corners": [
-    104,
+    105,
     105,
     104,
     104
@@ -7124,23 +13656,23 @@
    "odd": [
     -186,
     -2,
-    1,
+    2,
     5
    ]
   },
-  "road_5@-175,-2": {
+  "road_5@-174,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -175,
+    -174,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -175,
+    -174,
     -2,
     10,
     5
@@ -7170,19 +13702,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-165,-2": {
+  "road_5@-164,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -165,
+    -164,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -165,
+    -164,
     -2,
     10,
     5
@@ -7212,19 +13744,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-155,-2": {
+  "road_5@-154,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -155,
+    -154,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -155,
+    -154,
     -2,
     10,
     5
@@ -7254,19 +13786,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-145,-2": {
+  "road_5@-144,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -145,
+    -144,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -145,
+    -144,
     -2,
     10,
     5
@@ -7280,13 +13812,13 @@
     "n": 50,
     "low": 104,
     "high": 105,
-    "middle": 105,
-    "mean": 104.5
+    "middle": 104,
+    "mean": 104.4
    },
    "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
    "corners": [
     104,
     104,
@@ -7296,19 +13828,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-135,-2": {
+  "road_5@-134,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -135,
+    -134,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -135,
+    -134,
     -2,
     10,
     5
@@ -7338,19 +13870,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-125,-2": {
+  "road_5@-124,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -125,
+    -124,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -125,
+    -124,
     -2,
     10,
     5
@@ -7365,7 +13897,7 @@
     "low": 103,
     "high": 104,
     "middle": 103,
-    "mean": 103.3
+    "mean": 103.2
    },
    "frontage": null,
    "ground": 103,
@@ -7375,24 +13907,24 @@
     104,
     103,
     103,
-    104
+    103
    ],
    "doors": [],
    "odd": null
   },
-  "road_5@-115,-2": {
+  "road_5@-114,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -115,
+    -114,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -115,
+    -114,
     -2,
     10,
     5
@@ -7422,19 +13954,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-105,-2": {
+  "road_5@-104,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -105,
+    -104,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -105,
+    -104,
     -2,
     10,
     5
@@ -7449,7 +13981,7 @@
     "low": 102,
     "high": 103,
     "middle": 102,
-    "mean": 102.4
+    "mean": 102.3
    },
    "frontage": null,
    "ground": 102,
@@ -7459,24 +13991,24 @@
     103,
     102,
     102,
-    103
+    102
    ],
    "doors": [],
    "odd": null
   },
-  "road_5@-95,-2": {
+  "road_5@-94,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -95,
+    -94,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -95,
+    -94,
     -2,
     10,
     5
@@ -7506,19 +14038,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-85,-2": {
+  "road_5@-84,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -85,
+    -84,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -85,
+    -84,
     -2,
     10,
     5
@@ -7548,19 +14080,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-75,-2": {
+  "road_5@-74,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -75,
+    -74,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -75,
+    -74,
     -2,
     10,
     5
@@ -7590,19 +14122,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-65,-2": {
+  "road_5@-64,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -65,
+    -64,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -65,
+    -64,
     -2,
     10,
     5
@@ -7632,19 +14164,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-55,-2": {
+  "road_5@-54,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -55,
+    -54,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -55,
+    -54,
     -2,
     10,
     5
@@ -7674,19 +14206,19 @@
    "doors": [],
    "odd": null
   },
-  "road_5@-45,-2": {
+  "road_5@-44,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -45,
+    -44,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -45,
+    -44,
     -2,
     10,
     5
@@ -7701,7 +14233,7 @@
     "low": 101,
     "high": 102,
     "middle": 102,
-    "mean": 101.7
+    "mean": 101.6
    },
    "frontage": null,
    "ground": 102,
@@ -7711,24 +14243,24 @@
     102,
     102,
     101,
-    102
+    101
    ],
    "doors": [],
    "odd": null
   },
-  "road_5@-35,-2": {
+  "road_5@-34,-2": {
    "piece": "road_5",
    "kind": "road",
    "lane": "the High, west",
    "corner": [
-    -35,
+    -34,
     -2
    ],
    "rot": 0,
    "floor": 0,
    "front": null,
    "box": [
-    -35,
+    -34,
     -2,
     10,
     5
@@ -11231,6 +17763,515 @@
    ],
    "doors": [],
    "odd": null
+  },
+  "road_4@0,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    0,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    0,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.3
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    99,
+    99,
+    98
+   ],
+   "doors": [],
+   "odd": [
+    -2,
+    100,
+    2,
+    4
+   ]
+  },
+  "road_4@10,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    10,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    10,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@20,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    20,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    20,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 98,
+    "high": 99,
+    "middle": 99,
+    "mean": 98.7
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    98
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@30,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    30,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    30,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@40,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    40,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    40,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 98,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@50,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    50,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    50,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@60,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    60,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    60,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@70,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    70,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    70,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.3
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    100,
+    100,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@80,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    80,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    80,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.2
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    100,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@90,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    90,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    90,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@100,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    100,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    100,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
+  },
+  "road_4@110,100": {
+   "piece": "road_4",
+   "kind": "road",
+   "lane": "the low lane",
+   "corner": [
+    110,
+    100
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    110,
+    100,
+    10,
+    4
+   ],
+   "size": [
+    10,
+    1,
+    4
+   ],
+   "box_ground": {
+    "n": 40,
+    "low": 99,
+    "high": 99,
+    "middle": 99,
+    "mean": 99.0
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "odd": null
   }
  },
  "lanes": {
@@ -11239,11 +18280,11 @@
    "box": [
     -186,
     -2,
-    161,
+    162,
     5
    ],
    "ground": {
-    "n": 805,
+    "n": 810,
     "low": 101,
     "high": 105,
     "middle": 103,
@@ -11260,8 +18301,8 @@
     1,
     0,
     0,
-    0,
     -1,
+    0,
     -1,
     0,
     -1,
@@ -11529,6 +18570,43 @@
     0,
     -1,
     -1
+   ],
+   "biggest": 1
+  },
+  "the low lane": {
+   "name": "the low lane",
+   "box": [
+    -2,
+    100,
+    122,
+    4
+   ],
+   "ground": {
+    "n": 488,
+    "low": 98,
+    "high": 100,
+    "middle": 99,
+    "mean": 98.9
+   },
+   "ends": [
+    98,
+    99
+   ],
+   "tiles": 12,
+   "low": 98,
+   "high": 99,
+   "steps": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
    ],
    "biggest": 1
   }

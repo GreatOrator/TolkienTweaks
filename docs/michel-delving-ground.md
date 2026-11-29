@@ -27,7 +27,7 @@ The plot table's y was the pin's ground, 103, less the piece's floor course. It 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | market | -24, -18 | 0 | 0 | 102/102/103/102 | 102..103 | - | 103 | 103 | same |
 | well | 27, -20 | 0 | 0 | 102/102/102/102 | 102..102 | - | 102 | 102 | -1 |
-| auction_house | -85, 3 | 0 | 0 | 102/101/101/101 | 101..102 | 101..102 | 102 | 102 | -1 |
+| auction_house | -68, 3 | 0 | 0 | 102/102/101/101 | 101..102 | 101..102 | 102 | 102 | -1 |
 | town_hall | -67, -57 | 0 | 1 | 103/103/103/102 | 102..103 | 102..103 | 103 | 103 | same |
 | mathom_house | 8, -57 | 0 | 1 | 102/102/102/102 | 102..103 | 102..102 | 102 | 102 | -1 |
 | trading_hall | 60, -57 | 0 | 6 | 102/102/102/102 | 101..102 | 102..102 | 102 | 97 | -1 |
@@ -37,12 +37,48 @@ The plot table's y was the pin's ground, 103, less the piece's floor course. It 
 | granary | 64, 42 | 0 | 3 | 102/101/101/101 | 101..102 | 101..101 | 101 | 99 | -2 |
 | mill | 96, 61 | 0 | 5 | 101/100/99/100 | 99..101 | 100..101 | 100 | 96 | -3 |
 | town_hole | -141, 10 | 0 | 9 | 104/102/100/101 | 100..104 | 101..105 | 103 | 95 | same |
+| smithy | 41, -11 | 0 | 1 | 102/102/102/102 | 102..102 | 102..102 | 102 | 102 | -1 |
+| bakery | 55, -11 | 0 | 1 | 102/102/102/102 | 102..102 | 102..102 | 102 | 102 | -1 |
+| house_a | 67, -11 | 0 | 1 | 102/102/102/102 | 101..102 | 102..102 | 102 | 102 | -1 |
+| house_b | 79, -11 | 0 | 1 | 101/101/101/102 | 101..102 | 101..102 | 101 | 101 | -2 |
+| house_c | 93, -11 | 0 | 1 | 102/101/101/102 | 101..102 | 101..102 | 102 | 102 | -1 |
+| house_a | 105, -11 | 0 | 1 | 102/102/101/101 | 101..102 | 101..101 | 101 | 101 | -2 |
+| house_b | 117, -11 | 0 | 1 | 101/101/101/101 | 101..101 | 101..101 | 101 | 101 | -2 |
+| house_c | 131, -11 | 0 | 1 | 101/101/101/101 | 101..101 | 101..101 | 101 | 101 | -2 |
+| inn | 30, 3 | 180 | 1 | 102/102/102/103 | 102..103 | 102..102 | 102 | 102 | -1 |
+| house_a | 46, 3 | 180 | 1 | 102/102/102/102 | 102..103 | 102..102 | 102 | 102 | -1 |
+| house_b | 58, 3 | 180 | 1 | 102/102/102/102 | 102..102 | 102..102 | 102 | 102 | -1 |
+| house_c | 72, 3 | 180 | 1 | 102/101/101/101 | 101..102 | 101..102 | 101 | 101 | -2 |
+| house_a | 84, 3 | 180 | 1 | 101/102/101/101 | 101..102 | 101..102 | 101 | 101 | -2 |
+| house_b | 96, 3 | 180 | 1 | 102/101/101/101 | 101..102 | 101..102 | 101 | 101 | -2 |
+| house_c | 110, 3 | 180 | 1 | 101/101/101/101 | 101..101 | 101..101 | 101 | 101 | -2 |
+| house_a | 122, 3 | 180 | 1 | 101/101/101/101 | 101..101 | 101..101 | 101 | 101 | -2 |
+| hole_a | -15, -134 | 270 | 1 | 104/104/104/104 | 104..104 | 104..104 | 104 | 104 | +1 |
+| hole_b | -15, -118 | 270 | 1 | 103/104/103/103 | 103..104 | 103..104 | 103 | 103 | same |
+| hole_c | -15, -102 | 270 | 1 | 103/103/102/103 | 102..103 | 102..104 | 103 | 103 | same |
+| hole_a | -15, -84 | 270 | 1 | 103/102/102/103 | 102..103 | 102..103 | 103 | 103 | same |
+| hole_b | -15, -57 | 270 | 1 | 103/102/103/103 | 102..103 | 102..103 | 103 | 103 | same |
+| hole_a | -15, 26 | 270 | 1 | 102/103/102/101 | 101..103 | 102..103 | 102 | 102 | -1 |
+| hole_b | -15, 42 | 270 | 1 | 101/102/101/100 | 100..102 | 101..102 | 101 | 101 | -2 |
+| hole_c | -15, 61 | 270 | 1 | 100/101/99/99 | 99..101 | 99..101 | 100 | 100 | -3 |
+| hole_a | -15, 79 | 270 | 1 | 99/99/99/98 | 98..99 | 99..99 | 99 | 99 | -4 |
+| hole_b | -15, 95 | 270 | 1 | 98/99/98/98 | 98..99 | 98..99 | 98 | 98 | -5 |
+| hole_c | -15, 111 | 270 | 1 | 97/98/97/97 | 97..98 | 97..98 | 97 | 97 | -6 |
+| hole_a | 8, 87 | 0 | 1 | 99/100/99/99 | 99..100 | 99..99 | 99 | 99 | -4 |
+| hole_b | 24, 87 | 0 | 1 | 100/100/99/99 | 99..100 | 99..99 | 99 | 99 | -4 |
+| hole_c | 40, 87 | 0 | 1 | 100/100/99/99 | 99..100 | 99..99 | 99 | 99 | -4 |
+| hole_a | 58, 87 | 0 | 1 | 100/100/100/99 | 99..100 | 99..99 | 99 | 99 | -4 |
+| hole_b | 10, 104 | 180 | 1 | 98/98/98/98 | 98..99 | 98..99 | 99 | 99 | -4 |
+| hole_c | 26, 104 | 180 | 1 | 99/99/98/98 | 98..99 | 99..99 | 99 | 99 | -4 |
+| hole_a | 44, 104 | 180 | 1 | 99/99/98/98 | 98..99 | 98..99 | 99 | 99 | -4 |
+| hole_b | 60, 104 | 180 | 1 | 99/99/98/98 | 98..99 | 99..99 | 99 | 99 | -4 |
+| hole_c | 76, 104 | 180 | 1 | 99/99/99/99 | 98..99 | 99..100 | 99 | 99 | -4 |
 | hedge_gate | -6, -160 | 0 | 0 | 105/106/105/105 | 105..106 | - | 105 | 105 | +2 |
 | hedge_gate | -6, 153 | 180 | 0 | 96/96/96/95 | 95..96 | - | 96 | 96 | -7 |
 | hedge_gate | -192, -6 | 270 | 0 | 104/105/104/104 | 104..105 | - | 104 | 104 | +1 |
 | hedge_gate | 185, -6 | 90 | 0 | 99/99/98/98 | 98..99 | - | 98 | 98 | -5 |
 
-**13 of the 16 houses and gates move**: 11 down and 2 up. market at -24, -18 and town_hall at -67, -57 and town_hole at -141, 10 stay on the pin's column. The three the ground pushes furthest are hedge_gate at -6, 153 by 7, hedge_gate at 185, -6 by 5, mill at 96, 61 by 3. The Town Hole keeps 103 because its frontage's middle is the pin's own height, but its box runs 100 to 104, so its hill's foot has four blocks of ground to deal with under it.
+**45 of the 52 houses and gates move**: 42 down and 3 up. market at -24, -18 and town_hall at -67, -57 and town_hole at -141, 10 and hole_b at -15, -118 and hole_c at -15, -102 and hole_a at -15, -84 and hole_b at -15, -57 stay on the pin's column. The three the ground pushes furthest are hedge_gate at -6, 153 by 7, hole_c at -15, 111 by 6, hole_b at -15, 95 by 5. The Town Hole keeps 103 because its frontage's middle is the pin's own height, but its box runs 100 to 104, so its hill's foot has four blocks of ground to deal with under it.
 
 ## The lanes
 
@@ -56,6 +92,7 @@ The plot table's y was the pin's ground, 103, less the piece's floor course. It 
 | the south lane | 99..102, middle 101 | 100 and 100 | 15 | 100..102 | +1 |
 | the town hall close | 102..103, middle 103 | 103 and 102 | 4 | 102..103 | -1 |
 | the burrow lane | 101..105, middle 104 | 104 and 101 | 7 | 101..105 | -1 |
+| the low lane | 98..100, middle 99 | 98 and 99 | 12 | 98..99 | +1 |
 
 A lane's tiles are each set on their own ground, so a lane is a stair of ten-block treads rather than one flat run. The Cross loses 9 blocks between the north gate and the south, and no lane's worst step is more than 1.
 
@@ -105,7 +142,7 @@ The 20 water cells standing above the pond - template courses 1 to 10, at local 
 
 ## What the checks found
 
-- **Every plot is on the survey's ground**: 152 solid instances and 98 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
+- **Every plot is on the survey's ground**: 291 solid instances and 110 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
 - **The site is all dry land**: no river, shore or sea column anywhere in the bound, and the drawn waterline is 25 - the mill's pond is dug, not drawn.
 - **Every plot's ground lies inside its own box's range**, give or take two, so no plot is set on a height its footprint does not reach.
 
