@@ -83,7 +83,7 @@ public final class Bree {
      * The drape's own rules, as a number a hand bumps when it changes them: a fix to the ring has to reach a world
      * that already holds the town, and the cut it is dressed from is unchanged, so the version is what says so.
      */
-    private static final int DRESS_VERSION = 2;
+    private static final int DRESS_VERSION = 3;
     /** How far a probe column's top may move and still be the town: growth, mostly, not a town taken away. */
     private static final int PROBE_SLACK = 6;
     /**

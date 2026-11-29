@@ -136,6 +136,22 @@ public final class Dressing {
      */
     private static final int EDGE_WATER = 3;
 
+    /**
+     * How far from water a cut still stops at the water's own level, in blocks.
+     * <p>
+     * The shore map is a flood over the whole ring, so every column of it answers with a distance to the nearest
+     * water and with that water's level. The cut test asked only whether a distance existed, which made the whole
+     * ring answer to whatever water the ring holds: at Bree the drawn stream at the east edge stands at a hundred and
+     * the town's own plain at seventy-six, so every column of its west and north - twelve hundred blocks from that
+     * stream and twenty under it - read as ground the water already holds up and was left exactly as the land made it.
+     * That is the four-block bank the owner photographed at 1024, 77, -30 on 29 November: the ring filled the country
+     * up to the plain wherever the plain stood over it and cut nothing wherever it stood under it. Water can only
+     * flood ground it can reach, so past this distance a column is joined as dry ground whatever the ring's water
+     * stands at. It is wider than {@link #EDGE_WATER} because a lake spreads: the Shire's own cuts had to stop at its
+     * pools from further than three blocks, and sixty was the other error.
+     */
+    private static final int SHORE_CUT = 24;
+
     /** How far in from the build's own edge the mountain's crest stands, in blocks. */
     private static final int HEM_INSET = 4;
     /** How far out from the build the mountain runs before it is the country again, in blocks. */
@@ -1168,9 +1184,10 @@ public final class Dressing {
                 // the three blocks beside the sheet: water spreads, so any column the ring cuts under the level of
                 // the nearest water leaves a way in for it, and the three-block guard was thirteen blocks too short
                 // for the lakes on the village's north and west sides. The cut stops at the water's own surface
-                // wherever water is in the ring, and a column the water already holds up is left as it stands.
+                // wherever water is in the ring within SHORE_CUT of it, and a column the water already holds up is
+                // left as it stands.
                 int beside = shore(x, z);
-                if (beside > 0) {
+                if (beside > 0 && beside <= SHORE_CUT) {
                     down = Math.max(down, shoreLevel(x, z));
                 }
                 if (top <= down) {
