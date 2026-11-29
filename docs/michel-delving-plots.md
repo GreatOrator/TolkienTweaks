@@ -2,12 +2,9 @@
 
 Every piece of the town on the redrawn site, as `tools/michel_plots.py` checks it. Coordinates are blocks from the pin at -40, 104, -2740, x east and z south. Each piece's **y** is the ground `tools/michel_survey.py` read under its plot, less the course of the block it stands on: the piece is set down so that block lands in the ground's own top course, which stands its floor's surface level with the lane's paving. The table's **floor course** is the course its doors stand at, one above that block. The pin's own column is 103, and the survey says how far the town's ground is from it.
 
-**The assembly's plan** is `micheldelving.plots` beside the templates, written by `--write-plan`: one line a piece, with its corner from the pin, its dy from the pin's own block and its quarter turns, in the order the pass lays them - the lanes, the square and the well, the houses, the gates and the bound. A piece is
-named the way a template is named, without its extension (`road_5`, not `road_5.nbt`), because that is the id the
-structure manager resolves and it adds the `.nbt` itself; the pass's own reader puts the extension back before it
-opens the file, which is the only place the two spellings meet.
+**The assembly's plan** is `micheldelving.plots` beside the templates, written by `--write-plan`: one line a piece, with its corner from the pin, its dy from the pin's own block and its quarter turns, in the order the pass lays them - the lanes, the square and the well, the houses, the gates and the bound. A piece is named the way a template is named, without its extension (`road_5`, not `road_5.nbt`), because that is the id the structure manager resolves and it adds the `.nbt` itself; the pass's own reader puts the extension back before it opens the file, which is the only place the two spellings meet.
 
-**The site is 384 by 320**, ringed by a five-deep fangorn oak hedge. Each side reads corner block + 11 tiles of 16 + a five-block pier + the twelve-wide gate + a pier + 11 tiles + a corner block on the north and south, and 9 tiles either side of the gate on the west and east, so the bound closes without a gap and without a run overlapping another. **The Town Hole's 55 by 60 plot stands west-on-a-lane**: its whole west face is on the burrow lane, which runs up to the High.
+**The site is 384 by 320, and its hedge is not its rectangle.** Each side reads corner block + 11 tiles of 16 + a five-block pier + the twelve-wide gate + a pier + 11 tiles + a corner block on the north and south, and 9 tiles either side of the gate on the west and east, and every tile is set back from the bound's line by its own **bay**: 0 is the line, and 5, 10 and 15 are cut back into the town, so the hedge runs in and out of the site in bays of two to five tiles. Every run starts and ends on the line, so the four corners stay square and the gates keep their piers and their lane; what moves is the hedge between them. A tile at a different bay from its neighbour meets it only at a corner, so every seam is turned by one pier of five per five blocks of step, stacked from the outer band inward: **56 piers of five** carry the ring - the eight gate piers, the four corner blocks and the steps between the bays. **The Town Hole's 55 by 60 plot stands west-on-a-lane**: its whole west face is on the burrow lane, which runs up to the High.
 
 Lanes are 3 to 5 wide and paved in the market square's own floor - the square's floor is the template's own bottom course, so the paving is the square's section rather than a guess at it. Each lane is filled with the separate road tile of its width, laid from the end away from the gate so that the blocks which do not divide by ten fall at the gate end, where the gate's own ground covers them, or at a junction, where the next lane's tiles meet them. Those odd blocks are pavement the assembly lays by hand from the square's section. **Each lane's y is its own surveyed ground**, so a lane on a slope is laid as a stair of ten-block treads, a course or two at a time, rather than as one flat run.
 
@@ -53,24 +50,25 @@ Lanes are 3 to 5 wide and paved in the market square's own floor - the square's 
 
 | piece | where | corner (x, z) | rot | floor | ground | y | tiles |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| hedge_wall | the bound, in the three-crown cycle | first at -187, -160 | 0 / 90 | 0 | 95..107 | 95..107 | 27 |
-| hedge_wall_2 | the bound, in the three-crown cycle | first at -171, -160 | 0 / 90 | 0 | 95..107 | 95..107 | 27 |
-| hedge_wall_3 | the bound, in the three-crown cycle | first at -155, -160 | 0 / 90 | 0 | 95..107 | 95..107 | 26 |
-| hedge_wall_5 | 8 gate piers and 4 corner blocks | first at -11, -160 | 0 | 0 | 95..108 | 95..108 | 12 |
+| hedge_wall | the bound's eight runs, in the three-crown cycle | first at -187, -160 | 0 / 90 | 0 | 95..107 | 95..107 | 27 |
+| hedge_wall_2 | the bound's eight runs, in the three-crown cycle | first at -171, -155 | 0 / 90 | 0 | 95..107 | 95..107 | 27 |
+| hedge_wall_3 | the bound's eight runs, in the three-crown cycle | first at -155, -150 | 0 / 90 | 0 | 95..107 | 95..107 | 26 |
+| hedge_wall_5 | the 8 gate piers, the 4 corner blocks and the bays' steps | first at -11, -160 | 0 | 0 | 95..108 | 95..108 | 56 |
 | road_5 | the Cross, north, the Cross, south, the High, east, the High, west | first at -185, -2 | 0 / 90 | 0 | 96..105 | 96..105 | 58 |
 | road_4 | the burrow lane, the north lane, the south lane | first at -19, -61 | 0 / 90 | 0 | 100..105 | 100..105 | 36 |
 | road_3 | the town hall close | first at -28, -58 | 0 / 90 | 0 | 102..103 | 102..103 | 4 |
 
-Every tile of a run is placed from the one before it: 16 blocks further along the bound's side for the hedge, 10 along the lane for the road, in the rotation the run carries. The gate rows in the table above are four instances of one template, and the filler's twelve instances are the corners of the bound and the piers either side of each gate; the tool's `PIERS` and `HEDGE_RUNS` hold the corners themselves. For a gate the frontage column counts the blocks of the row just outside its town side that a lane paves: a gate is walked through rather than fronted, and five of its twelve blocks are the lane - the Cross is five wide and the passage is four.
+Every tile of a run is placed from the one before it: 16 blocks further along the bound's side for the hedge, 10 along the lane for the road, in the rotation the run carries. A hedge tile's bay is how far its band is set back from the bound's line - the `HEDGE_RUNS` table is the ring, tile by tile - and the pier that turns one bay into the next stands in the five columns of the tile it precedes, at the outer of the two bands, so the ring never ends in mid air. The gate rows in the table above are four instances of one template, and every pier in the ring is the same `hedge_wall_5`: the eight at the gates, the four at the bound's corners, and the forty-four that turn the bays, each of them a line of `HEDGE_RUNS`. For a gate the frontage column counts the blocks of the row just outside its town side that a lane paves: a gate is walked through rather than fronted, and five of its twelve blocks are the lane - the Cross is five wide and the passage is four.
 
 ## What the checks found
 
-- **No two solid plots overlap.** 108 boxes - 12 houses, 4 gates, 92 hedge tiles and piers - and no pair meets.
+- **No two solid plots overlap.** 152 boxes - 12 houses, 4 gates, 136 hedge tiles and piers - and no pair meets.
+- **The ring closes and every plot is inside it**: a flood from the bound's edge round the hedge and the gates reaches no column of any house and not the middle of the site, and every gate's passage opens on a paved lane rather than beside one.
 - **Every lane is 3 to 5 wide**, and each road tile is the width of the lane it fills.
 - **The Town Hole is 55 by 60** and its west face is on the burrow lane for all sixty blocks.
 - **Every declared front stands on paving**, every block of it, and no house stands on a lane or a yard.
 - **38 doors were walked**: 7 open onto a lane or a yard, 26 are inside their own piece - a room door, or a courtyard door that a wall stops before the box's edge - and 5 are set in a wall, with no open cell on any side at their own course.
-- **Every y comes from the survey, not from the pin**: 108 boxes and 98 road tiles read, the ground 95 to 108, and the houses and gates stand -7 to +2 of the pin's 103. The plots the ground pushed are in `docs/michel-delving-ground.md`.
+- **Every y comes from the survey, not from the pin**: 152 boxes and 98 road tiles read, the ground 95 to 108, and the houses and gates stand -7 to +2 of the pin's 103. The plots the ground pushed are in `docs/michel-delving-ground.md`.
 
 **Three pieces with doors open to the site through an opening rather than a door, and the table says so rather than pretending otherwise:** mill, town_hole, trading_hall. Their fronts stand on paving for every block, so the way in is there to be walked; a door where there is only an opening is a piece's job. The Town Hole's way in is the cut the plot exists to make - west, through its own band, to the burrow lane.
 
@@ -83,4 +81,4 @@ Every tile of a run is placed from the one before it: 16 blocks further along th
 - town_hole: 5 of its 17 doorways have no open cell on any side at their own course ((27, 9, 11), (28, 9, 11), (37, 9, 28), (38, 9, 28), (38, 9, 33)), so the door stands inside the wall. That is the piece's own state and not the conversion's; opening one is a cut, not a facing.
 - town_hole: 9 of its 17 doorways carry a facing that points into a block - (26, 9, 45) (file west, wall north), (26, 9, 46) (file west, wall south), (27, 9, 11) (file south, wall north), (28, 9, 11) (file south, wall north) and 5 more. The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
 
-**Not seen in a world:** the ground is read off the drawing by `tools/michel_survey.py` and not walked, and nothing is placed. No door has been walked through, no lane stood on, and the mill's pond has not been cut into the ground the survey found under it - see `docs/michel-delving-ground.md`.
+**Not seen in a world:** the ground is read off the drawing by `tools/michel_survey.py` and not walked, and nothing is placed. No door has been walked through, no lane stood on, the mill's pond has not been cut into the ground the survey found under it, and no tile of the ring's new line has been laid - see `docs/michel-delving-ground.md`.

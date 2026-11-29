@@ -61,18 +61,18 @@ A lane's tiles are each set on their own ground, so a lane is a stair of ten-blo
 
 ## The hedge
 
-| run | corner (x, z) | tiles | y | worst step |
-| --- | --- | --- | --- | --- |
-| along x | -187, -160 | 11 | 105..107 | 1 |
-| along x | 11, -160 | 11 | 105..106 | 1 |
-| along x | -187, 155 | 11 | 95..98 | 1 |
-| along x | 11, 155 | 11 | 96..97 | 1 |
-| along z | -192, -155 | 9 | 105..107 | 1 |
-| along z | -192, 11 | 9 | 98..103 | 1 |
-| along z | 187, -155 | 9 | 99..105 | 1 |
-| along z | 187, 11 | 9 | 97..98 | 1 |
+| run | corner (x, z) | tiles | bays (in the order laid) | y | worst step |
+| --- | --- | --- | --- | --- | --- |
+| along x | -187, -160 | 11 | 0 5 10 10 15 15 10 5 0 0 0 | 105..107 | 1 |
+| along x | 11, -160 | 11 | 0 0 0 5 10 10 5 5 10 5 0 | 105..106 | 1 |
+| along x | -187, 155 | 11 | 0 5 5 10 15 10 5 5 5 0 0 | 95..98 | 1 |
+| along x | 11, 155 | 11 | 0 0 5 10 5 5 10 10 5 0 0 | 96..98 | 1 |
+| along z | -192, -155 | 9 | 0 5 10 15 10 5 5 0 0 | 105..107 | 1 |
+| along z | -192, 11 | 9 | 0 0 5 10 10 5 5 0 0 | 98..103 | 1 |
+| along z | 187, -155 | 9 | 0 5 10 10 15 10 5 0 0 | 99..105 | 1 |
+| along z | 187, 11 | 9 | 0 5 5 10 10 5 5 0 0 | 97..98 | 1 |
 
-The twelve piers and corner blocks are surveyed with the tiles: `hedge_wall_5` reads 95..108 across its twelve, so the bound's own corners are 13 blocks apart in height. The ring is laid a tile at a time, each on its own ground, which is what the five-block depth of the tiles is for.
+The 56 piers are surveyed with the tiles: the eight gate piers, the four corner blocks and the steps between the bays, `hedge_wall_5` reading 95..108 across all of them, so the ring's own corners are 13 blocks apart in height. The ring is laid a piece at a time, each on its own ground, which is what the five-block depth of the tiles is for - and a bay's step is one piece per five blocks it turns.
 
 ## The mill's pond
 
@@ -105,7 +105,7 @@ The 20 water cells standing above the pond - template courses 1 to 10, at local 
 
 ## What the checks found
 
-- **Every plot is on the survey's ground**: 108 solid instances and 98 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
+- **Every plot is on the survey's ground**: 152 solid instances and 98 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
 - **The site is all dry land**: no river, shore or sea column anywhere in the bound, and the drawn waterline is 25 - the mill's pond is dug, not drawn.
 - **Every plot's ground lies inside its own box's range**, give or take two, so no plot is set on a height its footprint does not reach.
 

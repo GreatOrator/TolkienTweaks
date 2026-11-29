@@ -214,31 +214,16 @@ def solid_plots(ground):
                         ground=box_read["middle"], y=box_read["middle"] - P.stands_on(row),
                         push=box_read["middle"] - GROUND, corners=corners(ground, box),
                         doors=[]))
-    phase = 0
-    for axis, rot, corner, count in P.HEDGE_RUNS:
-        for i in range(count):
-            tpl = P.HEDGE_CYCLE[(phase + i) % len(P.HEDGE_CYCLE)]
-            size, _ = P.template(tpl)
-            at = (corner[0] + i * 16, corner[1]) if axis == "x" \
-                else (corner[0], corner[1] + i * 16)
-            box = P.rect(at, size, rot)
-            box_read = stats(ground.heights(P.cells_of(box)))
-            out.append(dict(piece=tpl, kind="hedge", corner=list(at), rot=rot, floor=0,
-                            front=None, box=list(box), size=list(size),
-                            box_ground=box_read, frontage=None,
-                            ground=box_read["middle"], y=box_read["middle"] - P.stands_on(row),
-                            push=box_read["middle"] - GROUND, corners=corners(ground, box),
-                            doors=[]))
-        phase += count
-    for corner in P.PIERS:
-        size, _ = P.template("hedge_wall_5")
-        box = P.rect(corner, size, 0)
+    for tile in P.hedge_rows():
+        size, _ = P.template(tile["piece"])
+        box = P.rect(tile["corner"], size, tile["rot"])
         box_read = stats(ground.heights(P.cells_of(box)))
-        out.append(dict(piece="hedge_wall_5", kind="hedge", corner=list(corner), rot=0,
-                        floor=0, front=None, box=list(box), size=list(size),
+        out.append(dict(piece=tile["piece"], kind="hedge", corner=list(tile["corner"]),
+                        rot=tile["rot"], floor=0, front=None, box=list(box), size=list(size),
                         box_ground=box_read, frontage=None, ground=box_read["middle"],
-                        y=box_read["middle"] - P.stands_on(row), push=box_read["middle"] - GROUND,
-                        corners=corners(ground, box), doors=[]))
+                        y=box_read["middle"] - P.stands_on(tile),
+                        push=box_read["middle"] - GROUND, corners=corners(ground, box),
+                        doors=[], run=tile["run"], bay=tile["bay"]))
     return out
 
 
@@ -276,22 +261,14 @@ def lane_read(ground, lane_name, tiles):
 
 
 def hedge_runs(surveyed):
-    """The bound's eight runs, each tile in the order it is laid."""
-    by_key = dict(((r["piece"], tuple(r["corner"])), r) for r in surveyed)
+    """The ring's eight runs, each tile in the order it is laid, with the bays it carries."""
     out = []
-    phase = 0
-    for axis, rot, corner, count in P.HEDGE_RUNS:
-        tiles = []
-        for i in range(count):
-            tpl = P.HEDGE_CYCLE[(phase + i) % len(P.HEDGE_CYCLE)]
-            at = (corner[0] + i * 16, corner[1]) if axis == "x" \
-                else (corner[0], corner[1] + i * 16)
-            tiles.append(by_key[(tpl, at)])
+    for run, (axis, rot, corner, bays) in enumerate(P.HEDGE_RUNS):
+        tiles = [r for r in surveyed if r.get("run") == run]
         steps = [tiles[i + 1]["y"] - tiles[i]["y"] for i in range(len(tiles) - 1)]
-        out.append(dict(axis=axis, rot=rot, corner=list(corner), tiles=tiles,
+        out.append(dict(axis=axis, rot=rot, corner=list(corner), tiles=tiles, bays=list(bays),
                         low=min(t["y"] for t in tiles), high=max(t["y"] for t in tiles),
                         biggest=max([abs(s) for s in steps] or [0])))
-        phase += count
     return out
 
 
@@ -569,19 +546,21 @@ def main(argv):
     add()
     add("## The hedge")
     add()
-    add("| run | corner (x, z) | tiles | y | worst step |")
-    add("| --- | --- | --- | --- | --- |")
+    add("| run | corner (x, z) | tiles | bays (in the order laid) | y | worst step |")
+    add("| --- | --- | --- | --- | --- | --- |")
     for run in runs:
-        add("| %s | %d, %d | %d | %d..%d | %d |"
+        add("| %s | %d, %d | %d | %s | %d..%d | %d |"
             % ("along x" if run["axis"] == "x" else "along z", run["corner"][0],
-               run["corner"][1], len(run["tiles"]), run["low"], run["high"], run["biggest"]))
+               run["corner"][1], len(run["tiles"]), " ".join(str(b) for b in run["bays"]),
+               run["low"], run["high"], run["biggest"]))
     add()
     piers = [r for r in hedge if r["piece"] == "hedge_wall_5"]
-    add("The twelve piers and corner blocks are surveyed with the tiles: `hedge_wall_5` reads %d..%d "
-        "across its twelve, so the bound's own corners are %d blocks apart in height. The ring is "
-        "laid a tile at a time, each on its own ground, which is what the five-block depth of the "
-        "tiles is for."
-        % (min(r["y"] for r in piers), max(r["y"] for r in piers),
+    add("The %d piers are surveyed with the tiles: the eight gate piers, the four corner blocks "
+        "and the steps between the bays, `hedge_wall_5` reading %d..%d across all of them, so "
+        "the ring's own corners are %d blocks apart in height. The ring is laid a piece at a "
+        "time, each on its own ground, which is what the five-block depth of the tiles is for - "
+        "and a bay's step is one piece per five blocks it turns."
+        % (len(piers), min(r["y"] for r in piers), max(r["y"] for r in piers),
            max(r["y"] for r in piers) - min(r["y"] for r in piers)))
     add()
     add("## The mill's pond")

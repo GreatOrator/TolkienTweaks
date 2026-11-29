@@ -1369,3206 +1369,6 @@
    ],
    "doors": []
   },
-  "hedge_wall@-187,-160": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -187,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -187,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 107,
-    "high": 108,
-    "middle": 107,
-    "mean": 107.4
-   },
-   "frontage": null,
-   "ground": 107,
-   "y": 107,
-   "push": 4,
-   "corners": [
-    108,
-    108,
-    107,
-    107
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-171,-160": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -171,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -171,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 107,
-    "high": 108,
-    "middle": 107,
-    "mean": 107.1
-   },
-   "frontage": null,
-   "ground": 107,
-   "y": 107,
-   "push": 4,
-   "corners": [
-    107,
-    107,
-    107,
-    107
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-155,-160": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -155,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -155,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 106,
-    "high": 107,
-    "middle": 107,
-    "mean": 106.8
-   },
-   "frontage": null,
-   "ground": 107,
-   "y": 107,
-   "push": 4,
-   "corners": [
-    107,
-    107,
-    106,
-    107
-   ],
-   "doors": []
-  },
-  "hedge_wall@-139,-160": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -139,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -139,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 106,
-    "high": 107,
-    "middle": 106,
-    "mean": 106.3
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    107,
-    106,
-    106,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-123,-160": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -123,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -123,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 106,
-    "high": 107,
-    "middle": 106,
-    "mean": 106.1
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    106,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-107,-160": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -107,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -107,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 106,
-    "mean": 106.0
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    106,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall@-91,-160": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -91,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -91,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 106,
-    "mean": 106.0
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    106,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-75,-160": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -75,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -75,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 106,
-    "high": 107,
-    "middle": 106,
-    "mean": 106.2
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    106,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-59,-160": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -59,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -59,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 106,
-    "mean": 105.9
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    105,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall@-43,-160": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -43,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -43,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 105,
-    "mean": 105.2
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    106,
-    105,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-27,-160": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -27,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -27,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 105,
-    "middle": 105,
-    "mean": 105.0
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    105,
-    105,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@11,-160": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    11,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    11,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 106,
-    "mean": 105.8
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    106,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall@27,-160": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    27,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    27,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 105,
-    "mean": 105.5
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    106,
-    105,
-    105,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@43,-160": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    43,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    43,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 105,
-    "mean": 105.4
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    106,
-    106,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@59,-160": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    59,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    59,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 105,
-    "mean": 105.5
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    106,
-    105,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall@75,-160": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    75,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    75,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 105,
-    "mean": 105.2
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    105,
-    106,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@91,-160": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    91,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    91,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 105,
-    "mean": 105.4
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    106,
-    106,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@107,-160": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    107,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    107,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 106,
-    "mean": 106.0
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    106,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall@123,-160": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    123,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    123,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 106,
-    "mean": 105.6
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    106,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@139,-160": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    139,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    139,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 106,
-    "mean": 106.0
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    106,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@155,-160": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    155,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    155,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 106,
-    "mean": 105.6
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    105,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall@171,-160": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    171,
-    -160
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    171,
-    -160,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 105,
-    "mean": 105.5
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    106,
-    106,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-187,155": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -187,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -187,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 98,
-    "high": 98,
-    "middle": 98,
-    "mean": 98.0
-   },
-   "frontage": null,
-   "ground": 98,
-   "y": 98,
-   "push": -5,
-   "corners": [
-    98,
-    98,
-    98,
-    98
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-171,155": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -171,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -171,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 98,
-    "high": 98,
-    "middle": 98,
-    "mean": 98.0
-   },
-   "frontage": null,
-   "ground": 98,
-   "y": 98,
-   "push": -5,
-   "corners": [
-    98,
-    98,
-    98,
-    98
-   ],
-   "doors": []
-  },
-  "hedge_wall@-155,155": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -155,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -155,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 97,
-    "high": 98,
-    "middle": 97,
-    "mean": 97.2
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    98,
-    97,
-    97,
-    98
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-139,155": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -139,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -139,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 97,
-    "middle": 97,
-    "mean": 96.8
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    96,
-    96,
-    97
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-123,155": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -123,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -123,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 97,
-    "middle": 96,
-    "mean": 96.0
-   },
-   "frontage": null,
-   "ground": 96,
-   "y": 96,
-   "push": -7,
-   "corners": [
-    96,
-    96,
-    96,
-    96
-   ],
-   "doors": []
-  },
-  "hedge_wall@-107,155": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -107,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -107,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 96,
-    "middle": 96,
-    "mean": 96.0
-   },
-   "frontage": null,
-   "ground": 96,
-   "y": 96,
-   "push": -7,
-   "corners": [
-    96,
-    96,
-    96,
-    96
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-91,155": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -91,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -91,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 96,
-    "middle": 96,
-    "mean": 96.0
-   },
-   "frontage": null,
-   "ground": 96,
-   "y": 96,
-   "push": -7,
-   "corners": [
-    96,
-    96,
-    96,
-    96
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-75,155": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -75,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -75,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 95,
-    "high": 96,
-    "middle": 95,
-    "mean": 95.2
-   },
-   "frontage": null,
-   "ground": 95,
-   "y": 95,
-   "push": -8,
-   "corners": [
-    96,
-    95,
-    95,
-    96
-   ],
-   "doors": []
-  },
-  "hedge_wall@-59,155": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -59,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -59,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 95,
-    "high": 95,
-    "middle": 95,
-    "mean": 95.0
-   },
-   "frontage": null,
-   "ground": 95,
-   "y": 95,
-   "push": -8,
-   "corners": [
-    95,
-    95,
-    95,
-    95
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-43,155": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -43,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -43,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 95,
-    "high": 96,
-    "middle": 95,
-    "mean": 95.0
-   },
-   "frontage": null,
-   "ground": 95,
-   "y": 95,
-   "push": -8,
-   "corners": [
-    95,
-    95,
-    95,
-    95
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-27,155": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -27,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -27,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 95,
-    "high": 96,
-    "middle": 95,
-    "mean": 95.2
-   },
-   "frontage": null,
-   "ground": 95,
-   "y": 95,
-   "push": -8,
-   "corners": [
-    95,
-    96,
-    95,
-    95
-   ],
-   "doors": []
-  },
-  "hedge_wall@11,155": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    11,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    11,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 95,
-    "high": 96,
-    "middle": 96,
-    "mean": 96.0
-   },
-   "frontage": null,
-   "ground": 96,
-   "y": 96,
-   "push": -7,
-   "corners": [
-    96,
-    96,
-    96,
-    96
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@27,155": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    27,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    27,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 96,
-    "middle": 96,
-    "mean": 96.0
-   },
-   "frontage": null,
-   "ground": 96,
-   "y": 96,
-   "push": -7,
-   "corners": [
-    96,
-    96,
-    96,
-    96
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@43,155": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    43,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    43,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 97,
-    "middle": 96,
-    "mean": 96.1
-   },
-   "frontage": null,
-   "ground": 96,
-   "y": 96,
-   "push": -7,
-   "corners": [
-    96,
-    97,
-    96,
-    96
-   ],
-   "doors": []
-  },
-  "hedge_wall@59,155": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    59,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    59,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 97,
-    "middle": 97,
-    "mean": 96.7
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    97,
-    97,
-    96
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@75,155": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    75,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    75,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 97,
-    "middle": 97,
-    "mean": 97.0
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    97,
-    97,
-    97
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@91,155": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    91,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    91,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 97,
-    "high": 97,
-    "middle": 97,
-    "mean": 97.0
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    97,
-    97,
-    97
-   ],
-   "doors": []
-  },
-  "hedge_wall@107,155": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    107,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    107,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 97,
-    "high": 97,
-    "middle": 97,
-    "mean": 97.0
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    97,
-    97,
-    97
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@123,155": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    123,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    123,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 97,
-    "high": 97,
-    "middle": 97,
-    "mean": 97.0
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    97,
-    97,
-    97
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@139,155": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    139,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    139,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 97,
-    "middle": 97,
-    "mean": 96.7
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    97,
-    96,
-    97
-   ],
-   "doors": []
-  },
-  "hedge_wall@155,155": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    155,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    155,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 97,
-    "middle": 97,
-    "mean": 96.9
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    97,
-    96,
-    96
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@171,155": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    171,
-    155
-   ],
-   "rot": 0,
-   "floor": 0,
-   "front": null,
-   "box": [
-    171,
-    155,
-    16,
-    5
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 97,
-    "middle": 96,
-    "mean": 96.1
-   },
-   "frontage": null,
-   "ground": 96,
-   "y": 96,
-   "push": -7,
-   "corners": [
-    97,
-    96,
-    96,
-    96
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-192,-155": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    -155
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    -155,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 107,
-    "high": 108,
-    "middle": 107,
-    "mean": 107.4
-   },
-   "frontage": null,
-   "ground": 107,
-   "y": 107,
-   "push": 4,
-   "corners": [
-    108,
-    107,
-    107,
-    107
-   ],
-   "doors": []
-  },
-  "hedge_wall@-192,-139": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    -139
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    -139,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 106,
-    "high": 107,
-    "middle": 106,
-    "mean": 106.4
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    107,
-    107,
-    106,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-192,-123": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    -123
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    -123,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 106,
-    "mean": 105.7
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    106,
-    106,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-192,-107": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    -107
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    -107,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 105,
-    "middle": 105,
-    "mean": 105.0
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    105,
-    105,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall@-192,-91": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    -91
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    -91,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 104,
-    "high": 105,
-    "middle": 105,
-    "mean": 105.0
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    105,
-    105,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-192,-75": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    -75
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    -75,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 104,
-    "high": 105,
-    "middle": 105,
-    "mean": 105.0
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    105,
-    105,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-192,-59": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    -59
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    -59,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 106,
-    "mean": 105.7
-   },
-   "frontage": null,
-   "ground": 106,
-   "y": 106,
-   "push": 3,
-   "corners": [
-    105,
-    105,
-    106,
-    106
-   ],
-   "doors": []
-  },
-  "hedge_wall@-192,-43": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    -43
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    -43,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 105,
-    "high": 106,
-    "middle": 105,
-    "mean": 105.3
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    106,
-    106,
-    105,
-    105
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-192,-27": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    -27
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    -27,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 104,
-    "high": 105,
-    "middle": 105,
-    "mean": 104.6
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    105,
-    105,
-    104,
-    104
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-192,11": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    11
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    11,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 102,
-    "high": 103,
-    "middle": 103,
-    "mean": 103.0
-   },
-   "frontage": null,
-   "ground": 103,
-   "y": 103,
-   "push": 0,
-   "corners": [
-    103,
-    103,
-    103,
-    102
-   ],
-   "doors": []
-  },
-  "hedge_wall@-192,27": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    27
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    27,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 101,
-    "high": 103,
-    "middle": 102,
-    "mean": 102.1
-   },
-   "frontage": null,
-   "ground": 102,
-   "y": 102,
-   "push": -1,
-   "corners": [
-    102,
-    103,
-    102,
-    101
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-192,43": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    43
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    43,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 101,
-    "high": 102,
-    "middle": 102,
-    "mean": 101.6
-   },
-   "frontage": null,
-   "ground": 102,
-   "y": 102,
-   "push": -1,
-   "corners": [
-    101,
-    102,
-    102,
-    101
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-192,59": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    59
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    59,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 101,
-    "high": 102,
-    "middle": 102,
-    "mean": 101.7
-   },
-   "frontage": null,
-   "ground": 102,
-   "y": 102,
-   "push": -1,
-   "corners": [
-    101,
-    102,
-    101,
-    102
-   ],
-   "doors": []
-  },
-  "hedge_wall@-192,75": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    75
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    75,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 100,
-    "high": 102,
-    "middle": 101,
-    "mean": 101.0
-   },
-   "frontage": null,
-   "ground": 101,
-   "y": 101,
-   "push": -2,
-   "corners": [
-    102,
-    101,
-    100,
-    100
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-192,91": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    91
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    91,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 100,
-    "high": 100,
-    "middle": 100,
-    "mean": 100.0
-   },
-   "frontage": null,
-   "ground": 100,
-   "y": 100,
-   "push": -3,
-   "corners": [
-    100,
-    100,
-    100,
-    100
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@-192,107": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    107
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    107,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 99,
-    "high": 100,
-    "middle": 100,
-    "mean": 100.0
-   },
-   "frontage": null,
-   "ground": 100,
-   "y": 100,
-   "push": -3,
-   "corners": [
-    100,
-    100,
-    99,
-    100
-   ],
-   "doors": []
-  },
-  "hedge_wall@-192,123": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    123
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    123,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 99,
-    "high": 100,
-    "middle": 99,
-    "mean": 99.1
-   },
-   "frontage": null,
-   "ground": 99,
-   "y": 99,
-   "push": -4,
-   "corners": [
-    99,
-    99,
-    99,
-    99
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@-192,139": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    -192,
-    139
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    -192,
-    139,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 98,
-    "high": 99,
-    "middle": 98,
-    "mean": 98.4
-   },
-   "frontage": null,
-   "ground": 98,
-   "y": 98,
-   "push": -5,
-   "corners": [
-    99,
-    99,
-    98,
-    98
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@187,-155": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    187,
-    -155
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    -155,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 104,
-    "high": 105,
-    "middle": 105,
-    "mean": 104.8
-   },
-   "frontage": null,
-   "ground": 105,
-   "y": 105,
-   "push": 2,
-   "corners": [
-    105,
-    105,
-    104,
-    104
-   ],
-   "doors": []
-  },
-  "hedge_wall@187,-139": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    187,
-    -139
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    -139,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 103,
-    "high": 104,
-    "middle": 104,
-    "mean": 103.8
-   },
-   "frontage": null,
-   "ground": 104,
-   "y": 104,
-   "push": 1,
-   "corners": [
-    104,
-    104,
-    103,
-    103
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@187,-123": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    187,
-    -123
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    -123,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 103,
-    "high": 104,
-    "middle": 103,
-    "mean": 103.0
-   },
-   "frontage": null,
-   "ground": 103,
-   "y": 103,
-   "push": 0,
-   "corners": [
-    103,
-    103,
-    103,
-    103
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@187,-107": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    187,
-    -107
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    -107,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 102,
-    "high": 103,
-    "middle": 103,
-    "mean": 102.7
-   },
-   "frontage": null,
-   "ground": 103,
-   "y": 103,
-   "push": 0,
-   "corners": [
-    103,
-    103,
-    102,
-    102
-   ],
-   "doors": []
-  },
-  "hedge_wall@187,-91": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    187,
-    -91
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    -91,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 102,
-    "high": 102,
-    "middle": 102,
-    "mean": 102.0
-   },
-   "frontage": null,
-   "ground": 102,
-   "y": 102,
-   "push": -1,
-   "corners": [
-    102,
-    102,
-    102,
-    102
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@187,-75": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    187,
-    -75
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    -75,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 101,
-    "high": 102,
-    "middle": 102,
-    "mean": 101.8
-   },
-   "frontage": null,
-   "ground": 102,
-   "y": 102,
-   "push": -1,
-   "corners": [
-    102,
-    102,
-    101,
-    101
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@187,-59": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    187,
-    -59
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    -59,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 100,
-    "high": 101,
-    "middle": 101,
-    "mean": 100.8
-   },
-   "frontage": null,
-   "ground": 101,
-   "y": 101,
-   "push": -2,
-   "corners": [
-    101,
-    101,
-    100,
-    100
-   ],
-   "doors": []
-  },
-  "hedge_wall@187,-43": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    187,
-    -43
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    -43,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 100,
-    "high": 100,
-    "middle": 100,
-    "mean": 100.0
-   },
-   "frontage": null,
-   "ground": 100,
-   "y": 100,
-   "push": -3,
-   "corners": [
-    100,
-    100,
-    100,
-    100
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@187,-27": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    187,
-    -27
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    -27,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 99,
-    "high": 100,
-    "middle": 99,
-    "mean": 99.4
-   },
-   "frontage": null,
-   "ground": 99,
-   "y": 99,
-   "push": -4,
-   "corners": [
-    100,
-    100,
-    99,
-    99
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@187,11": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    187,
-    11
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    11,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 98,
-    "high": 99,
-    "middle": 98,
-    "mean": 98.3
-   },
-   "frontage": null,
-   "ground": 98,
-   "y": 98,
-   "push": -5,
-   "corners": [
-    98,
-    98,
-    99,
-    99
-   ],
-   "doors": []
-  },
-  "hedge_wall@187,27": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    187,
-    27
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    27,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 98,
-    "high": 99,
-    "middle": 98,
-    "mean": 98.1
-   },
-   "frontage": null,
-   "ground": 98,
-   "y": 98,
-   "push": -5,
-   "corners": [
-    99,
-    99,
-    98,
-    98
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@187,43": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    187,
-    43
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    43,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 98,
-    "high": 98,
-    "middle": 98,
-    "mean": 98.0
-   },
-   "frontage": null,
-   "ground": 98,
-   "y": 98,
-   "push": -5,
-   "corners": [
-    98,
-    98,
-    98,
-    98
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@187,59": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    187,
-    59
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    59,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 97,
-    "high": 98,
-    "middle": 98,
-    "mean": 97.9
-   },
-   "frontage": null,
-   "ground": 98,
-   "y": 98,
-   "push": -5,
-   "corners": [
-    98,
-    98,
-    98,
-    97
-   ],
-   "doors": []
-  },
-  "hedge_wall@187,75": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    187,
-    75
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    75,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 97,
-    "high": 98,
-    "middle": 98,
-    "mean": 97.7
-   },
-   "frontage": null,
-   "ground": 98,
-   "y": 98,
-   "push": -5,
-   "corners": [
-    97,
-    97,
-    98,
-    98
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@187,91": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    187,
-    91
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    91,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 97,
-    "high": 98,
-    "middle": 97,
-    "mean": 97.5
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    98,
-    98,
-    97,
-    97
-   ],
-   "doors": []
-  },
-  "hedge_wall_3@187,107": {
-   "piece": "hedge_wall_3",
-   "kind": "hedge",
-   "corner": [
-    187,
-    107
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    107,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 97,
-    "high": 98,
-    "middle": 97,
-    "mean": 97.3
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    97,
-    97,
-    97
-   ],
-   "doors": []
-  },
-  "hedge_wall@187,123": {
-   "piece": "hedge_wall",
-   "kind": "hedge",
-   "corner": [
-    187,
-    123
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    123,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 97,
-    "high": 97,
-    "middle": 97,
-    "mean": 97.0
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    97,
-    97,
-    97
-   ],
-   "doors": []
-  },
-  "hedge_wall_2@187,139": {
-   "piece": "hedge_wall_2",
-   "kind": "hedge",
-   "corner": [
-    187,
-    139
-   ],
-   "rot": 90,
-   "floor": 0,
-   "front": null,
-   "box": [
-    187,
-    139,
-    5,
-    16
-   ],
-   "size": [
-    16,
-    9,
-    5
-   ],
-   "box_ground": {
-    "n": 80,
-    "low": 96,
-    "high": 97,
-    "middle": 97,
-    "mean": 96.8
-   },
-   "frontage": null,
-   "ground": 97,
-   "y": 97,
-   "push": -6,
-   "corners": [
-    97,
-    97,
-    96,
-    96
-   ],
-   "doors": []
-  },
   "hedge_wall_5@-11,-160": {
    "piece": "hedge_wall_5",
    "kind": "hedge",
@@ -4607,7 +1407,9 @@
     105,
     105
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "hedge_wall_5@6,-160": {
    "piece": "hedge_wall_5",
@@ -4647,7 +1449,9 @@
     105,
     105
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "hedge_wall_5@-11,155": {
    "piece": "hedge_wall_5",
@@ -4687,7 +1491,9 @@
     95,
     95
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "hedge_wall_5@6,155": {
    "piece": "hedge_wall_5",
@@ -4727,7 +1533,9 @@
     96,
     96
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "hedge_wall_5@-192,-11": {
    "piece": "hedge_wall_5",
@@ -4767,7 +1575,9 @@
     105,
     104
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "hedge_wall_5@-192,6": {
    "piece": "hedge_wall_5",
@@ -4807,7 +1617,9 @@
     103,
     103
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "hedge_wall_5@187,-11": {
    "piece": "hedge_wall_5",
@@ -4847,7 +1659,9 @@
     99,
     99
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "hedge_wall_5@187,6": {
    "piece": "hedge_wall_5",
@@ -4887,7 +1701,5217 @@
     98,
     98
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
+  },
+  "hedge_wall@-187,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 107,
+    "high": 108,
+    "middle": 107,
+    "mean": 107.4
+   },
+   "frontage": null,
+   "ground": 107,
+   "y": 107,
+   "push": 4,
+   "corners": [
+    108,
+    108,
+    107,
+    107
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 0
+  },
+  "hedge_wall_2@-171,-155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -171,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -171,
+    -155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 106,
+    "high": 107,
+    "middle": 107,
+    "mean": 106.8
+   },
+   "frontage": null,
+   "ground": 107,
+   "y": 107,
+   "push": 4,
+   "corners": [
+    107,
+    107,
+    106,
+    107
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 5
+  },
+  "hedge_wall_5@-171,-160": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -171,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -171,
+    -160,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 107,
+    "high": 107,
+    "middle": 107,
+    "mean": 107.0
+   },
+   "frontage": null,
+   "ground": 107,
+   "y": 107,
+   "push": 4,
+   "corners": [
+    107,
+    107,
+    107,
+    107
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 0
+  },
+  "hedge_wall_3@-155,-150": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -155,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -155,
+    -150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 106,
+    "high": 107,
+    "middle": 106,
+    "mean": 106.0
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 10
+  },
+  "hedge_wall_5@-155,-155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -155,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -155,
+    -155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 106,
+    "high": 107,
+    "middle": 106,
+    "mean": 106.2
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    107,
+    107,
+    106,
+    106
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall@-139,-150": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -139,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -139,
+    -150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 106.0
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 10
+  },
+  "hedge_wall_2@-123,-145": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -123,
+    -145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -123,
+    -145,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.2
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    105,
+    106,
+    105
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 15
+  },
+  "hedge_wall_5@-123,-150": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -123,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -123,
+    -150,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 106,
+    "high": 106,
+    "middle": 106,
+    "mean": 106.0
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall_3@-107,-145": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -107,
+    -145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -107,
+    -145,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.1
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    106
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 15
+  },
+  "hedge_wall@-91,-150": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -91,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -91,
+    -150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.2
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    106,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 10
+  },
+  "hedge_wall_5@-91,-145": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -91,
+    -145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -91,
+    -145,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 15
+  },
+  "hedge_wall_2@-75,-155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -75,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -75,
+    -155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 106,
+    "high": 106,
+    "middle": 106,
+    "mean": 106.0
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 5
+  },
+  "hedge_wall_5@-75,-150": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -75,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -75,
+    -150,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.4
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall_3@-59,-160": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -59,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -59,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.9
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    105,
+    106
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 0
+  },
+  "hedge_wall_5@-59,-155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -59,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -59,
+    -155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 106,
+    "high": 106,
+    "middle": 106,
+    "mean": 106.0
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall@-43,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -43,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -43,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.2
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 0
+  },
+  "hedge_wall_2@-27,-160": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -27,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -27,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 0,
+   "bay": 0
+  },
+  "hedge_wall_3@11,-160": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    11,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    11,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.8
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    105
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 0
+  },
+  "hedge_wall@27,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    27,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    27,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.5
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    105,
+    105,
+    106
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 0
+  },
+  "hedge_wall_2@43,-160": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    43,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    43,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.4
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 0
+  },
+  "hedge_wall_3@59,-155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    59,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    59,
+    -155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 5
+  },
+  "hedge_wall_5@59,-160": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    59,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    59,
+    -160,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.8
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 0
+  },
+  "hedge_wall@75,-150": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    75,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    75,
+    -150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.9
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 10
+  },
+  "hedge_wall_5@75,-155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    75,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    75,
+    -155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_2@91,-150": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    91,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    91,
+    -150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 10
+  },
+  "hedge_wall_3@107,-155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    107,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    107,
+    -155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.3
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    106,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 5
+  },
+  "hedge_wall_5@107,-150": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    107,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    107,
+    -150,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall@123,-155": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    123,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    123,
+    -155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.4
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    106,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 5
+  },
+  "hedge_wall_2@139,-150": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    139,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    139,
+    -150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.1
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 10
+  },
+  "hedge_wall_5@139,-155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    139,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    139,
+    -155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.8
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_3@155,-155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    155,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    155,
+    -155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.2
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 5
+  },
+  "hedge_wall_5@155,-150": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    155,
+    -150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    155,
+    -150,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall@171,-160": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    171,
+    -160
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    171,
+    -160,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.5
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 1,
+   "bay": 0
+  },
+  "hedge_wall_5@171,-155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    171,
+    -155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    171,
+    -155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_2@-187,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 0
+  },
+  "hedge_wall_3@-171,150": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -171,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -171,
+    150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 5
+  },
+  "hedge_wall_5@-171,155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -171,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -171,
+    155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 0
+  },
+  "hedge_wall@-155,150": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -155,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -155,
+    150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 98,
+    "mean": 97.6
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    97,
+    97,
+    98
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 5
+  },
+  "hedge_wall_2@-139,145": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -139,
+    145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -139,
+    145,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.5
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    98,
+    97,
+    97,
+    98
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 10
+  },
+  "hedge_wall_5@-139,150": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -139,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -139,
+    150,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_3@-123,140": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -123,
+    140
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -123,
+    140,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 15
+  },
+  "hedge_wall_5@-123,145": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -123,
+    145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -123,
+    145,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall@-107,145": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -107,
+    145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -107,
+    145,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.9
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    96,
+    97
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 10
+  },
+  "hedge_wall_5@-107,140": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -107,
+    140
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -107,
+    140,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 15
+  },
+  "hedge_wall_2@-91,150": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -91,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -91,
+    150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 5
+  },
+  "hedge_wall_5@-91,145": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -91,
+    145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -91,
+    145,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.5
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall_3@-75,150": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -75,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -75,
+    150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 95,
+    "high": 96,
+    "middle": 95,
+    "mean": 95.4
+   },
+   "frontage": null,
+   "ground": 95,
+   "y": 95,
+   "push": -8,
+   "corners": [
+    96,
+    95,
+    95,
+    96
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 5
+  },
+  "hedge_wall@-59,150": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -59,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -59,
+    150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 95,
+    "high": 95,
+    "middle": 95,
+    "mean": 95.0
+   },
+   "frontage": null,
+   "ground": 95,
+   "y": 95,
+   "push": -8,
+   "corners": [
+    95,
+    95,
+    95,
+    95
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 5
+  },
+  "hedge_wall_2@-43,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -43,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -43,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 95,
+    "high": 96,
+    "middle": 95,
+    "mean": 95.0
+   },
+   "frontage": null,
+   "ground": 95,
+   "y": 95,
+   "push": -8,
+   "corners": [
+    95,
+    95,
+    95,
+    95
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 0
+  },
+  "hedge_wall_5@-43,150": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -43,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -43,
+    150,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 95,
+    "high": 95,
+    "middle": 95,
+    "mean": 95.0
+   },
+   "frontage": null,
+   "ground": 95,
+   "y": 95,
+   "push": -8,
+   "corners": [
+    95,
+    95,
+    95,
+    95
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_3@-27,155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -27,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -27,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 95,
+    "high": 96,
+    "middle": 95,
+    "mean": 95.2
+   },
+   "frontage": null,
+   "ground": 95,
+   "y": 95,
+   "push": -8,
+   "corners": [
+    95,
+    96,
+    95,
+    95
+   ],
+   "doors": [],
+   "run": 2,
+   "bay": 0
+  },
+  "hedge_wall@11,155": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    11,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    11,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 95,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 0
+  },
+  "hedge_wall_2@27,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    27,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    27,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 0
+  },
+  "hedge_wall_3@43,150": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    43,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    43,
+    150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.6
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    96,
+    97,
+    97,
+    96
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 5
+  },
+  "hedge_wall_5@43,155": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    43,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    43,
+    155,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 96,
+    "high": 96,
+    "middle": 96,
+    "mean": 96.0
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    96,
+    96,
+    96,
+    96
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 0
+  },
+  "hedge_wall@59,145": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    59,
+    145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    59,
+    145,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 10
+  },
+  "hedge_wall_5@59,150": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    59,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    59,
+    150,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_2@75,150": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    75,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    75,
+    150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 5
+  },
+  "hedge_wall_5@75,145": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    75,
+    145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    75,
+    145,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall_3@91,150": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    91,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    91,
+    150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    98,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 5
+  },
+  "hedge_wall@107,145": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    107,
+    145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    107,
+    145,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 10
+  },
+  "hedge_wall_5@107,150": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    107,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    107,
+    150,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.1
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    98,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_2@123,145": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    123,
+    145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    123,
+    145,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 98,
+    "mean": 97.5
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    97,
+    97,
+    98
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 10
+  },
+  "hedge_wall_3@139,150": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    139,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    139,
+    150,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 5
+  },
+  "hedge_wall_5@139,145": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    139,
+    145
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    139,
+    145,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.4
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall@155,155": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    155,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    155,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.9
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    96,
+    96
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 0
+  },
+  "hedge_wall_5@155,150": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    155,
+    150
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    155,
+    150,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_2@171,155": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    171,
+    155
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    171,
+    155,
+    16,
+    5
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 96,
+    "mean": 96.1
+   },
+   "frontage": null,
+   "ground": 96,
+   "y": 96,
+   "push": -7,
+   "corners": [
+    97,
+    96,
+    96,
+    96
+   ],
+   "doors": [],
+   "run": 3,
+   "bay": 0
+  },
+  "hedge_wall_3@-192,-155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -155
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -155,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 107,
+    "high": 108,
+    "middle": 107,
+    "mean": 107.4
+   },
+   "frontage": null,
+   "ground": 107,
+   "y": 107,
+   "push": 4,
+   "corners": [
+    108,
+    107,
+    107,
+    107
+   ],
+   "doors": [],
+   "run": 4,
+   "bay": 0
+  },
+  "hedge_wall@-187,-139": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    -139
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    -139,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 106,
+    "high": 107,
+    "middle": 106,
+    "mean": 106.2
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    107,
+    107,
+    106,
+    106
+   ],
+   "doors": [],
+   "run": 4,
+   "bay": 5
+  },
+  "hedge_wall_5@-192,-139": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -139
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -139,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 107,
+    "high": 107,
+    "middle": 107,
+    "mean": 107.0
+   },
+   "frontage": null,
+   "ground": 107,
+   "y": 107,
+   "push": 4,
+   "corners": [
+    107,
+    107,
+    107,
+    107
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 0
+  },
+  "hedge_wall_2@-182,-123": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -182,
+    -123
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -182,
+    -123,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.6
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 4,
+   "bay": 10
+  },
+  "hedge_wall_5@-187,-123": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    -123
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    -123,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 106,
+    "high": 106,
+    "middle": 106,
+    "mean": 106.0
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    106
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_3@-177,-107": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -177,
+    -107
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -177,
+    -107,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.7
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    104,
+    104
+   ],
+   "doors": [],
+   "run": 4,
+   "bay": 15
+  },
+  "hedge_wall_5@-182,-107": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -182,
+    -107
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -182,
+    -107,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall@-182,-91": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -182,
+    -91
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -182,
+    -91,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.6
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    104,
+    104,
+    105,
+    104
+   ],
+   "doors": [],
+   "run": 4,
+   "bay": 10
+  },
+  "hedge_wall_5@-177,-91": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -177,
+    -91
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -177,
+    -91,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 15
+  },
+  "hedge_wall_2@-187,-75": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    -75
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    -75,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 106,
+    "middle": 105,
+    "mean": 104.9
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    104,
+    104,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 4,
+   "bay": 5
+  },
+  "hedge_wall_5@-182,-75": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -182,
+    -75
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -182,
+    -75,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 105,
+    "middle": 105,
+    "mean": 105.0
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall_3@-187,-59": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    -59
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    -59,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.6
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    105,
+    105,
+    106,
+    106
+   ],
+   "doors": [],
+   "run": 4,
+   "bay": 5
+  },
+  "hedge_wall@-192,-43": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -43
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -43,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 105,
+    "high": 106,
+    "middle": 105,
+    "mean": 105.3
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    106,
+    106,
+    105,
+    105
+   ],
+   "doors": [],
+   "run": 4,
+   "bay": 0
+  },
+  "hedge_wall_5@-187,-43": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    -43
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    -43,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 105,
+    "high": 106,
+    "middle": 106,
+    "mean": 105.9
+   },
+   "frontage": null,
+   "ground": 106,
+   "y": 106,
+   "push": 3,
+   "corners": [
+    106,
+    106,
+    106,
+    105
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_2@-192,-27": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    -27
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    -27,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.6
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    104,
+    104
+   ],
+   "doors": [],
+   "run": 4,
+   "bay": 0
+  },
+  "hedge_wall_3@-192,11": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    11
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    11,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    102
+   ],
+   "doors": [],
+   "run": 5,
+   "bay": 0
+  },
+  "hedge_wall@-192,27": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    27
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    27,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 101,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.1
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    103,
+    102,
+    101
+   ],
+   "doors": [],
+   "run": 5,
+   "bay": 0
+  },
+  "hedge_wall_2@-187,43": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    43
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    43,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.5
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "run": 5,
+   "bay": 5
+  },
+  "hedge_wall_5@-192,43": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    43
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    43,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.7
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    101,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 0
+  },
+  "hedge_wall_3@-182,59": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -182,
+    59
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -182,
+    59,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    102,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "run": 5,
+   "bay": 10
+  },
+  "hedge_wall_5@-187,59": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    59
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    59,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 101,
+    "high": 102,
+    "middle": 102,
+    "mean": 101.7
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    101,
+    102
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall@-182,75": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -182,
+    75
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -182,
+    75,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 100,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    100
+   ],
+   "doors": [],
+   "run": 5,
+   "bay": 10
+  },
+  "hedge_wall_2@-187,91": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    91
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    91,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 100,
+    "high": 101,
+    "middle": 100,
+    "mean": 100.1
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": [],
+   "run": 5,
+   "bay": 5
+  },
+  "hedge_wall_5@-182,91": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -182,
+    91
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -182,
+    91,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 100,
+    "high": 101,
+    "middle": 101,
+    "mean": 100.6
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    100,
+    101,
+    100,
+    100
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall_3@-187,107": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    107
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    107,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 99,
+    "high": 100,
+    "middle": 100,
+    "mean": 99.9
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    99,
+    99
+   ],
+   "doors": [],
+   "run": 5,
+   "bay": 5
+  },
+  "hedge_wall@-192,123": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    123
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    123,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.1
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "run": 5,
+   "bay": 0
+  },
+  "hedge_wall_5@-187,123": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    -187,
+    123
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -187,
+    123,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.1
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    99,
+    99,
+    99,
+    99
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_2@-192,139": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    -192,
+    139
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    -192,
+    139,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.4
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    99,
+    99,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": 5,
+   "bay": 0
+  },
+  "hedge_wall_3@187,-155": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -155
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -155,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 105,
+    "middle": 105,
+    "mean": 104.8
+   },
+   "frontage": null,
+   "ground": 105,
+   "y": 105,
+   "push": 2,
+   "corners": [
+    105,
+    105,
+    104,
+    104
+   ],
+   "doors": [],
+   "run": 6,
+   "bay": 0
+  },
+  "hedge_wall@182,-139": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    182,
+    -139
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    182,
+    -139,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": [],
+   "run": 6,
+   "bay": 5
+  },
+  "hedge_wall_5@187,-139": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -139
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -139,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 0
+  },
+  "hedge_wall_2@177,-123": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    177,
+    -123
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    177,
+    -123,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 103,
+    "high": 104,
+    "middle": 103,
+    "mean": 103.3
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    104,
+    104,
+    103,
+    103
+   ],
+   "doors": [],
+   "run": 6,
+   "bay": 10
+  },
+  "hedge_wall_5@182,-123": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    182,
+    -123
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    182,
+    -123,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 103,
+    "high": 104,
+    "middle": 103,
+    "mean": 103.2
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    104,
+    103,
+    103,
+    103
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_3@177,-107": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    177,
+    -107
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    177,
+    -107,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.9
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    102,
+    102
+   ],
+   "doors": [],
+   "run": 6,
+   "bay": 10
+  },
+  "hedge_wall@172,-91": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    172,
+    -91
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    172,
+    -91,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.1
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    103,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "run": 6,
+   "bay": 15
+  },
+  "hedge_wall_5@177,-91": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    177,
+    -91
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    177,
+    -91,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall_2@177,-75": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    177,
+    -75
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    177,
+    -75,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 101,
+    "high": 102,
+    "middle": 101,
+    "mean": 101.3
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    102,
+    102,
+    101,
+    101
+   ],
+   "doors": [],
+   "run": 6,
+   "bay": 10
+  },
+  "hedge_wall_5@172,-75": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    172,
+    -75
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    172,
+    -75,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 15
+  },
+  "hedge_wall_3@182,-59": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    182,
+    -59
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    182,
+    -59,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 100,
+    "high": 101,
+    "middle": 101,
+    "mean": 100.8
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    100,
+    100
+   ],
+   "doors": [],
+   "run": 6,
+   "bay": 5
+  },
+  "hedge_wall_5@177,-59": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    177,
+    -59
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    177,
+    -59,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 101,
+    "high": 101,
+    "middle": 101,
+    "mean": 101.0
+   },
+   "frontage": null,
+   "ground": 101,
+   "y": 101,
+   "push": -2,
+   "corners": [
+    101,
+    101,
+    101,
+    101
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall@187,-43": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -43
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -43,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": [],
+   "run": 6,
+   "bay": 0
+  },
+  "hedge_wall_5@182,-43": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    182,
+    -43
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    182,
+    -43,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 100,
+    "high": 100,
+    "middle": 100,
+    "mean": 100.0
+   },
+   "frontage": null,
+   "ground": 100,
+   "y": 100,
+   "push": -3,
+   "corners": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_2@187,-27": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    187,
+    -27
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    -27,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 99,
+    "high": 100,
+    "middle": 99,
+    "mean": 99.4
+   },
+   "frontage": null,
+   "ground": 99,
+   "y": 99,
+   "push": -4,
+   "corners": [
+    100,
+    100,
+    99,
+    99
+   ],
+   "doors": [],
+   "run": 6,
+   "bay": 0
+  },
+  "hedge_wall_3@187,11": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    187,
+    11
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    11,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.3
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    99,
+    99
+   ],
+   "doors": [],
+   "run": 7,
+   "bay": 0
+  },
+  "hedge_wall@182,27": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    182,
+    27
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    182,
+    27,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.3
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    99,
+    98,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": 7,
+   "bay": 5
+  },
+  "hedge_wall_5@187,27": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    187,
+    27
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    27,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.4
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    99,
+    99,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 0
+  },
+  "hedge_wall_2@182,43": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    182,
+    43
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    182,
+    43,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": 7,
+   "bay": 5
+  },
+  "hedge_wall_3@177,59": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    177,
+    59
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    177,
+    59,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.1
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    99,
+    99,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": 7,
+   "bay": 10
+  },
+  "hedge_wall_5@182,59": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    182,
+    59
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    182,
+    59,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 98,
+    "high": 99,
+    "middle": 98,
+    "mean": 98.1
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    99,
+    98,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall@177,75": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    177,
+    75
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    177,
+    75,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": 7,
+   "bay": 10
+  },
+  "hedge_wall_2@182,91": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    182,
+    91
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    182,
+    91,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    97,
+    98
+   ],
+   "doors": [],
+   "run": 7,
+   "bay": 5
+  },
+  "hedge_wall_5@177,91": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    177,
+    91
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    177,
+    91,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 98,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    98,
+    98,
+    98
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 10
+  },
+  "hedge_wall_3@182,107": {
+   "piece": "hedge_wall_3",
+   "kind": "hedge",
+   "corner": [
+    182,
+    107
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    182,
+    107,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 98,
+    "middle": 98,
+    "mean": 98.0
+   },
+   "frontage": null,
+   "ground": 98,
+   "y": 98,
+   "push": -5,
+   "corners": [
+    98,
+    97,
+    97,
+    98
+   ],
+   "doors": [],
+   "run": 7,
+   "bay": 5
+  },
+  "hedge_wall@187,123": {
+   "piece": "hedge_wall",
+   "kind": "hedge",
+   "corner": [
+    187,
+    123
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    123,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 97,
+    "high": 97,
+    "middle": 97,
+    "mean": 97.0
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": 7,
+   "bay": 0
+  },
+  "hedge_wall_5@182,123": {
+   "piece": "hedge_wall_5",
+   "kind": "hedge",
+   "corner": [
+    182,
+    123
+   ],
+   "rot": 0,
+   "floor": 0,
+   "front": null,
+   "box": [
+    182,
+    123,
+    5,
+    5
+   ],
+   "size": [
+    5,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 25,
+    "low": 97,
+    "high": 98,
+    "middle": 97,
+    "mean": 97.2
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    98,
+    97,
+    97,
+    97
+   ],
+   "doors": [],
+   "run": null,
+   "bay": 5
+  },
+  "hedge_wall_2@187,139": {
+   "piece": "hedge_wall_2",
+   "kind": "hedge",
+   "corner": [
+    187,
+    139
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    187,
+    139,
+    5,
+    16
+   ],
+   "size": [
+    16,
+    9,
+    5
+   ],
+   "box_ground": {
+    "n": 80,
+    "low": 96,
+    "high": 97,
+    "middle": 97,
+    "mean": 96.8
+   },
+   "frontage": null,
+   "ground": 97,
+   "y": 97,
+   "push": -6,
+   "corners": [
+    97,
+    97,
+    96,
+    96
+   ],
+   "doors": [],
+   "run": 7,
+   "bay": 0
   },
   "hedge_wall_5@-192,-160": {
    "piece": "hedge_wall_5",
@@ -4927,7 +6951,9 @@
     107,
     108
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "hedge_wall_5@187,-160": {
    "piece": "hedge_wall_5",
@@ -4967,7 +6993,9 @@
     105,
     105
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "hedge_wall_5@-192,155": {
    "piece": "hedge_wall_5",
@@ -5007,7 +7035,9 @@
     98,
     98
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "hedge_wall_5@187,155": {
    "piece": "hedge_wall_5",
@@ -5047,7 +7077,9 @@
     96,
     96
    ],
-   "doors": []
+   "doors": [],
+   "run": null,
+   "bay": 0
   },
   "road_5@-185,-2": {
    "piece": "road_5",

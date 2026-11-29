@@ -25,6 +25,12 @@ surface level with the lane's paving and its doors at the height a hobbit steps 
 piece with no door to read from (the market and the well, which are their own paving, and the road
 and hedge tiles) stands on its own bottom course.
 
+The **ring** is the bound's eight runs of 16-long tiles, each tile set back from the bound's line
+by its own bay - 0 on the line, 5, 10 and 15 cut back into the town - so the hedge is an irregular
+stepped outline inside the site rather than its rectangle. The four corners and the four gates stay
+on the line, and every change of bay is turned by a five-block pier, so the ring closes and the
+town is inside it.
+
 Run it with no arguments to print the table and check it; ``--write`` also rewrites
 ``docs/michel-delving-plots.md``, ``--write-plan`` writes the plan the `MichelDelving` assembly
 lays, and ``--map`` prints a coarse plan. Sizes, doors and door facings are read from the templates
@@ -50,11 +56,11 @@ PIN = (-40, -2740)                  # Pins.SOURCE micheldelving; its own column 
 GROUND = 103                        # the pin's column, and the fallback before the site is surveyed
 PIN_Y = GROUND + 1                  # the pin itself stands on its column, one over it
 
-# The bound: 384 by 320, which is 24 and 20 hedge tiles, and each side reads
-# corner(5) + 11 tiles(176) + pier(5) + gate(12) + pier(5) + 11 tiles(176) + corner(5),
-# and 9 tiles either side of the gate on the west and east.
+# The bound: 384 by 320. Each side reads corner(5) + 11 tiles(176) + pier(5) + gate(12) +
+# pier(5) + 11 tiles(176) + corner(5), and 9 tiles either side of the gate on the west and
+# east. The ring's tiles are set back from that line by their own bays: the bound is the site,
+# not the hedge's shape. See HEDGE_RUNS.
 BOUND = (-192, -160, 384, 320)
-HEDGE_DEPTH = 5
 
 LANES = [
     # name, rect, road tile
@@ -112,18 +118,37 @@ GATES = [
 
 # A 16-long hedge tile, three crowns in a cycle so no ragged top repeats twice running.
 HEDGE_CYCLE = ["hedge_wall", "hedge_wall_2", "hedge_wall_3"]
+
+# The ring, off its rectangle: eight runs of 16-long tiles, and each tile set back from the
+# bound's line by its own **bay**. A bay of 0 is the line the rectangle stood on; 5, 10 and 15
+# are cut back into the town, so the hedge runs in and out of the site in bays of two to five
+# tiles instead of round it in one line. Every run starts and ends on the line - the corner
+# block and the gate pier are both 5 by 5 there - so the four corners close square and the
+# gates keep their flanks and their approach up the lanes; what moves is the hedge between.
+#
+# A tile set back by a different bay does not meet its neighbour along a face: the two bands
+# are offset by the difference, so the seam is filled with |difference| / 5 piers of five,
+# stacked from the outer of the two bands inward. The wall turns a right angle instead of
+# ending in the air, and one step of five blocks is one pier.
 HEDGE_RUNS = [
-    # axis, rotation, corner of the first tile, tiles
-    ("x", 0, (-187, -160), 11), ("x", 0, (11, -160), 11),
-    ("x", 0, (-187, 155), 11), ("x", 0, (11, 155), 11),
-    ("z", 90, (-192, -155), 9), ("z", 90, (-192, 11), 9),
-    ("z", 90, (187, -155), 9), ("z", 90, (187, 11), 9),
+    # axis, turn, the first tile's corner, and each tile's bay in the order the run is laid:
+    # the first run on a side starts at its corner, the one after a gate at the gate
+    ("x", 0, (-187, -160), [0, 5, 10, 10, 15, 15, 10, 5, 0, 0, 0]),
+    ("x", 0, (11, -160), [0, 0, 0, 5, 10, 10, 5, 5, 10, 5, 0]),
+    ("x", 0, (-187, 155), [0, 5, 5, 10, 15, 10, 5, 5, 5, 0, 0]),
+    ("x", 0, (11, 155), [0, 0, 5, 10, 5, 5, 10, 10, 5, 0, 0]),
+    ("z", 90, (-192, -155), [0, 5, 10, 15, 10, 5, 5, 0, 0]),
+    ("z", 90, (-192, 11), [0, 0, 5, 10, 10, 5, 5, 0, 0]),
+    ("z", 90, (187, -155), [0, 5, 10, 10, 15, 10, 5, 0, 0]),
+    ("z", 90, (187, 11), [0, 5, 5, 10, 10, 5, 5, 0, 0]),
 ]
 
-# The 5 by 5 filler: a pier either side of every gate, and the four corners of the bound.
-PIERS = [(-11, -160), (6, -160), (-11, 155), (6, 155),
-         (-192, -11), (-192, 6), (187, -11), (187, 6),
-         (-192, -160), (187, -160), (-192, 155), (187, 155)]
+# The 5 by 5 filler: a pier either side of every gate, laid so each gate keeps its flanks.
+GATE_PIERS = [(-11, -160), (6, -160), (-11, 155), (6, 155),
+              (-192, -11), (-192, 6), (187, -11), (187, 6)]
+
+# The four corners of the bound, which every run of the ring starts and ends against.
+CORNERS = [(-192, -160), (187, -160), (-192, 155), (187, 155)]
 
 ROADS = [
     # tile, lane, axis, rotation, and the end the blocks that do not divide by ten fall at
@@ -242,6 +267,99 @@ def paving():
     return out
 
 
+def hedge_rows():
+    """Every tile, pier and corner block of the ring, in the order the plan lays them.
+
+    A run is 16-long tiles along one side of the bound, each set back from the line by its bay,
+    so the hedge wanders in and out of the site. Two tiles at different bays meet only at a
+    corner, so the seam between them is filled with |difference| / 5 piers of five, stacked
+    from the outer of the two bands inward: the hedge turns rather than ending in the air. The
+    gate piers and the four corner blocks are the sixteen pieces every run butts against, so
+    they are laid first and last and the runs keep their bays off them.
+    """
+    out = []
+    for corner in GATE_PIERS:
+        size, _ = template("hedge_wall_5")
+        out.append(dict(piece="hedge_wall_5", template="hedge_wall_5", kind="hedge",
+                        corner=corner, rot=0, floor=0, box=rect(corner, size, 0),
+                        run=None, bay=0, why="a gate's pier"))
+    phase = 0
+    for run, (axis, rot, corner, bays) in enumerate(HEDGE_RUNS):
+        if bays[0] or bays[-1]:
+            raise SystemExit("the hedge run at %d, %d is %d and %d off the bound's line, and a "
+                             "run has to start and end on it: its corner block and its gate "
+                             "pier are there, and a bay at either end leaves the ring open"
+                             % (corner[0], corner[1], bays[0], bays[-1]))
+        base = corner[1] if axis == "x" else corner[0]
+        inward = 1 if base == (BOUND[1] if axis == "x" else BOUND[0]) else -1
+        for i, bay in enumerate(bays):
+            tpl = HEDGE_CYCLE[(phase + i) % len(HEDGE_CYCLE)]
+            size, _ = template(tpl)
+            at = (corner[0] + i * 16, base + inward * bay) if axis == "x" \
+                else (base + inward * bay, corner[1] + i * 16)
+            out.append(dict(piece=tpl, template=tpl, kind="hedge", corner=at, rot=rot,
+                            floor=0, box=rect(at, size, rot), run=run, bay=bay,
+                            why="the bound" if not bay else "the bound, %d in" % bay))
+            # The step from the tile before (or from the pier or corner the run starts
+            # against, which is on the line): the piers cover, in the five columns this tile
+            # stands on, everything between the two bands that this tile's own band does not -
+            # stepping into the town from the previous band when the bay grows, and back out
+            # from this one's inner edge when it shrinks.
+            before = bays[i - 1] if i else 0
+            if bay != before:
+                out.extend(step(at, axis, base, inward,
+                                before if bay > before else bay + 5,
+                                abs(bay - before) // 5))
+        phase += len(bays)
+    for corner in CORNERS:
+        size, _ = template("hedge_wall_5")
+        out.append(dict(piece="hedge_wall_5", template="hedge_wall_5", kind="hedge",
+                        corner=corner, rot=0, floor=0, box=rect(corner, size, 0),
+                        run=None, bay=0, why="a corner of the bound"))
+    return out
+
+
+def step(at, axis, base, inward, from_bay, count):
+    """The piers that turn one bay into the next, in the five columns a tile starts on."""
+    size, _ = template("hedge_wall_5")
+    out = []
+    for k in range(count):
+        bay = from_bay + 5 * k
+        corner = (at[0], base + inward * bay) if axis == "x" else (base + inward * bay, at[1])
+        out.append(dict(piece="hedge_wall_5", template="hedge_wall_5", kind="hedge",
+                        corner=corner, rot=0, floor=0, box=rect(corner, size, 0),
+                        run=None, bay=bay, why="a bay's step"))
+    return out
+
+
+def flood(blocked):
+    """The country's own cells: a flood from the bound's edge round everything the ring stands
+    on. A cell in the answer is outside the town, so a plot standing on one is outside the
+    hedge, and the town's own middle in the answer is a ring that does not close.
+    """
+    x0, z0, wide, deep = BOUND
+    seen = set()
+    queue = []
+    for cell in ([(x, z0) for x in range(x0, x0 + wide)]
+                 + [(x, z0 + deep - 1) for x in range(x0, x0 + wide)]
+                 + [(x0, z) for z in range(z0, z0 + deep)]
+                 + [(x0 + wide - 1, z) for z in range(z0, z0 + deep)]):
+        if cell in blocked or cell in seen:
+            continue
+        seen.add(cell)
+        queue.append(cell)
+    while queue:
+        x, z = queue.pop()
+        for cell in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+            if not (x0 <= cell[0] < x0 + wide and z0 <= cell[1] < z0 + deep):
+                continue
+            if cell in blocked or cell in seen:
+                continue
+            seen.add(cell)
+            queue.append(cell)
+    return seen
+
+
 def solid_rows():
     """Every solid instance: houses, gates, hedge tiles and piers, with its box."""
     out = []
@@ -253,21 +371,7 @@ def solid_rows():
         size, _ = template("hedge_gate")
         out.append(dict(row, piece="hedge_gate", template="hedge_gate", kind="gate", floor=0,
                         box=rect(row["corner"], size, row["rot"])))
-    phase = 0
-    for axis, rot, corner, count in HEDGE_RUNS:
-        for i in range(count):
-            tpl = HEDGE_CYCLE[(phase + i) % len(HEDGE_CYCLE)]
-            size, _ = template(tpl)
-            at = (corner[0] + i * 16, corner[1]) if axis == "x" \
-                else (corner[0], corner[1] + i * 16)
-            out.append(dict(piece=tpl, template=tpl, kind="hedge", corner=at, rot=rot,
-                            floor=0, box=rect(at, size, rot), why="the bound"))
-        phase += count
-    for corner in PIERS:
-        size, _ = template("hedge_wall_5")
-        out.append(dict(piece="hedge_wall_5", template="hedge_wall_5", kind="hedge",
-                        corner=corner, rot=0, floor=0,
-                        box=rect(corner, size, 0), why="a pier or a corner"))
+    out.extend(hedge_rows())
     return out
 
 
@@ -518,18 +622,27 @@ def main(argv):
                                 % (a["lane"], a["corner"][0], a["corner"][1],
                                    b["corner"][0], b["corner"][1]))
 
-    # --- every plot is inside the hedge -------------------------------------------------------
-    inner = (BOUND[0] + HEDGE_DEPTH, BOUND[1] + HEDGE_DEPTH,
-             BOUND[2] - 2 * HEDGE_DEPTH, BOUND[3] - 2 * HEDGE_DEPTH)
+    # --- the ring closes, and every plot is inside it ------------------------------------------
+    # The hedge is not a rectangle any more, so "inside" is not a box: it is a flood from the
+    # bound's edge round everything the ring stands on. A house column the flood reaches is a
+    # house outside the hedge; the site's own middle in it is a ring with a gap in it.
+    blocked = set()
+    for row in hedge_rows() + [r for r in rows if r["kind"] == "gate"]:
+        blocked.update(cells_of(row["box"]))
+    country = flood(blocked)
     for row in rows:
         if row["kind"] != "house":
             continue
-        box = row["box"]
-        if not (inner[0] <= box[0] and inner[1] <= box[1]
-                and box[0] + box[2] <= inner[0] + inner[2]
-                and box[1] + box[3] <= inner[1] + inner[3]):
-            problems.append("%s at %d, %d reaches outside the hedge"
-                            % (row["piece"], row["corner"][0], row["corner"][1]))
+        escaped = sorted(set(cells_of(row["box"])) & country)
+        if escaped:
+            problems.append("%s at %d, %d reaches outside the hedge: %d of its columns are open "
+                            "to the country, the first at %d, %d"
+                            % (row["piece"], row["corner"][0], row["corner"][1], len(escaped),
+                               escaped[0][0], escaped[0][1]))
+    middle = (BOUND[0] + BOUND[2] // 2, BOUND[1] + BOUND[3] // 2)
+    if middle in country:
+        problems.append("the hedge does not close: the country walks from the bound's edge to "
+                        "%d, %d, the middle of the site" % middle)
 
     # --- the Town Hole is 55 by 60 with its west face on a lane -------------------------------
     hole = [r for r in rows if r["piece"] == "town_hole"][0]
@@ -559,6 +672,13 @@ def main(argv):
             if len(covered) < 4:
                 problems.append("the gate at %d, %d is walked through on %d paved blocks"
                                 % (box[0], box[1], len(covered)))
+            # The gate is on its lane and not beside it: the middle of the passage it opens on
+            # is paved, so one lane's own column runs through the gap the gate leaves.
+            middle = line[len(line) // 2]
+            if middle not in pave:
+                problems.append("the gate at %d, %d stands beside its lane: the middle of its "
+                                "passage at %d, %d is not paved"
+                                % (box[0], box[1], middle[0], middle[1]))
             continue
         cells = front_cells(row["box"], front)
         covered = [pos for pos in cells if pos in pave]
@@ -627,14 +747,25 @@ def main(argv):
     add("**The assembly's plan** is `micheldelving.plots` beside the templates, written by "
         "`--write-plan`: one line a piece, with its corner from the pin, its dy from the pin's own "
         "block and its quarter turns, in the order the pass lays them - the lanes, the square and "
-        "the well, the houses, the gates and the bound.")
+        "the well, the houses, the gates and the bound. A piece is named the way a template is "
+        "named, without its extension (`road_5`, not `road_5.nbt`), because that is the id the "
+        "structure manager resolves and it adds the `.nbt` itself; the pass's own reader puts the "
+        "extension back before it opens the file, which is the only place the two spellings meet.")
     add()
-    add("**The site is 384 by 320**, ringed by a five-deep fangorn oak hedge. Each side reads "
-        "corner block + 11 tiles of 16 + a five-block pier + the twelve-wide gate + a pier + 11 "
-        "tiles + a corner block on the north and south, and 9 tiles either side of the gate on "
-        "the west and east, so the bound closes without a gap and without a run overlapping "
-        "another. **The Town Hole's 55 by 60 plot stands west-on-a-lane**: its whole west face "
-        "is on the burrow lane, which runs up to the High.")
+    add("**The site is 384 by 320, and its hedge is not its rectangle.** Each side reads corner "
+        "block + 11 tiles of 16 + a five-block pier + the twelve-wide gate + a pier + 11 tiles + "
+        "a corner block on the north and south, and 9 tiles either side of the gate on the west "
+        "and east, and every tile is set back from the bound's line by its own **bay**: 0 is the "
+        "line, and 5, 10 and 15 are cut back into the town, so the hedge runs in and out of the "
+        "site in bays of two to five tiles. Every run starts and ends on the line, so the four "
+        "corners stay square and the gates keep their piers and their lane; what moves is the "
+        "hedge between them. A tile at a different bay from its neighbour meets it only at a "
+        "corner, so every seam is turned by one pier of five per five blocks of step, stacked "
+        "from the outer band inward: **%d piers of five** carry the ring - the eight gate piers, "
+        "the four corner blocks and the steps between the bays. **The Town Hole's 55 by 60 plot "
+        "stands west-on-a-lane**: its whole west face is on the burrow lane, which runs up to "
+        "the High."
+        % len([r for r in rows if r["piece"] == "hedge_wall_5"]))
     add()
     add("Lanes are 3 to 5 wide and paved in the market square's own floor - the square's floor "
         "is the template's own bottom course, so the paving is the square's section rather than "
@@ -716,13 +847,14 @@ def main(argv):
 
     for tpl in ("hedge_wall", "hedge_wall_2", "hedge_wall_3"):
         tiles = [r for r in rows if r["piece"] == tpl]
-        add("| %s | the bound, in the three-crown cycle | first at %d, %d | 0 / 90 | 0 | %s | %s | "
-            "%d |" % ((tpl, tiles[0]["corner"][0], tiles[0]["corner"][1]) + span_of(tiles)
-                      + (len(tiles),)))
+        add("| %s | the bound's eight runs, in the three-crown cycle | first at %d, %d | 0 / 90 | "
+            "0 | %s | %s | %d |"
+            % ((tpl, tiles[0]["corner"][0], tiles[0]["corner"][1]) + span_of(tiles)
+               + (len(tiles),)))
     piers = [r for r in rows if r["piece"] == "hedge_wall_5"]
-    add("| hedge_wall_5 | 8 gate piers and 4 corner blocks | first at %d, %d | 0 | 0 | %s | %s | "
-        "%d |" % ((piers[0]["corner"][0], piers[0]["corner"][1]) + span_of(piers)
-                  + (len(piers),)))
+    add("| hedge_wall_5 | the 8 gate piers, the 4 corner blocks and the bays' steps | first at "
+        "%d, %d | 0 | 0 | %s | %s | %d |"
+        % ((piers[0]["corner"][0], piers[0]["corner"][1]) + span_of(piers) + (len(piers),)))
     for tpl in ("road_5", "road_4", "road_3"):
         laid = [r for r in roads if r["template"] == tpl]
         lanes = sorted({r["lane"] for r in laid})
@@ -733,9 +865,13 @@ def main(argv):
     add()
     add("Every tile of a run is placed from the one before it: 16 blocks further along the "
         "bound's side for the hedge, 10 along the lane for the road, in the rotation the run "
-        "carries. The gate rows in the table above are four instances of one template, and the "
-        "filler's twelve instances are the corners of the bound and the piers either side of "
-        "each gate; the tool's `PIERS` and `HEDGE_RUNS` hold the corners themselves. For a "
+        "carries. A hedge tile's bay is how far its band is set back from the bound's line - the "
+        "`HEDGE_RUNS` table is the ring, tile by tile - and the pier that turns one bay into the "
+        "next stands in the five columns of the tile it precedes, at the outer of the two bands, "
+        "so the ring never ends in mid air. The gate rows in the table above are four instances "
+        "of one template, and every pier in the ring is the same `hedge_wall_5`: the eight at "
+        "the gates, the four at the bound's corners, and the forty-four that turn the bays, each "
+        "of them a line of `HEDGE_RUNS`. For a "
         "gate the frontage column counts the blocks of the row just outside its town side that "
         "a lane paves: a gate is walked through rather than fronted, and five of its twelve "
         "blocks are the lane - the Cross is five wide and the passage is four.")
@@ -753,6 +889,9 @@ def main(argv):
         add("- **No two solid plots overlap.** %d boxes - %d houses, %d gates, %d hedge tiles and "
             "piers - and no pair meets."
             % (len(rows), houses, gates, len(rows) - houses - gates))
+        add("- **The ring closes and every plot is inside it**: a flood from the bound's edge round "
+            "the hedge and the gates reaches no column of any house and not the middle of the "
+            "site, and every gate's passage opens on a paved lane rather than beside one.")
         add("- **Every lane is 3 to 5 wide**, and each road tile is the width of the lane it "
             "fills.")
         add("- **The Town Hole is 55 by 60** and its west face is on the burrow lane for all "
@@ -810,8 +949,8 @@ def main(argv):
     add()
     add("**Not seen in a world:** the ground is read off the drawing by `tools/michel_survey.py` "
         "and not walked, and nothing is placed. No door has been walked through, no lane stood on, "
-        "and the mill's pond has not been cut into the ground the survey found under it - see "
-        "`docs/michel-delving-ground.md`.")
+        "the mill's pond has not been cut into the ground the survey found under it, and no tile "
+        "of the ring's new line has been laid - see `docs/michel-delving-ground.md`.")
     text = "".join(out)
 
     # --- stdout ---------------------------------------------------------------------------------
@@ -909,9 +1048,9 @@ def print_map(rows, roads, solid):
             grid[(z - z0) // step][(x - x0) // step] = ":"
     for row in rows:
         ch = {"hedge": "H", "gate": "G"}.get(row["kind"]) or {
-            "market": "M", "well": "w", "town_hall": "T", "mathom_house": "h",
-            "trading_hall": "t", "blockhouse": "B", "cottage": "c", "smial": "s",
-            "granary": "g", "mill": "m", "town_hole": "O"}[row["piece"]]
+            "market": "M", "well": "w", "auction_house": "A", "town_hall": "T",
+            "mathom_house": "h", "trading_hall": "t", "blockhouse": "B", "cottage": "c",
+            "smial": "s", "granary": "g", "mill": "m", "town_hole": "O"}[row["piece"]]
         for x, z in cells_of(row["box"]):
             grid[(z - z0) // step][(x - x0) // step] = ch
     print("\n=== THE SITE (4 blocks a character; = lane, : yard, H hedge, G gate)")
