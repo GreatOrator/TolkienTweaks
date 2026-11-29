@@ -7,20 +7,21 @@ a verdict at each stop, and with the line to change under each verdict that come
 
 ## Where it stands
 
-| the thing | where | how high |
-| --- | --- | --- |
-| the cut's corner (the marker course) | x 1024, z -256 | 117 |
-| the footprint | x 1024 to 1519, z -256 to 415 | 496 by 672 |
-| the town's own grass line, and the drape's deck | over the whole town | 122 |
-| the rock's foot, four blocks inside the footprint | x 1515 to 1519 | 171 to 221, the build's own edge |
-| the flank, and where it meets the country | x 1515 eastward | 220 at 1515, 30, meeting the country at x 1545 to 1607 |
-| the drape's ring | x 992 to 1551, z -288 to 447 | eased into the country 32 out |
-| the drawn stream | x 1565 to 1647, z 300 to 416 | 99 to 101, the drawing's own |
+| the thing | where | how high | before the re-base |
+| --- | --- | --- | --- |
+| the cut's corner (the marker course) | x 1024, z -256 | 71 | 117 |
+| the footprint | x 1024 to 1519, z -256 to 415 | 496 by 672 | the same |
+| the town's own grass line, and the drape's deck | over the whole town | 76 | 122 |
+| the rock's foot, four blocks inside the footprint | x 1515 to 1519 | 125 to 175, the build's own edge | 171 to 221 |
+| the flank, and where it meets the country | x 1515 eastward | 175 at 1515, falling east until it meets the drawn country | 220 at 1515, 30, meeting the country at x 1545 to 1607 |
+| the drape's ring | x 992 to 1551, z -288 to 447 | eased into the country 32 out | the same |
+| the drawn stream | x 1565 to 1647, z 300 to 416 | the drawing's own, not re-read at Bree since the re-base | 99 to 101 |
 
-Two numbers matter more than the rest. The town's **floor is 122**: seven blocks of the ground under the box stand over
-it (the survey read 101 to 130) and the rest under, so the town is seated on the mean rather than on either end. And the
-**stream is 14 blocks clear of the drape's ring and 46 clear of the box**: nothing either pass does should reach it, and
-the rock is told never to stand on a drawn water column.
+Two numbers matter more than the rest. The town's **floor is 76**, five over the marker course: over the footprint's
+1,376 columns the re-based drawing reads 48 to 140, a median of 76 with the tenth to ninetieth centiles at 62 to 82, so
+the grass line stands on the ground the site was read at rather than lifted to a mean of its two ends. It was 122 on the
+old drawing, seven over a reading of 101 to 130. And the **stream is 14 blocks clear of the drape's ring and 46 clear of
+the box**: nothing either pass does should reach it, and the rock is told never to stand on a drawn water column.
 
 ## Raising it
 
@@ -34,7 +35,7 @@ the rock is told never to stand on a drawn water column.
 A world raises Bree on its own, either at a start after 200 ticks or as soon as a player comes within 192 blocks of
 the footprint - the cut is in the jar, so there is nothing to put in the save first. A world that already holds the
 town does nothing. The log says so at every stage: the pieces and chunks to wait for, then `the town stands at
-1024,117,-256 in N ticks (M s), dressed to its own outline`. That line, and `<save>/tolkienmobs/cuts/bree/_stands.txt`
+1024,71,-256 in N ticks (M s), dressed to its own outline`. That line, and `<save>/tolkienmobs/cuts/bree/_stands.txt`
 beside it, is the pass finishing. Anything short of that line means it stopped part way - `/bree raise` starts it again,
 and a town that was interrupted re-lays from the beginning, because the note is only written at the end.
 
@@ -55,8 +56,8 @@ over its marker course, so its own paving would be read as a roofline and cut.
   the drawn country. There is a place where the stone under your feet changes from the cut's own blocks to the world's;
   it should be a change of material on a slope, never a step.
 - **The crest is your own height.** Walking the build's hilltop eastward, the generated crest should meet you about
-  level (the build tops out at 121 in the cut, 224 in the world; the rock peaks at 220, four under it), not tower
-  over the town and not fall away from it.
+  level (the build tops out at 121 in the cut, 178 in the world; the rock's crest is that edge read as height, 175
+  where the hill is highest, three under it), not tower over the town and not fall away from it.
 - **Nothing over the town.** From the crest, looking west, no rock stands over the town's streets or roofs. The rock
   begins at x 1515 and only outside the footprint's east edge; the four blocks it reaches in are covered by the cut's
   own columns laid after it.
@@ -105,10 +106,10 @@ west at the hill. What good looks like:
 side. What good looks like:
 
 - **No trench.** At the town's open faces - streets, gates, the plain's grass edge - the ground outside meets the paving
-  at its own level. The deck rule is what does this: a column whose top is the town's floor (122) is a floor the country
+  at its own level. The deck rule is what does this: a column whose top is the town's floor (76) is a floor the country
   meets, never a roofline to be cut down to.
 - **No wall.** Where the drawn country stands more than three blocks over the floor - the north and east sides, where
-  the survey read up to 130 - it is cut back to the join and eased into the country over the 32 blocks. A bank, not
+  the site reads up to 140 - it is cut back to the join and eased into the country over the 32 blocks. A bank, not
   a cliff.
 - **The join is the build's shape at the wall and the country's at 32 out.** Walk out from the perimeter: the ground
   should leave the town's own line and be the drawn country again by the time you are 32 blocks out. No shelf where the
@@ -131,30 +132,45 @@ side. What good looks like:
 
 ## The numbers, and which sum each feeds
 
-| the number | now | what it does | what moves if it moves |
-| --- | --- | --- | --- |
-| `BREE_X`, `BREE_Y`, `BREE_Z` | 1024, 117, -256 | where the cut's corner is planted | the whole town, its hill's foot and the drape |
-| `BREE_DECK_LIFT` | 5 | the floor over the marker course: grass line 122 | the seat, and the drape's floor |
-| `BREE_BASE` | 14 | the cut's marker course, for reading its heights | the hill's foot height |
-| `BREE_FOOT` | 4 | how far the rock reaches into the footprint | the join at the build's east edge |
-| `BREE_FALL` | 1 | blocks of run per block of fall | the flank's angle; larger is gentler |
-| `BREE_WRAP` | 32 | how far the crest carries past the ends | the corners |
-| `BREE_CRAG`, `BREE_CRAG_SCALE` | 8, 64 | the noise on the flank | whether it reads as a hillside |
-| `BREE_EDGE_ZS`, `BREE_EDGE_TOPS` | 22 rows, 68 to 118 | the build's own east edge, read from the save | the crest along the whole flank |
-| `PROBE_SLACK`, `PROBES` | 6, seven columns | when the world decides the town is gone | whether a town re-raises itself |
-| `DRESS_VERSION` | 1 | what the drape's rules were when it was written | whether a held world dresses again |
-| `CityCommands.DRAPE_REACH` | 32 | how far out the ring dresses | the ring, city and Shire both |
+| the number | now | before the re-base | what it does | what moves if it moves |
+| --- | --- | --- | --- | --- |
+| `BREE_X`, `BREE_Y`, `BREE_Z` | 1024, 71, -256 | 1024, 117, -256 | where the cut's corner is planted | the whole town, its hill's foot and the drape |
+| `BREE_DECK_LIFT` | 5 | 5 | the floor over the marker course: grass line 76 | the seat, and the drape's floor |
+| `BREE_BASE` | 14 | the same | the cut's marker course, for reading its heights | the hill's foot height |
+| `BREE_FOOT` | 4 | the same | how far the rock reaches into the footprint | the join at the build's east edge |
+| `BREE_FALL` | 1 | the same | blocks of run per block of fall | the flank's angle; larger is gentler |
+| `BREE_WRAP` | 32 | the same | how far the crest carries past the ends | the corners |
+| `BREE_CRAG`, `BREE_CRAG_SCALE` | 8, 64 | the same | the noise on the flank | whether it reads as a hillside |
+| `BREE_EDGE_ZS`, `BREE_EDGE_TOPS` | 22 rows, 68 to 118 | the same | the build's own east edge, in the cut's own height | the crest along the whole flank |
+| `PROBE_SLACK`, `PROBES` | 6, seven columns | the same | when the world decides the town is gone | whether a town re-raises itself |
+| `DRESS_VERSION` | 1 | the same | what the drape's rules were when it was written | whether a held world dresses again |
+| `CityCommands.DRAPE_REACH` | 32 | the same | how far out the ring dresses | the ring, city and Shire both |
+
+**What the re-base moved.** The drawing's own frame changed on 24 November 2026 - black to y 0, white to 318, water to
+25 - so every height taken from it moved. **The x and z did not:** 1024 and -256 were chosen on the ground, in cells
+12/19 and 12/20, and a vertical re-base does not touch them. **The cut's corner came down from 117 to 71**, because the
+site reads 48 to 140 over its footprint, a median of 76, where the drawing it was sited on read 101 to 130; the grass
+line and the drape's deck came down with it, 122 to 76, and `bree` and `hall:bree` with them, 123 to 77. **Nothing
+inside the cut moved:** its marker course is still 14, its grass and paving still 19 and its top still 121, so every
+height read off the cut is now 46 lower in the world - the build's world top 224 to 178, the rock's foot 171 to 221 to
+125 to 175, the flank's noise with them. **The drawn ground is not a shift, and this page does not pretend it is:** the
+old survey's 101 to 130 and the stream's 99 to 101 are the old drawing's numbers, and the stream's level and the
+distance at which the flank meets the country have not been re-read at Bree since. `BREE_FALL`'s own comment still
+quotes that old drawing - the ground east of the box falling from 120 to 101, the rock meeting it 40 to 110 blocks out -
+and the frame it describes is arithmetic until the site is walked. **A world raised at 117 is not this town any more:**
+its note names the corner it was raised at, so it no longer reads as holding Bree, and the pass would lay a second town
+at 71 over the country beside the first - a fresh world is the clean one.
 
 ## What has been seen, and what has not
 
 **Raised and walked on 22 November.** The cut went into `Progress Check 1`, the town stood at 1024, 117, -256 in 935
-ticks (46.8 s) - 462 pieces over 1,610 chunks - and the owner walked it and reported the build in. What came back was
-the ring and not the hill: the plates of stone in the air above the trees, in the table above, which the save measured
+ticks (46.8 s, the pre-re-base corner - the same cut plants at 71 now) - 462 pieces over 1,610 chunks - and the
+owner walked it and reported the build in. What came back was the ring and not the hill: the plates of stone in the air above the trees, in the table above, which the save measured
 at 483 columns with air under their stone in the south band alone and which are fixed in the pass as of the same day.
 Nothing has been said yet about the hill's join, the crest, the stream's banks or the ring's joins, so section 1's and
 section 2's verdicts are still owed a look.
 
 The rock's numbers were checked against the drawing by arithmetic before any of it was raised - the foot heights,
-where it meets the country, the peak at 220, and that no drawn water column is raised - and the drape's effect on the
+where it meets the country, the peak at 175, and that no drawn water column is raised - and the drape's effect on the
 hill the same way: up to 14 blocks of stone over it along the box's east edge, nothing at 32 out, and no drawn water
 inside the ring's band. That is not a look at the ground.
