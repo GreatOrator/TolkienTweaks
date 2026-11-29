@@ -2,7 +2,10 @@
 
 Every piece of the town on the redrawn site, as `tools/michel_plots.py` checks it. Coordinates are blocks from the pin at -40, 104, -2740, x east and z south. Each piece's **y** is the ground `tools/michel_survey.py` read under its plot, less the course of the block it stands on: the piece is set down so that block lands in the ground's own top course, which stands its floor's surface level with the lane's paving. The table's **floor course** is the course its doors stand at, one above that block. The pin's own column is 103, and the survey says how far the town's ground is from it.
 
-**The assembly's plan** is `micheldelving.plots` beside the templates, written by `--write-plan`: one line a piece, with its corner from the pin, its dy from the pin's own block and its quarter turns, in the order the pass lays them - the lanes, the square and the well, the houses, the gates and the bound.
+**The assembly's plan** is `micheldelving.plots` beside the templates, written by `--write-plan`: one line a piece, with its corner from the pin, its dy from the pin's own block and its quarter turns, in the order the pass lays them - the lanes, the square and the well, the houses, the gates and the bound. A piece is
+named the way a template is named, without its extension (`road_5`, not `road_5.nbt`), because that is the id the
+structure manager resolves and it adds the `.nbt` itself; the pass's own reader puts the extension back before it
+opens the file, which is the only place the two spellings meet.
 
 **The site is 384 by 320**, ringed by a five-deep fangorn oak hedge. Each side reads corner block + 11 tiles of 16 + a five-block pier + the twelve-wide gate + a pier + 11 tiles + a corner block on the north and south, and 9 tiles either side of the gate on the west and east, so the bound closes without a gap and without a run overlapping another. **The Town Hole's 55 by 60 plot stands west-on-a-lane**: its whole west face is on the burrow lane, which runs up to the High.
 

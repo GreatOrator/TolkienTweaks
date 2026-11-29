@@ -260,10 +260,19 @@ public final class MichelDelving {
     /** One file of the town as the NBT it was written as, read once a session. */
     private static final Map<String, CompoundTag> RAW = new HashMap<>();
 
+    /**
+     * One piece's file, by the name the plan gives it.
+     * <p>
+     * The plan writes a piece the way a template is named - {@code road_5} - because that is the name the structure
+     * manager resolves, and it adds the extension itself. The files on disk, in the jar and in a world's own cut
+     * folder, carry it, so the extension is put back before the file is opened: without it every piece is a file that
+     * is not there, and a town whose pieces are all down dies at its first clear with {@code no road_5 in the
+     * micheldelving cut}. The cache is by the plan's name, so the two spellings cannot be read twice.
+     */
     private static CompoundTag raw(ServerLevel level, String piece) throws IOException {
         CompoundTag cached = RAW.get(piece);
         if (cached != null) return cached;
-        CompoundTag read = CutCommands.raw(level, NAME, piece);
+        CompoundTag read = CutCommands.raw(level, NAME, piece.endsWith(".nbt") ? piece : piece + ".nbt");
         RAW.put(piece, read);
         return read;
     }
