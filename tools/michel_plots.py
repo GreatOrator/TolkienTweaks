@@ -860,7 +860,7 @@ def main(argv):
         DOC.write_text(text, encoding="utf-8", newline="\r\n")
         print("\nwrote %s" % DOC.relative_to(HERE).as_posix())
     if args.write_plan:
-        PLAN.write_text(plan_text(rows, roads), encoding="utf-8", newline="\n")
+        PLAN.write_text(plan_text(rows, roads), encoding="utf-8", newline="\r\n")
         print("wrote %s" % PLAN.relative_to(HERE).as_posix())
     return 1 if problems else 0
 
