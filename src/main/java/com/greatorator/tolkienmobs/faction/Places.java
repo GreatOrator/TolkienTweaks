@@ -50,7 +50,7 @@ import java.util.function.Predicate;
  * The banner follows the campaign's own older notes on how a region should announce itself, which
  * were written as command blocks: a title over a line, both of them bold and italic so the words read
  * as a nameplate for the country rather than as a chat message, a second to arrive and five to be
- * read and a second to leave, and a score set afterwards so nobody who has been through is told
+ * read and a second to leave, and a score set afterward so nobody who has been through is told
  * again. The colour of the name is whose country it is: the three alliances wear their own ink, and
  * ground that belongs to nobody is written plainly.
  * <p>
@@ -403,7 +403,7 @@ public final class Places extends SavedData {
     /**
      * Ground that is {@link #PLACE_SPACING} away from every name this world has already written. Asked
      * of the survey rather than of the answer, so a name that would crowd another sends the search on
-     * to the next cell instead of taking the first spot and being moved afterwards.
+     * to the next cell instead of taking the first spot and being moved afterward.
      */
     private static Predicate<BlockPos> clearOfPlaces(Level level) {
         return spot -> {
