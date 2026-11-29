@@ -969,6 +969,92 @@ public final class Sites extends SavedData {
         return samples;
     }
 
+    /** One of a template's own blocks in full: where it sits from the corner, and the block the file says is there. */
+    public record Cell(int x, int y, int z, String block) {}
+
+    /** The full block lists read out of template files, by template, so a file is read once and not once a block. */
+    private static final Map<String, List<Cell>> CELLS = new HashMap<>();
+
+    /**
+     * Takes a template's own blocks out of the world where they still stand unchanged, from a course up.
+     * <p>
+     * The reading is block names, not the whole state: the question is whether the piece is still there, not whether a
+     * stair has been turned or a door opened, so a build somebody has been living in comes up and a cell somebody has
+     * filled with something else is left as they made it. That is what makes this safe to run on ground a player has
+     * worked: only the piece's own blocks go.
+     * <p>
+     * The corner is the block the rotation turns about, as {@link #standsAt} reads it - the far corner for a piece laid
+     * turned - and {@code floor} is the lowest course to touch, so a caller can leave a base course in the ground.
+     *
+     * @return how many blocks were taken out
+     */
+    public static int takeOut(ServerLevel level, String structure, BlockPos corner, Rotation rotation, int floor) {
+        Identifier id = Identifier.tryParse(structure);
+        if (id == null) return 0;
+        StructureTemplate template = level.getStructureManager().get(id).orElse(null);
+        if (template == null) return 0;
+        Vec3i size = template.getSize();
+        if (size.getX() <= 0 || size.getZ() <= 0) return 0;
+        if (!level.hasChunkAt(corner) || !level.hasChunkAt(corner.offset(size.getX() - 1, 0, size.getZ() - 1))) {
+            return 0;
+        }
+        List<Cell> cells = cellsOf(level, id);
+        if (cells.isEmpty()) return 0;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int removed = 0;
+        for (Cell cell : cells) {
+            int y = corner.getY() + cell.y();
+            if (y < floor) continue;
+            int[] at = turnedSample(rotation, cell.x(), cell.z());
+            cursor.set(corner.getX() + at[0], y, corner.getZ() + at[1]);
+            if (!BuiltInRegistries.BLOCK.getKey(level.getBlockState(cursor).getBlock()).toString()
+                    .equals(cell.block())) continue;
+            level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+            removed++;
+        }
+        return removed;
+    }
+
+    /** Every filled cell of a template, read out of the file it was loaded from, and kept once it has been read. */
+    private static List<Cell> cellsOf(ServerLevel level, Identifier id) {
+        String key = id.toString();
+        List<Cell> cells = CELLS.get(key);
+        if (cells != null) return cells;
+        cells = readCells(level, id);
+        CELLS.put(key, cells);
+        return cells;
+    }
+
+    private static List<Cell> readCells(ServerLevel level, Identifier id) {
+        Identifier file = Identifier.fromNamespaceAndPath(id.getNamespace(), "structure/" + id.getPath() + ".nbt");
+        CompoundTag tag;
+        try (InputStream stream = level.getServer().getResourceManager().getResourceOrThrow(file).open()) {
+            tag = NbtIo.readCompressed(stream, NbtAccounter.unlimitedHeap());
+        } catch (IOException | RuntimeException unreadable) {
+            LOGGER.warn("Could not read {} to lift a building out of the world", file, unreadable);
+            return List.of();
+        }
+        ListTag palette = tag.getList("palette").orElseGet(ListTag::new);
+        ListTag blocks = tag.getList("blocks").orElseGet(ListTag::new);
+        if (palette.isEmpty() || blocks.isEmpty()) return List.of();
+        String[] names = new String[palette.size()];
+        for (int index = 0; index < palette.size(); index++) {
+            names[index] = palette.getCompoundOrEmpty(index).getStringOr("Name", "");
+        }
+        List<Cell> cells = new ArrayList<>(blocks.size());
+        for (int index = 0; index < blocks.size(); index++) {
+            CompoundTag block = blocks.getCompoundOrEmpty(index);
+            int state = block.getIntOr("state", -1);
+            if (state < 0 || state >= names.length) continue;
+            String name = names[state];
+            if (name.endsWith(":air") || name.endsWith("cave_air") || name.endsWith("void_air")) continue;
+            ListTag pos = block.getList("pos").orElseGet(ListTag::new);
+            if (pos.size() < 3) continue;
+            cells.add(new Cell(pos.getIntOr(0, 0), pos.getIntOr(1, 0), pos.getIntOr(2, 0), name));
+        }
+        return cells;
+    }
+
     /** Where this player's site is, or null when they have not been sent to one. */
     @Nullable
     public static Site siteOf(ServerPlayer player) {

@@ -173,6 +173,10 @@ public final class TownHalls extends SavedData {
      * matters: the file does not carry every cell of its box, so a turned lay over an unturned hall would leave the old
      * walls standing where the file says nothing. Its own bottom course is complete, so the floor comes back with the
      * lay.
+     * <p>
+     * A pin that has moved is the third case, and the one {@link #lift} answers: the hall this world laid at the old pin
+     * comes up from there before the new ground is laid, so a town whose hall was decided on in the wrong place gets a
+     * hall moved rather than a hall and its own neighbour four blocks away.
      */
     private static int stand(ServerLevel level, String town, BlockPos pin) {
         String template = template(town);
@@ -189,6 +193,13 @@ public final class TownHalls extends SavedData {
         TownHalls store = instance(level);
         Laid laid = LAID.get(town);
         if (laid != null && laid.at().equals(pin) && TURNED.name().equals(laid.rotation())) return 0;
+        // A pin written somewhere other than where this world laid its hall is that hall moved: it comes up first, so
+        // the new ground is laid on its own and not with the old hall's walls standing through it.
+        if (laid != null && !laid.at().equals(pin)) {
+            int lifted = lift(level, template, laid.at().below(), size);
+            LOGGER.info("{}'s hall came up from {} - {} blocks of it, its base course left in the ground - and is laid"
+                    + " again at {}", town, laid.at().toShortString(), lifted, pin.toShortString());
+        }
         // No record at this pin, so the way the hall already stands is read off its own blocks: a world made before the
         // record existed, or a hall pinned somewhere new. One standing turned is noted and left, rather than laid over.
         boolean recorded = laid != null && laid.at().equals(pin);
@@ -205,6 +216,26 @@ public final class TownHalls extends SavedData {
         LOGGER.info("{}'s hall stands at {} - {} blocks of {}, turned half round on the pin",
                 town, corner.toShortString(), size.getX() * size.getY() * size.getZ(), template);
         return size.getX() * size.getY() * size.getZ();
+    }
+
+    /**
+     * Takes a hall up from where this world laid it, so a pin that has moved is a hall moved and not a second one.
+     * <p>
+     * A hall is read at its pin and laid at it, so a pin written four blocks from the old one is a hall four blocks from
+     * the old one - and the old one, left standing, is a second hall half inside the first. The record is what makes the
+     * difference knowable: it names the pin the hall stands on, and a pin that is not that one is a hall to be moved.
+     * <p>
+     * Only the hall's own blocks are taken out, by name, from the course above its base - the same reading a piece
+     * lifted elsewhere in the pack gets - so a hall the owner has built into, and the ammolite a scout set into the
+     * grass beside it, are left as they are. Its base course stays in the ground as the paving it is, which is what
+     * keeps a hall that moves in plan from leaving a hole where its floor was.
+     *
+     * @return how many blocks came up
+     */
+    private static int lift(ServerLevel level, String template, BlockPos low, Vec3i size) {
+        load(level, low, size.getX(), size.getZ());
+        BlockPos far = low.offset(size.getX() - 1, 0, size.getZ() - 1);
+        return Sites.takeOut(level, template, far, TURNED, low.getY() + 1);
     }
 
     /**

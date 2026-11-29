@@ -107,10 +107,15 @@ public final class Pins extends SavedData {
             // 1032, 122, -32, set into the grass on the town's west side and pointed at the middle two blocks of the
             // hall's own front - the 16-block side the job board is on. The hall is laid turned half round from the
             // pin's corner (TownHalls.TURNED), which puts its board on the box's low-z face, so the line the markers
-            // stand on is that face: the box runs 1024..1039 by -32..-17, its west wall on the cut's own west edge, and
-            // its floor course goes into the block the markers stand in, level with the ground round it. The pin is the
-            // block a builder stands in, which is the course above the floor.
-            Map.entry(TownHalls.key("bree"), new BlockPos(1024, 77, -32)),
+            // stand on is that face. The pin is the block a builder stands in, which is the course above the floor.
+            // The owner moved it four south on 29 November 2026: the box runs 1024..1039 by -28..-13, its west wall
+            // still on the cut's own west edge and its board face four south of the markers, which stay in the grass
+            // where he set them. The cut's own surface under both boxes reads 76 - grass, bar the 48 gravel columns of
+            // a path through the strip the old box leaves - so the y did not move with it: 77 is the standing block and
+            // the floor course is the same one, level with the ground round it. A world that already holds the hall
+            // takes it up when its pin moves (TownHalls lifts a hall pinned elsewhere), so this is a move and not a
+            // second hall four south.
+            Map.entry(TownHalls.key("bree"), new BlockPos(1024, 77, -28)),
             // Bucklebury's mustering hall, sited on the owner's own block of 28 November 2026: 1481, 93, -3213, the grass
             // he stood on between the two arms of the town's lake, 92 under his feet. A 16 by 16 box hung east and south
             // of that block takes the water - the scan of `Road Construction - 2` puts 81 of its 256 columns in the lake -

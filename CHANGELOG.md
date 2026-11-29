@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Bree's mustering hall stands four blocks south, and a hall whose pin moves is taken up from where it stood.**
+The pin was 1024, 77, -32, the box 1024..1039 by -32..-17, its board on the low-z face the two ammolite markers were
+set against; it is now **1024, 77, -28**, so the box runs 1024..1039 by -28..-13 - its west wall still on the cut's own
+west edge, its board face four south of the markers, which stay in the grass where the owner set them. **The y did not
+move with it:** the cut's own surface under both boxes reads 76 - grass, bar the 48 gravel columns of a path through
+the strip the old box leaves - so the floor course is the same one, level with the ground round it. **And a moved pin
+is a move, not a second hall:** `TownHalls` writes down the pin it laid each hall at, so a pin that is not that one
+lifts the hall first - its own blocks, by name, from the course above its base, through the new `Sites.takeOut` - and
+lays it in the new ground. Its base course stays as the paving it is, so a hall moving in plan leaves no hole where its
+floor was, and the markers, and anything a hand has built into the old box, are left alone. **Checked:** `compileJava`
+exit 0, diff-check clean, no lone LF, CRLF throughout. **Not seen in a world:** no hall has been moved - the pin, the
+lift and the new ground are read off the files and the cut's own pieces, so the first look is whether the vacated strip
+reads as an apron under the hall's front rather than a scar.
+
 - **A deck's join starts on the deck: the ring no longer stands a lip of one to three blocks round a build's own
 floor.** The shoulder's run was measured from the first column *outside* the wall, so the ring column beside a low
 edge was cut to one over the build's floor or filled to one under it, and the contour's wander added a block of its

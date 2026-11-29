@@ -23,6 +23,15 @@ the grass line stands on the ground the site was read at rather than lifted to a
 old drawing, seven over a reading of 101 to 130. And the **stream is 14 blocks clear of the drape's ring and 46 clear of
 the box**: nothing either pass does should reach it, and the rock is told never to stand on a drawn water column.
 
+**Bree's mustering hall stands four blocks further south than the site was marked.** The pin is `1024, 77, -28`, so the
+hall's 16 by 16 box runs x 1024 to 1039 by z -28 to -13 - its west wall still on the cut's own west edge, and its board
+face, which is the low-z one, four south of the two ammolite markers the site was marked with. The cut's own surface
+under the old box and under the new one both reads 76 (grass, bar the 48 gravel columns of a path through the strip the
+old box vacates), so the floor course is the same one and the y did not move with the pin. A world whose hall pin is
+its own takes the move from `/tmpin hall add bree` standing at the new spot; a world that has only the source pin moves
+it at the next start. Either way the hall comes up from where it stood - its own blocks only, its base course left as
+paving - so the town gets one hall four south, not the old one and a second beside it.
+
 ## Raising it
 
 ```

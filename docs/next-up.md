@@ -4,6 +4,21 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Bree's mustering hall is four blocks south, at 1024, 77, -28, and a hall whose pin moves is a move rather than a second
+hall.** The pin was 1024, 77, -32, the box 1024..1039 by -32..-17 with its board on the low-z face the two ammolite
+markers were set against; the new pin puts the box at 1024..1039 by -28..-13, its west wall still on the cut's own west
+edge and its board face four south of the markers, which stay where the owner set them. **The y is unchanged:** the
+cut's own pieces read 76 under both boxes - grass, bar the 48 gravel columns of a path through the strip the old box
+vacates - so the floor course is the same one. **And the move is code, not just a pin:** `TownHalls.stand` has always
+read its record to decide whether to lay a hall, but a pin written somewhere else simply laid a second hall beside the
+first; it now lifts the hall at the recorded pin first, through the new `Sites.takeOut` - the template's own blocks, by
+name, from the course above its base - so the old hall comes up and the new one goes down in its place, its base course
+left in the ground as paving. **To see it:** a world whose hall pin is its own (a `/tmpin hall add` in that save) takes
+the move from `/tmpin hall add bree` standing in the block the new pin names, and the next `/bree` pass or start lays it
+there; a world with only the source pin moves it at the next start by itself. **Not seen in a world:** nothing has been
+moved - the pin, the lift and the ground are read off the files and the cut's pieces, and the first look is whether the
+vacated strip reads as an apron under the hall's front rather than a scar.
+
 **The deck's seam is flush now: a town whose edge is its own floor no longer carries a one-to-three block lip.** Bree's ring
 was cut or filled one block off its plain, because the shoulder's run began at the first column outside the wall rather
 than at the wall, and the wander added a block; country one or two over a deck was left standing because the bank rule
