@@ -116,11 +116,16 @@ public final class MichelDelving {
      * ground round them. Three sweeps the pieces' own hollows, which two did not: two cleared only what stood over a
      * piece and left the country the piece had swallowed. Four lays a turned piece inside its own footprint, which
      * three did not: three gave vanilla the plan's corner as the point a turned piece turns about, so every block of a
-     * quarter-turned piece landed behind that corner and the box clipped the piece to the one column on it. A note
+     * quarter-turned piece landed behind that corner and the box clipped the piece to the one column on it. Five keeps
+     * the town's own timber: four read a post set on a stair or a beam lying level as a trunk standing on nothing and
+     * pulled the frames out of the roofs a block at a time, which left the mill 273 of its 508 oak logs short and the
+     * town hall 72, so five asks the shape whether a cell is the town's before it takes a block - and a town four laid
+     * has to be laid again to have its timber back, which is the one thing four's note, standing as it does, will not
+     * let a raise do. A note
      * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
      * plan's, and laying one twice is the same piece - and then settles its ground.
      */
-    private static final int PLAN_VERSION = 4;
+    private static final int PLAN_VERSION = 5;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
