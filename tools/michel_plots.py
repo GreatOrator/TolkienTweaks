@@ -872,6 +872,12 @@ def plan_text(rows, roads):
     bound, so a pass that is stopped part-way has the ways in before the things they lead to. dy is
     blocks from the pin's own block, so a world that pins the town on its own ground moves every
     piece with it.
+
+    The corners in the table are already blocks from the pin, which is how the site, the lanes and
+    the hedge runs are read; the plan writes them as they stand. Subtracting the pin's own x and z
+    again would move every piece by the pin's own coordinates, which is two axes of nothing when
+    the pin is the origin and the whole town when it is not: a plan written that way laid Michel
+    Delving 2,740 blocks north of the ground it settled.
     """
     out = ["# Michel Delving, as the assembly lays it on the surveyed ground.",
            "# One line a piece: name, then dx dy dz from the pin's own block at %d, %d, %d, then"
@@ -885,8 +891,8 @@ def plan_text(rows, roads):
         + [r for r in rows if r["kind"] == "hedge"]
     for row in ordered:
         out.append("%s %d %d %d %d" % (row.get("piece") or row["template"],
-                                       row["corner"][0] - PIN[0], row["y"] - PIN_Y,
-                                       row["corner"][1] - PIN[1], row["rot"]))
+                                       row["corner"][0], row["y"] - PIN_Y,
+                                       row["corner"][1], row["rot"]))
     return "\n".join(out) + "\n"
 
 
