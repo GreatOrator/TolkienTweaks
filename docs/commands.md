@@ -1,6 +1,6 @@
 # The mod's commands
 
-Every command the pack registers. All fourteen roots are for arranging a world rather than for playing in one:
+Every command the pack registers. All fifteen roots are for arranging a world rather than for playing in one:
 each asks for **creative, or a gamemaster-level operator (op 2)**, and none of them is how a player plays the
 campaign. Nothing here reaches the world by a menu, so this file is also the only list of what the pack can be
 told to do. The sections after the map take the roots one at a time, except the three that have a file of their
@@ -27,6 +27,7 @@ Read this before reaching for one. **Six roots touch blocks, and only one of the
 | `/tmtp` | the quick map: `list`, then a jump per country, place or build. Points are computed from the drawing, so they follow it. | none |
 | `/tmcut` | the plain hand for a cut that is not the city: `list`, `table <cut>`, `place <cut> [corner]`, `clear <cut> [corner]`, `drape <cut> [corner]`. It plants no marker, stands nobody and opens no road. | lays, cuts |
 | `/tmriver` | reads the drawing's own river rules back out of the world: `at` under the caller, `along <from> <to>` for a section across a valley or a profile down one. | none |
+| `/tmford` | a bar of stone across a river so the water over it is wadeable: `list` the crossings written into the table, `raise <name>` lays one of those, `here [width] [depth]` lays one under the caller, crossing on the axis they face. | raises the bed |
 
 The one distinction that is easy to lose: **`/tmpin` only writes a spot down; `/tmplace build` lays the
 blocks now.** Both read the same table of building names, so anything one knows the other answers to as well.
