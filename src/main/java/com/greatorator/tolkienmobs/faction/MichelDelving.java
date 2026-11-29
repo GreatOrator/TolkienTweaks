@@ -66,10 +66,12 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * <ul>
  * <li>the ground, asked for a chunk at a time over the site and the ring the drape works in;</li>
  * <li>the pieces, at their plan corners, their own turns and their surveyed heights, a piece a tick;</li>
- * <li>the country cleared off every column a piece stands in, above the piece's own top - a hill standing through a
- * roof comes off, and the mill's pond opens because its water is its column's top and the ground over it is not. The
- * pieces carry no air, so the clear does not sweep their hollows: what is under a floor is the ground the floor stands
- * on, and what is inside a courtyard has no piece block and is left as the country made it;</li>
+ * <li>the country cleared out of every column a piece stands in: above the piece's own top a hill standing through a
+ * roof comes off, and below that top every position the piece leaves empty is the country's and goes too - a hillside
+ * shelf reaching into a room, the gravel of an old bed at a cellar's height, and the ground the country left under a
+ * canopy. What the piece fills stays as it was laid, and what is under its own lowest block in that column is the
+ * ground it stands on, so a floor under a room keeps the block it was set into and a courtyard with no piece block in
+ * it is the country's own;</li>
  * <li>the ring outside the site eased back to the ground at the site's own edge, cut down where it stands over it and
  * built up where it stands under it, water and trees left alone;</li>
  * <li>the mill's basin, whose water is its own lowest course and whose ground is four courses over it, and the Town
@@ -105,10 +107,13 @@ public final class MichelDelving {
     /**
      * The version of this pass, as a number a hand bumps when it changes.
      * <p>
-     * The note's fingerprint answers for the plan; this answers for the code that settles the ground round it. Two is
-     * the first that clears and drapes: a note written by one meant the pieces only, and there are none.
+     * The note's fingerprint answers for the plan; this answers for the code that settles the ground round it. Three
+     * sweeps the pieces' own hollows, which two did not: two cleared only what stood over a piece and left the country
+     * the piece had swallowed. A note older than this one is not stale ground to be walked over - a world that laid the
+     * town under it has the pieces already down, so {@link #begin} starts that world at its clear and it gets the
+     * ground without laying a block twice.
      */
-    private static final int PLAN_VERSION = 2;
+    private static final int PLAN_VERSION = 3;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
@@ -275,8 +280,9 @@ public final class MichelDelving {
      * <p>
      * Built from the plan and the files rather than from the world, so it says what the town <em>is</em> wherever it
      * has been laid. The turning is the plan's own: a cell at (x, z) lands as vanilla's rotation puts it, which is the
-     * rule the laying reads too. A column's bottom is set to its top on purpose: the pieces carry no air, so the
-     * country under a floor is the ground the floor stands on and is not the clear's to take.
+     * rule the laying reads too. A column's bottom is its own lowest filled cell: the pieces carry no air, so the span
+     * between that cell and the column's top is the hollow the clear takes the country out of, and the ground under the
+     * lowest cell is left standing because that is what the piece stands on.
      */
     private static CutCommands.Shape shape(ServerLevel level, Plan read, int lowY) throws IOException {
         int wide = read.wide();
@@ -289,6 +295,7 @@ public final class MichelDelving {
         int[] bottom = new int[wide * deep];
         int[] foot = new int[wide * deep];
         Arrays.fill(top, NONE);
+        Arrays.fill(bottom, Integer.MAX_VALUE);
         Arrays.fill(foot, NONE);
         long[] solid = new long[(wide * deep * tall + 63) >> 6];
         for (Piece piece : read.pieces()) {
@@ -321,13 +328,14 @@ public final class MichelDelving {
                 if (x < 0 || x >= wide || z < 0 || z >= deep || y < 0 || y >= tall) continue;
                 int column = z * wide + x;
                 if (y > top[column]) top[column] = y;
+                if (y < bottom[column]) bottom[column] = y;
                 if (!tree(cell.name()) && y > foot[column]) foot[column] = y;
                 int at = column * tall + y;
                 solid[at >> 6] |= 1L << (at & 63);
             }
         }
         for (int i = 0; i < top.length; i++) {
-            bottom[i] = top[i];
+            if (bottom[i] == Integer.MAX_VALUE) bottom[i] = top[i];
         }
         return new CutCommands.Shape(wide, deep, tall, 0, top, bottom, foot, solid);
     }
@@ -357,20 +365,67 @@ public final class MichelDelving {
     }
 
     private static boolean complete(ServerLevel level, BlockPos pin, Plan read) {
+        Note held = noteAt(level);
+        return held != null && holds(held, level, pin, read) && held.version() == PLAN_VERSION;
+    }
+
+    /**
+     * What a world wrote when it last settled the town: where, which plan, and by which pass.
+     * <p>
+     * The pass is read apart from the plan because the two say different things. A note whose fingerprint is this
+     * plan's but whose pass is older is not a town to lay again and not a town that stands: its pieces are down and its
+     * ground is not settled, which is exactly the world this pass exists to finish.
+     */
+    private record Note(String dimension, int x, int y, int z, String fingerprint, int version) {
+    }
+
+    /** The note this world wrote, or null when it has none this pass cannot read. */
+    @Nullable
+    private static Note noteAt(ServerLevel level) {
         Path marker = marker(level);
-        if (!Files.isRegularFile(marker)) return false;
+        if (!Files.isRegularFile(marker)) return null;
         try {
             String[] fields = Files.readString(marker).trim().split("\\s+");
-            if (fields.length < 6) return false;
-            return fields[0].equals(level.dimension().identifier().toString())
-                    && Integer.parseInt(fields[1]) == pin.getX()
-                    && Integer.parseInt(fields[2]) == pin.getY()
-                    && Integer.parseInt(fields[3]) == pin.getZ()
-                    && fields[4].equals(read.fingerprint())
-                    && Integer.parseInt(fields[5]) == PLAN_VERSION;
+            if (fields.length < 6) return null;
+            return new Note(fields[0], Integer.parseInt(fields[1]), Integer.parseInt(fields[2]),
+                    Integer.parseInt(fields[3]), fields[4], Integer.parseInt(fields[5]));
         } catch (IOException | NumberFormatException unreadable) {
+            return null;
+        }
+    }
+
+    /** Whether a note is this pin's and this plan's, whatever pass wrote it. */
+    private static boolean holds(Note held, ServerLevel level, BlockPos pin, Plan read) {
+        return held.dimension().equals(level.dimension().identifier().toString())
+                && held.x() == pin.getX()
+                && held.y() == pin.getY()
+                && held.z() == pin.getZ()
+                && held.fingerprint().equals(read.fingerprint());
+    }
+
+    /** Whether a pass older than this one laid this town, so its pieces are down and its ground is not settled. */
+    private static boolean older(ServerLevel level, BlockPos pin, Plan read) {
+        Note held = noteAt(level);
+        return held != null && holds(held, level, pin, read) && held.version() < PLAN_VERSION;
+    }
+
+    /** Whether this world's town was laid by an older pass, so a raise here is its ground and not its pieces. */
+    private static boolean laidByOlderPass(ServerLevel level) {
+        BlockPos pin = Pins.at(level, NAME);
+        if (pin == null) return false;
+        try {
+            return older(level, pin, plan());
+        } catch (IOException unreadable) {
             return false;
         }
+    }
+
+    /** How a phrase says whether this world's town stands, was laid by an older pass, or was never raised. */
+    private static String state(ServerLevel level, BlockPos pin, Plan read) {
+        Note held = noteAt(level);
+        if (held == null || !holds(held, level, pin, read)) return "not raised";
+        if (held.version() == PLAN_VERSION) return "standing";
+        return "laid by pass " + held.version() + ", its ground not settled";
     }
 
     @SubscribeEvent
@@ -385,6 +440,7 @@ public final class MichelDelving {
     /** Lays the town and settles its ground now, wherever the players are, at the same budget a tick. */
     private static int raiseNow(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
+        boolean laid = laidByOlderPass(source.getLevel());
         Standing work = begin(source.getServer(), false);
         if (work == null) {
             source.sendFailure(Component.literal("Michel Delving already stands here, or its plan could not be"
@@ -392,31 +448,53 @@ public final class MichelDelving {
             return 0;
         }
         int pieces = work.plan.pieces().size();
-        source.sendSuccess(() -> Component.literal("Raising Michel Delving: " + pieces + " pieces on the surveyed"
-                + " ground, then the country off them, the ring dressed and the mill's and the Town Hole's ground"
-                + " settled - at most " + BUDGET_MS + " ms a tick."), true);
+        source.sendSuccess(() -> Component.literal(laid
+                ? "Michel Delving's pieces are already laid by an older pass: settling the ground it did not - the"
+                + " country out of the pieces' hollows, the ring, the mill's basin and the Town Hole's flank - and"
+                + " writing the note again, at most " + BUDGET_MS + " ms a tick."
+                : "Raising Michel Delving: " + pieces + " pieces on the surveyed ground, then the country off them"
+                + " and out of their hollows, the ring dressed and the mill's and the Town Hole's ground settled - at"
+                + " most " + BUDGET_MS + " ms a tick."), true);
         return pieces;
     }
 
-    /** Settles the ground round a town that already stands, and lays nothing of the town. */
+    /**
+     * Settles the ground round a town that already stands, and lays nothing of the town.
+     * <p>
+     * A town laid by an older pass is dressed too, and that is the case this command is most useful for: its pieces are
+     * down and its note says an older pass wrote them, so the ground stages run over it - the hollows cleared, the ring
+     * settled, the basin and the flank cut - and the note is written again by this pass.
+     */
     private static int drapeNow(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        Standing work = standing;
-        if (work != null && work.stage > 0) {
+        if (standing != null) {
             source.sendFailure(Component.literal("Michel Delving is already being worked - wait for it to finish."));
             return 0;
         }
-        if (!complete(source.getLevel())) {
+        Plan read;
+        try {
+            read = plan();
+        } catch (IOException unreadable) {
+            source.sendFailure(Component.literal("The plan could not be read, so there is nothing to drape."));
+            return 0;
+        }
+        ServerLevel level = source.getLevel();
+        BlockPos pin = Pins.at(level, NAME);
+        if (pin == null || !(complete(level, pin, read) || older(level, pin, read))) {
             source.sendFailure(Component.literal("Michel Delving is not standing here: /micheldelving raise first."));
             return 0;
         }
+        boolean stale = older(level, pin, read);
         Standing dressed = begin(source.getServer(), true);
         if (dressed == null) {
             source.sendFailure(Component.literal("The plan could not be read, so there is nothing to drape."));
             return 0;
         }
-        source.sendSuccess(() -> Component.literal("Dressing Michel Delving again: the ring, the mill's basin and"
-                + " the Town Hole's flank, no block of the town laid."), true);
+        source.sendSuccess(() -> Component.literal(stale
+                ? "Settling Michel Delving's ground: the country out of its hollows, the ring, the mill's basin and"
+                + " the Town Hole's flank, no block of the town laid."
+                : "Dressing Michel Delving again: the ring, the mill's basin and the Town Hole's flank, no block of the"
+                + " town laid."), true);
         return 1;
     }
 
@@ -429,7 +507,7 @@ public final class MichelDelving {
             String where = pin == null ? "no pin" : pin.toShortString();
             source.sendSuccess(() -> Component.literal("Michel Delving: " + read.pieces().size() + " pieces over "
                     + read.wide() + " by " + read.deep() + " from " + where + ", plan " + read.fingerprint()
-                    + ", pass " + PLAN_VERSION + (complete(source.getLevel()) ? " - standing" : " - not raised")),
+                    + ", pass " + PLAN_VERSION + " - " + (pin == null ? "not raised" : state(source.getLevel(), pin, read))),
                     false);
             return read.pieces().size();
         } catch (IOException unreadable) {
@@ -462,9 +540,16 @@ public final class MichelDelving {
             return null;
         }
         if (!groundOnly && complete(level, pin, read)) return null;
-        standing = new Standing(read, pin, groundOnly);
+        // A town an older pass laid is not laid again: its pieces are down, so the pass begins at the clear and settles
+        // the ground it was missing - the hollows this version sweeps, the ring, the basin and the flank.
+        Note held = noteAt(level);
+        boolean laid = held != null && holds(held, level, pin, read) && held.version() < PLAN_VERSION;
+        int from = laid ? 2 : groundOnly ? 3 : 0;
+        standing = new Standing(read, pin, from);
         LOGGER.info("Michel Delving: {} pieces on the surveyed ground are to be {} at {}", read.pieces().size(),
-                groundOnly ? "settled" : "laid, cleared and dressed", pin.toShortString());
+                laid ? "settled, the pieces already laid by pass " + held.version()
+                        : groundOnly ? "settled" : "laid, cleared and dressed",
+                pin.toShortString());
         return standing;
     }
 
@@ -566,7 +651,7 @@ public final class MichelDelving {
         private int basin;
         private int flank;
         private int ticks;
-        /** 0 ground, 1 laying, 2 clearing, 3 draping, 4 the earthworks. */
+        /** 0 ground, 1 laying, 2 clearing, 3 draping, 4 the earthworks; a world laid by an older pass starts at 2. */
         private int stage;
         private int piece;
         private int column;
@@ -576,7 +661,7 @@ public final class MichelDelving {
         private boolean worked;
         private int flankRow;
 
-        private Standing(Plan plan, BlockPos pin, boolean groundOnly) {
+        private Standing(Plan plan, BlockPos pin, int from) {
             this.plan = plan;
             this.pin = pin;
             this.lowX = pin.getX() + plan.siteX();
@@ -586,7 +671,7 @@ public final class MichelDelving {
             this.lowDy = plan.pieces().stream().mapToInt(Piece::dy).min().orElse(0);
             this.lowY = pin.getY() + this.lowDy;
             this.planted = new BlockPos(this.lowX, this.lowY, this.lowZ);
-            this.stage = groundOnly ? 3 : 0;
+            this.stage = from;
         }
 
         /** One unit of the pass; true when the town and its ground are done. */
@@ -703,6 +788,7 @@ public final class MichelDelving {
          * own cut. The rim is cut two rows of its box at a time, the way the clear is banded.
          */
         private boolean earthworks(ServerLevel level) throws IOException {
+            if (this.shape == null) this.shape = shape(level, this.plan, this.lowDy);
             if (!this.worked) {
                 this.worked = true;
                 this.basin = basin(level, this.plan, this.pin);
