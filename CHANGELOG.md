@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Barliman Butterbur has his ground: 2,286, 132, -3,329, the block the owner stood in when he walked the moved town.**
+`Bree.BARLIMAN` is `bree.barliman`, and it had been waiting for exactly this since the town's people went in: `standBarliman`
+reads the pin every pass that stands them, so a world with the pin now stands him once - a body within eight blocks carrying
+`tolkienmobs:bree_barliman` stops a second - and a world without one stands none of him. The block is 256 east and 272 south
+of the cut's corner at 2,030, -3,601, inside the 496 by 672 footprint and 64 blocks south of its middle at 2,278, -3,265; its
+y is a body's own block, so the ground under it reads 131. **Nothing else moves:** he is the town's one named body and his
+pin is his alone, so the town, its hall, its people and the roads are untouched, and a world that already holds a Barliman
+keeps him at the pin it saved. **Not seen in a world:** compiled only - no world has been started with this pin, so nobody
+stands at that block yet, the face has not been drawn on the human model at that distance, and whether 132 is clear air
+over the town's deck is the owner's own feet and not a measurement.
 - **Bree is on the drawing's own Bree now: its corner was 3.4 km south of it, and it moves to 2,030, 119, -3,601.**
 The owner walked the ground round Bucklebury on 29 November 2026 and found no Bree east of it. `BREE_X`/`BREE_Z` had
 been 1024, -256 since 22 November, surveyed by hand before the drawing was re-based and never moved with it - the same

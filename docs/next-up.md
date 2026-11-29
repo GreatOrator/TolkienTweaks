@@ -4,6 +4,17 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Barliman Butterbur has his block at last: 2,286, 132, -3,329, the one the owner stood in when he walked the moved town.**
+`Bree.BARLIMAN` has been a pin nobody had: the town's twenty folk come up on columns of the deck, but the innkeeper is
+placed by hand and `Bree.standBarliman` refuses to stand him without a pin, because a named body in a field is worse than
+one nobody has placed. The block he gave is 256 east and 272 south of the cut's corner at 2,030, -3,601 - inside the 496 by
+672 footprint, 64 blocks south of the middle the map's own label sits on - and its y is a body's own block, the ground
+under it reading 131. It is one line in `Pins.SOURCE` beside Bree's hall, so nothing of the town, its people or its roads
+changes with it: a world that starts from here stands twenty folk and Barliman on that block, homed twelve blocks to it, and
+one that already holds a Barliman of its own keeps him, because `Pins` is read from the save. **Not seen in a world:**
+compiled only - no world has been started with the pin, so no one stands on that block yet, and whether 132 is clear air over
+the town's deck rather than a block of its floor is the owner's own feet and not a measurement; look at the name over him and
+at the face, `middle-earth/barliman_butterbur.png`.
 **Bree is on the drawing's own Bree now: the town's corner was 3.4 km south of where the sheet puts it.**
 The owner walked the ground east of Bucklebury on 29 November 2026 and found the town nowhere near the pond he had
 circled. `BREE_X`/`BREE_Z` were 1024, -256 from the 22 November survey, taken before the drawing was re-based and
@@ -43,10 +54,10 @@ with a name and a face of his own:** his clone gives the name, his title (Barten
 sits at `assets/tolkienmobs/textures/entity/middle-earth/barliman_butterbur.png` and is found by the name over his
 head - `HumanRender` had only asked for a named skin for a giver or a keeper, so that ask is made for every named human
 now, as `HobbitRender` and `DwarfRender` already did. **What he waits for is his ground:** `Bree.BARLIMAN` is
-`bree.barliman` in `Pins`, and it is not in `Pins.SOURCE` yet - the owner is generating a world to walk the door and
-send the coordinates, and until the pin exists no Barliman is stood. **Next:** the coordinates, one line in
-`Pins.SOURCE`; then a look at whether twenty reads as a town and whether the face lands on the human model. **Not seen
-in a world:** nobody stood, no face drawn, no count checked.
+`bree.barliman` in `Pins`, and it is in `Pins.SOURCE` now - 2,286, 132, -3,329, the block the owner stood in on
+29 November 2026 (the entry at the top of this file). **Next:** a look at whether twenty reads as a town, at the face on
+the human model, and at the block itself under his feet. **Not seen in a world:** the pin is compiled only - nobody
+stood, no face drawn, no count checked.
 
 **Bree's mustering hall is four blocks south, at 1024, 77, -28, and a hall whose pin moves is a move rather than a second
 hall.** The pin was 1024, 77, -32, the box 1024..1039 by -32..-17 with its board on the low-z face the two ammolite
