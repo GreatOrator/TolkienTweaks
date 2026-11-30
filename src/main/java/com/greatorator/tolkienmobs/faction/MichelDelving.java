@@ -138,11 +138,14 @@ public final class MichelDelving {
      * still reads as a box, so six builds the hill's fall away outside the box on its three open sides instead, and
      * leaves the box's own wall buried under it (and it is the first pass that can reach that stage at all: the drape used
      * to answer four when it finished instead of five, so the earthworks were never entered and no town could be noted
-     * at six). A note
+     * at six). Seven carries the pieces' own water: six laid the byre's trough and spout above its garden, and every
+     * leaf a cut had picked up standing beside water in the world it was taken out of, so seven is the first pass whose
+     * pieces are dry wherever nothing in the piece itself is wet - and a town six laid keeps what six put down until it
+     * is laid again. A note
      * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
      * plan's, and laying one twice is the same piece - and then settles its ground.
      */
-    private static final int PLAN_VERSION = 6;
+    private static final int PLAN_VERSION = 7;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
