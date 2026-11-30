@@ -665,12 +665,15 @@ public final class MichelDelving {
         int from = groundOnly ? 4 : 0;
         Progress saved = progressAt(level, pin, read);
         if (saved != null && groundOnly && saved.stage() < 4) {
-            // A drape settles ground and lays nothing, so a raise's record below the ring is not a drape's to keep.
-            saved = Progress.at(from);
+            // A drape settles ground and lays nothing, so a raise's record below the ring is not a drape's to keep: the
+            // pass begins at the ring and the record is written over. It is thrown away rather than kept for the
+            // spread, because a record the pass does not stand in is not something to announce as a resumed pass.
+            saved = null;
         }
         standing = new Standing(read, pin, saved == null ? Progress.at(from) : saved);
         standing.resumed = saved != null;
         write(level, standing);
+        standing.written = standing.stage;
         if (standing.resumed) {
             LOGGER.info("Michel Delving: picking the pass up at stage {} - {} pieces, {} columns cleared, {} trees"
                             + " taken, {} blocks draped, {} hill columns of {}, in {} ticks so far",
@@ -697,10 +700,14 @@ public final class MichelDelving {
                 if (elapsedMs(started) >= BUDGET_MS) break;
             }
             work.ticks++;
-            // The place goes down every tick, so the worst a reload can cost is the tick in hand - the same rule the
-            // road pass keeps: its stage, the alignment it found and how far it has laid, at every turn of the work.
+            // The place is written when the pass changes stage, not every tick: a stage's own counters restart at the
+            // block it began on, so a world closed midway through one redoes that stage from its start and nothing
+            // before it. The write is what makes the stage it entered the one a reload picks up.
             if (!done) {
-                write(level, work);
+                if (work.stage != work.written) {
+                    write(level, work);
+                    work.written = work.stage;
+                }
                 return;
             }
             standing = null;
@@ -857,6 +864,8 @@ public final class MichelDelving {
         private int stage;
         /** Whether this pass was read back out of the world's own file rather than begun here. */
         private boolean resumed;
+        /** The stage the world's file last says, so the file is written when the pass enters a new one. */
+        private int written = -1;
         private int piece;
         private int column;
         private int treeColumn;
@@ -867,10 +876,6 @@ public final class MichelDelving {
         private boolean worked;
         private int hillColumn;
         private int hillColumns;
-
-        private Standing(Plan plan, BlockPos pin, int from) {
-            this(plan, pin, Progress.at(from));
-        }
 
         /** The pass at the place a world wrote down, which is where a reload finds it. */
         private Standing(Plan plan, BlockPos pin, Progress from) {
