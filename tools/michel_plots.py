@@ -217,7 +217,10 @@ PIECES = ["auction_house", "blockhouse", "cottage", "granary", "hedge_gate", "he
           # the eight workshops, given to the town as stand-ins for the ones it would have built
           "byre", "dairy", "weaver", "tearoom", "cooper", "chandler", "bakehouse", "forge",
           # built and waiting for a place in the plan: the street pieces the town was still short
-          "trough", "woodpile", "notice"]
+          "trough", "woodpile", "notice",
+          # cropped out of rebirthmedievalpack.nbt by tools/michel_pack.py
+          "planter_rose", "planter_peony", "planter_tulip", "planter_daisy", "planter_barrel",
+          "lamp_post", "stall", "crop_carrot", "crop_beetroot", "crop_wheat"]
 
 DIRS = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
 LANE = dict((name, rect) for name, rect, _ in LANES)
@@ -594,6 +597,50 @@ def neighbourhood():
 
 HOUSES.extend(neighbourhood())
 
+# --- the street pieces the town buys in ---------------------------------------------------------
+# Cropped out of ``Templates/rebirthmedievalpack.nbt`` by ``tools/michel_pack.py`` and re-cut in the
+# town's own timber. They are furniture, not houses: no door, no floor course, and nothing to pave
+# under them - so each one is placed where it reads best and the table's own checks say whether it
+# stands on a lane, on the hill's slope or in another plot.
+STREET = [
+    # the stalls, in the greens the market square opens onto, facing it
+    dict(piece="stall", corner=(3, -27), rot=180, floor=0, kind="furniture",
+         why="a stall on the north side of the market square"),
+    dict(piece="stall", corner=(-23, -27), rot=180, floor=0, kind="furniture",
+         why="a stall on the north side of the market square"),
+    dict(piece="stall", corner=(3, 19), rot=0, floor=0, kind="furniture",
+         why="a stall on the south side of the market square"),
+    dict(piece="stall", corner=(-23, 18), rot=0, floor=0, kind="furniture",
+         why="a stall on the south side of the market square"),
+    dict(piece="planter_barrel", corner=(18, 19), rot=0, floor=0, kind="furniture",
+         why="a planter at the square's south-east corner"),
+    # the planters, on the verges the lanes open onto
+    dict(piece="planter_rose", corner=(-104, -6), rot=0, floor=0, kind="furniture",
+         why="a flower box on the north verge of the High west"),
+    dict(piece="planter_peony", corner=(-92, -6), rot=0, floor=0, kind="furniture",
+         why="a flower box on the north verge of the High west"),
+    dict(piece="planter_tulip", corner=(12, 61), rot=0, floor=0, kind="furniture",
+         why="a bed on the south verge of the south lane"),
+    dict(piece="planter_daisy", corner=(30, 61), rot=0, floor=0, kind="furniture",
+         why="a bed on the south verge of the south lane"),
+    # the lamp posts, at the junctions and the ends of the town's lanes
+    dict(piece="lamp_post", corner=(3, -30), rot=0, floor=0, kind="furniture",
+         why="the Cross's east verge, head of the market's north row"),
+    dict(piece="lamp_post", corner=(-5, -30), rot=0, floor=0, kind="furniture",
+         why="the Cross's west verge, head of the market's north row"),
+    dict(piece="lamp_post", corner=(-5, 18), rot=0, floor=0, kind="furniture",
+         why="the square's south-west corner"),
+    dict(piece="lamp_post", corner=(91, -111), rot=0, floor=0, kind="furniture",
+         why="the works lane's east end, on the blockhouse's green"),
+    # the crop beds, on the field the granary looks over
+    dict(piece="crop_carrot", corner=(79, 44), rot=0, floor=0, kind="furniture",
+         why="carrots in the field east of the granary"),
+    dict(piece="crop_beetroot", corner=(79, 49), rot=0, floor=0, kind="furniture",
+         why="beetroot in the field east of the granary"),
+    dict(piece="crop_wheat", corner=(44, 62), rot=0, floor=0, kind="furniture",
+         why="wheat south of the granary, on the south lane's field"),
+]
+
 
 def dressed_rows():
     """Lamps at the kerbs, benches and signposts at the junctions, and the trees in the green.
@@ -608,6 +655,7 @@ def dressed_rows():
     blocked = _ring() | hill_skirt_cells()
     taken = [rect(r["corner"], template(r["piece"])[0], r["rot"]) for r in HOUSES]
     taken += [rect(r["corner"], template("hedge_gate")[0], r["rot"]) for r in GATES]
+    taken += [rect(r["corner"], template(r["piece"])[0], r["rot"]) for r in STREET]
     out = []
 
     def free(corner, size, pad=0):
@@ -693,7 +741,7 @@ def dressed_rows():
     return out
 
 
-DRESSED = dressed_rows()
+DRESSED = STREET + dressed_rows()
 
 
 def door_bottoms(cells):
@@ -1190,7 +1238,17 @@ def main(argv):
                        ("woodpile", "firewood, two courses of logs with the block it is split "
                                       "on - built, not yet placed"),
                        ("notice", "a notice board: two posts, a planked board with signs "
-                                  "pinned to it and a pent roof - built, not yet placed")):
+                                  "pinned to it and a pent roof - built, not yet placed"),
+                       ("planter_rose", "a flower box of roses behind spruce trapdoors"),
+                       ("planter_peony", "a flower box of peonies and pink petals"),
+                       ("planter_tulip", "a square bed of white tulips"),
+                       ("planter_daisy", "a square bed of oxeye daisies"),
+                       ("planter_barrel", "a bed of pink petals with a barrel at its corner"),
+                       ("lamp_post", "four lanterns and four candles on a brick post"),
+                       ("stall", "a market stall: a white-wool awning over a counter"),
+                       ("crop_carrot", "a bed of carrots behind dark-oak trapdoors"),
+                       ("crop_beetroot", "a bed of beetroot behind dark-oak trapdoors"),
+                       ("crop_wheat", "a bed of wheat with a composter at its corner")):
         add("| %s | %d | %s |" % (name, counts.get(name, 0), what))
     add()
     add("**The mayor's hill is sloped, and the auction house is 17 blocks off it.** The Town Hole is a "
@@ -1201,6 +1259,20 @@ def main(argv):
         "kept, because that is the burrow lane's cut and the door is in it. The auction house stood "
         "against the box's east foot, which is why it has moved 17 east of where it was: every column "
         "of the hill's east fall is now clear, and the table refuses any house, lamp or tree on it.")
+    add()
+    add("**The street pieces are bought in rather than drawn.** Ten of them are cropped out of "
+        "`Templates/rebirthmedievalpack.nbt` by `tools/michel_pack.py`: the pack is a display board "
+        "of some seventy builds in one structure file, so each piece is cut to its own box, from its "
+        "own base course - the builds lie one course over the board - and the board's concrete with "
+        "it. On the way out its timber is re-cut in the town's woods: the pack's crimson, mangrove, "
+        "jungle, acacia, cherry and birch become spruce and dark oak, and the concrete, cut copper, "
+        "granite, mud brick and iron under them the town's own wool, spruce, cobble, brick and wood, "
+        "so nothing arrives in a material the rest of Michel Delving does not have. **Four stalls "
+        "stand in the greens the market square opens onto**, **five planters on the lanes' verges** "
+        "- roses and peonies on the High west, tulips and daisies on the south lane, a petal bed "
+        "with a barrel at the square's south-east corner - **four lamp posts** at the head of the "
+        "market's north row, the square's south-west corner and the works lane's east end, and "
+        "**three crop beds in the field the granary looks over**.")
     add()
     add("**The floor course** is the template course the piece's doors stand at - the air a "
         "hobbit walks through, with the floor block under it - and it is read back from the file: "
