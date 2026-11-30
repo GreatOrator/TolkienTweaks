@@ -59,7 +59,9 @@ public final class Drape {
      * <p>
      * A build the size of a keep has more wall than a ring of twelve can walk in a session, and its ground is a
      * mountain's rather than a camp's, so its ring is cut to {@link #NARROW} blocks and the {@link Sites#apron} is what
-     * carries the height away. A camp is never near this.
+     * carries the height away. A camp is never near this. A hill is the one shape the guard cannot answer - its face
+     * is its own height - so a caller that has measured a longer ring asks for it by name
+     * ({@link #dress(ServerLevel, Declaration, int)}) rather than coming through the ordinary pass.
      */
     private static final int WIDE = 2048;
 
@@ -344,6 +346,24 @@ public final class Drape {
      * a shoulder is laid on ground and never through a crown, which is the rule the village's own bank follows.
      */
     public static Counts dress(ServerLevel level, Declaration drape) {
+        int wide = drape.outline().wide();
+        int deep = drape.outline().deep();
+        int ring = wide * deep > WIDE ? NARROW : drape.reach();
+        return dress(level, drape, ring);
+    }
+
+    /**
+     * The same pass at a ring the caller has measured, walked even where the footprint is wider than {@link #WIDE}.
+     * <p>
+     * The wide guard is a budget, not a rule about shape: a build the size of a keep has more wall than a ring of
+     * twelve can walk, so it is given four and its {@link Sites#apron} carries the height away. A hill is the one
+     * shape that cannot take that answer, because its face is its own height all along: the ground outside it falls
+     * away from that face, and a ring of four leaves the fall as a wall with a step cut into its foot. Only a ring as
+     * long as the drop is a shoulder. A caller that has measured such a ring says so here and is answered at the number
+     * it asked for; every build that does not comes through {@link #dress(ServerLevel, Declaration)} and keeps the
+     * guard.
+     */
+    public static Counts dress(ServerLevel level, Declaration drape, int ring) {
         Box box = drape.box();
         Outline outline = drape.outline();
         int wide = outline.wide();
@@ -353,7 +373,6 @@ public final class Drape {
         int[] floor = outline.floor();
         open(top, wide, deep);
         open(floor, wide, deep);
-        int ring = wide * deep > WIDE ? NARROW : drape.reach();
         int base = box.lowY() + drape.deck();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int cut = 0;

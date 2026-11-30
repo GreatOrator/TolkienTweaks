@@ -1839,14 +1839,54 @@ public final class Sites extends SavedData {
      * <p>
      * Water keeps its channel - a bank is not filled to a roofline - and a crag is left exactly as it is, a crag's
      * whole shape being the ground over it.
+     * <p>
+     * A hilltop is the one build here that does not take a camp's answer: its face is its own height, so a ring of
+     * twelve met the fall outside it as a wall. It takes {@link #shoulder} instead.
      */
     public static void sweep(ServerLevel level, BlockPos corner, Vec3i size, String structure) {
         if (isCave(structure)) return;
         if (size.getX() <= 0 || size.getZ() <= 0) return;
+        if (WEATHERTOP.equals(structure)) {
+            shoulder(level, corner, size, structure);
+            return;
+        }
         Drape.Outline outline = Drape.outline(level, structure, size, false);
         if (outline == null) return;
         Drape.dress(level, new Drape.Declaration("camp", structure, Drape.Box.of(corner, size),
                 Drape.CAMP_REACH, 0, false, false, SWEEP_VERSION, outline));
+    }
+
+    /**
+     * How far out a hilltop's foot is carried, in blocks.
+     * <p>
+     * Measured off the hill in `Michael Delving - 4`, not guessed: the build is seated at y 151 and its drawn edge
+     * stands nought to five blocks over its base, while the country just outside the wall reads 140 to the north (the
+     * owner's `3241, 146, -2813` side), 149 to the east, 148 to the west and 151 to the south. The north face is
+     * therefore a twelve-block wall for a hundred and twenty-one blocks, and the east a wall of six. A ring of twelve
+     * met that as a cliff, because {@link Drape#dress} caps a column at the wall's own height and eases back over the
+     * ring: four blocks is a step, and the camp's declaration does not fill at all, so the wall stayed. Forty-eight is
+     * the drop spent at about a third of a block per block walked - the slope {@link #APRON_SLOPE} calls a hillside -
+     * with the ground at the wall meeting the hill's own edge instead of ending under it.
+     */
+    private static final int HILL_REACH = 48;
+
+    /**
+     * A hilltop's shoulder: the ground outside its walls built up to its edge and eased back to the country.
+     * <p>
+     * This is the same {@link Drape#dress} a camp gets, declared differently: a ring of {@link #HILL_REACH}, the ground
+     * filled as well as cut (a camp only cuts, which is why the north face of the hill was a wall), and the template's
+     * own oaks discounted so a tree on the summit does not carry the shoulder up into its crown. It is asked by name
+     * because a footprint this wide is cut to four blocks by the ordinary pass - the guard that keeps a keep off its own
+     * shoulder - and a hill's shoulder is the one that must be walked the whole way.
+     * <p>
+     * A world that raised the hill before this rule is dressed the next time the owner walks near it: {@link #dress} sweeps
+     * a standing build once a session, so the wall in `Michael Delving - 4` is smoothed without raising the hill again.
+     */
+    private static void shoulder(ServerLevel level, BlockPos corner, Vec3i size, String structure) {
+        Drape.Outline hill = Drape.outline(level, structure, size, true);
+        if (hill == null) return;
+        Drape.dress(level, new Drape.Declaration("weathertop", structure, Drape.Box.of(corner, size),
+                HILL_REACH, 0, true, true, SWEEP_VERSION, hill), HILL_REACH);
     }
 
     /**
