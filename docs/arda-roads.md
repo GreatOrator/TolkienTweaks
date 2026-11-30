@@ -108,10 +108,14 @@ four blocks to the pixel (`build/arda-roads-detail.jpg`).
    slide apart as they go south. So a road cannot be traced in canon pixels and written down as blocks. The
    canon map decides *topology* — which places a road joins, and which way it bends — not coordinates.
 2. **A country's middle is not a town.** `anchor()` averages a country's cells, and Eriador is drawn as one
-   band from row 6 to row 21, so `anchor(ERIADOR)` — the fallback for Bree and Weathertop — lands at about
-   12/10: north of the Shire by nine cells. That is fine for finding a landmark hill somewhere in Eriador and
-   wrong for a road, which has to start at a gate. Every road town needs a pinned cell of its own, the way
-   `Places.CANON_CELL` pins Rivendell, the Ford and Barachen.
+   band from row 6 to row 21, so `anchor(ERIADOR)` — the fallback for Bree and Weathertop — lands at 11/13,
+   `768, 0, -3328`: six to eight rows north of the Shire's own cells and eleven columns west of Bree's cell.
+   (Re-counted from the current `draw()` on 30 November 2026, when the drawing's 143 Eriador cells were
+   averaged again; the note here used to say "about 12/10".) That is fine for finding a landmark hill
+   somewhere in Eriador and wrong for a road, which has to start at a gate. Every road town needs a pinned
+   cell of its own, the way `Places.CANON_CELL` pins Rivendell, the Ford and Barachen. Weathertop's own cell
+   is 15/18, `2816, -768`; the hill the owner walked is pinned at `3241, 146, -2813`, 425 east and 2,045
+   south of it, so the drawing's cell stays the road's waypoint and the pin stays the hill.
 3. **The drawn cells and the painted relief disagree by up to a cell, and roads are less forgiving than
    countries.** Rivendell's cell, 18/12, is drawn as Trollshaws, but the terrain behind it rises into the
    ridge; a country can absorb that, a 512-block road cannot — it would climb the mountain instead of
