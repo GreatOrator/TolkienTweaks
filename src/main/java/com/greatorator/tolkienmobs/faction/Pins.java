@@ -82,6 +82,16 @@ public final class Pins extends SavedData {
             // The town moved onto the drawing's own Bree on 29 November 2026, so this is that block carried with
             // it: 2,065, 125, -3,376.
             Map.entry("bree", new BlockPos(2065, 125, -3376)),
+            // Weathertop, walked and named by the owner on 30 November 2026: /tmplace set the name at 3241, 146, -2813,
+            // and that is the block the world's own places.dat holds as its centre (radius unset). The name is pinned
+            // there, and the hilltop is raised on the same ground: the cut is 121 by 121 by 40, and Sites lays a pinned
+            // building from its north-west corner, so the corner that puts the hill's middle on the named block is 60
+            // west and 60 north of it - 3181, 146, -2873. The y is the surface the owner stood on; the laying measures
+            // the ground under the footprint and seats it, so a course either way is a note rather than an error. A
+            // world that walked its own weathertop keeps its own pin, so this seats the ones nobody has placed. The
+            // build pin is also what has the world raise it: Sites walks every source pin that names a template.
+            Map.entry("weathertop", new BlockPos(3241, 146, -2813)),
+            Map.entry(Sites.WEATHERTOP, new BlockPos(3181, 146, -2873)),
             // Bucklebury, the first village east of the crossing, pinned for a build that does not exist yet: the east
             // bank 150 east and 60 south of the Brandywine bridge at 1230, -3490, ground 90, dry from the bridge's own
             // east foot and dry the whole 1,076 blocks to Bree. The town was lifted four blocks on 27 November 2026, so
