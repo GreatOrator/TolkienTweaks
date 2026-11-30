@@ -76,11 +76,21 @@ LANES = [
     # The lane through the south-east, so the burrows south of the market have a way in. It
     # starts on the Cross and runs east between the south row and the hedge.
     ("the low lane", (-2, 100, 122, 4), "road_4"),
+    # The works lane: a service lane behind the north lane's row, cut off the Cross across the
+    # north-east green, so the workshops have a street of their own and the byre and the weaver
+    # keep their doors on the north lane.
+    ("the works lane", (3, -107, 88, 4), "road_4"),
 ]
 
 YARDS = [
     ("the market square", (-24, -18, 48, 36)),
     ("the well yard", (24, -24, 17, 22)),
+    # Three of the workshops are older buildings whose doors open more than one way - the dairy
+    # on all four, the tearoom on all four, the bakehouse on its two long sides - so each stands in
+    # a close of its own, four blocks of yard round it, and the yard is what its doors open onto.
+    ("the dairy close", (-124, -144, 44, 38)),
+    ("the bakehouse close", (64, -122, 26, 15)),
+    ("the tearoom close", (-64, 66, 32, 27)),
 ]
 
 # The house plots. ``floor`` is the template course the piece's doors stand at, so the block the
@@ -114,6 +124,32 @@ HOUSES = [
     dict(piece="town_hole", corner=(-141, 10), rot=0, floor=9, front="west",
          why="west face on the burrow lane; its 55 by 60 hill fills the south-west"),
 ]
+
+# The workshops the town was given as stand-ins: eight buildings from outside the palette's own
+# shopkit, placed where a town of this size would need them. They are not drawn to the rows' nine
+# or eleven: the byre is 50 by 41 and the dairy 36 by 30, so the big ones take the greens and the
+# byre and the weaver alone keep the north lane's row. A ``floor`` is the lowest course its doors
+# stand at, because that is the one a hobbit walks in at.
+WORKSHOPS = [
+    dict(piece="byre", corner=(4, -102), rot=0, floor=13, front="south",
+         why="the byre, 50 by 41, its door on the north lane and the works lane at its back"),
+    dict(piece="weaver", corner=(58, -86), rot=180, floor=1, front="south",
+         why="the weaver's shop, turned so its door faces the north lane"),
+    dict(piece="cooper", corner=(4, -127), rot=90, floor=10, front="south",
+         why="the cooper's, turned so its three doors open on the works lane"),
+    dict(piece="forge", corner=(24, -124), rot=180, floor=7, front="south",
+         why="the forge, turned so its door opens on the works lane"),
+    dict(piece="chandler", corner=(44, -126), rot=0, floor=0, front=None,
+         why="the chandler's, the one of the eight with no door block to read"),
+    dict(piece="bakehouse", corner=(68, -122), rot=0, floor=1, front=None, on_paving=True,
+         why="the bakehouse, its two long sides on its own close"),
+    dict(piece="dairy", corner=(-120, -140), rot=0, floor=2, front=None, on_paving=True,
+         why="the dairy, 36 by 30, in the dairy close on the north-west green"),
+    dict(piece="tearoom", corner=(-60, 70), rot=0, floor=1, front=None, on_paving=True,
+         why="the tearoom, in its close south of the Low, west of the burrows"),
+]
+
+HOUSES.extend(WORKSHOPS)
 
 GATES = [
     dict(corner=(-6, -160), rot=0, front="south", why="the north gate, on the Cross"),
@@ -167,6 +203,7 @@ ROADS = [
     ("road_3", "the town hall close", "z", 90, "low"),
     ("road_4", "the burrow lane", "z", 90, "low"),
     ("road_4", "the low lane", "x", 0, "low"),
+    ("road_4", "the works lane", "x", 0, "low"),
 ]
 
 PIECES = ["auction_house", "blockhouse", "cottage", "granary", "hedge_gate", "hedge_wall",
@@ -176,7 +213,9 @@ PIECES = ["auction_house", "blockhouse", "cottage", "granary", "hedge_gate", "he
           # the town's own additions: workshops, houses, burrows and street furniture
           "house_a", "house_b", "house_c", "smithy", "bakery", "inn",
           "hole_a", "hole_b", "hole_c", "lamp", "bench", "signpost",
-          "oak_tree", "pine_tree"]
+          "oak_tree", "pine_tree",
+          # the eight workshops, given to the town as stand-ins for the ones it would have built
+          "byre", "dairy", "weaver", "tearoom", "cooper", "chandler", "bakehouse", "forge"]
 
 DIRS = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
 LANE = dict((name, rect) for name, rect, _ in LANES)
@@ -469,7 +508,9 @@ def road_rows():
 # south-east so those burrows have a way in, and the things that stand in a street.
 ROT = {"south": 0, "north": 180, "east": 270, "west": 90}
 NEW_HOUSES = ("house_a", "house_b", "house_c", "smithy", "bakery", "inn",
-              "hole_a", "hole_b", "hole_c")
+              "hole_a", "hole_b", "hole_c",
+              "byre", "dairy", "weaver", "tearoom", "cooper", "chandler", "bakehouse",
+              "forge")
 
 
 def _ring():
@@ -1107,6 +1148,16 @@ def main(argv):
         "hedge, and the same overlap test says no two stand in one place."
         % (len(new_houses) + len(furniture) + len(trees), len(new_houses), len(furniture), len(trees)))
     add()
+    add("**Eight of the buildings are workshops the town was given as stand-ins** rather than "
+        "drawn to its rows of nine and eleven: the **byre** (50 by 41), the **dairy** (36 by 30), "
+        "the **weaver**, the **tearoom**, the **cooper**, the **chandler**, the **bakehouse** and the "
+        "**forge**. They are not this tool's palette at its own scale, so they are placed by their "
+        "doors and their size: the byre and the weaver keep the north lane's row, the **works lane** "
+        "is cut off the Cross behind it for the cooper, the forge and the chandler, and the three "
+        "whose doors open more than one way - the dairy on all four sides, the tearoom on all four, "
+        "the bakehouse on its two long ones - stand in closes of their own, four blocks of yard round "
+        "each, because a door in the middle of a field is the one thing this table will not allow.")
+    add()
     add("| piece | in the plan | what it is |")
     add("| --- | --- | --- |")
     for name, what in (("house_a", "a cottage: oak plinth, dark-oak roof, a gable to the street"),
@@ -1122,7 +1173,16 @@ def main(argv):
                        ("bench", "slab seat, fence legs, fence arms"),
                        ("signpost", "a log post with a board on its face"),
                        ("oak_tree", "an oak: five-block trunk, a crown of leaves"),
-                       ("pine_tree", "a spruce: seven-block trunk, a cone of leaves")):
+                       ("pine_tree", "a spruce: seven-block trunk, a cone of leaves"),
+                       ("byre", "a big byre, 50 by 41: its open front on the north lane, its back on "
+                                "the works lane"),
+                       ("dairy", "a dairy, 36 by 30, in a close of its own on the north-west green"),
+                       ("weaver", "the weaver's shop, turned so its door faces the north lane"),
+                       ("tearoom", "a tearoom in a close south of the Low, open on all four sides"),
+                       ("cooper", "the cooper's, its three doors on the works lane"),
+                       ("chandler", "the chandler's: the one of the eight with no door block"),
+                       ("bakehouse", "a bakehouse whose two long sides stand on its own close"),
+                       ("forge", "the forge, its door on the works lane")):
         add("| %s | %d | %s |" % (name, counts.get(name, 0), what))
     add()
     add("**The mayor's hill is sloped, and the auction house is 17 blocks off it.** The Town Hole is a "

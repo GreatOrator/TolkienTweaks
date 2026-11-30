@@ -37,6 +37,14 @@ The plot table's y was the pin's ground, 103, less the piece's floor course. It 
 | granary | 64, 42 | 0 | 3 | 102/101/101/101 | 101..102 | 101..101 | 101 | 99 | -2 |
 | mill | 96, 61 | 0 | 5 | 101/100/99/100 | 99..101 | 100..101 | 100 | 96 | -3 |
 | town_hole | -141, 10 | 0 | 9 | 104/102/100/101 | 100..104 | 101..105 | 103 | 95 | same |
+| byre | 4, -102 | 0 | 13 | 103/103/102/102 | 102..103 | 102..102 | 102 | 90 | -1 |
+| weaver | 58, -86 | 180 | 1 | 103/103/102/102 | 102..103 | 102..102 | 102 | 102 | -1 |
+| cooper | 4, -127 | 90 | 10 | 104/104/103/103 | 103..104 | 103..103 | 103 | 94 | same |
+| forge | 24, -124 | 180 | 7 | 104/104/103/103 | 103..104 | 103..103 | 103 | 97 | same |
+| chandler | 44, -126 | 0 | 0 | 105/104/103/103 | 103..105 | - | 104 | 104 | +1 |
+| bakehouse | 68, -122 | 0 | 1 | 104/104/103/103 | 103..104 | - | 103 | 103 | same |
+| dairy | -120, -140 | 0 | 2 | 105/105/104/104 | 104..105 | - | 105 | 104 | +2 |
+| tearoom | -60, 70 | 0 | 1 | 99/99/98/98 | 98..99 | - | 98 | 98 | -5 |
 | smithy | 41, -11 | 0 | 1 | 102/102/102/102 | 102..102 | 102..102 | 102 | 102 | -1 |
 | bakery | 55, -11 | 0 | 1 | 102/102/102/102 | 102..102 | 102..102 | 102 | 102 | -1 |
 | house_a | 67, -11 | 0 | 1 | 102/102/102/102 | 101..102 | 102..102 | 102 | 102 | -1 |
@@ -78,7 +86,7 @@ The plot table's y was the pin's ground, 103, less the piece's floor course. It 
 | hedge_gate | -192, -6 | 270 | 0 | 104/105/104/104 | 104..105 | - | 104 | 104 | +1 |
 | hedge_gate | 185, -6 | 90 | 0 | 99/99/98/98 | 98..99 | - | 98 | 98 | -5 |
 
-**45 of the 52 houses and gates move**: 42 down and 3 up. market at -24, -18 and town_hall at -67, -57 and town_hole at -141, 10 and hole_b at -15, -118 and hole_c at -15, -102 and hole_a at -15, -84 and hole_b at -15, -57 stay on the pin's column. The three the ground pushes furthest are hedge_gate at -6, 153 by 7, hole_c at -15, 111 by 6, hole_b at -15, 95 by 5. The Town Hole keeps 103 because its frontage's middle is the pin's own height, but its box runs 100 to 104, so its hill's foot has four blocks of ground to deal with under it.
+**50 of the 60 houses and gates move**: 45 down and 5 up. market at -24, -18 and town_hall at -67, -57 and town_hole at -141, 10 and cooper at 4, -127 and forge at 24, -124 and bakehouse at 68, -122 and hole_b at -15, -118 and hole_c at -15, -102 and hole_a at -15, -84 and hole_b at -15, -57 stay on the pin's column. The three the ground pushes furthest are hedge_gate at -6, 153 by 7, hole_c at -15, 111 by 6, tearoom at -60, 70 by 5. The Town Hole keeps 103 because its frontage's middle is the pin's own height, but its box runs 100 to 104, so its hill's foot has four blocks of ground to deal with under it.
 
 ## The lanes
 
@@ -93,6 +101,7 @@ The plot table's y was the pin's ground, 103, less the piece's floor course. It 
 | the town hall close | 102..103, middle 103 | 103 and 102 | 4 | 102..103 | -1 |
 | the burrow lane | 101..105, middle 104 | 104 and 101 | 7 | 101..105 | -1 |
 | the low lane | 98..100, middle 99 | 98 and 99 | 12 | 98..99 | +1 |
+| the works lane | 103..104, middle 103 | 103 and 103 | 8 | 103..103 | +0 |
 
 A lane's tiles are each set on their own ground, so a lane is a stair of ten-block treads rather than one flat run. The Cross loses 9 blocks between the north gate and the south, and no lane's worst step is more than 1.
 
@@ -142,7 +151,7 @@ The 20 water cells standing above the pond - template courses 1 to 10, at local 
 
 ## What the checks found
 
-- **Every plot is on the survey's ground**: 291 solid instances and 110 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
+- **Every plot is on the survey's ground**: 300 solid instances and 118 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
 - **The site is all dry land**: no river, shore or sea column anywhere in the bound, and the drawn waterline is 25 - the mill's pond is dug, not drawn.
 - **Every plot's ground lies inside its own box's range**, give or take two, so no plot is set on a height its footprint does not reach.
 
