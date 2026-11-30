@@ -42,7 +42,16 @@ public class SignPostArmBlock extends Block implements EntityBlock {
 
     public SignPostArmBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.SOUTH).setValue(LEVEL, 0));
+        this.registerDefaultState(this.initialState());
+    }
+
+    /**
+     * The state a board is made in before anything is placed: pointing south, on the floor of the cell. A single
+     * board's height is {@link #LEVEL}; the double arm has a two valued height of its own, so it makes its own
+     * default rather than taking this one.
+     */
+    protected BlockState initialState() {
+        return this.stateDefinition.any().setValue(FACING, Direction.SOUTH).setValue(LEVEL, 0);
     }
 
     /**
@@ -60,6 +69,11 @@ public class SignPostArmBlock extends Block implements EntityBlock {
             case WEST -> Block.box(3.5D, low, 7.0D, 24.0D, high, 8.0D);
             default -> Block.box(7.0D, low, -8.0D, 8.0D, high, 12.5D);
         };
+    }
+
+    /** Which four pixel step of the cell the boards' underside sits on, in the units the models are drawn in. */
+    public int step(BlockState state) {
+        return state.getValue(LEVEL);
     }
 
     @Override

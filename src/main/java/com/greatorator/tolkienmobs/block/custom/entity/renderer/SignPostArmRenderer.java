@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -77,8 +78,9 @@ public class SignPostArmRenderer implements BlockEntityRenderer<SignPostArmBlock
         state.distance = null;
         state.destination2 = null;
         state.distance2 = null;
-        state.level = blockEntity.getBlockState().getValue(SignPostArmBlock.LEVEL);
-        state.facing = blockEntity.getBlockState().getValue(SignPostArmBlock.FACING);
+        BlockState boards = blockEntity.getBlockState();
+        state.level = ((SignPostArmBlock) boards.getBlock()).step(boards);
+        state.facing = boards.getValue(SignPostArmBlock.FACING);
 
         state.destination = label(blockEntity.getDestination());
         if (state.destination != null && blockEntity.getDistance() >= 0) {

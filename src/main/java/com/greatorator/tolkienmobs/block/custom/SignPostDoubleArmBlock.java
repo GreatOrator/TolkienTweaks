@@ -10,6 +10,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -22,21 +24,44 @@ import org.jetbrains.annotations.Nullable;
  * <p>
  * A cell holds one block, so a post that needs two boards in the same direction needs one block that draws both:
  * this is that block. Together they are eight pixels, which leaves two places they can sit in a cell, the lower
- * half or the upper, so {@code level} is 0 or 2 and never anything else.
+ * half or the upper, so this block says which with an {@code upper} of its own rather than with the single board's
+ * four step {@code level}. That step cannot be inherited here: its steps are four pixels apart and this block is
+ * eight pixels high, so step 1 would hang the pair from four pixels to twelve - up into the middle of the cell -
+ * and step 3 from twelve to twenty, out through the cell's ceiling altogether. Neither is a height a pair can be
+ * in, which is why no model was drawn for either, and a height an arm cannot be placed in is a height its state
+ * should not offer.
  */
 public class SignPostDoubleArmBlock extends SignPostArmBlock {
-    /** The pair sitting on the floor of the cell, boards at 0-4 and 4-8. */
-    public static final int LOWER = 0;
-    /** The pair hanging in the top half, boards at 8-12 and 12-16, flush under a cap. */
-    public static final int UPPER = 2;
+    /** Whether the pair hangs in the top half of the cell, boards at 8-12 and 12-16, flush under a cap. */
+    public static final BooleanProperty UPPER = BooleanProperty.create("upper");
+    /** The lower half of the cell, in the single board's four pixel steps: the pair's underside on the floor. */
+    public static final int LOWER_STEP = 0;
+    /** The upper half in the same steps: the pair's underside at eight pixels, where the single board's step 2 is. */
+    public static final int UPPER_STEP = 2;
 
     public SignPostDoubleArmBlock(Properties properties) {
         super(properties);
     }
 
+    /** A facing and which half of the cell the pair takes, and nothing else: it has two heights, not four. */
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING).add(UPPER);
+    }
+
+    @Override
+    protected BlockState initialState() {
+        return this.stateDefinition.any().setValue(FACING, Direction.SOUTH).setValue(UPPER, false);
+    }
+
+    @Override
+    public int step(BlockState state) {
+        return state.getValue(UPPER) ? UPPER_STEP : LOWER_STEP;
+    }
+
     /** Both boards as the models draw them: two four pixel arms, one above the other, sharing the same reach. */
-    public static VoxelShape shape(Direction facing, int level) {
-        double low = level * 4.0D;
+    public static VoxelShape shape(Direction facing, boolean upper) {
+        double low = upper ? 8.0D : 0.0D;
         double high = low + 8.0D;
         return switch (facing) {
             case NORTH -> Block.box(7.0D, low, 3.5D, 8.0D, high, 24.0D);
@@ -48,7 +73,7 @@ public class SignPostDoubleArmBlock extends SignPostArmBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shape(state.getValue(FACING), state.getValue(LEVEL));
+        return shape(state.getValue(FACING), state.getValue(UPPER));
     }
 
     @Override
@@ -60,7 +85,7 @@ public class SignPostDoubleArmBlock extends SignPostArmBlock {
         double height = context.getClickLocation().y - context.getClickedPos().getY();
         return this.defaultBlockState()
                 .setValue(FACING, facing)
-                .setValue(LEVEL, height < 0.5D ? LOWER : UPPER);
+                .setValue(UPPER, height >= 0.5D);
     }
 
     @Override

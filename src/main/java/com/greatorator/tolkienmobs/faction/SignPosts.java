@@ -741,15 +741,18 @@ public final class SignPosts {
     /** One arm, on the highest course of the post whose cell it can take, lettered from the top board down. */
     private static void stand(ServerLevel world, BlockPos post, Direction arm, List<String> towns) {
         boolean twice = towns.size() > 1;
-        int step = twice ? SignPostDoubleArmBlock.UPPER : 3;
         for (int up = SHAFTS; up >= 1; up--) {
             BlockPos cell = post.above(up).relative(arm);
             if (!world.hasChunk(cell.getX() >> 4, cell.getZ() >> 4)) return;
             if (!world.getBlockState(cell).isAir()) continue;
             BlockState state = (twice ? TolkienBlocks.SIGN_POST_ARM_DOUBLE.get() : TolkienBlocks.SIGN_POST_ARM.get())
                     .defaultBlockState()
-                    .setValue(SignPostArmBlock.FACING, arm)
-                    .setValue(SignPostArmBlock.LEVEL, step);
+                    .setValue(SignPostArmBlock.FACING, arm);
+            // A pair of boards is eight pixels, so it takes the upper half of the cell; one board takes the highest
+            // four pixel step, flush under the cap.
+            state = twice
+                    ? state.setValue(SignPostDoubleArmBlock.UPPER, true)
+                    : state.setValue(SignPostArmBlock.LEVEL, 3);
             world.setBlock(cell, state, 2);
             if (!(world.getBlockEntity(cell) instanceof SignPostArmBlockEntity board)) return;
             for (int index = 0; index < towns.size(); index++) {
