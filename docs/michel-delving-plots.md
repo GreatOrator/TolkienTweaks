@@ -119,6 +119,9 @@ The twenty templates the site was drawn round are the town's landmarks and its 2
 | chandler | 1 | the chandler's: the one of the eight with no door block |
 | bakehouse | 1 | a bakehouse whose two long sides stand on its own close |
 | forge | 1 | the forge, its door on the works lane |
+| trough | 0 | a stone watering trough: a cobbled basin, a walled rim and water in it - built, not yet placed |
+| woodpile | 0 | firewood, two courses of logs with the block it is split on - built, not yet placed |
+| notice | 0 | a notice board: two posts, a planked board with signs pinned to it and a pent roof - built, not yet placed |
 
 **The mayor's hill is sloped, and the auction house is 17 blocks off it.** The Town Hole is a 55 by 60 prism of earth whose three open sides stand in a wall up to 33 blocks high; cutting its rim inside the box only chamfers a prism, so the pass now builds the hill's fall *outside* the box - from the crown at the box's edge to the country's ground over 7 columns north, 17 east and 30 south, inside a circle that rounds the corners - and the west face is kept, because that is the burrow lane's cut and the door is in it. The auction house stood against the box's east foot, which is why it has moved 17 east of where it was: every column of the hill's east fall is now clear, and the table refuses any house, lamp or tree on it.
 

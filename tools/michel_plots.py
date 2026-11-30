@@ -215,7 +215,9 @@ PIECES = ["auction_house", "blockhouse", "cottage", "granary", "hedge_gate", "he
           "hole_a", "hole_b", "hole_c", "lamp", "bench", "signpost",
           "oak_tree", "pine_tree",
           # the eight workshops, given to the town as stand-ins for the ones it would have built
-          "byre", "dairy", "weaver", "tearoom", "cooper", "chandler", "bakehouse", "forge"]
+          "byre", "dairy", "weaver", "tearoom", "cooper", "chandler", "bakehouse", "forge",
+          # built and waiting for a place in the plan: the street pieces the town was still short
+          "trough", "woodpile", "notice"]
 
 DIRS = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
 LANE = dict((name, rect) for name, rect, _ in LANES)
@@ -1182,7 +1184,13 @@ def main(argv):
                        ("cooper", "the cooper's, its three doors on the works lane"),
                        ("chandler", "the chandler's: the one of the eight with no door block"),
                        ("bakehouse", "a bakehouse whose two long sides stand on its own close"),
-                       ("forge", "the forge, its door on the works lane")):
+                       ("forge", "the forge, its door on the works lane"),
+                       ("trough", "a stone watering trough: a cobbled basin, a walled rim and "
+                                  "water in it - built, not yet placed"),
+                       ("woodpile", "firewood, two courses of logs with the block it is split "
+                                      "on - built, not yet placed"),
+                       ("notice", "a notice board: two posts, a planked board with signs "
+                                  "pinned to it and a pent roof - built, not yet placed")):
         add("| %s | %d | %s |" % (name, counts.get(name, 0), what))
     add()
     add("**The mayor's hill is sloped, and the auction house is 17 blocks off it.** The Town Hole is a "

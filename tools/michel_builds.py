@@ -306,6 +306,61 @@ def signpost():
     return cells, (1, 4, 2)
 
 
+def trough():
+    """A stone watering trough: a cobbled basin with a walled rim and water standing in it, wide
+    enough for two beasts to drink at once and low enough for a hobbit's pony.
+
+    The rim is a wall, not a slab: a slab's top is half a course and the water would stand over
+    it, so the trough reads as a puddle rather than as a basin.
+    """
+    cells = {}
+    fill(cells, 0, 0, 0, 4, 0, 2, "cobblestone")
+    for x in range(5):
+        for z in range(3):
+            if x in (0, 4) or z in (0, 2):
+                put(cells, x, 1, z, "cobblestone_wall")
+            else:
+                put(cells, x, 1, z, "water", level="0")
+    return cells, (5, 2, 3)
+
+
+def woodpile():
+    """Firewood: two courses of logs with their cut ends to the street, the top course a log
+    short so the stack steps down at one end, and the block it is split on beside it."""
+    cells = {}
+    # A column of one wood at a time, the way a woodpile is stacked out of what was cut that day:
+    # oak, then spruce, then the stripped lengths, then dark oak.
+    stacks = ("oak_log", "spruce_log", "stripped_oak_log", "dark_oak_log", "oak_log",
+              "spruce_log")
+    for y in range(2):
+        for x in range(5 if y == 0 else 4):
+            for z in range(2):
+                put(cells, x, y, z, stacks[(x + y + (1 if z else 0)) % len(stacks)], axis="z")
+    put(cells, 5, 0, 0, "oak_log", axis="y")
+    put(cells, 5, 1, 0, "oak_slab", type="bottom")
+    return cells, (6, 2, 2)
+
+
+def notice():
+    """A notice board: two oak posts, a spruce board between them with three signs pinned to it,
+    and a pent roof of stairs and slab, so the notices keep the rain off."""
+    cells = {}
+    for x in (0, 4):
+        for y in range(3):
+            put(cells, x, y, 0, "oak_fence")
+    for y in range(3):
+        for x in range(1, 4):
+            put(cells, x, y, 0, "oak_planks" if y == 0 else "spruce_planks")
+    # A wall sign hangs on the block behind it, so each one stands a course in front of the
+    # board, which is what the board is for: the notices face the lane, over the board's face.
+    for x, y in ((1, 1), (2, 2), (3, 1)):
+        put(cells, x, y, 1, "oak_wall_sign", facing="south")
+    for x in range(5):
+        put(cells, x, 3, 0, "spruce_stairs", facing="south", half="bottom")
+        put(cells, x, 3, 1, "spruce_slab", type="bottom")
+    return cells, (5, 4, 2)
+
+
 def oak_tree():
     cells = {}
     for y in range(5):
@@ -350,6 +405,9 @@ BUILDS = {
     "lamp": lamp,
     "bench": bench,
     "signpost": signpost,
+    "trough": trough,
+    "woodpile": woodpile,
+    "notice": notice,
     "oak_tree": oak_tree,
     "pine_tree": pine_tree,
 }
