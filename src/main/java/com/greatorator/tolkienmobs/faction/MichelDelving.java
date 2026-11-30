@@ -113,6 +113,16 @@ public final class MichelDelving {
     /** The note beside the cut: what plan, at what pin, in what version, so a world knows the town is done. */
     private static final String MARKER = "_stands.txt";
     /**
+     * The pass's own place, written beside the cut every tick and forgotten when the town is done.
+     * <p>
+     * A raise is not one tick's work - four hundred pieces and a hundred and twenty thousand columns - and this used
+     * to be kept only in {@link #standing}, so closing the world midway lost it: the next start laid the town from
+     * its first piece again and the ground stages behind it. The record is the counters themselves, so what a resumed
+     * pass does is what the pass would have done had it never stopped, and it is only read when it names this pin, this
+     * plan and this pass - a raise over different ground is a different town.
+     */
+    private static final String RESUME = "_raise.txt";
+    /**
      * The version of this pass, as a number a hand bumps when it changes.
      * <p>
      * The note's fingerprint answers for the plan; this answers for the code that lays the pieces and settles the
@@ -126,7 +136,9 @@ public final class MichelDelving {
      * has to be laid again to have its timber back, which is the one thing four's note, standing as it does, will not
      * let a raise do. Six slopes the mayor's hill: five cut its rim inside the box, which is a chamfer on a prism and
      * still reads as a box, so six builds the hill's fall away outside the box on its three open sides instead, and
-     * leaves the box's own wall buried under it. A note
+     * leaves the box's own wall buried under it (and it is the first pass that can reach that stage at all: the drape used
+     * to answer four when it finished instead of five, so the earthworks were never entered and no town could be noted
+     * at six). A note
      * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
      * plan's, and laying one twice is the same piece - and then settles its ground.
      */
@@ -139,6 +151,8 @@ public final class MichelDelving {
     /** The town being raised, or null when there is nothing in hand. */
     @Nullable
     private static Standing standing;
+    /** Whether the pass has already said it cannot write its place, so a failed write is said once. */
+    private static boolean warnedResume;
 
     private MichelDelving() {
     }
@@ -156,6 +170,46 @@ public final class MichelDelving {
 
     /** One block of a template, at its own cell. */
     private record Cell(String name, int x, int y, int z) {
+    }
+
+    /**
+     * How far a pass in hand has got, as the file beside the cut writes it.
+     * <p>
+     * Every stage of the pass is a count of work already done - a piece laid, a column cleared, a band of the ring
+     * draped, a hill column built - so the record is those counts and nothing has to be worked out from the ground.
+     * Resuming at the numbers a world stopped at therefore does the blocks the pass would have done had it never
+     * stopped, and laying a piece or settling a column twice is the same piece and the same column.
+     */
+    private record Progress(int stage, int piece, int column, int treeColumn, int trees, int grid,
+                            int hillColumn, int hillColumns, boolean worked, int cleared, int draped,
+                            int basin, int hill, int ticks) {
+        /** A pass that has done nothing yet, begun at a stage. */
+        static Progress at(int stage) {
+            return new Progress(stage, 0, 0, 0, 0, 0, 0, 0, false, 0, 0, 0, 0, 0);
+        }
+
+        /** The counters as one line, in the order this constructor takes them. */
+        String text() {
+            return stage + " " + piece + " " + column + " " + treeColumn + " " + trees + " " + grid + " "
+                    + hillColumn + " " + hillColumns + " " + (worked ? 1 : 0) + " " + cleared + " "
+                    + draped + " " + basin + " " + hill + " " + ticks;
+        }
+
+        /** The counters back out of a line, or null when the line is not one of these. */
+        @Nullable
+        static Progress of(String[] fields) {
+            if (fields.length < 14) return null;
+            try {
+                return new Progress(Integer.parseInt(fields[0]), Integer.parseInt(fields[1]),
+                        Integer.parseInt(fields[2]), Integer.parseInt(fields[3]), Integer.parseInt(fields[4]),
+                        Integer.parseInt(fields[5]), Integer.parseInt(fields[6]), Integer.parseInt(fields[7]),
+                        Integer.parseInt(fields[8]) != 0, Integer.parseInt(fields[9]),
+                        Integer.parseInt(fields[10]), Integer.parseInt(fields[11]),
+                        Integer.parseInt(fields[12]), Integer.parseInt(fields[13]));
+            } catch (NumberFormatException unreadable) {
+                return null;
+            }
+        }
     }
 
     /**
@@ -536,21 +590,30 @@ public final class MichelDelving {
         }
         ServerLevel level = source.getLevel();
         BlockPos pin = Pins.at(level, NAME);
-        if (pin == null || !(complete(level, pin, read) || older(level, pin, read))) {
+        boolean standingAlready = pin != null && complete(level, pin, read);
+        boolean olderPass = pin != null && older(level, pin, read);
+        // A town whose pieces are down but whose note names an older plan is the shape an interrupted raise leaves:
+        // the note is only written when a pass finishes, so it cannot say what is on the ground, and the ground cannot
+        // either - the town's own floors are ground by then. The pieces are read instead, which is what makes a
+        // raise that was cut off finishable by draping rather than by laying four hundred pieces over themselves.
+        boolean onTheGround = pin != null && !standingAlready && !olderPass && piecesDown(level, pin, read);
+        if (pin == null || !(standingAlready || olderPass || onTheGround)) {
             source.sendFailure(Component.literal("Michel Delving is not standing here: /micheldelving raise first."));
             return 0;
         }
-        boolean stale = older(level, pin, read);
         Standing dressed = begin(source.getServer(), true);
         if (dressed == null) {
             source.sendFailure(Component.literal("The plan could not be read, so there is nothing to drape."));
             return 0;
         }
-        source.sendSuccess(() -> Component.literal(stale
-                ? "Settling Michel Delving's ground: the country out of its hollows, the ring, the mill's basin and"
-                + " the mayor's hill, no block of the town laid."
-                : "Dressing Michel Delving again: the ring, the mill's basin and the mayor's hill, no block of the town"
-                + " laid."), true);
+        source.sendSuccess(() -> Component.literal(olderPass
+                ? "Settling Michel Delving's ground, laid by an older pass: the country out of its hollows, the ring, the"
+                + " mill's basin and the mayor's hill, no block of the town laid."
+                : onTheGround
+                        ? "Settling Michel Delving's ground on the pieces that are down, the note naming an older plan:"
+                        + " the ring, the mill's basin and the mayor's hill, no block of the town laid."
+                        : "Dressing Michel Delving again: the ring, the mill's basin and the mayor's hill, no block of the"
+                        + " town laid."), true);
         return 1;
     }
 
@@ -600,9 +663,23 @@ public final class MichelDelving {
         // four found that every piece a quarter turn off the plan's own frame was clipped to the column on its corner -
         // so the only pass that can call a town standing is one that laid it. Laying a piece twice is the same piece.
         int from = groundOnly ? 4 : 0;
-        standing = new Standing(read, pin, from);
-        LOGGER.info("Michel Delving: {} pieces on the surveyed ground are to be {} at {}", read.pieces().size(),
-                groundOnly ? "settled" : "laid, cleared and dressed", pin.toShortString());
+        Progress saved = progressAt(level, pin, read);
+        if (saved != null && groundOnly && saved.stage() < 4) {
+            // A drape settles ground and lays nothing, so a raise's record below the ring is not a drape's to keep.
+            saved = Progress.at(from);
+        }
+        standing = new Standing(read, pin, saved == null ? Progress.at(from) : saved);
+        standing.resumed = saved != null;
+        write(level, standing);
+        if (standing.resumed) {
+            LOGGER.info("Michel Delving: picking the pass up at stage {} - {} pieces, {} columns cleared, {} trees"
+                            + " taken, {} blocks draped, {} hill columns of {}, in {} ticks so far",
+                    standing.stage, read.pieces().size(), standing.column, standing.trees, standing.draped,
+                    standing.hillColumn, standing.hillColumns, standing.ticks);
+        } else {
+            LOGGER.info("Michel Delving: {} pieces on the surveyed ground are to be {} at {}", read.pieces().size(),
+                    groundOnly ? "settled" : "laid, cleared and dressed", pin.toShortString());
+        }
         return standing;
     }
 
@@ -620,9 +697,17 @@ public final class MichelDelving {
                 if (elapsedMs(started) >= BUDGET_MS) break;
             }
             work.ticks++;
-            if (!done) return;
+            // The place goes down every tick, so the worst a reload can cost is the tick in hand - the same rule the
+            // road pass keeps: its stage, the alignment it found and how far it has laid, at every turn of the work.
+            if (!done) {
+                write(level, work);
+                return;
+            }
             standing = null;
+            // The note first: it is what says the town stands, and the place is only forgotten once that is written -
+            // a world whose note could not be written keeps the pass's place, so the next raise has somewhere to resume.
             note(level, work.pin, work.plan);
+            forget(level);
             LOGGER.info("Michel Delving: the town stands at {} - {} pieces laid, {} columns cleared, {} blocks of"
                             + " the country's trees taken out, {} blocks of ground moved in the ring, {} in the mill's"
                             + " basin and {} on the mayor's hill, in {} ticks ({} s)",
@@ -630,7 +715,10 @@ public final class MichelDelving {
                     work.draped, work.basin, work.hill, work.ticks,
                     String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D));
         } catch (IOException unreadable) {
-            LOGGER.warn("Michel Delving: the town could not be raised: {}", unreadable.getMessage());
+            // The place is left where it stands, so the next raise picks the town up at this stage rather than at its
+            // first piece: the fault may be one template that a restart can read again.
+            LOGGER.warn("Michel Delving: the town could not be raised: {} - its place is kept, so the next raise picks"
+                    + " it up", unreadable.getMessage());
             standing = null;
         }
     }
@@ -686,6 +774,66 @@ public final class MichelDelving {
         return moved;
     }
 
+    /**
+     * Whether the plan's own pieces are standing in the world, read off a sample of their cells.
+     * <p>
+     * A note is only written when a pass finishes, so it cannot answer what an interrupted raise left behind; and the
+     * ground cannot either, because a town's own floors are ground by then. So a few dozen pieces are read at the
+     * blocks the plan puts them: a cell of each, turned the way the plan turns the piece, and nine in ten of them
+     * present is a town that is down rather than its first row. A piece whose file cannot be read counts as absent,
+     * which refuses the drape rather than dressing ground nothing stands on.
+     */
+    private static boolean piecesDown(ServerLevel level, BlockPos pin, Plan read) {
+        int every = Math.max(1, read.pieces().size() / 24);
+        int checked = 0;
+        int found = 0;
+        try {
+            for (int i = 0; i < read.pieces().size() && checked < 96; i += every) {
+                Piece piece = read.pieces().get(i);
+                CompoundTag file = raw(level, piece.name());
+                Vec3i size = size(file);
+                List<Cell> cells = cells(file);
+                if (cells.isEmpty()) continue;
+                int stride = Math.max(1, cells.size() / 4);
+                for (int c = 0; c < cells.size() && checked < 96; c += stride) {
+                    Cell cell = cells.get(c);
+                    int rx = cell.x();
+                    int rz = cell.z();
+                    switch (piece.turn()) {
+                        case CLOCKWISE_90 -> {
+                            rx = size.getZ() - 1 - cell.z();
+                            rz = cell.x();
+                        }
+                        case CLOCKWISE_180 -> {
+                            rx = size.getX() - 1 - cell.x();
+                            rz = size.getZ() - 1 - cell.z();
+                        }
+                        case COUNTERCLOCKWISE_90 -> {
+                            rx = cell.z();
+                            rz = size.getX() - 1 - cell.x();
+                        }
+                        default -> {
+                        }
+                    }
+                    int x = pin.getX() + piece.dx() + rx;
+                    int y = pin.getY() + piece.dy() + cell.y();
+                    int z = pin.getZ() + piece.dz() + rz;
+                    if (y < level.getMinY() || y >= level.getMaxY()) continue;
+                    level.getChunk(x >> 4, z >> 4);
+                    checked++;
+                    BlockState state = level.getBlockState(new BlockPos(x, y, z));
+                    if (net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                            .getKey(state.getBlock()).toString().equals(cell.name())) {
+                        found++;
+                    }
+                }
+            }
+        } catch (IOException unreadable) {
+            return false;
+        }
+        return checked >= 8 && found * 10 >= checked * 9;
+    }
+
     /** The town being raised: its plan, its pin, the site's box and shape, and how far through the pass it is. */
     private static final class Standing {
         private final Plan plan;
@@ -707,6 +855,8 @@ public final class MichelDelving {
         private int ticks;
         /** 0 ground, 1 laying, 2 clearing, 3 the trees, 4 draping, 5 the earthworks; a drape starts at 4. */
         private int stage;
+        /** Whether this pass was read back out of the world's own file rather than begun here. */
+        private boolean resumed;
         private int piece;
         private int column;
         private int treeColumn;
@@ -719,6 +869,11 @@ public final class MichelDelving {
         private int hillColumns;
 
         private Standing(Plan plan, BlockPos pin, int from) {
+            this(plan, pin, Progress.at(from));
+        }
+
+        /** The pass at the place a world wrote down, which is where a reload finds it. */
+        private Standing(Plan plan, BlockPos pin, Progress from) {
             this.plan = plan;
             this.pin = pin;
             this.lowX = pin.getX() + plan.siteX();
@@ -728,7 +883,27 @@ public final class MichelDelving {
             this.lowDy = plan.pieces().stream().mapToInt(Piece::dy).min().orElse(0);
             this.lowY = pin.getY() + this.lowDy;
             this.planted = new BlockPos(this.lowX, this.lowY, this.lowZ);
-            this.stage = from;
+            this.stage = from.stage();
+            this.piece = from.piece();
+            this.column = from.column();
+            this.treeColumn = from.treeColumn();
+            this.trees = from.trees();
+            this.grid = from.grid();
+            this.hillColumn = from.hillColumn();
+            this.hillColumns = from.hillColumns();
+            this.worked = from.worked();
+            this.cleared = from.cleared();
+            this.draped = from.draped();
+            this.basin = from.basin();
+            this.hill = from.hill();
+            this.ticks = from.ticks();
+        }
+
+        /** Where this pass has got to, as the world's own file keeps it. */
+        private Progress progress() {
+            return new Progress(this.stage, this.piece, this.column, this.treeColumn, this.trees, this.grid,
+                    this.hillColumn, this.hillColumns, this.worked, this.cleared, this.draped, this.basin,
+                    this.hill, this.ticks);
         }
 
         /** One unit of the pass; true when the town and its ground are done. */
@@ -851,7 +1026,10 @@ public final class MichelDelving {
             }
             this.grid = upto;
             if (this.grid < total) return false;
-            this.stage = 4;
+            // Five is the earthworks. This said four, so a pass that had finished its drape sat on that stage for
+            // ever: the counter could not grow past its total, the step never answered done, the note was never
+            // written and the mayor's hill was never built - which is the box the owner walked into all along.
+            this.stage = 5;
             return false;
         }
 
@@ -1012,6 +1190,62 @@ public final class MichelDelving {
     /** Where this world's note about the town lives: beside its cuts, in the save's own folder. */
     private static Path marker(ServerLevel level) {
         return CutCommands.folder(level).resolve(NAME).resolve(MARKER);
+    }
+
+    /** Where the pass's own place lives: beside the note, and read before the note is believed. */
+    private static Path resumePath(ServerLevel level) {
+        return marker(level).resolveSibling(RESUME);
+    }
+
+    /**
+     * What this world's last raise had done, or null when the record is not this town's.
+     * <p>
+     * The header is read before the counters: a record of a raise at another pin, of another plan or by another pass
+     * is not a place this pass can stand in, and the drawing's own note is the only thing that can say a town is done.
+     * A record that names this town is the place to resume at, whatever stage it stopped on.
+     */
+    @Nullable
+    private static Progress progressAt(ServerLevel level, BlockPos pin, Plan read) {
+        Path file = resumePath(level);
+        if (!Files.isRegularFile(file)) return null;
+        try {
+            String[] fields = Files.readString(file).trim().split("\\s+");
+            if (fields.length < 20) return null;
+            if (!fields[0].equals(level.dimension().identifier().toString())) return null;
+            if (Integer.parseInt(fields[1]) != pin.getX() || Integer.parseInt(fields[2]) != pin.getY()
+                    || Integer.parseInt(fields[3]) != pin.getZ()) return null;
+            if (!fields[4].equals(read.fingerprint())) return null;
+            if (Integer.parseInt(fields[5]) != PLAN_VERSION) return null;
+            return Progress.of(Arrays.copyOfRange(fields, 6, fields.length));
+        } catch (IOException | NumberFormatException unreadable) {
+            return null;
+        }
+    }
+
+    /** Writes the pass's place beside the cut, so a world closed mid-raise picks it up where it stood. */
+    private static void write(ServerLevel level, Standing work) {
+        try {
+            Path file = resumePath(level);
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, level.dimension().identifier() + " " + work.pin.getX() + " " + work.pin.getY()
+                    + " " + work.pin.getZ() + " " + work.plan.fingerprint() + " " + PLAN_VERSION + " "
+                    + work.progress().text());
+        } catch (IOException unwritable) {
+            if (!warnedResume) {
+                warnedResume = true;
+                LOGGER.warn("Michel Delving: the pass's place could not be written ({}), so a reload starts the town"
+                        + " again", unwritable.getMessage());
+            }
+        }
+    }
+
+    /** Forgets the pass's place once the town stands: the note is the whole record after that. */
+    private static void forget(ServerLevel level) {
+        try {
+            Files.deleteIfExists(resumePath(level));
+        } catch (IOException ignored) {
+            // The town stands and its note is written; a record left behind is overwritten by the next raise.
+        }
     }
 
     /** Writes the note that says the town and its ground are done, so the next hand knows it stands. */
