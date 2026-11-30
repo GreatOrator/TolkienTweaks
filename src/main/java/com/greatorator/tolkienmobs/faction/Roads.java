@@ -131,8 +131,30 @@ public final class Roads {
                     at(2029, -3375), null),
 
             /* Hobbiton -> Michael Delving */
-            new Named("tolkienmobs:roads/planned_864_-2509_2029_-3375", Kind.WILD, false, at(864, -2509),
-                    at(2029, -3375), null)
+            new Named("tolkienmobs:roads/planned_152_-2740_1408_-2787", Kind.WILD, false, at(152, -2740),
+                    at(1408, -2787), null),
+
+            /* Michael Delving -> Greenway */
+            new Named("tolkienmobs:roads/planned_-40_-2580_1321_-1795", Kind.WILD, false, at(-40, -2580),
+                    at(1321, -1795), null),
+            new Named("tolkienmobs:roads/planned_1321_-1795_1321_-1732", Kind.WILD, false, at(1321, -1795),
+                    at(1321, -1732), null),
+            new Named("tolkienmobs:roads/planned_1321_-1732_1700_-1565", Kind.WILD, false, at(1321, -1732),
+                    at(1700, -1565), null),
+            new Named("tolkienmobs:roads/planned_1700_-1565_3435_-827", Kind.WILD, false, at(1700, -1565),
+                    at(3435, -827), null),
+            new Named("tolkienmobs:roads/planned_3435_-827_3407_-671", Kind.WILD, false, at(3435, -827),
+                    at(3407, -671), null),
+
+            /* Greenway */
+            new Named("tolkienmobs:roads/planned_1700_-1565_2376_-2930", Kind.WILD, false, at(1700, -1565),
+                    at(2376, -2930), null),
+
+            /* Great East Road */
+            new Named("tolkienmobs:roads/planned_2378_-2931_3241_-2807", Kind.WILD, false, at(2378, -2931),
+                    at(3241, -2807), null),
+            new Named("tolkienmobs:roads/planned_3241_-2807_4955_-2803", Kind.WILD, false, at(3241, -2807),
+                    at(4955, -2803), null)
             );
     /**
      * Every road the world knows about, which is nothing until one is named.
