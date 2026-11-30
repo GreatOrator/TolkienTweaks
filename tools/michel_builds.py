@@ -325,32 +325,42 @@ def trough():
 
 
 def woodpile():
-    """Firewood: two courses of logs with their cut ends to the street, the top course a log
-    short so the stack steps down at one end, and the block it is split on beside it."""
+    """Firewood on a cobbled shelf: two courses of logs with their cut ends to the street, the top
+    course a log short so the stack steps down at one end, and the block it is split on beside it.
+
+    The shelf is the piece's own paving: the plan sets a piece's bottom course into the ground's
+    top one, so a woodpile laid on stone stands on stone rather than sinking into the verge.
+    """
     cells = {}
+    fill(cells, 0, 0, 0, 5, 0, 1, "cobblestone")
     # A column of one wood at a time, the way a woodpile is stacked out of what was cut that day:
     # oak, then spruce, then the stripped lengths, then dark oak.
     stacks = ("oak_log", "spruce_log", "stripped_oak_log", "dark_oak_log", "oak_log",
               "spruce_log")
-    for y in range(2):
-        for x in range(5 if y == 0 else 4):
+    for y in (1, 2):
+        for x in range(5 if y == 1 else 4):
             for z in range(2):
-                put(cells, x, y, z, stacks[(x + y + (1 if z else 0)) % len(stacks)], axis="z")
-    put(cells, 5, 0, 0, "oak_log", axis="y")
-    put(cells, 5, 1, 0, "oak_slab", type="bottom")
-    return cells, (6, 2, 2)
+                put(cells, x, y, z, stacks[(x + y - 1 + (1 if z else 0)) % len(stacks)], axis="z")
+    put(cells, 5, 1, 0, "oak_log", axis="y")
+    put(cells, 5, 2, 0, "oak_slab", type="bottom")
+    return cells, (6, 3, 2)
 
 
 def notice():
-    """A notice board: two oak posts, a spruce board between them with three signs pinned to it,
-    and a pent roof of stairs and slab, so the notices keep the rain off."""
+    """A notice board on a stone foot: two oak posts, a spruce board between them with three signs
+    pinned to it, and a pent roof of stairs and slab, so the notices keep the rain off.
+
+    The foot is the piece's own paving - a course of stone brick under the posts and the board -
+    so the board stands on stone where the plan sets its bottom course into the ground's top one.
+    """
     cells = {}
+    fill(cells, 0, 0, 0, 4, 0, 1, "stone_bricks")
     for x in (0, 4):
-        for y in range(3):
+        for y in (1, 2):
             put(cells, x, y, 0, "oak_fence")
-    for y in range(3):
+    for y in (1, 2):
         for x in range(1, 4):
-            put(cells, x, y, 0, "oak_planks" if y == 0 else "spruce_planks")
+            put(cells, x, y, 0, "spruce_planks")
     # A wall sign hangs on the block behind it, so each one stands a course in front of the
     # board, which is what the board is for: the notices face the lane, over the board's face.
     for x, y in ((1, 1), (2, 2), (3, 1)):

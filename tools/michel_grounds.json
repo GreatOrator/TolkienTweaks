@@ -5180,6 +5180,126 @@
    ],
    "doors": []
   },
+  "trough@55,-66": {
+   "piece": "trough",
+   "kind": "furniture",
+   "corner": [
+    55,
+    -66
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    55,
+    -66,
+    3,
+    5
+   ],
+   "size": [
+    5,
+    2,
+    3
+   ],
+   "box_ground": {
+    "n": 15,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "woodpile@22,-120": {
+   "piece": "woodpile",
+   "kind": "furniture",
+   "corner": [
+    22,
+    -120
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "box": [
+    22,
+    -120,
+    2,
+    6
+   ],
+   "size": [
+    6,
+    3,
+    2
+   ],
+   "box_ground": {
+    "n": 12,
+    "low": 104,
+    "high": 104,
+    "middle": 104,
+    "mean": 104.0
+   },
+   "frontage": null,
+   "ground": 104,
+   "y": 104,
+   "push": 1,
+   "corners": [
+    104,
+    104,
+    104,
+    104
+   ],
+   "doors": []
+  },
+  "notice@13,18": {
+   "piece": "notice",
+   "kind": "furniture",
+   "corner": [
+    13,
+    18
+   ],
+   "rot": 180,
+   "floor": 0,
+   "front": null,
+   "box": [
+    13,
+    18,
+    5,
+    2
+   ],
+   "size": [
+    5,
+    4,
+    2
+   ],
+   "box_ground": {
+    "n": 10,
+    "low": 103,
+    "high": 103,
+    "middle": 103,
+    "mean": 103.0
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    103,
+    103,
+    103
+   ],
+   "doors": []
+  },
   "lamp@-180,-3": {
    "piece": "lamp",
    "kind": "furniture",

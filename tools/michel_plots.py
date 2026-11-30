@@ -639,6 +639,14 @@ STREET = [
          why="beetroot in the field east of the granary"),
     dict(piece="crop_wheat", corner=(44, 62), rot=0, floor=0, kind="furniture",
          why="wheat south of the granary, on the south lane's field"),
+    # the three the town built itself, each on its own paving: the trough's basin on its cobbled
+    # base, the woodpile on a cobbled shelf, the notice board on a course of stone brick
+    dict(piece="trough", corner=(55, -66), rot=90, floor=0, kind="furniture",
+         why="the trough at the byre's east end, on the north lane's verge"),
+    dict(piece="woodpile", corner=(22, -120), rot=90, floor=0, kind="furniture",
+         why="the woodpile against the forge's west wall"),
+    dict(piece="notice", corner=(13, 18), rot=180, floor=0, kind="furniture",
+         why="the notice board at the market square's south-east corner, its face to the square"),
 ]
 
 
@@ -1233,12 +1241,12 @@ def main(argv):
                        ("chandler", "the chandler's: the one of the eight with no door block"),
                        ("bakehouse", "a bakehouse whose two long sides stand on its own close"),
                        ("forge", "the forge, its door on the works lane"),
-                       ("trough", "a stone watering trough: a cobbled basin, a walled rim and "
-                                  "water in it - built, not yet placed"),
-                       ("woodpile", "firewood, two courses of logs with the block it is split "
-                                      "on - built, not yet placed"),
-                       ("notice", "a notice board: two posts, a planked board with signs "
-                                  "pinned to it and a pent roof - built, not yet placed"),
+                       ("trough", "a stone watering trough on its own cobbled base: a walled "
+                                  "rim with water between"),
+                       ("woodpile", "firewood on a cobbled shelf: two courses of logs with "
+                                    "the block it is split on beside them"),
+                       ("notice", "a notice board on a stone foot: two posts, a planked "
+                                  "board with signs pinned to it and a pent roof"),
                        ("planter_rose", "a flower box of roses behind spruce trapdoors"),
                        ("planter_peony", "a flower box of peonies and pink petals"),
                        ("planter_tulip", "a square bed of white tulips"),

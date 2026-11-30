@@ -151,7 +151,7 @@ The 20 water cells standing above the pond - template courses 1 to 10, at local 
 
 ## What the checks found
 
-- **Every plot is on the survey's ground**: 314 solid instances and 118 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
+- **Every plot is on the survey's ground**: 317 solid instances and 118 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
 - **The site is all dry land**: no river, shore or sea column anywhere in the bound, and the drawn waterline is 25 - the mill's pond is dug, not drawn.
 - **Every plot's ground lies inside its own box's range**, give or take two, so no plot is set on a height its footprint does not reach.
 

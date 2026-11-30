@@ -91,7 +91,7 @@ Lanes are 3 to 5 wide and paved in the market square's own floor - the square's 
 
 ## The town's other buildings, and its street
 
-The twenty templates the site was drawn round are the town's landmarks and its 2013 shells; a town is also the small buildings it runs on and the things that stand in its street. **162 more pieces stand in this plan**: 44 houses, workshops and burrows, 84 lamps, benches and signposts, and 34 trees. The **east High is the Men's quarter** - the smithy, the bakery and the inn nearest the market, a house either side of the road and the rest of the row in the same three shapes so no two neighbours are the same size - while the **Cross's two verges and the new low lane** carry the hobbit holes, and the trees keep to the greens between them. Every lamp stands on the grass verge one block outside its lane and never on the paving; every tree's whole box is inside the ring and off every lane, so no crown hangs in a lane or a doorway. A tree and a lamp are templates like any other, so the plan lays them and the checks read them: the same survey sets their y, the same flood says they are inside the hedge, and the same overlap test says no two stand in one place.
+The twenty templates the site was drawn round are the town's landmarks and its 2013 shells; a town is also the small buildings it runs on and the things that stand in its street. **165 more pieces stand in this plan**: 44 houses, workshops and burrows, 87 lamps, benches and signposts, and 34 trees. The **east High is the Men's quarter** - the smithy, the bakery and the inn nearest the market, a house either side of the road and the rest of the row in the same three shapes so no two neighbours are the same size - while the **Cross's two verges and the new low lane** carry the hobbit holes, and the trees keep to the greens between them. Every lamp stands on the grass verge one block outside its lane and never on the paving; every tree's whole box is inside the ring and off every lane, so no crown hangs in a lane or a doorway. A tree and a lamp are templates like any other, so the plan lays them and the checks read them: the same survey sets their y, the same flood says they are inside the hedge, and the same overlap test says no two stand in one place.
 
 **Eight of the buildings are workshops the town was given as stand-ins** rather than drawn to its rows of nine and eleven: the **byre** (50 by 41), the **dairy** (36 by 30), the **weaver**, the **tearoom**, the **cooper**, the **chandler**, the **bakehouse** and the **forge**. They are not this tool's palette at its own scale, so they are placed by their doors and their size: the byre and the weaver keep the north lane's row, the **works lane** is cut off the Cross behind it for the cooper, the forge and the chandler, and the three whose doors open more than one way - the dairy on all four sides, the tearoom on all four, the bakehouse on its two long ones - stand in closes of their own, four blocks of yard round each, because a door in the middle of a field is the one thing this table will not allow.
 
@@ -119,9 +119,9 @@ The twenty templates the site was drawn round are the town's landmarks and its 2
 | chandler | 1 | the chandler's: the one of the eight with no door block |
 | bakehouse | 1 | a bakehouse whose two long sides stand on its own close |
 | forge | 1 | the forge, its door on the works lane |
-| trough | 0 | a stone watering trough: a cobbled basin, a walled rim and water in it - built, not yet placed |
-| woodpile | 0 | firewood, two courses of logs with the block it is split on - built, not yet placed |
-| notice | 0 | a notice board: two posts, a planked board with signs pinned to it and a pent roof - built, not yet placed |
+| trough | 1 | a stone watering trough on its own cobbled base: a walled rim with water between |
+| woodpile | 1 | firewood on a cobbled shelf: two courses of logs with the block it is split on beside them |
+| notice | 1 | a notice board on a stone foot: two posts, a planked board with signs pinned to it and a pent roof |
 | planter_rose | 1 | a flower box of roses behind spruce trapdoors |
 | planter_peony | 1 | a flower box of peonies and pink petals |
 | planter_tulip | 1 | a square bed of white tulips |
@@ -157,14 +157,14 @@ Every tile of a run is placed from the one before it: 16 blocks further along th
 
 ## What the checks found
 
-- **No two solid plots overlap.** 314 boxes - 56 houses, 4 gates, 254 hedge tiles and piers - and no pair meets.
+- **No two solid plots overlap.** 317 boxes - 56 houses, 4 gates, 257 hedge tiles and piers - and no pair meets.
 - **The ring closes and every plot is inside it**: a flood from the bound's edge round the hedge and the gates reaches no column of any house and not the middle of the site, and every gate's passage opens on a paved lane rather than beside one.
 - **Every lane is 3 to 5 wide**, and each road tile is the width of the lane it fills.
 - **The Town Hole is 55 by 60** and its west face is on the burrow lane for all sixty blocks.
 - **Every declared front stands on paving**, every block of it, and no house stands on a lane or a yard.
 - **The street and the greens are part of the plan**: every lamp stands on the verge outside its lane and not on the paving, every tree's box is inside the ring and off every lane and building, and no house, lamp or tree stands on the Town Hole's new slope.
 - **97 doors were walked**: 53 open onto a lane or a yard, 39 are inside their own piece - a room door, or a courtyard door that a wall stops before the box's edge - and 5 are set in a wall, with no open cell on any side at their own course.
-- **Every y comes from the survey, not from the pin**: 314 boxes and 118 road tiles read, the ground 95 to 108, and the houses and gates stand -7 to +2 of the pin's 103. The plots the ground pushed are in `docs/michel-delving-ground.md`.
+- **Every y comes from the survey, not from the pin**: 317 boxes and 118 road tiles read, the ground 95 to 108, and the houses and gates stand -7 to +2 of the pin's 103. The plots the ground pushed are in `docs/michel-delving-ground.md`.
 
 **Three pieces with doors open to the site through an opening rather than a door, and the table says so rather than pretending otherwise:** byre, mill, town_hole, trading_hall. Their fronts stand on paving for every block, so the way in is there to be walked; a door where there is only an opening is a piece's job. The Town Hole's way in is the cut the plot exists to make - west, through its own band, to the burrow lane.
 
