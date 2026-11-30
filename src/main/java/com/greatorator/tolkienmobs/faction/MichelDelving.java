@@ -770,6 +770,13 @@ public final class MichelDelving {
                 level.setBlock(at, Blocks.AIR.defaultBlockState(), 2);
                 moved++;
             }
+            // A cut through the country's own soil comes out as turf, the same as a fill: a shoulder twenty blocks down
+            // with the dirt it was cut through showing is a quarry rather than a hill's foot.
+            BlockState kept = level.getBlockState(at.set(x, line, z));
+            if (kept.is(Blocks.DIRT) || kept.is(Blocks.GRASS_BLOCK) || kept.is(Blocks.PODZOL)
+                    || kept.is(Blocks.MYCELIUM)) {
+                level.setBlock(at, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+            }
         } else if (ground < line) {
             for (int y = ground + 1; y < line; y++) {
                 level.setBlock(at.set(x, y, z), Blocks.DIRT.defaultBlockState(), 2);
@@ -1141,6 +1148,13 @@ public final class MichelDelving {
      * between, and inside a circle so the hill rounds at the corners instead of stepping. The ground is raised to the
      * line and the block at the line is turf, which is what turns the prism's wall into a crown and buries it. The
      * west is skipped: that face is the burrow lane's cut, and the door is in it.
+     * <p>
+     * The crown is the town's own ground, read from {@link CutCommands.Shape#foot()} - the highest cell of a column with
+     * its trees left out - not from {@link CutCommands.Shape#top()}, which in a burrow's columns is whatever oak grew
+     * there: the cut keeps a median of fourteen blocks of tree over its earth, and up to thirty-seven, so the band around
+     * the box rose to the crowns and read as a row of towers of its own fill. The line is settled both ways, since a
+     * ground already grown to those crowns has to come back down to the hill's, and it never goes under the country it
+     * eases to: where the hole's own back dips below the land, a line under the land would dig a trench along the foot.
      *
      * @return how many blocks were moved
      */
@@ -1177,15 +1191,39 @@ public final class MichelDelving {
             int sx = holeX - lowX + Math.min(wide - 1, Math.max(0, dx));
             int sz = holeZ - lowZ + Math.min(deep - 1, Math.max(0, dz));
             if (sx < 0 || sx >= read.wide() || sz < 0 || sz >= read.deep()) continue;
-            int top = shape.top()[sz * read.wide() + sx];
+            int top = shape.foot()[sz * read.wide() + sx];
             if (top == NONE) continue;
             int crown = lowY + top;
             int ground = footing(level, x, z);
-            if (ground == NONE || ground >= crown) continue;
-            int line = ground + (int) Math.round((crown - ground) * (1.0D - ease(distance / reach)));
+            if (ground == NONE) continue;
+            int country = countryAt(level, holeX, holeZ, dx, dz, wide, deep, reach, ground);
+            int crest = Math.max(crown, country);
+            int line = ground + (int) Math.round((crest - ground) * (1.0D - ease(distance / reach)));
+            if (line == ground) continue;
             moved += settle(level, x, z, ground, line);
         }
         return moved;
+    }
+
+    /**
+     * The country a hill column's line eases to: the ground at the band's own outer edge, out along that column's ray.
+     * <p>
+     * The line is read as a floor under the hill's fall, so a column whose own ground stands above it is cut down to it
+     * rather than left as a tower of an older pass's fill. Water and a column with no ground answer with the caller's own
+     * fallback, which leaves the clamp out of that column and the hill's line where it was.
+     */
+    private static int countryAt(ServerLevel level, int holeX, int holeZ, int dx, int dz,
+                                 int wide, int deep, int reach, int fallback) {
+        int nearX = Math.max(0, Math.min(wide - 1, dx));
+        int nearZ = Math.max(0, Math.min(deep - 1, dz));
+        int outX = dx - nearX;
+        int outZ = dz - nearZ;
+        double distance = Math.sqrt((double) outX * outX + (double) outZ * outZ);
+        if (distance <= 0.0D) return fallback;
+        int x = holeX + nearX + (int) Math.round(outX * reach / distance);
+        int z = holeZ + nearZ + (int) Math.round(outZ * reach / distance);
+        int ground = footing(level, x, z);
+        return ground == NONE ? fallback : ground;
     }
 
     private static double elapsedMs(long startNanos) {
