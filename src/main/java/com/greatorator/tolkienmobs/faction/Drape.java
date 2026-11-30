@@ -38,7 +38,7 @@ import java.util.Set;
  * <p>
  * This is that rule in one place, taking a {@link Declaration}: the build's box, its {@link Outline}, how far out it
  * dresses ({@code reach}), how high its floor stands over the box's own low corner ({@code deck}), whether its cut's
- * trees are not its shape ({@code trees}), whether the ring is allowed to fill as well as cut ({@code fill}), and the
+ * trees discounted, whether the ring is allowed to fill as well as cut ({@code fill}), and the
  * version of the rules it was declared under. A build is added to the drape by writing one declaration, not by writing
  * a pass.
  * <p>
@@ -61,7 +61,7 @@ public final class Drape {
      * mountain's rather than a camp's, so its ring is cut to {@link #NARROW} blocks and the {@link Sites#apron} is what
      * carries the height away. A camp is never near this. A hill is the one shape the guard cannot answer - its face
      * is its own height - so a caller that has measured a longer ring asks for it by name
-     * ({@link #dress(ServerLevel, Declaration, int)}) rather than coming through the ordinary pass.
+     * ({@link #shoulder(ServerLevel, Declaration, int)}) rather than coming through the ordinary pass.
      */
     private static final int WIDE = 2048;
 
@@ -168,18 +168,21 @@ public final class Drape {
             if (state < 0 || state >= names.length) continue;
             String name = names[state];
             if (name.endsWith(":air") || name.endsWith("cave_air") || name.endsWith("void_air")) continue;
-            if (trees && tree(name)) continue;
             ListTag pos = block.getList("pos").orElseGet(ListTag::new);
             if (pos.size() < 3) continue;
             int x = pos.getIntOr(0, 0);
             int y = pos.getIntOr(1, 0);
             int z = pos.getIntOr(2, 0);
             if (x < 0 || x >= wide || z < 0 || z >= deep) continue;
+            // Every block the build stands is its own, trees included: `trees` says a crown is not the build's shape for
+            // the ground's sake, not that the build did not lay it. Read the other way, an outline taken with trees left
+            // out would have the inside cut take the build's own trees down to its floor.
+            own.add(offset(x, y, z));
+            if (trees && tree(name)) continue;
             int at = x + z * wide;
             top[at] = Math.max(top[at], y);
             floor[at] = floor[at] == Integer.MIN_VALUE ? y : Math.min(floor[at], y);
             if (name.contains("water")) watered[at] = Math.max(watered[at], y);
-            own.add(offset(x, y, z));
         }
         return new Outline(wide, deep, top, floor, own, watered);
     }
@@ -253,14 +256,14 @@ public final class Drape {
      * itself are two declarations under one group - so a rule change can be asked of a family rather than of each part,
      * and so two builds that share a country share a version. {@code reach} is how far out the ring dresses, in blocks;
      * {@code deck} is how high the build's floor stands over its box's low corner, so the ring joins the floor and not
-     * the ground the box was planted on; {@code trees} says the build's trees are not its shape; {@code fill} says the
-     * ring may build the ground up as well as cut it down; and {@code version} is the rules this build was declared
+     * the ground the box was planted on; {@code fill} says the ring may build the ground up as well as cut it down; and
+     * {@code version} is the rules this build was declared
      * under, which a build that keeps a note records so a changed rule reaches a world that already holds the build.
      * <p>
      * The layout is a record rather than a builder because a declaration is meant to be read at the call site: a camp
      * is one line, and a hold's two halves are two lines that name themselves.
      */
-    public record Declaration(String build, String group, Box box, int reach, int deck, boolean trees, boolean fill,
+    public record Declaration(String build, String group, Box box, int reach, int deck, boolean fill,
                                int version, Outline outline) {
     }
 
@@ -309,7 +312,7 @@ public final class Drape {
         if (size.getX() <= 0 || size.getZ() <= 0) return null;
         Outline outline = outline(level, structure, size, true);
         if (outline == null) return null;
-        return new Declaration(structure, structure, Box.of(corner, size), reach, 0, true, true, RULES, outline);
+        return new Declaration(structure, structure, Box.of(corner, size), reach, 0, true, RULES, outline);
     }
 
     /** Reads a build's file and dresses its ring in one call, on the rules {@link #declare} writes down. */
@@ -349,21 +352,29 @@ public final class Drape {
         int wide = drape.outline().wide();
         int deep = drape.outline().deep();
         int ring = wide * deep > WIDE ? NARROW : drape.reach();
-        return dress(level, drape, ring);
+        return pour(level, drape, ring, true);
     }
 
     /**
-     * The same pass at a ring the caller has measured, walked even where the footprint is wider than {@link #WIDE}.
+     * A build's shoulder, at a ring the caller has measured, with the ground inside its walls left as it stands.
      * <p>
-     * The wide guard is a budget, not a rule about shape: a build the size of a keep has more wall than a ring of
-     * twelve can walk, so it is given four and its {@link Sites#apron} carries the height away. A hill is the one
-     * shape that cannot take that answer, because its face is its own height all along: the ground outside it falls
-     * away from that face, and a ring of four leaves the fall as a wall with a step cut into its foot. Only a ring as
-     * long as the drop is a shoulder. A caller that has measured such a ring says so here and is answered at the number
-     * it asked for; every build that does not comes through {@link #dress(ServerLevel, Declaration)} and keeps the
-     * guard.
+     * Two things separate it from {@link #dress}. The ring is the caller's and is walked even past {@link #WIDE}, which
+     * is the exception for a hill: its face is its own height all along, so a ring of four leaves the country's fall
+     * outside it as a wall with a step cut into its foot, and only a ring as long as the drop is a shoulder. And the
+     * footprint is not cut to the build's floor, because it is not a ruin's ground but the hill's own: in
+     * `Michael Delving - 4` a road runs through the hill's south-east side, and the inside cut would have taken 736 of
+     * its blocks - stone, cobbles, gravel, coarse dirt and path - out of a build that never laid them. A shoulder is
+     * what the ground outside the walls gets; what the ground inside them is, the build already settled.
      */
-    public static Counts dress(ServerLevel level, Declaration drape, int ring) {
+    public static Counts shoulder(ServerLevel level, Declaration drape, int ring) {
+        return pour(level, drape, ring, false);
+    }
+
+    /**
+     * The pass both entries share: {@code cutInside} says whether the columns inside the walls are taken down to the
+     * build's floor, which a ruin wants and a hill must not have.
+     */
+    private static Counts pour(ServerLevel level, Declaration drape, int ring, boolean cutInside) {
         Box box = drape.box();
         Outline outline = drape.outline();
         int wide = outline.wide();
@@ -381,7 +392,7 @@ public final class Drape {
         for (int dx = -ring; dx < wide + ring; dx++) {
             for (int dz = -ring; dz < deep + ring; dz++) {
                 int out = Math.max(0, Math.max(Math.max(-dx, dx - wide + 1), Math.max(-dz, dz - deep + 1)));
-                if (out > ring) continue;
+                if (out > ring || (out == 0 && !cutInside)) continue;
                 int nearX = Math.max(0, Math.min(wide - 1, dx));
                 int nearZ = Math.max(0, Math.min(deep - 1, dz));
                 int roof = top[nearX + nearZ * wide];

@@ -1820,9 +1820,10 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * The drape's own rules as a camp declares them: the version a build that keeps a note would record, so a changed
-     * ring reaches a world that already holds the build. A camp keeps no note yet - its ground is swept afresh each
-     * session - so this is the declaration's own record of which rules it was written under.
+     * The drape's own rules as a camp - or a hilltop's shoulder - declares them: the version a build that keeps a note
+     * would record, so a changed ring reaches a world that already holds the build. Neither keeps a note yet - their
+     * ground is swept afresh each session - so this is the declaration's own record of which rules it was written
+     * under.
      */
     private static final int SWEEP_VERSION = 1;
     /** Which builds this session has already had their ground swept, so a standing one is swept once a visit. */
@@ -1853,7 +1854,7 @@ public final class Sites extends SavedData {
         Drape.Outline outline = Drape.outline(level, structure, size, false);
         if (outline == null) return;
         Drape.dress(level, new Drape.Declaration("camp", structure, Drape.Box.of(corner, size),
-                Drape.CAMP_REACH, 0, false, false, SWEEP_VERSION, outline));
+                Drape.CAMP_REACH, 0, false, SWEEP_VERSION, outline));
     }
 
     /**
@@ -1873,20 +1874,23 @@ public final class Sites extends SavedData {
     /**
      * A hilltop's shoulder: the ground outside its walls built up to its edge and eased back to the country.
      * <p>
-     * This is the same {@link Drape#dress} a camp gets, declared differently: a ring of {@link #HILL_REACH}, the ground
-     * filled as well as cut (a camp only cuts, which is why the north face of the hill was a wall), and the template's
-     * own oaks discounted so a tree on the summit does not carry the shoulder up into its crown. It is asked by name
-     * because a footprint this wide is cut to four blocks by the ordinary pass - the guard that keeps a keep off its own
-     * shoulder - and a hill's shoulder is the one that must be walked the whole way.
+     * This is the same ground a camp gets, declared differently: a ring of {@link #HILL_REACH}, the ground filled as
+     * well as cut (a camp only cuts, which is why the north face of the hill was a wall), and the template's own oaks
+     * discounted so a tree on the summit does not carry the shoulder up into its crown. It goes through
+     * {@link Drape#shoulder} rather than {@link Drape#dress} for two reasons: a footprint this wide is cut to four
+     * blocks by the ordinary pass, and the hill's own footprint is not a ruin's ground to cut. A road runs through the
+     * hill's south-east side in `Michael Delving - 4`, and the inside cut would have taken 736 of its blocks - stone,
+     * cobbles, gravel, coarse dirt and path - out of a build that never laid them.
      * <p>
-     * A world that raised the hill before this rule is dressed the next time the owner walks near it: {@link #dress} sweeps
-     * a standing build once a session, so the wall in `Michael Delving - 4` is smoothed without raising the hill again.
+     * A world that raised the hill before this rule is dressed the next time the owner walks near it: {@link #dress}
+     * sweeps a standing build once a session, so the wall in `Michael Delving - 4` is smoothed without raising the hill
+     * again.
      */
     private static void shoulder(ServerLevel level, BlockPos corner, Vec3i size, String structure) {
         Drape.Outline hill = Drape.outline(level, structure, size, true);
         if (hill == null) return;
-        Drape.dress(level, new Drape.Declaration("weathertop", structure, Drape.Box.of(corner, size),
-                HILL_REACH, 0, true, true, SWEEP_VERSION, hill), HILL_REACH);
+        Drape.shoulder(level, new Drape.Declaration("weathertop", structure, Drape.Box.of(corner, size),
+                HILL_REACH, 0, true, SWEEP_VERSION, hill), HILL_REACH);
     }
 
     /**
