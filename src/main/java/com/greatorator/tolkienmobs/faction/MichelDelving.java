@@ -140,11 +140,14 @@ public final class MichelDelving {
      * to answer four when it finished instead of five, so the earthworks were never entered and no town could be noted
      * at six). Seven carries the pieces' own water: six laid the byre's trough and spout above its garden and every
      * block the pieces had picked up wet from the world they were cut out of, so seven is the first pass that lays them
-     * dry, and a town six laid keeps what six put down until it is laid again. A note
+     * dry, and a town six laid keeps what six put down until it is laid again. Eight levels the two pieces the
+     * cut took off a slope - the byre's garden was a bank ten courses down to its pond and the trading hall's front a
+     * stair down to a lane below its own doors - so both yards lay a pit in the lawn; eight brings their ground up to
+     * the course their doors stand on, the byre's pond lifted with it. A note
      * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
      * plan's, and laying one twice is the same piece - and then settles its ground.
      */
-    private static final int PLAN_VERSION = 7;
+    private static final int PLAN_VERSION = 8;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
