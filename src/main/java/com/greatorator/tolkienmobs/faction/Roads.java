@@ -151,9 +151,9 @@ public final class Roads {
                     at(2376, -2930), null),
 
             /* Great East Road */
-            new Named("tolkienmobs:roads/planned_2378_-2931_3241_-2807", Kind.WILD, false, at(2378, -2931),
+            new Named("tolkienmobs:roads/planned_2378_-2931_3241_-2754", Kind.WILD, false, at(2378, -2931),
                     at(3241, -2807), null),
-            new Named("tolkienmobs:roads/planned_3241_-2807_4955_-2803", Kind.WILD, false, at(3241, -2807),
+            new Named("tolkienmobs:roads/planned_3241_-2754_4955_-2803", Kind.WILD, false, at(3241, -2807),
                     at(4955, -2803), null)
             );
     /**
