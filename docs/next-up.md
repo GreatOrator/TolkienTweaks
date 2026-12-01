@@ -13,13 +13,15 @@ written, and the worlds it names are the ones the town stood in then: `Michael D
 `tolkienmobs:arda -40 104 -2740 435-8705ef8c 11` - the plan's own 435 pieces at pass 11. The pass is **14**, so the
 town that stands predates the `lift` rows (12), the drape (13) and the town's own people (14).
 
-**Queued: one command each, nothing else needed.**
-- `/micheldelving raise` in `World Gen - Michael Delving` - the note's 11 is older than 14, so it lays the 435 pieces
-  over themselves, then clears, sweeps, dresses the ring, builds both falls (the mill four up, the trading hall and
-  the well one down, the chandler turned and one down, the burrow's bank north 10 / east 8 / west 8 / south nought)
-  and stands the town's own people. Run the raise rather than a drape: a drape stands the folk too, but it writes the
-  note at 14 with the pieces still at 11, and the raise then answers that the town already stands - so the mill's
-  lift and the burrow's bank would never be built. A drape is for a town already raised at 14.
+**Queued: nothing - the town raises itself now.**
+- **Walk into `World Gen - Michael Delving` and it comes up.** The note's 11 is older than pass 14, so the town
+  does not count as standing: a start plans the raise, and the first player within 192 blocks of the site sets it
+  going - the 438 pieces laid over themselves, then cleared, swept, the ring dressed, both falls built (the mill
+  four up, the trading hall and the well one down, the chandler turned and one down, the burrow's bank north 10 /
+  east 8 / west 8 / south nought) and the town's own people stood. `/micheldelving raise` is that same pass asked
+  for by hand, if waiting for the walk is not convenient. A drape is for a town already raised at 14: it stands the
+  folk too, but it writes the note at 14 with the pieces still at 11, and the raise then answers that the town
+  already stands - so the mill's lift and the burrow's bank would never be built.
 - `/micheldelving plan` after it - it should say the town stands.
 
 **The owner's look, once it has been raised.**

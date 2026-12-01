@@ -829,3 +829,17 @@ courses against the town's own four, and the three new stalls' awnings. **One th
 `notice.nbt` carries three `oak_wall_sign`s and no block entity on any of them, and nothing in the mod writes sign text,
 so the board reads blank; it is in `docs/next-up.md` as an open item, and `docs/michel-street-pieces.png` still draws
 the pieces' first versions without their paving courses.
+
+**Michel Delving raises itself now, so none of the four towns needs a command to exist.** The class said it was
+command-only on purpose - a town half buried is worse than no town - but that argument died when the pass became
+resumable: `_raise.txt` keeps the built ground's place and the note is only written at the end, so a raise cut off at
+start resumes instead of standing half in the country. The shape is Bucklebury's exactly: `onServerStarted` plans the
+pass and lays nothing, `onServerTick` holds it until 200 ticks have passed and a player is within 192 blocks of the
+site's box - the site is 384 by 320, so the box and not the pin - and then it runs at 5 ms a tick. `/micheldelving
+raise` and `/micheldelving drape` set `found` and start at once, so the commands are unchanged in meaning. **So the
+old instruction to run `/micheldelving raise` by hand is gone:** the owner's `World Gen - Michael Delving` reads pass
+11 against the plan's 14, so it is not standing, and walking near it raises it - through 438 pieces, the clear, the
+tree sweep, the ring, both falls and its own folk. **Verified in the files, not in a world:** `compileJava` 0, and the
+built resources hold the plan and all 59 templates it names with `MichelDelving.class` beside them. **Not seen in a
+world:** no client ran, so the first walk is the owner's, and whether the town comes up in one go at 5 ms a tick is
+what that walk will say.

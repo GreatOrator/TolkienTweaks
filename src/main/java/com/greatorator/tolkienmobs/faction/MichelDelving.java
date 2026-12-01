@@ -14,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -31,6 +32,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -67,10 +69,12 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * drawing ({@code ArdaMap.sample}, one block to the sample) and the plot table sets the block a piece stands on into
  * the ground's own top course, so the town's floors stand level with its lanes.
  * <p>
- * <strong>It is command-only.</strong> Nothing is raised because a world started or a player walked near: a town half
- * buried in the country it was dropped on is worse than no town, and the note only says it stands once the ground has
- * been settled too. {@code /micheldelving raise} is the whole of it, and {@code /micheldelving plan} reads the plan
- * without laying a block. {@code /micheldelving drape} settles the ground round a town that already stands.
+ * <strong>It raises itself when somebody comes near.</strong> A world made after this ships holds the town as soon
+ * as a player walks within {@link #REACH} blocks of its site, which is the rule Bucklebury keeps: a start plans the
+ * pass and lays no block until somebody is there to see it, and the note only says the town stands once its ground
+ * has been settled too, so a pass cut off halfway resumes where it stopped rather than leaving the town half buried.
+ * {@code /micheldelving raise} lays it there and then, {@code /micheldelving plan} reads the plan without laying a
+ * block, and {@code /micheldelving drape} settles the ground round a town that already stands.
  * <p>
  * The pass is {@link Bucklebury}'s four things in the same order, with a fifth for the earthworks this site needs:
  * <ul>
@@ -112,6 +116,16 @@ public final class MichelDelving {
     private static final double BUDGET_MS = 5.0D;
     /** How far outside the site the drape settles the ring, in blocks. */
     private static final int DRAPE_REACH = 12;
+    /**
+     * How near a player has to be to the site for the town to raise itself, in blocks.
+     * <p>
+     * Measured from the site's box rather than from the pin, as Bucklebury's is measured from its footprint: the site
+     * is 384 by 320, so a player at one corner is a long way from the other, and the pass is meant to be seen coming up
+     * by whoever finds the town rather than to begin behind their back.
+     */
+    private static final int REACH = 192;
+    /** How long after a start the world's own raise waits before it touches anything: a start is busy enough. */
+    private static final int GRACE_TICKS = 200;
     /** How far outside the Town Hole's box its hill falls away, in columns, on its three open sides. */
     private static final int HILL_NORTH = 7;
     private static final int HILL_EAST = 17;
@@ -663,6 +677,7 @@ public final class MichelDelving {
                     + " read."));
             return 0;
         }
+        work.found = true;
         int pieces = work.plan.pieces().size();
         source.sendSuccess(() -> Component.literal("Raising Michel Delving: " + pieces + " pieces on the surveyed"
                 + " ground, then the country off them and out of their hollows, the ring dressed, the mill's and the"
@@ -709,6 +724,7 @@ public final class MichelDelving {
             source.sendFailure(Component.literal("The plan could not be read, so there is nothing to drape."));
             return 0;
         }
+        dressed.found = true;
         source.sendSuccess(() -> Component.literal(olderPass
                 ? "Settling Michel Delving's ground, laid by an older pass: the country out of its hollows, the ring, the"
                 + " mill's basin and the falls the pieces are given, and its own folk stood - no block of the town laid."
@@ -790,12 +806,58 @@ public final class MichelDelving {
         return standing;
     }
 
+    /**
+     * Plans the town's raise at a start, if this world does not already hold it.
+     * <p>
+     * Bucklebury's rule in this town's numbers: a world made after this ships holds Michel Delving as soon as a player
+     * walks within {@link #REACH} of its site. Nothing is laid at the start itself - the pass is planned and then waits -
+     * so a start is not spent generating six hundred chunks for a town nobody is looking at, and the note is not written
+     * until the ground is settled with the pieces.
+     *
+     * @return the town being raised, or null when it already stands or its plan cannot be read
+     */
+    @Nullable
+    private static Standing autospawn(MinecraftServer server) {
+        Standing work = begin(server, false);
+        if (work != null) {
+            LOGGER.info("Michel Delving: {} pieces of the town are to be raised at {}, when somebody is within {}"
+                    + " blocks of it", work.plan.pieces().size(), work.pin.toShortString(), REACH);
+        }
+        return work;
+    }
+
+    @SubscribeEvent
+    public static void onServerStarted(ServerStartedEvent event) {
+        standing = null;
+        autospawn(event.getServer());
+    }
+
+    /** Whether anybody is near enough to the site, measured from its box rather than from its pin. */
+    private static boolean watched(ServerLevel level, Standing work) {
+        for (ServerPlayer player : level.players()) {
+            BlockPos at = player.blockPosition();
+            int dx = Math.max(0, Math.max(work.lowX - at.getX(), at.getX() - work.highX));
+            int dz = Math.max(0, Math.max(work.lowZ - at.getZ(), at.getZ() - work.highZ));
+            if (Math.hypot(dx, dz) <= REACH) return true;
+        }
+        return false;
+    }
+
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         Standing work = standing;
         if (work == null) return;
         ServerLevel level = event.getServer().getLevel(TolkienDimensions.ARDA);
         if (level == null) return;
+        if (!work.found) {
+            // A hand's ask is taken at once; the world's own waits for the start to settle and for somebody to be
+            // near enough to see the town come up.
+            if (event.getServer().getTickCount() < GRACE_TICKS) return;
+            if (!watched(level, work)) return;
+            work.found = true;
+            LOGGER.info("Michel Delving: raising the town now - {} pieces on the surveyed ground from {}",
+                    work.plan.pieces().size(), work.pin.toShortString());
+        }
         long started = System.nanoTime();
         try {
             boolean done = false;
@@ -978,6 +1040,11 @@ public final class MichelDelving {
         private int stage;
         /** Whether this pass was read back out of the world's own file rather than begun here. */
         private boolean resumed;
+        /**
+         * Whether a hand asked for this pass, so it begins at once: the world's own waits for the start to settle and
+         * for somebody to be within {@link #REACH} of the site, and a command is exactly that somebody asking.
+         */
+        private boolean found;
         /** The stage the world's file last says, so the file is written when the pass enters a new one. */
         private int written = -1;
         private int piece;

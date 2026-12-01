@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Michel Delving raises itself now, the last of the four towns to do it: a start plans the pass and the first
+  player within 192 blocks of the site sets it going.** It was the one town meant to stay command-only, because the
+  argument was that a town half buried in the country it was dropped on is worse than no town - and the argument no
+  longer holds, since the pass writes `cuts/micheldelving/_raise.txt` as it goes and the note only says the town
+  stands once its ground is settled, so an interrupted raise resumes at the stage it stopped on rather than leaving a
+  half-buried town and no way to tell. `MichelDelving.onServerStarted` calls `autospawn`, which is `begin(server,
+  false)` and nothing else: the plan is read, the pass is planned from the place a world's record names, and no block
+  is laid. `onServerTick` holds it back until `GRACE_TICKS` 200 have passed and somebody is within `REACH` 192 of
+  the site's box - the site is 384 by 320, so the measurement is from the box and not the pin, as
+  Bucklebury's is from its footprint - and then the pass runs at the same 5 ms a tick it always did. A hand's ask is
+  taken at once: `/micheldelving raise` and `/micheldelving drape` set the pass's own `found` flag, so the commands
+  mean what they always meant and the world's own raise is the only thing that waits. **Checked:** `compileJava`
+  exit 0 with `-x createMinecraftArtifacts`, `git -c core.whitespace=cr-at-eol diff --check` clean, CRLF throughout,
+  and the jar checked rather than assumed: `processResources` puts the plan and all 59 templates the plan names into
+  `build/resources/main/data/tolkienmobs/structure/micheldelving/`, and `MichelDelving.class` carries both handlers.
+  **Not seen in a world:** no client ran, so the first walk that raises the town is the owner's, and the numbers above
+  are the files'.
+
 - **Bucklebury's street is confirmed in a world.** `tolkienmobs:roads/planned_1477_-3271_1480_-3223` is held in
   `Roads.waits` - a road of a build's own waits for that build, the way a town's hall does - and the owner has watched
   it lay itself on several fresh towns, so the hold is what makes it work and there is nothing left to look at: the
