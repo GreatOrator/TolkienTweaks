@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The road from Michel Delving to the river at the last bridge is walked and good: the owner found no issues on
+  it or in the three towns it runs through, and the two checks still standing on that path are closed.** His walk of
+  1 December 2026 ran out of Michel Delving's east gate, along the Hobbiton road, through the village and down its arms
+  to Bucklebury's west edge where the stone span crosses. `docs/next-up.md` closes with it: **Brandy Hall's water**
+  reads fine in the hall as Bucklebury stands - its one-cell staircase of sixteen courses and 133 open faces is not the
+  spill it was feared to be, so neither a channel of the hall's own stone nor taking the water out is owed - and
+  **Michel Delving's blank boards** (the town hall's 32 signs and the market's one) close with the town by his word
+  rather than by a look at them. Bree, beyond the river, the ford on the Greenway road and Weathertop stay open, and the
+  stairs and trapdoors stay deferred to maintenance. No code changed: this is the record of a walk.
+
 - **A pinned build arms itself from the middle of its footprint now, not from its own corner: the reach that raises a
   building was measured from the pin, so a player walking up to a 121-block hilltop could never get inside it.**
   `Sites.survey` wrote the pin straight in as the site's centre, and every reader of a site takes that centre for the

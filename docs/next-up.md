@@ -9,19 +9,25 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in
-`run/saves` any more. The town lives in **`World Gen - Michael Delving`** (arda), and its note reads
-`tolkienmobs:arda -40 104 -2740 438-3206cc03 14` - the plan's own 438 pieces at pass 14, walked and raised. The pass is
-**15**, so the town that stands predates the last course the byre and the chandler were given (15), and no other part
-of it is open: **Michel Delving is done.**
+`run/saves` any more. The town lives in **`World Gen - Michael Delving`** (arda), whose note now reads
+`tolkienmobs:arda -40 104 -2740 438-911995e 15` - the plan's own 438 pieces at pass **15**, so the byre and the
+chandler are down their course and laid. **Michel Delving is done**, and the paragraph under this one is why the towns
+round it are too.
 
-**Michel Delving is done, by the owner's word on 1 December 2026.** The town he walked was the raised one, and the
-look answered with two blocks and nothing else: the **byre** and the **chandler** each stood a course proud, so both
-sink one. That is pass **15** - the byre's row at `4 -3 -102 0`, the chandler's at `44 -2 -126 180`, and the other 436
-rows unchanged. The world's note still says 14, so walking into `World Gen - Michael Delving` (or `/micheldelving
-raise`) lays the town again with those two a course down; that is the last thing Michel Delving is waiting on. The
-trough's rim, the mill's cap, the burrow's bank, the byre's north side and the town's people were all looked at and
-passed on that walk, so none of them is a question any more. **Still owed by his word:** the stairs and the trapdoors
-deferred to maintenance below.
+**The road from Michel Delving to the river at the last bridge is walked and good, and so are the towns along it.**
+The owner walked out of Michel Delving's east gate on 1 December 2026, along the Hobbiton road, through the village and
+down its arms to Bucklebury's west edge where the stone span crosses, and his answer is that there are **no issues
+identified** anywhere on it. **Michel Delving, Hobbiton and Bucklebury are closed with the road, and so are the two
+checks that were still standing on them:** Brandy Hall's water - the one-cell staircase climbing sixteen courses in two
+places with 133 open faces against the template's own air - reads fine in the hall as Bucklebury stands, so it is not
+the spill it was feared to be and neither a channel of its own stone nor taking the water out is owed; and the town
+hall's 32 signs and the market's one stay blank, which is what they are, closed by his word with the town rather than
+by a look at the boards - if they should say something, the map in `tools/michel_builds.py` that wrote `notice.nbt` is
+still what would write them. **Still owed by his word of the same day:** the stairs and the trapdoors, deferred to
+maintenance below, and nothing else on this road. **Not on this walk, and still open:** Bree, which stands beyond the
+river at 2,030, 119, -3,601 with its twenty folk, Barliman's block and his face still unread; the ford at 1,321,
+-1,762, which is on the Greenway road rather than this one; Weathertop, still unraised; and the village plans and the
+Small Medieval Village, which are generation rather than a road.
 
 **Not started.**
 - **Which of the five hobbit plans the village actually places, and the weights rebalanced from it.** Blocked:
@@ -61,11 +67,6 @@ it wants doing in halves - a piece half-turned reads worse than one unturned.
   3) is compiled only; a world holding the town raises and dresses it again on its next start.
 - **The ford** at 1,321, -1,762 - `/tmford raise ford_1321_-1762`, then look at the two landings and the shoulder on
   the deep side. 842 columns of bed, nothing laid yet.
-- **Brandy Hall's water** - a one-cell staircase of water climbing sixteen courses in two places with 133 open faces
-  against the template's own air. **To decide:** a channel of the hall's own stone, or take the standing water out.
-- **The town hall's 32 signs and the market's one are still blank** - they came in blank from the cut and nothing has
-  given them lines. `notice.nbt` is the one board that says something now, written as block entities by
-  `tools/michel_builds.py`; the same map would serve these if they should read too.
 
 **The byre and the chandler are a course lower, and Michel Delving is finished with them.** The owner walked the
 town at 14 and the picture of it is the byre from the hill north of it: a 50-by-41 box standing whole on its own

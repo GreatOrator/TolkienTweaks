@@ -911,3 +911,21 @@ pinned build from the pin. `World Gen - Michael Delving` still holds weathertop'
 `/tmplace` copy the owner laid at his feet was cut back out of that world the same day with `tools/chunk_trim.py` -
 105 chunks over x 199-207 by z -188..-180, backed up under `run/chunk-trim-backup/20261201-081802` - so the world is
 clean and waiting for the walk. **Not seen in a world:** compiled only.
+
+**The road from Michel Delving to the river at the last bridge is walked and good, and the towns on it close with
+it.** The owner walked it on 1 December 2026 - out of Michel Delving's east gate, along the Hobbiton road, through the
+village and down the arms `Roads.NETWORK` holds to Bucklebury's west edge, where the stone span crosses - and reported
+no issues identified anywhere on the path. The world he walked is `World Gen - Michael Delving`, and its notes are the
+proof of what stood on it: `cuts/micheldelving/_stands.txt` reads `tolkienmobs:arda -40 104 -2740 438-911995e 15`, so
+the pass-15 town with the byre and the chandler a course down is the one he saw, and `cuts/hobbiton`, `cuts/bucklebury`
+and `cuts/bree` all hold their own notes, so the three towns the road runs through were up. **The two checks that were
+still standing on that path are closed:** Brandy Hall's water - the one-cell staircase climbing sixteen courses in two
+places with 133 open faces against the template's own air, carried into the cut and feared to run into the hall's
+garden - reads fine in the hall as Bucklebury lays it, so neither a channel of the hall's own stone nor taking the
+water out is owed; and Michel Delving's blank boards, the town hall's 32 signs and the market's one, close with the
+town by his word rather than by a look at them, the map in `tools/michel_builds.py` still being what would write them
+if they are ever wanted. **Still owed on this road: nothing but the stairs and the trapdoors** he deferred to
+maintenance the same day. **Not on this walk, so still open:** Bree beyond the river (its twenty folk, Barliman's
+block at 132 and the face on the human model), the ford at 1,321, -1,762 on the Greenway road, Weathertop unraised,
+and the village plans and the Small Medieval Village. Only `docs/next-up.md`, `CHANGELOG.md` and this file changed -
+no code, nothing compiled, nothing seen that is not the owner's own report.
