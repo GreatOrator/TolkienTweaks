@@ -4,9 +4,80 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+## Still open
+
+Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
+status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
+written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in
+`run/saves` any more. The town lives in **`World Gen - Michael Delving`** (arda), and its note reads
+`tolkienmobs:arda -40 104 -2740 435-8705ef8c 11` - the plan's own 435 pieces at pass 11. The pass is **13**, so the town
+that stands predates the `lift` rows (12) and the drape (13).
+
+**Queued: one command each, nothing else needed.**
+- `/micheldelving raise` in `World Gen - Michael Delving` - the note's 11 is older than 13, so it lays the 435 pieces
+  over themselves, then clears, sweeps, dresses the ring and builds both falls: the mill four up, the trading hall and
+  the well one down, the chandler turned and one down, and the burrow's bank north 10 / east 8 / west 8 / south nought.
+- `/micheldelving plan` after it - it should say the town stands.
+
+**The owner's look, once it has been raised.**
+- The burrow's bank: whether sixteen courses of its box read as a hillside over an eight-column fall, and whether the
+  east fall crowds the mill's plot. `BANK_EAST` is one line if it does.
+- The mill's cap, y 117 to 135: `(63,117,-2664)` and `(63,117,-2658)` are the lower ring's two sides, `(64,135,-2663)`
+  and `(64,135,-2659)` the peak pair. If its four sides read as a cone, the other eight pieces' stairs go in one
+  command each; if they do not, nothing else is turned and the roofs are the rebuild they were.
+- The byre's north side (a terraced garden rising to it, not a pit in the lawn), the trading hall's front stair climbing
+  from the north lane, and the byre's open front on the north lane - it has no door block, so it cannot be read offline.
+- The new holes' proportions and house 4's garden gate, which is three rows in from the street; the walled burrow on the
+  south lane at 88, 25.
+- The square's four corners, the High west's verge and the granary's field; the trough's rim at the byre's east end
+  (the basin is 1/8 under it - if it reads too low, the rim drops a course); the lamp posts, nine courses against the
+  town's own four.
+
+**Not started.**
+- **The town's residents** - hobbits and Men, one set per build. The village's five holes hold fifteen between them
+  through `House.extraResidents`, and towns deliberately have none: `placeInWorld` re-spawns a template's entities on
+  every re-raise, so a town laid again would double its crowd. It needs a rule that stands them once - after the last
+  pass, counting before it stands - before Michel Delving gets any.
+- **The roof stairs of the eight pieces the mill's rule has not been run on** - trading hall 225 of 350, blockhouse 192
+  of 667, town hall 149 of 796, Mathom House 109 of 482, granary 18 of 159, well 15 of 83, cottage 4 of 21, market 0 of
+  23; `tools/stairs.py --only <piece> --write`. The mill itself is written (197 east became 161 east, 21 south, 16
+  north, 1 west; 199 stairs, 3,392 blocks unchanged) and waits on the cap being read first. The blockhouse's and the
+  Mathom House's are the two the owner named: he placed one spruce stair in the blockhouse by hand as the way the rest
+  should read, and the Mathom House's are to be turned a quarter clockwise.
+- **The trapdoors** - the Mathom House's four, which the owner fixed by hand and the rest of that piece are to match,
+  and then the general sweep: his reading is that most trapdoors in the pieces should stand in the up position. No
+  survey of the pieces' trapdoor states has been written yet, so what the sweep would turn is uncounted.
+- **Which of the five hobbit plans the village actually places, and the weights rebalanced from it.** Blocked:
+  `VILLAGES.md`'s verify command names `tolkienmobs_villages` and `build.gradle` registers that namespace, but there are
+  no game-test sources in `src/`, so the server starts and finds nothing. `World Gen - Michael Delving` holds no
+  villages - 3,929 chunks read, only `ttmruin_small` four times and `ttmruin_large` once. What is needed is a world
+  with Shire villages generated, then a census of each chunk's `structures` starts.
+- **The Small Medieval Village** - cut as `structure/small_medieval_village.nbt`, 143 by 19 by 104, 35,105 blocks, and
+  it has no site. Give the location and the plan row follows.
+
+**Elsewhere in the pack, from the log below.**
+- **Weathertop** - the pin at `3241, 146, -2813` has never been raised, and its shoulder is laid only on the approach:
+  start a world, walk within four chunks, and look at the north and east feet for ground falling at about a third of a
+  block per block rather than as a face.
+- **Bree** - twenty folk stand only in a world started with the pin; a town that already holds Bree needs `/bree folk`.
+  Open looks: whether twenty reads as a town, the face on the human model
+  (`middle-earth/barliman_butterbur.png`), and the block under Barliman at 132. The north-west bank cut (`DRESS_VERSION`
+  3) is compiled only; a world holding the town raises and dresses it again on its next start.
+- **The ford** at 1,321, -1,762 - `/tmford raise ford_1321_-1762`, then look at the two landings and the shoulder on
+  the deep side. 842 columns of bed, nothing laid yet.
+- **Bucklebury's street** - `planned_1477_-3271_1480_-3223` waits in `Roads.waits` until the town's note says its own
+  raise is finished.
+- **Brandy Hall's water** - a one-cell staircase of water climbing sixteen courses in two places with 133 open faces
+  against the template's own air. **To decide:** a channel of the hall's own stone, or take the standing water out.
+- **The pack's bigger slab-canopy stalls** - left out of `tools/michel_pack.py`; they need re-timbering if wanted.
+- **The stair rule's shape property** - a corner stair on a hip still reads straight; a second pass that recomputes
+  inner and outer corners is the natural follow-up, and the 2,031 of 2,780 stairs the rule cannot read stay as they are.
+- **`docs/michel-street-pieces.png`** - still draws the first versions of the three street pieces, without their two
+  paving courses.
+
 **The new burrow is draped like the mayor's hill.** `Fall` rows name a piece and the reach it is given on each side, and the earthworks build every one of them: the mayor's hill (north 7, east 17, south 30, west 0 - the west face is the burrow lane's cut) and the new burrow (north 10, east 8, west 8, south 0 - its south side is the garden gate on the south lane). Both crowns come from `Shape.foot()`, so a bank rises to the compound's own mound rather than to the oaks on it. `PLAN_VERSION` is 13, so a town laid at twelve is laid again or draped: the hill is 6,984 columns and the bank 1,764, banded 400 at a time. **Not seen in a world:** the bank is arithmetic until a town is raised or draped at thirteen.
 
-**The mill is four courses up, the trading hall and the well one down, and the chandler turned about and one down.** Plan rows take a `lift` now - positive raises a piece off its ground, negative sinks it - which is the knob for a piece that stands wrong while its template is right. The mill: 96 -4 61. Trading hall: 60 -3 -57. Well: 27 -3 -20. Chandler: 44 -1 -126, at 180. `PLAN_VERSION` is 12, so a town laid at eleven is laid again. **Not in this pass:** the barracks' and mathom house's stairs and trapdoors, the general trapdoor sweep, and the burrow's three flat sides still want draping.
+**The mill is four courses up, the trading hall and the well one down, and the chandler turned about and one down.** Plan rows take a `lift` now - positive raises a piece off its ground, negative sinks it - which is the knob for a piece that stands wrong while its template is right. The mill: 96 -4 61. Trading hall: 60 -3 -57. Well: 27 -3 -20. Chandler: 44 -1 -126, at 180. `PLAN_VERSION` was 12 at that pass - 13 now - so a town laid at eleven is laid again. **Not in this pass:** the blockhouse's and mathom house's stairs and trapdoors and the general trapdoor sweep - all three still open, in the list above.
 
 **The hobbit holes hold fifteen hobbits between them, the town's burrows are planted differently, and the Small Medieval Village waits as a structure.** `House` takes `extraResidents` - solid floor blocks with room above, one per villager - so the old house holds three, the baker's three, the largest plan four, the compound three and the small burrow two, where every plan held one. The compound's wet blocks are dried in its own file now, so both the town's copy and the village's are dry. `tools/hobbit_holes.py` plants each timber's garden differently (allium and cornflower, the plan's own, four tulips). The new world's village is cut as `structure/small_medieval_village.nbt`, 143 by 19 by 104 and 35,105 blocks, awaiting a site - give the location and the plan row follows. **Not seen in a world:** the extra residents are sockets in the copies and no village has generated with them, the new gardens have not been walked through, and the medieval village has not been placed anywhere.
 

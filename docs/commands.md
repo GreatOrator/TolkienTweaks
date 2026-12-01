@@ -1,15 +1,17 @@
 # The mod's commands
 
-Every command the pack registers. All fifteen roots are for arranging a world rather than for playing in one:
+Every command the pack registers. All nineteen roots are for arranging a world rather than for playing in one:
 each asks for **creative, or a gamemaster-level operator (op 2)**, and none of them is how a player plays the
 campaign. Nothing here reaches the world by a menu, so this file is also the only list of what the pack can be
-told to do. The sections after the map take the roots one at a time, except the three that have a file of their
+told to do. The sections after the map take the `tm*` roots one at a time, except the three that have a file of their
 own: the gate in `docs/gundabad-gate.md`, the cave in `docs/goblin-cave.md`, and the scene in
-`docs/departure-scene.md`.
+`docs/departure-scene.md`. The four towns that build themselves have roots of their own - `/hobbiton`,
+`/bucklebury`, `/bree` and `/micheldelving` - listed in the table below and described where each town is: Michel
+Delving in `docs/michel-delving-plots.md` (its open work in `docs/next-up.md`) and Bree in `docs/bree.md`.
 
 ## The map — which root is which
 
-Read this before reaching for one. **Six roots touch blocks, and only one of them is general.**
+Read this before reaching for one. **Eleven roots touch blocks, and only one of them is general.**
 
 | root | what it is for | blocks |
 |---|---|---|
@@ -28,6 +30,10 @@ Read this before reaching for one. **Six roots touch blocks, and only one of the
 | `/tmcut` | the plain hand for a cut that is not the city: `list`, `table <cut>`, `place <cut> [corner]`, `clear <cut> [corner]`, `drape <cut> [corner]`. It plants no marker, stands nobody and opens no road. | lays, cuts |
 | `/tmriver` | reads the drawing's own river rules back out of the world: `at` under the caller, `along <from> <to>` for a section across a valley or a profile down one. | none |
 | `/tmford` | a bar of stone across a river so the water over it is wadeable: `list` the crossings written into the table, `raise <name>` lays one of those, `here [width] [depth]` lays one under the caller, crossing on the axis they face. | raises the bed |
+| `/hobbiton` | the Shire village's own hand: `raise` lays, clears and dresses the village now at the same budget a tick, and `heal` puts back the grass its own folk have worn to dirt. | lays, fills |
+| `/bucklebury` | the second Shire town: `raise` lays it and writes its note, `drape` dresses the ground round a town that already stands and lays nothing of it. | lays, fills |
+| `/bree` | the town east of the Shire: `raise` and `drape` as for the other towns, and `folk` stands its twenty people on the deck - topping up to twenty and counting each by its tag, so a second word stands nobody twice. | lays, fills |
+| `/micheldelving` | the town that builds itself from `micheldelving.plots`: `raise` lays the 435 pieces and settles the ground round them, resuming from `cuts/micheldelving/_raise.txt` when a pass was cut off; `drape` settles the ground only; `plan` reads the plan and lays nothing. | lays, cuts, fills |
 
 The one distinction that is easy to lose: **`/tmpin` only writes a spot down; `/tmplace build` lays the
 blocks now.** Both read the same table of building names, so anything one knows the other answers to as well.

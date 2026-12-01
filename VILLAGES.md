@@ -106,4 +106,11 @@ Derived roads move their house connections to the road template's outer edge and
 ./gradlew runGameTestServer -PgameTestNamespaces=tolkienmobs_villages
 ```
 
-The tests construct provider registries in memory and write temporary datagen output outside the repository. They cover all five styles, biome filtering, seeded layouts, resource preparation, and full village placement. They do not update your checked-in generated resources.
+**There are no tests behind this command yet.** `build.gradle` registers the `tolkienmobs_villages` namespace and the task
+will start and shut down cleanly, but `src/` holds no `@GameTest` or `GameTestHolder` source, so it measures nothing and
+its clean exit is not evidence that the pools work. Everything this section used to claim coverage of - all five styles,
+biome filtering, seeded layouts, resource preparation, full village placement - is unchecked. Until those tests are
+written, a change to the pools is checked the only way it can be: generate a world with Shire villages, read each
+chunk's `structures` starts out of the save, and walk one of each style. Writing the test is what it would take to check
+seeded layouts and biome filtering without a world; `docs/next-up.md` has the census queued and says what it is blocked
+on.

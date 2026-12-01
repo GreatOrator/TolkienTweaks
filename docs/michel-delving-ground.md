@@ -4,6 +4,11 @@ What the drawing puts under the town, read off the game's own map with no world:
 
 The raster is written with `map -232 -2900 151 -2581 1 build/michel-survey.bin` - the bound moved by the pin - and read back by `tools/michel_survey.py`, whose `--write` also writes `tools/michel_grounds.json`. The plot table reads its y values from that file.
 
+**This file is a snapshot and its plot columns are history.** It was taken against the plan of its day - 61
+houses and gates, `town_hole` at -141, 10 - and the plan is 435 pieces at pass 13 now, so read the rows below as the
+survey's own record rather than as the table. `docs/michel-delving-plots.md` is the current one. **What has not moved is
+the ground:** the heights, the countries and the water below are the drawing's, and the town is still seated on them.
+
 ## The site
 
 | | blocks |
