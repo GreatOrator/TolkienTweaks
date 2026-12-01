@@ -70,8 +70,20 @@ public final class Roads {
      * answer the command gives a leg it crosses no water with, and it is the quieter of the two on purpose: this table
      * is read as the class loads, and a mistyped bridge should plan a road of oak rather than stop a world from
      * starting.
+     * <p>
+     * <b>{@code straight} is the other answer a plan can give: the line, with nothing searched.</b> A plan otherwise
+     * works out the way between the two ends - it prices the ground a lane over, the turns and the water, and takes
+     * whichever line is cheapest - because a road across country nobody has surveyed is the search's to find. A leg
+     * whose way is already known does not want that: the owner's own line between two pins, crossing one river, is not
+     * a question the search answers better than the line does, and its price is what makes it answer worse - a lane of
+     * sidling costs a tenth of sixteen blocks of travel, so a line a little dearer than the country beside it loses to
+     * a detour, and water priced per lane and per block of depth is worth leaving the line to cross shallowly and coming
+     * back over. Set here, the leg is the blocks between its ends and the water on them is the spans they cross, cut by
+     * the same reading a searched line gets. Nothing else changes: it is planned at its kind, bent through its marks and
+     * kept in the world's store like any other.
      */
-    private record Named(String id, Kind kind, boolean town, BlockPos from, BlockPos to, String bridge) {
+    private record Named(String id, Kind kind, boolean town, BlockPos from, BlockPos to, String bridge,
+                         boolean straight) {
     }
 
     /** A block of the drawing named by its two coordinates: the height is the plan's business, not the road's. */
@@ -114,61 +126,69 @@ public final class Roads {
 
             /* Hobbiton -> Bucklebury */
             new Named("tolkienmobs:roads/planned_597_-2787_864_-2509", Kind.WILD, false, at(597, -2787),
-                    at(864, -2509), null),
+                    at(864, -2509), null, false),
             new Named("tolkienmobs:roads/planned_864_-2509_1140_-3131", Kind.WILD, false, at(864, -2509),
-                    at(1140, -3131), null),
+                    at(1140, -3131), null, false),
             new Named("tolkienmobs:roads/planned_1140_-3131_1379_-3183", Kind.WILD, false, at(1140, -3131),
-                    at(1379, -3183), "bucklebury"),
+                    at(1379, -3183), "bucklebury", false),
 
             /* Bucklebury Muster hall */
             new Named("tolkienmobs:roads/planned_1477_-3271_1480_-3223", Kind.WILD, false, at(1477, -3271),
-                    at(1480, -3223), null),
+                    at(1480, -3223), null, false),
 
             /* Bucklebury -> Bree */
             new Named("tolkienmobs:roads/planned_1743_-3172_1831_-3061", Kind.WILD, false, at(1743, -3172),
-                    at(1831, -3061), null),
+                    at(1831, -3061), null, false),
             new Named("tolkienmobs:roads/planned_1831_-3061_2029_-3375", Kind.WILD, false, at(1831, -3061),
-                    at(2029, -3375), null),
+                    at(2029, -3375), null, false),
 
             /* Hobbiton -> Michael Delving */
             new Named("tolkienmobs:roads/planned_152_-2740_1408_-2787", Kind.WILD, false, at(152, -2740),
-                    at(1408, -2787), null),
+                    at(1408, -2787), null, false),
 
             /* Michael Delving -> Greenway */
             new Named("tolkienmobs:roads/planned_-40_-2580_1321_-1795", Kind.WILD, false, at(-40, -2580),
-                    at(1321, -1795), null),
+                    at(1321, -1795), null, false),
             new Named("tolkienmobs:roads/planned_1321_-1795_1321_-1732", Kind.WILD, false, at(1321, -1795),
-                    at(1321, -1732), null),
+                    at(1321, -1732), null, false),
             new Named("tolkienmobs:roads/planned_1321_-1732_1700_-1565", Kind.WILD, false, at(1321, -1732),
-                    at(1700, -1565), null),
+                    at(1700, -1565), null, false),
             new Named("tolkienmobs:roads/planned_1700_-1565_3435_-827", Kind.WILD, false, at(1700, -1565),
-                    at(3435, -827), null),
+                    at(3435, -827), null, false),
             new Named("tolkienmobs:roads/planned_3435_-827_3407_-671", Kind.WILD, false, at(3435, -827),
-                    at(3407, -671), null),
+                    at(3407, -671), null, false),
 
             /* Greenway */
             new Named("tolkienmobs:roads/planned_1700_-1565_2376_-2930", Kind.WILD, false, at(1700, -1565),
-                    at(2376, -2930), null),
+                    at(2376, -2930), null, false),
 
             /* Great East Road */
             new Named("tolkienmobs:roads/planned_2378_-2931_3241_-2754", Kind.WILD, false, at(2378, -2931),
-                    at(3241, -2807), null),
+                    at(3241, -2807), null, false),
             new Named("tolkienmobs:roads/planned_3241_-2754_4955_-2803", Kind.WILD, false, at(3241, -2807),
-                    at(4955, -2803), null),
+                    at(4955, -2803), null, false),
 
             /* Great East Road -> Last Bridge */
             // The owner laid this stretch on 1 December 2026 and it is written here the same day: from the pin
             // he stood at 5029, -2803, west across the Mitheithel and on to 4956, -2803, which is the block the
-            // leg above ends beside. The word is the whole reason the line is more than two ends: Roads.BRIDGES
-            // still names no block on the water for the Last Bridge, so a span finds the stone pair by the pieces
-            // its own plan was written with and by nothing else - planned from this table without the word, it
-            // would stand the standard oak bridge over the river in a world that has no note of his plan. The
-            // save he laid it in, `World Gen - Michael Delving`, keeps all seven sections under these ids (`_2`,
-            // `_3`, `_4` and `_bridge_1` to `_bridge_3`), so that world keeps the line the plan found; a fresh
-            // one plans the same leg from these two ends. Its surface there is gravel, grass and dirt path, which
-            // is Kind.WILD's own mix, three wide.
+            // leg above ends beside. **It is planned straight** - the `true` below - at his word of the same day,
+            // after he walked home and asked why the leg had looped: the search spent 333 stations on 74 blocks,
+            // left the line to cross the Mitheithel where its lanes read shallow, came back over the same channel
+            // to do it - three spans where one was owed - and reached seventy blocks north of the pin on the way.
+            // A line from 4956, -2803 to 5029, -2803 is the whole of what this leg is, and told to go straight the
+            // same two ends plan one line of 74 blocks across a channel 55 columns wide at the drawing - some 37
+            // once the map's own bank cut is taken off, well inside the 96 a span will bridge - so the road is the
+            // line and the river is one span.
+            // The word is the other reason the line is more than two ends: Roads.BRIDGES still names no block on
+            // the water for the Last Bridge, so a span finds the stone pair by the pieces its own plan was written
+            // with and by nothing else - planned from this table without the word, it would stand the standard oak
+            // bridge over the river in a world that has no note of his plan. The save he laid it in, `World Gen -
+            // Michael Delving`, still keeps the seven sections the search found (`_2`, `_3`, `_4` and `_bridge_1`
+            // to `_bridge_3`): a plan is read back from its own store, so that world keeps the looped line until the
+            // road is forgotten and planned again. Its surface there is gravel, grass and dirt path, which is
+            // Kind.WILD's own mix, three wide.
             new Named("tolkienmobs:roads/planned_5029_-2803_4956_-2803", Kind.WILD, false, at(5029, -2803),
-                    at(4956, -2803), "lastbridge")
+                    at(4956, -2803), "lastbridge", true)
             );
     /**
      * Every road the world knows about, which is nothing until one is named.
@@ -285,7 +305,8 @@ public final class Roads {
         List<Route> all = new ArrayList<>(walked);
         for (Named road : NETWORK) {
             Bridge stood = road.bridge() == null ? null : bridge(road.bridge());
-            all.addAll(RoadPlan.of(road.id(), road.kind(), road.town(), road.from(), road.to(), stood).sections());
+            all.addAll(RoadPlan.of(road.id(), road.kind(), road.town(), road.from(), road.to(), stood,
+                    road.straight()).sections());
         }
         return all;
     }

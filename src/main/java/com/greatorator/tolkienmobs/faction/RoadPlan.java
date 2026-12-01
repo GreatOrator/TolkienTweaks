@@ -57,6 +57,16 @@ import java.util.concurrent.ConcurrentHashMap;
  * was, so a leg whose own line was sound plans the same line it did before. And water at the two ends of the leg is
  * left out of the road: a road begins and ends on the bank, since a mark in the shallows has no dry ground behind it
  * to stand an abutment on.
+ * <p>
+ * <b>One leg is not searched at all.</b> A plan is a way between two ends that nobody has walked, so the walk is what
+ * decides it - but a leg whose way is its surveyor's own, pinned at both ends and crossing one river on the way, is not
+ * a question the walk answers better than the line does. It cannot: a lane of sidling costs 1.5 where sixteen blocks of
+ * travel cost 16, so any line inside the corridor that keeps its turns is cheaper than the straight one, and water is
+ * priced per lane and per block of depth, so the walk leaves the line to cross where it reads shallow and comes back
+ * over the same channel to reach its far end. The Mitheithel leg is what that came to - 333 stations for 74 blocks,
+ * three spans and a stretch seventy blocks north of the pin - so {@link #of} takes a {@code straight} answer too: the
+ * line between the two ends, sampled a block at a time and cut by the same {@link #sections} a walked line gets, so the
+ * water on it is the span it meets and nothing is walked to get round anything.
  */
 final class RoadPlan {
     /** How far apart the plan reads the drawing along the line between the two ends, in blocks. */
@@ -224,9 +234,29 @@ final class RoadPlan {
      * never stood.
      */
     static Plan of(String id, Roads.Kind kind, boolean town, BlockPos from, BlockPos to, Roads.Bridge bridge) {
+        return of(id, kind, town, from, to, bridge, false);
+    }
+
+    /**
+     * The same plan, taken as the straight line between its two ends rather than searched for.
+     * <p>
+     * A straight leg is not walked, so nothing is priced and no line is chosen: the road is the blocks between the two
+     * pins, and what the plan answers is only what they cross. {@link #direct} cuts that line with {@link #sections},
+     * which is the reading a walked line gets - the water taken out a block at a time and stood as a span on the
+     * crossing's own axis, the dry stretches either side bent through their own marks - so a line that crosses one
+     * channel once plans one span and the dry road either side of it, whatever the walk would have made of the same
+     * water.
+     * <p>
+     * The second walks are not taken: a line that is not good enough is not walked again with its banks priced or its
+     * crossing held, because the line is what was asked for. A refusal is therefore the line's own - water past
+     * {@link #MAX_SPAN}, or no bank within {@link #BANK_SEARCH} of either side of it - and the log says which stretch
+     * and how wide, which is the crossing that has to be decided by hand.
+     */
+    static Plan of(String id, Roads.Kind kind, boolean town, BlockPos from, BlockPos to, Roads.Bridge bridge,
+                   boolean straight) {
         if (from == null || to == null) return new Plan(List.of(), null, false);
-        Plan plan = walk(id, from, to, false, false);
-        if (plan != null && plan.doubled()) {
+        Plan plan = straight ? direct(id, from, to) : walk(id, from, to, false, false);
+        if (!straight && plan != null && plan.doubled()) {
             // Water the line met twice is one channel crossed badly, not two rivers. The leg is walked again with
             // a lane change refused on a step that leaves water, and the straight crossing is the plan - a leg whose
             // own line was sound keeps that line exactly, which is what keeps every road the test world laid where
@@ -234,7 +264,7 @@ final class RoadPlan {
             Plan held = walk(id, from, to, false, true);
             if (held != null && !held.refused()) plan = held;
         }
-        if (plan != null && plan.refused()) {
+        if (!straight && plan != null && plan.refused()) {
             // Water the walk would not bridge is not the end of the road: the leg is walked again with the bank priced,
             // which steps the line inland along it. A road does not need the water's edge; it needs a way round it.
             Plan inland = walk(id, from, to, true, false);
@@ -294,6 +324,53 @@ final class RoadPlan {
                     from.getX(), from.getZ(), to.getX(), to.getZ(), failed.toString());
             return null;
         }
+    }
+
+    /**
+     * One leg planned straight: the line between its two ends, cut into the sections the pass lays.
+     * <p>
+     * There is no walk and so nothing to choose: the road is the line the surveyor pinned, and what this decides is only
+     * what that line crosses. {@link #sections} is the same reading a walked line gets, so a straight leg meets its water
+     * as the spans its own line crosses and is otherwise the dry sections its own length makes.
+     * <p>
+     * Reading the drawing can fail without the road failing, exactly as it can for a walk: a leg that could not be read
+     * is a road laid straight, which is where every road without marks starts.
+     */
+    private static Plan direct(String id, BlockPos from, BlockPos to) {
+        try {
+            return sections(id, from, to, straightLine(from, to));
+        } catch (RuntimeException failed) {
+            LOGGER.warn("Road plan {}: the drawing could not be read for {}, {} to {}, {}: {}", id,
+                    from.getX(), from.getZ(), to.getX(), to.getZ(), failed.toString());
+            return null;
+        }
+    }
+
+    /**
+     * The blocks of the line between two ends, sampled a block at a time along the longer of the two axes.
+     * <p>
+     * A line of blocks is a staircase, because a block's neighbour is one axis away: the block the line passes through
+     * changes one coordinate at a time. Sampling the line once a block and rounding the other axis onto it gives the
+     * straightest line the grid has, and a sample that moves both axes at once is written as the corner it is - x first,
+     * then z - so every pair of neighbouring points is a step {@link #dense} reads without having to guess at the blocks
+     * between them. A diagonal written as one step would leave the block at its corner out of the line, and that block is
+     * a column the water on the crossing is read at.
+     */
+    private static List<int[]> straightLine(BlockPos from, BlockPos to) {
+        int dx = to.getX() - from.getX();
+        int dz = to.getZ() - from.getZ();
+        int steps = Math.max(Math.abs(dx), Math.abs(dz));
+        List<int[]> line = new ArrayList<>(steps + 1);
+        for (int step = 0; step <= steps; step++) {
+            double along = steps == 0 ? 0.0D : step / (double) steps;
+            int x = (int) Math.round(from.getX() + dx * along);
+            int z = (int) Math.round(from.getZ() + dz * along);
+            int[] last = line.isEmpty() ? null : line.get(line.size() - 1);
+            if (last != null && last[0] == x && last[1] == z) continue;
+            if (last != null && last[0] != x && last[1] != z) line.add(new int[]{x, last[1]});
+            line.add(new int[]{x, z});
+        }
+        return line;
     }
 
     /**

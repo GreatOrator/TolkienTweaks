@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A road in the table can be planned straight instead of searched now, and the Last Bridge's own stretch is:**
+  one line from 4956, -2803 to 5029, -2803 with the Mitheithel cut into a single span. The owner asked why the leg
+  he laid looped, and the walk is the answer: it prices a lane of sidling at 1.5 where sixteen blocks of travel cost
+  16, so any line inside its 192-block corridor that keeps its turns is cheaper than the straight one, and water is
+  priced per lane and per block of depth, so leaving the line to cross where it reads shallow and coming back over
+  the same channel is worth doing - which is 333 stations for 74 blocks, three spans, and a stretch seventy blocks
+  north of the pin. `Roads.Named` carries a `straight` flag now, and a leg with it set is not walked at all:
+  `RoadPlan.direct` samples the line between the two ends a block at a time - a corner written as the two steps it
+  is, so no column is left out of the water reading - and cuts it with the same `sections` a searched line gets, so
+  the water on it is one span, the dry stretches either side are bent through their own marks, and the second walks
+  (banks priced, crossing held) are not taken, because the line is what was asked for. A straight plan refuses only
+  what the line itself cannot cross - water past `MAX_SPAN`, or no bank within `BANK_SEARCH` - and says which
+  stretch and how wide. The Last Bridge leg is the one entry with the flag: 74 blocks, across a channel 55 columns
+  wide at the drawing and about 37 once the map's own bank cut is taken off. `World Gen - Michael Delving` still
+  holds the search's seven sections, and a plan is read back from its own store, so that world keeps the looped line
+  until the road is forgotten at any block of it and planned again.
+  **Seen:** `compileJava -x createMinecraftArtifacts` exits 0. **Not seen in a world:** nothing has been re-planned
+  or laid, and no world has been opened since the flag was written.
+
 - **The Last Bridge's own stretch is in the table: the road the owner laid on 1 December 2026 now plans in a
   fresh world, and crosses the Mitheithel on his own stone pair rather than the standard oak one.** The leg runs
   from the pin he stood at 5029, -2803 west to 4956, -2803, beside the block the East Road's last leg ends on, and

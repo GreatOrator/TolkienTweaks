@@ -942,3 +942,23 @@ stations and `_bridge_1` to `_bridge_3`, every span with `last_end` and `last_mi
 world keeps the line the plan found and a fresh one plans the same leg from these two ends. **Not seen:** he laid
 the ground and reported nothing of a look along it, and nobody has walked the stretch since; this change is the
 record of his laying. Changed: `Roads.java`, `CHANGELOG.md`, `docs/next-up.md`, this file.
+
+**A road in the table can be planned straight, and the Last Bridge's stretch is the first one that is.** The owner
+asked on 1 December 2026 why the leg he had just laid looped instead of running across the river, and the plan's own
+price is the answer: the walk reads the country a lane at a time - sixteen blocks - and charges 1.5 for a lane of
+sidling against 16 for a step of travel, so any line inside its 192-block corridor that keeps a turn or two is
+cheaper than the straight one; water is priced per lane and per block of depth (220 and up), so leaving the line to
+cross where it read shallow and coming back over the same channel was worth doing. What that made of the Mitheithel
+leg is on disk in `World Gen - Michael Delving`: 333 stations for a 74-block leg, four dry sections at 65, 40, 113
+and 48 stations, three spans, a line that reaches seventy blocks north of the pin, and the `doubled` guard firing
+uselessly - its second walk only forbids a lane change on the line it already found. **The fix is an option rather
+than a better walk:** `Roads.Named` takes a `straight` flag, `RoadPlan.of` takes it too, and a leg with it set is
+cut from `straightLine` - the line between the two ends sampled a block at a time, a corner written as its two steps
+so no column is left out of the water reading - by the same `sections` a searched line gets. So the water on the
+line is the span it meets, the dry stretches either side bend through their own marks, and the second walks (banks
+priced, crossing held) are skipped, because the line is what was asked for; a refusal is the line's own and names
+the stretch and its width. The Last Bridge leg is the one entry with the flag: 74 blocks, and a channel 55 columns
+wide at the drawing - about 37 once the map's own bank cut is taken off - against the 96 a span bridges. **Not seen
+in a world:** `compileJava -x createMinecraftArtifacts` exits 0 and nothing else was run. That world keeps the
+search's seven sections until the road is forgotten at any block of it and planned again, which is the owner's to
+do. Changed: `Roads.java`, `RoadPlan.java`, `CHANGELOG.md`, `docs/next-up.md`, this file.
