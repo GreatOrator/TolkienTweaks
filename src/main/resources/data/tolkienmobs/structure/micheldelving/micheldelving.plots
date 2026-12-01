@@ -136,11 +136,11 @@ burrow 88 -9 25 0
 granary 64 -5 42 0
 mill 96 -4 61 0
 town_hole -141 -9 10 0
-byre 4 -2 -102 0
+byre 4 -3 -102 0
 weaver 58 -2 -86 180
 cooper 4 -10 -127 90
 forge 24 -7 -124 180
-chandler 44 -1 -126 180
+chandler 44 -2 -126 180
 bakehouse 68 -1 -122 0
 dairy -120 0 -140 0
 tearoom -60 -6 70 0

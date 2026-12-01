@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The byre and the chandler stand a course lower, and Michel Delving is done: the owner walked the raised
+  town on 1 December 2026 and found those two boxes a block proud.** Both are `lift` rows in
+  `tools/michel_plots.py`, the one knob a piece that stands wrong has that says nothing about its template's floor
+  course: the **byre**, whose 50-by-41 box stands whole on its own terraced garden, goes from nought to **-1**, and
+  the **chandler** - turned about and set down one at twelve, the one piece of the eight with no door block to read a
+  front from - goes from -1 to **-2**. The plan's rows are `byre 4 -3 -102 0` and `chandler 44 -2 -126 180`, and the
+  rest of the 438 are byte-identical: the tool laid both and the ground under them again from scratch, so nothing was
+  typed into the plan by hand, and `PLAN_VERSION` is 15 as it is for every change the plan's own file cannot show.
+  **Checked:** `michel_plots.py` with no arguments prints **59 templates in the table and in the folder, 320 solid
+  boxes, 0 overlapping pairs, 92 doors walked (33 paved, 54 inside, 5 set in a wall), all clear**, with the seven
+  pieces whose way in is an opening rather than a door still listed; `michel_survey.py --write` regenerates the same
+  ground it did before - **320 instances, 118 road tiles, 51 of 61 houses and gates moved, all clear** - because the
+  surveyed seat is the drawing's, not the lift's, so the ground doc needed no change and `michel_grounds.json` is
+  byte-identical. `compileJava -x createMinecraftArtifacts` exits 0. **Not seen in a world:** the two rows are
+  checked in the table only. `World Gen - Michael Delving` holds the town at 14 - its note is
+  `tolkienmobs:arda -40 104 -2740 438-3206cc03 14` - so the note is older than this pass in both its version and its
+  fingerprint and the next walk in, or `/micheldelving raise`, lays the 438 pieces again with these two a course down.
+
 - **The drawing of the three street pieces is drawn from their templates again, so it shows their paving courses.**
   `docs/michel-street-pieces.png` still showed the first versions - a woodpile with no cobblestone under it, a notice
   board with no stone foot and its posts a course short - and there was no tool behind the picture to run.

@@ -10,43 +10,18 @@ Everything this log is waiting on, in one place. **This section and the newest p
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in
 `run/saves` any more. The town lives in **`World Gen - Michael Delving`** (arda), and its note reads
-`tolkienmobs:arda -40 104 -2740 435-8705ef8c 11` - the plan's own 435 pieces at pass 11. The pass is **14**, so the
-town that stands predates the `lift` rows (12), the drape (13) and the town's own people (14).
+`tolkienmobs:arda -40 104 -2740 438-3206cc03 14` - the plan's own 438 pieces at pass 14, walked and raised. The pass is
+**15**, so the town that stands predates the last course the byre and the chandler were given (15), and no other part
+of it is open: **Michel Delving is done.**
 
-**Queued: nothing - the town raises itself now.**
-- **Walk into `World Gen - Michael Delving` and it comes up.** The note's 11 is older than pass 14, so the town
-  does not count as standing: a start plans the raise, and the first player within 192 blocks of the site sets it
-  going - the 438 pieces laid over themselves, then cleared, swept, the ring dressed, both falls built (the mill
-  four up, the trading hall and the well one down, the chandler turned and one down, the burrow's bank north 10 /
-  east 8 / west 8 / south nought) and the town's own people stood. `/micheldelving raise` is that same pass asked
-  for by hand, if waiting for the walk is not convenient. A drape is for a town already raised at 14: it stands the
-  folk too, but it writes the note at 14 with the pieces still at 11, and the raise then answers that the town
-  already stands - so the mill's lift and the burrow's bank would never be built. The drape can be asked for at a
-  start now: a raise the world has only queued gives way to it instead of answering that the town is already being
-  worked, and only a pass that has taken its first step is refused.
-- `/micheldelving plan` after it - it should say the town stands.
-
-**The owner's look, once it has been raised.**
-- The burrow's bank: whether sixteen courses of its box read as a hillside over an eight-column fall, and whether the
-  east fall crowds the mill's plot. `BANK_EAST` is one line if it does.
-- The mill's cap, y 117 to 135: `(63,117,-2664)` and `(63,117,-2658)` are the lower ring's two sides, `(64,135,-2663)`
-  and `(64,135,-2659)` the peak pair. If its four sides read as a cone the mill's roof is right and its 199 stairs
-  stay; if they do not, the mill's own stairs go back as they were. Either way the other eight pieces' stairs are set
-  aside for maintenance - see below - so this look decides the mill alone.
-- The byre's north side (a terraced garden rising to it, not a pit in the lawn), the trading hall's front stair climbing
-  from the north lane, and the byre's open front on the north lane - it has no door block, so it cannot be read offline.
-- The new holes' proportions and house 4's garden gate, which is three rows in from the street; the walled burrow on the
-  south lane at 88, 25.
-- **The town's people**, which pass 14 stands: whether seventy-six reads as the Shire's chief town rather than as a
-  crowd - forty-six hobbits in the burrows and the cottages, thirty Men in the quarter east of the market - and whether
-  any build got its household in the wrong room, since the spots are chosen by the shape of the floors rather than off a
-  table. Every count is one number per build in `MichelDelving.ROLL`, and a body already standing is counted by its
-  build's tag, so changing a count and raising again tops a household up or leaves the extra one where it is.
-- The square's four corners, the High west's verge and the granary's field; the trough's rim at the byre's east end
-  (the basin is 1/8 under it - if it reads too low, the rim drops a course); the lamp posts, nine courses against the
-  town's own four; and the three bigger stalls - the flower stall and the candle stall on the north green either side
-  of the Cross, the brewer's on the south-east green - whose awnings are the pack's own shape and now spruce and dark
-  oak, turned so the low edge of the awning faces the square. A stall turned the wrong way reads as a shed.
+**Michel Delving is done, by the owner's word on 1 December 2026.** The town he walked was the raised one, and the
+look answered with two blocks and nothing else: the **byre** and the **chandler** each stood a course proud, so both
+sink one. That is pass **15** - the byre's row at `4 -3 -102 0`, the chandler's at `44 -2 -126 180`, and the other 436
+rows unchanged. The world's note still says 14, so walking into `World Gen - Michael Delving` (or `/micheldelving
+raise`) lays the town again with those two a course down; that is the last thing Michel Delving is waiting on. The
+trough's rim, the mill's cap, the burrow's bank, the byre's north side and the town's people were all looked at and
+passed on that walk, so none of them is a question any more. **Still owed by his word:** the stairs and the trapdoors
+deferred to maintenance below.
 
 **Not started.**
 - **Which of the five hobbit plans the village actually places, and the weights rebalanced from it.** Blocked:
@@ -88,6 +63,18 @@ it wants doing in halves - a piece half-turned reads worse than one unturned.
 - **The town hall's 32 signs and the market's one are still blank** - they came in blank from the cut and nothing has
   given them lines. `notice.nbt` is the one board that says something now, written as block entities by
   `tools/michel_builds.py`; the same map would serve these if they should read too.
+
+**The byre and the chandler are a course lower, and Michel Delving is finished with them.** The owner walked the
+town at 14 and the picture of it is the byre from the hill north of it: a 50-by-41 box standing whole on its own
+terraced garden, a course over the north lane, with the chandler a course over the works lane behind it. Both are
+`lift` rows, which is the knob for a piece that stands wrong while its template is right, so the byre's is **-1** and
+the chandler's is **-2** - one more down than twelve stood it, after the turn that pass gave it. `michel_plots.py
+--write --write-plan` rewrote the plan from its own table rather than by hand: two rows moved, `byre 4 -3 -102 0` and
+`chandler 44 -2 -126 180`, and the other 436 are byte-identical; **59 templates, 320 boxes, 0 overlapping pairs, 92
+doors walked, all clear**, and `michel_survey.py --write` prints the same ground it did before, because the surveyed
+seat is the drawing's and not the lift's. `PLAN_VERSION` is 15. **Not seen in a world:** the two rows are the table's
+only; `World Gen - Michael Delving` stands at `438-3206cc03 14`, so its note answers for neither this plan nor this
+pass and the next walk in lays the 438 again.
 
 **The new burrow is draped like the mayor's hill.** `Fall` rows name a piece and the reach it is given on each side, and the earthworks build every one of them: the mayor's hill (north 7, east 17, south 30, west 0 - the west face is the burrow lane's cut) and the new burrow (north 10, east 8, west 8, south 0 - its south side is the garden gate on the south lane). Both crowns come from `Shape.foot()`, so a bank rises to the compound's own mound rather than to the oaks on it. `PLAN_VERSION` is 13, so a town laid at twelve is laid again or draped: the hill is 6,984 columns and the bank 1,764, banded 400 at a time. **Not seen in a world:** the bank is arithmetic until a town is raised or draped at thirteen.
 

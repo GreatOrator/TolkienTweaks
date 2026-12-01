@@ -140,17 +140,19 @@ HOUSES = [
 # byre and the weaver alone keep the north lane's row. A ``floor`` is the lowest course its doors
 # stand at, because that is the one a hobbit walks in at.
 WORKSHOPS = [
-    dict(piece="byre", corner=(4, -102), rot=0, floor=13, front="south", sit="bottom",
+    dict(piece="byre", corner=(4, -102), rot=0, floor=13, front="south", sit="bottom", lift=-1,
          why="the byre, 50 by 41, standing whole: its terraced garden rises from the north lane to "
-             "its door, and the works lane runs at its back"),
+             "its door, and the works lane runs at its back; the owner's look found it a course "
+             "high over the lane, so the box sinks one"),
     dict(piece="weaver", corner=(58, -86), rot=180, floor=1, front="south",
          why="the weaver's shop, turned so its door faces the north lane"),
     dict(piece="cooper", corner=(4, -127), rot=90, floor=10, front="south",
          why="the cooper's, turned so its three doors open on the works lane"),
     dict(piece="forge", corner=(24, -124), rot=180, floor=7, front="south",
          why="the forge, turned so its door opens on the works lane"),
-    dict(piece="chandler", corner=(44, -126), rot=180, floor=0, front=None, lift=-1,
-         why="the chandler's, the one of the eight with no door block to read"),
+    dict(piece="chandler", corner=(44, -126), rot=180, floor=0, front=None, lift=-2,
+         why="the chandler's, the one of the eight with no door block to read: turned about and "
+             "set down one, and one more by the owner's look, which found it still a course proud"),
     dict(piece="bakehouse", corner=(68, -122), rot=0, floor=1, front=None, on_paving=True,
          why="the bakehouse, its two long sides on its own close"),
     dict(piece="dairy", corner=(-120, -140), rot=0, floor=2, front=None, on_paving=True,

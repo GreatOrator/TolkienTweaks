@@ -879,3 +879,20 @@ fences and walls as posts, slabs as half a course, stairs as a step, water a lit
 wall sign as a plate on the near face of its cell (the first version hung the plates a course in front of the board,
 which read as paper floating in the air). Re-run it after any change to those three pieces; it prints the size and
 block count it drew, which is the same pair the card prints.
+
+**Michel Delving is done: the byre and the chandler are a course lower, and the owner has called the town finished.**
+He walked the raised town on 1 December 2026 - it stands at pass 14, `cuts/micheldelving/_stands.txt` reading
+`tolkienmobs:arda -40 104 -2740 438-3206cc03 14` - and his answer was two blocks: the byre and the chandler each stood
+a course proud of the lane they open onto. Both are `lift` rows in `tools/michel_plots.py`, which is the knob for a
+piece that stands wrong while its template is right and says nothing about its floor course: the byre's goes from
+nought to -1 (it stands whole on its own terraced garden, so its garden sinks with it) and the chandler's from -1 to -2
+(after the turn twelve gave it, which is the only reason a piece with no door block had a course to give at all). The
+plan was regenerated from the table, not edited: **two rows moved** - `byre 4 -3 -102 0` and `chandler 44 -2 -126 180`
+- and the other 436 are byte-identical; **59 templates in the table and in the folder, 320 solid boxes, 0 overlapping
+pairs, 92 doors walked, all clear**; `michel_survey.py --write` prints the same survey it did before (320 instances,
+118 road tiles, all clear) and `tools/michel_grounds.json` is unchanged, because the ground doc records the drawing's
+own seat and the lift is applied on top of it. `PLAN_VERSION` is **15**. `compileJava -x createMinecraftArtifacts`
+exits 0. **What is left:** walk into `World Gen - Michael Delving` - the note is older than this pass in version and in
+fingerprint - and the 438 pieces lay again with the two a course down; then the town wants no more looking. The stairs
+and the trapdoors are still deferred to maintenance, by his word of the same day, and the town hall's blank signs and
+the market's are still in `docs/next-up.md`. **Not seen in a world:** the two rows are the table's only.

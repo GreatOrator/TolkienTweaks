@@ -257,8 +257,11 @@ public final class MichelDelving {
      * people: every build the roll names gets the household its rooms are drawn for, hobbits where they live and Men
      * in the quarter east of the market, and a raise, a drape or a resumed pass counts the ones already standing by
      * the build's own tag before it stands any, so a town dressed twice has the same crowd rather than two of it.
+     * Fifteen sets the byre and the chandler a course lower than fourteen stood them: both boxes read a course
+     * proud of the lane they open onto, so the byre sinks its whole garden with it and the chandler follows
+     * twelve's turn with a second course down.
      */
-    private static final int PLAN_VERSION = 14;
+    private static final int PLAN_VERSION = 15;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
