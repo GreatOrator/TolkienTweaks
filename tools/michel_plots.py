@@ -105,7 +105,7 @@ YARDS = [
 HOUSES = [
     dict(piece="market", corner=(-24, -18), rot=0, floor=0, front=None, on_paving=True,
          why="the square is the crossroads, and the pin stands in it"),
-    dict(piece="well", corner=(27, -20), rot=0, floor=0, front=None, on_paving=True,
+    dict(piece="well", corner=(27, -20), rot=0, floor=0, front=None, on_paving=True, lift=-1,
          why="the well yard, a widening east of the square"),
     dict(piece="auction_house", corner=(-68, 3), rot=0, floor=0, front="north",
          why="on the High west of the square, its portico to the lane; it carries no door block, "
@@ -115,7 +115,7 @@ HOUSES = [
          why="its courtyard is the east third of the box, so the close is its front"),
     dict(piece="mathom_house", corner=(8, -57), rot=0, floor=1, front="north",
          why="two doors on the north face; the north lane is its forecourt"),
-    dict(piece="trading_hall", corner=(60, -57), rot=0, floor=6, front="north", sit="bottom",
+    dict(piece="trading_hall", corner=(60, -57), rot=0, floor=6, front="north", sit="bottom", lift=-1,
          why="a counting house on the north lane, standing whole: the six-course stair of its "
              "front court climbs from the lane to its doors"),
     dict(piece="blockhouse", corner=(96, -117), rot=0, floor=0, front="south",
@@ -128,7 +128,7 @@ HOUSES = [
          why="the walled burrow, 26 by 32: its garden gate on the south lane, the mill across it"),
     dict(piece="granary", corner=(64, 42), rot=0, floor=3, front="south",
          why="raised on its piers, deck at course 3, at the south row's back"),
-    dict(piece="mill", corner=(96, 61), rot=0, floor=5, front="north",
+    dict(piece="mill", corner=(96, 61), rot=0, floor=5, front="north", lift=4,
          why="south-east with its own pond, mill door on the south lane"),
     dict(piece="town_hole", corner=(-141, 10), rot=0, floor=9, front="west",
          why="west face on the burrow lane; its 55 by 60 hill fills the south-west"),
@@ -149,7 +149,7 @@ WORKSHOPS = [
          why="the cooper's, turned so its three doors open on the works lane"),
     dict(piece="forge", corner=(24, -124), rot=180, floor=7, front="south",
          why="the forge, turned so its door opens on the works lane"),
-    dict(piece="chandler", corner=(44, -126), rot=0, floor=0, front=None,
+    dict(piece="chandler", corner=(44, -126), rot=180, floor=0, front=None, lift=-1,
          why="the chandler's, the one of the eight with no door block to read"),
     dict(piece="bakehouse", corner=(68, -122), rot=0, floor=1, front=None, on_paving=True,
          why="the bakehouse, its two long sides on its own close"),
@@ -883,7 +883,10 @@ def main(argv):
             ground = GROUND
         row.setdefault("floor", 0)
         row["ground"] = ground
-        row["y"] = ground - stands_on(row)
+        # ``lift`` is a piece laid a course or four off its own ground on purpose: positive raises it,
+        # negative sinks it. It is the one knob for a piece the world says stands wrong without
+        # meaning anything about the template's own floor course.
+        row["y"] = ground - stands_on(row) + row.get("lift", 0)
 
     # --- every piece is a file, and there are nineteen of them ---------------------------------
     missing = [p for p in PIECES if not (FOLDER / (p + ".nbt")).exists()]

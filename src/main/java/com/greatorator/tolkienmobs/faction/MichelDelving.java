@@ -153,7 +153,7 @@ public final class MichelDelving {
      * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
      * plan's, and laying one twice is the same piece - and then settles its ground.
      */
-    private static final int PLAN_VERSION = 11;
+    private static final int PLAN_VERSION = 12;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
