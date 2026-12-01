@@ -106,6 +106,27 @@ public final class MichelDelving {
     private static final int HILL_NORTH = 7;
     private static final int HILL_EAST = 17;
     private static final int HILL_SOUTH = 30;
+    /** How far outside the new burrow's box its bank falls away, in columns, on its three flat sides. */
+    private static final int BANK_NORTH = 10;
+    private static final int BANK_EAST = 8;
+    private static final int BANK_WEST = 8;
+
+    /**
+     * A piece whose own box stands as a wall against the lawn, and the ground it is given outside it.
+     * <p>
+     * A cut-away build is a box of earth with a house inside, so a pass that settles only the town's ring cannot reach
+     * its faces and cutting its rim inside the box only chamfers a prism. The fall is built <em>outside</em> instead:
+     * the ground raised to a line from the crown at the box's edge to the country's ground at that side's own reach.
+     * Each side names its reach, because the sides are not alike - the Town Hole's west face is the burrow lane's cut
+     * and is left at nought, and the new burrow fronts the south lane through its own garden, so its three flat sides
+     * are the north, the east and the west.
+     */
+    private record Fall(String piece, int north, int east, int south, int west) {}
+
+    private static final Fall MAYORS_HILL = new Fall("town_hole", HILL_NORTH, HILL_EAST, HILL_SOUTH, 0);
+    private static final Fall BURROWS_BANK = new Fall("burrow", BANK_NORTH, BANK_EAST, 0, BANK_WEST);
+    /** Every piece the earthworks give a fall to, in the order the bands are built. */
+    private static final List<Fall> FALLS = List.of(MAYORS_HILL, BURROWS_BANK);
     /** How many columns of the hill's skirt one unit of work takes. */
     private static final int HILL_PER_UNIT = 400;
     /** How many columns of the site or the ring one unit of work takes. */
@@ -153,7 +174,7 @@ public final class MichelDelving {
      * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
      * plan's, and laying one twice is the same piece - and then settles its ground.
      */
-    private static final int PLAN_VERSION = 12;
+    private static final int PLAN_VERSION = 13;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
@@ -619,11 +640,11 @@ public final class MichelDelving {
         }
         source.sendSuccess(() -> Component.literal(olderPass
                 ? "Settling Michel Delving's ground, laid by an older pass: the country out of its hollows, the ring, the"
-                + " mill's basin and the mayor's hill, no block of the town laid."
+                + " mill's basin and the falls the pieces are given, no block of the town laid."
                 : onTheGround
                         ? "Settling Michel Delving's ground on the pieces that are down, the note naming an older plan:"
-                        + " the ring, the mill's basin and the mayor's hill, no block of the town laid."
-                        : "Dressing Michel Delving again: the ring, the mill's basin and the mayor's hill, no block of the"
+                        + " the ring, the mill's basin and the falls the pieces are given, no block of the town laid."
+                        : "Dressing Michel Delving again: the ring, the mill's basin and the falls the pieces are given, no block of the"
                         + " town laid."), true);
         return 1;
     }
@@ -728,7 +749,7 @@ public final class MichelDelving {
             forget(level);
             LOGGER.info("Michel Delving: the town stands at {} - {} pieces laid, {} columns cleared, {} blocks of"
                             + " the country's trees taken out, {} blocks of ground moved in the ring, {} in the mill's"
-                            + " basin and {} on the mayor's hill, in {} ticks ({} s)",
+                            + " basin and {} on the falls the pieces are given, in {} ticks ({} s)",
                     work.pin.toShortString(), work.plan.pieces().size(), work.cleared, work.trees,
                     work.draped, work.basin, work.hill, work.ticks,
                     String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D));
@@ -1057,7 +1078,7 @@ public final class MichelDelving {
         }
 
         /**
-         * The two earthworks the survey left, each run once: the mill's basin and the mayor's hill.
+         * The two earthworks the survey left, each run once: the mill's basin and the falls the pieces are given.
          * <p>
          * The mill's water is its own lowest course and the clear opens it as it opens any column whose top is under
          * the country's ground; the basin pass takes anything still standing over the water, so the cut cannot be
@@ -1141,14 +1162,21 @@ public final class MichelDelving {
 
     /** How many columns the mayor's hill's fall is built over, or nought when there is no hole. */
     private static int hillColumns(ServerLevel level, Plan read) throws IOException {
-        Piece hole = read.pieces().stream().filter(piece -> piece.name().equals("town_hole")).findFirst()
+        int total = 0;
+        for (Fall fall : FALLS) total += fallColumns(level, read, fall);
+        return total;
+    }
+
+    /** How many columns one piece's fall is built over, or nought when this town has no such piece. */
+    private static int fallColumns(ServerLevel level, Plan read, Fall fall) throws IOException {
+        Piece piece = read.pieces().stream().filter(p -> p.name().equals(fall.piece())).findFirst()
                 .orElse(null);
-        if (hole == null) return 0;
-        Vec3i size = size(raw(level, hole.name()));
-        boolean turned = hole.turn() == Rotation.CLOCKWISE_90 || hole.turn() == Rotation.COUNTERCLOCKWISE_90;
+        if (piece == null) return 0;
+        Vec3i size = size(raw(level, piece.name()));
+        boolean turned = piece.turn() == Rotation.CLOCKWISE_90 || piece.turn() == Rotation.COUNTERCLOCKWISE_90;
         int wide = turned ? size.getZ() : size.getX();
         int deep = turned ? size.getX() : size.getZ();
-        return (wide + HILL_EAST) * (deep + HILL_NORTH + HILL_SOUTH);
+        return (wide + fall.east() + fall.west()) * (deep + fall.north() + fall.south());
     }
 
     /**
@@ -1171,7 +1199,26 @@ public final class MichelDelving {
      */
     private static int hill(ServerLevel level, Plan read, BlockPos pin, CutCommands.Shape shape,
                             int lowX, int lowZ, int lowY, int from, int upto) throws IOException {
-        Piece hole = read.pieces().stream().filter(piece -> piece.name().equals("town_hole")).findFirst()
+        int moved = 0;
+        int offset = 0;
+        for (Fall fall : FALLS) {
+            int columns = fallColumns(level, read, fall);
+            int lo = Math.max(from - offset, 0);
+            int hi = Math.min(upto - offset, columns);
+            if (lo < hi) moved += fall(level, read, pin, shape, lowX, lowZ, lowY, fall, lo, hi);
+            offset += columns;
+        }
+        return moved;
+    }
+
+    /**
+     * One piece's fall, a band of columns at a time: the mayor's hill and the new burrow's bank are built alike.
+     *
+     * @return how many blocks were moved
+     */
+    private static int fall(ServerLevel level, Plan read, BlockPos pin, CutCommands.Shape shape,
+                            int lowX, int lowZ, int lowY, Fall fall, int from, int upto) throws IOException {
+        Piece hole = read.pieces().stream().filter(piece -> piece.name().equals(fall.piece())).findFirst()
                 .orElse(null);
         if (hole == null) return 0;
         Vec3i size = size(raw(level, hole.name()));
@@ -1180,20 +1227,21 @@ public final class MichelDelving {
         int deep = turned ? size.getX() : size.getZ();
         int holeX = pin.getX() + hole.dx();
         int holeZ = pin.getZ() + hole.dz();
-        int gridWide = wide + HILL_EAST;
-        int gridDeep = deep + HILL_NORTH + HILL_SOUTH;
+        int gridWide = wide + fall.east() + fall.west();
+        int gridDeep = deep + fall.north() + fall.south();
         int moved = 0;
         for (int index = Math.max(0, from); index < Math.min(upto, gridWide * gridDeep); index++) {
-            int dx = index / gridDeep;
-            int dz = index % gridDeep - HILL_NORTH;
-            if (dx < wide && dz >= 0 && dz < deep) continue;
-            int outX = dx < wide ? 0 : dx - (wide - 1);
+            int dx = index / gridDeep - fall.west();
+            int dz = index % gridDeep - fall.north();
+            if (dx >= 0 && dx < wide && dz >= 0 && dz < deep) continue;
+            int outX = dx < 0 ? -dx : (dx >= wide ? dx - (wide - 1) : 0);
             int outZ = dz < 0 ? -dz : (dz >= deep ? dz - (deep - 1) : 0);
             int reach;
-            if (dz < 0) reach = HILL_NORTH;
-            else if (dz >= deep) reach = HILL_SOUTH;
+            if (dz < 0) reach = fall.north();
+            else if (dz >= deep) reach = fall.south();
             else reach = Integer.MAX_VALUE;
-            if (outX > 0) reach = Math.min(reach, HILL_EAST);
+            if (dx < 0) reach = Math.min(reach, fall.west());
+            else if (dx >= wide) reach = Math.min(reach, fall.east());
             if (reach == Integer.MAX_VALUE) continue;
             double distance = Math.sqrt((double) outX * outX + (double) outZ * outZ);
             if (distance >= reach) continue;
