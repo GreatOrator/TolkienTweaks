@@ -816,3 +816,16 @@ walked, all clear. **One thing regenerated with it:** `docs/michel-delving-groun
 the table, and its chandler row reads rot 180, which is what the plan has said since the lift pass. **Not seen in a
 world:** nothing raised; the stalls are files and rows, and the look that matters is whether an awning turned to the
 square reads as a market.
+
+**Bucklebury's street is settled: it generates.** It has been watched working on several fresh towns, so the hold
+in `Roads.waits` - a road that names a build waits for that build, and this one names `bucklebury` - is doing its job
+and needs no change; the road's own coarse dirt and its 51 stations from 1477, -3271 are confirmed in world. The ford at
+1,321, -1,762 is the one road still waiting a look.
+**The Michel street pieces, by contrast, are still numbers:** the three the town drew itself (trough, woodpile, notice
+board), the thirteen pack templates and the 89 lamps, benches and signposts stand in the plan and in no world - the
+save's note says pass 11 against `PLAN_VERSION` 14 - so `/micheldelving raise` in `Michael Delving - 4` is what puts
+them down, and the owner's look is the trough's rim (its basin stands 1/8 under the rim), the pack lamp post's nine
+courses against the town's own four, and the three new stalls' awnings. **One thing found while asking that question:**
+`notice.nbt` carries three `oak_wall_sign`s and no block entity on any of them, and nothing in the mod writes sign text,
+so the board reads blank; it is in `docs/next-up.md` as an open item, and `docs/michel-street-pieces.png` still draws
+the pieces' first versions without their paving courses.

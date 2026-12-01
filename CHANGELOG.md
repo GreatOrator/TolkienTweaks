@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Bucklebury's street is confirmed in a world.** `tolkienmobs:roads/planned_1477_-3271_1480_-3223` is held in
+  `Roads.waits` - a road of a build's own waits for that build, the way a town's hall does - and the owner has watched
+  it lay itself on several fresh towns, so the hold is what makes it work and there is nothing left to look at: the
+  street, its coarse dirt and its fifty-one stations from 1477, -3271 north to the town are the real thing.
+- **The plots table's street paragraph counts the three new stalls**: thirteen templates are cropped out of the pack
+  rather than ten, seven stalls stand in the square's greens rather than four, and the paragraph says what turns them -
+  the awning's counter is on its high side and falls to the piece's own +x. The table is regenerated with it; the plan
+  is unchanged at 438 pieces.
+
 - **The pack's three bigger slab-canopy stalls come into the town - a flower stall, a candle stall and a brewer's stall -
   re-cut in spruce and dark oak and placed round the market square.** They were left out of `tools/michel_pack.py`
   because their awnings are timber the town does not build in: `stall_flowers` (6 by 7 by 11, 148 blocks) is 41
