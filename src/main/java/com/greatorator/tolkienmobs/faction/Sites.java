@@ -682,8 +682,13 @@ public final class Sites extends SavedData {
             // only an unbuilt site is re-seated, so a camp already up stays where it stands.
             if (!existing.built()) {
                 BlockPos pinned = Pins.at(level, structure);
-                if (pinned != null && (existing.centre().getX() != pinned.getX()
-                        || existing.centre().getZ() != pinned.getZ())) {
+                Vec3i size = pinned == null ? null : footprint(level, structure);
+                // Read as the middle the site's centre holds rather than the corner the pin names, so a site
+                // written down before this rule - holding the pin itself - is re-seated once rather than on
+                // every look.
+                BlockPos middle = size == null ? pinned : centreAt(structure, pinned, size);
+                if (middle != null && (existing.centre().getX() != middle.getX()
+                        || existing.centre().getZ() != middle.getZ())) {
                     SITES.remove(player.getUUID());
                     store.setDirty();
                     existing = null;
@@ -1185,8 +1190,10 @@ public final class Sites extends SavedData {
             // stays where it stands rather than being doubled at the new pin.
             if (site != null && !site.built() && level.dimension().equals(site.dimension())) {
                 BlockPos pinned = Pins.at(level, structure);
-                if (pinned != null
-                        && (site.centre().getX() != pinned.getX() || site.centre().getZ() != pinned.getZ())) {
+                Vec3i size = pinned == null ? null : footprint(level, structure);
+                BlockPos middle = size == null ? pinned : centreAt(structure, pinned, size);
+                if (middle != null
+                        && (site.centre().getX() != middle.getX() || site.centre().getZ() != middle.getZ())) {
                     SITES.remove(key);
                     site = null;
                     instance(level).setDirty();
@@ -1289,10 +1296,12 @@ public final class Sites extends SavedData {
             // The same rule as {@link #plan}'s, asked on every look: a world that wrote the site down before the pin
             // existed carries the guess in its own file, and re-taking the page is not something a player should have
             // to know to do. Read from the pin, the gate that waits for the player is the gate at the camp.
-            BlockPos seated = Pins.at(level, site.structure());
-            if (seated != null && (site.centre().getX() != seated.getX()
-                    || site.centre().getZ() != seated.getZ())) {
-                site = new Site(site.player(), site.dimension(), seated, site.structure(), site.keeper(),
+            BlockPos pinned = Pins.at(level, site.structure());
+            Vec3i size = pinned == null ? null : footprint(level, site.structure());
+            BlockPos middle = size == null ? pinned : centreAt(site.structure(), pinned, size);
+            if (middle != null && (site.centre().getX() != middle.getX()
+                    || site.centre().getZ() != middle.getZ())) {
+                site = new Site(site.player(), site.dimension(), middle, site.structure(), site.keeper(),
                         false, site.found(), site.country(), site.road());
                 SITES.put(player.getUUID(), site);
                 instance(level).setDirty();
@@ -1326,7 +1335,13 @@ public final class Sites extends SavedData {
         // not dropped onto a slope the drawing never knew about.
         BlockPos scouted = Pins.at(level, structure);
         if (scouted != null) {
-            return new ArdaSurvey.Ground(ArdaMap.sample(scouted.getX(), scouted.getZ()).country(), scouted);
+            // A pin names the corner the build is laid from; a site's centre is the middle of the ground that
+            // laying will take, which is what the drawing's own answer already is and what every reader of a site
+            // assumes. Stored as the corner, the reach a build arms itself from was measured to its own corner:
+            // Weathertop is 121 across, so its middle stood 85 blocks from the trigger and walking up to the hill
+            // raised nothing.
+            return new ArdaSurvey.Ground(ArdaMap.sample(scouted.getX(), scouted.getZ()).country(),
+                    centreAt(structure, scouted, size));
         }
         // A landmark is looked for from the middle of the country the books give it, so the hilltop
         // stands in the heart of Eriador whether the page was taken in the Shire, in Bree or at the
@@ -1352,6 +1367,21 @@ public final class Sites extends SavedData {
                 size.getX(), size.getZ(), structure.hashCode(), 0, CANON_REACH);
         return ground != null ? ground : ArdaSurvey.find(level, from, ArdaMap.Country::land,
                 size.getX(), size.getZ(), structure.hashCode(), 0, CANON_REACH);
+    }
+
+    /**
+     * The middle of the ground a pin names, which is where a site's centre sits.
+     * <p>
+     * A pin is the corner a build is laid from - its north-west one, or its front's south-west for a piece that is
+     * laid back from the face a builder stood at - and a site's centre is the middle of the footprint that corner
+     * opens onto. Half a footprint is a long way on a hilltop: kept apart, the build armed itself from a block 85
+     * blocks off its own middle.
+     */
+    private static BlockPos centreAt(String structure, BlockPos pinned, Vec3i size) {
+        BlockPos corner = FRONT_CORNER.contains(structure)
+                ? pinned.offset(0, FRONT_DROP, -(size.getZ() - 1))
+                : pinned;
+        return corner.offset(size.getX() / 2, 0, size.getZ() / 2);
     }
 
     /** A template's own size, or null when there is no such template to build. */

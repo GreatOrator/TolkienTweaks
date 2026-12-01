@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A pinned build arms itself from the middle of its footprint now, not from its own corner: the reach that raises a
+  building was measured from the pin, so a player walking up to a 121-block hilltop could never get inside it.**
+  `Sites.survey` wrote the pin straight in as the site's centre, and every reader of a site takes that centre for the
+  middle of the ground - `road` and `dress` subtract half a footprint to find the corner, `standingBlocks` does the
+  same, and `ArdaSurvey`'s own answer is a middle (`x + wide / 2`) - so a pinned site was the one shape whose centre
+  was a corner. Weathertop was planted at 3181, 146, -2873, which is its north-west corner, and the 64-block reach was
+  a circle round that block while the hill's middle, 3241, 146, -2813, sat 85 blocks away: walking up to the hill
+  raised nothing, and nothing was logged because the reach test is a silent `continue`. The closest the owner came on
+  1 December 2026 was the road's own sign post at 3146, -2815 - 67.7 blocks, four short. `Sites.centreAt` reads a pin
+  as the middle of the footprint it opens onto (the north-west corner, or the front's south-west for a piece laid back
+  from the face a builder stood at), `survey` keeps that as the centre, and the three places that compare a site
+  against its pin - `plan`, `scenery` and the re-seat in `tick`, which used to write the pin in as the centre - read
+  the same middle, so a site written down before this rule is re-seated once rather than on every look. `build` is
+  untouched: a pinned building is still laid from the pin itself.
+  **Checked:** `compileJava -x createMinecraftArtifacts --no-build-cache` exits 0 and `git diff --check` is clean. The
+  audit of every reader: `centre()` is used as a corner in exactly three places - `plan`, `scenery`, `tick` - and all
+  three were the pin comparison, now read as the middle; the rest (`standingBlocks`, `road`, `dress`, `raisedAt`,
+  `locate`, the campaign's keeper reaches and the waypoints) already subtract or assume the middle, which is what
+  `ArdaSurvey` answers and what `Sites.laid` writes when another hand lays a build.
+  **Not seen in a world:** no world was loaded. `World Gen - Michael Delving` holds weathertop with the pin as its
+  centre (3181, 146, -2873), so the first approach re-seats that record to 3241, 146, -2813, and the hill then rises
+  the moment a player is within 64 blocks of the hill's own middle. The ground under the footprint falls 138 to 170,
+  so the seat will bed the hill into that slope - that is the look still owed.
+
 - **The byre and the chandler stand a course lower, and Michel Delving is done: the owner walked the raised
   town on 1 December 2026 and found those two boxes a block proud.** Both are `lift` rows in
   `tools/michel_plots.py`, the one knob a piece that stands wrong has that says nothing about its template's floor

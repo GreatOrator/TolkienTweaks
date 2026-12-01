@@ -49,9 +49,12 @@ it wants doing in halves - a piece half-turned reads worse than one unturned.
   inner and outer corners is the natural follow-up, and the 2,031 of 2,780 stairs the rule cannot read stay as they are.
 
 **Elsewhere in the pack, from the log below.**
-- **Weathertop** - the pin at `3241, 146, -2813` has never been raised, and its shoulder is laid only on the approach:
-  start a world, walk within four chunks, and look at the north and east feet for ground falling at about a third of a
-  block per block rather than as a face.
+- **Weathertop** - planted and still unraised in `World Gen - Michael Delving`, whose record holds the pin itself as its
+  centre: the next walk re-seats it to `3241, 146, -2813` and raises the hill once a player is within 64 blocks of
+  *that* block, the middle of the footprint rather than the pin. The reach was measured from the pin - the north-west
+  corner - until 1 December 2026, which is why walking up to the hill never raised it. The look owed is the north and
+  east feet on the approach: ground falling at about a third of a block per block rather than as a face, and the hill
+  bedded into a slope that falls 138 to 170 under its footprint.
 - **Bree** - twenty folk stand only in a world started with the pin; a town that already holds Bree needs `/bree folk`.
   Open looks: whether twenty reads as a town, the face on the human model
   (`middle-earth/barliman_butterbur.png`), and the block under Barliman at 132. The north-west bank cut (`DRESS_VERSION`

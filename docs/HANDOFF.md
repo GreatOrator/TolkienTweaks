@@ -896,3 +896,18 @@ exits 0. **What is left:** walk into `World Gen - Michael Delving` - the note is
 fingerprint - and the 438 pieces lay again with the two a course down; then the town wants no more looking. The stairs
 and the trapdoors are still deferred to maintenance, by his word of the same day, and the town hall's blank signs and
 the market's are still in `docs/next-up.md`. **Not seen in a world:** the two rows are the table's only.
+
+**A pinned build arms itself from the middle of its footprint now.** The reach that raises a site was measured from
+`site.centre()`, and `Sites.survey` wrote the pin in as that centre - a pin being the corner a build is laid from,
+not its middle - so Weathertop, 121 across, armed itself only inside a 64-block circle round its north-west corner
+while its middle stood 85 blocks away: the owner walked up to it on 1 December 2026 and it never rose, with nothing in
+the log, because the reach test is a silent `continue`. `Sites.centreAt` reads a pin as the middle of the footprint it
+opens onto (the north-west corner, or the front's south-west for a piece laid back from the builder's face), `survey`
+stores that, and the three pin comparisons - `plan`, `scenery`, and `tick`'s re-seat, which used to write the pin in as
+the centre - all read it, so a record already holding the pin is re-seated once on its next approach. Every other
+`centre()` reader already assumes a middle (`road`, `dress`, `standingBlocks`, `raisedAt`, `locate`, the campaign's
+keeper reaches, the waypoints), which is what `ArdaSurvey` answers and what `Sites.laid` writes. `build` still lays a
+pinned build from the pin. `World Gen - Michael Delving` still holds weathertop's old record and the floating
+`/tmplace` copy the owner laid at his feet was cut back out of that world the same day with `tools/chunk_trim.py` -
+105 chunks over x 199-207 by z -188..-180, backed up under `run/chunk-trim-backup/20261201-081802` - so the world is
+clean and waiting for the walk. **Not seen in a world:** compiled only.
