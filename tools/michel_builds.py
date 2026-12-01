@@ -20,6 +20,11 @@ Every piece is built on the same grid the plan reads:
 * **street furniture** is counted in blocks, not in storeys: a post and a lantern, a bench of
   slabs and fence legs, a signpost with a board on a log.
 
+A piece may also carry block entities, and the notice board does: its three ``oak_wall_sign``s
+carry the town's notices, because a sign written into a template is worth nothing without the
+text a sign's block entity holds, and a board of blank pages is not a notice board. Nothing
+else in the town is a block entity yet.
+
 Run it with no arguments to rewrite every piece; ``--only NAME`` writes one and leaves the rest.
 It prints what it wrote, with the size, the block count and the course every door stands at, so a
 piece that comes out wrong says so before the plan is read again.
@@ -352,6 +357,9 @@ def notice():
 
     The foot is the piece's own paving - a course of stone brick under the posts and the board -
     so the board stands on stone where the plan sets its bottom course into the ground's top one.
+
+    The signs' own lines are in :data:`SIGNS` and are written as the blocks' block entities; the
+    cells here are the ones the notices hang in, and each faces the same way the sign does.
     """
     cells = {}
     fill(cells, 0, 0, 0, 4, 0, 1, "stone_bricks")
@@ -400,6 +408,45 @@ def pine_tree():
     return cells, (7, 8, 7)
 
 
+#: A sign's four lines, and none at all: the back of every board stays blank.
+BLANK = ("", "", "", "")
+
+
+def sign(lines, waxed=True):
+    """One sign's block entity, in the shape this version reads it.
+
+    ``SignBlockEntity.saveAdditional`` stores ``front_text`` and ``back_text`` by ``SignText``'s
+    codec - four ``messages``, a ``color`` and ``has_glowing_text`` - and ``is_waxed`` beside
+    them. A message is a plain string and is read as literal text: ``ComponentSerialization.CODEC``
+    tries ``Codec.STRING`` before the full component, so a notice needs no JSON round it. The
+    board is waxed so the town's own notices cannot be written over.
+    """
+    return {
+        "id": "minecraft:sign",
+        "front_text": {
+            "messages": gb.NbtList(8, lines),
+            "color": "black",
+            "has_glowing_text": gb.NbtByte(0),
+        },
+        "back_text": {
+            "messages": gb.NbtList(8, BLANK),
+            "color": "black",
+            "has_glowing_text": gb.NbtByte(0),
+        },
+        "is_waxed": gb.NbtByte(1 if waxed else 0),
+    }
+
+
+#: The block entities a piece carries, by the cell they stand in and the lines written on it.
+SIGNS = {
+    "notice": {
+        (1, 1, 1): ("TOWN HOLE", "open all hours", "the lane west", "mind the step"),
+        (2, 2, 1): ("MARKET DAY", "Thursday dawn", "stalls to let", "ask the Mayor"),
+        (3, 1, 1): ("LOST: one goat", "brown, answers", "to Bramble", "reward: thanks"),
+    },
+}
+
+
 BUILDS = {
     "house_a": lambda: house(9, 9),
     "house_b": lambda: house(11, 9, wall="white_wool", trim="oak_log",
@@ -426,7 +473,9 @@ BUILDS = {
 def write(name):
     cells, size = BUILDS[name]()
     path = FOLDER / (name + ".nbt")
-    gb.write_tile(cells, (0, 0, 0), size, path, False)
+    signs = SIGNS.get(name)
+    nbt = None if signs is None else {pos: sign(lines) for pos, lines in signs.items()}
+    gb.write_tile(cells, (0, 0, 0), size, path, False, nbt)
     return path, size, cells
 
 

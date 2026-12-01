@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The notice board's three signs read now - the piece carries their lines as block entities, so the board is a
+  notice board and not three blank pages.** `notice.nbt` held three `oak_wall_sign`s and no block entity on any of
+  them, and nothing in the mod writes sign text, so the board would have read blank in game. `tools/michel_builds.py`
+  now writes them through `grab_build.write_tile`'s own `nbt` map, which is where a structure file keeps a block
+  entity: **TOWN HOLE / open all hours / the lane west / mind the step** on the west sign, **MARKET DAY / Thursday
+  dawn / stalls to let / ask the Mayor** on the upper middle one, and **LOST: one goat / brown, answers / to Bramble /
+  reward: thanks** on the east. Each message is a bare string and is read as literal text, which is what this
+  version's codec does with one - `ComponentSerialization.CODEC` tries `Codec.STRING` before the full component, so no
+  JSON is needed round a notice - and the fields are the ones `SignBlockEntity.saveAdditional` writes: `front_text`
+  and `back_text` from `SignText`'s codec, four `messages` with a `color` and `has_glowing_text` each, and `is_waxed`
+  beside them. The board is waxed so the town's notices cannot be written over, its front carries the lines and its
+  back is blank. **No Java change was needed:** `MichelDelving.lay` places the piece with `StructureTemplate`, which
+  loads a template's block entity into every cell that carries one. **Checked:** the piece written again and read back
+  - 33 blocks, 5 by 4 by 2, three `minecraft:sign` entities at (1,1,1), (2,2,1) and (3,1,1), waxed, four lines each -
+  and `michel_plots.py --write --write-plan` rewrote the plan and its doc byte-identically, so no row moved: 438
+  pieces, 59 templates, 320 boxes, no overlapping pair, 92 doors walked, all clear. **Not seen in a world:** no client
+  ran, and a town that already held the board would keep blank signs, because vanilla writes a template's block
+  entity only into a cell it actually set - the owner's save has not laid this piece, so its first raise brings the
+  lines.
+
 - **The build runs on Gradle 9.9.3, the current release.** The wrapper moves from 9.9.1 (10 November 2026) to
   9.9.3 (27 November 2026): `distributionUrl` in `gradle/wrapper/gradle-wrapper.properties` is the only line that
   changed - the `gradlew` scripts and the wrapper jar were byte-identical between the two, and the jar on disk hashes

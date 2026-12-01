@@ -87,10 +87,9 @@ it wants doing in halves - a piece half-turned reads worse than one unturned.
   against the template's own air. **To decide:** a channel of the hall's own stone, or take the standing water out.
 - **`docs/michel-street-pieces.png`** - still draws the first versions of the three street pieces, without their two
   paving courses.
-- **The notice board's three signs are blank** - `notice.nbt` carries no block entity on any of its `oak_wall_sign`s,
-  and nothing in the mod writes sign text, so the board reads as three empty pages. The town hall's 32 signs and the
-  market's one came in blank from the cut and stay so; give the board its own lines in `tools/michel_builds.py` if it
-  should say anything.
+- **The town hall's 32 signs and the market's one are still blank** - they came in blank from the cut and nothing has
+  given them lines. `notice.nbt` is the one board that says something now, written as block entities by
+  `tools/michel_builds.py`; the same map would serve these if they should read too.
 
 **The new burrow is draped like the mayor's hill.** `Fall` rows name a piece and the reach it is given on each side, and the earthworks build every one of them: the mayor's hill (north 7, east 17, south 30, west 0 - the west face is the burrow lane's cut) and the new burrow (north 10, east 8, west 8, south 0 - its south side is the garden gate on the south lane). Both crowns come from `Shape.foot()`, so a bank rises to the compound's own mound rather than to the oaks on it. `PLAN_VERSION` is 13, so a town laid at twelve is laid again or draped: the hill is 6,984 columns and the bank 1,764, banded 400 at a time. **Not seen in a world:** the bank is arithmetic until a town is raised or draped at thirteen.
 
