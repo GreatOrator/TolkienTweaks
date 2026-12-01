@@ -230,7 +230,8 @@ PIECES = ["auction_house", "blockhouse", "cottage", "granary", "hedge_gate", "he
           "trough", "woodpile", "notice",
           # cropped out of rebirthmedievalpack.nbt by tools/michel_pack.py
           "planter_rose", "planter_peony", "planter_tulip", "planter_daisy", "planter_barrel",
-          "lamp_post", "stall", "crop_carrot", "crop_beetroot", "crop_wheat"]
+          "lamp_post", "stall", "stall_flowers", "stall_candles", "stall_brews",
+          "crop_carrot", "crop_beetroot", "crop_wheat"]
 
 DIRS = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
 LANE = dict((name, rect) for name, rect, _ in LANES)
@@ -622,6 +623,15 @@ STREET = [
          why="a stall on the south side of the market square"),
     dict(piece="stall", corner=(-23, 18), rot=0, floor=0, kind="furniture",
          why="a stall on the south side of the market square"),
+    # the three bigger stalls the pack also gave, each opening the way its awning falls: the
+    # flower stall and the candle stall on the north green either side of the Cross, facing the
+    # square, and the brewer's on the south-east green with its diagonal counter to the corner
+    dict(piece="stall_flowers", corner=(13, -27), rot=90, floor=0, kind="furniture",
+         why="a flower stall on the north green, its awning to the market square"),
+    dict(piece="stall_candles", corner=(-13, -27), rot=90, floor=0, kind="furniture",
+         why="a candle stall beside the market's north row, its awning to the square"),
+    dict(piece="stall_brews", corner=(26, 18), rot=180, floor=0, kind="furniture",
+         why="the brewer's stall on the south-east green, its corner to the square"),
     dict(piece="planter_barrel", corner=(18, 19), rot=0, floor=0, kind="furniture",
          why="a planter at the square's south-east corner"),
     # the planters, on the verges the lanes open onto

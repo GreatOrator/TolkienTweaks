@@ -4,11 +4,6 @@ What the drawing puts under the town, read off the game's own map with no world:
 
 The raster is written with `map -232 -2900 151 -2581 1 build/michel-survey.bin` - the bound moved by the pin - and read back by `tools/michel_survey.py`, whose `--write` also writes `tools/michel_grounds.json`. The plot table reads its y values from that file.
 
-**This file is a snapshot and its plot columns are history.** It was taken against the plan of its day - 61
-houses and gates, `town_hole` at -141, 10 - and the plan is 435 pieces at pass 13 now, so read the rows below as the
-survey's own record rather than as the table. `docs/michel-delving-plots.md` is the current one. **What has not moved is
-the ground:** the heights, the countries and the water below are the drawing's, and the town is still seated on them.
-
 ## The site
 
 | | blocks |
@@ -47,7 +42,7 @@ The plot table's y was the pin's ground, 103, less the piece's floor course. It 
 | weaver | 58, -86 | 180 | 1 | 103/103/102/102 | 102..103 | 102..102 | 102 | 102 | -1 |
 | cooper | 4, -127 | 90 | 10 | 104/104/103/103 | 103..104 | 103..103 | 103 | 94 | same |
 | forge | 24, -124 | 180 | 7 | 104/104/103/103 | 103..104 | 103..103 | 103 | 97 | same |
-| chandler | 44, -126 | 0 | 0 | 105/104/103/103 | 103..105 | - | 104 | 104 | +1 |
+| chandler | 44, -126 | 180 | 0 | 105/104/103/103 | 103..105 | - | 104 | 104 | +1 |
 | bakehouse | 68, -122 | 0 | 1 | 104/104/103/103 | 103..104 | - | 103 | 103 | same |
 | dairy | -120, -140 | 0 | 2 | 105/105/104/104 | 104..105 | - | 105 | 104 | +2 |
 | tearoom | -60, 70 | 0 | 1 | 99/99/98/98 | 98..99 | - | 98 | 98 | -5 |
@@ -157,7 +152,7 @@ The 20 water cells standing above the pond - template courses 1 to 10, at local 
 
 ## What the checks found
 
-- **Every plot is on the survey's ground**: 317 solid instances and 118 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
+- **Every plot is on the survey's ground**: 320 solid instances and 118 road tiles, all inside the window, all dry land, and every y is its ground less its floor course.
 - **The site is all dry land**: no river, shore or sea column anywhere in the bound, and the drawn waterline is 25 - the mill's pond is dug, not drawn.
 - **Every plot's ground lies inside its own box's range**, give or take two, so no plot is set on a height its footprint does not reach.
 

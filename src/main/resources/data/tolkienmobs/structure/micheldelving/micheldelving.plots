@@ -184,6 +184,9 @@ stall 3 -2 -27 180
 stall -23 -1 -27 180
 stall 3 -1 19 0
 stall -23 -2 18 0
+stall_flowers 13 -2 -27 90
+stall_candles -13 -2 -27 90
+stall_brews 26 -1 18 180
 planter_barrel 18 -1 19 0
 planter_rose -104 -1 -6 0
 planter_peony -92 -2 -6 0

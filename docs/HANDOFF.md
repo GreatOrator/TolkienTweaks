@@ -797,3 +797,22 @@ longer has. The folk are the pass's last stage, after the earthworks and before 
 middle of it begins that stage again and still stands nobody twice. `PLAN_VERSION` is 14. **Not seen in a world:** no
 body has been stood; the counts, the floors and the tags are compiled only, and the look that matters is whether 76
 people read as the Shire's chief town.
+
+**The pack's three bigger slab-canopy stalls are in the town now.** They were the ones left out when the ten small
+pieces were cropped, and the reason was their timber: each awning is a stepped run of slabs, and the pack built them in
+mangrove, crimson, jungle and acacia with a prismarine counter and coloured candles on the candle stall. All three are
+cropped to their own base course - the flower and candle stalls stood on a five-course cyan terracotta plinth, which is
+dropped with the board, so their lowest block is their own base and not the board's - and the timbers become spruce and
+dark oak in the same shape, the prismarine
+`stone_brick_slab` (the town's own stone, as the polished diorite and granite of the other pieces already became), the
+coloured candles the plain candle the lamp post carries, and the nether shelf's crimson fungus a red mushroom. The
+brewing stands, lanterns, decorated pots and potted plants are kept: they are furniture, not a material the town lacks.
+**Orientation is the whole of placing them:** the awning's high side is the counter and it falls away toward the piece's
+own +x (the brewer's, built on the diagonal, toward its south-east), so the flower and candle stalls are turned rot 90 on
+the north green either side of the Cross, awnings to the square, and the brewer's rot 180 on the south-east green, its
+counter to the square's corner. The plan is 438 pieces and the table 59 templates, 320 solid boxes, no overlap, 92 doors
+walked, all clear. **One thing regenerated with it:** `docs/michel-delving-ground.md` was written again by
+`michel_survey.py --write`, so its head no longer carries the snapshot warning added two passes ago - the doc now matches
+the table, and its chandler row reads rot 180, which is what the plan has said since the lift pass. **Not seen in a
+world:** nothing raised; the stalls are files and rows, and the look that matters is whether an awning turned to the
+square reads as a market.

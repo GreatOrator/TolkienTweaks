@@ -1608,7 +1608,7 @@
     44,
     -126
    ],
-   "rot": 0,
+   "rot": 180,
    "floor": 0,
    "front": null,
    "sit": null,
@@ -4638,6 +4638,129 @@
     102,
     102,
     101
+   ],
+   "doors": []
+  },
+  "stall_flowers@13,-27": {
+   "piece": "stall_flowers",
+   "kind": "furniture",
+   "corner": [
+    13,
+    -27
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "sit": null,
+   "box": [
+    13,
+    -27,
+    11,
+    6
+   ],
+   "size": [
+    6,
+    7,
+    11
+   ],
+   "box_ground": {
+    "n": 66,
+    "low": 102,
+    "high": 102,
+    "middle": 102,
+    "mean": 102.0
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    102
+   ],
+   "doors": []
+  },
+  "stall_candles@-13,-27": {
+   "piece": "stall_candles",
+   "kind": "furniture",
+   "corner": [
+    -13,
+    -27
+   ],
+   "rot": 90,
+   "floor": 0,
+   "front": null,
+   "sit": null,
+   "box": [
+    -13,
+    -27,
+    7,
+    6
+   ],
+   "size": [
+    6,
+    7,
+    7
+   ],
+   "box_ground": {
+    "n": 42,
+    "low": 102,
+    "high": 103,
+    "middle": 102,
+    "mean": 102.1
+   },
+   "frontage": null,
+   "ground": 102,
+   "y": 102,
+   "push": -1,
+   "corners": [
+    102,
+    102,
+    102,
+    103
+   ],
+   "doors": []
+  },
+  "stall_brews@26,18": {
+   "piece": "stall_brews",
+   "kind": "furniture",
+   "corner": [
+    26,
+    18
+   ],
+   "rot": 180,
+   "floor": 0,
+   "front": null,
+   "sit": null,
+   "box": [
+    26,
+    18,
+    11,
+    11
+   ],
+   "size": [
+    11,
+    7,
+    11
+   ],
+   "box_ground": {
+    "n": 121,
+    "low": 102,
+    "high": 103,
+    "middle": 103,
+    "mean": 102.7
+   },
+   "frontage": null,
+   "ground": 103,
+   "y": 103,
+   "push": 0,
+   "corners": [
+    103,
+    102,
+    102,
+    103
    ],
    "doors": []
   },

@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The pack's three bigger slab-canopy stalls come into the town - a flower stall, a candle stall and a brewer's stall -
+  re-cut in spruce and dark oak and placed round the market square.** They were left out of `tools/michel_pack.py`
+  because their awnings are timber the town does not build in: `stall_flowers` (6 by 7 by 11, 148 blocks) is 41
+  `spruce_slab` courses with 20 `mangrove_slab` and 16 `crimson_slab`, 15 spruce trapdoors and a shelf of potted tulips,
+  azaleas and mushrooms; `stall_candles` (6 by 7 by 7, 100) carries 12 `dark_prismarine_slab` and 8
+  `prismarine_brick_slab` on its counter under 12 cyan, light-blue and blue candles; and `stall_brews` (11 by 7 by 11,
+  134) is built on the diagonal, 20 `jungle_slab` and 16 `acacia_slab` over two brewing stands and two lanterns. Every
+  wood becomes spruce or dark oak in the same shape, the prismarine counter becomes `stone_brick_slab` - the town's own
+  stone, as the pack's polished diorite and granite already did - the coloured candles become the plain candle the lamp
+  post already carries, and the nether shelf's crimson fungus becomes a red mushroom; the brewing stands, lanterns,
+  decorated pots and potted plants stay, because they are furniture and not a material the town lacks. **The awning's
+  high side is the counter and it falls to the piece's own +x** (the brewer's, being diagonal, to its south-east), so each
+  is turned to open on what it faces: the flower stall at `13, -27` and the candle stall at `-13, -27`, both rot 90, on
+  the north green either side of the Cross with their awnings to the square, and the brewer's at `26, 18`, rot 180, on
+  the south-east green with its counter to the square's corner. The plan is **438 pieces**, the table 59 templates and
+  320 solid boxes, no overlapping pair, 92 doors walked, all clear; the survey was read again for the three plots and both
+  generated docs rewritten with it. **Not seen in a world:** no block has been laid - the stalls are three files and three
+  rows - and whether a stall reads as a market through its awning is the owner's look.
+
 - **Michel Delving stands its own people, and the rule that stands them counts what already stands first.** The town held
   nobody: its 56 pieces carry no entities at all, and the reason no town had any is that a template's entities are laid
   again with the template, so a town raised twice would have had two of everyone. A build now keeps the household its

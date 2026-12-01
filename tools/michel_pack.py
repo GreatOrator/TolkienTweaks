@@ -2,9 +2,11 @@
 
 The pack is a display board: a concrete floor two courses deep, glass walls, and seventy-odd
 builds lying on it, everything converted into one structure file. What the town needs from it are
-the small things - flower boxes, a lamp post, a market stall and the crop beds - so each one is
-cropped to its own box, read from its own course (the builds start at y 3, one course over the
-board's air gap), and written as a template of the town's own.
+the small things - flower boxes, a lamp post, a market stall, the three bigger slab-canopy stalls
+and the crop beds - so each one is cropped to its own box, read from its own course (a build's
+lowest block is its own base, one course over the board's air gap at y 3 for the pieces that lie
+on the board and two higher for the two that stood on a five-course cyan terracotta plinth, which
+is dropped with the board), and written as a template of the town's own.
 
 Two things happen on the way out:
 
@@ -16,8 +18,10 @@ Two things happen on the way out:
   slab, a jungle trapdoor a spruce trapdoor), and the handful of blocks that are neither timber
   nor in the town's palette go with them: the concrete under the white wool, the cut copper on the
   stall's awning, the granite in its counter, the mud brick under the lamp post, the iron hatches
-  on the stall's counters. The table below is the whole of it, and the tool prints every block it
-  changed, so nothing arrives in a material the rest of Michel Delving does not have.
+  on the stall's counters, the prismarine slabs of the candle stall's counter, and the coloured
+  candles on it, which become the plain candle the lamp post already carries. The table below is the
+  whole of it, and the tool prints every block it changed, so nothing arrives in a material the rest
+  of Michel Delving does not have.
 
 The **origin is the piece's own base course**, so a template's y 0 is the course its ground stands
 on: the plan sets that block into the ground's top course and the piece is flush with the lane.
@@ -72,6 +76,23 @@ REMAP.update({
     "minecraft:polished_granite": "minecraft:stone_bricks",
     "minecraft:polished_granite_slab": "minecraft:stone_brick_slab",
     "minecraft:polished_granite_stairs": "minecraft:stone_brick_stairs",
+    # the candle stall's counter, which is prismarine: the town's own stone for a market counter
+    "minecraft:dark_prismarine": "minecraft:stone_bricks",
+    "minecraft:dark_prismarine_slab": "minecraft:stone_brick_slab",
+    "minecraft:dark_prismarine_stairs": "minecraft:stone_brick_stairs",
+    "minecraft:prismarine": "minecraft:stone_bricks",
+    "minecraft:prismarine_bricks": "minecraft:stone_bricks",
+    "minecraft:prismarine_brick_slab": "minecraft:stone_brick_slab",
+    "minecraft:prismarine_slab": "minecraft:stone_brick_slab",
+    "minecraft:prismarine_stairs": "minecraft:stone_brick_stairs",
+    # and its candles: the colours of a display board, not of a Shire market, so they become the
+    # plain candle the town's own lamp post carries
+    "minecraft:cyan_candle": "minecraft:candle",
+    "minecraft:light_blue_candle": "minecraft:candle",
+    "minecraft:blue_candle": "minecraft:candle",
+    # a nether pot on the flower stall's shelf is a crimson fungus; the Shire's own shelf keeps a
+    # red mushroom
+    "minecraft:potted_crimson_fungus": "minecraft:potted_red_mushroom",
 })
 
 # name, the box in the pack (x0, y0, x1, y1, z0, z1), and what it is
@@ -83,6 +104,16 @@ CROPS = [
     ("planter_barrel", (135, 3, 141, 4, 48, 54), "a bed of pink petals with a barrel at its corner"),
     ("lamp_post", (113, 3, 115, 11, 95, 97), "the mud-brick lamp post: four lanterns and four candles"),
     ("stall", (113, 3, 122, 8, 79, 86), "the white-wool market stall: an awning over a counter"),
+    # the three bigger stalls, each a stepped slab awning over a counter, on the same board. The
+    # awning's high side is the counter and it falls away to the piece's own +x (the brewer's, which
+    # is built on the diagonal, to its south-east): so at rot 0 each opens east, and the plan turns
+    # them to face the lane or the square they stand on.
+    ("stall_flowers", (117, 5, 122, 11, 113, 123),
+     "the flower stall: potted tulips, azaleas and mushrooms under a stepped slab awning"),
+    ("stall_candles", (117, 5, 122, 11, 134, 140),
+     "the candle stall: candles on a stone-brick counter"),
+    ("stall_brews", (130, 3, 140, 9, 114, 124),
+     "the brewer's stall: two brewing stands and two lanterns under a diagonal awning"),
     ("crop_carrot", (123, 3, 131, 4, 25, 28), "a bed of carrots behind dark-oak trapdoors"),
     ("crop_beetroot", (123, 3, 131, 4, 30, 33), "a bed of beetroot behind dark-oak trapdoors"),
     ("crop_wheat", (134, 3, 142, 4, 25, 33), "a bed of wheat with a composter at its corner"),
