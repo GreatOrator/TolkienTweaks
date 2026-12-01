@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The cap on a drawn river's depth says eleven in its comment now, which is the number the constant has held since
+  5 November 2026.** `RIVER_DEPTH_MAX` was cut from sixteen to eleven that day - the reference paints its rivers as
+  bands thirty blocks and more across, and a bed as deep as its band was wide is the canyon the comment is there to
+  stop - but the javadoc above it still read "Sixteen is deep enough to be a real channel at any of those widths", so
+  the one place a reader looks for the cap said the wrong number. Comment only: no constant, no bed and no ground
+  changes, and a world already generated keeps the channel it was made with. **Seen:**
+  `compileJava -x createMinecraftArtifacts` exits 0. **Not seen in a world:** nothing to see - no block moves.
+
 - **A ford is an eroded shoal now, not a bar of stone: the walk stands one course under the water, its edges wander,
   the shoulders step down to the river's own bed two courses at a time, and the deposit is layered from gravel on top
   to tuff at the foot.** The owner asked on 1 December 2026 for a crossing that reads as erosion rather than a giant

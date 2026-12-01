@@ -299,7 +299,7 @@ public final class ArdaMap {
      * <p>
      * The reference paints its rivers as bands thirty blocks and more across, and a bed as deep as the
      * band is wide cuts a canyon where the map draws a river - and undercuts the city's outlet where the
-     * branch meets the drawn Bruinen. Sixteen is deep enough to be a real channel at any of those widths.
+     * branch meets the drawn Bruinen. Eleven is deep enough to be a real channel at any of those widths.
      */
     private static final int RIVER_DEPTH_MAX = 11;
     /**
