@@ -681,12 +681,10 @@ public final class Sites extends SavedData {
             // the guess while the build is not standing, which is the rule the world's own buildings already follow;
             // only an unbuilt site is re-seated, so a camp already up stays where it stands.
             if (!existing.built()) {
-                BlockPos pinned = Pins.at(level, structure);
-                Vec3i size = pinned == null ? null : footprint(level, structure);
                 // Read as the middle the site's centre holds rather than the corner the pin names, so a site
                 // written down before this rule - holding the pin itself - is re-seated once rather than on
                 // every look.
-                BlockPos middle = size == null ? pinned : centreAt(structure, pinned, size);
+                BlockPos middle = pinnedMiddle(level, structure);
                 if (middle != null && (existing.centre().getX() != middle.getX()
                         || existing.centre().getZ() != middle.getZ())) {
                     SITES.remove(player.getUUID());
@@ -1189,9 +1187,7 @@ public final class Sites extends SavedData {
             // own landmark already follows. Only ground that is not built yet is re-seated: a camp already standing
             // stays where it stands rather than being doubled at the new pin.
             if (site != null && !site.built() && level.dimension().equals(site.dimension())) {
-                BlockPos pinned = Pins.at(level, structure);
-                Vec3i size = pinned == null ? null : footprint(level, structure);
-                BlockPos middle = size == null ? pinned : centreAt(structure, pinned, size);
+                BlockPos middle = pinnedMiddle(level, structure);
                 if (middle != null
                         && (site.centre().getX() != middle.getX() || site.centre().getZ() != middle.getZ())) {
                     SITES.remove(key);
@@ -1296,9 +1292,7 @@ public final class Sites extends SavedData {
             // The same rule as {@link #plan}'s, asked on every look: a world that wrote the site down before the pin
             // existed carries the guess in its own file, and re-taking the page is not something a player should have
             // to know to do. Read from the pin, the gate that waits for the player is the gate at the camp.
-            BlockPos pinned = Pins.at(level, site.structure());
-            Vec3i size = pinned == null ? null : footprint(level, site.structure());
-            BlockPos middle = size == null ? pinned : centreAt(site.structure(), pinned, size);
+            BlockPos middle = pinnedMiddle(level, site.structure());
             if (middle != null && (site.centre().getX() != middle.getX()
                     || site.centre().getZ() != middle.getZ())) {
                 site = new Site(site.player(), site.dimension(), middle, site.structure(), site.keeper(),
@@ -1367,6 +1361,21 @@ public final class Sites extends SavedData {
                 size.getX(), size.getZ(), structure.hashCode(), 0, CANON_REACH);
         return ground != null ? ground : ArdaSurvey.find(level, from, ArdaMap.Country::land,
                 size.getX(), size.getZ(), structure.hashCode(), 0, CANON_REACH);
+    }
+
+    /**
+     * The middle the pin for a structure names, or null when nothing is pinned there.
+     * <p>
+     * The three places that ask whether a site is already seated where its pin says - a page taken, the
+     * world's own site met on approach, and a site written down before the pin existed, asked on every look
+     * - all read the answer from here, so what a pin means is stated once rather than three times.
+     */
+    @Nullable
+    private static BlockPos pinnedMiddle(ServerLevel level, String structure) {
+        BlockPos pinned = Pins.at(level, structure);
+        if (pinned == null) return null;
+        Vec3i size = footprint(level, structure);
+        return size == null ? pinned : centreAt(structure, pinned, size);
     }
 
     /**
