@@ -13,6 +13,10 @@ beds. The garden's fence and gate change with the house, because a fence of anot
 lebethron burrow is a fence borrowed from somewhere else. The plan's leaves are left alone: they
 are the garden's planting rather than its joinery.
 
+Each copy is stocked from the same three tables the rest of the town uses, room by room: a chest
+below the course its doors stand on is the stores, one on it is the larder and one above it is the
+keeping chest (`tools/michel_loot.py` decides, and does the rest of the town).
+
 `ttmhouse_hobbit_house_4` is the town's other burrow, 26 by 16 by 32: a walled garden with a
 gated path, the house behind it, a cellar in the bank under its floor and two doors inside the
 compound. It is one of a kind, so it is copied whole, and its few cut-away waterlogged blocks are
@@ -32,6 +36,7 @@ HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / "tools"))
 
 import dry_pieces  # noqa: E402
+import michel_loot  # noqa: E402
 from grab_build import blocks_from_template, read_nbt, write_tile  # noqa: E402
 
 STRUCTURE = HERE / "src/main/resources/data/tolkienmobs/structure"
@@ -114,6 +119,12 @@ def main(argv):
         dried, kept, total, water = dry_pieces.dry(path, True)
         print("    wrote %s (%d bytes), dried %d cut-away waterlogged block(s), kept %d in water"
               % (path.relative_to(HERE), path.stat().st_size, dried, kept))
+        # A piece written from its source carries no loot again, so it is stocked here as well.
+        floor = michel_loot.floors()[name]
+        chests, already, used, held = michel_loot.stamp_piece(name, floor, True)
+        print("    %d chest(s) stocked: %s"
+              % (chests, ", ".join("%s %d" % (table.split("/", 1)[1], count)
+                                   for table, count in sorted(used.items()))))
     return 0
 
 

@@ -136,7 +136,7 @@ public final class TolkienVillageTemplateProvider implements DataProvider {
         requireShallowFooting(village, plan, entrance);
         addConnector(house, plan.residentFloor().offset(shift), "up_north", "minecraft:bottom",
                 "minecraft:village/" + village.vanillaStyle() + "/villagers", null, 0);
-        stockChests(house, houseLoot(village, plan));
+        stockChests(house, village, plan, entrance.getY());
         if (village.style().equals("hobbit")) plantPipeweedGarden(house, entrance);
         return house;
     }
@@ -401,20 +401,26 @@ public final class TolkienVillageTemplateProvider implements DataProvider {
     }
 
     /**
-     * The table every chest in a plan's copy is stocked from.
+     * The table a chest in a plan's copy is stocked from.
      *
      * <p>A village builds from the copies written here rather than from the plans themselves, so this
      * is the one place its chest loot is decided. That matters for two reasons: a plan can be reused by
      * a second village (Nurn builds the desert house, and should still eat from a Nurn farmhouse's
-     * table), and the hobbit village's second plan is the baker's house, which keeps a baker's pantry
-     * where the other two keep a household's.
+     * table), and a hobbit burrow is stocked room by room, because one plan holds three rooms - the
+     * stores under its floor, the larder on it and the family's keeping chest above it. The baker's
+     * house keeps a baker's pantry where the others keep a larder. Every other style is stocked from
+     * one table: its culture decides what is in the house, and its rooms are that culture's.
+     *
+     * @param y     the course the chest stands on in the prepared copy
+     * @param floor the course that copy's doors stand on
      */
-    private static ResourceKey<LootTable> houseLoot(TolkienVillageProvider.Village village,
-                                                    TolkienVillageProvider.House plan) {
+    private static ResourceKey<LootTable> chestLoot(TolkienVillageProvider.Village village,
+                                                    TolkienVillageProvider.House plan, int y, int floor) {
         return switch (village.style()) {
-            case "hobbit" -> plan.name().equals("house_2")
-                    ? TolkienLootHelper.HOBBIT_BAKER
-                    : TolkienLootHelper.HOBBIT_HOUSE;
+            case "hobbit" -> y < floor ? TolkienLootHelper.HOBBIT_STORES
+                    : y > floor ? TolkienLootHelper.HOBBIT_KEEPING
+                    : plan.name().equals("house_2") ? TolkienLootHelper.HOBBIT_BAKER
+                    : TolkienLootHelper.HOBBIT_LARDER;
             case "dwarf" -> TolkienLootHelper.DWARF_HOUSE;
             case "elven" -> TolkienLootHelper.ELVEN_HOUSE;
             case "human" -> TolkienLootHelper.HUMAN_HOUSE;
@@ -430,13 +436,14 @@ public final class TolkienVillageTemplateProvider implements DataProvider {
     }
 
     /**
-     * Points every chest in a prepared house at a loot table.
+     * Points every chest in a prepared house at a loot table, chosen room by room.
      *
      * <p>Ender chests are left alone - their palette entries name a different block, so they never
      * match - and so is every other container: a barrel or a furnace in a plan keeps whatever it was
      * saved with.
      */
-    private static void stockChests(CompoundTag house, ResourceKey<LootTable> table) {
+    private static void stockChests(CompoundTag house, TolkienVillageProvider.Village village,
+                                    TolkienVillageProvider.House plan, int floor) {
         ListTag palette = list(house, "palette");
         Set<Integer> chestStates = new HashSet<>();
         for (int i = 0; i < palette.size(); i++) {
@@ -452,7 +459,8 @@ public final class TolkienVillageTemplateProvider implements DataProvider {
                 return created;
             });
             nbt.putString("id", "minecraft:chest");
-            nbt.putString("LootTable", table.identifier().toString());
+            nbt.putString("LootTable", chestLoot(village, plan, list(block, "pos").getIntOr(1, 0), floor)
+                    .identifier().toString());
         }
     }
 

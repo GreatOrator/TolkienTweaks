@@ -30,6 +30,9 @@ import java.util.function.BiConsumer;
  *
  * <p>Village houses are tiered by culture rather than by richness: a hobbit hole holds farm tools
  * and a pantry, a dwarven house holds a pick and ore, an elven house holds waybread and arrows.
+ * A hobbit burrow is tiered by room as well, because one plan holds a larder, a cellar and a front
+ * room between its walls: its chests are stocked by the course they stand on. Those three tables
+ * are what a Shire town keeps besides, so Michel Delving's shops and houses draw on the same ones.
  */
 public record TolkienChestLootTables(HolderLookup.Provider registries) implements LootTableSubProvider {
 
@@ -50,7 +53,9 @@ public record TolkienChestLootTables(HolderLookup.Provider registries) implement
                                 Entry.of(Items.MELON_SEEDS, 6, 1, 3),
                                 Entry.of(TolkienItems.ITEM_COIN_BRONZE.get(), 6, 2, 6))));
 
-        // A hobbit hole: a working pantry and the tools of a garden, not a weapon rack.
+        // A hobbit hole stocked from one table, for a piece laid by hand rather than by the village: a
+        // working pantry and the tools of a garden, not a weapon rack. A village burrow is stocked
+        // room by room from the three tables below instead.
         register.accept(TolkienLootHelper.HOBBIT_HOUSE,
                 LootTable.lootTable()
                         .withPool(chest(UniformGenerator.between(3, 5), UniformGenerator.between(1, 2),
@@ -74,6 +79,61 @@ public record TolkienChestLootTables(HolderLookup.Provider registries) implement
                                 Entry.of(TolkienItems.HONEY_CAKE.get(), 9, 1, 2),
                                 Entry.of(Items.PUMPKIN_PIE, 9, 1, 2),
                                 Entry.of(TolkienItems.FOOD_HONEY.get(), 6, 1, 2))));
+
+        // A hobbit's larder: the crocks and jars of a household that eats well, and the same shelves a
+        // bakehouse, a dairy, a tearoom, an inn or a market stall sells from. Nothing in it is rare -
+        // a larder is full of good, plain things, and the cake is the only thing worth a second look.
+        register.accept(TolkienLootHelper.HOBBIT_LARDER,
+                LootTable.lootTable()
+                        .withPool(chest(UniformGenerator.between(3, 5), UniformGenerator.between(1, 2),
+                                Entry.of(TolkienItems.FOOD_HONEY.get(), 18, 1, 2),
+                                Entry.of(Items.BREAD, 16, 1, 3),
+                                Entry.of(TolkienItems.CRAM.get(), 14, 1, 3),
+                                Entry.of(Items.COOKIE, 12, 2, 6),
+                                Entry.of(TolkienItems.HONEY_CAKE.get(), 10, 1, 2),
+                                Entry.of(TolkienItems.BRAMBLES_BERRY.get(), 10, 2, 5),
+                                Entry.of(Items.APPLE, 8, 2, 4),
+                                Entry.of(Items.PUMPKIN_PIE, 8, 1, 2),
+                                Entry.of(Items.COOKED_SALMON, 6, 1, 2),
+                                Entry.of(TolkienItems.GROG.get(), 5, 1, 1))));
+
+        // The stores: what a household keeps in its shed and its cellar, and what a weaver, a cooper,
+        // a forge or a market's back room is stocked with. The materials first, and the tool each is
+        // worked with near the tail - a household has one of each, not a rack of them. A seed tin and
+        // a handful of acorns are the garden's end of the same shelf.
+        register.accept(TolkienLootHelper.HOBBIT_STORES,
+                LootTable.lootTable()
+                        .withPool(chest(UniformGenerator.between(3, 5), UniformGenerator.between(1, 2),
+                                Entry.of(Items.STRING, 16, 2, 6),
+                                Entry.of(Items.WHITE_WOOL, 14, 1, 3),
+                                Entry.of(Items.LEATHER, 12, 1, 3),
+                                Entry.of(Items.TORCH, 12, 2, 5),
+                                Entry.of(Items.IRON_INGOT, 10, 1, 3),
+                                Entry.of(Items.COAL, 10, 4, 8),
+                                Entry.of(Items.OAK_PLANKS, 8, 4, 8),
+                                Entry.of(Items.GLASS_BOTTLE, 8, 1, 3),
+                                Entry.of(Items.STONE_HOE, 6, 1, 1),
+                                Entry.of(Items.STONE_SHOVEL, 6, 1, 1),
+                                Entry.of(Items.WHEAT_SEEDS, 6, 2, 4),
+                                Entry.of(TolkienItems.TREE_ACORN.get(), 5, 1, 3))));
+
+        // The keeping chest: the family's own box in the front room - the pipe and the three weeds, a
+        // book off the shelf, the flint, a bottle, the jar of coppers with the silver under it, and
+        // the parlour's record. A hobbit's luxury is a smoke and a tune, so those are the rare end.
+        register.accept(TolkienLootHelper.HOBBIT_KEEPING,
+                LootTable.lootTable()
+                        .withPool(chest(UniformGenerator.between(3, 5), UniformGenerator.between(1, 2),
+                                Entry.of(TolkienItems.ITEM_COIN_BRONZE.get(), 16, 2, 6),
+                                Entry.of(TolkienItems.PIPEWEED_ITEM.get(), 14, 1, 3),
+                                Entry.of(Items.BOOK, 12, 1, 1),
+                                Entry.of(Items.STRING, 10, 1, 4),
+                                Entry.of(Items.GLASS_BOTTLE, 8, 1, 2),
+                                Entry.of(Items.FLINT_AND_STEEL, 8, 1, 1),
+                                Entry.of(TolkienItems.TOBACCO_PIPE.get(), 8, 1, 1),
+                                Entry.of(TolkienItems.PIPEWEED_OLDTOBY_ITEM.get(), 6, 1, 2),
+                                Entry.of(TolkienItems.PIPEWEED_SOUTHLINCH_ITEM.get(), 6, 1, 2),
+                                Entry.of(TolkienItems.ITEM_COIN_SILVER.get(), 5, 1, 2),
+                                Entry.of(TolkienItems.RECORD_HOBBITS.get(), 3, 1, 1))));
 
         // ---- Elven -----------------------------------------------------------------------
 
