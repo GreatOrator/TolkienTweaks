@@ -159,7 +159,9 @@ def main(argv):
                 others = [pos[0] if step[1] else pos[1] for pos in leaves]
                 hinge = "left" if mine < min(others) else "right"
 
-            for course, half in ((y, "bottom"), (y + 1, "top")):
+            # A door's two halves are `lower` and `upper`; `bottom` and `top` are the trapdoor's
+            # words, and a door written with them is a door this version drops the state of.
+            for course, half in ((y, "lower"), (y + 1, "upper")):
                 props = (("facing", facing), ("half", half), ("hinge", hinge),
                          ("open", "false"), ("powered", "false"))
                 state = (block, props)

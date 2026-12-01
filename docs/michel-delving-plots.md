@@ -32,14 +32,14 @@ Lanes are 3 to 5 wide and paved in the market square's own floor - the square's 
 | auction_house | -68, 3 | 0 | 0 | 102 | 102 | 44 x 24 | north | 44/44 | 0 / 0 |
 | town_hall | -67, -57 | 0 | 1 | 103 | 103 | 39 x 27 | east | 27/27 | 1 / 8 |
 | mathom_house | 8, -57 | 0 | 1 | 102 | 102 | 31 x 19 | north | 31/31 | 2 / 0 |
-| trading_hall | 60, -57 | 0 | 6 | 102 | 97 | 23 x 19 | north | 23/23 | 0 / 2 |
+| trading_hall | 60, -57 | 0 | 6 | 102 | 102 | 23 x 19 | north | 23/23 | 0 / 2 |
 | blockhouse | 96, -117 | 0 | 0 | 102 | 102 | 25 x 56 | south | 25/25 | 0 / 0 |
 | cottage | 8, 39 | 0 | 0 | 101 | 102 | 13 x 18 | south | 13/13 | 1 / 0 |
 | smial | 40, 41 | 0 | 1 | 102 | 102 | 19 x 16 | south | 19/19 | 2 / 0 |
 | granary | 64, 42 | 0 | 3 | 101 | 99 | 13 x 15 | south | 13/13 | 1 / 0 |
 | mill | 96, 61 | 0 | 5 | 100 | 96 | 29 x 28 | north | 29/29 | 0 / 4 |
 | town_hole | -141, 10 | 0 | 9 | 103 | 95 | 55 x 60 | west | 60/60 | 0 / 12 |
-| byre | 4, -102 | 0 | 13 | 102 | 90 | 50 x 41 | south | 50/50 | 0 / 1 |
+| byre | 4, -102 | 0 | 13 | 102 | 102 | 50 x 41 | south | 50/50 | 0 / 1 |
 | weaver | 58, -86 | 180 | 1 | 102 | 102 | 28 x 25 | south | 28/28 | 1 / 0 |
 | cooper | 4, -127 | 90 | 10 | 103 | 94 | 17 x 20 | south | 17/17 | 1 / 2 |
 | forge | 24, -124 | 180 | 7 | 103 | 97 | 17 x 17 | south | 17/17 | 1 / 0 |

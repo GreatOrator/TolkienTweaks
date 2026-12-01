@@ -25,6 +25,12 @@ surface level with the lane's paving and its doors at the height a hobbit steps 
 piece with no door to read from (the market and the well, which are their own paving, and the road
 and hedge tiles) stands on its own bottom course.
 
+Two of the workshops are cut out of a bank and carry that bank under the course their doors stand
+at - the byre's terraced garden and the trading hall's front stair. Both are laid whole: their own
+lowest course is the block they stand on, so the byre's garden rises from the lane to its door and
+the hall's stair climbs to its doors, instead of the town burying the five and twelve courses of
+bank the pieces carry.
+
 The **ring** is the bound's eight runs of 16-long tiles, each tile set back from the bound's line
 by its own bay - 0 on the line, 5, 10 and 15 cut back into the town - so the hedge is an irregular
 stepped outline inside the site rather than its rectangle. The four corners and the four gates stay
@@ -109,8 +115,9 @@ HOUSES = [
          why="its courtyard is the east third of the box, so the close is its front"),
     dict(piece="mathom_house", corner=(8, -57), rot=0, floor=1, front="north",
          why="two doors on the north face; the north lane is its forecourt"),
-    dict(piece="trading_hall", corner=(60, -57), rot=0, floor=6, front="north",
-         why="a counting house on the north lane, its six-course plinth buried"),
+    dict(piece="trading_hall", corner=(60, -57), rot=0, floor=6, front="north", sit="bottom",
+         why="a counting house on the north lane, standing whole: the six-course stair of its "
+             "front court climbs from the lane to its doors"),
     dict(piece="blockhouse", corner=(96, -117), rot=0, floor=0, front="south",
          why="the far east, its long diagonal face to the south-west"),
     dict(piece="cottage", corner=(8, 39), rot=0, floor=0, front="south",
@@ -131,8 +138,9 @@ HOUSES = [
 # byre and the weaver alone keep the north lane's row. A ``floor`` is the lowest course its doors
 # stand at, because that is the one a hobbit walks in at.
 WORKSHOPS = [
-    dict(piece="byre", corner=(4, -102), rot=0, floor=13, front="south",
-         why="the byre, 50 by 41, its door on the north lane and the works lane at its back"),
+    dict(piece="byre", corner=(4, -102), rot=0, floor=13, front="south", sit="bottom",
+         why="the byre, 50 by 41, standing whole: its terraced garden rises from the north lane to "
+             "its door, and the works lane runs at its back"),
     dict(piece="weaver", corner=(58, -86), rot=180, floor=1, front="south",
          why="the weaver's shop, turned so its door faces the north lane"),
     dict(piece="cooper", corner=(4, -127), rot=90, floor=10, front="south",
@@ -764,11 +772,17 @@ def stands_on(row):
     walks through, with the floor block under it - so the block the piece stands on is one course
     lower. A piece with no doorway to read from (the market and the well, which are their own
     paving, and the road and hedge tiles) has its own bottom course as the block it stands on.
+
+    A piece marked ``sit="bottom"`` is laid by its own lowest block instead: it is a piece cut out
+    of a bank, with its garden or its front stair standing on the file's bottom course, so that
+    course is the block it stands on and no part of it is buried in the ground it is set on.
     """
     floor = row.get("floor", 0)
     piece = row.get("piece")
     if piece:
         _, cells = template(piece)
+        if row.get("sit") == "bottom":
+            return min(pos[1] for pos in cells)
         bottoms = door_bottoms(cells)
         if bottoms and floor in bottoms:
             return floor - 1
@@ -1493,7 +1507,8 @@ def plan_text(rows, roads):
            "# One line a piece: name, then dx dy dz from the pin's own block at %d, %d, %d, then"
            % (PIN[0], PIN_Y, PIN[1]),
            "# quarter turns clockwise seen from above. y is the surveyed ground less the course of",
-           "# the block the piece stands on, one under the course its doors stand at.",
+           "# the block the piece stands on: one under the course its doors stand at, or the piece's",
+           "# own lowest course where its bank stands under that course (the byre, the trading hall).",
            "# Written by tools/michel_plots.py --write-plan; do not edit it by hand.",
            "site %d %d %d %d" % BOUND]
     ordered = list(roads) + [r for r in rows if r["kind"] == "house"] \

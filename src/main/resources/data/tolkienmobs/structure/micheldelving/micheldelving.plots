@@ -1,7 +1,8 @@
 # Michel Delving, as the assembly lays it on the surveyed ground.
 # One line a piece: name, then dx dy dz from the pin's own block at -40, 104, -2740, then
 # quarter turns clockwise seen from above. y is the surveyed ground less the course of
-# the block the piece stands on, one under the course its doors stand at.
+# the block the piece stands on: one under the course its doors stand at, or the piece's
+# own lowest course where its bank stands under that course (the byre, the trading hall).
 # Written by tools/michel_plots.py --write-plan; do not edit it by hand.
 site -192 -160 384 320
 road_5 -184 0 -2 0
@@ -127,14 +128,14 @@ well 27 -2 -20 0
 auction_house -68 -2 3 0
 town_hall -67 -1 -57 0
 mathom_house 8 -2 -57 0
-trading_hall 60 -7 -57 0
+trading_hall 60 -2 -57 0
 blockhouse 96 -2 -117 0
 cottage 8 -2 39 0
 smial 40 -2 41 0
 granary 64 -5 42 0
 mill 96 -8 61 0
 town_hole -141 -9 10 0
-byre 4 -14 -102 0
+byre 4 -2 -102 0
 weaver 58 -2 -86 180
 cooper 4 -10 -127 90
 forge 24 -7 -124 180
