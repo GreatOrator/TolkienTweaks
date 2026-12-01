@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A ford is an eroded shoal now, not a bar of stone: the walk stands one course under the water, its edges wander,
+  the shoulders step down to the river's own bed two courses at a time, and the deposit is layered from gravel on top
+  to tuff at the foot.** The owner asked on 1 December 2026 for a crossing that reads as erosion rather than a giant
+  stone block, drawn from two cutaways of a natural ford - a walkable shelf one block under the water, ledges stepping
+  down to the bed, boulders and fanning sediment, and a ragged edge instead of a cube's face. `Ford` was one shape for
+  every river and it was the plain one: a seven-wide bar of stone, cobble and mossy cobble, its crown two under the
+  surface, a straight ramp out to the bed either side and a lip raised at each landing. The crown is one under the
+  surface now - `DEPTH` 1, which is the one number the owner gave - and everything below it is the shoal's own work.
+  The walk is seven wide before its edge wanders: the edge is read from a smooth noise at fourteen blocks, so the path
+  is a ragged ribbon five to nine blocks across rather than a paved lane, and its course is laid from bank to bank with
+  no gap in it, because a path with a hole in it is a swim. Off each edge the shoal steps down: two courses lower for
+  every two blocks out over `SHOULDER` 12, with the lip of each terrace wandering a block either way, and the steps
+  stop where they meet the river's own bed - a channel ten deep gets five terraces, a channel four deep two. **The lips
+  are broken** rather than square: where the column one block further out stands a terrace lower, nine columns in ten
+  of the top course are cobblestone or andesite stairs turned so the step faces down and out, waterlogged, and the rest
+  are bottom slabs that read as notches the water has cut. **The stone is a deposit, in courses that follow the shoal's
+  own top and not one level of the world:** gravel, cobble and mossy cobble on the surface, with cobble running in
+  ribbons through the walk so there is a firm line to follow; cobble, mossy cobble and andesite under the first three
+  courses; andesite, cobble and stone under the next three; and tuff, andesite and stone at the foot. **The fan** is on
+  the shoulder the river runs shallow over - measured at `half + SHOULDER` over three lines either side, since sediment
+  settles where the water has lost its speed and the deep side keeps its scoured rock - and it is one course of sand,
+  gravel and clay over the bed, thinning out over six blocks past the shoulder until it is nothing. Nothing is cut and
+  nothing reaches the surface, so the river keeps its level and its run, and a ford in a shallow place still does
+  nothing at all. At 1,321, -1,762 the channel is 41 blocks of water with its bed at 59 to 66 under a surface at 70,
+  so the walk stands on 69 with ten courses of deposit under it in the middle and tuff at the bottom. `/tmford here`
+  lays depth 1 by default now - the argument still takes 1 to 4 - and `/tmford raise ford_1321_-1762` is the crossing
+  written down. **Seen:** `compileJava -x createMinecraftArtifacts` exits 0, the file is CRLF as it was, and
+  `git -c core.whitespace=cr-at-eol diff --check` is clean. **Not seen in a world:** compiled only - no block of the
+  shoal has been laid, and no ford has been raised since the shape changed.
+
 - **A road in the table can be planned straight instead of searched now, and the Last Bridge's own stretch is:**
   one line from 4956, -2803 to 5029, -2803 with the Mitheithel cut into a single span. The owner asked why the leg
   he laid looped, and the walk is the answer: it prices a lane of sidling at 1.5 where sixteen blocks of travel cost

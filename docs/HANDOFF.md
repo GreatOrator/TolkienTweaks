@@ -962,3 +962,23 @@ wide at the drawing - about 37 once the map's own bank cut is taken off - agains
 in a world:** `compileJava -x createMinecraftArtifacts` exits 0 and nothing else was run. That world keeps the
 search's seven sections until the road is forgotten at any block of it and planned again, which is the owner's to
 do. Changed: `Roads.java`, `RoadPlan.java`, `CHANGELOG.md`, `docs/next-up.md`, this file.
+
+**The ford is an eroded shoal now: one course under the water, terraced down to the river's bed, and layered like a
+deposit.** The owner brought two cutaways of a natural ford on 1 December 2026 and asked for a crossing made from
+them - a walkable shelf one block under the surface, ledges stepping down to the bed, exposed boulders, sediment
+fanning downstream, and an edge that looks eroded rather than cut - with the two hard requirements that it must work
+across the drawn rivers and must reach their beds. `Ford` already raised the bed rather than laying a road on it, so
+the shape changed rather than the mechanism: `DEPTH` is 1 now, so the walk stands one course under the surface;
+`WIDTH` 7 is the walk before its edge wanders, the edge being a smooth noise at 14 blocks so the path is a ragged
+ribbon of five to nine blocks with no gap along the crossing; past it the shoal steps down `TERRACE` 2 courses every
+2 blocks over `SHOULDER` 12, each lip wandering a block, until it is the river's own bed - five terraces in a channel
+ten deep, two in a channel four deep. A terrace's lip is broken into waterlogged stairs turned so the step faces down
+and out, or a bottom slab, wherever the column beyond stands lower; the deposit is layered by depth under the shoal's
+own top (gravel/cobble/mossy, then cobble/mossy/andesite, then andesite/cobble/stone, then tuff/andesite/stone) with
+cobble in ribbons across the walk; and a one-course fan of sand, gravel and clay spreads over the shoulder the water
+runs shallowest over, thinning to nothing six blocks past it. Nothing is cut, nothing reaches the surface, and every
+block is chosen from its own coordinates, so the same world always lays the same shoal. The footprint is read in two
+passes - the first works out each column's crown, the second lays it - because a lip is only a lip where its neighbour
+stands lower. **Not seen in a world:** `compileJava -x createMinecraftArtifacts` exits 0 and nothing else was run; no
+block of the shoal has been laid. `/tmford raise ford_1321_-1762` is the crossing to lay, `/tmford here [width]
+[depth]` lays one anywhere. Changed: `faction/Ford.java`, `CHANGELOG.md`, `docs/next-up.md`, this file.

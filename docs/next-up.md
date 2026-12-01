@@ -14,6 +14,22 @@ written, and the worlds it names are the ones the town stood in then: `Michael D
 chandler are down their course and laid. **Michel Delving is done**, and the paragraph under this one is why the towns
 round it are too.
 
+**The ford is an eroded shoal with terraces now, and no world has one.** The owner's ask of 1 December 2026 was a
+crossing that looks like water has worn it rather than a giant stone block, with the cross-section of a natural shoal:
+a walkable shelf one block under the surface, ledges stepping down to the bed, boulders, fanning sediment and a ragged
+edge. `Ford` now lays the crown one course under the water (it was two) on a path five to nine blocks wide whose edges
+wander; steps down two courses every two blocks over a twelve-block shoulder to the river's own bed; breaks each
+terrace's lip with waterlogged stairs and slabs where the ground beside it stands lower; layers the deposit from
+gravel, cobble and mossy cobble on top to tuff and stone at the foot, with cobble running in ribbons along the walk;
+and spreads a one-course fan of sand, gravel and clay over the shoulder the water runs shallow over, thinning to
+nothing six blocks past it. Nothing is cut and nothing reaches the surface, so the river keeps its level and its run.
+**What is owed:** a look at it in the world. `/tmford raise ford_1321_-1762` lays the crossing written down, and
+`/tmford here` lays one under you, across the axis you face, with the default depth 1 or any depth from 1 to 4 as a
+third argument. What to look at, in order: whether the walk reads as a path rather than a wall across the river (the
+ribbon of cobble through it is what to follow); the terraces on both sides, and whether the steps down are visible
+through the water or lost in it; the fan's edge, where it thins into the river's own bed; and the two ends, where the
+ford meets the dry bank one course up. **Not seen in a world:** compiled only - no block of the shoal has been laid.
+
 **The road from Michel Delving to the river at the last bridge is walked and good, and so are the towns along it.**
 The owner walked out of Michel Delving's east gate on 1 December 2026, along the Hobbiton road, through the village and
 down its arms to Bucklebury's west edge where the stone span crosses, and his answer is that there are **no issues
