@@ -96,6 +96,7 @@ If you move an entrance or resize a house, update its `Village` entry in `Tolkie
 - `entrance`: the floor block immediately inside the doorway, on the template's outside edge, in original local coordinates. The generator adds the porch one block farther outward and its attachment one block above the floor.
 - `orientation`: the outward facing direction, for example `east_up` or `west_up`.
 - `residentFloor`: a solid floor block with space for a villager directly above it, in original local coordinates. The connector restores that floor after placing the resident.
+- `extraResidents`: more of the same, one floor block per villager the plan should hold. A plan with one bedroom sleeps one hobbit; a compound with a cellar, a larder and a front room keeps three, and the cell is the room its villager belongs in. The hobbit plans name eleven between them, so their five holes hold fifteen.
 
 Derived roads move their house connections to the road template's outer edge and add driveways. This lets the larger Tolkien houses attach without overlapping the reserved road footprint. Vanilla road shapes, weights and terrain matching are retained, as are vanilla's street processors - except in the villages that lay the mod's stone path, whose pools carry the copy of those rules described above. Pool aliases apply to these Tolkien village starts; vanilla villages continue using their own house and street pools.
 

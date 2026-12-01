@@ -56,6 +56,26 @@ COPIES = {
     "burrow": ("ttmhouse_hobbit_house_4", None, None),
 }
 
+# The garden's planting, per copy: the plan's own flowers are the middle one's, and the other two are
+# planted differently, because a row of burrows with the same four flowers in every garden reads as one
+# garden repeated. Only the flowers change - the lawn, the hedges, the fence and the furniture are the
+# plan's, and nothing here is a block the garden stands on.
+GARDENS = {
+    "hole_a": {
+        "minecraft:poppy": "minecraft:allium",
+        "minecraft:dandelion": "minecraft:cornflower",
+        "minecraft:oxeye_daisy": "minecraft:azure_bluet",
+        "minecraft:azure_bluet": "minecraft:oxeye_daisy",
+    },
+    "hole_b": {},
+    "hole_c": {
+        "minecraft:poppy": "minecraft:red_tulip",
+        "minecraft:dandelion": "minecraft:orange_tulip",
+        "minecraft:oxeye_daisy": "minecraft:white_tulip",
+        "minecraft:azure_bluet": "minecraft:pink_tulip",
+    },
+}
+
 # The shapes a plan's timber can be asked for by name, and the mod's spelling for its own woods.
 SHAPES = ("stripped_log", "stripped_wood", "fence_gate", "pressure_plate", "trapdoor", "planks",
           "stairs", "button", "fence", "slab", "door", "wood", "log", "sign")
@@ -78,17 +98,16 @@ def swap(name, wood):
     return None
 
 
-def recut(source, primary, accent):
-    """The plan's blocks in this copy's two timbers, and what each wood became."""
+def recut(source, primary, accent, garden=None):
+    """The plan's blocks in this copy's two timbers and this copy's planting, and what each became."""
     blocks, size = blocks_from_template(read_nbt((STRUCTURE / (source + ".nbt")).read_bytes()))
-    if primary is None:
-        return blocks, size, Counter()
+    garden = garden or {}
     out = {}
     changed = Counter()
     for pos, state in blocks.items():
         timber = state[0].split(":", 1)[1].rsplit("_", 1)[0] if state[0].startswith("minecraft:") else ""
         wood = primary if timber in (SPRUCE, "mangrove") else accent if timber == DARK_OAK else None
-        renamed = swap(state[0], wood) if wood else None
+        renamed = (swap(state[0], wood) if wood else None) or garden.get(state[0])
         if renamed:
             changed[(state[0], renamed)] += 1
             out[pos] = (renamed, state[1])
@@ -104,10 +123,12 @@ def main(argv):
     args = parser.parse_args(argv[1:])
 
     for name, (source, primary, accent) in COPIES.items():
-        blocks, size, changed = recut(source, primary, accent)
-        print("%s  %d by %d by %d  from %s%s: %d block(s) in %d kind(s)"
+        garden = GARDENS.get(name, {})
+        blocks, size, changed = recut(source, primary, accent, garden)
+        print("%s  %d by %d by %d  from %s%s%s: %d block(s) in %d kind(s)"
               % (name, size[0], size[1], size[2], source,
                  "" if primary is None else " in %s over %s" % (primary, accent),
+                 "" if not garden else " with its own planting",
                  sum(changed.values()), len(changed)))
         for (before, after), count in changed.most_common(4):
             print("    %-34s -> %-34s %d" % (before, after, count))

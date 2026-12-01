@@ -77,16 +77,29 @@ public final class TolkienVillageProvider {
             // was cut out of a hillside with six rows of its bank under it, has those rows taken off
             // in its village copy (`cut`, two rows) rather than in the file the town lays whole.
             new Village(TolkienStructures.HOBBIT_HOUSE, "hobbit", "plains", TolkienBiomes.SHIRE, "entityttmhobbit", "east_up",
-                    List.of(new House("house", 6, new BlockPos(27, 0, 14), new BlockPos(11, 0, 20)),
-                            new House("house_2", 6, new BlockPos(14, 3, 31), new BlockPos(14, 2, 10), "south_up"),
-                            new House("house_3", 6, new BlockPos(23, 2, 41), new BlockPos(20, 1, 18), "south_up"),
+                    List.of(
+                            // Three hobs in the old house: its own parlour, and one at each end of the
+                            // room the plan keeps for a household.
+                            new House("house", 6, new BlockPos(27, 0, 14), new BlockPos(11, 0, 20), null, 0,
+                                    List.of(new BlockPos(10, 0, 7), new BlockPos(20, 0, 7))),
+                            // The baker's, which is a kitchen before it is a home: the baker, the one who
+                            // serves the counter and the one who keeps the oven.
+                            new House("house_2", 6, new BlockPos(14, 3, 31), new BlockPos(14, 2, 10), "south_up", 0,
+                                    List.of(new BlockPos(15, 2, 9), new BlockPos(16, 2, 10))),
+                            // The largest plan of the five: four hobs, one in the passage, one at the
+                            // kitchen table, one more down the hall.
+                            new House("house_3", 6, new BlockPos(23, 2, 41), new BlockPos(20, 1, 18), "south_up", 0,
+                                    List.of(new BlockPos(22, 2, 22), new BlockPos(23, 2, 22),
+                                            new BlockPos(19, 3, 17))),
                             // The compound: its garden gate stands on the south edge, three rows in from
                             // the plan's last, so the street meets the garden and the path inside runs up
                             // to its door. Its floor is the garden's, two rows up once the bank is cut.
-                            new House("house_4", 6, new BlockPos(14, 3, 31), new BlockPos(10, 3, 13), "south_up", 2),
+                            new House("house_4", 6, new BlockPos(14, 3, 31), new BlockPos(10, 3, 13), "south_up", 2,
+                                    List.of(new BlockPos(15, 3, 9), new BlockPos(14, 3, 12))),
                             // The small burrow: an arched way in with a fence gate on the same column, on
-                            // the plan's own south edge, at its garden's level.
-                            new House("house_5", 6, new BlockPos(7, 0, 15), new BlockPos(10, 0, 10), "south_up"))),
+                            // the plan's own south edge, at its garden's level. Two bed down in it.
+                            new House("house_5", 6, new BlockPos(7, 0, 15), new BlockPos(10, 0, 10), "south_up", 0,
+                                    List.of(new BlockPos(8, 0, 3))))),
             // The human village builds from five plans drawn out on its own plots: the triple house
             // a street grows up around, the single house and the market that fill it out, and the
             // inn and the church that front its square, once each. Each plan carries its own
@@ -535,15 +548,26 @@ public final class TolkienVillageProvider {
      * for every plan that already reaches the street, and the rows of bank under a plan cut out of a
      * hillside for one that does not. The copy's bottom is taken off before the porch is added, so the
      * two coordinates above are written against the cut copy, not against the file.</p>
+     *
+     * <p>{@code extraResidents} are more floor blocks for villagers to stand on, in the same frame as
+     * {@code residentFloor} and by the same rule: a solid floor with room to stand on it. A plan with
+     * one bedroom sleeps one hobbit; a compound with a cellar, a larder and a front room keeps three,
+     * and a cell is the room its villager belongs in. The first resident is always the one
+     * {@code residentFloor} names, so a list of two makes three.</p>
      */
     public record House(String name, int weight, BlockPos entrance, BlockPos residentFloor, String orientation,
-                        int cut) {
+                        int cut, List<BlockPos> extraResidents) {
         public House(String name, int weight, BlockPos entrance, BlockPos residentFloor) {
-            this(name, weight, entrance, residentFloor, null, 0);
+            this(name, weight, entrance, residentFloor, null, 0, List.of());
         }
 
         public House(String name, int weight, BlockPos entrance, BlockPos residentFloor, String orientation) {
-            this(name, weight, entrance, residentFloor, orientation, 0);
+            this(name, weight, entrance, residentFloor, orientation, 0, List.of());
+        }
+
+        public House(String name, int weight, BlockPos entrance, BlockPos residentFloor, String orientation,
+                     int cut) {
+            this(name, weight, entrance, residentFloor, orientation, cut, List.of());
         }
     }
 

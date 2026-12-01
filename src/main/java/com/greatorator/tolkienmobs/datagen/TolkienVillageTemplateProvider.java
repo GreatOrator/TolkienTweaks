@@ -136,6 +136,12 @@ public final class TolkienVillageTemplateProvider implements DataProvider {
         requireShallowFooting(village, plan, entrance);
         addConnector(house, plan.residentFloor().offset(shift), "up_north", "minecraft:bottom",
                 "minecraft:village/" + village.vanillaStyle() + "/villagers", null, 0);
+        // A plan can sleep more than one household: each of these is another socket the game fills
+        // with a villager, so a compound's cellar and its front room are not one hobbit's business.
+        for (BlockPos extra : plan.extraResidents()) {
+            addConnector(house, extra.offset(shift), "up_north", "minecraft:bottom",
+                    "minecraft:village/" + village.vanillaStyle() + "/villagers", null, 0);
+        }
         stockChests(house, village, plan, entrance.getY());
         if (village.style().equals("hobbit")) plantPipeweedGarden(house, entrance);
         return house;
