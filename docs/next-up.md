@@ -14,6 +14,19 @@ written, and the worlds it names are the ones the town stood in then: `Michael D
 chandler are down their course and laid. **Michel Delving is done**, and the paragraph under this one is why the towns
 round it are too.
 
+**The ford comes up with the world now, so a fresh world has it without a command.** `Ford.onServerStarted` raises
+every crossing in `Ford.SITES` in the Arda level on the first start that has not had it, and writes the name into
+`fords.txt` in the world's folder so a restart leaves it alone - a second raise would read the shoal's own crown as
+the river's floor and add a course to the fan. That file is a fact about the world, so a crossing added to the table
+later still comes up in a world already started. **What is owed: the look.** Load the fresh world, go to Arda at
+1,321, -1,762 - the river south of Hobbiton, where the Greenway road crosses - and see the walk one course under the
+water, the terraces stepping down to the bed either side of it, the fan's sand on the shallow shoulder and the stairs
+and slabs where each terrace gives way. The log line `Ford ford_1321_-1762: N blocks over M columns` is what the
+start thinks it laid. **Not seen in a world:** compiled only, and the numbers a world lands on are the world's own -
+the bank cut and the channel's levelling can move a bed a course or two from the drawing's 1,042 columns and 5,149
+blocks. **And one thing to leave alone:** `/tmford raise ford_1321_-1762` in a world the start has already given it
+lays a second course over the fan; the command now says so before it does.
+
 **The ford's shape can be read offline now, and the numbers are the crossing's own.** `FordProbe` prints what
 `FordShape` makes of a crossing the way `RoadProbe` plans a leg - section, terraces, block mix, counts - off
 `ArdaMap.sample` with no world and no block raised:

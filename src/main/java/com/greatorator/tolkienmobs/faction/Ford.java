@@ -3,6 +3,7 @@ package com.greatorator.tolkienmobs.faction;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.greatorator.tolkienmobs.world.registration.TolkienDimensions;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -11,13 +12,26 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
 
@@ -40,10 +54,11 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * Nothing is cut: the shoal only ever raises the bed, and it never reaches the water's surface, so the river keeps its
  * level and its flow and a ford in a shallow place does nothing at all. Neither is anything read from a stored survey:
  * every course is chosen from the block's own coordinates, so the same world always lays the same shoal and a rebuilt
- * ford is the ford it was. The crossings worth keeping are written down in {@link #SITES}, one line each, which is
- * what makes a new one a table entry rather than a new hand: {@code /tmford raise <name>} lays a written one, and
- * {@code /tmford here} lays one under the caller's feet, across the axis they are facing, so a crossing that should be
- * kept can be looked at before it is written down.
+ * ford is the ford it was. The crossings worth keeping are written down in {@link #SITES}, one line each, and every
+ * world raises what it is owed at its first start, so a new one is a table entry rather than a new hand: {@code
+ * /tmford raise <name>} lays a written one by hand, {@code /tmford here} lays one under the caller's feet across the
+ * axis they are facing, and each world writes down what it has been given so a restart does not raise a second shoal
+ * over the first.
  */
 @EventBusSubscriber(modid = MODID)
 public final class Ford {
@@ -65,11 +80,15 @@ public final class Ford {
      * <p>
      * The first is the crossing the owner stood in on 29 November 2026, on the river south of Hobbiton: two banks at
      * 1321, -1783 and 1321, -1741, the road between them running north and south, and forty blocks of water ten deep
-     * between. Anything added here is laid by {@code /tmford raise <name>} in any world, without a hand reading the
-     * river again.
+     * between. Anything added here is raised at a world's first start, and can be laid again by
+     * {@code /tmford raise <name>}, without a hand reading the river again.
      */
     private static final List<Site> SITES = List.of(
             new Site("ford_1321_-1762", 1321, -1762, Direction.Axis.Z, WIDTH, DEPTH));
+
+    /** Where a world keeps the list of fords it has already been given, beside the level's own folders. */
+    private static final String MARKER = "fords.txt";
+    private static final Logger LOGGER = LoggerFactory.getLogger(Ford.class);
 
     private Ford() {
     }
@@ -92,6 +111,68 @@ public final class Ford {
                                         .executes(context -> here(context,
                                                 IntegerArgumentType.getInteger(context, "width"),
                                                 IntegerArgumentType.getInteger(context, "depth")))))));
+    }
+
+    /**
+     * Raises the fords every world is owed, on the first start that has not had them.
+     * <p>
+     * The table is the record of the crossings worth keeping, and a record nobody reads is a command somebody has to
+     * know about: a fresh world came up with no ford in it until {@code /tmford raise} was typed. So the start raises
+     * them - one crossing is a few chunks of the drawing and five thousand blocks, which is nothing beside the village
+     * the same start puts up - and writes each one down in {@value #MARKER} in the world's own folder.
+     * <p>
+     * That list is what keeps a shoal from being raised over itself. A ford only ever raises the bed and it reads the
+     * bed it finds, so a second raise would take the first one's own crown for the river's floor and lay one more
+     * course on the fan, and a world started five times would wear a shelf it was never given. What is written down is
+     * a fact about the world rather than about the code, so a crossing added to the table afterwards is still raised
+     * in a world that has been started before.
+     */
+    @SubscribeEvent
+    public static void onServerStarted(ServerStartedEvent event) {
+        ServerLevel level = event.getServer().getLevel(TolkienDimensions.ARDA);
+        if (level == null) return;
+        Set<String> already = raised(level);
+        Set<String> owed = new HashSet<>(already);
+        for (Site site : SITES) {
+            if (already.contains(site.name())) continue;
+            Done done = bar(level, site);
+            if (done == null) {
+                LOGGER.info("Ford {}: no water at {}, {}, so nothing was raised", site.name(), site.x(), site.z());
+                continue;
+            }
+            LOGGER.info("Ford {}: {} blocks over {} columns, crossing {} of water on {}", site.name(), done.blocks(),
+                    done.columns(), done.span(), site.along().getName());
+            owed.add(site.name());
+        }
+        if (!owed.equals(already)) remember(level, owed);
+    }
+
+    /** The fords this world has already been given. */
+    private static Set<String> raised(ServerLevel level) {
+        Path path = marker(level);
+        if (!Files.isRegularFile(path)) return Set.of();
+        try {
+            return new HashSet<>(Files.readAllLines(path, StandardCharsets.UTF_8));
+        } catch (IOException | RuntimeException unreadable) {
+            LOGGER.warn("Ford: {} could not be read, so every ford is raised again", path, unreadable);
+            return Set.of();
+        }
+    }
+
+    /** Writes the fords this world has been given, so the next start leaves them alone. */
+    private static void remember(ServerLevel level, Set<String> names) {
+        Path path = marker(level);
+        try {
+            List<String> lines = new ArrayList<>(names);
+            Collections.sort(lines);
+            Files.write(path, lines, StandardCharsets.UTF_8);
+        } catch (IOException | RuntimeException unwritable) {
+            LOGGER.warn("Ford: {} could not be written, so every ford is raised again next start", path, unwritable);
+        }
+    }
+
+    private static Path marker(ServerLevel level) {
+        return level.getServer().getWorldPath(LevelResource.ROOT).resolve(MARKER);
     }
 
     /** What is written down, and whether the water is there for it now. */
@@ -118,6 +199,13 @@ public final class Ford {
             source.sendFailure(Component.literal("No ford is written down as " + name + ". The table holds: "
                     + String.join(", ", SITES.stream().map(Site::name).toList()) + "."));
             return 0;
+        }
+        // A hand's ask is a hand's ask, so it is laid - but a world that raised this one at its start holds the
+        // shoal's own crown where the river's floor was, and the fan is the one course that would move.
+        if (raised(source.getLevel()).contains(site.name())) {
+            source.sendSuccess(() -> Component.literal("This world was given " + site.name() + " at its start:"
+                    + " raising it again reads the shoal's own crown as the river's floor and lays one more course"
+                    + " over the fan."), false);
         }
         return lay(source, site, true);
     }

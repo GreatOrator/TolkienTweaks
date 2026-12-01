@@ -10,6 +10,23 @@ All notable changes to this project will be documented in this file.
   changes, and a world already generated keeps the channel it was made with. **Seen:**
   `compileJava -x createMinecraftArtifacts` exits 0. **Not seen in a world:** nothing to see - no block moves.
 
+- **Every world raises the fords in the table at its first start now, and writes them down so a restart leaves them
+  alone.** The crossing at 1,321, -1,762 - the Greenway's, south of Hobbiton, raised as the eroded shoal - was written
+  into `Ford.SITES` and laid by nothing: a fresh world came up with no ford in it until somebody knew to type
+  `/tmford raise`. `Ford.onServerStarted` takes the Arda level and raises every crossing the world is not already
+  written down as having - one crossing, about ten chunks of the drawing and five thousand blocks, which is nothing
+  beside the village the same start puts up - and logs what it laid. **The list is the part that matters:**
+  `fords.txt` in the world's own folder, one name a line, extended after the raise. A ford only raises the bed and
+  reads the bed it finds, so a second raise would take the shoal's own crown for the river's floor: the walk would
+  not move, because its crown is already there, but the fan - whose course is the bed plus one - would gain one, and a
+  world started five times would wear a shelf nobody laid. The file is a fact about the world rather than about the
+  code, so a crossing added to the table afterwards still comes up in a world that has been started before.
+  `/tmford raise` still lays a ford by hand, because a hand's ask is a hand's ask, but it says in chat when the world
+  already has that one and what raising it again does to the fan. **Seen:** `compileJava -x createMinecraftArtifacts`
+  exits 0, the file is CRLF as it was, and `git -c core.whitespace=cr-at-eol diff --check` is clean. **Not seen in a
+  world:** compiled only - no world has been started since, and the start's own log line is the first thing that will
+  say what it laid.
+
 - **A ford can be read before a world is loaded, and the shape it is read from is one class now instead of one hand:**
   `FordProbe` prints a crossing's section, its terraces, the block mix of each and the counts, off `ArdaMap.sample`.
   The owner asked on 1 December 2026 to see the terraces at 1,321, -1,762 without raising them in a world, the way

@@ -1002,3 +1002,17 @@ columns, 5,149 blocks, 196 of them the fan; the walk 1 course under on 337 colum
 reads the drawing unwarped, so a world's grading can move a bed a course or two. Changed: `faction/FordShape.java`
 (new), `faction/Ford.java`, `tools/sampleprobe/.../FordProbe.java` (new), `tools/sampleprobe.gradle`, `CHANGELOG.md`,
 `docs/next-up.md`, this file.
+
+**Every world raises its written fords at its first start, and remembers which ones it has given.** The crossing at
+1,321, -1,762 sat in `Ford.SITES` and was laid only by `/tmford raise`, so a fresh world had no ford in it - which is
+not what a table called "the fords every world is owed" is for. `Ford.onServerStarted` now takes
+`TolkienDimensions.ARDA` from the server and raises each `Site` the world is not already written down as having,
+logging blocks, columns and the water it crossed; the names go into `fords.txt` at the root of the world's own folder,
+read at start and rewritten when it grows. **Why a file and not just an idempotent raise:** the shoal only ever raises
+the bed, and `bedAt` reads whatever is solid under the water - so on a second pass the walk's own crown is the
+"bed", the walk lays nothing (its top and bed are the same block) and the fan, whose course is the bed plus one, gains
+a course. Five restarts would leave a shelf of five. The marker is about the world rather than the code, so a new
+entry in the table is still raised in a world that has been started before. `/tmford raise` still lays by hand and now
+warns in chat when the world already has that ford. **Not seen in a world:** compiled only - no world has been started
+since, so what the first start logs and what stands at 1,321, -1,762 are still to be read. Changed:
+`faction/Ford.java`, `CHANGELOG.md`, `docs/next-up.md`, this file.
