@@ -23,8 +23,9 @@ that stands predates the `lift` rows (12) and the drape (13).
 - The burrow's bank: whether sixteen courses of its box read as a hillside over an eight-column fall, and whether the
   east fall crowds the mill's plot. `BANK_EAST` is one line if it does.
 - The mill's cap, y 117 to 135: `(63,117,-2664)` and `(63,117,-2658)` are the lower ring's two sides, `(64,135,-2663)`
-  and `(64,135,-2659)` the peak pair. If its four sides read as a cone, the other eight pieces' stairs go in one
-  command each; if they do not, nothing else is turned and the roofs are the rebuild they were.
+  and `(64,135,-2659)` the peak pair. If its four sides read as a cone the mill's roof is right and its 199 stairs
+  stay; if they do not, the mill's own stairs go back as they were. Either way the other eight pieces' stairs are set
+  aside for maintenance - see below - so this look decides the mill alone.
 - The byre's north side (a terraced garden rising to it, not a pit in the lawn), the trading hall's front stair climbing
   from the north lane, and the byre's open front on the north lane - it has no door block, so it cannot be read offline.
 - The new holes' proportions and house 4's garden gate, which is three rows in from the street; the walled burrow on the
@@ -38,15 +39,6 @@ that stands predates the `lift` rows (12) and the drape (13).
   through `House.extraResidents`, and towns deliberately have none: `placeInWorld` re-spawns a template's entities on
   every re-raise, so a town laid again would double its crowd. It needs a rule that stands them once - after the last
   pass, counting before it stands - before Michel Delving gets any.
-- **The roof stairs of the eight pieces the mill's rule has not been run on** - trading hall 225 of 350, blockhouse 192
-  of 667, town hall 149 of 796, Mathom House 109 of 482, granary 18 of 159, well 15 of 83, cottage 4 of 21, market 0 of
-  23; `tools/stairs.py --only <piece> --write`. The mill itself is written (197 east became 161 east, 21 south, 16
-  north, 1 west; 199 stairs, 3,392 blocks unchanged) and waits on the cap being read first. The blockhouse's and the
-  Mathom House's are the two the owner named: he placed one spruce stair in the blockhouse by hand as the way the rest
-  should read, and the Mathom House's are to be turned a quarter clockwise.
-- **The trapdoors** - the Mathom House's four, which the owner fixed by hand and the rest of that piece are to match,
-  and then the general sweep: his reading is that most trapdoors in the pieces should stand in the up position. No
-  survey of the pieces' trapdoor states has been written yet, so what the sweep would turn is uncounted.
 - **Which of the five hobbit plans the village actually places, and the weights rebalanced from it.** Blocked:
   `VILLAGES.md`'s verify command names `tolkienmobs_villages` and `build.gradle` registers that namespace, but there are
   no game-test sources in `src/`, so the server starts and finds nothing. `World Gen - Michael Delving` holds no
@@ -54,6 +46,22 @@ that stands predates the `lift` rows (12) and the drape (13).
   with Shire villages generated, then a census of each chunk's `structures` starts.
 - **The Small Medieval Village** - cut as `structure/small_medieval_village.nbt`, 143 by 19 by 104, 35,105 blocks, and
   it has no site. Give the location and the plan row follows.
+
+**Deferred to maintenance, by the owner's word on 1 December 2026.** The stairs and the trapdoors are set aside
+rather than dropped: turning 749 of the pieces' 2,780 stairs and matching a trapdoor sweep is tedious work a piece
+at a time, and the time is better spent on substantial items first. Nothing below blocks anything else, and none of
+it wants doing in halves - a piece half-turned reads worse than one unturned.
+- **The roof stairs of the eight pieces the mill's rule has not been run on** - trading hall 225 of 350, blockhouse 192
+  of 667, town hall 149 of 796, Mathom House 109 of 482, granary 18 of 159, well 15 of 83, cottage 4 of 21, market 0 of
+  23; `tools/stairs.py --only <piece> --write`. The mill itself is written (197 east became 161 east, 21 south, 16
+  north, 1 west; 199 stairs, 3,392 blocks unchanged). The blockhouse's and the Mathom House's are the two the owner
+  named: he placed one spruce stair in the blockhouse by hand as the way the rest should read, and the Mathom House's
+  are to be turned a quarter clockwise.
+- **The trapdoors** - the Mathom House's four, which the owner fixed by hand and the rest of that piece are to match,
+  and then the general sweep: his reading is that most trapdoors in the pieces should stand in the up position. No
+  survey of the pieces' trapdoor states has been written yet, so what the sweep would turn is uncounted.
+- **The stair rule's shape property** - a corner stair on a hip still reads straight; a second pass that recomputes
+  inner and outer corners is the natural follow-up, and the 2,031 of 2,780 stairs the rule cannot read stay as they are.
 
 **Elsewhere in the pack, from the log below.**
 - **Weathertop** - the pin at `3241, 146, -2813` has never been raised, and its shoulder is laid only on the approach:
@@ -70,8 +78,6 @@ that stands predates the `lift` rows (12) and the drape (13).
 - **Brandy Hall's water** - a one-cell staircase of water climbing sixteen courses in two places with 133 open faces
   against the template's own air. **To decide:** a channel of the hall's own stone, or take the standing water out.
 - **The pack's bigger slab-canopy stalls** - left out of `tools/michel_pack.py`; they need re-timbering if wanted.
-- **The stair rule's shape property** - a corner stair on a hip still reads straight; a second pass that recomputes
-  inner and outer corners is the natural follow-up, and the 2,031 of 2,780 stairs the rule cannot read stay as they are.
 - **`docs/michel-street-pieces.png`** - still draws the first versions of the three street pieces, without their two
   paving courses.
 
