@@ -843,3 +843,11 @@ tree sweep, the ring, both falls and its own folk. **Verified in the files, not 
 built resources hold the plan and all 59 templates it names with `MichelDelving.class` beside them. **Not seen in a
 world:** no client ran, so the first walk is the owner's, and whether the town comes up in one go at 5 ms a tick is
 what that walk will say.
+
+**A queued raise now gives way to `/micheldelving drape`.** Self-raising made the drape refuse at every start, since
+the world queues the raise before the first tick and the command read that queue as work in hand - the wording said
+`already being worked` about a pass that had laid nothing. `Standing.began` is set when the pass takes its first step
+(and at once for a resume past the ground stage, which has pieces down), and `drapeNow` drops a raise that has not
+begun rather than refusing; one that has begun is still refused. That is Bucklebury's rule verbatim. So the sequence
+the docs describe for a town laid by an older pass - drape it at a start, then raise when the pieces are wanted -
+works again. **Not seen in a world:** compiled only.

@@ -21,7 +21,9 @@ town that stands predates the `lift` rows (12), the drape (13) and the town's ow
   east 8 / west 8 / south nought) and the town's own people stood. `/micheldelving raise` is that same pass asked
   for by hand, if waiting for the walk is not convenient. A drape is for a town already raised at 14: it stands the
   folk too, but it writes the note at 14 with the pieces still at 11, and the raise then answers that the town
-  already stands - so the mill's lift and the burrow's bank would never be built.
+  already stands - so the mill's lift and the burrow's bank would never be built. The drape can be asked for at a
+  start now: a raise the world has only queued gives way to it instead of answering that the town is already being
+  worked, and only a pass that has taken its first step is refused.
 - `/micheldelving plan` after it - it should say the town stands.
 
 **The owner's look, once it has been raised.**

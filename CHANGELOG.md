@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+- **`/micheldelving drape` gives way to a raise the world has only queued, so a town laid by an older pass can be
+  dressed again at a start.** Every start now plans the town's raise, and the drape answered `Michel Delving is
+  already being worked - wait for it to finish` before that raise had laid a single block - which killed the one case
+  the command exists for, a town whose note names an older pass and whose ground wants settling without the pieces
+  being laid again. `Standing.began` says whether the pass has taken its first step: a drape asked for before that
+  drops the queued raise and runs, because nothing of the town is on the ground yet and its own `begin(server, true)`
+  throws a raise's record below the ring away in any case; a pass already stepping - a hand's `/micheldelving raise`,
+  or a resume out of `cuts/micheldelving/_raise.txt` past the ground stage - is refused as it was, so a drape never
+  takes over a town that is half laid. It is the rule Bucklebury's `drape` keeps, which is where the shape came from.
+  **Checked:** `compileJava` exit 0 with `-x createMinecraftArtifacts`, the class carries `Standing.began` and the two
+  assignments, and `git -c core.whitespace=cr-at-eol diff --check` is clean with CRLF throughout. **Not seen in a
+  world:** both commands are compiled only - no client ran - so the drape-at-a-start is the owner's first look.
+
 - **Michel Delving raises itself now, the last of the four towns to do it: a start plans the pass and the first
   player within 192 blocks of the site sets it going.** It was the one town meant to stay command-only, because the
   argument was that a town half buried in the country it was dropped on is worse than no town - and the argument no

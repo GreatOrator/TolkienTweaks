@@ -692,10 +692,15 @@ public final class MichelDelving {
      * A town laid by an older pass is dressed too, and that is the case this command is most useful for: its pieces are
      * down and its note says an older pass wrote them, so the ground stages run over it - the hollows cleared, the ring
      * settled, the basin and the hill built - and the note is written again by this pass.
+     * <p>
+     * A raise the world has only planned gives way to it: every start now queues the town's raise, and a start is
+     * exactly when a town laid by an older pass is dressed, so a queued raise that has laid no block is dropped rather
+     * than stood in the way of the command that was asked for. The same rule Bucklebury's drape keeps, and for the same
+     * reason. A pass already at work - a hand's raise, or a resume from the world's own record - is not interrupted.
      */
     private static int drapeNow(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
-        if (standing != null) {
+        if (standing != null && standing.began) {
             source.sendFailure(Component.literal("Michel Delving is already being worked - wait for it to finish."));
             return 0;
         }
@@ -719,6 +724,10 @@ public final class MichelDelving {
             source.sendFailure(Component.literal("Michel Delving is not standing here: /micheldelving raise first."));
             return 0;
         }
+        // The queue gives way only now that the command is known to have something to do: a drape refused above
+        // leaves the world's own raise where it was. Nothing of the town is on the ground yet, so nothing is lost,
+        // and the record the raise wrote is below the ring, which begin() throws away in any case.
+        standing = null;
         Standing dressed = begin(source.getServer(), true);
         if (dressed == null) {
             source.sendFailure(Component.literal("The plan could not be read, so there is nothing to drape."));
@@ -792,6 +801,9 @@ public final class MichelDelving {
         }
         standing = new Standing(read, pin, saved == null ? Progress.at(from) : saved);
         standing.resumed = saved != null;
+        // A record past the ground stage is a pass that laid pieces in an earlier session, so it counts as begun: a
+        // drape gives way to it rather than taking over a town that is half laid.
+        standing.began = saved != null && saved.stage() > 0;
         write(level, standing);
         standing.written = standing.stage;
         if (standing.resumed) {
@@ -858,6 +870,8 @@ public final class MichelDelving {
             LOGGER.info("Michel Delving: raising the town now - {} pieces on the surveyed ground from {}",
                     work.plan.pieces().size(), work.pin.toShortString());
         }
+        // From here the pass has the ground in hand, so a drape asked for now is refused rather than put in its place.
+        work.began = true;
         long started = System.nanoTime();
         try {
             boolean done = false;
@@ -1045,6 +1059,14 @@ public final class MichelDelving {
          * for somebody to be within {@link #REACH} of the site, and a command is exactly that somebody asking.
          */
         private boolean found;
+        /**
+         * Whether the pass has been at work, so a drape only gives way to one that has not.
+         * <p>
+         * A raise the world planned at a start has laid no block until its first step, and a drape asked for at that
+         * start is the command the operator meant. A pass already stepping - a hand's raise, or a resume from the
+         * world's record - may have pieces on the ground, and is not interrupted.
+         */
+        private boolean began;
         /** The stage the world's file last says, so the file is written when the pass enters a new one. */
         private int written = -1;
         private int piece;
