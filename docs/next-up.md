@@ -85,8 +85,6 @@ it wants doing in halves - a piece half-turned reads worse than one unturned.
   the deep side. 842 columns of bed, nothing laid yet.
 - **Brandy Hall's water** - a one-cell staircase of water climbing sixteen courses in two places with 133 open faces
   against the template's own air. **To decide:** a channel of the hall's own stone, or take the standing water out.
-- **`docs/michel-street-pieces.png`** - still draws the first versions of the three street pieces, without their two
-  paving courses.
 - **The town hall's 32 signs and the market's one are still blank** - they came in blank from the cut and nothing has
   given them lines. `notice.nbt` is the one board that says something now, written as block entities by
   `tools/michel_builds.py`; the same map would serve these if they should read too.

@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The drawing of the three street pieces is drawn from their templates again, so it shows their paving courses.**
+  `docs/michel-street-pieces.png` still showed the first versions - a woodpile with no cobblestone under it, a notice
+  board with no stone foot and its posts a course short - and there was no tool behind the picture to run.
+  `tools/michel_street_pieces.py` is that tool now: it reads `trough.nbt`, `woodpile.nbt` and `notice.nbt` out of
+  `micheldelving/` - the same files the plan lays - and draws each block at its own shape in isometric, so a course
+  added to a piece is in the picture the next time it runs and the drawing cannot drift from the town. Fences and
+  walls are posts, slabs are half a course, stairs are a step, the trough's water sits a little under its rim, and a
+  wall sign is a plate on the near face of its own cell, hung where the block behind it holds it. **The counts are the
+  files' own:** the trough 5 by 2 by 3 and 30 blocks, the woodpile 6 by 3 by 2 and 32 (20 logs and the 12 of its
+  cobblestone course), the notice board 5 by 4 by 2 and 33 with its stone foot. The page keeps the old frame - the
+  three cards, each with its drawn box, its block count and its file's size - at 1280 by 560.
+  **Checked:** the tool prints what it read and wrote, and the picture was looked at: the woodpile's cobblestone and
+  the board's stone foot are both there, and the three signs sit on the board's face with their frames. **Not seen in
+  a world:** the drawing is of files; nothing was placed.
+
 - **The notice board's three signs read now - the piece carries their lines as block entities, so the board is a
   notice board and not three blank pages.** `notice.nbt` held three `oak_wall_sign`s and no block entity on any of
   them, and nothing in the mod writes sign text, so the board would have read blank in game. `tools/michel_builds.py`
