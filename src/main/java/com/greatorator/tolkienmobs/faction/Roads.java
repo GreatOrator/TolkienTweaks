@@ -154,7 +154,21 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_2378_-2931_3241_-2754", Kind.WILD, false, at(2378, -2931),
                     at(3241, -2807), null),
             new Named("tolkienmobs:roads/planned_3241_-2754_4955_-2803", Kind.WILD, false, at(3241, -2807),
-                    at(4955, -2803), null)
+                    at(4955, -2803), null),
+
+            /* Great East Road -> Last Bridge */
+            // The owner laid this stretch on 1 December 2026 and it is written here the same day: from the pin
+            // he stood at 5029, -2803, west across the Mitheithel and on to 4956, -2803, which is the block the
+            // leg above ends beside. The word is the whole reason the line is more than two ends: Roads.BRIDGES
+            // still names no block on the water for the Last Bridge, so a span finds the stone pair by the pieces
+            // its own plan was written with and by nothing else - planned from this table without the word, it
+            // would stand the standard oak bridge over the river in a world that has no note of his plan. The
+            // save he laid it in, `World Gen - Michael Delving`, keeps all seven sections under these ids (`_2`,
+            // `_3`, `_4` and `_bridge_1` to `_bridge_3`), so that world keeps the line the plan found; a fresh
+            // one plans the same leg from these two ends. Its surface there is gravel, grass and dirt path, which
+            // is Kind.WILD's own mix, three wide.
+            new Named("tolkienmobs:roads/planned_5029_-2803_4956_-2803", Kind.WILD, false, at(5029, -2803),
+                    at(4956, -2803), "lastbridge")
             );
     /**
      * Every road the world knows about, which is nothing until one is named.

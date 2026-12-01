@@ -929,3 +929,16 @@ maintenance the same day. **Not on this walk, so still open:** Bree beyond the r
 block at 132 and the face on the human model), the ford at 1,321, -1,762 on the Greenway road, Weathertop unraised,
 and the village plans and the Small Medieval Village. Only `docs/next-up.md`, `CHANGELOG.md` and this file changed -
 no code, nothing compiled, nothing seen that is not the owner's own report.
+
+**The Last Bridge's stretch is written down from the owner's own laying, not from a walk of it.** He laid a road
+on 1 December 2026 from a pin at 5029, -2803 west across the Mitheithel to 4956, -2803, which is one block beside
+the block `planned_3241_-2754_4955_-2803` ends on, and `Roads.NETWORK` now holds it as
+`planned_5029_-2803_4956_-2803` - `Kind.WILD`, three wide, `lastbridge` written against it. **The word is the whole
+reason the line is more than two ends:** `Roads.BRIDGES` still names no block on the water for the Last Bridge, so a
+span is that bridge only by the two pieces its own plan was written with, and a leg planned from this table without
+the word would stand the standard oak bridge over the river in a world that has no note of his. In `World Gen -
+Michael Delving`, the save he laid it in, the plan store keeps all seven sections - four dry at 65, 40, 113 and 48
+stations and `_bridge_1` to `_bridge_3`, every span with `last_end` and `last_middle` and a deck at 116 - so that
+world keeps the line the plan found and a fresh one plans the same leg from these two ends. **Not seen:** he laid
+the ground and reported nothing of a look along it, and nobody has walked the stretch since; this change is the
+record of his laying. Changed: `Roads.java`, `CHANGELOG.md`, `docs/next-up.md`, this file.

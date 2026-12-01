@@ -29,6 +29,16 @@ river at 2,030, 119, -3,601 with its twenty folk, Barliman's block and his face 
 -1,762, which is on the Greenway road rather than this one; Weathertop, still unraised; and the village plans and the
 Small Medieval Village, which are generation rather than a road.
 
+**The stretch out to the Last Bridge is in the table, written down from the owner's own laying of 1 December
+2026.** `Roads.NETWORK` holds it beside the East Road's other legs as `planned_5029_-2803_4956_-2803` - `Kind.WILD`,
+three wide, from the pin he stood at 5029, -2803 west to 4956, -2803, one block beside the East Road's own end -
+with `lastbridge` against it, so its three spans are stood from `last_end`/`last_middle` instead of the standard oak
+pair. That word is doing the work: `Roads.BRIDGES` still names no block on the water for the Last Bridge, so a span
+is the stone bridge only by the pieces its plan was written with. In `World Gen - Michael Delving`, where he laid
+it, all seven sections keep their approach lines and heights - four dry at 65, 40, 113 and 48 stations, the first
+span 16 - so what stands there and what this table plans are the same leg. **Not walked since:** the ground is his,
+the record is this line, and nobody has looked along the stretch yet.
+
 **Not started.**
 - **Which of the five hobbit plans the village actually places, and the weights rebalanced from it.** Blocked:
   `VILLAGES.md`'s verify command names `tolkienmobs_villages` and `build.gradle` registers that namespace, but there are

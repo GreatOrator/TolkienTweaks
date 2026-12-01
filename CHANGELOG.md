@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Last Bridge's own stretch is in the table: the road the owner laid on 1 December 2026 now plans in a
+  fresh world, and crosses the Mitheithel on his own stone pair rather than the standard oak one.** The leg runs
+  from the pin he stood at 5029, -2803 west to 4956, -2803, beside the block the East Road's last leg ends on, and
+  `Roads.NETWORK` holds it as `planned_5029_-2803_4956_-2803`, `Kind.WILD`, three wide of the country's own
+  surface. The word written against it is `lastbridge`, and that is what makes the line more than a pair of ends:
+  `Roads.BRIDGES` still names no block on the water for the Last Bridge, so a span is that bridge only by the two
+  pieces its plan carries, and a leg planned from this table without the word would stand the standard bridge over
+  the river in a world with no note of his plan. **Seen:** the save he laid it in, `World Gen - Michael Delving`,
+  keeps all seven sections - four dry at 65, 40, 113 and 48 stations, and `_bridge_1` to `_bridge_3`, every span
+  with `last_end` and `last_middle` and a deck at 116 - with their approach lines and heights, so the ground he
+  added is the ground this line names. **Not seen:** nobody has walked the stretch since he laid it, and no world
+  has been started since this line was written; the change writes the leg down, it does not report a look at it.
+
 - **The road from Michel Delving to the river at the last bridge is walked and good: the owner found no issues on
   it or in the three towns it runs through, and the two checks still standing on that path are closed.** His walk of
   1 December 2026 ran out of Michel Delving's east gate, along the Hobbiton road, through the village and down its arms
