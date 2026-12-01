@@ -9,7 +9,9 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The shoal a ford is raised into, as arithmetic rather than as blocks.
@@ -61,11 +63,22 @@ final class FordShape {
      * What the shoal needs to know about the river: from a world's own blocks, or from the drawing.
      */
     interface Ground {
-        /** The y of the top water block in a column, or {@link #NONE} where it stands dry. */
-        int water(int x, int z);
+        /**
+         * One read of a column: the water standing in it and the bed under that water, or {@link Water#DRY} where it
+         * stands dry. Both come out of one read because a world answers a column by scanning down through it.
+         */
+        Water read(int x, int z);
+    }
 
-        /** The y of the first solid course under that water. */
-        int bed(int x, int z);
+    /** The water standing in a column and the bed under it, as one reading. */
+    record Water(int top, int bed) {
+        /** A column the water does not reach. */
+        static final Water DRY = new Water(NONE, NONE);
+
+        /** Whether the column stands dry. */
+        boolean dry() {
+            return top == NONE;
+        }
     }
 
     /**
@@ -122,23 +135,28 @@ final class FordShape {
      * @return the footprint, or null when the drawing has no water in the middle column
      */
     static Shoal read(int cx, int cz, boolean alongZ, int half, int depth, Ground ground) {
-        int waterTop = ground.water(cx, cz);
-        if (waterTop == NONE) {
+        // One read a column, remembered: the walk out to each bank, the six columns the shallow shoulder is read at
+        // and the footprint itself all ask about the same blocks, and a world answers a column by walking down
+        // through its water.
+        Ground river = cached(ground);
+        Water middle = river.read(cx, cz);
+        if (middle.dry()) {
             return null;
         }
+        int waterTop = middle.top();
         int crown = waterTop - Math.max(1, depth);
         // The water's own reach across the ford, read out from the middle both ways until a column's bed stands dry.
         int low = 0;
         int high = 0;
-        while (low > -LONGEST && ground.water(x(alongZ, cx, 0, low - 1), z(alongZ, cz, 0, low - 1)) != NONE) {
+        while (low > -LONGEST && !river.read(x(alongZ, cx, 0, low - 1), z(alongZ, cz, 0, low - 1)).dry()) {
             low--;
         }
-        while (high < LONGEST && ground.water(x(alongZ, cx, 0, high + 1), z(alongZ, cz, 0, high + 1)) != NONE) {
+        while (high < LONGEST && !river.read(x(alongZ, cx, 0, high + 1), z(alongZ, cz, 0, high + 1)).dry()) {
             high++;
         }
         // Which shoulder the river runs shallow over. Sediment settles where the water has lost its speed to stand
         // shallow; the deep shoulder keeps its scoured rock, which is the asymmetry a shoal has in a real channel.
-        int fanSide = fanSide(alongZ, cx, cz, half, ground);
+        int fanSide = fanSide(alongZ, cx, cz, half, river);
 
         // The footprint: the walk, its shoulders, the fan past them, and the block the path's own edge may wander into.
         int wide = half + 1 + SHOULDER + FAN;
@@ -154,15 +172,15 @@ final class FordShape {
                 int along = low + step;
                 int x = x(alongZ, cx, d, along);
                 int z = z(alongZ, cz, d, along);
-                int water = ground.water(x, z);
-                if (water == NONE) {
+                Water water = river.read(x, z);
+                if (water.dry()) {
                     continue;
                 }
-                int bed = ground.bed(x, z);
+                int bed = water.bed();
                 int out = Math.abs(d);
                 int edge = half + wander(x, z, EDGE_SCALE, EDGE_SEED);
                 int top = shoal(out, edge, crown, bed, x, z);
-                if (top == NONE && fan(out, edge, d, fanSide, x, z, bed, water)) {
+                if (top == NONE && fan(out, edge, d, fanSide, x, z, bed, water.top())) {
                     top = bed + 1;
                     sediment[row + step] = 1;
                 }
@@ -259,10 +277,33 @@ final class FordShape {
 
     /** How deep the water stands at a column of the crossing's own frame, in blocks; nothing where it stands dry. */
     private static int depth(boolean alongZ, int cx, int cz, int across, int along, Ground ground) {
-        int x = x(alongZ, cx, across, along);
-        int z = z(alongZ, cz, across, along);
-        int water = ground.water(x, z);
-        return water == NONE ? 0 : water - ground.bed(x, z);
+        Water water = ground.read(x(alongZ, cx, across, along), z(alongZ, cz, across, along));
+        return water.dry() ? 0 : water.top() - water.bed();
+    }
+
+    /**
+     * The same river, read a column at a time and remembered.
+     * <p>
+     * The crossing is asked about its columns three times over - the walk out to each bank, the six columns the
+     * shallow shoulder is read at, and the footprint - and a world answers one column by scanning down through its
+     * water. Kept, a column costs what it costs once.
+     */
+    private static Ground cached(Ground ground) {
+        return new Ground() {
+            private final Map<Long, Water> columns = new HashMap<>();
+
+            @Override
+            public Water read(int x, int z) {
+                long key = ((long) x << 32) ^ (z & 0xFFFFFFFFL);
+                Water known = columns.get(key);
+                if (known != null) {
+                    return known;
+                }
+                Water water = ground.read(x, z);
+                columns.put(key, water);
+                return water;
+            }
+        };
     }
 
     /**

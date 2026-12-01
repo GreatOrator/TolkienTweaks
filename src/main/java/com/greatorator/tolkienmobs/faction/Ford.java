@@ -253,16 +253,11 @@ public final class Ford {
         FordShape.Shoal shoal = FordShape.read(cx, cz, alongZ, half, Math.max(1, site.depth()),
                 new FordShape.Ground() {
                     @Override
-                    public int water(int x, int z) {
+                    public FordShape.Water read(int x, int z) {
                         level.getChunk(x >> 4, z >> 4);
-                        return waterTopAt(level, x, z);
-                    }
-
-                    @Override
-                    public int bed(int x, int z) {
-                        level.getChunk(x >> 4, z >> 4);
-                        int water = waterTopAt(level, x, z);
-                        return water == FordShape.NONE ? level.getMinY() : bedAt(level, x, z, water);
+                        int top = waterTopAt(level, x, z);
+                        return top == FordShape.NONE ? FordShape.Water.DRY
+                                : new FordShape.Water(top, bedAt(level, x, z, top));
                     }
                 });
         if (shoal == null) {

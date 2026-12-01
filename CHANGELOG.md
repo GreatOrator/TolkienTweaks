@@ -10,6 +10,20 @@ All notable changes to this project will be documented in this file.
   changes, and a world already generated keeps the channel it was made with. **Seen:**
   `compileJava -x createMinecraftArtifacts` exits 0. **Not seen in a world:** nothing to see - no block moves.
 
+- **A ford reads each column once now, water and bed together and kept for the pass.** The start that raises a ford
+  in Arda looked at every column of the crossing up to three times: `Ground.bed` asked `waterTopAt` again to find
+  where the water stopped before `bedAt` could walk below it, the footprint asked `Ground.water` for the same block
+  first, and the middle column, the six columns the shallow shoulder is read at and the walk out to each bank were
+  all read a second time when the footprint reached them. `Ground.read` answers a `Water(top, bed)` - one
+  `waterTopAt` and at most one `bedAt` a column - and `FordShape.read` wraps the caller's `Ground` in a map keyed by
+  the column, so whatever asks twice is answered from the first read. The probe's own `Ground` gained the same way:
+  `ArdaMap.sample` went from twice a column to once. **Nothing of the shape moved:** the probe's printout at 1,321,
+  -1,762 is byte for byte what it printed before - the same 1,042 columns and 5,149 blocks, the same section and the
+  same terrace table - which is the check that this is a read change and not a shape change. **Seen:**
+  `compileJava -x createMinecraftArtifacts` exits 0, the two probe runs diffed identical, and
+  `git -c core.whitespace=cr-at-eol diff --check` is clean. **Not seen in a world:** no world has been started, so
+  the pass's own running time in a loaded world is unmeasured - what changed is the number of scans, not a clock.
+
 - **Every world raises the fords in the table at its first start now, and writes them down so a restart leaves them
   alone.** The crossing at 1,321, -1,762 - the Greenway's, south of Hobbiton, raised as the eroded shoal - was written
   into `Ford.SITES` and laid by nothing: a fresh world came up with no ford in it until somebody knew to type

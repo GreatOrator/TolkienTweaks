@@ -45,14 +45,10 @@ public final class FordProbe {
     private static FordShape.Ground drawing() {
         return new FordShape.Ground() {
             @Override
-            public int water(int x, int z) {
+            public FordShape.Water read(int x, int z) {
                 ArdaMap.Sample sample = ArdaMap.sample(x, z);
-                return sample.river() ? sample.water() : FordShape.NONE;
-            }
-
-            @Override
-            public int bed(int x, int z) {
-                return ArdaMap.sample(x, z).height();
+                return sample.river() ? new FordShape.Water(sample.water(), sample.height())
+                        : FordShape.Water.DRY;
             }
         };
     }
