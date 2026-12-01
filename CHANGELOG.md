@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Michel Delving stands its own people, and the rule that stands them counts what already stands first.** The town held
+  nobody: its 56 pieces carry no entities at all, and the reason no town had any is that a template's entities are laid
+  again with the template, so a town raised twice would have had two of everyone. A build now keeps the household its
+  rooms are drawn for - the village's own counts where the plan is shared, two in a `house_5` burrow and three in the
+  walled `house_4` compound, one in the smial, two in the cottage, two in each of the thirteen Men's cottages, one in the
+  smithy and the bakery and two at the inn, and nobody in the halls, the works, the fields or the street furniture:
+  forty-six hobbits and thirty Men, seventy-six in all. **The spots are read out of the world, not off a table:** a full
+  block under the feet, two courses of air over it, a ceiling within four courses so a roof is not read as a room, two
+  open sides so a closet is not one either, and no hedge top, since a leaf block is full - the rooms at the course the
+  build's own doors stand on first, then those above and below, and spread three apart so a household is not one huddle.
+  **The count comes first.** Every body carries `tolkienmobs:micheldelving_folk` and a tag naming its build - the piece's
+  name and its corner, not its index, because the plan is rewritten often and an index would move a build's people to its
+  neighbour - the count is made over that build's ground widened by the twenty-four blocks its people may wander, and only
+  the shortfall is stood, so a raise, a drape or a resumed pass tops a household up rather than standing it twice. A sweep
+  before the first build takes up any tagged body whose build this plan no longer has, which is what keeps a lane that has
+  been turned or a piece that has been lifted from leaving its household behind. The folk are the pass's last stage, after
+  the earthworks and before the note, so a pass that stops mid-muster starts that stage again and stands nobody twice.
+  **Not seen in a world:** no body has been stood - the roll, the floors and the tags are compiled only, and whether
+  seventy-six reads as a town rather than as a crowd is the owner's look. `PLAN_VERSION` is 14.
+
 - **The eight pieces' roof stairs and the pieces' trapdoors are set aside as maintenance, not dropped.** The owner's word on 1 December 2026: turning 749 of the pieces' 2,780 stairs, and a sweep of every trapdoor to the up position on his reading of them, is tedious work a piece at a time, and the session's time is better spent on substantial items. Nothing else waits on either: the mill's own 199 stairs stay written, and its cap - the thing the other eight were waiting on - is now a look that decides the mill alone. `docs/next-up.md` carries both in a deferred group of its own, with the stair rule's corner shape beside them because a second pass over corners is the same work. **Not touched:** no stair and no trapdoor is turned by this entry, and the counts above are the counts that were already listed.
 
 - **The open work is one list at the top of `docs/next-up.md`, and four notes that had drifted from it are corrected.** The log there is history and it had grown past the point where a session could tell a live ask from a spent one: it named the town in three worlds, gave four pass versions as current, and every older "what to do" line named a save. The saves settle it - `run/saves` holds one Michel Delving world, `World Gen - Michael Delving`, whose note reads `tolkienmobs:arda -40 104 -2740 435-8705ef8c 11`, the plan's 435 pieces at pass 11 against a pass of 13. The new section groups what is open by what it needs: one `raise` that is waiting, the looks that are the owner's, the work not started (the town's residents, the eight pieces' roof stairs, the trapdoors, the village plan census that has no test behind it, the medieval village's site), and the open items elsewhere in the pack. **Wrong and fixed:** the `lift` paragraph still claimed the burrow's flat sides wanted draping and named pass 12; `VILLAGES.md` offered a game-test command that has no test sources behind it; `docs/commands.md` said fifteen roots where nineteen register, the four towns' own missing; and the ground survey now says at its head that its plot columns are a 61-house snapshot.

@@ -1,10 +1,12 @@
 package com.greatorator.tolkienmobs.faction;
 
+import com.greatorator.tolkienmobs.init.TolkienEntities;
 import com.greatorator.tolkienmobs.world.registration.TolkienDimensions;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -13,6 +15,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
@@ -21,6 +27,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -38,10 +45,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.zip.CRC32;
 
 import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
@@ -112,6 +122,63 @@ public final class MichelDelving {
     private static final int BANK_WEST = 8;
 
     /**
+     * What one of the town's builds keeps: how many hobbits live in it and how many Men.
+     * <p>
+     * A build's household is the household its rooms are drawn for. Where the town lays a plan the hobbit village
+     * also builds from, the count is that plan's own: {@code house_5}'s small burrow sleeps two and the walled
+     * {@code house_4} keeps three, which is its front room and its hall. The smial is one carved room and keeps one;
+     * the cottage on the south side keeps two; a Men's cottage on the east High keeps a household of two, the smithy
+     * and the bakery a keeper each, and the inn its two. The halls keep nobody - the town hall, the Mathom House, the
+     * market, the blockhouse and the mill are where the town's business is, not where anyone sleeps - and neither do
+     * the works, the fields or the street furniture.
+     * <p>
+     * The counts are one number each, so a build that reads as too crowded or too empty is a line here rather than a
+     * rewrite. Twenty burrows at two, the compound's three, the smial's one and the cottage's two give the town
+     * forty-six hobbits; thirteen Men's cottages at two and the three shops' four give it thirty Men.
+     */
+    private record Roll(String piece, int hobbits, int men) {
+        int total() {
+            return this.hobbits + this.men;
+        }
+    }
+
+    /** The town's people, by the build they live in. The halls and the works are not in it, and neither is a piece
+     * that stands once only as a landmark. */
+    private static final List<Roll> ROLL = List.of(
+            new Roll("hole_a", 2, 0), new Roll("hole_b", 2, 0), new Roll("hole_c", 2, 0),
+            new Roll("burrow", 3, 0), new Roll("smial", 1, 0), new Roll("cottage", 2, 0),
+            new Roll("house_a", 0, 2), new Roll("house_b", 0, 2), new Roll("house_c", 0, 2),
+            new Roll("smithy", 0, 1), new Roll("bakery", 0, 1), new Roll("inn", 0, 2));
+
+    /** The tag every one of the town's people carries, and the piece's own index after it. */
+    private static final String FOLK = "tolkienmobs:micheldelving_folk";
+    /** How far from the spot it was stood on one of the town's people may wander. */
+    private static final int FOLK_HOME = 24;
+    /** How far apart two of a build's people stand, while the build still has rooms they have not been given. */
+    private static final int FOLK_APART = 3;
+
+    /**
+     * The tag one build's people carry: its name and its place in the plan.
+     * <p>
+     * Not its index. The plan is rewritten often - pieces added, a whole lane turned - and an index would move a
+     * build's tag to its neighbour every time, so a town dressed after a plan change would stand a second household
+     * in every build past the change. The name and the corner are the build's own, so a piece that has not moved
+     * keeps the people it has and one that has moved is given new ones where it now stands.
+     */
+    private static String tag(Piece piece) {
+        return FOLK + ":" + piece.name() + ":" + piece.dx() + ":" + piece.dy() + ":" + piece.dz();
+    }
+
+    /** One build's roll, or null for a build that keeps nobody. */
+    @Nullable
+    private static Roll roll(String piece) {
+        for (Roll entry : ROLL) {
+            if (entry.piece().equals(piece)) return entry;
+        }
+        return null;
+    }
+
+    /**
      * A piece whose own box stands as a wall against the lawn, and the ground it is given outside it.
      * <p>
      * A cut-away build is a box of earth with a house inside, so a pass that settles only the town's ring cannot reach
@@ -172,9 +239,12 @@ public final class MichelDelving {
      * timbers, and the walled burrow of 26 by 32 stands on the south lane - so the row is the town's houses rather
      * than the tool's nine-by-nine stand-ins, and a town ten laid has to be laid again to have them. A note
      * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
-     * plan's, and laying one twice is the same piece - and then settles its ground.
+     * plan's, and laying one twice is the same piece - and then settles its ground. Fourteen stands the town's own
+     * people: every build the roll names gets the household its rooms are drawn for, hobbits where they live and Men
+     * in the quarter east of the market, and a raise, a drape or a resumed pass counts the ones already standing by
+     * the build's own tag before it stands any, so a town dressed twice has the same crowd rather than two of it.
      */
-    private static final int PLAN_VERSION = 13;
+    private static final int PLAN_VERSION = 14;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
@@ -595,8 +665,9 @@ public final class MichelDelving {
         }
         int pieces = work.plan.pieces().size();
         source.sendSuccess(() -> Component.literal("Raising Michel Delving: " + pieces + " pieces on the surveyed"
-                + " ground, then the country off them and out of their hollows, the ring dressed and the mill's and"
-                + " the Town Hole's ground settled - at most " + BUDGET_MS + " ms a tick."), true);
+                + " ground, then the country off them and out of their hollows, the ring dressed, the mill's and the"
+                + " Town Hole's ground settled and the town's own folk stood - at most " + BUDGET_MS + " ms a tick."),
+                true);
         return pieces;
     }
 
@@ -640,12 +711,13 @@ public final class MichelDelving {
         }
         source.sendSuccess(() -> Component.literal(olderPass
                 ? "Settling Michel Delving's ground, laid by an older pass: the country out of its hollows, the ring, the"
-                + " mill's basin and the falls the pieces are given, no block of the town laid."
+                + " mill's basin and the falls the pieces are given, and its own folk stood - no block of the town laid."
                 : onTheGround
                         ? "Settling Michel Delving's ground on the pieces that are down, the note naming an older plan:"
-                        + " the ring, the mill's basin and the falls the pieces are given, no block of the town laid."
-                        : "Dressing Michel Delving again: the ring, the mill's basin and the falls the pieces are given, no block of the"
-                        + " town laid."), true);
+                        + " the ring, the mill's basin and the falls the pieces are given, and its own folk stood - no block"
+                        + " of the town laid."
+                        : "Dressing Michel Delving again: the ring, the mill's basin and the falls the pieces are given, and"
+                        + " its own folk stood - no block of the town laid."), true);
         return 1;
     }
 
@@ -749,9 +821,10 @@ public final class MichelDelving {
             forget(level);
             LOGGER.info("Michel Delving: the town stands at {} - {} pieces laid, {} columns cleared, {} blocks of"
                             + " the country's trees taken out, {} blocks of ground moved in the ring, {} in the mill's"
-                            + " basin and {} on the falls the pieces are given, in {} ticks ({} s)",
+                            + " basin and {} on the falls the pieces are given, {} of its folk standing and {} of an"
+                            + " older plan's taken up, in {} ticks ({} s)",
                     work.pin.toShortString(), work.plan.pieces().size(), work.cleared, work.trees,
-                    work.draped, work.basin, work.hill, work.ticks,
+                    work.draped, work.basin, work.hill, work.folk, work.forgotten, work.ticks,
                     String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D));
         } catch (IOException unreadable) {
             // The place is left where it stands, so the next raise picks the town up at this stage rather than at its
@@ -899,7 +972,9 @@ public final class MichelDelving {
         private int basin;
         private int hill;
         private int ticks;
-        /** 0 ground, 1 laying, 2 clearing, 3 the trees, 4 draping, 5 the earthworks; a drape starts at 4. */
+        /**
+         * 0 ground, 1 laying, 2 clearing, 3 the trees, 4 draping, 5 the earthworks, 6 the folk; a drape starts at 4.
+         */
         private int stage;
         /** Whether this pass was read back out of the world's own file rather than begun here. */
         private boolean resumed;
@@ -915,6 +990,15 @@ public final class MichelDelving {
         private boolean worked;
         private int hillColumn;
         private int hillColumns;
+        /**
+         * The folk stage's own place and count, and neither is in the pass's record: the count rule is what makes a
+         * build stood a second time stand nobody twice, so a world that stopped halfway through the stage starts it
+         * again at its first build rather than trusting a number a tick happened to leave behind.
+         */
+        private int mustered;
+        private int folk;
+        /** How many of an older plan's people were taken up before this pass stood its own. */
+        private int forgotten;
 
         /** The pass at the place a world wrote down, which is where a reload finds it. */
         private Standing(Plan plan, BlockPos pin, Progress from) {
@@ -958,6 +1042,7 @@ public final class MichelDelving {
             if (this.stage == 3) return treeBand(level);
             if (this.stage == 4) return drapeBand(level);
             if (this.stage == 5) return earthworks(level);
+            if (this.stage == 6) return muster(level);
             return true;
         }
 
@@ -1103,6 +1188,39 @@ public final class MichelDelving {
             this.hillColumn = upto;
             if (this.hillColumn < this.hillColumns) return false;
             this.stage = 6;
+            return false;
+        }
+
+        /**
+         * Stands the town's own people, a build a tick, counting the ones already standing before it stands any.
+         * <p>
+         * A build's household is {@link #roll}'s, and its spots are read out of the world it stands in rather than off
+         * a table: its own floors, at the course its doors stand on first and then above and below, each with a solid
+         * block under it, two courses of air over it, a ceiling within four courses so a roof is not a room, and two open
+         * sides so a closet is not one either. Nobody is stood on a bed, because a bed is not a full block.
+         * <p>
+         * <strong>The count comes first.</strong> Every body the town stands carries {@link #FOLK} and the build's own
+         * tag after it, and the count is made over that build's ground widened by the reach its people wander in - so a
+         * hobbit who has stepped out of his room is still counted, and a town raised again, draped or resumed tops its
+         * households up instead of standing a second crowd. That is the whole reason the town held nobody until now:
+         * a template's entities are laid a second time with the template, and a town laid twice would have had two of
+         * everyone. A body is homed to the spot it was stood on, so it walks the street it lives on.
+         * <p>
+         * The sweep runs once, before the first build: a body the town owns is one whose tag names a piece this plan
+         * still has, so one left by a plan that has moved its build - a lane turned, a piece lifted, a build taken out -
+         * is taken up rather than counted, and the build's household is stood again where it now stands. Left in, those
+         * bodies would be the town's people twice over, since nothing can walk an old plan's villager to his new door.
+         */
+        private boolean muster(ServerLevel level) throws IOException {
+            if (this.mustered == 0) this.forgotten = sweep(level, this.plan, this.pin);
+            if (this.mustered >= this.plan.pieces().size()) {
+                this.stage = 7;
+                return true;
+            }
+            this.folk += stand(level, this.plan, this.pin, this.mustered);
+            this.mustered++;
+            if (this.mustered < this.plan.pieces().size()) return false;
+            this.stage = 7;
             return true;
         }
     }
@@ -1283,6 +1401,168 @@ public final class MichelDelving {
         int z = holeZ + nearZ + (int) Math.round(outZ * reach / distance);
         int ground = footing(level, x, z);
         return ground == NONE ? fallback : ground;
+    }
+
+    /**
+     * Takes up the folk this plan does not own, and answers how many there were.
+     * <p>
+     * The ground read is the site widened by {@link #FOLK_HOME}, in a course band wide enough to hold every piece the
+     * plan has; only the chunks the level already holds answer, which in a pass is the whole site, since the laying and
+     * the ground stages opened every one of them. Nothing is taken that does not carry {@link #FOLK}, so a villager of a
+     * village that happens to be near the town is not the town's to remove.
+     */
+    private static int sweep(ServerLevel level, Plan read, BlockPos pin) {
+        Set<String> owned = new HashSet<>();
+        for (Piece piece : read.pieces()) {
+            if (roll(piece.name()) != null) owned.add(tag(piece));
+        }
+        AABB ground = new AABB(pin.getX() + read.siteX(), pin.getY() - 32, pin.getZ() + read.siteZ(),
+                pin.getX() + read.siteX() + read.wide(), pin.getY() + 96,
+                pin.getZ() + read.siteZ() + read.deep()).inflate(FOLK_HOME);
+        int taken = 0;
+        for (Entity body : level.getEntities((Entity) null, ground,
+                found -> found.entityTags().contains(FOLK))) {
+            if (body.entityTags().stream().noneMatch(owned::contains)) {
+                body.discard();
+                taken++;
+            }
+        }
+        return taken;
+    }
+
+    /**
+     * Stands one build's household, or as much of it as the build is owed, and answers how many were stood.
+     *
+     * @param index the piece's place in the plan, which is the tag its people carry
+     */
+    private static int stand(ServerLevel level, Plan read, BlockPos pin, int index) throws IOException {
+        Piece piece = read.pieces().get(index);
+        Roll roll = roll(piece.name());
+        if (roll == null || roll.total() <= 0) return 0;
+        CompoundTag file = raw(level, piece.name());
+        Vec3i size = size(file);
+        boolean turned = piece.turn() == Rotation.CLOCKWISE_90
+                || piece.turn() == Rotation.COUNTERCLOCKWISE_90;
+        int wide = turned ? size.getZ() : size.getX();
+        int deep = turned ? size.getX() : size.getZ();
+        int x0 = pin.getX() + piece.dx();
+        int y0 = pin.getY() + piece.dy();
+        int z0 = pin.getZ() + piece.dz();
+        for (int dx = 0; dx < wide; dx += 16) {
+            for (int dz = 0; dz < deep; dz += 16) {
+                level.getChunk((x0 + dx) >> 4, (z0 + dz) >> 4);
+            }
+        }
+        String tag = tag(piece);
+        AABB ground = new AABB(x0, y0, z0, x0 + wide, y0 + size.getY(), z0 + deep).inflate(FOLK_HOME);
+        int there = level.getEntities((Entity) null, ground, body -> body.entityTags().contains(tag)).size();
+        int owed = roll.total() - there;
+        if (owed <= 0) return 0;
+        int door = doorway(file);
+        int stood = 0;
+        for (BlockPos spot : floors(level, x0, y0, z0, wide, deep, size.getY(), door == NONE ? NONE : y0 + door)) {
+            if (stood >= owed) break;
+            EntityType<? extends Mob> kind = stood < roll.hobbits()
+                    ? TolkienEntities.ENTITY_TTM_HOBBIT.get()
+                    : TolkienEntities.ENTITY_TTM_HUMAN.get();
+            Entity body = kind.create(level, EntitySpawnReason.EVENT);
+            if (!(body instanceof Mob person)) continue;
+            person.snapTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D,
+                    level.getRandom().nextFloat() * 360.0F, 0.0F);
+            person.setPersistenceRequired();
+            person.addTag(FOLK);
+            person.addTag(tag);
+            person.setHomeTo(spot, FOLK_HOME);
+            if (level.addFreshEntity(person)) stood++;
+        }
+        return stood;
+    }
+
+    /** The course one of a piece's own doors stands on, in the piece's frame, or {@link #NONE}. */
+    private static int doorway(CompoundTag file) {
+        int low = NONE;
+        for (Cell cell : cells(file)) {
+            if (!cell.name().endsWith("_door")) continue;
+            low = low == NONE ? cell.y() : Math.min(low, cell.y());
+        }
+        return low;
+    }
+
+    /**
+     * The spots inside one build where one of its people can stand, the rooms at its doors' course first.
+     * <p>
+     * A spot is a cell a body fits in: a full block under it and two courses of air over it, a ceiling within four
+     * courses above so an open roof is not read as a room, and two open sides so a closet or a chimney is not one
+     * either. A bed is not a full block, so nobody is stood on one. The rooms at the course the piece's doors stand on
+     * come first, then those above and below, because that is the household's living floor rather than its cellar; the
+     * order inside a course is the piece's own, so the same spot is chosen every time.
+     */
+    private static List<BlockPos> floors(ServerLevel level, int x0, int y0, int z0, int wide, int deep, int tall,
+                                        int door) {
+        List<BlockPos> found = new ArrayList<>();
+        BlockPos.MutableBlockPos under = new BlockPos.MutableBlockPos();
+        for (int y = y0 + 1; y < y0 + tall; y++) {
+            for (int dx = 0; dx < wide; dx++) {
+                for (int dz = 0; dz < deep; dz++) {
+                    int x = x0 + dx;
+                    int z = z0 + dz;
+                    under.set(x, y - 1, z);
+                    BlockState floor = level.getBlockState(under);
+                    if (!floor.isCollisionShapeFullBlock(level, under)) continue;
+                    if (!floor.getFluidState().isEmpty() || floor.is(BlockTags.LEAVES)) continue;
+                    BlockPos feet = new BlockPos(x, y, z);
+                    if (!open(level, feet) || !open(level, feet.above())) continue;
+                    if (!roofed(level, feet)) continue;
+                    int sides = 0;
+                    for (Direction side : Direction.Plane.HORIZONTAL) {
+                        if (open(level, feet.relative(side))) sides++;
+                    }
+                    if (sides < 2) continue;
+                    found.add(feet);
+                }
+            }
+        }
+        found.sort(Comparator.comparingInt((BlockPos spot) -> door == NONE ? 0 : Math.abs(spot.getY() - door))
+                .thenComparingInt(BlockPos::getY).thenComparingInt(BlockPos::getX).thenComparingInt(BlockPos::getZ));
+        return spread(found);
+    }
+
+    /** Whether a body can stand in this cell: nothing solid in it. */
+    private static boolean open(ServerLevel level, BlockPos at) {
+        return level.getBlockState(at).getCollisionShape(level, at).isEmpty();
+    }
+
+    /** Whether a spot has a ceiling over it within four courses, so a roof is not read as a room. */
+    private static boolean roofed(ServerLevel level, BlockPos feet) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int up = 2; up <= 5; up++) {
+            at.setWithOffset(feet, 0, up, 0);
+            if (level.getBlockState(at).isCollisionShapeFullBlock(level, at)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * A build's people spread through its rooms: the first spot, then each no closer than {@link #FOLK_APART} to the
+     * ones already taken, and only once the rooms are exhausted the rest of the floors in order - a small burrow with
+     * one room still keeps its two.
+     */
+    private static List<BlockPos> spread(List<BlockPos> found) {
+        List<BlockPos> chosen = new ArrayList<>();
+        List<BlockPos> rest = new ArrayList<>();
+        for (BlockPos spot : found) {
+            boolean apart = true;
+            for (BlockPos taken : chosen) {
+                if (Math.max(Math.abs(spot.getX() - taken.getX()), Math.abs(spot.getZ() - taken.getZ()))
+                        < FOLK_APART) {
+                    apart = false;
+                    break;
+                }
+            }
+            (apart ? chosen : rest).add(spot);
+        }
+        chosen.addAll(rest);
+        return chosen;
     }
 
     private static double elapsedMs(long startNanos) {

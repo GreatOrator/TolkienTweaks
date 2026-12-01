@@ -33,7 +33,7 @@ Read this before reaching for one. **Eleven roots touch blocks, and only one of 
 | `/hobbiton` | the Shire village's own hand: `raise` lays, clears and dresses the village now at the same budget a tick, and `heal` puts back the grass its own folk have worn to dirt. | lays, fills |
 | `/bucklebury` | the second Shire town: `raise` lays it and writes its note, `drape` dresses the ground round a town that already stands and lays nothing of it. | lays, fills |
 | `/bree` | the town east of the Shire: `raise` and `drape` as for the other towns, and `folk` stands its twenty people on the deck - topping up to twenty and counting each by its tag, so a second word stands nobody twice. | lays, fills |
-| `/micheldelving` | the town that builds itself from `micheldelving.plots`: `raise` lays the 435 pieces and settles the ground round them, resuming from `cuts/micheldelving/_raise.txt` when a pass was cut off; `drape` settles the ground only; `plan` reads the plan and lays nothing. | lays, cuts, fills |
+| `/micheldelving` | the town that builds itself from `micheldelving.plots`: `raise` lays the 435 pieces and settles the ground round them, resuming from `cuts/micheldelving/_raise.txt` when a pass was cut off; `drape` settles the ground only, and stands its folk; `plan` reads the plan and lays nothing. | lays, cuts, fills |
 
 The one distinction that is easy to lose: **`/tmpin` only writes a spot down; `/tmplace build` lays the
 blocks now.** Both read the same table of building names, so anything one knows the other answers to as well.

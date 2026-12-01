@@ -777,3 +777,23 @@ deferred group at the top of `next-up.md` rather than being dropped. The mill's 
 cap look now decides the mill alone, not whether the other eight pieces are turned. The stair rule's corner shape went
 into that group with them, since a second pass over corners is the same work, and its `Elsewhere in the pack` line is
 gone so the item is written once. No stair and no trapdoor was touched.
+
+**Michel Delving stands its own people now, and they are counted before they are stood.** All 56 of the town's pieces
+were read and not one carries an entity, so every raise so far has left the town empty - and the reason the villages'
+households were never copied into it is that a template's entities are laid down again with the template, so a town
+raised twice would have had two of everyone. The answer is a roll rather than entities in a piece: a build keeps the
+household its rooms are drawn for, which is the village's own count where the plan is shared (`house_5`'s burrow two,
+the walled `house_4` three) and a number for the town's own pieces - one in the smial, two in the cottage, two in each
+of the thirteen Men's cottages, one each in the smithy and the bakery, two at the inn, and nobody in the halls, the
+works, the fields or the street furniture. That is forty-six hobbits and thirty Men. The spots are not a table: the
+rule reads the build's own floors out of the world - a full block under the feet, two courses of air over it, a ceiling
+within four courses so a roof is not a room, two open sides so a closet is not one, and no hedge top - at the course
+its doors stand on first, and spreads a household three apart. **The count:** every body carries
+`tolkienmobs:micheldelving_folk` and a tag naming its build by name and corner rather than by index, since the plan is
+rewritten often and an index would hand a build's people to its neighbour; the count is made over that build's ground
+widened by the twenty-four blocks its people wander in, so a hobbit who has stepped out of his room is still counted,
+and only the shortfall is stood. A sweep before the first build takes up any tagged body whose build the plan no
+longer has. The folk are the pass's last stage, after the earthworks and before the note, so a pass cut off in the
+middle of it begins that stage again and still stands nobody twice. `PLAN_VERSION` is 14. **Not seen in a world:** no
+body has been stood; the counts, the floors and the tags are compiled only, and the look that matters is whether 76
+people read as the Shire's chief town.

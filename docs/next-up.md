@@ -10,13 +10,16 @@ Everything this log is waiting on, in one place. **This section and the newest p
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in
 `run/saves` any more. The town lives in **`World Gen - Michael Delving`** (arda), and its note reads
-`tolkienmobs:arda -40 104 -2740 435-8705ef8c 11` - the plan's own 435 pieces at pass 11. The pass is **13**, so the town
-that stands predates the `lift` rows (12) and the drape (13).
+`tolkienmobs:arda -40 104 -2740 435-8705ef8c 11` - the plan's own 435 pieces at pass 11. The pass is **14**, so the
+town that stands predates the `lift` rows (12), the drape (13) and the town's own people (14).
 
 **Queued: one command each, nothing else needed.**
-- `/micheldelving raise` in `World Gen - Michael Delving` - the note's 11 is older than 13, so it lays the 435 pieces
-  over themselves, then clears, sweeps, dresses the ring and builds both falls: the mill four up, the trading hall and
-  the well one down, the chandler turned and one down, and the burrow's bank north 10 / east 8 / west 8 / south nought.
+- `/micheldelving raise` in `World Gen - Michael Delving` - the note's 11 is older than 14, so it lays the 435 pieces
+  over themselves, then clears, sweeps, dresses the ring, builds both falls (the mill four up, the trading hall and
+  the well one down, the chandler turned and one down, the burrow's bank north 10 / east 8 / west 8 / south nought)
+  and stands the town's own people. Run the raise rather than a drape: a drape stands the folk too, but it writes the
+  note at 14 with the pieces still at 11, and the raise then answers that the town already stands - so the mill's
+  lift and the burrow's bank would never be built. A drape is for a town already raised at 14.
 - `/micheldelving plan` after it - it should say the town stands.
 
 **The owner's look, once it has been raised.**
@@ -30,15 +33,16 @@ that stands predates the `lift` rows (12) and the drape (13).
   from the north lane, and the byre's open front on the north lane - it has no door block, so it cannot be read offline.
 - The new holes' proportions and house 4's garden gate, which is three rows in from the street; the walled burrow on the
   south lane at 88, 25.
+- **The town's people**, which pass 14 stands: whether seventy-six reads as the Shire's chief town rather than as a
+  crowd - forty-six hobbits in the burrows and the cottages, thirty Men in the quarter east of the market - and whether
+  any build got its household in the wrong room, since the spots are chosen by the shape of the floors rather than off a
+  table. Every count is one number per build in `MichelDelving.ROLL`, and a body already standing is counted by its
+  build's tag, so changing a count and raising again tops a household up or leaves the extra one where it is.
 - The square's four corners, the High west's verge and the granary's field; the trough's rim at the byre's east end
   (the basin is 1/8 under it - if it reads too low, the rim drops a course); the lamp posts, nine courses against the
   town's own four.
 
 **Not started.**
-- **The town's residents** - hobbits and Men, one set per build. The village's five holes hold fifteen between them
-  through `House.extraResidents`, and towns deliberately have none: `placeInWorld` re-spawns a template's entities on
-  every re-raise, so a town laid again would double its crowd. It needs a rule that stands them once - after the last
-  pass, counting before it stands - before Michel Delving gets any.
 - **Which of the five hobbit plans the village actually places, and the weights rebalanced from it.** Blocked:
   `VILLAGES.md`'s verify command names `tolkienmobs_villages` and `build.gradle` registers that namespace, but there are
   no game-test sources in `src/`, so the server starts and finds nothing. `World Gen - Michael Delving` holds no
