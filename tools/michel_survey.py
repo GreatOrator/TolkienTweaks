@@ -200,6 +200,7 @@ def solid_plots(ground):
         datum = front_read["middle"] if front_read else box_read["middle"]
         out.append(dict(piece=row["piece"], kind="house", corner=list(row["corner"]),
                         rot=row["rot"], floor=row["floor"], front=row["front"],
+                        sit=row.get("sit"),
                         box=list(box), size=list(size), box_ground=box_read,
                         frontage=front_read, ground=datum, y=datum - P.stands_on(row),
                         push=datum - GROUND, corners=corners(ground, box),
@@ -219,7 +220,8 @@ def solid_plots(ground):
         box = P.rect(row["corner"], size, row["rot"])
         box_read = stats(ground.heights(P.cells_of(box)))
         out.append(dict(piece=row["piece"], kind=row["kind"], corner=list(row["corner"]),
-                        rot=row["rot"], floor=0, front=None, box=list(box), size=list(size),
+                        rot=row["rot"], floor=0, front=None, sit=row.get("sit"),
+                        box=list(box), size=list(size),
                         box_ground=box_read, frontage=None, ground=box_read["middle"],
                         y=box_read["middle"] - P.stands_on(row),
                         push=box_read["middle"] - GROUND, corners=corners(ground, box),

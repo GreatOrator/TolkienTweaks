@@ -36,6 +36,7 @@ Lanes are 3 to 5 wide and paved in the market square's own floor - the square's 
 | blockhouse | 96, -117 | 0 | 0 | 102 | 102 | 25 x 56 | south | 25/25 | 0 / 0 |
 | cottage | 8, 39 | 0 | 0 | 101 | 102 | 13 x 18 | south | 13/13 | 1 / 0 |
 | smial | 40, 41 | 0 | 1 | 102 | 102 | 19 x 16 | south | 19/19 | 2 / 0 |
+| burrow | 88, 25 | 0 | 6 | 100 | 95 | 26 x 32 | south | 26/26 | 0 / 2 |
 | granary | 64, 42 | 0 | 3 | 101 | 99 | 13 x 15 | south | 13/13 | 1 / 0 |
 | mill | 96, 61 | 0 | 5 | 100 | 96 | 29 x 28 | north | 29/29 | 0 / 4 |
 | town_hole | -141, 10 | 0 | 9 | 103 | 95 | 55 x 60 | west | 60/60 | 0 / 12 |
@@ -63,26 +64,26 @@ Lanes are 3 to 5 wide and paved in the market square's own floor - the square's 
 | house_b | 96, 3 | 180 | 1 | 101 | 101 | 11 x 9 | north | 11/11 | 4 / 0 |
 | house_c | 110, 3 | 180 | 1 | 101 | 101 | 9 x 9 | north | 9/9 | 4 / 0 |
 | house_a | 122, 3 | 180 | 1 | 101 | 101 | 9 x 9 | north | 9/9 | 5 / 0 |
-| hole_a | -15, -134 | 270 | 1 | 104 | 104 | 13 x 13 | east | 13/13 | 7 / 0 |
-| hole_b | -15, -118 | 270 | 1 | 103 | 103 | 13 x 13 | east | 13/13 | 7 / 0 |
-| hole_c | -15, -102 | 270 | 1 | 103 | 103 | 13 x 15 | east | 15/15 | 6 / 0 |
-| hole_a | -15, -84 | 270 | 1 | 103 | 103 | 13 x 13 | east | 13/13 | 7 / 0 |
-| hole_b | -15, -57 | 270 | 1 | 103 | 103 | 13 x 13 | east | 13/13 | 7 / 0 |
-| hole_a | -15, 26 | 270 | 1 | 102 | 102 | 13 x 13 | east | 13/13 | 7 / 0 |
-| hole_b | -15, 42 | 270 | 1 | 101 | 101 | 13 x 13 | east | 13/13 | 7 / 0 |
-| hole_c | -15, 61 | 270 | 1 | 100 | 100 | 13 x 15 | east | 15/15 | 6 / 0 |
-| hole_a | -15, 79 | 270 | 1 | 99 | 99 | 13 x 13 | east | 13/13 | 7 / 0 |
-| hole_b | -15, 95 | 270 | 1 | 98 | 98 | 13 x 13 | east | 13/13 | 7 / 0 |
-| hole_c | -15, 111 | 270 | 1 | 97 | 97 | 13 x 15 | east | 15/15 | 6 / 0 |
-| hole_a | 8, 87 | 0 | 1 | 99 | 99 | 13 x 13 | south | 13/13 | 7 / 0 |
-| hole_b | 24, 87 | 0 | 1 | 99 | 99 | 13 x 13 | south | 13/13 | 7 / 0 |
-| hole_c | 40, 87 | 0 | 1 | 99 | 99 | 15 x 13 | south | 15/15 | 6 / 0 |
-| hole_a | 58, 87 | 0 | 1 | 99 | 99 | 13 x 13 | south | 13/13 | 7 / 0 |
-| hole_b | 10, 104 | 180 | 1 | 99 | 99 | 13 x 13 | north | 13/13 | 7 / 0 |
-| hole_c | 26, 104 | 180 | 1 | 99 | 99 | 15 x 13 | north | 15/15 | 6 / 0 |
-| hole_a | 44, 104 | 180 | 1 | 99 | 99 | 13 x 13 | north | 13/13 | 7 / 0 |
-| hole_b | 60, 104 | 180 | 1 | 99 | 99 | 13 x 13 | north | 13/13 | 7 / 0 |
-| hole_c | 76, 104 | 180 | 1 | 99 | 99 | 15 x 13 | north | 15/15 | 6 / 0 |
+| hole_a | -18, -134 | 270 | 1 | 104 | 103 | 16 x 15 | east | 15/15 | 0 / 0 |
+| hole_b | -18, -116 | 270 | 1 | 103 | 103 | 16 x 15 | east | 15/15 | 0 / 7 |
+| hole_c | -18, -98 | 270 | 1 | 103 | 103 | 16 x 15 | east | 15/15 | 0 / 6 |
+| hole_a | -18, -80 | 270 | 1 | 103 | 102 | 16 x 15 | east | 15/15 | 0 / 0 |
+| hole_b | -18, -57 | 270 | 1 | 103 | 103 | 16 x 15 | east | 15/15 | 0 / 7 |
+| hole_a | -18, 26 | 270 | 1 | 102 | 101 | 16 x 15 | east | 15/15 | 0 / 0 |
+| hole_b | -18, 61 | 270 | 1 | 100 | 100 | 16 x 15 | east | 15/15 | 0 / 7 |
+| hole_c | -18, 79 | 270 | 1 | 99 | 99 | 16 x 15 | east | 15/15 | 0 / 6 |
+| hole_a | -18, 97 | 270 | 1 | 98 | 97 | 16 x 15 | east | 15/15 | 0 / 0 |
+| hole_b | -18, 115 | 270 | 1 | 97 | 97 | 16 x 15 | east | 15/15 | 0 / 7 |
+| hole_c | -18, 133 | 270 | 1 | 96 | 96 | 16 x 15 | east | 15/15 | 0 / 6 |
+| hole_a | 8, 84 | 0 | 1 | 99 | 98 | 15 x 16 | south | 15/15 | 0 / 0 |
+| hole_b | 26, 84 | 0 | 1 | 99 | 99 | 15 x 16 | south | 15/15 | 0 / 7 |
+| hole_c | 44, 84 | 0 | 1 | 99 | 99 | 15 x 16 | south | 15/15 | 0 / 6 |
+| hole_a | 62, 84 | 0 | 1 | 99 | 98 | 15 x 16 | south | 15/15 | 0 / 0 |
+| hole_b | 10, 104 | 180 | 1 | 99 | 99 | 15 x 16 | north | 15/15 | 0 / 7 |
+| hole_c | 28, 104 | 180 | 1 | 99 | 99 | 15 x 16 | north | 15/15 | 0 / 6 |
+| hole_a | 46, 104 | 180 | 1 | 99 | 98 | 15 x 16 | north | 15/15 | 0 / 0 |
+| hole_b | 64, 104 | 180 | 1 | 99 | 99 | 15 x 16 | north | 15/15 | 0 / 7 |
+| hole_c | 82, 104 | 180 | 1 | 99 | 99 | 15 x 16 | north | 15/15 | 0 / 6 |
 | hedge_gate | -6, -160 | 0 | 0 | 105 | 105 | 12 x 7 | south | 5/12 | no door |
 | hedge_gate | -6, 153 | 180 | 0 | 96 | 96 | 12 x 7 | north | 5/12 | no door |
 | hedge_gate | -192, -6 | 270 | 0 | 104 | 104 | 7 x 12 | east | 5/12 | no door |
@@ -91,7 +92,7 @@ Lanes are 3 to 5 wide and paved in the market square's own floor - the square's 
 
 ## The town's other buildings, and its street
 
-The twenty templates the site was drawn round are the town's landmarks and its 2013 shells; a town is also the small buildings it runs on and the things that stand in its street. **165 more pieces stand in this plan**: 44 houses, workshops and burrows, 87 lamps, benches and signposts, and 34 trees. The **east High is the Men's quarter** - the smithy, the bakery and the inn nearest the market, a house either side of the road and the rest of the row in the same three shapes so no two neighbours are the same size - while the **Cross's two verges and the new low lane** carry the hobbit holes, and the trees keep to the greens between them. Every lamp stands on the grass verge one block outside its lane and never on the paving; every tree's whole box is inside the ring and off every lane, so no crown hangs in a lane or a doorway. A tree and a lamp are templates like any other, so the plan lays them and the checks read them: the same survey sets their y, the same flood says they are inside the hedge, and the same overlap test says no two stand in one place.
+The twenty templates the site was drawn round are the town's landmarks and its 2013 shells; a town is also the small buildings it runs on and the things that stand in its street. **165 more pieces stand in this plan**: 45 houses, workshops and burrows, 86 lamps, benches and signposts, and 34 trees. The **east High is the Men's quarter** - the smithy, the bakery and the inn nearest the market, a house either side of the road and the rest of the row in the same three shapes so no two neighbours are the same size - while the **Cross's two verges and the new low lane** carry the hobbit holes, and the trees keep to the greens between them. Every lamp stands on the grass verge one block outside its lane and never on the paving; every tree's whole box is inside the ring and off every lane, so no crown hangs in a lane or a doorway. A tree and a lamp are templates like any other, so the plan lays them and the checks read them: the same survey sets their y, the same flood says they are inside the hedge, and the same overlap test says no two stand in one place.
 
 **Eight of the buildings are workshops the town was given as stand-ins** rather than drawn to its rows of nine and eleven: the **byre** (50 by 41), the **dairy** (36 by 30), the **weaver**, the **tearoom**, the **cooper**, the **chandler**, the **bakehouse** and the **forge**. They are not this tool's palette at its own scale, so they are placed by their doors and their size: the byre and the weaver keep the north lane's row, the **works lane** is cut off the Cross behind it for the cooper, the forge and the chandler, and the three whose doors open more than one way - the dairy on all four sides, the tearoom on all four, the bakehouse on its two long ones - stand in closes of their own, four blocks of yard round each, because a door in the middle of a field is the one thing this table will not allow.
 
@@ -103,14 +104,15 @@ The twenty templates the site was drawn round are the town's landmarks and its 2
 | smithy | 1 | a forge porch, two blast furnaces, a chimney through the roof |
 | bakery | 1 | a brick oven and chimney, a slab counter, flour in the corners |
 | inn | 1 | a wide house with a board over the door and lanterns at its corners |
-| hole_a | 7 | a burrow: stone face, round-headed door, two round windows, turf over |
-| hole_b | 7 | a burrow with a sandstone face and a dark-oak frame |
-| hole_c | 6 | a wider burrow, its crown a block higher |
-| lamp | 64 | a stone base, a fence post and a lantern |
+| hole_a | 7 | a burrow in the Shire's lebethron, trimmed in dark oak: an arched way in, a walled garden and a fence gate on the lane |
+| hole_b | 7 | the same burrow in oak, trimmed in spruce |
+| hole_c | 6 | the same burrow in dark oak, trimmed in oak |
+| burrow | 1 | the walled burrow, 26 by 32: a gated path through its garden, the house behind it and a cellar in the bank under its floor |
+| lamp | 63 | a stone base, a fence post and a lantern |
 | bench | 1 | slab seat, fence legs, fence arms |
 | signpost | 3 | a log post with a board on its face |
-| oak_tree | 17 | an oak: five-block trunk, a crown of leaves |
-| pine_tree | 17 | a spruce: seven-block trunk, a cone of leaves |
+| oak_tree | 16 | an oak: five-block trunk, a crown of leaves |
+| pine_tree | 18 | a spruce: seven-block trunk, a cone of leaves |
 | byre | 1 | a big byre, 50 by 41: its open front on the north lane, its back on the works lane |
 | dairy | 1 | a dairy, 36 by 30, in a close of its own on the north-west green |
 | weaver | 1 | the weaver's shop, turned so its door faces the north lane |
@@ -157,24 +159,32 @@ Every tile of a run is placed from the one before it: 16 blocks further along th
 
 ## What the checks found
 
-- **No two solid plots overlap.** 317 boxes - 56 houses, 4 gates, 257 hedge tiles and piers - and no pair meets.
+- **No two solid plots overlap.** 317 boxes - 57 houses, 4 gates, 256 hedge tiles and piers - and no pair meets.
 - **The ring closes and every plot is inside it**: a flood from the bound's edge round the hedge and the gates reaches no column of any house and not the middle of the site, and every gate's passage opens on a paved lane rather than beside one.
 - **Every lane is 3 to 5 wide**, and each road tile is the width of the lane it fills.
 - **The Town Hole is 55 by 60** and its west face is on the burrow lane for all sixty blocks.
 - **Every declared front stands on paving**, every block of it, and no house stands on a lane or a yard.
 - **The street and the greens are part of the plan**: every lamp stands on the verge outside its lane and not on the paving, every tree's box is inside the ring and off every lane and building, and no house, lamp or tree stands on the Town Hole's new slope.
-- **97 doors were walked**: 53 open onto a lane or a yard, 39 are inside their own piece - a room door, or a courtyard door that a wall stops before the box's edge - and 5 are set in a wall, with no open cell on any side at their own course.
+- **92 doors were walked**: 33 open onto a lane or a yard, 54 are inside their own piece - a room door, or a courtyard door that a wall stops before the box's edge - and 5 are set in a wall, with no open cell on any side at their own course.
 - **Every y comes from the survey, not from the pin**: 317 boxes and 118 road tiles read, the ground 95 to 108, and the houses and gates stand -7 to +2 of the pin's 103. The plots the ground pushed are in `docs/michel-delving-ground.md`.
 
-**Three pieces with doors open to the site through an opening rather than a door, and the table says so rather than pretending otherwise:** byre, mill, town_hole, trading_hall. Their fronts stand on paving for every block, so the way in is there to be walked; a door where there is only an opening is a piece's job. The Town Hole's way in is the cut the plot exists to make - west, through its own band, to the burrow lane.
+**Three pieces with doors open to the site through an opening rather than a door, and the table says so rather than pretending otherwise:** burrow, byre, hole_b, hole_c, mill, town_hole, trading_hall. Their fronts stand on paving for every block, so the way in is there to be walked; a door where there is only an opening is a piece's job. The Town Hole's way in is the cut the plot exists to make - west, through its own band, to the burrow lane.
 
 - cottage's doors stand on the site's own ground - not one has a block under its sill in the piece - so the course they stand at is the course the piece is laid into and its floor is the site's, not the file's.
 - auction_house has no door block at all, so the table cannot say where its way in is.
 - blockhouse has no door block at all, so the table cannot say where its way in is.
 - chandler has no door block at all, so the table cannot say where its way in is.
+- hole_a has no door block at all, so the table cannot say where its way in is.
+- hole_a has no door block at all, so the table cannot say where its way in is.
+- hole_a has no door block at all, so the table cannot say where its way in is.
+- hole_a has no door block at all, so the table cannot say where its way in is.
+- hole_a has no door block at all, so the table cannot say where its way in is.
+- hole_a has no door block at all, so the table cannot say where its way in is.
+- hole_a has no door block at all, so the table cannot say where its way in is.
 
 **What the pieces still owe the table:**
 
+- burrow: 2 of its 2 doorways carry a facing that points into a block - (11, 6, 5) (file west, wall east), (14, 6, 19) (file north, wall south). The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
 - town_hole: 5 of its 17 doorways have no open cell on any side at their own course ((27, 9, 11), (28, 9, 11), (37, 9, 28), (38, 9, 28), (38, 9, 33)), so the door stands inside the wall. That is the piece's own state and not the conversion's; opening one is a cut, not a facing.
 - town_hole: 9 of its 17 doorways carry a facing that points into a block - (26, 9, 45) (file west, wall north), (26, 9, 46) (file west, wall south), (27, 9, 11) (file south, wall north), (28, 9, 11) (file south, wall north) and 5 more. The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
 - weaver: 1 of its 1 doorways carry a facing that points into a block - (14, 1, 5) (file south, wall north). The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
@@ -188,8 +198,7 @@ Every tile of a run is placed from the one before it: 16 blocks further along th
 - house_b: 4 of its 4 doorways carry a facing that points into a block - (5, 1, 8) (file north, wall south), (5, 1, 8) (file north, wall south), (5, 1, 8) (file north, wall south), (5, 1, 8) (file north, wall south). The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
 - house_c: 4 of its 4 doorways carry a facing that points into a block - (4, 1, 8) (file north, wall south), (4, 1, 8) (file north, wall south), (4, 1, 8) (file north, wall south), (4, 1, 8) (file north, wall south). The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
 - inn: 1 of its 1 doorways carry a facing that points into a block - (6, 1, 8) (file north, wall south). The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
-- hole_a: 7 of its 7 doorways carry a facing that points into a block - (6, 1, 12) (file north, wall south), (6, 1, 12) (file north, wall south), (6, 1, 12) (file north, wall south), (6, 1, 12) (file north, wall south) and 3 more. The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
-- hole_b: 7 of its 7 doorways carry a facing that points into a block - (6, 1, 12) (file north, wall south), (6, 1, 12) (file north, wall south), (6, 1, 12) (file north, wall south), (6, 1, 12) (file north, wall south) and 3 more. The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
-- hole_c: 6 of its 6 doorways carry a facing that points into a block - (7, 1, 12) (file north, wall south), (7, 1, 12) (file north, wall south), (7, 1, 12) (file north, wall south), (7, 1, 12) (file north, wall south) and 2 more. The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
+- hole_b: 7 of its 7 doorways carry a facing that points into a block - (7, 1, 11) (file north, wall south), (7, 1, 11) (file north, wall south), (7, 1, 11) (file north, wall south), (7, 1, 11) (file north, wall south) and 3 more. The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
+- hole_c: 6 of its 6 doorways carry a facing that points into a block - (7, 1, 11) (file north, wall south), (7, 1, 11) (file north, wall south), (7, 1, 11) (file north, wall south), (7, 1, 11) (file north, wall south) and 2 more. The wall rule walks them the other way; running `tools/doors.py` over the piece is the repair, and it is a piece's job rather than the site's.
 
 **Not seen in a world:** the ground is read off the drawing by `tools/michel_survey.py` and not walked, and nothing is placed. No door has been walked through, no lane stood on, the mill's pond has not been cut into the ground the survey found under it, and no tile of the ring's new line has been laid - see `docs/michel-delving-ground.md`.

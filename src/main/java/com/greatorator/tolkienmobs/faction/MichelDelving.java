@@ -146,11 +146,14 @@ public final class MichelDelving {
      * with its ground rather than filling over it, and ten gives both their own files back and seats each by its own
      * lowest course, because the bank and the stair are the pieces: eight and nine moved the town's ground up to the
      * doors, so what the pieces carry under them was buried and read as a pit, and ten stands the byre's garden rising
-     * from the lane to its door and the hall's front stair climbing to its own. A note
+     * from the lane to its door and the hall's front stair climbing to its own. Eleven gives the town its own burrows:
+     * the holes on the Cross and the low lane are the plan drawn for Michel Delving, laid three times in three
+     * timbers, and the walled burrow of 26 by 32 stands on the south lane - so the row is the town's houses rather
+     * than the tool's nine-by-nine stand-ins, and a town ten laid has to be laid again to have them. A note
      * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
      * plan's, and laying one twice is the same piece - and then settles its ground.
      */
-    private static final int PLAN_VERSION = 10;
+    private static final int PLAN_VERSION = 11;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 

@@ -68,16 +68,25 @@ public final class TolkienVillageProvider {
                     List.of(new Landmark("meadhall", Direction.SOUTH), new Landmark("blacksmith", Direction.NORTH))),
             new Village(TolkienStructures.HOUSE_ELVEN, "elven", "plains", TolkienBiomes.LORINAND, "entityttmelves", "west_up",
                     List.of(new House("house", 6, new BlockPos(0, 0, 5), new BlockPos(4, 8, 3)))),
-            // The hobbit village builds from three plans, drawn equally often. The old house fronts the
-            // street at its east door, level with its yard; the two burrows are cut into their own
-            // hills and open south through their gardens, so their doorway columns sit on that edge and
-            // their floors a step above the street. Each coordinate is the garden row the street walks
-            // in on, and a plan is only carried four rows below that row: the game refuses a doorway
-            // socket deeper than that, so the burrows were cut down to their own gardens' level.
+            // The hobbit village builds from five plans, drawn equally often. The old house fronts the
+            // street at its east door, level with its yard; the four burrows open south through their
+            // gardens, so their doorway columns sit on that edge and their floors a step above the
+            // street. Each coordinate is the garden row the street walks in on, and a plan is only
+            // carried four rows below that row: the game refuses a doorway socket deeper than that, so
+            // the burrows were cut down to their own gardens' level - and the walled compound, which
+            // was cut out of a hillside with six rows of its bank under it, has those rows taken off
+            // in its village copy (`cut`, two rows) rather than in the file the town lays whole.
             new Village(TolkienStructures.HOBBIT_HOUSE, "hobbit", "plains", TolkienBiomes.SHIRE, "entityttmhobbit", "east_up",
                     List.of(new House("house", 6, new BlockPos(27, 0, 14), new BlockPos(11, 0, 20)),
                             new House("house_2", 6, new BlockPos(14, 3, 31), new BlockPos(14, 2, 10), "south_up"),
-                            new House("house_3", 6, new BlockPos(23, 2, 41), new BlockPos(20, 1, 18), "south_up"))),
+                            new House("house_3", 6, new BlockPos(23, 2, 41), new BlockPos(20, 1, 18), "south_up"),
+                            // The compound: its garden gate stands on the south edge, three rows in from
+                            // the plan's last, so the street meets the garden and the path inside runs up
+                            // to its door. Its floor is the garden's, two rows up once the bank is cut.
+                            new House("house_4", 6, new BlockPos(14, 3, 31), new BlockPos(10, 3, 13), "south_up", 2),
+                            // The small burrow: an arched way in with a fence gate on the same column, on
+                            // the plan's own south edge, at its garden's level.
+                            new House("house_5", 6, new BlockPos(7, 0, 15), new BlockPos(10, 0, 10), "south_up"))),
             // The human village builds from five plans drawn out on its own plots: the triple house
             // a street grows up around, the single house and the market that fill it out, and the
             // inn and the church that front its square, once each. Each plan carries its own
@@ -521,10 +530,20 @@ public final class TolkienVillageProvider {
      * does not face the way the village's streets run; null means the village's own front. A build
      * is drawn facing whichever way its builder put the door, and the street has to meet the door,
      * so the dwarf village's round halls face south and its working buildings west.</p>
+     *
+     * <p>{@code cut} is how many rows of its own ground the plan gives up in the village copy - zero
+     * for every plan that already reaches the street, and the rows of bank under a plan cut out of a
+     * hillside for one that does not. The copy's bottom is taken off before the porch is added, so the
+     * two coordinates above are written against the cut copy, not against the file.</p>
      */
-    public record House(String name, int weight, BlockPos entrance, BlockPos residentFloor, String orientation) {
+    public record House(String name, int weight, BlockPos entrance, BlockPos residentFloor, String orientation,
+                        int cut) {
         public House(String name, int weight, BlockPos entrance, BlockPos residentFloor) {
-            this(name, weight, entrance, residentFloor, null);
+            this(name, weight, entrance, residentFloor, null, 0);
+        }
+
+        public House(String name, int weight, BlockPos entrance, BlockPos residentFloor, String orientation) {
+            this(name, weight, entrance, residentFloor, orientation, 0);
         }
     }
 

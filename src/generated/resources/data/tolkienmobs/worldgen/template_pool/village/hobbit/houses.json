@@ -35,6 +35,28 @@
     },
     {
       "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "tolkienmobs:village/hobbit/house_4",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      },
+      "weight": 6
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "tolkienmobs:village/hobbit/house_5",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      },
+      "weight": 6
+    },
+    {
+      "element": {
         "element_type": "minecraft:legacy_single_pool_element",
         "location": "tolkienmobs:village/hobbit/farm",
         "processors": "minecraft:farm_plains",

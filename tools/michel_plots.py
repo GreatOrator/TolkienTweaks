@@ -124,6 +124,8 @@ HOUSES = [
          why="the west end of the south row, door to the south lane"),
     dict(piece="smial", corner=(40, 41), rot=0, floor=1, front="south",
          why="sunk in a bank on the south row, door to the south lane"),
+    dict(piece="burrow", corner=(88, 25), rot=0, floor=6, front="south",
+         why="the walled burrow, 26 by 32: its garden gate on the south lane, the mill across it"),
     dict(piece="granary", corner=(64, 42), rot=0, floor=3, front="south",
          why="raised on its piers, deck at course 3, at the south row's back"),
     dict(piece="mill", corner=(96, 61), rot=0, floor=5, front="north",
@@ -220,7 +222,7 @@ PIECES = ["auction_house", "blockhouse", "cottage", "granary", "hedge_gate", "he
           "well",
           # the town's own additions: workshops, houses, burrows and street furniture
           "house_a", "house_b", "house_c", "smithy", "bakery", "inn",
-          "hole_a", "hole_b", "hole_c", "lamp", "bench", "signpost",
+          "hole_a", "hole_b", "hole_c", "burrow", "lamp", "bench", "signpost",
           "oak_tree", "pine_tree",
           # the eight workshops, given to the town as stand-ins for the ones it would have built
           "byre", "dairy", "weaver", "tearoom", "cooper", "chandler", "bakehouse", "forge",
@@ -521,7 +523,7 @@ def road_rows():
 # south-east so those burrows have a way in, and the things that stand in a street.
 ROT = {"south": 0, "north": 180, "east": 270, "west": 90}
 NEW_HOUSES = ("house_a", "house_b", "house_c", "smithy", "bakery", "inn",
-              "hole_a", "hole_b", "hole_c",
+              "hole_a", "hole_b", "hole_c", "burrow",
               "byre", "dairy", "weaver", "tearoom", "cooper", "chandler", "bakehouse",
               "forge")
 
@@ -1238,9 +1240,12 @@ def main(argv):
                        ("smithy", "a forge porch, two blast furnaces, a chimney through the roof"),
                        ("bakery", "a brick oven and chimney, a slab counter, flour in the corners"),
                        ("inn", "a wide house with a board over the door and lanterns at its corners"),
-                       ("hole_a", "a burrow: stone face, round-headed door, two round windows, turf over"),
-                       ("hole_b", "a burrow with a sandstone face and a dark-oak frame"),
-                       ("hole_c", "a wider burrow, its crown a block higher"),
+                       ("hole_a", "a burrow in the Shire's lebethron, trimmed in dark oak: an "
+                                "arched way in, a walled garden and a fence gate on the lane"),
+                       ("hole_b", "the same burrow in oak, trimmed in spruce"),
+                       ("hole_c", "the same burrow in dark oak, trimmed in oak"),
+                       ("burrow", "the walled burrow, 26 by 32: a gated path through its garden, "
+                                "the house behind it and a cellar in the bank under its floor"),
                        ("lamp", "a stone base, a fence post and a lantern"),
                        ("bench", "slab seat, fence legs, fence arms"),
                        ("signpost", "a log post with a board on its face"),

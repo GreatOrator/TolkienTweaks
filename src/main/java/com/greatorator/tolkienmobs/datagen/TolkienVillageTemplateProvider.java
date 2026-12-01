@@ -98,6 +98,15 @@ public final class TolkienVillageTemplateProvider implements DataProvider {
     public static CompoundTag prepareHouse(TolkienVillageProvider.Village village, TolkienVillageProvider.House plan,
                                            TemplateSource templates) throws IOException {
         CompoundTag house = read(village.houseSource(plan), templates);
+        // A plan saved with nothing standing in it carries no entities list at all; the porch and the
+        // resident are written into that list, so a copy always has the three the template is made of.
+        for (String name : List.of("palette", "blocks", "entities")) {
+            if (house.getList(name).isEmpty()) house.put(name, new ListTag());
+        }
+        // A plan cut out of a hillside can carry more bank under its doorway than the game will join a
+        // street to; the copy gives those rows up, and the plan's own coordinates are written against
+        // the copy that is left.
+        if (plan.cut() > 0) cutBottom(house, plan.cut());
         // Add a one-block porch outside the original footprint, keeping the entire house intact.
         BlockPos shift = village.templateShift(plan);
         for (Tag tag : list(house, "blocks")) shiftList(list((CompoundTag) tag, "pos"), shift, false);
@@ -445,6 +454,48 @@ public final class TolkienVillageTemplateProvider implements DataProvider {
             nbt.putString("id", "minecraft:chest");
             nbt.putString("LootTable", table.identifier().toString());
         }
+    }
+
+    /**
+     * Takes rows off the bottom of a plan's copy, with the blocks and entities standing on them.
+     *
+     * <p>A burrow cut out of a hillside brings the hillside's foot with it, and the game will not join
+     * a street to a doorway more than four rows above the piece's bottom. The rows go from the copy
+     * only: the plan in the pack is what every other hand lays, and it keeps its whole bank. Nothing
+     * else moves - the copy's own blocks are renumbered from its new bottom - so the doorway and
+     * resident coordinates written against the copy are the file's less these rows.</p>
+     */
+    private static void cutBottom(CompoundTag house, int rows) {
+        ListTag size = list(house, "size");
+        int height = size.getIntOr(1, 0);
+        if (rows <= 0 || rows >= height) {
+            throw new IllegalArgumentException("A plan cannot give up " + rows + " of its " + height
+                    + " rows: it has to keep a course of its own");
+        }
+        ListTag kept = new ListTag();
+        for (Tag tag : list(house, "blocks")) {
+            CompoundTag block = (CompoundTag) tag;
+            ListTag pos = list(block, "pos");
+            int y = pos.getIntOr(1, 0);
+            if (y < rows) continue;
+            pos.set(1, IntTag.valueOf(y - rows));
+            kept.add(block);
+        }
+        house.put("blocks", kept);
+        ListTag entities = list(house, "entities");
+        ListTag standing = new ListTag();
+        for (Tag tag : entities) {
+            CompoundTag entity = (CompoundTag) tag;
+            ListTag blockPos = list(entity, "blockPos");
+            int y = blockPos.getIntOr(1, 0);
+            if (y < rows) continue;
+            blockPos.set(1, IntTag.valueOf(y - rows));
+            ListTag pos = list(entity, "pos");
+            pos.set(1, DoubleTag.valueOf(pos.getDoubleOr(1, 0) - rows));
+            standing.add(entity);
+        }
+        house.put("entities", standing);
+        size.set(1, IntTag.valueOf(height - rows));
     }
 
     /**

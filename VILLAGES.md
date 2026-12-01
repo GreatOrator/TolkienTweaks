@@ -89,6 +89,8 @@ Keep editing the original templates in `src/main/resources/data/tolkienmobs/stru
 
 Then run datagen again. `TolkienVillageTemplateProvider` updates the older NBT format and creates village copies, adding an entrance porch and a resident connector, plus the three resident templates each style needs. It also clears captured bed occupancy flags. Blocks and saved inhabitants inside the original house are retained.
 
+The hobbit village builds from five plans - `ttmhouse_hobbit`, `ttmhouse_hobbit_house_2`, `_house_3`, `_house_4` and `_house_5` - drawn equally often. A plan's template is named after its plan, so `house_5` reads `ttmhouse_hobbit_house_5`; adding a burrow means naming its plan, not its file. A plan cut out of a hillside can carry more bank under its doorway than the game will join a street to - five rows were measured as refused and four as joined - so `House` takes a `cut`, the rows a plan gives up in its village copy only. The plan's `entrance` and `residentFloor` are written against the cut copy, and the file itself keeps its whole bank for whatever else lays it.
+
 If you move an entrance or resize a house, update its `Village` entry in `TolkienVillageProvider`:
 
 - `entrance`: the floor block immediately inside the doorway, on the template's outside edge, in original local coordinates. The generator adds the porch one block farther outward and its attachment one block above the floor.
