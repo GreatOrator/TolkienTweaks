@@ -851,3 +851,11 @@ the world queues the raise before the first tick and the command read that queue
 begun rather than refusing; one that has begun is still refused. That is Bucklebury's rule verbatim. So the sequence
 the docs describe for a town laid by an older pass - drape it at a start, then raise when the pieces are wanted -
 works again. **Not seen in a world:** compiled only.
+
+**The build is on Gradle 9.9.3 now, and `compileJava` is green on it.** Only the wrapper's `distributionUrl`
+changed: the 9.9.1 and 9.9.3 wrapper scripts and jars are the same bytes, and the jar's sha256
+(`621008af...73cdaf8`) is the one Gradle publishes for 9.9.3. `./gradlew wrapper --gradle-version 9.9.3` was run
+twice so the second pass ran under the new distribution, which is what rewrites the jar when it does change - worth
+remembering for the next bump, since one pass only rewrites the properties. `compileJava -x
+createMinecraftArtifacts --no-build-cache` exits 0 on 9.9.3 with the moddev plugin 2.0.148 and the same twelve JEI
+deprecation warnings; `createMinecraftArtifacts` is still the one thing that cannot run on this machine.

@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The build runs on Gradle 9.9.3, the current release.** The wrapper moves from 9.9.1 (10 November 2026) to
+  9.9.3 (27 November 2026): `distributionUrl` in `gradle/wrapper/gradle-wrapper.properties` is the only line that
+  changed - the `gradlew` scripts and the wrapper jar were byte-identical between the two, and the jar on disk hashes
+  to `621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8`, which is the checksum Gradle publishes for
+  9.9.3's wrapper. The wrapper task was run twice so the second pass ran under 9.9.3 itself, and the build was checked
+  on it rather than assumed: **`compileJava -x createMinecraftArtifacts` exit 0 under 9.9.3** with no new warnings
+  (the twelve are the JEI `@Deprecated(forRemoval)` ones that were there before), `createMinecraftArtifacts` still
+  skipped for the same patched-jar access error as ever. **Not seen in a world:** this is build tooling only; no
+  client or server ran, and the mod's own version is untouched at 5.1.638.
+
 - **`/micheldelving drape` gives way to a raise the world has only queued, so a town laid by an older pass can be
   dressed again at a start.** Every start now plans the town's raise, and the drape answered `Michel Delving is
   already being worked - wait for it to finish` before that raise had laid a single block - which killed the one case
