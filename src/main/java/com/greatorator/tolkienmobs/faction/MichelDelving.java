@@ -143,11 +143,12 @@ public final class MichelDelving {
      * dry, and a town six laid keeps what six put down until it is laid again. Eight levels the two pieces the
      * cut took off a slope - the byre's garden was a bank ten courses down to its pond and the trading hall's front a
      * stair down to a lane below its own doors - so both yards lay a pit in the lawn; eight brings their ground up to
-     * the course their doors stand on, the byre's pond lifted with it. A note
+     * the course their doors stand on, and nine carries the byre's garden up with its ground rather than filling over
+     * it, so its path, paving, hedges, gates, trees and pond stand on the new lawn. A note
      * older than this one is a town this pass cannot vouch for, so {@link #begin} lays it again - the pieces are the
      * plan's, and laying one twice is the same piece - and then settles its ground.
      */
-    private static final int PLAN_VERSION = 8;
+    private static final int PLAN_VERSION = 9;
     /** What a column with no piece in it reads as. */
     private static final int NONE = Integer.MIN_VALUE;
 
