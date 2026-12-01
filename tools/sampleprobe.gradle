@@ -43,4 +43,19 @@ gradle.projectsEvaluated {
         javaLauncher.set(toolchains.launcherFor(java25))
         args = ((root.findProperty('probeArgs') ?: '1140 -3131 1320 -3131 -') as String).trim().split('\s+') as List
     }
+    // Prints the shoal FordShape makes of a crossing, with no world and no block raised:
+    //
+    //   ./gradlew -I tools/sampleprobe.gradle ardaFord -PprobeArgs="1321 -1762 z 7 1"
+    //
+    // "x z [z|x] [width] [depth]" - the crossing's middle block, the axis the road runs over it on, and the walk.
+    root.tasks.register('ardaFord', JavaExec) {
+        dependsOn root.tasks.named('compileSampleProbe')
+        classpath = root.files(out, root.sourceSets.main.runtimeClasspath)
+        mainClass.set('com.greatorator.tolkienmobs.faction.FordProbe')
+        workingDir = root.projectDir
+        systemProperty 'java.awt.headless', 'true'
+        javaLauncher.set(toolchains.launcherFor(java25))
+        args = ((root.findProperty('probeArgs') ?: '1321 -1762 z 7 1') as String).trim().split('\s+') as List
+    }
+
 }

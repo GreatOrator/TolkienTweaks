@@ -14,6 +14,17 @@ written, and the worlds it names are the ones the town stood in then: `Michael D
 chandler are down their course and laid. **Michel Delving is done**, and the paragraph under this one is why the towns
 round it are too.
 
+**The ford's shape can be read offline now, and the numbers are the crossing's own.** `FordProbe` prints what
+`FordShape` makes of a crossing the way `RoadProbe` plans a leg - section, terraces, block mix, counts - off
+`ArdaMap.sample` with no world and no block raised:
+`./gradlew -I tools/sampleprobe.gradle ardaFord -PprobeArgs="1321 -1762 z 7 1"`. The shape moved into `FordShape`
+for it, so the world and the probe read one arithmetic rather than two that agree until one is edited. **At 1,321,
+-1,762:** water 70, 41 columns of water from z -1782 to -1742 with the bed at 59 to 60 under the middle, crown 69,
+1,042 columns and 5,149 blocks - 196 of them the fan - and the walk 1 course under on 337 columns with terraces at 3,
+5, 7 and 9 courses under the surface, 152, 135, 113 and 109 columns each. **What is still owed:** the look in a
+world, which is `/tmford raise ford_1321_-1762` - the probe reads the drawing unwarped, so the bank cut and the
+channel's levelling can move a bed a course or two from what it prints, and only the world has the blocks.
+
 **The ford is an eroded shoal with terraces now, and no world has one.** The owner's ask of 1 December 2026 was a
 crossing that looks like water has worn it rather than a giant stone block, with the cross-section of a natural shoal:
 a walkable shelf one block under the surface, ledges stepping down to the bed, boulders, fanning sediment and a ragged

@@ -10,6 +10,33 @@ All notable changes to this project will be documented in this file.
   changes, and a world already generated keeps the channel it was made with. **Seen:**
   `compileJava -x createMinecraftArtifacts` exits 0. **Not seen in a world:** nothing to see - no block moves.
 
+- **A ford can be read before a world is loaded, and the shape it is read from is one class now instead of one hand:**
+  `FordProbe` prints a crossing's section, its terraces, the block mix of each and the counts, off `ArdaMap.sample`.
+  The owner asked on 1 December 2026 to see the terraces at 1,321, -1,762 without raising them in a world, the way
+  `RoadProbe` plans a leg, and the shape had to move for that to mean anything: it was arithmetic inside `Ford` that
+  only a `ServerLevel` could feed, so a probe would have had to model it a second time and the two would have drifted.
+  `FordShape` holds it now - the crown of every column, the terraces, the lips, the layers, the fan - and answers a
+  `Stone` rather than a block, because the probe cannot touch `Blocks`: NeoForge's own `SharedConstants` will not start
+  outside the loader, so `Bootstrap.bootStrap` throws, and the deposit's name is what is printed while only the hand
+  laying it asks for a `BlockState`. `Ford` reads the level's water and bed into a `Ground` and lays what the shape
+  says, so a world and the probe are the same arithmetic by construction.
+  **The probe:** `./gradlew -I tools/sampleprobe.gradle ardaFord -PprobeArgs="1321 -1762 z 7 1"`, the task registered
+  beside `ardaSample` and `ardaRoad`. It reads wetness as the drawing's `river()` - every column of the map carries a
+  `water` level, the sea's on dry land, so the level alone says nothing about whether there is water to cross - and
+  prints a cross-section down the crossing's middle column, a line per lateral `d` with its crown, the water over it
+  and its top course, the terraces a table, and the blocks by material. **What it reads at the table's crossing:**
+  water 70, 41 columns of water from z -1782 to -1742 - the save's own 41 - a bed of 59 to 60 under the middle, crown
+  69, and the sediment fan on the +x side, which is the shoulder the water runs shallowest over. 1,042 columns and
+  5,149 blocks, 196 of them the fan's one-course drift. **The terraces, 1 to 9 courses under the surface:** the walk 1
+  under on 337 columns, then 3 on 152, 5 on 135, 7 on 113 and 9 on 109, so the shoal reaches the bed in four steps to
+  either side of a walk five to nine blocks wide. **The mix, by material:** cobble 1,453, andesite 1,238, stone 822,
+  mossy cobble 604, tuff 423, gravel 219, sand 119, cobble and andesite stairs 201, slabs 54, clay 16 - gravel, cobble
+  and mossy on the surface of the deposit, andesite and stone under it, tuff at the foot. **Seen:**
+  `compileJava -x createMinecraftArtifacts` exits 0, the probe ran and printed the above, and
+  `git -c core.whitespace=cr-at-eol diff --check` is clean. **Not seen in a world:** compiled, probed and printed
+  only - no block of any ford has been laid, and the probe reads the drawing unwarped, so a world's own bank cut and
+  channel levelling can move a bed a course or two from these numbers.
+
 - **A ford is an eroded shoal now, not a bar of stone: the walk stands one course under the water, its edges wander,
   the shoulders step down to the river's own bed two courses at a time, and the deposit is layered from gravel on top
   to tuff at the foot.** The owner asked on 1 December 2026 for a crossing that reads as erosion rather than a giant

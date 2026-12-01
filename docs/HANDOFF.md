@@ -982,3 +982,23 @@ passes - the first works out each column's crown, the second lays it - because a
 stands lower. **Not seen in a world:** `compileJava -x createMinecraftArtifacts` exits 0 and nothing else was run; no
 block of the shoal has been laid. `/tmford raise ford_1321_-1762` is the crossing to lay, `/tmford here [width]
 [depth]` lays one anywhere. Changed: `faction/Ford.java`, `CHANGELOG.md`, `docs/next-up.md`, this file.
+
+**A ford is read before a world is loaded now, and its shape is one class both hands read.** The owner asked on
+1 December 2026 to see the terraces of the crossing at 1,321, -1,762 without raising them, the way `RoadProbe`
+plans a leg. The shoal was arithmetic inside `Ford` fed by a `ServerLevel`, which a probe cannot have, so it moved to
+`FordShape`: the crown of every column, the terraces and their wandering lips, the layered deposit and the sediment
+fan, read through a two-method `Ground` - the water's level in a column and the bed under it - and answered as a
+`Stone` rather than a block. That last part is not a style choice: `Bootstrap.bootStrap` throws in NeoForge's patched
+`SharedConstants` outside the loader, so a probe that named a `BlockState` could not run at all, and the deposit's
+name is what it prints. `Ford` wraps the level into a `Ground` and lays what the shape says. **The probe:**
+`tools/sampleprobe/com/greatorator/tolkienmobs/faction/FordProbe.java`, task `ardaFord` registered in
+`tools/sampleprobe.gradle` beside `ardaSample` and `ardaRoad`; `x z [z|x] [width] [depth]`. It reads wetness as
+`ArdaMap.sample().river()` and not as `water()`, because every column of the map carries a level - the sea's on dry
+land - so the level alone calls the whole Shire wet. **Its reading at the table's crossing:** water 70, 41 columns
+from z -1782 to -1742 (the save's own 41), bed 59 to 60 under the middle, crown 69, fan on the +x side; 1,042
+columns, 5,149 blocks, 196 of them the fan; the walk 1 course under on 337 columns and terraces at 3, 5, 7 and 9 on
+152, 135, 113 and 109; cobble 1,453, andesite 1,238, stone 822, mossy 604, tuff 423, gravel 219, sand 119, stairs
+201, slabs 54, clay 16. **Not seen in a world:** compiled and probed only - nothing has been laid, and the probe
+reads the drawing unwarped, so a world's grading can move a bed a course or two. Changed: `faction/FordShape.java`
+(new), `faction/Ford.java`, `tools/sampleprobe/.../FordProbe.java` (new), `tools/sampleprobe.gradle`, `CHANGELOG.md`,
+`docs/next-up.md`, this file.
