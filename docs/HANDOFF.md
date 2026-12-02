@@ -1374,3 +1374,59 @@ to stand in it before it is built, so the note is to walk the Anduin from Lórie
 and judge the flat river and the two-bank marsh on the ground first.
 
 **Not seen in a world:** drawing and masks only; no chunk of it has been generated.
+
+## 2 December 2026 - The White Mountains onto their crest, and Rauros is there after all
+
+**The White Mountains are rows 27-28.** The move before this one put them on rows 26-27, and the audit read four
+Gondor cells at row 28 standing 36 to 69 blocks over the range beside them - a range a row north of its rock. They
+are row 27 across columns 15-29 and row 28 across 16-29 now, and row 26 went back to the ground: Gondor from column
+11, Rohan from 23, which is what row 25 already was. Row 28 stops at 16 because column 15 there is drawn at 125 and
+painted sea; row 27 keeps column 15, the last land before the bay. The cells round the range, before and after
+(`ardaBiome -PprobeArgs="22 30 9 31"`, one code a cell, columns 9 to 31):
+
+```
+     01111111111222222222233
+     90123456789012345678901
+ 25  TEM TEM TEM GON GON GON GON GON GON GON GON GON GON GON ROH ROH ROH ROH ROH ROH ROH ITH ITH
+ 26  TEM TEM TEM WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT ITH ITH
+ 27  WAR WAR WAR WAR WAR WAR WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT ITH ITH
+ 28  WAR WAR WAR WAR WAR WAR WAR GON GON GON GON GON GON GON GON GON GON GON GON GON GON ITH ITH
+
+     01111111111222222222233
+     90123456789012345678901
+ 25  TEM TEM TEM GON GON GON GON GON GON GON GON GON GON GON ROH ROH ROH ROH ROH ROH ROH ITH ITH
+ 26  TEM TEM TEM GON GON GON GON GON GON GON GON GON GON GON ROH ROH ROH ROH ROH ROH ROH ITH ITH
+ 27  WAR WAR WAR WAR WAR WAR WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT ITH ITH
+ 28  WAR WAR WAR WAR WAR WAR WAR WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT ITH ITH
+```
+
+| | before | after |
+| --- | --- | --- |
+| clear cells (a vale or wood cell 15+ over the mountain it borders, three quarters rock) | 4 | 1 |
+| where | (28, 19) +69, (28, 20) +36, (28, 22) +39, (28, 23) +58 | (29, 25) +75 |
+| mountain cells drawn on low ground | 111 | 90 |
+| White Mountains among them | 24 | 13 |
+
+**The one clear cell left is the east end, and it is a real reading.** At column 25 the drawn ridge steps a row
+south: row 28 is 161 there and row 29 is 240, so the mask now stops a row north of its rock at that end the way it
+did in the middle before. (29, 26) at +83 and (29, 27) at +95 are close behind but under the rock line. **Open:**
+row 29 at the east end, or the ridge accepted as the drawing has it. Nothing further was moved. `compileJava` exit
+0, diff-check clean; not seen in a world.
+
+**And Rauros is in the drawing after all.** The section above said it was not, because the search was `lakes.png`.
+The owner pointed at the river mask, and the lake is there: a filled oval in `rivers.png`, x 8744-9336 by z
+1228-1385, about 570 by 150 blocks, where the channel either side is 64-80 wide. What the drawing has and has not:
+
+| | drawing |
+| --- | --- |
+| the basin | bed 111-116 inside the oval, south rim 130-134 |
+| the lake | water 122-126 - river water, on the channel's grade - so ground at 125-130 inside the oval stands dry |
+| the outlet | at z 1440, bed 114 and water 125 in a channel cut through banks of 130 and 134 |
+| the river below | narrow to z 1740, water 125 to 117 over a thousand blocks, a block every two hundred |
+
+So the relief is already drawn - the rim is the fall's face and the river is a channel cut through it - and what is
+missing is a lake level above the downstream water and a lip that is not cut through. The options and their costs are
+in `docs/next-up.md` under Rauros: a lake sheet at 131, a hand-laid lip (the only one that can hold a face, because
+`height.png` is eight blocks to the pixel and read bilinearly), a deeper downstream cut, a `Falls.SITES` table, a
+built face, or just the rapid. **The owner asked for it marked for later**, so nothing was changed: the note is the
+pick-up point. **Not seen in a world:** the move is compiled only; Rauros is drawing and masks.

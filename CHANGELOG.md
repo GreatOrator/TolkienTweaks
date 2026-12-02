@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The White Mountains moved onto their crest and gave row 26 back to the ground.** Rows 27 and 28 hold the range
+  now - row 27 across columns 15-29, row 28 across 16-29 - and row 26 is Gondor from column 11 and Rohan from 23,
+  the same land row 25 is. The audit had said what was wrong: four Gondor cells at row 28 stood 36 to 69 blocks over
+  the mountains beside them and two more were close behind, which is a range drawn a row north of its rock, and rows
+  27-28 are where the drawing's ground reaches it (middles 82 to 267 at row 27, 58 to 268 at row 28). **Row 28 stops
+  at column 16** because column 15 there is drawn at 125 and painted sea, the bay's own shore; row 27 keeps column
+  15, the last land before it. **The audit after the move: four clear cells became one**, and the one left is at the
+  eastern end rather than the middle - Gondor at (29, 25) drawn 242 and all of it rock against the range's 167 at
+  (28, 25), with (29, 26) and (29, 27) close behind at +83 and +95 but under the rock line. At column 25 the drawn
+  ridge steps a row south - row 28 is 161 there and row 29 is 240 - so the mask stops a row north of its rock at
+  that end the way it did in the middle before. Mountain cells drawn on low ground fell from 111 to 90, the White
+  Mountains' own from 24 to 13. **Checked with the same instruments:** `ardaBiome -PprobeArgs="22 30 9 31"` and
+  `ardaAudit` whole, before and after; `compileJava` exit 0, diff-check clean. **Not seen in a world:** compiled
+  only; the cells reach chunks generated after this build.
+
 - **The White Mountains moved a row south onto the crest they are drawn under, and the audit says they are still a
   row short.** They were rows 25-26 across columns 11-34 while row 27, the ground under them, reads 110 to 267 - so
   the range sat on its own foothills and the highest cells of the corridor were Gondor's, which was the audit's one

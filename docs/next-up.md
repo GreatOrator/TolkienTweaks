@@ -78,9 +78,15 @@ nothing to fix.** Every cell was given its min, mean, max and share of rock, the
 the mountain cell it borders; clear meant 15 blocks above that neighbour with three quarters of it over 200.
 `ERED_MITHRIN` now holds row 7 across columns 25-32 (245-276, all over 200, against its own 197-246 one row north),
 `BLUE_MOUNTAINS` holds column 6 at row 16 (234, all over) and `ASH_MOUNTAINS` holds column 37 on rows 27-28 (243 and
-244, 94 per cent). **`WHITE_MOUNTAINS` has moved onto its crest and is one row short still:** rows 26-27 now, columns 15-29, with
-row 25 handed to Rohan and Gondor. The audit's clear cells are all at row 28 - Gondor drawn 239-257 against the
-range's 181-221 - because the crest is row 28, not 27. Rows 27-28, or a third row, is the next decision.
+244, 94 per cent). **`WHITE_MOUNTAINS` is on its crest now:** rows 27-28, row 27 across columns 15-29 and row 28 across 16-29, with row
+26 handed back to the ground - Gondor from column 11, Rohan from 23, the same land row 25 is. Row 28 stops at column
+16 because column 15 there is drawn at 125 and painted sea. The audit went from four clear cells to one, and the one
+left is the eastern end: Gondor at (29, 25) drawn 242 and all rock against the range's 167 at (28, 25), with (29,
+26) and (29, 27) close behind at +83 and +95 and under the rock line. At column 25 the drawn ridge steps a row south
+- row 28 there is 161, row 29 is 240 - so the range stops a row short of its rock at that end the way it did in the
+middle before. Low-ground mountain cells fell from 111 to 90, the White Mountains' own from 24 to 13. **Open:**
+whether the east end takes row 29 at columns 24-27, or the ridge is accepted as the drawing has it; nothing further
+was moved.
 **`IRON_HILLS` needs nothing.** Left under the line, each below the mountain it borders: Mirkwood (7, 33) 206, Eriador
 (17, 6) 197, Nurn (27, 38) 207 and (28, 38) 197, Lorinand (16, 24) 219 and (17, 24) 216, the Anduin's vale (11-13, 25)
 225, 223, 214. **Also found, not touched:** a hundred-odd mountain cells drawn on ground no mountain would own, the
@@ -105,23 +111,51 @@ than separate slips. Ered Mithrin is on its rock now that row 7 is its own; the 
 rock, they are drawn low (132-157 across all ten cells with no rock within reach); Gundabad is at 206 against
 211 east. **Nothing was moved** and nothing is proven - five ranges is a small sample.
 
-**Rauros is not in the drawing at all, and it wants a look in a world before anything is done about it.** The
-landmark at the southern end of the Emyn Muil - Nen Hithoel, the lake the Fellowship is on, dropping over the falls
-into the Wetwang - has neither a lake nor a fall. Measured off the drawing: the Anduin's water surface runs 124 at z
-1024, 125 at 1536, 122 at 1664, 121 at 1792 and 117 at 2496, about a block every two hundred, over a bed of 113 to
-106 - a flat river, with no step anywhere near the hills' southern end. And the water there is the river alone: the
-reference `lakes.png` has six sheets and none of them is within six thousand blocks of the Emyn Muil, so Nen Hithoel
-was never in the map the world is cut from. The hills are one row, (22, 29-30), drawn 111 to 179, with the Dead
-Marshes beginning at z 1536 straight below them - there is no room between the hills and the marsh for a lake, and
-the river runs at x 8768 to 9280, four hundred to nine hundred blocks west of the hills' own edge at 9728, so the
-marsh is on both banks rather than the river being the boundary between them. **Nothing was changed.** What it would
-take: a lake sheet in `lakes.png` and `lake-ids.png` for Nen Hithoel (the bake tools are `tools/arda_lake_ids.py`),
-a drop of fifteen to twenty blocks in the bed below its outlet - the height raster has none, so it is either a re-bake
-of `height.png` or a hand-laid step of the kind the Gundabad pass and the Bruinen's fine bake already are - and the
-Emyn Muil taking a second row, or the marsh moving south, to leave ground between the hills and the Dead Marshes.
-**Check in a world first:** walk the Anduin from Lórien's southern end to the Dead Marshes and see what the flat
-river reads as, and whether the marsh on both banks is as wrong on the ground as it looks on the drawing. **Not seen
-in a world:** drawing and masks only.
+**Rauros: the lake is in the drawing after all, as a circle in the river mask, and the falls are not there - marked
+for later.** Nen Hithoel is not a lake sheet; it is a filled oval in `rivers.png`, **x 8744-9336 by z 1228-1385**,
+about 570 by 150 blocks, where the Anduin's channel is 64-80 wide above and below it. Read with `ardaSample
+-PprobeArgs="box 8600 1100 10200 1800 16"` and `box 8700 1300 9500 1300 32`, and the masks read directly on top of
+that. **The basin is real; the water level is wrong.** The bed inside the oval is 111-116 and the ground at its south
+rim 130-134, but the water is 122-126 - river water, following the channel's grade rather than a lake's - so the
+three places where the ground inside the oval rises to 125-130 stand dry. It reads as a ring of eleven-block water
+with reefs in it. **The outlet is a cut straight through the rim:** at z 1440 the channel is bed 114, water 125, with
+banks at 130 (x 9260) and 134 (x 9340). Below it the river runs narrow to about z 1740, where the Wetwang widens, and
+the water goes 125 to 117 over a thousand blocks - one block every two hundred, no step anywhere. **So the relief is
+already drawn:** the rim is the fall's face, and the river is a channel cut through it. What is missing is a lake
+level above the downstream water and a lip that is not cut through.
+
+**Options, with what each costs** - nothing has been done.
+
+1. *A lake sheet for the oval* - `lakes.png` and `lake-ids.png`, a level near 131, baked with
+   `tools/arda_lake_ids.py`. The sheet machinery exists to give a lake one water level of its own instead of the
+   ground's rise and fall, so it would flood the reefs and flatten the surface. Cost: one bake, one level constant,
+   one probe run. Risk: an asset every world shares, and 131 leaves nine blocks of fall to the Wetwang's 122.
+2. *A hand-laid lip in `groundHeight`*, the way the Gundabad pass, Imladris' valley and the Bruinen's fine bake
+   already are: a small `rauros()` holding the lake at its level and dropping the channel 16-20 blocks over a two-to
+   -eight-block run at the outlet. This is the only one that can hold a face - `height.png` is eight blocks to the
+   pixel and read bilinearly, so any step baked into it smears over 8-16 blocks and reads as a rapid, while a
+   function applied after the read does not. Cost: a function, constants, an evening of tuning. Risk: relief the
+   poster only implies, and the water still has to be pinned or the fall just follows the ground.
+3. *Deepen the downstream channel instead of raising the lake.* The bed below the lip is 114 and the ground round it
+   140-155, so cutting the first 100-200 blocks to about 110 gives a fall of 131 to 116 without touching the rim.
+   Cost: the same hook as 2, smaller. Risk: a gorge deeper than the drawing has, and still no flat lake without 1.
+4. *A `Falls.SITES` table, one shape everywhere, like `Ford.SITES`* - `(x, z, axis, drop, run)`, laid at world
+   start and recorded in a `falls.txt`. Cost: a new path in the hottest read in the mod, plus the per-world record.
+   Risk: the largest blast radius of any of them; a fall is a water-level discontinuity more than a terrain feature.
+5. *A built face at the lip* - a pinned structure with a sheet of water, standing on the twenty-block drop the rim
+   already has. Cost: a template, a pin, a walk. Risk: Arda is drawn, not built, and the river still flows flat past
+   it unless the channel is cut.
+6. *Accept the rapid* - do 1 only and let the river leave the lake through the cut it has. Smallest, honest at this
+   scale, but not the landmark.
+
+**What it looks like it wants:** 1 and 2 together - lake sheet at 131 (the rim's own height, nothing invented above
+it), downstream bed cut to 110-112 for the first 150 blocks, which is a 17-19 block fall over a four-block run into a
+pool. **The two numbers that decide the level:** how much the Wetwang below can lose without drying (its water is
+122 now), and whether the rim at x 9260-9340 holds 131 without spilling round. **And the geography round it is still
+a row short:** the Emyn Muil is one row, (22, 29-30), the Dead Marshes begin at z 1536 straight under it, and the
+Anduin at those latitudes runs x 8768-9280 inside the Wetwang's own cells, so the marsh stands on both banks.
+**Check in a world first:** walk the Anduin from Lórien's southern end to the Dead Marshes and judge the flat river
+and the two-bank marsh on the ground. **Not seen in a world:** drawing and masks only.
 
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
