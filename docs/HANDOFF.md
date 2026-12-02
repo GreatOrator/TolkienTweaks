@@ -1060,3 +1060,22 @@ on the ground measured under its footprint. The town therefore covers x 3,447..3
 **If the road is wider than three blocks**, that one line in `Pins.SOURCE` is the whole of the change; the town is
 otherwise where he put it. **Not seen in a world:** compiled only. It raises when a player is within the build reach
 of it, the way the camps do, so the look is the owner's walk.
+
+## 2 December 2026 - the ford is locked
+
+The owner's look at the crossing at 1,321, -1,762 - the river south of Hobbiton, where the Greenway crosses - came
+back as "the ford looks good, lock it in so we can use it over". That is the shape signed off, not one crossing:
+`FordShape` is the mod's ford, every entry in `Ford.SITES` is laid with it, and it is not to be tuned per river.
+
+Nothing was changed to record it, on purpose. The shape already lives in one place, read by both the world (`Ford`)
+and the probe (`FordProbe`), so there is no second copy to drift; adding a constant or a flag would be a knob nobody
+asked for. What the sign-off settles is the question the work was carrying: the terraces, the broken lips, the
+deposit and the fan are the answer, not a first pass.
+
+**Adding a crossing** is a row in `Ford.SITES`; the first start of a world that has not had it lays it and writes the
+name into `fords.txt`. **Trying a spot** is `/tmford here [width] [depth]`, which lays the same shape under the
+player. **Reading it offline** is `./gradlew -I tools/sampleprobe.gradle ardaFord -PprobeArgs="x z z|x width depth"`.
+**Never** re-raise a ford a world already has: the shoal's crown is read as the bed and the fan gains a course.
+
+**Not seen:** no second crossing has been laid. The shape at a river deeper than eleven or wider than the walk is
+the drawing's arithmetic until somebody wades one.

@@ -31,6 +31,17 @@ check the north edge against the road, how the town seats on that ground, and wh
 rather than its middle. One line in `Pins.SOURCE` moves it if the road is wider or narrower than three. **Not seen
 in a world:** compiled only; not one block of the town has been laid.
 
+**The ford is signed off and locked: one shape, every crossing.** His word of 2 December 2026 on the crossing at
+1,321, -1,762 is that the ford reads as a ford, so the shoal `FordShape` makes is what every entry in `Ford.SITES`
+gets - the walk one course under the water, terraces to the bed, broken lips, layered deposit, the fan on the shallow
+shoulder - and it is not to be retuned river by river. Nothing changed in the arithmetic to say so. **How a crossing
+is added:** a row in `Ford.SITES` (the middle block, the axis the road runs over it on), which the first start of a
+world that has not had that ford lays and records in `fords.txt`; a spot not yet worth writing down is tried with
+`/tmford here [width] [depth]`, and the shape it reads offline is `./gradlew -I tools/sampleprobe.gradle ardaFord
+-PprobeArgs="x z z|x width depth"`. **Leave alone:** `/tmford raise` in a world the start has already given that
+ford - a second raise reads the shoal's crown as the bed and adds a course to the fan, and the command now says so
+first. **Not seen:** no second crossing has been laid, so a deep or wide river is still the drawing's arithmetic.
+
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in

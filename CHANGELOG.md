@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The ford's shape is signed off: it is what every crossing gets.** The owner's look at 1,321, -1,762 on 2 December
+  2026 says the ford reads as a ford, so the shoal `FordShape` makes - the walk one course under the water, the
+  terraces stepping down to the river's own bed, the lips broken into stairs and slabs, the deposit layered by depth
+  and the fan on the shallow shoulder - is the shape for every crossing in `Ford.SITES` rather than a first try to be
+  tuned river by river. **Nothing in the arithmetic changed:** this is his word taken as the answer to the look that
+  was owed, and the shape stays in one class read by both the world and the probe. A crossing is a row in the table
+  and it comes up at a world's first start; a spot not written down yet is tried with `/tmford here`, which lays the
+  same shape under the player. **And what stays true:** a world the start has already given a ford must not be given
+  it again - a second raise reads the shoal's own crown as the river's bed and adds a course to the fan - which is
+  what `fords.txt` in the world's folder is for, and why `/tmford raise` warns before it does. **Seen:** the owner's
+  own walk in Arda, and `compileJava` exit 0 on this build. **Not seen:** no second crossing has been laid, so the
+  shape at a deeper river or a wider one is untried.
+
 - **The Small Medieval Village is ground the world raises, and it stands on the owner's corner south of the road's
   line.** The town he built and had cut - 143 by 19 by 104, 35,105 blocks, read out of his own world by
   `tools/medieval_village.py` - was in the pack and in no plan: a site row was all it was waiting for. It is
