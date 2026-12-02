@@ -146,6 +146,18 @@ public final class Sites extends SavedData {
     public static final String GUNDABAD = "tolkienmobs:key_structures/gundabad";
     /** The hilltop the West's line walks to, a landmark rather than a camp. */
     public static final String WEATHERTOP = "tolkienmobs:key_structures/weathertop";
+    /**
+     * The Small Medieval Village the owner built and had cut: 143 by 19 by 104, 35,105 blocks, read out of the world
+     * he raised it in by {@code tools/medieval_village.py}. It is a town rather than a template of one, so it is not
+     * surveyed into a country and placed on the flattest ground the drawing offers - it stands on the corner he gave
+     * on 2 December 2026, 3,447, 148, -2,825, and the pin in {@link Pins} is that corner.
+     *
+     * <p>Its id carries no {@code key_structures/} folder: the cut is at {@code structure/small_medieval_village.nbt},
+     * which is the pack's own root for templates, so it is named in {@link #SCENERY} instead of arriving through a
+     * pin alone. A pin's key is read as a build only when it names a folder, which keeps a place's name and a
+     * keeper's spot out of the raising.
+     */
+    public static final String MEDIEVAL_VILLAGE = "tolkienmobs:small_medieval_village";
     /** The castle the campaign raises for its last act, which no world generator ever places. */
     public static final String BOSS_CASTLE = "tolkienmobs:key_structures/boss_castle";
     /** The arena beneath the castle, the same campaign hand's other building, also never generated. */
@@ -253,7 +265,11 @@ public final class Sites extends SavedData {
             new Scenery(WOOD_RUIN, Body.STEED),
             new Scenery(TROLL_CAVE, Body.NONE),
             new Scenery(TROLL_CAVE_2, Body.NONE),
-            new Scenery(TROLL_CAVE_3, Body.NONE));
+            new Scenery(TROLL_CAVE_3, Body.NONE),
+            // The Small Medieval Village, which is ground the world raises rather than ground a page builds: the
+            // owner walked it, gave its corner, and expects to find it standing there in a world he starts. It
+            // carries no keeper, animal or stone, so nothing is dressed onto it - the template is the whole town.
+            new Scenery(MEDIEVAL_VILLAGE, Body.NONE));
     /**
      * The country each landmark stands in, where the books put it rather than where the page was taken.
      * <p>

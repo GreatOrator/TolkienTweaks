@@ -20,6 +20,17 @@ the poster's lines, not another fill, and it wants the poster in front of it. **
 only; no world has loaded with the moved countries, and the borders still wander up to 192 blocks each way with the
 world's own warp.
 
+**The Small Medieval Village is pinned on the owner's corner and a world raises it there.** The town is his own,
+cut as 143 by 19 by 104 and 35,105 blocks, and it had no site. It stands at **3,447, 148, -2,823** - his corner of 2
+December 2026, 3,447, 148, -2,825, moved one block south so the north edge is not on the east-west road that runs
+along that line. With a three-wide carriageway on -2,826..-2,824 the town is clear of it and covers x 3,447..3,589
+by z -2,823..-2,719. It is in `Sites.SCENERY` and `Pins.SOURCE` both, because its cut sits at the pack's own
+`structure/small_medieval_village.nbt` and a pin is read as a build only when its key names a folder. **What is
+owed: the look.** Load Arda and walk within the build reach of the corner, and it raises as the camps do - then
+check the north edge against the road, how the town seats on that ground, and whether the corner reads as its wall
+rather than its middle. One line in `Pins.SOURCE` moves it if the road is wider or narrower than three. **Not seen
+in a world:** compiled only; not one block of the town has been laid.
+
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in

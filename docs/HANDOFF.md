@@ -1041,3 +1041,22 @@ last one is the next thing to fix if the owner wants the corridor tighter than t
 lines rather than a guess about which cell is the river's.
 
 **Not seen in a world:** compiled only. No world has loaded with the moved countries.
+
+## 2 December 2026 - the Small Medieval Village has a site
+
+The town the owner built and had cut (`tools/medieval_village.py`, 143 by 19 by 104, 35,105 blocks, at
+`structure/small_medieval_village.nbt`) had been waiting on a location since it was cut. He gave one: the corner
+3,447, 148, -2,825, with the town running south of it, because an east-west road runs along that line and the town
+must not stand over it.
+
+Three things were needed and all three are in `Sites` and `Pins`. A constant, `Sites.MEDIEVAL_VILLAGE`, holding the
+template id. A row in `Sites.SCENERY`, because `Sites.isStructure` reads a pin as a build only when its key names a
+folder (`a/b`), and this cut is at the pack's root - `tolkienmobs:small_medieval_village` - so a pin alone would be
+read as a place to announce and nothing would be built. And the pin itself in `Pins.SOURCE` at **3,447, 148,
+-2,823**: the owner's -2,825 is the road's row, and a three-wide carriageway takes -2,826..-2,824, so the corner is
+laid one block further south and no block of the town stands on the road. The y is a note; a pinned build is seated
+on the ground measured under its footprint. The town therefore covers x 3,447..3,589 by z -2,823..-2,719.
+
+**If the road is wider than three blocks**, that one line in `Pins.SOURCE` is the whole of the change; the town is
+otherwise where he put it. **Not seen in a world:** compiled only. It raises when a player is within the build reach
+of it, the way the camps do, so the look is the owner's walk.

@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Small Medieval Village is ground the world raises, and it stands on the owner's corner south of the road's
+  line.** The town he built and had cut - 143 by 19 by 104, 35,105 blocks, read out of his own world by
+  `tools/medieval_village.py` - was in the pack and in no plan: a site row was all it was waiting for. It is
+  `Sites.MEDIEVAL_VILLAGE` and a row in `Sites.SCENERY` now, so a world raises it the way it raises the camps, and
+  `Pins.SOURCE` holds the corner: **3,447, 148, -2,823**, which puts the town at x 3,447..3,589 by z -2,823..-2,719.
+  The row is one block south of the pin he gave, 3,447, 148, -2,825, because an east-west road runs along that line
+  and a three-wide carriageway takes z -2,826 to -2,824: laid from -2,825 the town would have stood its north wall
+  on the road, and the pin's own row is left to it. The y is a note - the laying measures the ground under the
+  footprint and seats the town on it, as it does for every pinned build. The id carries no `key_structures/` folder
+  because the cut sits at the pack's own `structure/small_medieval_village.nbt`, and a pin is read as a build only
+  when its key names a folder - so the town is named in `SCENERY` as well as pinned, and the two together are what
+  raise it. **Seen:** `compileJava -x createMinecraftArtifacts` exits 0, and `git diff --check` is clean. **Not seen
+  in a world:** no block of the town has been laid. Whether the corner reads as its edge, how the town seats on that
+  ground and whether the road keeps its own row are the owner's look; it raises when he is within the build reach of
+  it, as the camps do, and `/tmtp small_medieval_village` should stand him on the pin.
+
 - **Lórien is off the Misty Mountains' crest and Dorwinion is painted once - a biome audit, with a probe that reads
   the drawing as cells.** `ardaBiome` prints the 48 by 36 grid of cells, each read at its middle, then the drawn
   heights at those same middles, then every cell whose own blocks are not all one country. The heights are the point:

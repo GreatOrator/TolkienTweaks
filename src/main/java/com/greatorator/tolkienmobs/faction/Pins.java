@@ -92,6 +92,14 @@ public final class Pins extends SavedData {
             // build pin is also what has the world raise it: Sites walks every source pin that names a template.
             Map.entry("weathertop", new BlockPos(3241, 146, -2813)),
             Map.entry(Sites.WEATHERTOP, new BlockPos(3181, 146, -2873)),
+            // The Small Medieval Village, on the corner the owner gave on 2 December 2026: 3,447, 148, -2,825,
+            // with the town running east and south - the cut is 143 by 104, so it stands x 3,447..3,589 by
+            // z -2,823..-2,719. The pin's own row is the road's: an east-west road runs through z -2,825 there, and
+            // a three-wide carriageway takes -2,826 to -2,824, so the corner is laid at -2,823 and no block of the
+            // town stands on the road. This one line is what moves it if the carriageway is narrower or wider.
+            // The y is the surface the owner stood on, and the laying measures the ground under the footprint and
+            // seats the town on that, so a course either way is a note rather than an error.
+            Map.entry(Sites.MEDIEVAL_VILLAGE, new BlockPos(3447, 148, -2823)),
             // Bucklebury, the first village east of the crossing, pinned for a build that does not exist yet: the east
             // bank 150 east and 60 south of the Brandywine bridge at 1230, -3490, ground 90, dry from the bridge's own
             // east foot and dry the whole 1,076 blocks to Bree. The town was lifted four blocks on 27 November 2026, so
