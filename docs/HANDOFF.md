@@ -1504,3 +1504,13 @@ crown down to under the build's ground and clears the wood that is not one of th
 west of where it was), the name pin 3,462, 136, -2,756, footprint x 3,391..3,533 by z -2,807..-2,704. The old and new
 ground was wiped and the site's record excised a second time, so the world lays the town at the new corner on the next
 load. **Not seen in a world:** compiled only; neither the clear nor the move has been looked at.
+
+## 2 December 2026 (third look) - the tree clear is the laying's, not the session's
+
+`Dressing.untree` was called from `Sites.town`, and `Sites.town` runs twice in the life of a village: once when it is
+laid, and once a session afterwards through `Sites.dress` -> `sweep`, the pass that keeps a standing build's ground
+dressed. So every approach to the town would have walked the footprint and taken off every leaf and log that is not the
+cut's - including a tree a player planted in a courtyard and a timber frame raised inside the walls, once a session,
+for ever. `sweep` now carries a `laid` flag: `Sites.build` passes true from the branch that has just laid the template,
+`Sites.dress` passes false, and `town` runs `Dressing.untree` only on true. The drape re-runs on both paths unchanged.
+**Not seen in a world:** compiled only.

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A town's ground is cleared of the country's trees once, when the town is laid, and never again.** The clear was
+  sitting inside `Sites.town`, which a standing build also runs once a session through `Sites.dress` - so a tree planted
+  in a courtyard, or a timber frame raised inside the walls, would have been taken off the ground on the next approach,
+  every session, for ever. `Sites.sweep` now says whether it is sweeping a build that has just been laid, `Sites.build`
+  answers yes and `Sites.dress` answers no, and only the laying runs `Dressing.untree`. The drape itself still re-runs on
+  every approach exactly as it did. **Checked:** `compileJava` exit 0, diff-check clean. **Not seen in a world.**
+
 - **A town's ground is cleared of the country's own trees before it is dressed, and the village stands 24 blocks further
   west.** Two things from the owner's look at the raised town. A template laid by the world keeps the trees that were
   already in its streets - trunks through a roof, a grove in a courtyard - because the drape's inside cut deliberately

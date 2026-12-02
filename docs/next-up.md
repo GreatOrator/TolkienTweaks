@@ -44,7 +44,8 @@ distance is measured to the footprint now (nought anywhere on it), so standing o
 still wrong. The country's own trees stood in its streets - the drape's inside cut passes over leaves and logs on
 purpose, so it cannot take them - and the whole build sat 24 blocks east of where the ground wanted it. `Sites.town`
 now runs `Dressing.untree` before the drape: the cut is read once for the cells it draws wood in, and every other
-leaf and log in the footprint comes off. The cut is planted at 3,391, 136, -2,807 (footprint 3,391..3,533 by
+leaf and log in the footprint comes off - once, on the laying, since a standing town's once-a-session re-dress would
+otherwise take off a tree a player planted in a courtyard. The cut is planted at 3,391, 136, -2,807 (footprint 3,391..3,533 by
 -2,807..-2,704), the name pin at 3,462, 136, -2,756, and the old and new ground is wiped with the site's record
 excised again. **Not seen in a world:** compiled only.
 

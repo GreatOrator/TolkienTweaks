@@ -1535,7 +1535,7 @@ public final class Sites extends SavedData {
                 // the ground is cleared out of the doorway rather than off the whole shell.
                 clearMouth(level, corner, seat);
             } else {
-                sweep(level, corner, size, site.structure());
+                sweep(level, corner, size, site.structure(), true);
             }
         }
         // The chest is coded whether the camp was laid by this look or was already standing: a camp from before the
@@ -1576,7 +1576,7 @@ public final class Sites extends SavedData {
         Seat seat = seatFor(level, site.structure(), size);
         // Once a session, a build already standing has its ground swept the way a new one does: a world raised before
         // this pass existed is the world with a hill over its camps, and walking up to one is reason enough to fix it.
-        if (SWEPT.add(site.structure())) sweep(level, corner, size, site.structure());
+        if (SWEPT.add(site.structure())) sweep(level, corner, size, site.structure(), false);
         Body body = site.keeper() ? Body.KEEPER : bodyFor(site.structure());
         if (body == Body.KEEPER) standKeeper(level, corner, size, seat, site.structure());
         if (body == Body.STEED) standSteed(level, corner, size, seat, site.structure());
@@ -1902,7 +1902,7 @@ public final class Sites extends SavedData {
      * A hilltop is the one build here that does not take a camp's answer: its face is its own height, so a ring of
      * twelve met the fall outside it as a wall. It takes {@link #shoulder} instead.
      */
-    public static void sweep(ServerLevel level, BlockPos corner, Vec3i size, String structure) {
+    public static void sweep(ServerLevel level, BlockPos corner, Vec3i size, String structure, boolean laid) {
         if (isCave(structure)) return;
         if (size.getX() <= 0 || size.getZ() <= 0) return;
         if (WEATHERTOP.equals(structure)) {
@@ -1910,7 +1910,7 @@ public final class Sites extends SavedData {
             return;
         }
         if (MEDIEVAL_VILLAGE.equals(structure)) {
-            town(level, corner, size);
+            town(level, corner, size, laid);
             return;
         }
         Drape.Outline outline = Drape.outline(level, structure, size, false);
@@ -1979,8 +1979,14 @@ public final class Sites extends SavedData {
      * It runs whole in the one call, like the hill's shoulder: the ring is some hundred chunks, and a world that has
      * raised the town has to have its ground dressed before the player who walked up to it has gone. That is the same
      * short hitch the shoulder pays, and it is paid once a session per standing build.
+     * <p>
+     * The country's own trees are taken off on the laying and on the laying only. They are the country's because the
+     * ground they stand in was the country when the town was laid, and a session's re-dress is not asked the same
+     * question: the ground it walks is the town's own by then, and a player who plants a tree in a courtyard - or a
+     * builder who raises a timber frame - has put it there, not the world. Clearing it on every approach would take
+     * their work off the ground once a session, for ever.
      */
-    private static void town(ServerLevel level, BlockPos corner, Vec3i size) {
+    private static void town(ServerLevel level, BlockPos corner, Vec3i size, boolean laid) {
         List<CityCommands.Part> parts = List.of(new CityCommands.Part(MEDIEVAL_VILLAGE, 0, 0, 0,
                 size.getX(), size.getZ(), size.getY()));
         CityCommands.Box box = CityCommands.Box.of(parts, corner);
@@ -1988,11 +1994,14 @@ public final class Sites extends SavedData {
         // The country's own trees first, and the drape second: a tree standing in the village is not the village, and
         // the inside cut passes over every leaf and log it meets - it has to, or it saws off the crowns the cut draws.
         // Clearing them before the ground is dressed also lets the dressing read the country rather than a canopy.
-        int trees = Dressing.untree(level, CutCommands.folder(level), pieces, parts, corner, box);
-        Dressing.drape(level, CutCommands.folder(level), pieces, parts, corner, box, true, 0, TOWN_REACH);
-        if (trees > 0) {
-            LOGGER.info("The Forsaken Inn: {} blocks of the country's own trees came off the town", trees);
+        // Only on the laying, though: a standing town's re-dress is not allowed to take off what a player put there.
+        if (laid) {
+            int trees = Dressing.untree(level, CutCommands.folder(level), pieces, parts, corner, box);
+            if (trees > 0) {
+                LOGGER.info("The Forsaken Inn: {} blocks of the country's own trees came off the town", trees);
+            }
         }
+        Dressing.drape(level, CutCommands.folder(level), pieces, parts, corner, box, true, 0, TOWN_REACH);
     }
 
     /**
