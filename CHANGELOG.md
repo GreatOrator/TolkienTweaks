@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A town's ground is cleared of the country's own trees before it is dressed, and the village stands 24 blocks further
+  west.** Two things from the owner's look at the raised town. A template laid by the world keeps the trees that were
+  already in its streets - trunks through a roof, a grove in a courtyard - because the drape's inside cut deliberately
+  passes over leaves and logs: it has to, or it saws off the crowns the cut draws for itself. `Dressing.untree` now tells
+  the two apart. It reads the cut once for every cell it draws a leaf or a log in, then walks each column of the
+  footprint from its crown down to under the build's own ground, and takes off the wood that is not one of those cells.
+  `Sites.town` runs it before the drape, so the dressing reads the country rather than a canopy. The village's own pin
+  moves 24 blocks west again, to 3,391, 136, -2,807 - footprint x 3,391..3,533, z -2,807..-2,704 - and the name pin to
+  3,462, 136, -2,756. Its old and new ground is wiped and the site's record excised, as before, so the world lays it at
+  the new corner. **Checked:** `compileJava` exit 0, diff-check clean. **Not seen in a world:** compiled only.
+
 - **A building's reach is its own footprint, not its middle, so a town raises from the pin it tells you to walk to.**
   The owner stood on the Small Medieval Village's pin - 3,415, 136, -2,807, the corner the world lays it from - loaded,
   walked, and no town came up. The site had been planned and recorded, and the log had nothing to say because nothing

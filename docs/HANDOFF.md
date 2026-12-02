@@ -1492,3 +1492,15 @@ said nothing, since nothing refused.
 edge outside it. Camps are sixteen across and their answer barely moves; a town and a hilltop are answered where a
 player actually arrives. **Not seen in a world:** compiled only; the town had not been raised when this was written,
 and the two things still owed are the raise itself and the town drape running over it.
+
+## 2 December 2026 (second look) - the village's own trees, and 24 blocks west
+
+Two answers to the owner's look at the raised town. **Trees:** the country's trees standing in the village's streets were
+never taken off, and the drape cannot take them - its inside cut passes over every leaf and log on purpose, because a
+column can be country all the way up under a crown the cut itself draws, and clearing from the top saws that crown off.
+`Dressing.untree` reads the cut once for the cells it draws wood in, then walks each column of the footprint from its
+crown down to under the build's ground and clears the wood that is not one of those cells. `Sites.town` runs it before
+`Dressing.drape`, so the dressing reads the country rather than a canopy. **Move:** the pin is 3,391, 136, -2,807 (24
+west of where it was), the name pin 3,462, 136, -2,756, footprint x 3,391..3,533 by z -2,807..-2,704. The old and new
+ground was wiped and the site's record excised a second time, so the world lays the town at the new corner on the next
+load. **Not seen in a world:** compiled only; neither the clear nor the move has been looked at.

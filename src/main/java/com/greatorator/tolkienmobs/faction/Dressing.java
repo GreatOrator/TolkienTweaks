@@ -27,8 +27,10 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
 
@@ -306,6 +308,28 @@ public final class Dressing {
     }
 
     /**
+     * Takes the country's own trees out of a build's footprint, and leaves the build's own.
+     * <p>
+     * A template laid by the world does not stand in a vacuum: the country's trees are already there, and a village
+     * laid over them keeps the trunks and crowns that stood in its streets - through a roof, out of a courtyard, one
+     * grove in the middle of the town the owner asked to be cleared. The drape cannot answer for this on its own: the
+     * inside cut takes the country off, and passes over every leaf and log it meets, because a column can be country
+     * all the way up under a crown the village itself drew, and clearing from the top would saw that crown off.
+     * <p>
+     * So the two are told apart first. The cut is read for every tree cell it draws, and then every column of the
+     * footprint is walked from its top down to under the build's own ground: wood that is not one of the cut's cells
+     * is the country's, and comes off. The build's own wood is left exactly where the template put it.
+     *
+     * @return how many blocks of the country's wood came off
+     */
+    static int untree(ServerLevel level, Path folder, Pieces pieces, List<CityCommands.Part> parts,
+                      BlockPos origin, CityCommands.Box box) {
+        Job job = new Job("", folder, pieces, parts, origin, box, false, false, true, 0, 0);
+        while (job.piece < parts.size()) job.takePieces();
+        return job.untree(level);
+    }
+
+    /**
      * The same pass as a job the caller steps itself, a tick at a time.
      * <p>
      * A world that raises its own village on the first start cannot hold the whole drape in one call: the ring is
@@ -483,6 +507,15 @@ public final class Dressing {
          * inside cut is asked about.
          */
         private final int[] whole;
+        /**
+         * The cells of the cut's own trees, as world positions: the wood a pass over the footprint must not take off.
+         * <p>
+         * A build's own wood is the build - a village's party tree is in its file as its walls are - and the country's
+         * wood standing inside its footprint is not. The two are told apart by reading them rather than by guessing at
+         * their shape: these are the cells the cut itself draws a leaf or a log in, read once with the outline, and
+         * every other piece of wood inside the walls is the country's and comes off.
+         */
+        private final Set<Long> drawnWood = new HashSet<>();
         private final int[] watered;
         /** How high the cut's own grass stands in every column - the one block a repair puts back. */
         private final int[] crownY;
@@ -574,6 +607,45 @@ public final class Dressing {
             }
         }
 
+        /**
+         * Walks the footprint and takes off every leaf and log the cut did not draw.
+         * <p>
+         * Down to six blocks under the corner the build was planted on: the country's trees stand on the ground the
+         * build was seated into, which is at or over that corner, so a trunk's base is above it - the six are the
+         * room for a build seated a little over its own pin, not a depth to dig for wood.
+         */
+        private int untree(ServerLevel level) {
+            int off = 0;
+            BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+            int floor = Math.max(level.getMinY(), box.lowY() - 6);
+            for (int gz = 0; gz < deep; gz++) {
+                for (int gx = 0; gx < wide; gx++) {
+                    int x = box.lowX() + gx;
+                    int z = box.lowZ() + gz;
+                    cursor.set(x, box.lowY(), z);
+                    // Never asked for a chunk: a footprint round a standing build is only cleared where the level
+                    // already holds the ground, and a town being laid has had every chunk of it loaded first.
+                    if (!level.isLoaded(cursor)) continue;
+                    int top = Math.max(level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z),
+                            level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z)) - 1;
+                    for (int y = top; y > floor; y--) {
+                        cursor.set(x, y, z);
+                        if (!wood(level.getBlockState(cursor))) continue;
+                        if (drawnWood.contains(BlockPos.asLong(x, y, z))) continue;
+                        level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                        off++;
+                    }
+                }
+            }
+            return off;
+        }
+
+        /** Whether a block is wood rather than ground: leaves, a trunk, a fungus stem, this mod's own. */
+        private static boolean wood(BlockState state) {
+            if (state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS)) return true;
+            return tree(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
+        }
+
         /** One step of the job; false when there is nothing left to do. */
         boolean step(ServerLevel level) {
             if (!dressed) {
@@ -644,6 +716,7 @@ public final class Dressing {
                     if (gx < 0 || gx >= wide || gz < 0 || gz >= deep) continue;
                     int at = gx + gz * wide;
                     int y = origin.getY() + part.dy() + pos.getIntOr(1, 0);
+                    if (drawn) drawnWood.add(BlockPos.asLong(box.lowX() + gx, y, box.lowZ() + gz));
                     // Read before the trees are skipped: a drawn tree is the build's own height inside its walls, and
                     // the inside cut has to know it stands there or it takes the canopy for the country over the village.
                     if (y > whole[at]) whole[at] = y;

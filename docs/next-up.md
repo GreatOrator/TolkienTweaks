@@ -38,8 +38,15 @@ he named come out of the ground at the new corner and not out of the file. If th
 answer is to pin its height (`Sites.ON_THE_PIN`) rather than move it again. **And the reach was the other half:**
 the site is planned and recorded, but a town this size was never raised from its own pin, because `Sites.away`
 measured to the middle of the footprint - 88 blocks from the corner the pin names - and `BUILD_REACH` is 64. The
-distance is measured to the footprint now (nought anywhere on it), so standing on the pin raises the town; the
-record already in `sites.dat` needs no wiping. **Not seen in a world:** compiled only.
+distance is measured to the footprint now (nought anywhere on it), so standing on the pin raises the town.
+
+**The second look: the trees, and 24 blocks west.** The town raises and its ground is dressed, and two things were
+still wrong. The country's own trees stood in its streets - the drape's inside cut passes over leaves and logs on
+purpose, so it cannot take them - and the whole build sat 24 blocks east of where the ground wanted it. `Sites.town`
+now runs `Dressing.untree` before the drape: the cut is read once for the cells it draws wood in, and every other
+leaf and log in the footprint comes off. The cut is planted at 3,391, 136, -2,807 (footprint 3,391..3,533 by
+-2,807..-2,704), the name pin at 3,462, 136, -2,756, and the old and new ground is wiped with the site's record
+excised again. **Not seen in a world:** compiled only.
 
 **The ford is signed off and locked: one shape, every crossing.** His word of 2 December 2026 on the crossing at
 1,321, -1,762 is that the ford reads as a ford, so the shoal `FordShape` makes is what every entry in `Ford.SITES`

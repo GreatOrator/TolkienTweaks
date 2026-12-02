@@ -1984,8 +1984,15 @@ public final class Sites extends SavedData {
         List<CityCommands.Part> parts = List.of(new CityCommands.Part(MEDIEVAL_VILLAGE, 0, 0, 0,
                 size.getX(), size.getZ(), size.getY()));
         CityCommands.Box box = CityCommands.Box.of(parts, corner);
-        Dressing.drape(level, CutCommands.folder(level), Dressing.Pieces.ofStructure(level, MEDIEVAL_VILLAGE),
-                parts, corner, box, true, 0, TOWN_REACH);
+        Dressing.Pieces pieces = Dressing.Pieces.ofStructure(level, MEDIEVAL_VILLAGE);
+        // The country's own trees first, and the drape second: a tree standing in the village is not the village, and
+        // the inside cut passes over every leaf and log it meets - it has to, or it saws off the crowns the cut draws.
+        // Clearing them before the ground is dressed also lets the dressing read the country rather than a canopy.
+        int trees = Dressing.untree(level, CutCommands.folder(level), pieces, parts, corner, box);
+        Dressing.drape(level, CutCommands.folder(level), pieces, parts, corner, box, true, 0, TOWN_REACH);
+        if (trees > 0) {
+            LOGGER.info("The Forsaken Inn: {} blocks of the country's own trees came off the town", trees);
+        }
     }
 
     /**
