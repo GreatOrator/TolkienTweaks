@@ -1514,3 +1514,7 @@ cut's - including a tree a player planted in a courtyard and a timber frame rais
 for ever. `sweep` now carries a `laid` flag: `Sites.build` passes true from the branch that has just laid the template,
 `Sites.dress` passes false, and `town` runs `Dressing.untree` only on true. The drape re-runs on both paths unchanged.
 **Not seen in a world:** compiled only.
+
+## 2 December 2026 (fourth look) - the Inn is signed off
+
+The owner's word after the laying is that the town worked: it raised at 3,391, 136, -2,807, its ground was dressed, and the country's trees came off it. The world's own records say the same, so this is not only his look - `sites.dat` holds `tolkienmobs:small_medieval_village` `built 1` at centre 3,462, 152, -2,755, the middle of the footprint seated on the ground rather than the pin's y, and `run/logs/latest.log` carries `The Forsaken Inn: 27913 blocks of the country's own trees came off the town` at 05:28:32 on 2 December. The clear stays on the laying (`Sites.sweep`'s `laid` flag) and the drape still re-runs on every approach. **Signed off; nothing owed.**

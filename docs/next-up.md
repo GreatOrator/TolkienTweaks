@@ -47,7 +47,7 @@ now runs `Dressing.untree` before the drape: the cut is read once for the cells 
 leaf and log in the footprint comes off - once, on the laying, since a standing town's once-a-session re-dress would
 otherwise take off a tree a player planted in a courtyard. The cut is planted at 3,391, 136, -2,807 (footprint 3,391..3,533 by
 -2,807..-2,704), the name pin at 3,462, 136, -2,756, and the old and new ground is wiped with the site's record
-excised again. **Not seen in a world:** compiled only.
+excised again. **Seen in a world, and signed off:** his word of 2 December 2026, after the laying, is that it worked, and the world's own records agree - `sites.dat` holds the village `built 1` at centre 3,462, 152, -2,755 (the middle of the footprint seated on the ground, not the pin's 136) and `run/logs/latest.log` carries `The Forsaken Inn: 27913 blocks of the country's own trees came off the town` at 05:28:32. So the clear ran on the laying, the drape dressed the ground after it, and the town is a town. Nothing about the trees or the seating is owed any more, and the clear stays where it belongs: a standing town's once-a-session re-dress does not run it.
 
 **The ford is signed off and locked: one shape, every crossing.** His word of 2 December 2026 on the crossing at
 1,321, -1,762 is that the ford reads as a ford, so the shoal `FordShape` makes is what every entry in `Ford.SITES`
