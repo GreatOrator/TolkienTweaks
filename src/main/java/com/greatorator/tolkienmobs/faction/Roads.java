@@ -163,9 +163,9 @@ public final class Roads {
                     at(2376, -2930), null, false),
 
             /* Great East Road */
-            new Named("tolkienmobs:roads/planned_2378_-2931_3241_-2754", Kind.WILD, false, at(2378, -2931),
-                    at(3241, -2807), null, false),
-            new Named("tolkienmobs:roads/planned_3241_-2754_4955_-2803", Kind.WILD, false, at(3241, -2807),
+            new Named("tolkienmobs:roads/planned_2378_-2931_3409_-2740", Kind.WILD, false, at(2378, -2931),
+                    at(3409, -2740), null, false),
+            new Named("tolkienmobs:roads/planned_3535_-2740_4955_-2803", Kind.WILD, false, at(3535, -2740),
                     at(4957, -2829), null, false),
             new Named("tolkienmobs:roads/planned_4957_-2829_5034_-2829", Kind.WILD, false, at(4957, -2829),
                     at(5034, -2829), "lastbridge", true)
