@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Anduin's vale is off the Misty Mountains' crest, the range's low western foot is back with its own
+  countries, and Lórien is the shelf between them.** The audit's last loose end was column 24 on rows 7 to 14: eight
+  cells the gap-closing pass gave to `GLADDEN`, and the highest ground in the whole corridor - 284, 213, 274, 268,
+  289, 256, 276 and 245 blocks read at their middles, against 161 to 258 at column 25 and 143 to 265 at 26 where the
+  river runs. Those eight cells are the range's now, and the vale keeps the two columns east of them. The same pass
+  was wrong the other way: column 19 on rows 7 to 11 read 114 to 140 - the lowest band of the corridor - with the
+  rock standing at columns 20 to 24, so the mountain was painted one cell west of itself as well; the Ettenmoors take
+  rows 7 to 9 and Rhudaur 10 and 11 - row 12 was already the Trollshaws', and the range keeps five cells on its crest instead of six
+  across the slope. **Lórien moved with it:** painted across columns 23 and 24 it had the crest at 23 (263 to 282)
+  under the wood, so it is one column now - 24 on rows 15 to 18, the shelf drawn at 178 to 214, with the crest at 23
+  and the river's valley at 25 and 26. Its two northern cells are gone: rows 13 and 14 have no shelf to stand on,
+  every cell there reading 113 to 276 across the range's crest. **Seen:** `compileJava -x createMinecraftArtifacts`
+  exits 0, diff-check clean, and `ardaBiome` on the same window before and after - the mountain spans 19..23 and is
+  20..24 now, the vale 24..26 and 25..26, Lórien 10 cells at 23..24 by 13..18 and 4 cells at 24 by 15..18. **Not seen
+  in a world:** compiled only; no world has loaded with the change, and only newly generated chunks carry it.
+
 - **The ford's shape is signed off: it is what every crossing gets.** The owner's look at 1,321, -1,762 on 2 December
   2026 says the ford reads as a ford, so the shoal `FordShape` makes - the walk one course under the water, the
   terraces stepping down to the river's own bed, the lips broken into stairs and slabs, the deposit layered by depth

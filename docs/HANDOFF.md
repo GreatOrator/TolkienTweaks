@@ -1079,3 +1079,28 @@ player. **Reading it offline** is `./gradlew -I tools/sampleprobe.gradle ardaFor
 
 **Not seen:** no second crossing has been laid. The shape at a river deeper than eleven or wider than the walk is
 the drawing's arithmetic until somebody wades one.
+
+## 2 December 2026 - the crest and the vale, on the right cells
+
+The biome audit left one thing named and not fixed: `GLADDEN` on column 24, rows 7 to 14, which the gap-closing pass
+at the end of `ArdaMap.draw()` had filled in. Those eight cells are the highest ground in the whole Misty Mountains
+corridor, so the Anduin's vale was painted on the range's own summit.
+
+The numbers, read at each cell's middle: column 24 is 284, 213, 274, 268, 289, 256, 276 and 245 across rows 7 to 14,
+while column 25 is 161 to 258 and column 26 is 143 to 265 - the river's own valley. Column 19, painted as mountain,
+is 114 to 140 across rows 7 to 11, the lowest band of the corridor, with the rock standing at 20 to 24. So the
+mountain was a cell west of itself on that side and the vale a cell west of itself on the other, and the two errors
+met at the crest.
+
+The fix is symmetric. Column 24 on rows 7 to 14 is `HITHAEGLIR` now, one fill in place of eight; column 19 on rows 7
+to 11 goes back to the countries that own it - `ETTENMOORS` 7..9 and `RHUDAUR` 10..11, since row 12 was already the
+Trollshaws' - which leaves the range five cells wide, as it was, but on its crest instead of across the slope. The vale is columns 25 and 26.
+
+One consequence follows through Lórien, which had been moved to the range's east flank a commit earlier. With column
+24 now mountain, the wood at column 23 sat on the crest (263 to 282), so the earlier mistake had only moved a cell
+east. Lórien is **one column, 24 on rows 15 to 18** - the shelf drawn at 178 to 214, between the crest at 23 and the
+river's valley at 25 and 26 - and its rows 13 and 14 are gone: every cell there reads 113 to 276, so there is no
+shelf to put a wood on. That is the tightest the drawing can be read without inventing ground.
+
+**Not seen in a world:** compiled only. The change reaches chunks generated after this build; a world that already
+holds the old cells keeps them.

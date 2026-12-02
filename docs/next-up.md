@@ -42,6 +42,18 @@ world that has not had that ford lays and records in `fords.txt`; a spot not yet
 ford - a second raise reads the shoal's crown as the bed and adds a course to the fan, and the command now says so
 first. **Not seen:** no second crossing has been laid, so a deep or wide river is still the drawing's arithmetic.
 
+**The vale is off the Misty Mountains' crest now, and the range stands on its own rock on both sides.** The audit's
+last finding was `GLADDEN` on column 24 rows 7-14 - the highest ground in the corridor at 213 to 289 blocks against
+143 to 258 where the river runs - and it is the range's: the mountain is columns 20..24 at those rows, the vale 25..26.
+The mirror of it was at the west, where the mountain was painted over column 19 on rows 7-11 at 114 to 140 blocks,
+the lowest band of the corridor, so the Ettenmoors and Rhudaur took those rows back and the range kept five cells on
+its crest rather than six across the slope. Lórien is one column now, 24 on rows 15-18, the shelf
+drawn at 178-214 between the crest at 23 and the river at 25-26; its rows 13-14 are gone because there is no shelf
+there to stand on. **Read it yourself:** `./gradlew -I tools/sampleprobe.gradle ardaBiome -PprobeArgs="5 20 18 27"`
+prints the cells and the drawn heights at the same middles, so a country on the wrong ground shows as a number
+against its neighbour's. **Not seen in a world:** compiled only - the change reaches chunks generated after it, and
+no world has loaded since.
+
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in

@@ -3324,14 +3324,12 @@ public final class ArdaMap {
         // And the same hole at the hills' southern end, where they meet the mountains.
         fill(map, Country.FIRIEN, 20, 19, 20, 19);
         fill(map, Country.TROLLSHAWS, 17, 12, 19, 16);
-        // Lorien's north is east of the range, not in it. Painted at column 21 it stood in the middle of the
-        // Misty Mountains - the drawing's own heights there are 136 to 177, the range's crest either side of them -
-        // which is a golden wood growing out of a mountain's back. The two cells are the same two rows on the
-        // rows on the range's eastern flank, one cell deep at its north because the Anduin's vale is the cell east
-        // of it and the gap pass gives that one to the vale. So Lorien is one strip between the range and the
-        // river and the crest keeps its rock.
-        fill(map, Country.LORINAND, 23, 13, 23, 14);
-        fill(map, Country.LORINAND, 23, 15, 24, 18);
+        // Lorien is the shelf between the range and the Anduin, and the shelf is one cell wide. The drawn ground on
+        // column 24 across these rows is 178 to 214; column 23 beside it is the crest at 263 to 282, and the river's
+        // own valley is columns 25 and 26 at 141 to 161. Painted at column 21 the wood stood inside the range, and
+        // painted across 23 and 24 it stood on the crest - the same mistake a cell to the west. One column, on the
+        // ground that is actually a shelf, is the tightest the drawing can be read.
+        fill(map, Country.LORINAND, 24, 15, 24, 18);
         fill(map, Country.GLADDEN, 25, 6, 26, 20);
         fill(map, Country.FANGORN, 24, 19, 26, 21);
 
@@ -3416,19 +3414,24 @@ public final class ArdaMap {
         fill(map, Country.HITHAEGLIR, 23, 5, 23, 5);
         fill(map, Country.HITHAEGLIR, 23, 6, 23, 6);
         fill(map, Country.HITHAEGLIR, 23, 7, 23, 7);
-        fill(map, Country.GLADDEN, 24, 7, 24, 7);
         fill(map, Country.HITHAEGLIR, 23, 8, 23, 8);
-        fill(map, Country.GLADDEN, 24, 8, 24, 8);
         fill(map, Country.HITHAEGLIR, 23, 9, 23, 9);
-        fill(map, Country.GLADDEN, 24, 9, 24, 9);
         fill(map, Country.HITHAEGLIR, 23, 10, 23, 10);
-        fill(map, Country.GLADDEN, 24, 10, 24, 10);
         fill(map, Country.HITHAEGLIR, 23, 11, 23, 11);
-        fill(map, Country.GLADDEN, 24, 11, 24, 11);
         fill(map, Country.HITHAEGLIR, 23, 12, 23, 12);
-        fill(map, Country.GLADDEN, 24, 12, 24, 12);
-        fill(map, Country.GLADDEN, 24, 13, 24, 13);
-        fill(map, Country.GLADDEN, 24, 14, 24, 14);
+        // Column 24 on rows 7 to 14 was a gap this pass closed with the Anduin's vale, and it is the highest ground
+        // in the whole corridor: the cells read 284, 213, 274, 268, 289, 256, 276 and 245 blocks at their middles,
+        // against 161 to 258 at column 25 and 143 to 265 at 26 where the river runs. A vale four hundred blocks
+        // under the rock beside it is a wood on a summit, so the eight cells are the range's and the vale keeps the
+        // two columns east of them.
+        fill(map, Country.HITHAEGLIR, 24, 7, 24, 14);
+        // And the range's western foot, given back to the countries that own that ground. Column 19 reads 114 to 140
+        // across rows 7 to 11 - the lowest band of the corridor - while the rock stands at columns 20 to 24, so the
+        // mountain was painted one cell west of itself on this side too. The Ettenmoors take rows 7 to 9 and Rhudaur
+        // 10 and 11; row 12 is already the Trollshaws', which is why it is not in the list. The range keeps five
+        // cells on its crest rather than six across the slope.
+        fill(map, Country.ETTENMOORS, 19, 7, 19, 9);
+        fill(map, Country.RHUDAUR, 19, 10, 19, 11);
         fill(map, Country.LINDON, 2, 19, 2, 19);
         fill(map, Country.ERIADOR, 17, 19, 17, 19);
         fill(map, Country.WILD_WOOD, 27, 19, 27, 19);
