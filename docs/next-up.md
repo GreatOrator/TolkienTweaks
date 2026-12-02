@@ -24,7 +24,9 @@ lane, a yard or a field, only on the country's own soil, spaced four blocks apar
 same chunk grows the same trees every session. It runs after the earthworks and the folk, so nothing that moves
 ground reads the new wood as country. A raise runs it; `/micheldelving drape` runs it too, because that pass begins
 at the ring - which is how the town already standing in `World Gen - Part Deux` gets its trees without a piece
-being laid again. The closing log line now ends `N trees planted in its empty chunks`. **What is owed: the look** -
+being laid again. The closing log line now ends `N trees planted in its empty chunks`. The leaves are written persistent (`LeavesBlock.PERSISTENT`) rather than given a distance, because the pass writes
+with flag 2 and no neighbour update, so a default leaf would keep `distance` seven and moult on random ticks; the
+trade is that felling one of these oaks leaves its crown. **What is owed: the look** -
 `/micheldelving drape` in the standing town, then walk the outskirts and see whether four to six a chunk reads as
 woodland or as a scatter; the numbers are `TREES_LOW` 4, `TREES_HIGH` 6 and `TREE_APART` 4 in `MichelDelving`.
 **Not seen in a world:** compiled only.

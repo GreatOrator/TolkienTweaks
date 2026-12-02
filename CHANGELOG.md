@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The oaks the town is given keep their crowns: their leaves are written persistent.** The planting wrote its
+  leaves with the leaf's default state and `setBlock(..., 2)`, which changes the block and runs no neighbour
+  update. A default leaf carries `distance` seven and `persistent` false, and the distance is the number vanilla
+  writes when it grows a tree - so nothing filled it in here, and the first random tick to find a leaf more than
+  four blocks from a log would take the crown away, trunk or no trunk. Every planted leaf is now written with
+  `persistent` true. Writing each leaf's own distance was the other way out and it is the one not taken: with no
+  neighbour update nothing computes that number for us, so it would be a distance per leaf that has to be right in
+  every crown, and the property that does not lean on the bookkeeping this pass never does is the one that keeps a
+  planted tree standing. The cost is the other half of the same coin - a player who fells one of these oaks leaves
+  its crown where a vanilla oak's would go - and a crown to take down by hand is a smaller thing than trees going
+  bald in the gardens the town is meant to have. **Checked:** `compileJava` exit 0, diff-check clean. **Not seen in
+  a world.**
+
 - **A camp's ground is cleared by a dome, not a shaft to the sky.** The inside cut took every column of a camp's
   footprint from its crown down to the build's floor, which is the whole of the country over the camp: a tent in a
   wood stood in a hole cut to the sky with the wood in a ring round it. `Drape`'s inside cut now clears a dome - the

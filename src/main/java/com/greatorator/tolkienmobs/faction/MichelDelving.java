@@ -22,6 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -1437,6 +1438,19 @@ public final class MichelDelving {
      * not stood again, and the leaves of a tree planted twice fall in the same shape as the first. The height comes
      * from the column's own seed, so a chunk's trees are not a row of one size and the same chunk reads the same wood
      * whichever session plants it.
+     * <p>
+     * <strong>The leaves are written persistent, and that is the whole of why the crown stays.</strong> A leaf's default
+     * state carries {@code persistent} false and {@code distance} seven, and the distance is what vanilla writes when it
+     * grows a tree: a leaf placed beside a trunk keeps its seven and is taken away by the first random tick that finds
+     * it - trunk or no trunk - because the tick reads a number the placement never wrote. This pass writes blocks with
+     * {@code setBlock(..., 2)}, which asks the level to change the block and do nothing else, so no neighbour update
+     * ever runs and nothing will fill that number in. The two ways out are to write each leaf's own distance to the
+     * trunk or to write the one property that does not depend on a bookkeeping this pass never did; the second is
+     * chosen, because it is a single state on every leaf rather than a distance per leaf that has to be right or the
+     * crown moults anyway, and because a tree the town planted is the town's decoration: it is not meant to fall apart
+     * on its own axis of random ticks. The cost is the other half of the same coin - a player who fells one of these
+     * oaks leaves its crown standing, where a vanilla oak's would go - and that is a crown to take down by hand rather
+     * than trees vanishing from the gardens the town is meant to have.
      *
      * @return one tree, or nought where something already stands on the column
      */
@@ -1447,6 +1461,7 @@ public final class MichelDelving {
         for (int course = 0; course < height; course++) {
             level.setBlock(at.set(x, y + course, z), Blocks.OAK_LOG.defaultBlockState(), 2);
         }
+        BlockState leaf = Blocks.OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
         int crown = y + height - 1;
         for (int down = 2; down >= 0; down--) {
             int radius = down == 0 ? 1 : 2;
@@ -1456,14 +1471,14 @@ public final class MichelDelving {
                     if (radius == 2 && Math.abs(dx) == 2 && Math.abs(dz) == 2) continue;
                     at.set(x + dx, course, z + dz);
                     if (level.getBlockState(at).canBeReplaced()) {
-                        level.setBlock(at, Blocks.OAK_LEAVES.defaultBlockState(), 2);
+                        level.setBlock(at, leaf, 2);
                     }
                 }
             }
         }
         at.set(x, crown + 1, z);
         if (level.getBlockState(at).canBeReplaced()) {
-            level.setBlock(at, Blocks.OAK_LEAVES.defaultBlockState(), 2);
+            level.setBlock(at, leaf, 2);
         }
         return 1;
     }

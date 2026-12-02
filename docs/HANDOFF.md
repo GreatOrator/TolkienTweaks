@@ -1537,3 +1537,12 @@ column a neighbouring piece fills - and runs after the earthworks and the folk s
 new wood. `/micheldelving drape` begins at stage 4, so the town already standing gets the planting without a piece
 being laid again; the log's closing line carries the count. **Not seen in a world:** compiled only - neither the
 dome nor the planting has been looked at.
+
+**The leaves, and why they are persistent.** The planting wrote its leaves with the default leaf state and
+`setBlock(..., 2)`. That flag changes the block and asks for nothing else - no neighbour update - so the leaf's
+`distance` stayed at its default seven and the first random tick that found a leaf more than four blocks from a log
+would have taken it, trunk or no trunk: the trees the town was given would have gone bald on their own. Every
+planted leaf now carries `persistent` true, which is the one state that keeps a crown without depending on
+bookkeeping this pass never does; writing a distance per leaf was the alternative and it is worse here, because it
+has to be right on every leaf and it is a number nothing else in the pass computes. The cost, recorded rather than
+hidden: felling one of these oaks leaves the crown standing where a vanilla oak's would drop.
