@@ -89,6 +89,9 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * <li>the country's own trees off the site: every wood and leaf block of a column the plan does not fill is taken -
  * the oaks and cedars that stood in the lanes and courtyards and now grow through the roofs - while everything a
  * piece plants is the town's and stays;</li>
+ * <li>the wood put back where the town has nothing: a chunk of the site with no cell of the plan in it is given
+ * four to six oaks on the country's own ground, spaced so a grove is a grove and not one crown, and a chunk the town
+ * stands in is left alone - so the town reads as a town in a wood rather than a lawn the wood was taken off;</li>
  * <li>the ring outside the site eased back to the ground at the site's own edge, cut down where it stands over it and
  * built up where it stands under it, water and trees left alone;</li>
  * <li>the mill's basin, whose water is its own lowest course and whose ground is four courses over it, and the mayor's
@@ -901,9 +904,9 @@ public final class MichelDelving {
             LOGGER.info("Michel Delving: the town stands at {} - {} pieces laid, {} columns cleared, {} blocks of"
                             + " the country's trees taken out, {} blocks of ground moved in the ring, {} in the mill's"
                             + " basin and {} on the falls the pieces are given, {} of its folk standing and {} of an"
-                            + " older plan's taken up, in {} ticks ({} s)",
+                            + " older plan's taken up, {} trees planted in its empty chunks, in {} ticks ({} s)",
                     work.pin.toShortString(), work.plan.pieces().size(), work.cleared, work.trees,
-                    work.draped, work.basin, work.hill, work.folk, work.forgotten, work.ticks,
+                    work.draped, work.basin, work.hill, work.folk, work.forgotten, work.plantings, work.ticks,
                     String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D));
         } catch (IOException unreadable) {
             // The place is left where it stands, so the next raise picks the town up at this stage rather than at its
@@ -1050,9 +1053,13 @@ public final class MichelDelving {
         private int draped;
         private int basin;
         private int hill;
+        /** How many trees the planting has stood in the town's empty chunks, and how many chunks it has read. */
+        private int plantings;
+        private int plantedChunk;
         private int ticks;
         /**
-         * 0 ground, 1 laying, 2 clearing, 3 the trees, 4 draping, 5 the earthworks, 6 the folk; a drape starts at 4.
+         * 0 ground, 1 laying, 2 clearing, 3 the trees off, 4 draping, 5 the earthworks, 6 the folk, 7 the planting;
+         * a drape starts at 4.
          */
         private int stage;
         /** Whether this pass was read back out of the world's own file rather than begun here. */
@@ -1135,6 +1142,7 @@ public final class MichelDelving {
             if (this.stage == 4) return drapeBand(level);
             if (this.stage == 5) return earthworks(level);
             if (this.stage == 6) return muster(level);
+            if (this.stage == 7) return plantBand(level);
             return true;
         }
 
@@ -1307,14 +1315,176 @@ public final class MichelDelving {
             if (this.mustered == 0) this.forgotten = sweep(level, this.plan, this.pin);
             if (this.mustered >= this.plan.pieces().size()) {
                 this.stage = 7;
-                return true;
+                return false;
             }
             this.folk += stand(level, this.plan, this.pin, this.mustered);
             this.mustered++;
             if (this.mustered < this.plan.pieces().size()) return false;
             this.stage = 7;
-            return true;
+            return false;
         }
+
+        /**
+         * Plants the trees the town's own empty chunks are given, a few chunks a tick.
+         * <p>
+         * The pass takes the country's trees off its ground in stage three, and the town it leaves is a lawn: the wood
+         * that stood on the site is gone, and the gardens, the lanes and the outskirts are hedges and grass. What the
+         * owner asked for is the wood put back where the town has nothing - so a chunk of the site with no cell of the
+         * plan in it is given four to six trees, and a chunk the town stands in is left as it is. The trees are oaks on
+         * the ground the country stands at, spaced so two do not grow into one crown, and skipped where the ground is
+         * water, a drawn tree, or a column a piece in a neighbouring chunk reaches into.
+         * <p>
+         * The planting is the last stage because everything before it moves ground: a tree planted before the drape is
+         * a tree the ring's line is read around, and one planted before the earthworks can stand where the mayor's hill
+         * is built. It is a chunk index rather than a column, so a pass cut off here reads the planting again from its
+         * first chunk - and a tree already standing on the column is not planted a second time.
+         */
+        private boolean plantBand(ServerLevel level) throws IOException {
+            if (this.shape == null) this.shape = shape(level, this.plan, this.lowDy);
+            int wide = this.plan.wide();
+            int deep = this.plan.deep();
+            int chunksWide = (wide + 15) >> 4;
+            int chunksDeep = (deep + 15) >> 4;
+            int total = chunksWide * chunksDeep;
+            int upto = Math.min(total, this.plantedChunk + CHUNKS_PER_UNIT);
+            for (int index = this.plantedChunk; index < upto; index++) {
+                int chunkX = index % chunksWide;
+                int chunkZ = index / chunksWide;
+                if (built(chunkX, chunkZ, wide, deep)) continue;
+                this.plantings += plant(level, this.lowX + chunkX * 16, this.lowZ + chunkZ * 16,
+                        chunkX, chunkZ);
+            }
+            this.plantedChunk = upto;
+            return upto >= total;
+        }
+
+        /** Whether any column of one chunk of the site holds a cell of the plan. */
+        private boolean built(int chunkX, int chunkZ, int wide, int deep) {
+            if (this.shape == null) return true;
+            int highX = Math.min(wide - 1, chunkX * 16 + 15);
+            int highZ = Math.min(deep - 1, chunkZ * 16 + 15);
+            for (int z = chunkZ * 16; z <= highZ; z++) {
+                for (int x = chunkX * 16; x <= highX; x++) {
+                    int column = z * wide + x;
+                    for (int course = 0; course < this.shape.tall(); course++) {
+                        if (this.shape.solid(column, course)) return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        /** Four to six trees in one empty chunk of the site, on the country's own ground. */
+        private int plant(ServerLevel level, int west, int north, int chunkX, int chunkZ) {
+            int count = TREES_LOW + Math.floorMod(hash(chunkX, chunkZ), TREES_HIGH - TREES_LOW + 1);
+            int wide = this.plan.wide();
+            int deep = this.plan.deep();
+            int[] takenX = new int[count];
+            int[] takenZ = new int[count];
+            int stood = 0;
+            for (int attempt = 0; attempt < count * 4 && stood < count; attempt++) {
+                int seed = hash(chunkX * 64 + attempt, chunkZ * 64 - attempt);
+                int x = west + Math.floorMod(seed, 16);
+                int z = north + Math.floorMod(seed >> 8, 16);
+                int xi = x - this.lowX;
+                int zi = z - this.lowZ;
+                if (xi < 0 || zi < 0 || xi >= wide || zi >= deep) continue;
+                if (this.shape != null) {
+                    int column = zi * wide + xi;
+                    boolean filled = false;
+                    for (int course = 0; course < this.shape.tall(); course++) {
+                        if (this.shape.solid(column, course)) {
+                            filled = true;
+                            break;
+                        }
+                    }
+                    if (filled) continue;
+                }
+                boolean close = false;
+                for (int other = 0; other < stood; other++) {
+                    if (Math.abs(takenX[other] - x) < TREE_APART && Math.abs(takenZ[other] - z) < TREE_APART) {
+                        close = true;
+                        break;
+                    }
+                }
+                if (close) continue;
+                level.getChunk(x >> 4, z >> 4);
+                int ground = footing(level, x, z);
+                if (ground == NONE) continue;
+                BlockState skin = level.getBlockState(new BlockPos(x, ground, z));
+                if (!natural(skin)) continue;
+                if (grow(level, x, ground + 1, z, seed) == 0) continue;
+                takenX[stood] = x;
+                takenZ[stood] = z;
+                stood++;
+            }
+            return stood;
+        }
+    }
+
+    /** How many chunks of the site the planting reads in one unit of work. */
+    private static final int CHUNKS_PER_UNIT = 8;
+    /** How many trees an empty chunk of the site is given, at fewest and at most. */
+    private static final int TREES_LOW = 4;
+    private static final int TREES_HIGH = 6;
+    /** How near two planted trees may stand, in blocks, so a grove does not grow into one crown. */
+    private static final int TREE_APART = 4;
+
+    /**
+     * One oak on a column the town has nothing in: four to six courses of trunk and a crown three courses deep.
+     * <p>
+     * Nothing is written where the column is not air or replaceable, so a tree the town's own clear already took off is
+     * not stood again, and the leaves of a tree planted twice fall in the same shape as the first. The height comes
+     * from the column's own seed, so a chunk's trees are not a row of one size and the same chunk reads the same wood
+     * whichever session plants it.
+     *
+     * @return one tree, or nought where something already stands on the column
+     */
+    private static int grow(ServerLevel level, int x, int y, int z, int seed) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        if (!level.getBlockState(at.set(x, y, z)).canBeReplaced()) return 0;
+        int height = 4 + Math.floorMod(seed >> 16, 3);
+        for (int course = 0; course < height; course++) {
+            level.setBlock(at.set(x, y + course, z), Blocks.OAK_LOG.defaultBlockState(), 2);
+        }
+        int crown = y + height - 1;
+        for (int down = 2; down >= 0; down--) {
+            int radius = down == 0 ? 1 : 2;
+            int course = crown - down;
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    if (radius == 2 && Math.abs(dx) == 2 && Math.abs(dz) == 2) continue;
+                    at.set(x + dx, course, z + dz);
+                    if (level.getBlockState(at).canBeReplaced()) {
+                        level.setBlock(at, Blocks.OAK_LEAVES.defaultBlockState(), 2);
+                    }
+                }
+            }
+        }
+        at.set(x, crown + 1, z);
+        if (level.getBlockState(at).canBeReplaced()) {
+            level.setBlock(at, Blocks.OAK_LEAVES.defaultBlockState(), 2);
+        }
+        return 1;
+    }
+
+    /**
+     * Whether a column's skin is the country's own soil, which is the only ground a planted tree stands on.
+     * <p>
+     * A lane, a yard, a field or a floor is the town's, and a tree in the middle of one is not the wood coming back -
+     * it is the wood planted through the town's own work. Grass, dirt, podzol and the rest are the country's.
+     */
+    private static boolean natural(BlockState skin) {
+        return skin.is(Blocks.GRASS_BLOCK) || skin.is(Blocks.DIRT) || skin.is(Blocks.COARSE_DIRT)
+                || skin.is(Blocks.PODZOL) || skin.is(Blocks.MYCELIUM) || skin.is(Blocks.ROOTED_DIRT)
+                || skin.is(Blocks.MOSS_BLOCK);
+    }
+
+    /** A stable hash of two numbers, so a chunk's trees are the same trees in every session. */
+    private static int hash(int x, int z) {
+        int value = x * 374761393 + z * 668265263;
+        value = (value ^ (value >>> 13)) * 1274126177;
+        return value ^ (value >>> 16);
     }
 
     /**

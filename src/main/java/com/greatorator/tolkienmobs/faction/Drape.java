@@ -280,6 +280,22 @@ public final class Drape {
     private static final int COLUMN_DEPTH = 40;
 
     /**
+     * How far the clear over a small build reaches past its own footprint, in blocks, and how many courses over the
+     * build's own top it reaches.
+     * <p>
+     * The inside cut used to take every column of a camp's footprint down from its crown to the build's floor, which is
+     * the whole of the country above the camp: a tent in a wood stood in a shaft cut to the sky, and the wood it was
+     * pitched in was a ring of trunks round a hole. What a camp gets instead is a dome - the footprint's own oval grown
+     * by a block, so a sixteen by sixteen build takes a circle nine blocks in radius, just past its corners - and the
+     * clear reaches only two courses over the build's own top in that column. Everything above that is left as it
+     * stands, so the crowns the camp was pitched under are still over it, and the trunks the country grew through its
+     * corners come off only where the dome reaches them. A build taller than the trees still clears their height,
+     * because the cap follows the build's own top and not a number of its own.
+     */
+    private static final int DOME_GROWTH = 1;
+    private static final int DOME_LIFT = 2;
+
+    /**
      * How far out any build's ring dresses when nobody says otherwise, in blocks.
      * <p>
      * The camp's own number, which is the smallest ring that reads as ground rather than as a plinth: the wall is met
@@ -407,12 +423,23 @@ public final class Drape {
                     // Inside the walls the ground comes down to the build's own floor rather than to its roof, and
                     // nothing the build stands is what is cut: a keep's height is the cap, so a cut at the roofline
                     // leaves the ground filling the ruin to the top of it and the whole thing reads as a mound of dirt.
-                    // The cut is read from the top of the column, crown and all, as it always was: a country tree
-                    // inside the walls comes off with the ground it stood in, so nothing is left hanging over a cut.
+                    //
+                    // The clear is a dome rather than a shaft to the sky: its plan is the footprint's own oval grown by
+                    // a block, and it reaches only DOME_LIFT courses over the build's top in that column. What stands
+                    // above that is left exactly as it is - a camp in a wood keeps the crown hanging over it, and the
+                    // trunks and leaves the country grew through its corners are the wood growing over the camp - while
+                    // a build taller than the trees still clears to its own roof and takes them with it.
+                    double halfX = (wide - 1) / 2.0D;
+                    double halfZ = (deep - 1) / 2.0D;
+                    double reachX = wide / 2.0D + DOME_GROWTH;
+                    double reachZ = deep / 2.0D + DOME_GROWTH;
+                    double outX = dx - halfX;
+                    double outZ = dz - halfZ;
+                    if (outX * outX / (reachX * reachX) + outZ * outZ / (reachZ * reachZ) > 1.0D) continue;
                     int bottom = floor[nearX + nearZ * wide];
                     if (bottom == Integer.MIN_VALUE) continue;
-                    inside += inside(level, cursor, base, nearX, nearZ, x, z, crown(level, x, z), base + bottom,
-                            outline.own());
+                    int head = Math.min(crown(level, x, z), base + roof + DOME_LIFT);
+                    inside += inside(level, cursor, base, nearX, nearZ, x, z, head, base + bottom, outline.own());
                     continue;
                 }
                 // A tree's column of the ring is the tree's: a bank laid through a crown comes up as grass on the

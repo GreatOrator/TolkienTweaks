@@ -1518,3 +1518,22 @@ for ever. `sweep` now carries a `laid` flag: `Sites.build` passes true from the 
 ## 2 December 2026 (fourth look) - the Inn is signed off
 
 The owner's word after the laying is that the town worked: it raised at 3,391, 136, -2,807, its ground was dressed, and the country's trees came off it. The world's own records say the same, so this is not only his look - `sites.dat` holds `tolkienmobs:small_medieval_village` `built 1` at centre 3,462, 152, -2,755, the middle of the footprint seated on the ground rather than the pin's y, and `run/logs/latest.log` carries `The Forsaken Inn: 27913 blocks of the country's own trees came off the town` at 05:28:32 on 2 December. The clear stays on the laying (`Sites.sweep`'s `laid` flag) and the drape still re-runs on every approach. **Signed off; nothing owed.**
+
+## 2 December 2026 (fifth) - a camp's dome, and the town's wood put back
+
+Two asks from the owner, and both are the same complaint from opposite ends: the drape takes too much away from
+small builds and the town has had too much taken away. **Camps:** the inside cut of `Drape.pour` ran from each
+column's crown down to the build's floor, which is the whole of the country over a camp - a tent in a wood stood in
+a shaft with the wood in a ring around it. It now clears a dome: the footprint's oval grown by a block (`DOME_GROWTH`
+1, so 16 by 16 takes a nine-block radius) and only to `DOME_LIFT` two courses over the build's own top in that
+column, with everything above left standing. A camp keeps its canopy and takes the wood at its corners; a ruin
+taller than the trees clears above them because the cap follows the build. The ring is untouched, so the edges are
+eased as they were, and towns and the city keep their own passes. A standing camp is re-dressed once a session
+(`Sites.dress` -> `sweep(..., false)`), so no version flag was needed - `SWEEP_VERSION` is written into a
+declaration and read by nothing. **The town:** stage three of `MichelDelving` takes the country's trees off the
+site and the town read as a lawn. A seventh stage now gives every chunk of the site with no cell of the plan in it
+four to six oaks - natural soil only, four blocks apart, seeded by the chunk, skipped on water, drawn trees and any
+column a neighbouring piece fills - and runs after the earthworks and the folk so no ground-moving pass reads the
+new wood. `/micheldelving drape` begins at stage 4, so the town already standing gets the planting without a piece
+being laid again; the log's closing line carries the count. **Not seen in a world:** compiled only - neither the
+dome nor the planting has been looked at.

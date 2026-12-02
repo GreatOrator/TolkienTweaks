@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A camp's ground is cleared by a dome, not a shaft to the sky.** The inside cut took every column of a camp's
+  footprint from its crown down to the build's floor, which is the whole of the country over the camp: a tent in a
+  wood stood in a hole cut to the sky with the wood in a ring round it. `Drape`'s inside cut now clears a dome - the
+  footprint's own oval grown by a block (`DOME_GROWTH` 1), so a sixteen by sixteen build takes a circle nine blocks
+  in radius, just past its corners - and only to two courses over the build's own top in that column (`DOME_LIFT`
+  2). Everything above that is left exactly as it stands, so the crowns the camp was pitched under are still over
+  it and the trunks the country grew through its corners come off only where the dome reaches them; a build taller
+  than the trees still clears to its own roof and takes them with it. The ring outside the footprint is unchanged -
+  capped at the wall's own height and eased back to the country over twelve blocks - so the edges are still
+  smoothed. Towns and the city keep their own passes, untouched. A camp already standing is dressed again once a
+  session by `Sites.dress`, so the next approach gives it the dome. **Checked:** `compileJava` exit 0, diff-check
+  clean. **Not seen in a world.**
+
+- **Michel Delving is given its wood back: four to six oaks in every chunk of the site the town has nothing in.** The
+  pass takes the country's trees off its ground in stage three, and the town it leaves is a lawn. A seventh stage
+  now reads the site a chunk at a time, and a chunk holding no cell of the plan gets four to six oaks on the
+  country's own ground - grass, dirt, coarse dirt, podzol, mycelium, rooted dirt or moss, never a lane, a yard or a
+  field - spaced four blocks so a grove is not one crown, and skipped where the column is water, a drawn tree or a
+  cell of a piece in the next chunk along. The trees are a five- to seven-block oak grown in code (`grow`), the same
+  trees in the same places every session because the positions come from a hash of the chunk. It runs after the
+  earthworks and the folk, so nothing that moves ground reads a planted tree as country; a raise runs it, and so
+  does `/micheldelving drape`, which begins at the ring - so a world that already holds the town gets its wood
+  without one piece being laid again. The count is in the log's closing line (`N trees planted in its empty
+  chunks`). **Checked:** `compileJava` exit 0, diff-check clean. **Not seen in a world.**
+
 - **The Forsaken Inn is signed off in a world: the town raises, its ground is dressed, and the country's trees come off it.** The owner's look at the moved village on 2 December 2026 is that it worked. The world says the same in its own records: `sites.dat` holds the village `built 1` at centre 3,462, 152, -2,755 - the middle of the footprint seated on the ground, not the pin's 136 - and `run/logs/latest.log` carries `The Forsaken Inn: 27913 blocks of the country's own trees came off the town` at 05:28:32, so the clear ran on the laying and the drape dressed the ground after it. Nothing in the arithmetic changed; the clear stays on the laying only, and a standing town's once-a-session re-dress still leaves what a player plants inside it. **Checked:** docs only, no code; diff-check clean.
 
 - **A town's ground is cleared of the country's trees once, when the town is laid, and never again.** The clear was

@@ -6,6 +6,29 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**A camp's clear is a dome over the camp, not a shaft to the sky.** The inside cut used to take every column of a
+camp's footprint down from its crown to the build's floor, so a tent pitched in a wood stood in a hole cut through
+the wood with its trunks in a ring round the rim. `Drape` now clears the footprint's own oval grown by a block
+(a sixteen by sixteen build takes a nine-block radius - just past its corners) and only to two courses over the
+build's own top in that column; everything above stays, so the crowns still hang over the camp and the wood at its
+corners is the wood growing over it. A build taller than the trees clears above them, because the cap follows the
+build. The ring outside is unchanged: capped at the wall and eased to the country over twelve blocks, so the edges
+are smoothed as before. Towns and the city keep their own passes. **What is owed: the look** - walk up to a camp in
+a wood (Elladan's camp, Barachen's fire, the shelter camp) and see that the canopy is over it and its edges are
+ground; a camp the world already holds is re-dressed once a session, so the next approach is enough. **Not seen in a
+world:** compiled only.
+
+**Michel Delving has its wood back on the ground the town has nothing in.** A seventh stage of the pass reads the
+384 by 320 site a chunk at a time and gives every chunk holding no cell of the plan four to six oaks - never on a
+lane, a yard or a field, only on the country's own soil, spaced four blocks apart and seeded by the chunk so the
+same chunk grows the same trees every session. It runs after the earthworks and the folk, so nothing that moves
+ground reads the new wood as country. A raise runs it; `/micheldelving drape` runs it too, because that pass begins
+at the ring - which is how the town already standing in `World Gen - Part Deux` gets its trees without a piece
+being laid again. The closing log line now ends `N trees planted in its empty chunks`. **What is owed: the look** -
+`/micheldelving drape` in the standing town, then walk the outskirts and see whether four to six a chunk reads as
+woodland or as a scatter; the numbers are `TREES_LOW` 4, `TREES_HIGH` 6 and `TREE_APART` 4 in `MichelDelving`.
+**Not seen in a world:** compiled only.
+
 **The biome drawing can be read as cells now, and the two countries that were in the wrong place are out of it.**
 `./gradlew -I tools/sampleprobe.gradle ardaBiome -PprobeArgs="3 21 17 27"` prints a window of the drawing's 48 by 36
 cells: one code per cell read at its middle, then the drawn heights at the same middles, then every cell whose own
