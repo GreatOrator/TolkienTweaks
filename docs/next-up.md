@@ -6,6 +6,20 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The biome drawing can be read as cells now, and the two countries that were in the wrong place are out of it.**
+`./gradlew -I tools/sampleprobe.gradle ardaBiome -PprobeArgs="3 21 17 27"` prints a window of the drawing's 48 by 36
+cells: one code per cell read at its middle, then the drawn heights at the same middles, then every cell whose own
+blocks are not one country. It found Lórien painted at column 21 on rows 13-14, inside the Misty Mountains - its own
+cell drawn at 147 against 177 to 238 either side of it - and Dorwinion painted twice, once at the Sea of Rhûn's
+north-west corner and once four thousand blocks north in Rhûn's plain. Lórien is column 23 on those rows now, so it
+is 23..24 by 13..18: a 1,024-block strip between the range and the Anduin instead of a 2,048-block one in the rock,
+and the stray Dorwinion quarter-cell is gone. **Still loose, and left alone on purpose:** the range is five cells
+wide (2,560 blocks) at rows 5..12 against two at rows 15..20, and its biome runs 19..23 while the drawn rock crests
+at 22..24, so the corridor sits about a cell west of its own rock - tightening that is a quarter-cell patch read off
+the poster's lines, not another fill, and it wants the poster in front of it. **Not seen in a world:** compiled
+only; no world has loaded with the moved countries, and the borders still wander up to 192 blocks each way with the
+world's own warp.
+
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in

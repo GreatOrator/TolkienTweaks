@@ -1016,3 +1016,28 @@ entry in the table is still raised in a world that has been started before. `/tm
 warns in chat when the world already has that ford. **Not seen in a world:** compiled only - no world has been started
 since, so what the first start logs and what stands at 1,321, -1,762 are still to be read. Changed:
 `faction/Ford.java`, `CHANGELOG.md`, `docs/next-up.md`, this file.
+
+## 2 December 2026 - the biome drawing, read as a cell at a time
+
+The owner's ask was an audit: the biome drawing has wander built into it, and near Lórien and the Misty Mountains
+countries read as out of place, so tighten the corridors and cut the overlap wherever it can be cut. The map is a 48
+by 36 grid of 512-block cells painted by `ArdaMap.draw()` and read by `ArdaBiomeSource`, with the rock coming from
+the reference raster and its mountain mask rather than from the cell - so a cell decides *what grows* and the drawing
+decides *how high*, and the two can disagree.
+
+`tools/sampleprobe/.../BiomeProbe.java`, run as `./gradlew -I tools/sampleprobe.gradle ardaBiome -PprobeArgs="rowFrom
+rowTo columnFrom columnTo"`, is the instrument: the grid of cells read at their middles, the drawn height at each of
+those middles, and a list of every cell whose sixteen readings are not one country. It is unwarped on purpose - a
+world moves the lookup up to `WARP` = 192 blocks either way, so what it prints is the drawing underneath.
+
+Two countries were in the wrong place. Lórien's northern fill was at column 21 on rows 13-14, inside the range (147
+drawn against 177-238 either side); it is column 23 now, so Lórien runs 23..24 by 13..18 and not 21..24. Dorwinion
+was painted twice, the second time by a quarter-cell patch at 150, 34 - cells 37..39 on rows 8..10, four thousand
+blocks north of the sea its cells stand on - and that patch is deleted. Everything else in the audit is a matter of
+degree rather than of a country in the wrong place: the range is 2,560 blocks wide in the north and 1,024 in the
+south, its biome sits about a cell west of its drawn crest, and `GLADDEN`'s cell at column 24 on rows 7..14 carries
+heights of 213 to 295 - a vale's biome on the range's own rock - because the gap pass, not the vale, decided it. That
+last one is the next thing to fix if the owner wants the corridor tighter than this, and it needs the poster's own
+lines rather than a guess about which cell is the river's.
+
+**Not seen in a world:** compiled only. No world has loaded with the moved countries.

@@ -58,4 +58,20 @@ gradle.projectsEvaluated {
         args = ((root.findProperty('probeArgs') ?: '1321 -1762 z 7 1') as String).trim().split('\s+') as List
     }
 
+    // Prints Arda's biomes as the drawing paints them, and reads every cell at block level to show the cells a
+    // country wanders into, with no world:
+    //
+    //   ./gradlew -I tools/sampleprobe.gradle ardaBiome -PprobeArgs="3 21 17 27"
+    //
+    // "rowFrom rowTo columnFrom columnTo" - the window of the drawing's cells; none prints all of them.
+    root.tasks.register('ardaBiome', JavaExec) {
+        dependsOn root.tasks.named('compileSampleProbe')
+        classpath = root.files(out, root.sourceSets.main.runtimeClasspath)
+        mainClass.set('com.greatorator.tolkienmobs.world.registration.BiomeProbe')
+        workingDir = root.projectDir
+        systemProperty 'java.awt.headless', 'true'
+        javaLauncher.set(toolchains.launcherFor(java25))
+        args = ((root.findProperty('probeArgs') ?: '3 21 17 27') as String).trim().split('\s+') as List
+    }
+
 }

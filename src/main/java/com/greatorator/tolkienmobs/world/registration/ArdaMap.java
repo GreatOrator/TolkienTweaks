@@ -1301,8 +1301,10 @@ public final class ArdaMap {
     private static final Patch[] PATCHES = {
             // The corsairs' haven and its dry hills, on the warm coast below Belfalas.
             new Patch(Country.UMBAR, 100, 136, 119, 143),
-            // The vineyards of Dorwinion, at the Sea of Rhun's north-west corner.
-            new Patch(Country.DORWINION, 150, 34, 159, 43),
+            // Dorwinion is not here. Its quarter-cells at 150, 34 are cells 37 to 39 on rows 8 to 10, which is the
+            // middle of Rhun's northern plain - some four thousand blocks north of the sea the vineyards belong on -
+            // and the drawing paints the country at cells 38 to 40 on rows 16 and 17, on the sea's own north-west
+            // corner. A patch there was a second Dorwinion, in the wrong place; the cells are all it needs.
             // The three countries south of the Shire, on the land the masks keep above water there: rows 22
             // and 23 are ground and the row below them is the sea.
             new Patch(Country.MINHIRIATH, 20, 88, 31, 95),
@@ -3322,7 +3324,13 @@ public final class ArdaMap {
         // And the same hole at the hills' southern end, where they meet the mountains.
         fill(map, Country.FIRIEN, 20, 19, 20, 19);
         fill(map, Country.TROLLSHAWS, 17, 12, 19, 16);
-        fill(map, Country.LORINAND, 21, 13, 21, 14);
+        // Lorien's north is east of the range, not in it. Painted at column 21 it stood in the middle of the
+        // Misty Mountains - the drawing's own heights there are 136 to 177, the range's crest either side of them -
+        // which is a golden wood growing out of a mountain's back. The two cells are the same two rows on the
+        // rows on the range's eastern flank, one cell deep at its north because the Anduin's vale is the cell east
+        // of it and the gap pass gives that one to the vale. So Lorien is one strip between the range and the
+        // river and the crest keeps its rock.
+        fill(map, Country.LORINAND, 23, 13, 23, 14);
         fill(map, Country.LORINAND, 23, 15, 24, 18);
         fill(map, Country.GLADDEN, 25, 6, 26, 20);
         fill(map, Country.FANGORN, 24, 19, 26, 21);

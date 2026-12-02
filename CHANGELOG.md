@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Lórien is off the Misty Mountains' crest and Dorwinion is painted once - a biome audit, with a probe that reads
+  the drawing as cells.** `ardaBiome` prints the 48 by 36 grid of cells, each read at its middle, then the drawn
+  heights at those same middles, then every cell whose own blocks are not all one country. The heights are the point:
+  the rock is the drawing's own and a cell only says what grows on it, so a forest named on a mountain's back reads
+  as one number against another. **Two countries were in the wrong place.** Lórien's northern fill stood at column
+  21 on rows 13 and 14, which is *inside* the Misty Mountains - the cells either side of it are drawn at 177 to 238
+  and its own at 147, so the golden wood grew out of the range's back. It is column 23 now, the same two rows on the
+  range's eastern flank and one cell deep because the Anduin's vale is the cell east of it: Lórien is 23..24 by
+  13..18, 1,024 by 3,072 blocks, where it was 2,048 wide and reached into the rock. Dorwinion was painted twice - the
+  drawing's cells 38..40 on rows 16 and 17 at the Sea of Rhûn's north-west corner, and a quarter-cell patch at 150,
+  34, which is cells 37..39 on rows 8..10, some four thousand blocks north in Rhûn's plain. The patch is gone; the
+  cells are the whole country. **What the audit found that is not wrong, only not tight:** the Misty Mountains are
+  five cells wide (2,560 blocks) at rows 5..12 against two at rows 15..20, and the drawn rock crests across columns
+  22..24 while the mountain's biome runs 19..23 - about a cell west of its own rock. A further tightening is a
+  quarter-cell patch read off the poster, not another cell fill, and it is left for the owner's word. **Seen:**
+  `compileJava -x createMinecraftArtifacts` exits 0, and the probe before and after - Lórien's span 21..24 by 13..18
+  became 23..24, and Dorwinion's two paints became six cells at 38..40 by 16..17. **Not seen in a world:** no world
+  has loaded with the moved countries, and the borders still wander the world's own 192 blocks either way, which is
+  the other half of the overlap and untouched.
+
 - **The cap on a drawn river's depth says eleven in its comment now, which is the number the constant has held since
   5 November 2026.** `RIVER_DEPTH_MAX` was cut from sixteen to eleven that day - the reference paints its rivers as
   bands thirty blocks and more across, and a bed as deep as its band was wide is the canyon the comment is there to
