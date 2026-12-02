@@ -207,6 +207,22 @@ a row short:** the Emyn Muil is one row, (22, 29-30), the Dead Marshes begin at 
 Anduin at those latitudes runs x 8768-9280 inside the Wetwang's own cells, so the marsh stands on both banks.
 **Check in a world first:** walk the Anduin from Lórien's southern end to the Dead Marshes and judge the flat river
 and the two-bank marsh on the ground. **Not seen in a world:** drawing and masks only.
+
+**Nen Hithoel waits on the owner's own walk, and the sheet is not to be drawn before it.** The lake sheet is the
+first of the six ways above and the shape needs no invention: the oval is already drawn in `rivers.png`, x
+8744-9336 by z 1228-1385, so the sheet is that oval lifted into `lakes.png`, baked with `tools/arda_lake_ids.py`,
+at a level near 131 - the rim's own height, nothing invented above it. Two numbers decide that level and only a
+walk settles them: how much water the Wetwang below (122 now) can lose without drying, and whether the rim at x
+9260-9340 holds 131 without spilling round. **The same walk is wanted anyway**, for the falls and the rest of the
+area's features, so nothing is drawn until it has happened. **What to bring back:**
+the water's own surface at the oval's four corners and both ends, so the level is read and not assumed; where the
+water actually leaves at the south end, and the drop from that lip to the channel below it; the Wetwang's
+waterline at three or four points under the outlet; the rim's height along x 9260-9340, which is the one thing that
+says whether 131 spills; and whether there is ground standing between the Emyn Muil's southern face and the Dead
+Marshes' edge at z 1536, which is the row the geography is short of. With those five the level is arithmetic, the
+falls can be sized against a measured lip rather than the drawing's round rapid, and the sheet is one paint and one
+bake. **Not seen in a world:** nothing drawn and nothing built.
+
 **The reference does not draw four canon landmarks at all, and it is measured now.** The Mirrormere, the Hoarwell
 past its 600-block stub, the Carnen and the Harnen have no geometry in `rivers.png`, `lakes.png` or `height.png` -
 and none in the painted layers the masks were cut from either, so they are gaps in the reference rather than bake

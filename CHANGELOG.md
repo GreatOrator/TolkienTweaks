@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Nen Hithoel lake sheet is written up and held until the owner walks the ground.** He asked what the sheet
+  would take, and the answer is smaller than the paragraph above it suggested: the oval is already drawn in
+  `rivers.png` (x 8744-9336 by z 1228-1385), so the sheet is that oval lifted into `lakes.png` and baked with
+  `tools/arda_lake_ids.py`, and the level comes out of `LakeLevels` at load rather than from a constant. What stops
+  it is that the level is the one number that cannot be read off the masks: it depends on how much water the
+  Wetwang below (122) can lose and whether the rim at x 9260-9340 holds 131, and the walk that would answer both is
+  the same walk the falls need. So the note now carries the five measurements to bring back, and nothing is to be
+  drawn before them. **Checked:** docs only, no code and no asset touched; diff-check clean.
+
 - **`/tmcity raw` stands the cut and nothing else, so the build can be looked at on its own.** Every word that
   stood the city was also a word about its ground: `band` and `summon` underpin the floor band with dirt, dress the
   ground to the build's own outline the moment the last piece is down, put the folk in it, and write the marker the

@@ -1557,3 +1557,15 @@ nothing else - `lay` itself forces the chunks it writes, so the whole 554 by 512
 and it records nothing: no marker, no `Campaign` origin, no underpinning, no dress, no folk. It reports the box and
 the height, and can be run again elsewhere for a second copy to compare. The cut is 584 pieces, 554 x 512 across, 244
 tall, six bands of 48 (`rivendell.parts`, frame 0,0,0 to 553,243,511). **Not seen in a world:** compiled only.
+
+## 2 December 2026 (seventh) - the Nen Hithoel sheet, held for a scout
+
+Asked what the lake sheet near the Emyn Muil would take, the answer is a mask job: the oval is already in
+`rivers.png` (x 8744-9336 by z 1228-1385), so it is lifted into `lakes.png`, `tools/arda_lake_ids.py` re-bakes
+`lake-ids.png` and `lake-boxes.txt`, and `LakeLevels.measure()` gives the new sheet its level at load - no Java at
+all unless the lake should be named and take its own biome. The owner stopped it there on purpose: the level it
+would come out at depends on the Wetwang's tolerance (122 now) and on whether the rim at x 9260-9340 holds 131, and
+he wants to scout the Anduin from Lorien's southern end to the Dead Marshes anyway to settle the falls and the rest
+of the area. `docs/next-up.md` carries the five measurements to bring back - the oval's surface at its corners and
+ends, the outlet lip and its drop, the Wetwang's waterline below, the rim's height, and whether ground stands
+between the Emyn Muil and the marsh. Nothing was drawn. **Not seen in a world:** drawing and masks only.
