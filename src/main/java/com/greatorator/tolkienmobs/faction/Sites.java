@@ -2547,13 +2547,28 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * How far the player is from the middle of the building, across the ground. The middle is where the
-     * fire is in a camp and where the floor of an arena is in an arena - a player who has walked up to
-     * the open end of a tent is at the tent, and should not have to reach its far corner.
+     * How far the player is from the building's own ground, across it: nought anywhere on its footprint, and
+     * the distance to its nearest edge outside it.
+     * <p>
+     * Measured from the middle, a building only counts as near when the player is near its centre - and a town
+     * is large enough that its own pin is out of reach from itself. The Small Medieval Village is 143 by 104, so
+     * the corner its pin names stands 88 blocks from the middle, which is past {@link #BUILD_REACH}: the owner
+     * walked onto the pin on 2 December 2026 and the town did not raise, because the block he was told to walk to
+     * was sixteen blocks beyond the reach that raises it. The same holds for any build that is not a camp.
+     * <p>
+     * A building is as near as its nearest wall. A camp is 16 across, so its answer barely moves; a hilltop and a
+     * town are answered where a player actually arrives, which is their edge.
      */
     private static double away(ServerPlayer player, Site site) {
-        double dx = player.getX() - (site.centre().getX() + 0.5D);
-        double dz = player.getZ() - (site.centre().getZ() + 0.5D);
+        double dx = Math.abs(player.getX() - (site.centre().getX() + 0.5D));
+        double dz = Math.abs(player.getZ() - (site.centre().getZ() + 0.5D));
+        if (player.level() instanceof ServerLevel level) {
+            Vec3i size = footprint(level, site.structure());
+            if (size != null) {
+                dx = Math.max(0.0D, dx - size.getX() / 2.0D);
+                dz = Math.max(0.0D, dz - size.getZ() / 2.0D);
+            }
+        }
         return Math.sqrt(dx * dx + dz * dz);
     }
 

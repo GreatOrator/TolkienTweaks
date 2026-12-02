@@ -1479,3 +1479,16 @@ it; the name and its line are in both language providers.
 **Checked:** `compileJava` exit 0, diff-check clean, every edited file still CRLF. **Not seen in a world:** no world
 was loaded - the drape has not run, the banner has not been read, and how the town seats on the new ground is the
 owner's look.
+
+## 2 December 2026 - a build is as near as its nearest wall
+
+The village did not rise for the owner, and nothing was broken: it had been planned at the pin (the record is in
+`sites.dat` at 3,486, 136, -2,755, the middle of the footprint) and never built, because `Sites.away` measured from
+that middle and `BUILD_REACH` is 64. The owner stood on the pin - the corner the build is laid from, 3,415, 136,
+-2,807 - which is 88 blocks from the middle of a 143 by 104 town, so the gate that raises it never opened and the log
+said nothing, since nothing refused.
+
+`away` now takes the footprint into account: nought anywhere on the build's own ground and the distance to its nearest
+edge outside it. Camps are sixteen across and their answer barely moves; a town and a hilltop are answered where a
+player actually arrives. **Not seen in a world:** compiled only; the town had not been raised when this was written,
+and the two things still owed are the raise itself and the town drape running over it.

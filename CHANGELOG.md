@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A building's reach is its own footprint, not its middle, so a town raises from the pin it tells you to walk to.**
+  The owner stood on the Small Medieval Village's pin - 3,415, 136, -2,807, the corner the world lays it from - loaded,
+  walked, and no town came up. The site had been planned and recorded, and the log had nothing to say because nothing
+  refused: `Sites.away` measured to the middle of the footprint, the middle of a 143 by 104 town is 88 blocks from its
+  corner, and the gate that raises a build is 64. A player standing on the one block a pin names was sixteen blocks
+  beyond the reach that builds it. The distance is now measured to the footprint - nought anywhere on it, the distance
+  to its nearest edge outside it - which is what every one of these rules means: a building is as near as its nearest
+  wall. Camps are sixteen across and barely move; a hilltop and a town are answered where a player arrives. **Checked:**
+  `compileJava` exit 0, diff-check clean. **Not seen in a world:** compiled only - the village has not been raised since.
+
 - **The village by Weathertop moved onto the Forsaken Inn's ground, is dressed as a town, and is a town in the
   catalogue.** The owner's piece movement of 2 December 2026 - 32 blocks west, 16 south, a course of ground lower -
   puts the cut's corner at 3,415, 136, -2,807 where it stood at 3,447, 148, -2,823, so the 143 by 104 town covers

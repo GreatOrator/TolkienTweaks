@@ -35,7 +35,11 @@ and accepts `/tmplace forsakeninn`. **What is owed: the look.** Load Arda and wa
 dressed, and the banner names it - and check how it seats on the new ground, which is the one thing the code cannot
 answer: a build at a pin is seated on the highest ground under its footprint less half the drop, so the twelve blocks
 he named come out of the ground at the new corner and not out of the file. If the piece still reads twelve high, the
-answer is to pin its height (`Sites.ON_THE_PIN`) rather than move it again. **Not seen in a world:** compiled only.
+answer is to pin its height (`Sites.ON_THE_PIN`) rather than move it again. **And the reach was the other half:**
+the site is planned and recorded, but a town this size was never raised from its own pin, because `Sites.away`
+measured to the middle of the footprint - 88 blocks from the corner the pin names - and `BUILD_REACH` is 64. The
+distance is measured to the footprint now (nought anywhere on it), so standing on the pin raises the town; the
+record already in `sites.dat` needs no wiping. **Not seen in a world:** compiled only.
 
 **The ford is signed off and locked: one shape, every crossing.** His word of 2 December 2026 on the crossing at
 1,321, -1,762 is that the ford reads as a ford, so the shoal `FordShape` makes is what every entry in `Ford.SITES`
