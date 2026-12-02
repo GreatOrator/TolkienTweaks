@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Lórien stays one column, and the Dimrill Dale's measurement is written down rather than remembered.** The question
+  after the crest fix was whether Lórien should get its rows 13 and 14 back now that column 24 is mountain, and it was
+  answered off the drawing, not off the cells: `ardaSample -PprobeArgs="box 6144 -3776 7808 -2432 64"` reads 594
+  columns at 64-block steps across x 6,144-7,808 and z -3,776..-2,432, the dale that runs east out of Moria's gate
+  (the halls' rock is x 5,120-6,144 by z -4,096..-2,304, the hollowed hall 5,376-5,888 by -3,712..-2,688). **The two
+  cells Lórien lost are crest from edge to edge.** Column 24 on row 13 runs 235 to 294 with every one of its 64
+  samples over 200 blocks (mean 266); on row 14 it is 190 to 290 at a mean of 244, 95 per cent over. Column 23 beside
+  them is 153 to 283 (mean 233, 80 per cent over) and 244 to 293 (mean 268, every sample over). Lórien's own shelf
+  cell, column 24 on row 15, reads 161 to 232 at a mean of 196 with 42 per cent over 200 - so the ground it would get
+  back stands 40 to 70 blocks *above* the wood that is already there. **And there is no low cell to give it instead:**
+  the dale's floor is column 22, the cell immediately east of the halls' rock, at 132 to 231 across rows 12 to 15
+  (mean 158, 170, 198 and 235 row by row), and the next band east, column 25, is 165 to 190 - already the Anduin's
+  vale, which `GLADDEN` holds. **Considered and rejected:** a quarter-cell patch at the south-east corner of (24, 14)
+  is 190 to 226, which is the toe of the slope into the river rather than a shelf - the crest again, on a smaller
+  footprint. **The decision: Lórien stays one column, 24 on rows 15 to 18**, 512 by 2,048 blocks of the only ground
+  in that country that is a shelf at all. No code changed for it; this is the measurement and the reasoning kept in
+  the repo, and `docs/HANDOFF.md` holds the table it came from. **Not seen in a world:** the drawing's heights are
+  unwarped, and a world moves them up to 192 blocks either way without changing the order - the dale's floor is a
+  hundred blocks below the crest across the whole strip.
+
 - **The range's western foot at Lórien's latitude is Firien's again, and column 23 on row 18 keeps its rock.**
   Checking rows 17 to 20 the way the crest was checked - every cell read at 64 blocks across its own ground instead
   of at one middle - found two more mountain cells with no rock under them. Column 20 on row 17 is drawn 136 to 199

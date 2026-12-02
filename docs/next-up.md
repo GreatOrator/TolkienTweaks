@@ -63,6 +63,16 @@ mean of 213, which is the crest and not a slope. **Left alone on purpose:** colu
 cent over 200 - within seven blocks of the shelf Lórien stands on) and column 22 on row 20 (98 per cent over 200).
 **Not seen in a world:** compiled only; the cells reach new chunks.
 
+**Lórien stays one column, and the measurement that decided it is in the repo.** After column 24 became mountain the
+open question was whether Lórien should get its rows 13-14 back; it was answered by reading the drawing at 64 blocks
+across every cell it touches (`ardaSample -PprobeArgs="box 6144 -3776 7808 -2432 64"`, 594 columns across the dale
+east of Moria's gate). Column 24 on row 13 is 235-294 with every sample over 200 (mean 266) and on row 14 it is
+190-290 at a mean of 244; column 23 beside them is 153-283 and 244-293. Lórien's own shelf cell, column 24 on row
+15, is 161-232 at a mean of 196 - so a northern cell would stand 40 to 70 blocks above the wood below it. The low
+ground is column 22, the dale's floor at 132-231, and column 25 at 165-190, which is already the Anduin's vale.
+**Decision:** one column, 24 on rows 15-18, and no code change. The full table and the rejected quarter-cell are in
+`docs/HANDOFF.md`. **Not seen in a world:** unwarped drawing heights only.
+
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in

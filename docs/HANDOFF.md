@@ -1127,3 +1127,37 @@ number that drew the owner's eye, because a middle is one sample of sixty-four a
 mostly mountain.
 
 **Not seen in a world:** compiled only; new chunks only.
+
+## 2 December 2026 - Lórien's north, measured
+
+Column 24 became mountain on rows 7-14, which took Lórien's rows 13 and 14 with it. The question that followed was
+whether Lórien should get a northern cell back on ground it truly has, or stay the one-column shelf. The answer came
+off the raster: `ardaSample -PprobeArgs="box 6144 -3776 7808 -2432 64"` reads 594 columns at 64-block steps over
+x 6,144-7,808 and z -3,776..-2,432 - the Dimrill Dale and the range either side of it. Moria's rock is x 5,120-6,144
+by z -4,096..-2,304 and its hollowed hall 5,376-5,888 by -3,712..-2,688, so the window is the dale east of the gate
+and the cells Lórien lost.
+
+Every cell below was read at 64 blocks across its own 512 - the same method as the crest and rows 17-20, and the
+reason a single middle is not evidence.
+
+| cell | min | mean | max | share over 200 | what it is |
+| --- | --- | --- | --- | --- | --- |
+| (23, 13) | 153 | 233 | 283 | 80% | the range's crest east side |
+| (23, 14) | 244 | 268 | 293 | 100% | crest |
+| (24, 13) | 235 | 266 | 294 | 100% | crest - Lórien's lost cell |
+| (24, 14) | 190 | 244 | 290 | 95% | crest - Lórien's lost cell |
+| (24, 15) | 161 | 196 | 232 | 42% | Lórien's shelf, where the wood stands now |
+| (22, 12) | 143 | 158 | 167 | 0% | the dale's floor, east of the halls' rock |
+| (22, 13) | 132 | 170 | 231 | 17% | dale floor, rising east |
+| (22, 14) | 150 | 198 | 243 | 48% | dale floor, rising east |
+| (25, 14) | 169 | 197 | 223 | 46% | the Anduin's vale, `GLADDEN` |
+
+So the ground Lórien would get back is 40 to 70 blocks *above* the shelf it already stands on, and the two low bands
+nearby are both spoken for - column 22 is the dale's own floor and the rock rectangle's eastern approach, column 25
+is the vale and the river. A quarter-cell patch at the south-east corner of (24, 14) was considered: that corner is
+190 to 226, the toe of the slope into the river, which is the crest argument again at a smaller size.
+
+**Decision: Lórien stays one column, 24 on rows 15 to 18** - 512 by 2,048 blocks, the only shelf-shaped ground in
+that country. Nothing in `ArdaMap` changed for this; the measurement and the reasoning are kept here so the question
+does not have to be re-run from scratch. The heights are unwarped: a world moves the lookup up to 192 blocks either
+way, which cannot reorder a hundred-block difference.
