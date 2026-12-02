@@ -92,14 +92,17 @@ public final class Pins extends SavedData {
             // build pin is also what has the world raise it: Sites walks every source pin that names a template.
             Map.entry("weathertop", new BlockPos(3241, 146, -2813)),
             Map.entry(Sites.WEATHERTOP, new BlockPos(3181, 146, -2873)),
-            // The Small Medieval Village, on the corner the owner gave on 2 December 2026: 3,447, 148, -2,825,
-            // with the town running east and south - the cut is 143 by 104, so it stands x 3,447..3,589 by
-            // z -2,823..-2,719. The pin's own row is the road's: an east-west road runs through z -2,825 there, and
-            // a three-wide carriageway takes -2,826 to -2,824, so the corner is laid at -2,823 and no block of the
-            // town stands on the road. This one line is what moves it if the carriageway is narrower or wider.
-            // The y is the surface the owner stood on, and the laying measures the ground under the footprint and
-            // seats the town on that, so a course either way is a note rather than an error.
-            Map.entry(Sites.MEDIEVAL_VILLAGE, new BlockPos(3447, 148, -2823)),
+            // The Small Medieval Village, moved on the owner's own word of 2 December 2026: 32 blocks west, 16 south
+            // and a course of ground lower than the corner he first gave. The cut is planted at 3,415, 136, -2,807,
+            // and being 143 by 104 it stands x 3,415..3,557 by z -2,807..-2,704. The y is the surface the owner named;
+            // the laying measures the ground under the footprint and seats the town on that, so a course either way is
+            // a note rather than an error - the twelve blocks he asked for are the new ground's answer, not the pin's.
+            // This one line is the whole of the move.
+            Map.entry(Sites.MEDIEVAL_VILLAGE, new BlockPos(3415, 136, -2807)),
+            // The village's name, at the middle of its footprint - 71 east and 51 south of the corner - which is where
+            // the town's banner is drawn and a board's distance is measured. The name is the one the books give the inn
+            // on the East Road, so the town the world raises is the Forsaken Inn on a map as well as in the drawing.
+            Map.entry("forsakeninn", new BlockPos(3486, 136, -2756)),
             // Bucklebury, the first village east of the crossing, pinned for a build that does not exist yet: the east
             // bank 150 east and 60 south of the Brandywine bridge at 1230, -3490, ground 90, dry from the bridge's own
             // east foot and dry the whole 1,076 blocks to Bree. The town was lifted four blocks on 27 November 2026, so

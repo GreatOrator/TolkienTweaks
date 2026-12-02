@@ -94,7 +94,8 @@ public final class Places extends SavedData {
      * fifth, added on 28 November 2026 when its mustering hall was sited: the town east of the Brandywine raises itself
      * already, and a hall belongs to a town the catalogue knows.
      */
-    private static final Set<String> TOWNS = Set.of("hobbiton", "bucklebury", "bree", "rivendell", "gundabad");
+    private static final Set<String> TOWNS = Set.of("hobbiton", "bucklebury", "bree", "rivendell", "gundabad",
+            "forsakeninn");
 
     /**
      * The towns a board may point at, in the order the catalogue names them.
@@ -183,6 +184,10 @@ public final class Places extends SavedData {
             new Name("bucklebury", Alliance.WEST, false),
             new Name("bree", Alliance.WEST, false),
             new Name("weathertop", Alliance.WEST, true),
+            // The inn on the East Road, east of the hill, and the village the owner placed on its ground: a town so a
+            // board may point at it and so its name is announced as a traveller comes in. The stone has nothing to say
+            // here - an inn is not ground the Enemy passed.
+            new Name("forsakeninn", Alliance.WEST, false),
             new Name("ford", Alliance.WEST, true),
             new Name("tharbad", Alliance.WEST, true),
             new Name("rivendell", Alliance.WEST, false),

@@ -219,7 +219,7 @@ written into the build.
 Five quarries are stood up ahead of the player rather than at a place: the Giant in the valley of the
 giants, Ulmug's goblins, Dugorim below Gundabad's stair, the barrow-wight in Carn Dum, and the Rider.
 
-The rest of the catalogue - `greenway`, `barrows`, `hobbiton`, `bree`, `weathertop`, `tharbad`, `oldforest`,
+The rest of the catalogue - `greenway`, `barrows`, `hobbiton`, `bree`, `weathertop`, `forsakeninn`, `tharbad`, `oldforest`,
 `vault`, `gloin`, `gundabad` as a name - is vocabulary no page in either chapter names by id.
 
 ## Checking progress

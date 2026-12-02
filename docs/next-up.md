@@ -20,16 +20,22 @@ the poster's lines, not another fill, and it wants the poster in front of it. **
 only; no world has loaded with the moved countries, and the borders still wander up to 192 blocks each way with the
 world's own warp.
 
-**The Small Medieval Village is pinned on the owner's corner and a world raises it there.** The town is his own,
-cut as 143 by 19 by 104 and 35,105 blocks, and it had no site. It stands at **3,447, 148, -2,823** - his corner of 2
-December 2026, 3,447, 148, -2,825, moved one block south so the north edge is not on the east-west road that runs
-along that line. With a three-wide carriageway on -2,826..-2,824 the town is clear of it and covers x 3,447..3,589
-by z -2,823..-2,719. It is in `Sites.SCENERY` and `Pins.SOURCE` both, because its cut sits at the pack's own
-`structure/small_medieval_village.nbt` and a pin is read as a build only when its key names a folder. **What is
-owed: the look.** Load Arda and walk within the build reach of the corner, and it raises as the camps do - then
-check the north edge against the road, how the town seats on that ground, and whether the corner reads as its wall
-rather than its middle. One line in `Pins.SOURCE` moves it if the road is wider or narrower than three. **Not seen
-in a world:** compiled only; not one block of the town has been laid.
+**The village by Weathertop has moved onto the Forsaken Inn's ground, is dressed as a town, and is a town in the
+catalogue.** The owner's piece movement of 2 December 2026 - 32 blocks west, 16 south, a course of ground lower -
+puts the cut's corner at **3,415, 136, -2,807** where it stood at 3,447, 148, -2,823, so the 143 by 104 town covers
+x 3,415..3,557 by z -2,807..-2,704. One line in `Pins.SOURCE` is the whole of the move, and `Sites.SCENERY` still
+raises it, its cut sitting at the pack's own `structure/small_medieval_village.nbt`. **The ground is a town's now:**
+`Sites.sweep` hands the village to `Dressing` - the pass Bree and the Shire's village are dressed by - as one part at
+its own corner, with a village's twelve-block shoulder rather than a camp's four-block cut, so the country standing
+over the village comes off inside the footprint, the ground beside each field is graded up to it, and the ring is the
+country again by the reach; the drawing's water keeps its channel. **And it is listed as a town called the Forsaken
+Inn:** `forsakeninn` is in `Places.TOWNS` and the catalogue, its name pinned at the middle of the footprint, 3,486,
+136, -2,756, so a world stands the name at a start, announces it inside a 280-block circle, offers it to a signpost
+and accepts `/tmplace forsakeninn`. **What is owed: the look.** Load Arda and walk in - the town raises, its ground is
+dressed, and the banner names it - and check how it seats on the new ground, which is the one thing the code cannot
+answer: a build at a pin is seated on the highest ground under its footprint less half the drop, so the twelve blocks
+he named come out of the ground at the new corner and not out of the file. If the piece still reads twelve high, the
+answer is to pin its height (`Sites.ON_THE_PIN`) rather than move it again. **Not seen in a world:** compiled only.
 
 **The ford is signed off and locked: one shape, every crossing.** His word of 2 December 2026 on the crossing at
 1,321, -1,762 is that the ford reads as a ford, so the shoal `FordShape` makes is what every entry in `Ford.SITES`

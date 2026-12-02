@@ -150,7 +150,9 @@ public final class Sites extends SavedData {
      * The Small Medieval Village the owner built and had cut: 143 by 19 by 104, 35,105 blocks, read out of the world
      * he raised it in by {@code tools/medieval_village.py}. It is a town rather than a template of one, so it is not
      * surveyed into a country and placed on the flattest ground the drawing offers - it stands on the corner he gave
-     * on 2 December 2026, 3,447, 148, -2,825, and the pin in {@link Pins} is that corner.
+     * on 2 December 2026, 3,415, 136, -2,807, and the pin in {@link Pins} is that corner. It is dressed as a town is -
+     * {@link #sweep} hands it to the pass Bree and the Shire's village are dressed by, not to a camp's ring - and it is
+     * a town in {@link Places}'s catalogue under the name the books give the inn on the East Road.
      *
      * <p>Its id carries no {@code key_structures/} folder: the cut is at {@code structure/small_medieval_village.nbt},
      * which is the pack's own root for templates, so it is named in {@link #SCENERY} instead of arriving through a
@@ -268,7 +270,8 @@ public final class Sites extends SavedData {
             new Scenery(TROLL_CAVE_3, Body.NONE),
             // The Small Medieval Village, which is ground the world raises rather than ground a page builds: the
             // owner walked it, gave its corner, and expects to find it standing there in a world he starts. It
-            // carries no keeper, animal or stone, so nothing is dressed onto it - the template is the whole town.
+            // carries no keeper, animal or stone, so nobody and nothing is stood at it - but its ground is dressed as
+            // a town's is (see `sweep`), which is the one pass a template of this size does want.
             new Scenery(MEDIEVAL_VILLAGE, Body.NONE));
     /**
      * The country each landmark stands in, where the books put it rather than where the page was taken.
@@ -1906,6 +1909,10 @@ public final class Sites extends SavedData {
             shoulder(level, corner, size, structure);
             return;
         }
+        if (MEDIEVAL_VILLAGE.equals(structure)) {
+            town(level, corner, size);
+            return;
+        }
         Drape.Outline outline = Drape.outline(level, structure, size, false);
         if (outline == null) return;
         Drape.dress(level, new Drape.Declaration("camp", structure, Drape.Box.of(corner, size),
@@ -1946,6 +1953,39 @@ public final class Sites extends SavedData {
         if (hill == null) return;
         Drape.shoulder(level, new Drape.Declaration("weathertop", structure, Drape.Box.of(corner, size),
                 HILL_REACH, 0, true, SWEEP_VERSION, hill), HILL_REACH);
+    }
+
+    /**
+     * How far out a town's own ground is dressed, in blocks.
+     * <p>
+     * A village's shoulder rather than a city's ring. Twelve is where the Shire's village is dressed, and the ring's
+     * sixty comes with the mountain planted over the build's own high points - the massif a city is cut into. A town
+     * standing in a field wants the ground to meet its edge and be the country again a dozen blocks out; a hill laid
+     * over a village's roofs is the one thing a village must not get.
+     */
+    private static final int TOWN_REACH = 12;
+
+    /**
+     * A town's ground, dressed by the pass the Shire's village and Bree are dressed by.
+     * <p>
+     * The Small Medieval Village is one template rather than a cut, so it is handed to {@link Dressing} as one part:
+     * the whole build at its own corner, a deck of nought because the piece's lowest course is the village's own
+     * ground, its trees left out of the ring's shape so a bank is never laid into a canopy, and the ring a village's
+     * twelve rather than a camp's four. What that pass does is what a camp's sweep cannot: the country standing over
+     * the village inside its footprint comes off, a column of country beside a field is graded up to the field's own
+     * edge, the ring meets the ground where the wall does and is the country again by the reach, and the drawing's
+     * water stays in its channel instead of being filled to a roofline.
+     * <p>
+     * It runs whole in the one call, like the hill's shoulder: the ring is some hundred chunks, and a world that has
+     * raised the town has to have its ground dressed before the player who walked up to it has gone. That is the same
+     * short hitch the shoulder pays, and it is paid once a session per standing build.
+     */
+    private static void town(ServerLevel level, BlockPos corner, Vec3i size) {
+        List<CityCommands.Part> parts = List.of(new CityCommands.Part(MEDIEVAL_VILLAGE, 0, 0, 0,
+                size.getX(), size.getZ(), size.getY()));
+        CityCommands.Box box = CityCommands.Box.of(parts, corner);
+        Dressing.drape(level, CutCommands.folder(level), Dressing.Pieces.ofStructure(level, MEDIEVAL_VILLAGE),
+                parts, corner, box, true, 0, TOWN_REACH);
     }
 
     /**

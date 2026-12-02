@@ -1451,3 +1451,31 @@ calibration of the painted layers and the two caveats (Nen Hithoel drawn as rive
 that feeds the Hoarwell stub) are in `docs/arda-map-gaps.md` under "What the reference does not draw at all".
 Nothing was changed; `docs/next-up.md` carries the pointer. **Not seen in a world:** drawing and reference layers
 only.
+
+## 2 December 2026 - the village becomes the Forsaken Inn, and a town's ground under it
+
+The owner's piece movement, verbatim: 32 blocks west, 16 south, lower 12 blocks. The cut's corner goes from
+3,447, 148, -2,823 to **3,415, 136, -2,807** - one line in `Pins.SOURCE` - and the footprint, 143 by 104, now stands
+x 3,415..3,557 by z -2,807..-2,704. **The height is the one number the code does not take from the pin:** a build at
+a pin is seated on the highest ground under its footprint less half the drop, so the twelve blocks come out of the new
+ground. Nothing in the file can stand the piece at exactly 136 except `Sites.ON_THE_PIN`, the shelter camp's rule,
+which would hold the whole town at the pin's y and leave its low side over the ground.
+
+**Dressed as a town, not as a camp.** The village went through `Sites.sweep`, whose wide guard cuts a ring of four on
+a footprint this size and whose cap is the build's own roofline - a camp's rule, and a berm round a town. It now goes
+through `Dressing`, the pass Bree, Bucklebury and the Shire's village are dressed by, handed the template as one part:
+a deck of nought (the piece's lowest course is the village's ground), its trees out of the ring's shape, and a reach
+of twelve - the village shoulder, not the city's sixty, because sixty brings `HEM_REACH`'s mountain with it, and the
+mountain is laid over whatever stands highest: four blocks of hill over a village's roofs. That buys the inside cut,
+the skirt that takes the country up to each field's edge, the join at the wall, and the drawing's water left in its
+channel. `Dressing` grew two small things for it: a `drape` overload that takes a reach, and `Pieces.ofStructure`, so
+a template the world lays itself can be read by the pass a cut is.
+
+**Listed as a town called the Forsaken Inn.** `forsakeninn` joins `Places.TOWNS` and the catalogue, with a name pin
+at the middle of the footprint, 3,486, 136, -2,756. `Places.standTowns` therefore stands the name at a start with no
+player to ask, the banner draws its 280-block circle, `Places.towns()` offers it to a signpost and `/tmplace` accepts
+it; the name and its line are in both language providers.
+
+**Checked:** `compileJava` exit 0, diff-check clean, every edited file still CRLF. **Not seen in a world:** no world
+was loaded - the drape has not run, the banner has not been read, and how the town seats on the new ground is the
+owner's look.

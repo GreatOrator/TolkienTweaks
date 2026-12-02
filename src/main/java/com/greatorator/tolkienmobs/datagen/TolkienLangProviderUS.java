@@ -1201,6 +1201,8 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
         this.add("place.tolkienmobs.bree.line", "men and hobbits under one hill");
         this.add("place.tolkienmobs.weathertop", "Weathertop");
         this.add("place.tolkienmobs.weathertop.line", "a watchtower with nothing left to watch");
+        this.add("place.tolkienmobs.forsakeninn", "The Forsaken Inn");
+        this.add("place.tolkienmobs.forsakeninn.line", "an inn on the East Road, and a village grown round it");
         this.add("place.tolkienmobs.ford", "the Ford of Bruinen");
         this.add("place.tolkienmobs.ford.line", "where the river was made to rise");
         this.add("place.tolkienmobs.tharbad", "Tharbad");

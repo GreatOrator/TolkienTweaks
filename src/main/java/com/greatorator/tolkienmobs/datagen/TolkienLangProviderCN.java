@@ -1080,6 +1080,8 @@ public class TolkienLangProviderCN extends TolkienLangHelperCN {
         this.add("place.tolkienmobs.bree.line", "一座小山下的人与霍比特人");
         this.add("place.tolkienmobs.weathertop", "风云顶");
         this.add("place.tolkienmobs.weathertop.line", "一座已无物可望的瞭望塔");
+        this.add("place.tolkienmobs.forsakeninn", "被遗忘的旅店");
+        this.add("place.tolkienmobs.forsakeninn.line", "东大道上的一家旅店，四周长成了一座村子");
         this.add("place.tolkienmobs.ford", "渡口");
         this.add("place.tolkienmobs.ford.line", "河水曾被唤起的地方");
         this.add("place.tolkienmobs.tharbad", "萨巴德");

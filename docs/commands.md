@@ -173,7 +173,7 @@ itself, and what the beryl's survey counts as ground.
 | `where` | Which place the caller is standing in — how a radius is checked by hand. |
 | `forget <targets>` | Clears what the targets have been shown, so the banners on a road can be walked again. |
 
-The catalogue: `greenway`, `barrows`, `hobbiton`, `bree`, `weathertop`, `ford`, `tharbad`, `rivendell`,
+The catalogue: `greenway`, `barrows`, `hobbiton`, `bree`, `weathertop`, `forsakeninn`, `ford`, `tharbad`, `rivendell`;
 `thorenhad`, `barachen`, `gloin`, `gundabad`, `vault`, `keystone`, `carndum`, `oldforest`.
 
 ## `/tmfaction` — standing with the three alliances

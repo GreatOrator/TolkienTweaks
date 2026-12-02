@@ -7,6 +7,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
@@ -20,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -280,8 +284,20 @@ public final class Dressing {
      */
     static CityCommands.Drape drape(ServerLevel level, Path folder, Pieces pieces, List<CityCommands.Part> parts,
                                     BlockPos origin, CityCommands.Box box, boolean trees, int deck) {
-        Job whole = new Job("", folder, pieces, parts, origin, box, false, false, trees, deck,
-                CityCommands.DRAPE_REACH);
+        return drape(level, folder, pieces, parts, origin, box, trees, deck, CityCommands.DRAPE_REACH);
+    }
+
+    /**
+     * The same drape at a reach the caller has measured, for a build that is neither a city nor a cut.
+     * <p>
+     * The reach is the whole difference between a city's drape and a village's: sixty blocks with the mountain planted
+     * over the build's own high points, or twelve with the ground carried down to the land at the build's own edge.
+     * A template the world lays itself - the Small Medieval Village - is neither, so it comes in here with its own
+     * reach and its own deck, and everything else it gets is the pass the towns get.
+     */
+    static CityCommands.Drape drape(ServerLevel level, Path folder, Pieces pieces, List<CityCommands.Part> parts,
+                                    BlockPos origin, CityCommands.Box box, boolean trees, int deck, int reach) {
+        Job whole = new Job("", folder, pieces, parts, origin, box, false, false, trees, deck, reach);
         while (whole.piece < parts.size()) whole.takePieces();
         whole.grow();
         while (whole.chunk < whole.ring.size()) whole.dressChunks(level);
@@ -345,6 +361,25 @@ public final class Dressing {
 
         static Pieces ofCity(Path folder) {
             return name -> CityCommands.raw(folder, name);
+        }
+
+        /**
+         * The template source: one structure file in the jar, by the id a page names it with.
+         * <p>
+         * A template is one piece at its own offset, so a build that is a single file is handed to this job as one
+         * part named the template and standing at nought, nought, nought - which is what lets a town the world lays
+         * itself be dressed by the same pass as a cut.
+         */
+        static Pieces ofStructure(ServerLevel level, String structure) {
+            Identifier id = Identifier.tryParse(structure);
+            Identifier file = id == null ? null
+                    : Identifier.fromNamespaceAndPath(id.getNamespace(), "structure/" + id.getPath() + ".nbt");
+            return name -> {
+                if (file == null) throw new IOException("not a template id: " + structure);
+                try (InputStream stream = level.getServer().getResourceManager().getResourceOrThrow(file).open()) {
+                    return NbtIo.readCompressed(stream, NbtAccounter.unlimitedHeap());
+                }
+            };
         }
     }
 

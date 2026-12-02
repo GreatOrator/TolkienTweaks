@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The village by Weathertop moved onto the Forsaken Inn's ground, is dressed as a town, and is a town in the
+  catalogue.** The owner's piece movement of 2 December 2026 - 32 blocks west, 16 south, a course of ground lower -
+  puts the cut's corner at 3,415, 136, -2,807 where it stood at 3,447, 148, -2,823, so the 143 by 104 town covers
+  x 3,415..3,557 by z -2,807..-2,704; one line in `Pins.SOURCE` is the whole of the move. **The ground is a town's
+  now:** `Sites.sweep` used to hand it a camp's sweep, whose wide guard dresses a ring of four and caps the ground at
+  the build's own roofline - a berm round a town. It goes through `Dressing` instead, the pass Bree, Bucklebury and
+  the Shire's village are dressed by, with the template as one part, a deck of nought and a reach of twelve - the
+  village shoulder, not the city's sixty, because sixty plants the massif over whatever stands highest, and a hill
+  over a village's roofs is the one thing a village must not get. That buys the inside cut, the country graded up to
+  each field's edge, the join at the wall, and the drawing's water left in its channel; `Dressing` grew the
+  `drape(..., int reach)` overload and `Pieces.ofStructure` to read a template the world lays itself. **And it is
+  listed as a town called the Forsaken Inn:** `forsakeninn` is in `Places.TOWNS` and the catalogue with a name pin at
+  the middle of the footprint, 3,486, 136, -2,756, so a world stands the name at a start, the banner draws its
+  280-block circle, a signpost may point at it and `/tmplace` accepts it; the name and its line are in both language
+  providers. **Checked:** `compileJava` exit 0, diff-check clean. **Not seen in a world:** compiled only - nothing
+  has been laid or dressed, and the height is measured from the ground under the footprint rather than taken from the
+  pin, so the twelve blocks the owner named are the new ground's answer and not a number in the file.
+
 - **The White Mountains moved onto their crest and gave row 26 back to the ground.** Rows 27 and 28 hold the range
   now - row 27 across columns 15-29, row 28 across 16-29 - and row 26 is Gondor from column 11 and Rohan from 23,
   the same land row 25 is. The audit had said what was wrong: four Gondor cells at row 28 stood 36 to 69 blocks over
