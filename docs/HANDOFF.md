@@ -1569,3 +1569,19 @@ he wants to scout the Anduin from Lorien's southern end to the Dead Marshes anyw
 of the area. `docs/next-up.md` carries the five measurements to bring back - the oval's surface at its corners and
 ends, the outlet lip and its drop, the Wetwang's waterline below, the rim's height, and whether ground stands
 between the Emyn Muil and the marsh. Nothing was drawn. **Not seen in a world:** drawing and masks only.
+
+## 2 December 2026 (eighth) - the cut cropped to the owner's numbers
+
+The owner walked the raw build in `Mod Test` and gave a trim: 57 blocks off the massif on either side, 6 off the
+whole bottom, 60 off the whole top - about 66 blocks of height, and narrower without touching the city. The cut is
+cropped: **383 pieces, 440 by 512 by 178, four bands**, 27,051,834 non-air blocks against 41,231,016, so 14,179,182
+come off and the worked blocks in all four trims together number 1,577 (mostly glowstone and the orange-wool cluster
+above the roofs, which is exactly what the top cut was for). Done with `build/tmp/trim_rivendell.py`: every piece is
+written dense, so the cut reads into one 554 x 244 x 512 grid, is sliced, and is written back as tiles with the
+parts table and the folk table rewritten in the game's own orders. **Verified:** no cell covered twice, every parts
+line agrees with its piece's NBT size, and the block count read back from the files equals the cropped grid's count
+exactly. The original 584-piece cut is untouched at `run/rivendell_original/` (586 files, 104 MB, gitignored).
+**Two consequences, not acted on:** the build's floor is now local 0, so the city stands six blocks lower off the
+same pin; and `ArdaMap`'s valley is still drawn to the old 554 by 512 footprint with its crown at 318, so the drawn
+valley is 57 blocks wider than the city each side and 67 blocks above its top. `docs/next-up.md` carries both, to be
+decided after the owner walks the cropped cut. **Not seen in a world:** the crop is arithmetic and files only.

@@ -22,7 +22,7 @@ import java.util.Optional;
  * A build cut into many templates, every piece placed at the offset it was cut at.
  *
  * <p>{@link TemplateLayoutStructure} seats one to five pieces on local ground, choosing where by ring or chain,
- * which is what a barrow field or a camp needs. A city needs the opposite: five hundred and eighty-four pieces,
+ * which is what a barrow field or a camp needs. A city needs the opposite: three hundred and eighty-three pieces,
  * each one standing exactly where the cut took it from the world, on a floor that is a plane rather than a
  * hillside. So this structure carries its own piece table - template, and the offset from the build's corner -
  * and places every piece there, with no ground reading, no randomness and no rotation.

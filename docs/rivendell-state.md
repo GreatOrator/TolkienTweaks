@@ -1,3 +1,11 @@
+> **2 December 2026: the shipped cut was cropped after this was written.** The cut under
+> `data/tolkienmobs/structure/rivendell` is now 383 pieces, 440 wide by 512 deep by 178 tall (57 off each side, 6
+> off the bottom, 60 off the top), and the original 584-piece cut is kept at `run/rivendell_original/` (gitignored).
+> Every figure below describes the city that stands in the save, planted from the 584-piece cut: 554 by 512, bands
+> from y 75 to a crown of 318. The cropped cut has not been raised in a world yet, and the two geometry questions it
+> opens - the build's floor sitting at local 0, and `ArdaMap`'s valley still drawn to the old footprint - are
+> carried in `docs/next-up.md`.
+
 # Rivendell - the build, the mountain and the water
 
 > **Rivendell is off while its site is re-scouted.** From 24 November 2026 the city's own ground - floor,

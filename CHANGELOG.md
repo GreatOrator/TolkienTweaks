@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The shipped cut is cropped: 57 off each side, 6 off the bottom, 60 off the top.** The owner measured the trim
+  himself off the raw build and gave three numbers: 57 blocks off the massif on either side, 6 off the whole bottom
+  and 60 off the whole top. The cut is now **383 pieces, 440 wide by 512 deep by 178 tall - four bands** (it was
+  584 pieces, 554 by 512 by 244, six bands), and the blocks it carries go from 41,231,016 to 27,051,834, so
+  14,179,182 come off: a third of the cut, and all of it mountain. Counted by block name against a country list -
+  rock, soil, water, wood and undergrowth, with cobblestone, clay and leaves counted as country - the trims take:
+  west 57, 4,352,693 blocks of which **16** are worked (six cobblestone slabs and ten flowers); east 57, 5,291,572
+  of which **314** (304 glowstone, ten flowers); bottom 6, 1,670,338 of which **58** (all glowstone); top 60,
+  4,592,301 of which **1,189** (691 glowstone, 435 orange wool, three cracked stone bricks, flowers and a cocoa
+  pod). The uphill cluster above the roofs - the one the height measurement found at local y 175 and over - is what
+  the top cut takes, and the city's own fabric is untouched. Written by `build/tmp/trim_rivendell.py`, which reads
+  every piece dense and crops the grid. **Verified:** the 383 pieces tile the new box with no cell covered twice,
+  every `rivendell.parts` line agrees with its piece's own NBT size, and the non-air count read back from the
+  written pieces equals the cropped grid's own count exactly (27,051,834 both). The original cut is kept at
+  `run/rivendell_original/` - 586 files, 104 MB, gitignored, so neither a commit nor `gradle clean` can lose it.
+  **Checked:** `compileJava` exit 0, diff-check clean. **Not seen in a world:** the cropped cut has not been
+  raised or walked; `/tmcity raw` in `Mod Test` is the way, and two consequences of the crop are written up in
+  `docs/next-up.md` - the city now stands six blocks lower off the same pin, and the Arda valley still draws a floor
+  fifty-seven blocks wider than the city on each side.
+
 - **The Nen Hithoel lake sheet is written up and held until the owner walks the ground.** He asked what the sheet
   would take, and the answer is smaller than the paragraph above it suggested: the oval is already drawn in
   `rivers.png` (x 8744-9336 by z 1228-1385), so the sheet is that oval lifted into `lakes.png` and baked with

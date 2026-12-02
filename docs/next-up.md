@@ -6,6 +6,19 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The cut is cropped and waiting to be looked at in `Mod Test`.** `/tmcity raw` now stands 383 pieces, 440 wide by
+512 deep by 178 tall in four bands, with the massif trimmed 57 a side and 6 and 60 off the bottom and top. The
+numbers are in the CHANGELOG entry; what is owed is the look - run it, walk it, and say what else comes off. Two
+consequences are known and deliberately not acted on yet. **First, the city stands six blocks lower off the same
+pin**, because the six courses that came off the bottom were the cut's own ground and the build's floor is now local
+0 instead of local 6: the pin is still the cut's low corner, so nothing needs moving, but the floor's world height
+changes by six. **Second, the Arda valley is now wider than its city**: `ArdaMap`'s floor is still the old 554 by
+512 footprint (`VALLEY_HALF_X` 277, `VALLEY_HALF_Z` 256) and its crown is still 318, so the drawn valley leaves a
+57-block ledge on each side and its walls stand 67 blocks above the trimmed build's top. Whether the valley should
+be narrowed to the new footprint, dropped with it, or left as the space the city used to fill is the owner's call
+once he has walked the bare cut. `PLANTED_CROWN` 318 and `PLANTED_FLOOR` 74 are the two constants that decide it.
+**Not seen in a world:** the crop is verified arithmetically and the raw build has not been raised yet.
+
 **Rivendell, bare, in `Mod Test`.** `/tmcity raw` stands the cut with nothing around it: the corner goes under your
 feet on the ground the world already has, all 584 pieces go down band by band, and nothing else is written - no
 dressing, no shoulder, no underpinning, no marker, no folk - so the build can be read as a build. It is 554 by 512

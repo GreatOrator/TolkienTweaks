@@ -208,7 +208,7 @@ public final class TolkienStructureProvider {
                     pinned.offset()));
         }
         for (Assembly assembly : ASSEMBLIES) {
-            // No adaptation: the cut's own floor is the ground, and a beard over 584 pieces would fill the city.
+            // No adaptation: the cut's own floor is the ground, and a beard over 383 pieces would fill the city.
             var settings = new Structure.StructureSettings(biomes.getOrThrow(assembly.biomeTag()), Map.of(),
                     GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE);
             context.register(assembly.key(), new PieceLayoutStructure(settings, assembly.base(), assembly.pieces()));

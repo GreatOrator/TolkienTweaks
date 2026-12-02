@@ -126,7 +126,7 @@ public final class ArdaMap {
      * The valley the map overrides rather than draws: its middle, the half-widths of its floor, and the
      * height of that floor.
      * <p>
-     * A cell of the drawing is 512 blocks and the city that stands here is 554 across, so this ground
+     * A cell of the drawing is 512 blocks and the city that stands here was 554 across, so this ground
      * cannot be a country of the 48 by 36 grid: it is cut out of cells the drawing already fills and
      * blended back into them at its rim. Its middle is the middle of that city - the corner it is
      * planted from, plus half of its 554 by 512 footprint - so a city planted at 5200, -3370 stands in
@@ -136,7 +136,10 @@ public final class ArdaMap {
      * of its own at every face the build leaves open, and that strip is what read as a four-block wall at
      * the river's mouth and again at the spring. There is no apron of flat ground in front of the walls
      * for the join to be dressed across, because there is no join: the lowest band of the city is laid on
-     * the floor, and what the ground does outside the walls is the drape's to shape.
+     * the floor, and what the ground does outside the walls is the drape's to shape. The cut itself was
+     * cropped on 2 December 2026 to 440 across by 178 tall (383 pieces), so the floor these constants draw
+     * is now fifty-seven blocks wider than the city on each side and its crown stands sixty-seven over the
+     * build's own top - which is a decision waiting on a look, not a fault: docs/next-up.md carries it.
      */
     private static final int CITY_WEST = 5200;
     private static final int CITY_NORTH = -3370;
