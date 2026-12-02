@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Grey, Blue and Ash mountains now hold their own rock; the White Mountains are not a slip and are untouched.**
+  An audit of the five ranges other than the Misty Mountains, run the way the crest was: the whole drawing sampled at
+  128 blocks (27,991 columns), every cell given its min, mean, max and share of blocks over 200, then each vale or wood
+  cell compared with the mountain cell it borders. A cell was called clear only where it stood at least 15 blocks
+  *above* that neighbour with three quarters of it over 200. **Three ranges had the Misty's fault, a corridor painted
+  one step off its rock.** The Grey Mountains' crest is row 7, not rows 5 and 6: columns 25 to 32 read 245 to 276 with
+  every sample over 200, while the range's own row 6 is 197 to 246 and row 5 is 145 to 201 - the crest was growing as
+  the Anduin's vale and as Mirkwood, so those eight cells are `ERED_MITHRIN` now. The Blue Mountains' ridge stands at
+  column 6: 234 blocks at row 16 with every sample over 200 against 205 for column 5 beside it, so that cell is the
+  range's. The Ash Mountains' western wall reaches column 37: 243 and 244 on rows 27 and 28 with 94 per cent over 200
+  against 217 and 203 at column 36, so those two are the wall's and Nurn keeps column 38. **The White Mountains are not
+  clear:** their own cells are drawn 25 to 219 while the ground one and two rows south is 205 to 263 across twelve
+  Gondor cells that are the range's drawn crest - that is a redesign of Gondor, not a corridor a step out of place, and
+  it wants the owner's word. **The Iron Hills need nothing:** no cell on their borders stands above them. **Read and
+  left, all under the line:** Mirkwood (7, 33) at 206 with half its samples over 200 against 197 north of it, Eriador
+  (17, 6) at 197 against 180, Nurn (27, 38) 207 and (28, 38) 197 - both below the wall columns beside them - Lorinand
+  (16, 24) 219 and (17, 24) 216 against 268 and 271 to the west, and the Anduin's vale at (11, 25) to (13, 25) at 225,
+  223 and 214 against 277, 263 and 268. Each of those is a cell sitting *below* the mountain it borders, which is the
+  east flank falling to the river and the range's own face. **And the other direction, found and not touched:** a
+  hundred-odd mountain cells are drawn on ground no mountain would own - `WHITE_MOUNTAINS` at (25, 12) has a mean of
+  31 and at (24, 11) of 25, `BLUE_MOUNTAINS` on rows 13 to 19 runs 28 to 180, `HITHAEGLIR` on rows 1 to 4 54 to 120,
+  and the Ash Mountains' northern wall on rows 21 to 23 sits at 110 to 190. That needs its own pass. **Seen:**
+  `compileJava -x createMinecraftArtifacts` exit 0, diff-check clean, and `ardaBiome` after the change - row 7 reads
+  the Grey Mountains across columns 25 to 32, column 6 reads the Blue Mountains at row 16, column 37 reads the Ash
+  Mountains on rows 27 and 28. **Not seen in a world:** compiled only; new chunks only.
+
 - **Lórien stays one column, and the Dimrill Dale's measurement is written down rather than remembered.** The question
   after the crest fix was whether Lórien should get its rows 13 and 14 back now that column 24 is mountain, and it was
   answered off the drawing, not off the cells: `ardaSample -PprobeArgs="box 6144 -3776 7808 -2432 64"` reads 594

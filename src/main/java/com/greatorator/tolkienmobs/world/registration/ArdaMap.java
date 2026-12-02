@@ -3438,6 +3438,21 @@ public final class ArdaMap {
         // Column 23 on row 18 is *not* in this list although its middle reads 157: seven tenths of the cell is over
         // 200 at a mean of 213, which is the range's southern crest and not a slope.
         fill(map, Country.FIRIEN, 20, 17, 20, 18);
+        // The Grey Mountains are painted a row north of their rock. Row 7 across columns 25 to 32 reads 245 to 276
+        // with every one of its samples over 200, while the range's own row 6 is 197 to 246 and its row 5 145 to 201 -
+        // so the crest sat in the Anduin's vale and in Mirkwood, and the mountain stood on its own northern shoulder.
+        // The reading is the one the Misty Mountains were given: the highest cells are the range's. Columns 24 (already
+        // Hithlaegir) and 33 (206 at half its samples) are left as they are, the first because it is the Misty's own
+        // northern end and the second because half a cell is not a crest.
+        fill(map, Country.ERED_MITHRIN, 25, 7, 32, 7);
+        // The Blue Mountains' ridge stands at column 6, not at the range's eastern column 5: 234 blocks at row 16
+        // with every sample over 200, against 205 for the cell beside it. One cell, on the rock, and the rest of the
+        // seaboard keeps its own ground - column 5 at 190 to 205 is the range's true east face and stays.
+        fill(map, Country.BLUE_MOUNTAINS, 6, 16, 6, 16);
+        // The Ash Mountains' western wall reaches a column further east than its cells: column 37 on rows 27 and 28
+        // reads 243 and 244 with 94 per cent over 200, against 217 and 203 at column 36, so the wall's crest was being
+        // grown as Nurn. Column 38 (207 and 197, half over) is left to Nurn.
+        fill(map, Country.ASH_MOUNTAINS, 37, 27, 37, 28);
         fill(map, Country.LINDON, 2, 19, 2, 19);
         fill(map, Country.ERIADOR, 17, 19, 17, 19);
         fill(map, Country.WILD_WOOD, 27, 19, 27, 19);

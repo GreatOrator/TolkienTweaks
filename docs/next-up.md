@@ -73,6 +73,18 @@ ground is column 22, the dale's floor at 132-231, and column 25 at 165-190, whic
 **Decision:** one column, 24 on rows 15-18, and no code change. The full table and the rejected quarter-cell are in
 `docs/HANDOFF.md`. **Not seen in a world:** unwarped drawing heights only.
 
+**The five other ranges are audited: three were a corridor out of place and are fixed, one is a real question, one has
+nothing to fix.** Every cell was given its min, mean, max and share of rock, then each vale or wood cell compared with
+the mountain cell it borders; clear meant 15 blocks above that neighbour with three quarters of it over 200.
+`ERED_MITHRIN` now holds row 7 across columns 25-32 (245-276, all over 200, against its own 197-246 one row north),
+`BLUE_MOUNTAINS` holds column 6 at row 16 (234, all over) and `ASH_MOUNTAINS` holds column 37 on rows 27-28 (243 and
+244, 94 per cent). **`WHITE_MOUNTAINS` is the open question:** its cells are drawn 25-219 while the ground one to two
+rows south is 205-263 across twelve Gondor cells that are its crest - a redesign of Gondor, so it waits on the owner.
+**`IRON_HILLS` needs nothing.** Left under the line, each below the mountain it borders: Mirkwood (7, 33) 206, Eriador
+(17, 6) 197, Nurn (27, 38) 207 and (28, 38) 197, Lorinand (16, 24) 219 and (17, 24) 216, the Anduin's vale (11-13, 25)
+225, 223, 214. **Also found, not touched:** a hundred-odd mountain cells drawn on ground no mountain would own, the
+White Mountains' western cells at a mean of 31 among them. **Not seen in a world:** compiled only.
+
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in

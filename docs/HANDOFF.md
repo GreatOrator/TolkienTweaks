@@ -1161,3 +1161,49 @@ is the vale and the river. A quarter-cell patch at the south-east corner of (24,
 that country. Nothing in `ArdaMap` changed for this; the measurement and the reasoning are kept here so the question
 does not have to be re-run from scratch. The heights are unwarped: a world moves the lookup up to 192 blocks either
 way, which cannot reorder a hundred-block difference.
+
+## 2 December 2026 - the other five ranges, audited
+
+After the Misty Mountains, the same reading over White Mountains, Ash Mountains, Blue Mountains, Ered Mithrin and Iron
+Hills. The instrument: `ardaSample -PprobeArgs="box -5120 -10240 19456 8192 128"`, 27,991 columns over the whole
+drawing, bucketed per cell in `build/tmp/mountains.py` and `build/tmp/mountain-borders.py`. Two numbers per cell decide
+it - the mean of the drawn ground and the share of blocks over 200 - and the test that matters is *comparative*: a
+vale or wood cell is wrong when it stands above the mountain cell it borders. Clear meant 15 blocks above that
+neighbour with three quarters of it over 200.
+
+| range | vale or wood cell | its ground | the mountain's cell | difference | verdict |
+| --- | --- | --- | --- | --- | --- |
+| Ered Mithrin | (7, 25), (7, 26) Gladden | 252, 254 (100%) | (6, 25), (6, 26) 210, 213 | +42, +41 | fixed |
+| Ered Mithrin | (7, 27)-(7, 32) Mirkwood | 265, 276, 276, 275, 260, 245 (100%) | (6, 27)-(6, 32) 216-232 | +13 to +51 | fixed |
+| Blue Mountains | (16, 6) Eriador | 234 (100%) | (16, 5) 205 | +29 | fixed |
+| Ash Mountains | (27, 37) Nurn | 243 (94%) | (27, 36) 217 | +26 | fixed |
+| Ash Mountains | (28, 37) Nurn | 244 (94%) | (28, 36) 203 | +41 | fixed |
+| White Mountains | (27, 21) Gondor | 263 (100%) | (26, 21) 219 | +44 | not a slip - see below |
+| White Mountains | (27, 22) Gondor | 217 (75%) | (26, 22) 157 | +60 | not a slip - see below |
+| Ered Mithrin | (7, 33) Mirkwood | 206 (50%) | (6, 33) 197 | +9 | left, half a cell |
+| Blue Mountains | (17, 6) Eriador | 197 (50%) | (17, 5) 180 | +17 | left, half a cell |
+| Ash Mountains | (27, 38), (28, 38) Nurn | 207 (62%), 197 (44%) | (27, 36), (28, 36) 217, 203 | -10, -6 | left |
+| Misty Mountains | (16, 24), (17, 24) Lorinand | 219 (75%), 216 (62%) | (16, 23), (17, 23) 268, 271 | -49, -55 | left - below the mountain |
+| Misty Mountains | (11-13, 25) the Anduin's vale | 225, 223, 214 (75%) | (11-13, 24) 277, 263, 268 | -52, -40, -54 | left - the east flank |
+
+The three fixes are three fills in the late block of `draw()`, each with its numbers in the comment:
+`fill(map, Country.ERED_MITHRIN, 25, 7, 32, 7)`, `fill(map, Country.BLUE_MOUNTAINS, 6, 16, 6, 16)` and
+`fill(map, Country.ASH_MOUNTAINS, 37, 27, 37, 28)`. Note the argument order - the fills take **column** first and row
+second. The Blue one was written as `16, 6` on the first attempt, which painted a mountain cell in northern Eriador at
+(6, 16) instead of the ridge at (16, 6); the probe run over the window caught it, the line was corrected, and the
+Eriador cell was read back as Eriador before the commit.
+
+**The White Mountains are the open question.** Their cells are drawn 25 to 219 - the western end at a mean of 31 - while
+the ground one and two rows south of them is 205 to 263 across twelve Gondor cells, which is where the poster's crest
+stands. Handing those over would put Gondor's interior under a mountain biome: a map decision, not a corridor a step out
+of place, so it waits on the owner's word.
+
+**Iron Hills:** no cell on their borders stands above them; nothing to fix.
+
+**Found in the other direction, and not touched:** a hundred-odd mountain cells are drawn on ground no mountain would
+own - `WHITE_MOUNTAINS` (25, 12) mean 31 and (24, 11) mean 25, `BLUE_MOUNTAINS` rows 13 to 19 at 28 to 180,
+`HITHAEGLIR` rows 1 to 4 at 54 to 120, the Ash Mountains' northern wall on rows 21 to 23 at 110 to 190. That is a pass
+of its own, and it has to decide whether those cells are mountains the poster drew low or cells that belong to their
+neighbours.
+
+**Not seen in a world:** compiled only; the cells reach chunks generated after this build.
