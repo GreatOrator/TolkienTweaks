@@ -1261,3 +1261,71 @@ drawing underneath the world, which is the thing a fill changes.
 
 **Not seen in a world:** the drawing read off the game, whole and over windows at 64 and 128; nothing has generated
 with it.
+
+## 2 December 2026 - the White Mountains moved onto their crest, and the other ranges read
+
+`fill(map, Country.WHITE_MOUNTAINS, 11, 25, 34, 26)` became rows 26-27, columns 15-29, with row 25 handed to the
+ground below it. The instrument was `ardaBiome -PprobeArgs="24 30 17 28"` before and after, and `ardaAudit` whole.
+
+Before, the corridor's cells at their middles:
+
+```
+ 24  DUN DUN DUN DUN DUN DUN ROH ROH ROH ROH MAR MAR
+ 25  WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT
+ 26  WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT
+ 27  GON GON GON GON GON GON GON GON GON GON GON GON
+ 28  GON GON GON GON GON GON GON GON GON GON GON GON
+```
+
+After:
+
+```
+ 24  DUN DUN DUN DUN DUN DUN ROH ROH ROH ROH MAR MAR
+ 25  GON GON GON GON GON GON ROH ROH ROH ROH ROH ROH
+ 26  WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT
+ 27  WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT WMT
+ 28  GON GON GON GON GON GON GON GON GON GON GON GON
+```
+
+Row 25 goes to Rohan from column 23 and to Gondor west of it: the shelf at columns 11-22 has no land country under it
+at rows 27-31 (the Bay of Belfalas), so leaving it unpainted opens a sea hole in country drawn at 38 to 94 blocks.
+**Columns 11-14 keep a single row, 26**, and that is a measurement rather than a tidy-up: row 27 there is drawn 13,
+55, 79 and 82, which is the bay, and painting the range over it put a mountain biome on a shore at sea level. The
+first attempt did exactly that - the probe showed `WAR` at columns 12-14 turning to `WMT` - so the fill was split into
+`11, 26, 14, 26` and `15, 26, 29, 27`.
+
+**What the audit says after the move.** Clear cells went from one to four, and every one of them is at row 28:
+
+| cell | Gondor | the range beside it | grant |
+| --- | --- | --- | --- |
+| (28, 19) | 255, every reading over 200 | (27, 19) 186 | +69 |
+| (28, 20) | 257, every reading over 200 | (27, 20) 221 | +36 |
+| (28, 22) | 255, every reading over 200 | (27, 22) 216 | +39 |
+| (28, 23) | 239 at 87 per cent | (27, 23) 181 | +58 |
+| (28, 24) near | 219 at 68 per cent | (27, 24) 136 | +83 |
+| (28, 18) near | 207 at 62 per cent | (27, 18) 166 | +41 |
+
+Row 26 reads 179 across those columns, row 27 213, and row 28 251 - so the drawn crest is row 28, and moving the
+range from 25-26 to 26-27 put it on the northern half of its ridge rather than on the ridge. Rows 27-28 is what the
+numbers point at, or a three-row range; both change more than a move and were left for the owner. Mountain cells
+drawn on low ground fell 111 to 101, because row 25's low cells are no longer the range's.
+
+**The other ranges, read and not moved.** For each, the fill's cells against where the rock line actually stands:
+
+| range | painted | the rock | offset |
+| --- | --- | --- | --- |
+| Hithaeglir | columns 19-23 | 22-24, at 245-300 on the northern rows | about a column east |
+| Blue Mountains | columns 3-5 | 5-6, at 180-234 on rows 10-16 | about a column east |
+| Ash Mountains, west wall | columns 34-36 | 36-37, at 203-244 | about a column east |
+| White Mountains | rows 26-27 | 27-28, at 239-257 on row 28 | about a row south |
+| Ered Mithrin | rows 5-7 | 6-7, at 197-276 | on it, since row 7 became the range's |
+| Iron Hills | rows 6-7 and 11-12 | nothing at or over 200 within reach | not off it - drawn low, 132-157 |
+| Gundabad | four cells | 206 against 211 east | on it |
+
+The direction is the same in every case that is off: the fill sits **north or west** of its rock, never the other way.
+Which axis it shows on follows the range's shape - a north-south range reads as a column east, an east-west range as
+a row south - so the seven are consistent with a single offset of about a cell rather than five unrelated slips.
+**That is a reading, not a proof:** five ranges is a small sample, and nothing has been measured against
+`Reference/ME_Terrain_albedo.png` directly, which is what would settle it.
+
+**Not seen in a world:** compiled only; every number here is the drawing read off the game.

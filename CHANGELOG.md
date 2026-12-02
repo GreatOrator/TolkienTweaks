@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The White Mountains moved a row south onto the crest they are drawn under, and the audit says they are still a
+  row short.** They were rows 25-26 across columns 11-34 while row 27, the ground under them, reads 110 to 267 - so
+  the range sat on its own foothills and the highest cells of the corridor were Gondor's, which was the audit's one
+  clear finding at (27, 21). They are rows 26-27 now, columns 15 to 29, and row 25 went back to the ground below it:
+  Rohan from column 23 and Gondor west of that, because the shelf above the Bay of Belfalas has no land country under
+  it and would have opened as a sea hole. **Columns 11 to 14 keep one row only** - row 27 there is the bay, drawn 13
+  to 79, so the western end stays at row 26 rather than growing out over the water. **The audit after the move: one
+  clear cell became four, all of them at row 28** - Gondor drawn 255 at (28, 19) against the range's 186, 257 at
+  (28, 20) against 221, 255 at (28, 22) against 216 and 239 at (28, 23) against 181, with a fifth close behind at
+  (28, 24) 219 against 136 and (28, 18) 207 against 166. **That is the measurement talking:** the crest is row 28,
+  drawn 239 to 257, not row 27 at 181 to 221, so the range is now on the northern half of its own ridge rather than
+  off it. Whether it goes to rows 27-28 or takes a third row is the owner's call, and nothing was moved further.
+  Mountain cells drawn on low ground fell from 111 to 101, because row 25's low cells are Rohan's and Gondor's now.
+  **Checked with the same instrument the other ranges were:** `ardaBiome -PprobeArgs="24 30 17 28"` before and
+  after, and `ardaAudit` whole - `compileJava` exit 0, diff-check clean. **Not seen in a world:** compiled only; the
+  cells reach chunks generated after this build.
+  **And the other ranges, read but not moved:** the fill sits one cell **north or west** of its rock in every one
+  that is off at all, never the other way - Hithaeglir paints columns 19-23 with its rock at 22-24, the Blue
+  Mountains paint 3-5 with theirs at 5-6, the Ash Mountains' west wall paints 34-36 with its at 36-37, and the White
+  Mountains are one row south of theirs as above. Which axis it shows on follows the range's own shape - a
+  north-south range reads as a column east, an east-west range as a row south - so the seven look like one offset of
+  about a cell rather than five separate slips. Ered Mithrin is on its rock now that row 7 is its own, the Iron
+  Hills are not off their rock but drawn low (132 to 157 across all ten cells, with no rock within reach), and
+  Gundabad's four cells sit at 206 against 211 to the east. **Two of the offsets are suggestive, not proven:** five
+  ranges is a small sample and no drawing was measured against the mask it was cut from.
+
 - **The audit is a task now, not a folder of throwaway scripts.** `ardaAudit` reads Arda's drawing against itself
   with no world: every cell at a grid of points across its own 512 blocks - sixteen at the default step of 128 - and
   reports the two ways a fill has been found wrong. First, **every vale or wood cell standing above the mountain cell

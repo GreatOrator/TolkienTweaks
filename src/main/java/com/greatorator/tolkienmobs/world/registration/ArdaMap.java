@@ -3355,8 +3355,18 @@ public final class ArdaMap {
 
         // The Mark, the white wall across the middle of the south, and Gondor below it.
         fill(map, Country.ROHAN, 23, 20, 29, 24);
-        fill(map, Country.WHITE_MOUNTAINS, 11, 25, 34, 26);
         fill(map, Country.GONDOR, 16, 27, 30, 30);
+        // The White Mountains are drawn a row north of their rock. Rows 25 and 26 read 76 to 219 at their middles
+        // while row 27, the crest they stand under, is 110 to 267 - so the range sat on its own foothills and the
+        // highest ground of the corridor was Gondor's, which is the audit's one clear cell at (27, 21). It moves a
+        // row south onto that crest rather than growing a third row, and gives up row 25 to the ground below it:
+        // Rohan east of column 23, Gondor west of it, where the drawn shelf above the Bay of Belfalas has no land
+        // country under it and would open as a sea hole. It stops at column 29 because Ithilien and the Ash Mountains
+        // paint over 30 to 34 and always have.
+        fill(map, Country.WHITE_MOUNTAINS, 11, 26, 14, 26);
+        fill(map, Country.WHITE_MOUNTAINS, 15, 26, 29, 27);
+        fill(map, Country.ROHAN, 23, 25, 29, 25);
+        fill(map, Country.GONDOR, 11, 25, 22, 25);
 
         // The Dead Marshes, the Brown Lands and the Dagorlad, north of Mordor's wall.
         fill(map, Country.MARSHES, 27, 22, 28, 24);

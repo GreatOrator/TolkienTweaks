@@ -78,8 +78,9 @@ nothing to fix.** Every cell was given its min, mean, max and share of rock, the
 the mountain cell it borders; clear meant 15 blocks above that neighbour with three quarters of it over 200.
 `ERED_MITHRIN` now holds row 7 across columns 25-32 (245-276, all over 200, against its own 197-246 one row north),
 `BLUE_MOUNTAINS` holds column 6 at row 16 (234, all over) and `ASH_MOUNTAINS` holds column 37 on rows 27-28 (243 and
-244, 94 per cent). **`WHITE_MOUNTAINS` is the open question:** its cells are drawn 25-219 while the ground one to two
-rows south is 205-263 across twelve Gondor cells that are its crest - a redesign of Gondor, so it waits on the owner.
+244, 94 per cent). **`WHITE_MOUNTAINS` has moved onto its crest and is one row short still:** rows 26-27 now, columns 15-29, with
+row 25 handed to Rohan and Gondor. The audit's clear cells are all at row 28 - Gondor drawn 239-257 against the
+range's 181-221 - because the crest is row 28, not 27. Rows 27-28, or a third row, is the next decision.
 **`IRON_HILLS` needs nothing.** Left under the line, each below the mountain it borders: Mirkwood (7, 33) 206, Eriador
 (17, 6) 197, Nurn (27, 38) 207 and (28, 38) 197, Lorinand (16, 24) 219 and (17, 24) 216, the Anduin's vale (11-13, 25)
 225, 223, 214. **Also found, not touched:** a hundred-odd mountain cells drawn on ground no mountain would own, the
@@ -95,6 +96,14 @@ reading over 200 against the White Mountains' 219, which is the crest left open 
 and 111 mountain cells on low ground, WHITE_MOUNTAINS 34 of them, ASH_MOUNTAINS 32, HITHAEGLIR 26, BLUE_MOUNTAINS
 18, IRON_HILLS 1. Those 111 are the pass the audit says is still owing, not a regression. **Not seen in a world:**
 unwarped drawing only.
+
+**And the other ranges sit a cell north or west of their rock too, in the same sense.** Hithaeglir paints
+columns 19-23 with its rock at 22-24; the Blue Mountains paint 3-5 with theirs at 5-6; the Ash Mountains' west
+wall paints 34-36 with its at 36-37. Each shows on the axis its own shape runs along - a north-south range
+reads as a column east, an east-west range as a row south - so it looks like one offset of about a cell rather
+than separate slips. Ered Mithrin is on its rock now that row 7 is its own; the Iron Hills are not off their
+rock, they are drawn low (132-157 across all ten cells with no rock within reach); Gundabad is at 206 against
+211 east. **Nothing was moved** and nothing is proven - five ranges is a small sample.
 
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
