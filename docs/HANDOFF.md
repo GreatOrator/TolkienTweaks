@@ -1329,3 +1329,48 @@ a row south - so the seven are consistent with a single offset of about a cell r
 `Reference/ME_Terrain_albedo.png` directly, which is what would settle it.
 
 **Not seen in a world:** compiled only; every number here is the drawing read off the game.
+
+## 2 December 2026 - Rauros read off the drawing, and it is not there
+
+The owner asked after the area at the Emyn Muil's southern end: Nen Hithoel, the lake, the falls of Rauros into the
+Wetwang - the ground the Fellowship walks into Gondor over. Read with `ardaSample -PprobeArgs="box 8600 512 11300
+2200 64"` and against the reference masks themselves.
+
+**No fall.** The Anduin's water surface and bed, southward:
+
+| z | 1024 | 1280 | 1536 | 1664 | 1792 | 2048 | 2304 | 2496 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| water | 124 | 125 | 124 | 122 | 121 | 126 | 119 | 117 |
+| bed | 113 | 111 | 113 | 111 | 111 | 113 | 108 | 106 |
+
+One block every two hundred or so, all the way through the latitude the falls belong at. Water is laid per column
+from the lake or river's own level, so with a bed this even there is no cascade to fall down.
+
+**No lake.** `lakes.png` and `lake-ids.png` carry six sheets, and their extents on the drawing are:
+
+| sheet | blocks west to east | north to south |
+| --- | --- | --- |
+| 1 | x 248 to 760 | z -5176 to -4608 |
+| 2 | x 11424 to 11552 | z -5120 to -4704 |
+| 3 | x 18608 to 19040 | z -4368 to -4104 |
+| 4 | x 2656 to 3016 | z -3736 to -3456 |
+| 5 | x 16336 to 18792 | z -1400 to 1160 |
+| 6 | x 14312 to 16592 | z 6488 to 7640 |
+
+Nothing within 6,400 blocks of x 9,900, z 1,300, where the lake belongs. Nen Hithoel is missing from the reference,
+so no amount of work in `ArdaMap` would have brought it in.
+
+**And the geography around it is a row short.** The Emyn Muil is two cells, (22, 29) and (22, 30) - x 9728 to 10752,
+z 1024 to 1536 - drawn 111 to 179, and the Dead Marshes begin at z 1536 straight under them. The Anduin at those
+latitudes runs at x 8768 to 9280, inside the Wetwang's own cells (x 8704 to 9728) and 450 to 960 blocks west of the
+hills, so the marsh stands on both banks instead of the river marking the boundary between them. At z 1024 it is one
+column wide at 8792, with Rohan west of it and marsh east.
+
+**What a fix needs**, for whoever takes it: a lake sheet for Nen Hithoel in `lakes.png` and `lake-ids.png` (baked by
+`tools/arda_lake_ids.py`), a bed fifteen to twenty blocks lower below its outlet - either a re-bake of `height.png` or
+a hand-laid step like the Gundabad pass - and a second row for the Emyn Muil, or the marsh moved a row south, so
+there is ground between the hills and the Dead Marshes. **Nothing was changed on 2 December 2026.** The owner wants
+to stand in it before it is built, so the note is to walk the Anduin from Lórien's southern end to the Dead Marshes
+and judge the flat river and the two-bank marsh on the ground first.
+
+**Not seen in a world:** drawing and masks only; no chunk of it has been generated.

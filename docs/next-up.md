@@ -105,6 +105,24 @@ than separate slips. Ered Mithrin is on its rock now that row 7 is its own; the 
 rock, they are drawn low (132-157 across all ten cells with no rock within reach); Gundabad is at 206 against
 211 east. **Nothing was moved** and nothing is proven - five ranges is a small sample.
 
+**Rauros is not in the drawing at all, and it wants a look in a world before anything is done about it.** The
+landmark at the southern end of the Emyn Muil - Nen Hithoel, the lake the Fellowship is on, dropping over the falls
+into the Wetwang - has neither a lake nor a fall. Measured off the drawing: the Anduin's water surface runs 124 at z
+1024, 125 at 1536, 122 at 1664, 121 at 1792 and 117 at 2496, about a block every two hundred, over a bed of 113 to
+106 - a flat river, with no step anywhere near the hills' southern end. And the water there is the river alone: the
+reference `lakes.png` has six sheets and none of them is within six thousand blocks of the Emyn Muil, so Nen Hithoel
+was never in the map the world is cut from. The hills are one row, (22, 29-30), drawn 111 to 179, with the Dead
+Marshes beginning at z 1536 straight below them - there is no room between the hills and the marsh for a lake, and
+the river runs at x 8768 to 9280, four hundred to nine hundred blocks west of the hills' own edge at 9728, so the
+marsh is on both banks rather than the river being the boundary between them. **Nothing was changed.** What it would
+take: a lake sheet in `lakes.png` and `lake-ids.png` for Nen Hithoel (the bake tools are `tools/arda_lake_ids.py`),
+a drop of fifteen to twenty blocks in the bed below its outlet - the height raster has none, so it is either a re-bake
+of `height.png` or a hand-laid step of the kind the Gundabad pass and the Bruinen's fine bake already are - and the
+Emyn Muil taking a second row, or the marsh moving south, to leave ground between the hills and the Dead Marshes.
+**Check in a world first:** walk the Anduin from Lórien's southern end to the Dead Marshes and see what the flat
+river reads as, and whether the marsh on both banks is as wrong on the ground as it looks on the drawing. **Not seen
+in a world:** drawing and masks only.
+
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in
