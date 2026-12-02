@@ -125,9 +125,9 @@ public final class Roads {
             // does not leave this block anymore (see below), so the reason for the reversal went with it.
 
             /* Hobbiton -> Bucklebury */
-            new Named("tolkienmobs:roads/planned_597_-2787_864_-2509", Kind.WILD, false, at(597, -2787),
-                    at(864, -2509), null, false),
-            new Named("tolkienmobs:roads/planned_864_-2509_1140_-3131", Kind.WILD, false, at(864, -2509),
+            new Named("tolkienmobs:roads/planned_864_-2509_597_-2787", Kind.WILD, false, at(864, -2509),
+                    at(597, -2787), null, false),
+            new Named("tolkienmobs:roads/planned_864_-2509_1140_-3131", Kind.WILD, false, at(597, -2787),
                     at(1140, -3131), null, false),
             new Named("tolkienmobs:roads/planned_1140_-3131_1379_-3183", Kind.WILD, false, at(1140, -3131),
                     at(1379, -3183), "bucklebury", false),
@@ -166,29 +166,9 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_2378_-2931_3241_-2754", Kind.WILD, false, at(2378, -2931),
                     at(3241, -2807), null, false),
             new Named("tolkienmobs:roads/planned_3241_-2754_4955_-2803", Kind.WILD, false, at(3241, -2807),
-                    at(4955, -2803), null, false),
-
-            /* Great East Road -> Last Bridge */
-            // The owner laid this stretch on 1 December 2026 and it is written here the same day: from the pin
-            // he stood at 5029, -2803, west across the Mitheithel and on to 4956, -2803, which is the block the
-            // leg above ends beside. **It is planned straight** - the `true` below - at his word of the same day,
-            // after he walked home and asked why the leg had looped: the search spent 333 stations on 74 blocks,
-            // left the line to cross the Mitheithel where its lanes read shallow, came back over the same channel
-            // to do it - three spans where one was owed - and reached seventy blocks north of the pin on the way.
-            // A line from 4956, -2803 to 5029, -2803 is the whole of what this leg is, and told to go straight the
-            // same two ends plan one line of 74 blocks across a channel 55 columns wide at the drawing - some 37
-            // once the map's own bank cut is taken off, well inside the 96 a span will bridge - so the road is the
-            // line and the river is one span.
-            // The word is the other reason the line is more than two ends: Roads.BRIDGES still names no block on
-            // the water for the Last Bridge, so a span finds the stone pair by the pieces its own plan was written
-            // with and by nothing else - planned from this table without the word, it would stand the standard oak
-            // bridge over the river in a world that has no note of his plan. The save he laid it in, `World Gen -
-            // Michael Delving`, still keeps the seven sections the search found (`_2`, `_3`, `_4` and `_bridge_1`
-            // to `_bridge_3`): a plan is read back from its own store, so that world keeps the looped line until the
-            // road is forgotten and planned again. Its surface there is gravel, grass and dirt path, which is
-            // Kind.WILD's own mix, three wide.
-            new Named("tolkienmobs:roads/planned_5029_-2803_4956_-2803", Kind.WILD, false, at(5029, -2803),
-                    at(4956, -2803), "lastbridge", true)
+                    at(4957, -2829), null, false),
+            new Named("tolkienmobs:roads/planned_4957_-2829_5034_-2829", Kind.WILD, false, at(4957, -2829),
+                    at(5034, -2829), "lastbridge", true)
             );
     /**
      * Every road the world knows about, which is nothing until one is named.
