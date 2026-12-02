@@ -1104,3 +1104,26 @@ shelf to put a wood on. That is the tightest the drawing can be read without inv
 
 **Not seen in a world:** compiled only. The change reaches chunks generated after this build; a world that already
 holds the old cells keeps them.
+
+## 2 December 2026 - rows 17 to 20, checked the same way
+
+After the crest and the vale, the owner pointed at rows 17-20: column 20 on rows 17-18 and column 23 on row 18, all
+reading 150 to 160 at their middles. The check is the one that settled the crest - read every cell at 64 blocks
+across its own 512 rather than at the middle, and judge by how much of the cell is actually rock.
+
+| cell | min | mean | max | share over 200 | verdict |
+| --- | --- | --- | --- | --- | --- |
+| (20, 17) | 136 | 160 | 199 | 0% | no rock at all - Firien's |
+| (20, 18) | 109 | 158 | 212 | 8% | an eighth of a sliver - Firien's |
+| (21, 17) | 186 | 234 | 269 | 88% | the rock is here |
+| (21, 18) | 145 | 228 | 291 | 78% | the rock is here |
+| (23, 18) | 143 | 213 | 275 | 70% | the owner's suspect, but this is the crest |
+| (23, 19) | 134 | 179 | 236 | 22% | left alone - within seven blocks of Lórien's own shelf |
+| (22, 20) | 196 | 245 | 291 | 98% | the rock is here |
+
+Only the first two moved: `fill(map, Country.FIRIEN, 20, 17, 20, 18)` in the same late block as the western-foot
+fills above, with the numbers in the comment. Column 23 on row 18 keeps the mountain even though its middle is the
+number that drew the owner's eye, because a middle is one sample of sixty-four and this cell's other sixty-three are
+mostly mountain.
+
+**Not seen in a world:** compiled only; new chunks only.

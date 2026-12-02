@@ -3432,6 +3432,12 @@ public final class ArdaMap {
         // cells on its crest rather than six across the slope.
         fill(map, Country.ETTENMOORS, 19, 7, 19, 9);
         fill(map, Country.RHUDAUR, 19, 10, 19, 11);
+        // And the same foot further south, at Lorien's latitude. Column 20 on rows 17 and 18 is drawn 136 to 199 and
+        // 109 to 212 - nothing over 200 in the first and an eighth of the second - while the rock stands at column 21,
+        // where 88 and 78 per cent of the blocks are over 200. Firien already holds the foot below them, at row 19.
+        // Column 23 on row 18 is *not* in this list although its middle reads 157: seven tenths of the cell is over
+        // 200 at a mean of 213, which is the range's southern crest and not a slope.
+        fill(map, Country.FIRIEN, 20, 17, 20, 18);
         fill(map, Country.LINDON, 2, 19, 2, 19);
         fill(map, Country.ERIADOR, 17, 19, 17, 19);
         fill(map, Country.WILD_WOOD, 27, 19, 27, 19);

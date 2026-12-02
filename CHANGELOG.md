@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The range's western foot at Lórien's latitude is Firien's again, and column 23 on row 18 keeps its rock.**
+  Checking rows 17 to 20 the way the crest was checked - every cell read at 64 blocks across its own ground instead
+  of at one middle - found two more mountain cells with no rock under them. Column 20 on row 17 is drawn 136 to 199
+  with not one sample over 200 (mean 160), and on row 18 at 109 to 212 with an eighth over (mean 158); the rock
+  stands at column 21 on those rows, where 88 and 78 per cent of the cell is over 200. Both are `FIRIEN` now, which
+  already held the foot below them at row 19. **The owner's third suspect, column 23 on row 18, is not a mismatch:**
+  its middle reads 157, which is what drew the eye, but seven tenths of that cell is over 200 at a mean of 213 - it
+  is the range's southern crest, 231 to 292 on the row above - so it keeps its rock, which is the rule this check is
+  held to. **Read and left alone for the same reason:** column 23 on row 19 (mean 179, 22 per cent over 200, within
+  seven blocks of the shelf Lórien itself stands on) and column 22 on row 20 (98 per cent over 200). **Seen:**
+  `compileJava -x createMinecraftArtifacts` exit 0, diff-check clean, and `ardaBiome` on rows 16 to 21 before and
+  after - column 20 reads `FIRIEN` on rows 17 and 18 where it read `HITHAEGLIR`, and nothing else in the window
+  moved. **Not seen in a world:** compiled only, and only chunks generated after this build carry it.
+
 - **The Anduin's vale is off the Misty Mountains' crest, the range's low western foot is back with its own
   countries, and Lórien is the shelf between them.** The audit's last loose end was column 24 on rows 7 to 14: eight
   cells the gap-closing pass gave to `GLADDEN`, and the highest ground in the whole corridor - 284, 213, 274, 268,

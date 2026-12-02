@@ -54,6 +54,15 @@ prints the cells and the drawn heights at the same middles, so a country on the 
 against its neighbour's. **Not seen in a world:** compiled only - the change reaches chunks generated after it, and
 no world has loaded since.
 
+**The southern stretch of the range is checked cell by cell, and one more foot came off it.** Reading rows 17-20
+at 64 blocks across each cell rather than at its middle (`ardaSample -PprobeArgs="box 4608 -1536 8704 512 64"`)
+found column 20 on rows 17 and 18 drawn 136-199 and 109-212, with nothing and an eighth of those cells over 200, while
+the rock stands at column 21 at 88 and 78 per cent - so they are Firien's now, the country that held the foot below
+them. Column 23 on row 18 stays the mountain although its middle reads 157: 70 per cent of the cell is over 200 at a
+mean of 213, which is the crest and not a slope. **Left alone on purpose:** column 23 on row 19 (mean 179, 22 per
+cent over 200 - within seven blocks of the shelf Lórien stands on) and column 22 on row 20 (98 per cent over 200).
+**Not seen in a world:** compiled only; the cells reach new chunks.
+
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in
