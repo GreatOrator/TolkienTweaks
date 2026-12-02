@@ -1546,3 +1546,14 @@ planted leaf now carries `persistent` true, which is the one state that keeps a 
 bookkeeping this pass never does; writing a distance per leaf was the alternative and it is worse here, because it
 has to be right on every leaf and it is a number nothing else in the pass computes. The cost, recorded rather than
 hidden: felling one of these oaks leaves the crown standing where a vanilla oak's would drop.
+
+## 2 December 2026 (sixth) - the cut, bare, for measuring a trim
+
+The owner asked to see the raw Rivendell build in the mod's flat test world, with no frills, to judge how much can be
+trimmed from it. Nothing that stood the city was frill-free: `band` and `summon` underpin the floor band, dress the
+ground to the build's outline when the last piece lands, put the folk in and write the marker. `/tmcity raw` therefore
+plants the corner under the caller's feet on the world's own ground and lays the pieces band by band with `lay` and
+nothing else - `lay` itself forces the chunks it writes, so the whole 554 by 512 cut comes in from one player's view -
+and it records nothing: no marker, no `Campaign` origin, no underpinning, no dress, no folk. It reports the box and
+the height, and can be run again elsewhere for a second copy to compare. The cut is 584 pieces, 554 x 512 across, 244
+tall, six bands of 48 (`rivendell.parts`, frame 0,0,0 to 553,243,511). **Not seen in a world:** compiled only.

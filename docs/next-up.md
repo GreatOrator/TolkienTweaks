@@ -6,6 +6,14 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**Rivendell, bare, in `Mod Test`.** `/tmcity raw` stands the cut with nothing around it: the corner goes under your
+feet on the ground the world already has, all 584 pieces go down band by band, and nothing else is written - no
+dressing, no shoulder, no underpinning, no marker, no folk - so the build can be read as a build. It is 554 by 512
+across and 244 tall (six 48-high bands), which in the flat world is a city standing on the grass with the rock it was
+cut out of still around it. **What is owed: the look** - stand where the low corner should be, run it, then walk it
+and say what can come off; running it again six hundred blocks away holds a second copy beside the first, which is
+how a trim is judged. `/tmcity status` and `/tmcity goto` will not see it, by design.
+
 **A camp's clear is a dome over the camp, not a shaft to the sky.** The inside cut used to take every column of a
 camp's footprint down from its crown to the build's floor, so a tent pitched in a wood stood in a hole cut through
 the wood with its trunks in a ring round the rim. `Drape` now clears the footprint's own oval grown by a block

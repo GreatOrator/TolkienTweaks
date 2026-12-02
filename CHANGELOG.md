@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **`/tmcity raw` stands the cut and nothing else, so the build can be looked at on its own.** Every word that
+  stood the city was also a word about its ground: `band` and `summon` underpin the floor band with dirt, dress the
+  ground to the build's own outline the moment the last piece is down, put the folk in it, and write the marker the
+  raise and the campaign read. None of that belongs in a world made to see what the build itself is, so `raw` plants
+  the corner under the caller's feet on the ground the world already has and lays the 584 pieces band by band - no
+  dress, no shoulder, no underpinning, no marker, nobody standing in it - then says the box it laid and how tall it
+  stands. Nothing is written down, which is the point: the world does not think it holds a city, so `/tmcity status`
+  is unchanged, and the word can be run again somewhere else to hold two cuts side by side. The cut is 554 by 512
+  across and 244 tall in six bands. **Checked:** `compileJava` exit 0, diff-check clean. **Not seen in a world.**
+
 - **The oaks the town is given keep their crowns: their leaves are written persistent.** The planting wrote its
   leaves with the leaf's default state and `setBlock(..., 2)`, which changes the block and runs no neighbour
   update. A default leaf carries `distance` seven and `persistent` false, and the distance is the number vanilla

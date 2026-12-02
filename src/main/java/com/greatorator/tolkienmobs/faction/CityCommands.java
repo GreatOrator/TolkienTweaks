@@ -309,6 +309,7 @@ public final class CityCommands {
                         .executes(context -> band(context, 1))
                         .then(Commands.argument("count", IntegerArgumentType.integer(1, 8))
                                 .executes(context -> band(context, IntegerArgumentType.getInteger(context, "count")))))
+                .then(Commands.literal("raw").executes(CityCommands::raw))
                 .then(Commands.literal("relay").executes(CityCommands::relay))
                 .then(Commands.literal("apron").executes(CityCommands::apron))
                 .then(Commands.literal("drape").executes(CityCommands::drape))
@@ -947,6 +948,69 @@ public final class CityCommands {
         // A city laid and left empty of its people is half a city, so the crowd is stood with it.
         if (laid > 0) folk(context);
         return laid;
+    }
+
+    /**
+     * Lays the cut exactly as it was cut, and writes nothing else, so the build can be looked at on its own.
+     * <p>
+     * Every other word that stands the city is a word about the ground as well: {@code band} and {@code summon} dress the
+     * ground to the build when the last piece is down, underpin the floor band with dirt, stand the folk and write the
+     * marker the raise and the campaign read. All of that is right for a city in the valley and wrong for asking what
+     * the build itself is - how tall it really stands, where its mass actually is, and how much of it is there for no
+     * reason. So this word lays the pieces and stops: the corner goes under the caller's feet on the ground the world
+     * already has, band by band, with no dress, no underpinning, no shoulder, no marker and nobody in it.
+     * <p>
+     * Nothing is recorded, which is the point: a build planted here is not a city the world has raised, so the marker is
+     * left alone and {@code /tmcity status} still says what it said. Run it again from somewhere else and there is a
+     * second copy, which is how two cuts are held side by side to see what changed between them.
+     */
+    private static int raw(CommandContext<CommandSourceStack> context) {
+        CommandSourceStack source = context.getSource();
+        ServerLevel level = source.getLevel();
+        Path folder = folder(level);
+        try {
+            List<Part> parts = parts(folder);
+            if (parts.isEmpty()) {
+                source.sendFailure(Component.literal("No pieces in " + folder + " - is the cut there?"));
+                return 0;
+            }
+            int lowX = parts.stream().mapToInt(Part::dx).min().orElse(0);
+            int lowY = parts.stream().mapToInt(Part::dy).min().orElse(0);
+            int lowZ = parts.stream().mapToInt(Part::dz).min().orElse(0);
+            BlockPos feet = BlockPos.containing(source.getPosition());
+            int groundY = level.getHeight(Heightmap.Types.MOTION_BLOCKING, feet.getX(), feet.getZ());
+            BlockPos corner = new BlockPos(feet.getX() - lowX, groundY - lowY, feet.getZ() - lowZ);
+            int laid = 0;
+            int over = 0;
+            for (int height : bands(parts)) {
+                for (Part part : parts) {
+                    if (part.dy() != height) continue;
+                    BlockPos at = corner.offset(part.dx(), part.dy(), part.dz());
+                    if (at.getY() + part.tall() - 1 >= level.getMaxY() || at.getY() < level.getMinY()) {
+                        over++;
+                        continue;
+                    }
+                    lay(level, folder, part, corner);
+                    laid++;
+                }
+            }
+            Box box = Box.of(parts, corner);
+            String spoken = box.spoken();
+            int tall = box.highY() - box.lowY() + 1;
+            int standing = laid;
+            int left = over;
+            source.sendSuccess(() -> Component.literal("The raw cut is down at " + spoken + " - " + standing
+                    + " pieces, " + tall + " blocks tall"
+                    + (left == 0 ? "" : ", " + left + " above the sky and left out")
+                    + ". Nothing else was written: no marker, no ground dressed, no shoulder, no underpinning,"
+                    + " nobody standing in it."), true);
+            LOGGER.info("Rivendell: the raw cut is down at {} - {} pieces, no marker and no ground dressed",
+                    spoken, laid);
+            return laid;
+        } catch (IOException failed) {
+            source.sendFailure(Component.literal("The cut could not be read: " + failed.getMessage()));
+            return 0;
+        }
     }
 
     /** Plants the corner and writes the marker, saying why not when it cannot. */
