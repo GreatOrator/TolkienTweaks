@@ -1207,3 +1207,57 @@ of its own, and it has to decide whether those cells are mountains the poster dr
 neighbours.
 
 **Not seen in a world:** compiled only; the cells reach chunks generated after this build.
+
+## 2 December 2026 - the audit became a task
+
+The measurements behind the range work lived in `build/tmp/*.py`, which a clean build deletes. They are
+`tools/sampleprobe/com/greatorator/tolkienmobs/world/registration/ArdaAuditProbe.java` now, run as `ardaAudit` from
+`tools/sampleprobe.gradle`, so a fill is read the same way whoever is looking at it.
+
+```
+./gradlew -I tools/sampleprobe.gradle ardaAudit -x createMinecraftArtifacts
+./gradlew -I tools/sampleprobe.gradle ardaAudit -PprobeArgs="64" -x createMinecraftArtifacts
+./gradlew -I tools/sampleprobe.gradle ardaAudit -PprobeArgs="128 24 29 18 24" -x createMinecraftArtifacts
+```
+
+`[step] [rowFrom rowTo columnFrom columnTo]`: the readings stand a quarter of the step inside the cell - at 128 they
+are 64, 192, 320 and 448, sixteen to a cell - and the window is optional. The whole drawing is 1,728 cells and takes
+about nine seconds at 128; 64 is four times the readings.
+
+Each cell is given its lowest, mean and highest drawn ground and the share of that ground at or over 200. Two lists
+come out of it, and they are the two ways a fill has been wrong since the ranges were audited:
+
+| reading | what it is | what counts |
+| --- | --- | --- |
+| crest | a vale or wood cell standing above the mountain cell it borders | clear at +15 blocks and 75 per cent rock; listed as near from -30 |
+| mirror | a mountain cell drawn on low ground | under 40 per cent rock, and a mean 10 or more blocks under the height its own country claims |
+
+The thresholds are constants at the head of the probe, so that is the one place to change them; the margin of ten
+blocks on the mirror is there because a cell a block or two under its country's height is not a defect and was
+crowding the report. The mountain set is named explicitly - Hithaeglir, Gundabad, White, Ash, Blue, Ered Mithrin, Iron
+Hills - so a new range has to be added to it deliberately.
+
+**Its first reading, 2 December 2026:** 1,728 cells read, one clear cell and six near enough to read, and 111
+mountain cells on low ground.
+
+| reading | cell | numbers |
+| --- | --- | --- |
+| clear | Gondor (27, 21) | mean 263, every reading over 200, against White Mountains (26, 21) 219, +44 |
+| near | Gondor (27, 22) | 216 at 62 per cent rock, beside 165, +51 - the second White Mountains crest cell |
+| near | Gondor (27, 20) | 221 at 68 per cent, beside 204, +17 |
+| near | Forochel's slopes (8, 4) | 215 at 75 per cent, beside Blue Mountains (9, 4) 221, -6 |
+| near | Eriador (16, 7) | 208 at 81 per cent, beside Blue Mountains (16, 6) 226, -18 - the cell the range took yesterday |
+| near | Rohan (21, 21) | 254, every reading over 200, beside Hithaeglir (20, 21) 272, -18 - the range's southern tip |
+| near | Nurn (27, 38) | 215 at 68 per cent, beside Ash Mountains (27, 37) 244, -29 |
+| mirror | 111 cells | White Mountains 34, Ash Mountains 32, Hithaeglir 26, Blue Mountains 18, Iron Hills 1 |
+| worst | Ash Mountains (21, 43) | mean 23, min 1, max 42, none over 200, against the 150 the country claims |
+| next | White Mountains (26, 12) mean 38, (25, 12) 39; Hithaeglir (1, 19) and (1, 20) 56; Blue Mountains (14, 4) 32, (18, 3) 33, (13, 3) 35 | |
+
+Two things to remember when reading a number off it. The readings stand a quarter of the step inside the cell, not
+on a global grid like `ardaSample`'s box, so a share of rock can differ by a reading either way between the two; the
+same Gondor cell at (27, 22) reads 75 per cent in the 64-block box read of 2 December and 62 here, either side of
+the clear line. And the audit is unwarped: a world moves the lookup up to 192 blocks either way, so this is the
+drawing underneath the world, which is the thing a fill changes.
+
+**Not seen in a world:** the drawing read off the game, whole and over windows at 64 and 128; nothing has generated
+with it.

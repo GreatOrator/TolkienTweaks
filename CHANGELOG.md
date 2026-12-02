@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The audit is a task now, not a folder of throwaway scripts.** `ardaAudit` reads Arda's drawing against itself
+  with no world: every cell at a grid of points across its own 512 blocks - sixteen at the default step of 128 - and
+  reports the two ways a fill has been found wrong. First, **every vale or wood cell standing above the mountain cell
+  it borders**, clear at 15 blocks above that neighbour with three quarters of the cell over 200, and a second list
+  of the ones within 30 blocks under that line, because the drawing is broadly high across the south. Second, **every
+  mountain cell drawn on low ground** - under 40 per cent of it at or over 200, and a mean ten or more blocks under
+  the height its own country claims - tallied by country and worst first. `./gradlew -I tools/sampleprobe.gradle
+  ardaAudit -x createMinecraftArtifacts` reads all 1,728 cells in about nine seconds; `-PprobeArgs="64"` reads each
+  cell sixty-four times instead of sixteen, and `-PprobeArgs="128 24 29 18 24"` a window of rows and columns. **The
+  first reading:** one clear cell, Gondor at (27, 21) at a mean of 263 with every reading over 200 against the White
+  Mountains' 219 beside it - the crest left open on purpose - six near enough to read, and 111 mountain cells on low
+  ground, by country WHITE_MOUNTAINS 34, ASH_MOUNTAINS 32, HITHAEGLIR 26, BLUE_MOUNTAINS 18 and IRON_HILLS 1, the
+  worst the Ash Mountains at (21, 43) drawn at a mean of 23 against the 150 their country claims. **One thing to know
+  when comparing:** the readings stand a quarter of the step inside the cell - 64, 192, 320 and 448 at 128 - so a
+  cell's share of rock can sit a point or two either side of the box samples quoted in the range entries, where
+  (27, 22) read 75 per cent and now reads 62. The scripts in `build/tmp/` are left where they are but nothing depends
+  on them. **Seen:** `compileJava` exit 0, the task run whole and over a window at 64, and `git diff --check` clean.
+  **Not seen in a world:** the drawing is unwarped, and a world moves the lookup up to 192 blocks either way.
+
 - **The Grey, Blue and Ash mountains now hold their own rock; the White Mountains are not a slip and are untouched.**
   An audit of the five ranges other than the Misty Mountains, run the way the crest was: the whole drawing sampled at
   128 blocks (27,991 columns), every cell given its min, mean, max and share of blocks over 200, then each vale or wood

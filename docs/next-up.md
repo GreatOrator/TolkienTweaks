@@ -85,6 +85,17 @@ rows south is 205-263 across twelve Gondor cells that are its crest - a redesign
 225, 223, 214. **Also found, not touched:** a hundred-odd mountain cells drawn on ground no mountain would own, the
 White Mountains' western cells at a mean of 31 among them. **Not seen in a world:** compiled only.
 
+**The audit is a task now, so a bad fill no longer waits for someone to walk into it.** `./gradlew -I
+tools/sampleprobe.gradle ardaAudit -x createMinecraftArtifacts` reads the whole drawing in about nine seconds and
+prints every vale or wood cell standing above the mountain beside it, then every mountain cell drawn on low ground.
+`-PprobeArgs="64"` reads each cell sixty-four times instead of sixteen; `-PprobeArgs="128 24 29 18 24"` a window of
+rows and columns. **Run it after any fill change** and compare: a cell that has appeared in the clear list since the
+last read is the one to look at. **Its first reading** is one clear cell - Gondor at (27, 21), mean 263 and every
+reading over 200 against the White Mountains' 219, which is the crest left open on purpose - six near enough to read,
+and 111 mountain cells on low ground, WHITE_MOUNTAINS 34 of them, ASH_MOUNTAINS 32, HITHAEGLIR 26, BLUE_MOUNTAINS
+18, IRON_HILLS 1. Those 111 are the pass the audit says is still owing, not a regression. **Not seen in a world:**
+unwarped drawing only.
+
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was
 written, and the worlds it names are the ones the town stood in then: `Michael Delving - 3` and `- 4` are not in

@@ -74,4 +74,24 @@ gradle.projectsEvaluated {
         args = ((root.findProperty('probeArgs') ?: '3 21 17 27') as String).trim().split('\s+') as List
     }
 
+    // Arda's drawing audited against itself, with no world - the two ways a fill has been found wrong:
+    //
+    //   ./gradlew -I tools/sampleprobe.gradle ardaAudit -x createMinecraftArtifacts
+    //   ./gradlew -I tools/sampleprobe.gradle ardaAudit -PprobeArgs="64" -x createMinecraftArtifacts
+    //   ./gradlew -I tools/sampleprobe.gradle ardaAudit -PprobeArgs="128 4 9 23 34" -x createMinecraftArtifacts
+    //
+    // Every vale or wood cell standing above the mountain cell it borders (clear when 15 blocks above that
+    // neighbour with three quarters of it over 200), and every mountain cell drawn under the height its own
+    // country claims. "[step] [rowFrom rowTo columnFrom columnTo]" - how far apart the readings stand inside a
+    // cell, 32 to 256 and dividing it, and the window of cells; neither reads the whole drawing at 128.
+    root.tasks.register('ardaAudit', JavaExec) {
+        dependsOn root.tasks.named('compileSampleProbe')
+        classpath = root.files(out, root.sourceSets.main.runtimeClasspath)
+        mainClass.set('com.greatorator.tolkienmobs.world.registration.ArdaAuditProbe')
+        workingDir = root.projectDir
+        systemProperty 'java.awt.headless', 'true'
+        javaLauncher.set(toolchains.launcherFor(java25))
+        args = ((root.findProperty('probeArgs') ?: '128') as String).trim().split('\s+') as List
+    }
+
 }
