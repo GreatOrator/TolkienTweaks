@@ -63,6 +63,57 @@ The eastern Harad strip is the one place the drawing invented land: `fill(map, C
 Forodwaith to the southern sea. It is there because Rhûn's own fill stops at column 43, and something has
 to be east of it; the map draws open country and the sea there.
 
+
+## What the reference does not draw at all
+
+The cell offsets above are places the drawing puts a cell or two from the canon map. This is the other kind of
+gap: places canon makes unmissable that the reference has no geometry for at all. None of them can be fixed by a
+fill - a fill moves a country, it cannot invent a lake - so they are written here to be redrawn, not hunted for in
+`draw()`.
+
+**The masks are faithful to the reference.** Each gap was checked in the baked masks (`rivers.png`, `lakes.png`,
+`height.png`), in the painted layers the masks were cut from (`Reference/ME_SimpleTopoTerrain_Rivers_albedo.png`,
+`ME_SimpleTopoTerrain_Lakes_albedo.png`, `ME_Terrain_albedo.png`), and in a coarse water map of the whole area in
+both. In every band below the mask and the painted river layer agree character for character, so these are gaps in
+the drawing itself, not a bake that dropped a river.
+
+| what | where it should be | the masks | the painted reference |
+| --- | --- | --- | --- |
+| **Mirrormere (Kheled-zâram)** | the Dimrill Dale, x 6,144-7,808 by z -3,776..-2,432; the lake belongs at the dale's head below Moria's east gate, about x 6,400-7,000 by z -3,000..-2,700 | no river within 583 blocks and no lake sheet within 3,932; `height.png` has no hollow either - the ground inside the dale runs 158-191 against a 129 low in the ring outside it | no river pixel within 819 blocks and no lake pixel within 5,608 |
+| **Hoarwell (Mitheithel)** | from the Ettenmoors south past the Trollshaws' east side to the Bruinen and Tharbad, about x 3,400-4,800 by z -6,300..-2,400 | a stub only: some 600 blocks of channel out of the northern lake at x 4,200-4,700 by z -6,300..-5,800, then nothing - 1,581 blocks to the nearest water from the middle of the missing course at (3,400, -4,800) | the same stub and the same emptiness; 2,226 blocks to the nearest painted river |
+| **Carnen (Redwater)** | from the Iron Hills south to the Celduin, about x 14,000-15,500 by z -6,700..-5,000 | the band x 13,400-16,600 by z -7,600..-4,400 is empty down to z -5,112, where the Celduin passes and turns east; 1,322 blocks to the nearest water from (14,500, -6,300) | empty in the same band; 1,863 blocks to the nearest painted river |
+| **Harnen** | from the Ephel Duth south-west to the sea east of Umbar, about x 11,000-13,000 by z 4,800..7,600 | the interior of Near Harad, x 10,800-13,500 by z 5,400..7,100, is empty; the only water is the Poros at about z 5,300 and short coastal streams where the sea starts at about z 7,300 - 906 blocks to the nearest water from (12,400, 5,800) | empty in the same interior; 1,287 blocks to the nearest painted river |
+
+**How this was measured.** The masks were read at their own bake (8 blocks to the pixel, west edge -5,120, north
+edge -10,240, water at the bake's threshold of 77). The painted layers were read through
+`Reference/work/calibration.json` - 3.954 blocks per 8192-pixel in x, 4.018 in z, origin (-7,546, -13,561) - with
+a pixel water where all three channels are over 200. Distances are Euclidean from the canon point to the nearest
+water pixel in each layer, taken with `scipy.ndimage.distance_transform_edt` and scaled by the blocks per pixel.
+The bands were then printed as 128-block cells, one character a cell, water if any pixel in the cell is water, for
+the mask and the painted layer side by side: the Carnen band, the Hoarwell band, the Harnen band and the northern
+Anduin all agreed character for character. The georeference was checked first on rivers the layers do have - the
+Anduin 25 blocks in the mask and 34 in the painted layer, the Brandywine 0 and 0, the Greyflood 91 and 122, the
+Lune 222 and 317, the Celduin 36 and 63, and Evendim 0 in both lake layers - so the empty bands are the drawing's
+and not the measurement's.
+
+**What it records, plainly.** The Mirrormere is the odd one out: it is small enough that the same kind of local
+patch the Gundabad pass and Imladris' valley are - a lake sheet of forty to sixty cells, or a hand-laid basin -
+could carry it. The other three are 1,000 to 3,000 blocks of missing line, and a hand-laid river at that length
+would be a redraw of the reference in code; they want the reference drawing itself (a channel drawn for the
+Hoarwell, a line for the Carnen, a line for the Harnen) and then a re-bake of the masks the change touches.
+
+**Two things that go with this.** Nen Hithoel is drawn, but only as a wide oval in the river mask - x 8,744-9,336
+by z 1,228-1,385, with no lake sheet and river-level water - which is written up in `docs/next-up.md` under
+Rauros. And the height cannot be used to look for a missing lake: for all six drawn sheets the lowest ground
+inside the sheet equals the lowest ground in a 300-block ring outside it, so the level comes from the sheet and
+never from a drawn hollow. The one unnamed body that is drawn in the river layer with no sheet is in northern
+Eriador at about x 2,400-3,100 by z -7,800..-7,050, with a channel leaving it south-east to about x 4,700 by
+z -5,800 - the stretch recorded above as the Hoarwell's stub.
+
+**Nothing was changed.** No mask was re-baked and no fill moved; this is a reading of the reference, kept so the
+first session that wants one of these landmarks starts from a redraw rather than a search. **Not seen in a
+world:** the drawing and the reference layers only.
+
 ## What fixing one of these has to carry
 
 Nothing is pinned in any of these countries yet — every hard location the campaign has is in the

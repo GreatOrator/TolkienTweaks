@@ -156,6 +156,12 @@ a row short:** the Emyn Muil is one row, (22, 29-30), the Dead Marshes begin at 
 Anduin at those latitudes runs x 8768-9280 inside the Wetwang's own cells, so the marsh stands on both banks.
 **Check in a world first:** walk the Anduin from Lórien's southern end to the Dead Marshes and judge the flat river
 and the two-bank marsh on the ground. **Not seen in a world:** drawing and masks only.
+**The reference does not draw four canon landmarks at all, and it is measured now.** The Mirrormere, the Hoarwell
+past its 600-block stub, the Carnen and the Harnen have no geometry in `rivers.png`, `lakes.png` or `height.png` -
+and none in the painted layers the masks were cut from either, so they are gaps in the reference rather than bake
+drops. The coordinates, the distances measured and the method are in `docs/arda-map-gaps.md` under "What the
+reference does not draw at all", beside the cell-offset table.
+
 
 Everything this log is waiting on, in one place. **This section and the newest paragraph under it are the only current
 status** - the log below is history, newest first, so a `PLAN_VERSION` in an older paragraph was the pass when it was

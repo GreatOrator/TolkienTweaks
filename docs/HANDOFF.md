@@ -1430,3 +1430,24 @@ in `docs/next-up.md` under Rauros: a lake sheet at 131, a hand-laid lip (the onl
 `height.png` is eight blocks to the pixel and read bilinearly), a deeper downstream cut, a `Falls.SITES` table, a
 built face, or just the rapid. **The owner asked for it marked for later**, so nothing was changed: the note is the
 pick-up point. **Not seen in a world:** the move is compiled only; Rauros is drawing and masks.
+
+## 2 December 2026 - four landmarks the reference does not draw
+
+The owner asked what else was missing after Rauros, and the answer is four landmarks and no bake bug. Each was
+checked in `rivers.png`, `lakes.png` and `height.png`, in the painted layers they were cut from, and in a 128-block
+water map of the whole area in both - and the mask and the painted river layer agree character for character in
+every band, so the drawing itself is missing them.
+
+| | where it should be | mask, nearest water | painted layer |
+| --- | --- | --- | --- |
+| Mirrormere | Dimrill Dale, x 6,400-7,000 by z -3,000..-2,700 | 583 to a river, 3,932 to a lake | 819 and 5,608 |
+| Hoarwell | x 3,400-4,800 by z -6,300..-2,400 | 1,581 (a 600-block stub only) | 2,226 |
+| Carnen | x 14,000-15,500 by z -6,700..-5,000 | 1,322 | 1,863 |
+| Harnen | x 11,000-13,000 by z 4,800..7,600 | 906 | 1,287 |
+
+The height has no hollow at the Mirrormere either - 158 to 191 inside the dale against 129 in the ring outside -
+and it has no basin for any of the six drawn lakes, so it cannot be used to find a missing one. The method, the
+calibration of the painted layers and the two caveats (Nen Hithoel drawn as river, and the unnamed northern lake
+that feeds the Hoarwell stub) are in `docs/arda-map-gaps.md` under "What the reference does not draw at all".
+Nothing was changed; `docs/next-up.md` carries the pointer. **Not seen in a world:** drawing and reference layers
+only.
