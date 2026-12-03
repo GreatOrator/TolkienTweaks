@@ -1,3 +1,10 @@
+> **3 December 2026: the staging plaza is held until it is sited again.** `Plaza.PLACED` is false, so the planted
+> ground no longer answers a height for the disc, surfaces it or clears its wood - the shape is kept (`RADIUS` 13, a
+> four-block rim, the hash floor) and comes back with the block he marks. The reason is the line rather than the
+> disc: the road and plaza from Rivendell to Glóin's camp, and the camps and the goblin cave along it, were surveyed
+> against the old city and are being redone together. **What he is walking:** the new road out of the west, its
+> camps, and where the Company gathers before the walk out.
+
 > **3 December 2026: the city's ground is planted for good at 6587, 142, -3736, and the passes of the old site are
 > retired.** The fork's join to the build read as correct in the world, so `ArdaMap.PLANTED` is true again: the floor
 > at 142 over the cut's **544 by 384** footprint, the massif at the crown for 96 blocks outside it, the vale past

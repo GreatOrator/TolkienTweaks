@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The staging plaza is drawn at nothing until it has been sited again.** The ground round the city is planted, and
+  the disc came with it onto a corner carried over from the old valley (6504, -3775, the old 5117, -3409 by the same
+  83 west and 39 north). It is not where the Company should gather: the owner is re-surveying the whole road from
+  Rivendell to Glóin's camp, and the camps and the goblin cave along that line with it, so the plaza is a decision to
+  walk rather than a number to keep. `Plaza.PLACED` is false, which answers no height, surfaces nothing and clears
+  nothing - the disc's own shape (`RADIUS` 13, the four-block rim, the hash floor) is untouched and comes back with
+  the block he marks. **Checked:** `compileJava` exit 0, diff-check clean; no world was made.
+
 - **Rivendell's ground is laid for good at the site he chose, and the city comes up by itself.** With the fork's
   join read as correct in the world, `ArdaMap.PLANTED` is true again: a world made from here draws the floor at 142
   over the cut's own **544 by 384** footprint, the massif at the crown for 96 blocks outside it, and the vale past

@@ -1726,3 +1726,20 @@ at all, a crest that follows the country, shelves and talus, and the water gate 
 `docs/rivendell-state.md`, with what each costs. `/tmtp rivendell` is at 6570, 146, -3497, read off the mask and not
 walked. No world was made with the vale on, so none of this has been seen: it is the pieces, the mask and the
 arithmetic.
+
+## 3 December 2026 - the plaza is held, and the whole line wants re-surveying
+
+**`Plaza.PLACED` is false.** The planted ground had brought the staging disc with it onto a corner carried over from
+the old valley (6504, -3775, the old 5117, -3409 by the same 83 west and 39 north), and the owner has stopped it:
+where the Company gathers is his to walk. With the switch off the disc answers no height, surfaces nothing and clears
+nothing; `RADIUS` 13, the four-block rim and the hash floor are untouched, and the disc comes back with a new centre
+and the one switch.
+
+**The reason is bigger than the disc.** The road and plaza from Rivendell to Glóin's camp at 8229, 180, -3654, and
+the builds along that line - the camps, the goblin cave, the shelter - were all surveyed against the old city and
+the old route. They are being redone together as one survey, so nothing there should be treated as settled until he
+has walked it. `Roads.NETWORK_OPEN` is still false, which keeps the old surveyed legs out of the plan while that
+happens.
+
+**Still unverified from the planting:** no world has been made with the vale on, so the massif, the vale's opening to
+the arm and the water gate's shelf are the mask and the arithmetic only.

@@ -6,6 +6,13 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The staging plaza is off, and the whole Rivendell-to-Glóin line wants re-surveying.** `Plaza.PLACED` is false:
+the planted ground no longer cuts the disc, surfaces it or clears it, so nothing of the staging ground is drawn until
+he has found where it belongs. **What that line is:** the road and plaza out of Rivendell to Glóin's camp at 8229,
+180, -3654, and the builds along it - the camps and the goblin cave - which all sit against the old city's ground and
+the old route. He is walking the new one himself. **When the plaza comes back** it is one switch and a centre
+(`Plaza.PLACED`, `CENTRE_X`/`CENTRE_Z`); the disc not being drawn is not a plan, it is a hold.
+
 **Rivendell is planted for good, and the ground round it is the decision now.** `ArdaMap.PLANTED` is true at
 6587, 142, -3736 (floor 142, crown 318, footprint 544 by 384) and the old site's branch, dale and shoulder box are
 off, so a world made from here raises the city and dresses its ring without a command. **What the vale draws there:**

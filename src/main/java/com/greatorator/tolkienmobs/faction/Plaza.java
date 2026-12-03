@@ -14,10 +14,11 @@ import java.util.function.IntBinaryOperator;
  * <p>
  * It is drawn the way a generated road is drawn - a pure function of the column, answered while the ground is made -
  * and not laid by a command, so it stands in every world that raises this ground and nothing has to be built twice.
- * There is one of these, and it is a place rather than a catalogue: the numbers below are the clearing the city
- * carries, 6504, -3775 - the old site's 5117, -3409 carried onto the new corner, 83 west and 39 north of it - and the
- * thirteen blocks around it. At this site the ground under it is the massif's crown, so the disc is a clearing cut
- * into the rock above the city's north-west corner rather than a floor beside the road.
+ * There is one of these, and it is a place rather than a catalogue: the numbers below are 6504, -3775 - the old
+ * site's 5117, -3409 carried onto the new corner, 83 west and 39 north of it - and the thirteen blocks around it.
+ * **It is drawn at nothing until it has been sited again** ({@link #PLACED}): the road and the plaza from Rivendell to
+ * Glóin's camp are being re-surveyed together, and the camps and the goblin cave on that line with them, so where the
+ * Company gathers is the owner's to walk rather than a corner carried over from the old valley.
  * <p>
  * The shape is a clearing rather than a built plaza. Inside the radius the columns take one height - the drawn ground
  * under the middle of the disc - so the ground is level across the whole of it, and over the last four blocks of the
@@ -30,6 +31,17 @@ import java.util.function.IntBinaryOperator;
  * drawing's alone - no column there is levelled, surfaced or cleared by this.
  */
 public final class Plaza {
+    /**
+     * Whether the disc is drawn at all.
+     * <p>
+     * Off from 3 December 2026. The ground round the city is planted and the disc came with it, but the road and the
+     * plaza out of Rivendell to Glóin's camp want re-doing as one survey, and the camps and the goblin cave on that
+     * line with them - so where the Company gathers is a decision to walk, not a number to carry. With it off the
+     * disc answers no height, surfaces nothing and clears nothing; the shape below is kept and comes back with the
+     * block he marks.
+     */
+    private static final boolean PLACED = false;
+
     /** The block the scout marked: the middle of the disc, on the vale's floor north of the road's last pin. */
     private static final int CENTRE_X = 6504;
     private static final int CENTRE_Z = -3775;
@@ -54,7 +66,7 @@ public final class Plaza {
 
     /** Whether the disc reaches a column, which is the test every other part of this asks first. */
     public static boolean reaches(int x, int z) {
-        return ArdaMap.planted() && away(x, z) <= RADIUS;
+        return ArdaMap.planted() && PLACED && away(x, z) <= RADIUS;
     }
 
     private static double away(int x, int z) {
@@ -69,7 +81,7 @@ public final class Plaza {
      * the rim it is the country's ground again, blended on a smoothstep so the join has no lip at either end.
      */
     public static Integer heightAt(int x, int z, IntBinaryOperator ground) {
-        if (!ArdaMap.planted()) return null;
+        if (!ArdaMap.planted() || !PLACED) return null;
         double away = away(x, z);
         if (away > RADIUS) return null;
         int level = ground.applyAsInt(CENTRE_X, CENTRE_Z);
@@ -87,7 +99,7 @@ public final class Plaza {
      * the edge of the disc reads as the edge of a clearing rather than as the edge of a paved thing.
      */
     public static BlockState surface(int x, int z) {
-        if (!ArdaMap.planted()) return null;
+        if (!ArdaMap.planted() || !PLACED) return null;
         double away = away(x, z);
         if (away > RADIUS) return null;
         int roll = Math.floorMod(hash(x, z), 100);
@@ -115,7 +127,7 @@ public final class Plaza {
      * @return how many blocks were taken out
      */
     public static int clear(LevelAccessor level, ChunkAccess chunk) {
-        if (!ArdaMap.planted()) return 0;
+        if (!ArdaMap.planted() || !PLACED) return 0;
         int cleared = 0;
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         int minX = chunk.getPos().getMinBlockX();
