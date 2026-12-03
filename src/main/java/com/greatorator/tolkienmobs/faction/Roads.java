@@ -163,12 +163,20 @@ public final class Roads {
                     at(2376, -2930), null, false),
 
             /* Great East Road */
-            new Named("tolkienmobs:roads/planned_2378_-2931_3409_-2740", Kind.WILD, false, at(2378, -2931),
-                    at(3409, -2740), null, false),
+            new Named("tolkienmobs:roads/planned_2378_-2931_3204_-2780", Kind.WILD, false, at(2378, -2931),
+                    at(3204, -2780), null, false),
+            new Named("tolkienmobs:roads/planned_3204_-2780_3293_-2775", Kind.WILD, false, at(3204, -2780),
+                    at(3293, -2775), null, false),
+            new Named("tolkienmobs:roads/planned_3293_-2775_3535_-2740", Kind.WILD, false, at(3293, -2775),
+                    at(3535, -2740), null, false),
             new Named("tolkienmobs:roads/planned_3535_-2740_4955_-2803", Kind.WILD, false, at(3535, -2740),
                     at(4957, -2829), null, false),
             new Named("tolkienmobs:roads/planned_4957_-2829_5034_-2829", Kind.WILD, false, at(4957, -2829),
-                    at(5034, -2829), "lastbridge", true)
+                    at(5034, -2829), "lastbridge", true),
+
+            /* Last Bridge -> Rivendell*/
+            new Named("tolkienmobs:roads/planned_5035_-2829_6205_-3407", Kind.WILD, false, at(5035, -2829),
+                    at(6205, -3407), null, false)
             );
     /**
      * Every road the world knows about, which is nothing until one is named.
