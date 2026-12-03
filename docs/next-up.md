@@ -6,6 +6,17 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The stream along the build's north side now clears it by the 32 blocks he asked for, and its chunks are cut.**
+It used to reach the north face's own line from x 6587 to x 6870, one block off the west corner. The reach is
+shifted 32 blocks north in the mask, easing in from x 6480 to x 6560 so the junction with the confluence keeps
+its drawn course; the south edge now stands 29 blocks off the face (32 within a mask cell of eight) and 45 to 93
+further east. 1,182 chunks are out of `World Gen - Part Deux` for it (the two region files at x 6408..7152 by
+z -3992..-3628, backed up under `run/chunk-trim-backup/20261203-055213`). **What to judge on the next look,**
+with the build back on at `/tmcity raw 142`: that the north side has its room across the whole face, that the
+stream still reads as one stream through the ramp - twenty blocks of it move 8 blocks at a time - and that the
+ground it climbed onto (2 to 10 blocks higher, all of it the flank) has not put it in a slot. The bank pass is
+what shapes that, and it has not been seen doing it.
+
 **The fork's arm is redrawn, and the ground it crosses is cut out of the save for it to regenerate into.** The
 arm that runs to the build's mouth now leaves the drawn split at 6462, -3538, thirty blocks across, and reaches
 the mouth at 6586, -3497 fifteen across, 42 blocks south of where the drawing had it: it met the wall north of

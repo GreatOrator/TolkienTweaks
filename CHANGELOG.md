@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The stream along the build's north side is turned 32 blocks north, so the north face has ground to be shaped.**
+  It came down to the fork from the north-east and its water reached the north face's own line from x 6587 to
+  x 6870 - one block off the wall at the west corner - which left nothing on that side for the terrain work. The
+  reach is shifted 32 blocks north in the mask (`arda_masks.north_turn()`, carried in the bake): a translation of
+  the drawing's own band rather than a redraw of it, because 32 is four cells of eight exactly, so the shape, the
+  width and the wander are the drawing's, moved. **The shift eases in from x 6480 to x 6560** - the junction with
+  the confluence has to keep the course the drawing gives it, and those twenty blocks of ramp sit west of the
+  build - so the whole turn is reached before the north face begins. **Measured after:** the water's south edge is
+  29 blocks north of the face line across x 6587 to 6666 (a mask cell is eight blocks and the edge lands on one,
+  so that is the 32 within a cell; a 40-block turn would read 37), 45 to 52 blocks north from x 6683 to 6858, and
+  77 to 93 further east where it was already clear. The face line is dry from x 6587 past x 6875, where it had
+  water, and the band is continuous: every column from x 6440 to x 7090 still carries water. **The ground it moved
+  onto** is 2 to 10 blocks higher (the flank climbs east), so the stream's own level follows the drawing and no
+  carried channel was added. **The ground is cut ready:** 1,182 chunks out of `World Gen - Part Deux` - the two
+  region files at x 6408..7152 by z -3992..-3628, backed up under `run/chunk-trim-backup/20261203-055213` - so the
+  reach regenerates on load. The bake flag is `--reaches` now, since it carries both redraws. **Checked:** the
+  mask as above, `compileJava` exit 0, diff-check clean. **Not checked:** no world was opened, so the clearance is
+  the mask's and the bank pass has not been seen shaping the new bank.
+
 - **The fork is redrawn 42 blocks south and carried down to the lake at 144: a channel 30 blocks wide at
   6462, -3538 narrowing to 15 at 6586, -3497, its water falling from 152 to the build's own level.** The ask was
   to move the arm that runs to the mouth out from under the wall it met 42 blocks north of the doorway, narrow it

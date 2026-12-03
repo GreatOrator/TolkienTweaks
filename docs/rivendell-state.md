@@ -1,3 +1,13 @@
+> **3 December 2026: the stream on the north side is turned 32 blocks north.** It came down to the fork from the
+> north-east and its water ran on the north face's own line from x 6587 to x 6870, one block off the west corner,
+> leaving no ground there to shape. The reach is shifted 32 north in the mask - a translation of the drawing's own
+> band, four cells of eight exactly - easing in from x 6480 to x 6560 so the confluence keeps its course. The
+> south edge now stands 29 blocks off the face line across x 6587..6666 (32 within a cell) and 45 to 93 beyond
+> x 6683; the face line is dry past x 6875 where it had water, and the band is unbroken from x 6440 to x 7090.
+> The ground it moved onto is 2 to 10 blocks higher, so its level is still the drawing's and no carried channel
+> was added. 1,182 chunks are cut out of `World Gen - Part Deux` for the reach to regenerate into. **Not seen in a
+> world:** the clearance is the mask's; the bank pass's shaping of the new bank has not been looked at.
+
 > **3 December 2026: the fork's arm is redrawn and carried to the lake at the build's own level.** The drawing
 > had the arm meeting the front wall 42 blocks north of the doorway, so it is redrawn: 30 blocks wide at 6462,
 > -3538 narrowing to 15 at 6586, -3497, with the old course - 46 blocks either side of (6466, -3556) to (6586,

@@ -131,6 +131,17 @@ RIVENDELL_FORK_TO = (6586, -3497, 15)            # x, z and width where it meets
 RIVENDELL_FORK_OLD = ((6466, -3556), (6586, -3550), 46)   # the arm as drawn now, and how far either side to clear
 FORK_WATER = 0.30                               # the share of a cell the game reads as water
 
+# Rivendell's north side. The stream that comes down to the fork from the north-east runs along the build's north face
+# - its water reaches the face's own line from x 6587 to x 6870 - and the owner wants thirty-two blocks of clear ground
+# there to shape the terrain in. So that reach is turned thirty-two blocks north: the mask is shifted north cell for
+# cell, easing in between x 6500, where the stream leaves the confluence and must keep the junction's course, and
+# x 6600, where it takes the whole turn. Thirty-two blocks is four cells of eight exactly, so this is a translation of
+# the drawing's own band rather than a redraw of it - the shape, the width and the vary of it are the drawing's, moved.
+RIVENDELL_NORTH_TURN = 32
+RIVENDELL_NORTH_FROM = 6480
+RIVENDELL_NORTH_BY = 6560
+RIVENDELL_NORTH_WINDOW = (6440, 7140, -3960, -3660)   # x0, x1, z0, z1 - the reach this reads, north of the face
+
 
 def mouths(rivers, lines, half=MOUTH_HALF):
     """Carries a drawn river's end out to the sea it stops short of.
@@ -216,29 +227,61 @@ def report(name, image, path, raster):
         os.path.getsize(path) / 1024.0))
 
 
-def fork_only():
-    """Puts the fork into the baked river mask as it stands.
+def north_turn(rivers, turn=RIVENDELL_NORTH_TURN, start=RIVENDELL_NORTH_FROM, full=RIVENDELL_NORTH_BY,
+               window=RIVENDELL_NORTH_WINDOW):
+    """Turns the stream along the build's north side `turn` blocks further north over its whole length.
+
+    The band is moved rather than redrawn: every cell of the window takes what stood `turn` blocks south of it, eased
+    in from `start` to `full` in x so the junction with the confluence keeps the course the drawing gives it. `turn`
+    is rounded to whole cells, so thirty-two against eight-block cells is an exact four-cell shift and the band keeps
+    its own edge.
+    """
+    x0, x1, z0, z1 = window
+    left = max(0, int((x0 - WORLD_X0) // BLOCKS_PER_PIXEL))
+    right = min(rivers.shape[1] - 1, int((x1 - WORLD_X0) // BLOCKS_PER_PIXEL))
+    top = max(0, int((z0 - WORLD_Z0) // BLOCKS_PER_PIXEL))
+    bottom = min(rivers.shape[0] - 1, int((z1 - WORLD_Z0) // BLOCKS_PER_PIXEL))
+    piece = rivers[top:bottom + 1, left:right + 1]
+    moved = piece.copy()
+    for column in range(piece.shape[1]):
+        x = WORLD_X0 + (left + column) * BLOCKS_PER_PIXEL
+        share = 0.0 if x <= start else 1.0 if x >= full else (x - start) / float(full - start)
+        cells = int(round(turn * share / BLOCKS_PER_PIXEL))
+        if cells == 0:
+            continue
+        rows = np.arange(piece.shape[0]) + cells
+        inside = rows < piece.shape[0]
+        moved[inside, column] = piece[rows[inside], column]
+        moved[~inside, column] = 0
+    rivers[top:bottom + 1, left:right + 1] = moved
+    return rivers
+
+
+def reaches():
+    """Puts the two redraws into the baked river mask as it stands.
 
     The whole bake is not reproducible from the reference in `Reference` as it is now - the drawing has moved on
     from the masks that were committed, and re-baking rewrites the topography and the ranges as well - so a change
-    to one reach is applied to the mask that is in the pack rather than by rebaking the world around it. The fork
-    itself is still in `fork()`, so a bake that is regenerated from the reference carries it too.
+    to one reach is applied to the mask that is in the pack rather than by rebaking the world around it. Both are
+    still in `fork()` and `north_turn()`, so a bake that is regenerated from the reference carries them too.
     """
     path = os.path.join(OUT, "rivers.png")
     raster = np.array(Image.open(path).convert("L"))
-    after = fork(raster)
+    after = north_turn(fork(raster))
     Image.fromarray(after).save(path)
     print("rivers.png    %dx%d L        %5.1f%% marked water  %7.1f kB"
           % (after.shape[1], after.shape[0], 100.0 * (after >= WATER).mean(), os.path.getsize(path) / 1024.0))
     print("  the fork's arm drawn %d wide at %d,%d narrowing to %d at %d,%d, the old course cleared"
           % (RIVENDELL_FORK_AT[2], RIVENDELL_FORK_AT[0], RIVENDELL_FORK_AT[1],
              RIVENDELL_FORK_TO[2], RIVENDELL_FORK_TO[0], RIVENDELL_FORK_TO[1]))
+    print("  the north stream turned %d north from x %d, in full from x %d"
+          % (RIVENDELL_NORTH_TURN, RIVENDELL_NORTH_FROM, RIVENDELL_NORTH_BY))
 
 
 def main(argv=()):
     os.makedirs(OUT, exist_ok=True)
-    if "--fork-only" in argv:
-        fork_only()
+    if "--reaches" in argv:
+        reaches()
         return
     sx, ox, sz, oz = calibration()
     for source, name in (("ME_SimpleTopoTerrain_Rivers_albedo.png", "rivers.png"),
@@ -246,7 +289,7 @@ def main(argv=()):
         raster = coverage(os.path.join(REFERENCE, source), sx, ox, sz, oz)
         if name == "rivers.png":
             raster = mouths(raster, MOUTHS)
-            raster = fork(raster)
+            raster = north_turn(fork(raster))
             print("  Rivendell's fork: %d wide at %d,%d narrowing to %d at %d,%d"
                   % (RIVENDELL_FORK_AT[2], RIVENDELL_FORK_AT[0], RIVENDELL_FORK_AT[1],
                      RIVENDELL_FORK_TO[2], RIVENDELL_FORK_TO[0], RIVENDELL_FORK_TO[1]))

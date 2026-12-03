@@ -1617,6 +1617,25 @@ the commonest. **Seen in a world:** in `Mod Test`, on flat ground at y -32, the 
 -31, that water on -31..-29 and its top at 145 - the whole 177-course build with nothing under the river. The
 previous crop is kept at `run/rivendell_cropped/` beside the original at `run/rivendell_original/`.
 
+## Where we stopped - 3 December 2026 (the north side)
+
+**The stream that ran along the build's north face is turned 32 blocks north.** The owner asked for the room: its
+water reached the face's own line from x 6587 to x 6870, one block off the wall at the west corner, and the north
+side of the build needs ground for the terrain work. The reach is shifted 32 north in the river mask by
+`arda_masks.north_turn()` - a translation of the drawing's own band, since 32 is four cells of eight exactly, so
+its shape and width are the drawing's, moved - easing in from x 6480 to x 6560, west of the build, so the junction
+with the confluence keeps its drawn course. **Measured:** the water's south edge is 29 blocks north of the face
+line across x 6587..6666 (32 within a mask cell; a 40-block turn would read 37) and 45 to 93 blocks north from
+x 6683 east, where it was already clear; the face line is dry from x 6587 past x 6875, and every column from
+x 6440 to x 7090 still carries water, so the band is unbroken through the ramp. **The ground it moved onto** is 2
+to 10 blocks higher - the flank climbs east - so the stream's level is still the drawing's and no channel was
+carried for it. **The ground is cut:** 1,182 chunks out of `World Gen - Part Deux`
+(`tools/chunk_trim.py --box 6440,7120,-3960,-3660 --margin 2 --apply`, the two region files at x 6408..7152 by
+z -3992..-3628), backed up under `run/chunk-trim-backup/20261203-055213`; `/tmcity raw 142` replaces the build to
+test it. **The bake flag is `--reaches`** now, carrying the fork's redraw and this one together. **Open:** the new
+bank has not been seen shaped - the clearance is the mask's - and one more cell (a 40-block turn) is the constant
+if 29 blocks of ground reads thin.
+
 ## Where we stopped - 3 December 2026 (the fork)
 
 **The arm that runs to Rivendell's mouth is redrawn and its ground is cut for regeneration.** The owner's ask:
