@@ -1801,6 +1801,8 @@ east crown: `min(crown, drawn + n)`, the crest following the country, which remo
 at 287 and about 37,000 columns of fill. (3) The drape's skirt: where the ground outside is more than twenty-four
 blocks below the build's edge, stop filling the sixty-block ring to the roofline and let the build's wall be the
 cliff - the north plinth is a hundred and fifty to a hundred and seventy-six blocks of dirt, the west about ninety.
+Those depths are an inference from the vale's heights; the ring was measured the same day in the entry below
+(138 at the north wall over the opened half, 0 to 1 over the crown, 88 on the west).
 (4) Shelves and talus on the fall, four-block steps with a talus at each foot: no rock, breaks the single contour.
 
 **The zone.** All four move ground only inside x 6291..7427 by z -4032..-3056 - the vale's 96 + 200 - which is
@@ -1815,3 +1817,43 @@ moving terrain under a road being walked is the one thing it must not do yet.
 largest single read - and whether the drape's skirt is a `Dressing` change or a `k` in the city's declaration.
 
 **Not seen in a world:** the probe and the arithmetic only; no chunk has been generated with the vale on.
+
+## 3 December 2026 - the ring's plinth measured: 138 at the north wall, 88 on the west, and nothing over the crown
+
+Before any ground moved, item 3 was given a number instead of an inference. The blend survey had priced the drape's
+skirt as "a hundred and fifty to a hundred and seventy-six blocks of dirt round the north wall (about ninety on the
+west)", and that was the build's edge less the vale's own heights - the ground the ring starts from. What the ring
+leaves is `Dressing.join`'s own answer, and it is four rules rather than a subtraction: the cut's nearest filled
+column is `wall`; `mound` draws a smoothstep from it to the country over `HEM_REACH` 60; a column below the cap is
+cut down to the line from the wall's top to the nearest water's surface (the shore rule, with the water's level
+carried to it); and a one-block difference is left as a lip.
+
+**How it was read.** Two sources, no world. The ground the ring starts from is the probe's own: `ardaSample
+-PprobeArgs="map 6527 -3796 7191 -3292 1 build/tmp/ring1.bin"`, a metre-block raster of the vale and its ring, with
+the ground and the water's level in it. The wall is the cut's: the highest non-air block in every column of the 222
+pieces that touch local x < 192 or z < 192 of `rivendell.parts` - the edge rows `held` clamps to, plus the cells
+`holes` propagates - as world y = 142 + local y. `build/tmp/plinth.py` repeats the rule chain over both, and the
+distance to the nearest water is the game's two-sweep chamfer (Chebyshev), which is what `mapWater` computes.
+
+**What it leaves.** North: the cut's edge is 286 to 318 over 546 wall columns, and 277 of them stand more than
+twenty-four over the ground outside. The fill, median over every column at that distance, is 138 at the wall, 134 at
+4, 118 at 8, 105 at 12, 94 at 16, 70 at 24, 45 at 32, 33 at 40, 17 at 48 and 0 by 60 - 17,483 columns and 1,009,555
+blocks, deepest 156 at 6580, -3784. Over the 269 columns where the vale's crown still stands (x 6850..7131) it is 0
+to 1, so the northern plinth is the opened half of the face and the other half is already the ground the city stands
+on. West: the edge is 144 to 318 over 384 columns, 301 more than twenty-four over their ground; 88, 80, 73, 68, 61,
+51, 36, 20, 9 and 0 by the same steps - 19,188 columns and 797,100 blocks - with 396 columns in front of the water
+gate opened as the outflow instead (the ground cut out to the water at 144) and nothing filled there. Both faces the
+fill takes water with it: 1,371 columns of the north stream go under it, the fill standing up to 45 over a surface at
+159, and 10 on the west, because a mountain is not exempt from the river it is planted over - the same rule the
+owner gave for the city's outflow.
+
+**What it changes.** Item 3's fix - where the ground outside is more than twenty-four below the build's edge, let the
+wall be the cliff with a twelve to twenty-four block shoulder at its foot - engages on 277 north wall columns and
+301 west ones, not on four faces. The east and south already stand their ground at the wall (the ring fills a column
+or two there), so they are not this item's, which the survey had suspected and the ring now says. The plinth's price
+as it stands is 1.81M blocks of fill on those two faces together, and the fill is what a `k` would replace.
+
+**Checked:** the probe and the cut's own pieces, with `Dressing`'s rule chain repeated over them; not modelled are
+`wander`, the country `bank` cut, the `stray`/`drain` pools and the `sloped` retest, so the totals are a few columns
+either way. **Not seen in a world:** no chunk has been made with the vale on, and no ground moved - the arithmetic
+and the probe are the whole of it.

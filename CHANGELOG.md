@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The drape's plinth is measured, not inferred: the sixty-block ring leaves 138 blocks of fill at the north wall
+  and 88 on the west, and none over the half of the north where the vale's crown survives.** The blend survey said
+  the ring fills "a hundred and fifty to a hundred and seventy-six blocks round the north wall (about ninety on the
+  west)", which was the build's edge less the vale's own heights - the ground the ring starts from, not what it
+  leaves. The ring is `Dressing` at `DRAPE_REACH` 60 and its fill is `join`'s own arithmetic: the cut's edge column
+  as `wall`, `mound`'s smoothstep from it out to the country over `HEM_REACH` 60, that line cut down to the nearest
+  water's own level, the one-block lip, then a fill from the ground to the cap. So the two readings were repeated
+  in `build/tmp/plinth.py` over the ground the probe answers and the cut's own tops: a one-block `ardaSample map` of
+  the vale plus its ring (x 6527..7191 by z -3796..-3292), and the highest block in every column of the 222 pieces
+  that touch local x < 192 or z < 192 of `rivendell.parts`. **North:** the cut's edge is 286 to 318 across 546 wall
+  columns and 277 of them stand more than twenty-four blocks over the ground outside. The fill, median over every
+  column at that distance: 138 at the wall, 134 at 4 out, 118 at 8, 105 at 12, 94 at 16, 70 at 24, 45 at 32, 33 at
+  40, 17 at 48 and 0 by 60 - 17,483 columns and 1,009,555 blocks, the deepest single column 156. Over the 269
+  columns where the vale's own crown still stands (x 6850..7131) it is 0 to 1: the plinth is the opened half of
+  that face, not the face. **West:** the edge is 144 to 318 over 384 columns, 301 of them more than twenty-four
+  over their ground; 88, 80, 73, 68, 61, 51, 36, 20, 9 and 0 by the same steps - 19,188 columns and 797,100 blocks
+  - with 396 columns in front of the water gate opened as the outflow instead (the ground cut out to the water at
+  144) and nothing filled there. **Both faces the fill takes the water with it, because a mountain is not exempt
+  from the river it is planted over:** 1,371 columns of the north stream's water go under it, the fill standing up
+  to 45 over a surface at 159, and 10 on the west. **What it changes for the blend:** item 3's fix - where the
+  ground outside is more than twenty-four below the build's edge, let the wall be the cliff with a twelve to
+  twenty-four block shoulder at its foot - engages on 277 of the north's 546 wall columns and 301 of the west's
+  384, not on four faces; and the east and south already stand their ground at the wall, so the ring fills a column
+  or two there and they are not this item's. **Checked:** the probe and the cut's own pieces, with `Dressing`'s rule
+  chain repeated over them; not modelled, and named in the script, are `wander`, the country `bank` cut, the
+  `stray`/`drain` pools and the `sloped` retest, so the totals are a few columns either way. **Not seen in a
+  world:** no chunk has been made with the vale on, and no ground moved.
+
 - **The blend the vale needs is on its east and south faces; its west and north are already the ground's own.**
   With the city planted, a transect was read down each face with `ardaSample` - a `box` at eight blocks, one line per
   column - and what the planted ground answers is not what the planting note says. The crown, 318 out to `VALLEY_RIM`
@@ -19,8 +47,9 @@ All notable changes to this project will be documented in this file.
   at a fixed 296 out, which arrives with `smooth()`'s zero slope and lies level for thirty-two blocks before the
   drawing takes over; the east crown, whose 96-block shelf is the largest invented rock left; the drape's sixty-block
   ring, which fills a hundred and fifty to a hundred and seventy-six blocks of dirt round the north wall where the
-  ground has already dropped to the stream and reads as a plinth; and shelves and talus on the fall, which cost no
-  rock. **All four move ground only inside x 6291..7427 by z -4032..-3056** - the vale's own 96 + 200 - which is
+  ground has already dropped to the stream and reads as a plinth (both numbers are an inference from the vale's
+  heights - the measured ring is the entry above: 138 at the north wall over the opened half and 0 to 1 over the
+  crown, 88 on the west); and shelves and talus on the fall, which cost no rock. **All four move ground only inside x 6291..7427 by z -4032..-3056** - the vale's own 96 + 200 - which is
   4,464 chunks (x 393..464 by z -252..-191) and nothing outside it, so a road pinned inside that rectangle is on
   ground the blend moves and one outside it is not. **Checked:** `ardaSample` at four faces, five transects; the
   numbers above are the probe's own. **Not seen in a world:** no chunk has been made with the vale on.

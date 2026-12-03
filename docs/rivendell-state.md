@@ -35,13 +35,23 @@
 >    `min(crown, drawn + n)` - the crest follows the country, so the east is the drawn mountain with a thirty-one
 >    block shoulder to the build's own edge, and the crown survives only where the drawing is under it. That is
 >    option 3 in the ranking below, and the measurement is what makes it the answer.
-> 3. **The drape's skirt.** On the north the build's edge is 318 and the ground sixteen to forty-eight blocks out is
->    142 to 167, so the sixty-block ring fills a hundred and fifty to a hundred and seventy-six blocks of dirt round
->    the north wall (about ninety on the west). That is not the vale's rock but `Dressing`'s fill, and it is the
->    strongest plinth read there is: a city on a cone. What it takes: where the ground outside stands more than
->    `k` - twenty-four - below the build's edge, stop capping the ring at the roofline and let the build's own wall
->    be the cliff, with a twelve to twenty-four block shoulder at its foot and the country beyond. The ring's join
->    at the wall is unchanged.
+> 3. **The drape's skirt, measured - the fill is not read off the vale's heights.** The ring is `Dressing` at
+>    `DRAPE_REACH` 60: it caps the ground outside the wall at the cut's own top, plants the mountain's smoothstep
+>    over it out to `HEM_REACH` 60, then cuts that line down to the nearest water's own level. Run over the planted
+>    ground and the cut's edge columns, one block a column: **north**, the cut's edge is 286..318 across 546 wall
+>    columns, 277 of them more than twenty-four over the ground outside; the fill it leaves, median over every
+>    column at that distance, is 138 at the wall, 134 at 4 out, 118 at 8, 105 at 12, 94 at 16, 70 at 24, 45 at 32,
+>    33 at 40, 17 at 48 and 0 by 60 - 17,483 columns and 1,009,555 blocks, deepest 156. It is 0 to 1 over the 269
+>    columns where the vale's crown survives (x 6850..7131), so the plinth is the opened half of that face and not
+>    the face. **West**, the edge is 144..318 over 384 columns, 301 of them more than twenty-four over their ground:
+>    88, 80, 73, 68, 61, 51, 36, 20, 9 and 0 by the same steps - 19,188 columns and 797,100 blocks - with 396
+>    columns in front of the water gate opened as the outflow instead (ground cut out to the water at 144) and
+>    nothing filled there. **Both faces the fill takes the water:** 1,371 columns of the north stream go under it,
+>    the fill standing up to 45 over a surface at 159, and 10 on the west, because the mountain is not exempt from
+>    the river it is planted over. What it takes: where the ground outside stands more than `k` - twenty-four -
+>    below the build's edge, stop capping the ring at the roofline and let the build's own wall be the cliff, with a
+>    twelve to twenty-four block shoulder at its foot and the country beyond - which on the measured ground is 277
+>    north wall columns and 301 west ones. The ring's join at the wall is unchanged.
 > 4. **Shelves and talus on the fall.** One smooth ramp, 318 down to 263 on the south over two hundred (0.45 a
 >    block at its middle), is what reads as a cut. Four-block steps with a talus at each foot - the Shire's terraced
 >    skirt at city scale - cost no extra rock and break the contour. Option 4, and the only one that changes the
@@ -59,8 +69,13 @@
 > the ground does between the wall and the drawn country.
 >
 > **Checked:** `ardaSample` on five transects and the four joins read off them; no source changed, so the compile
-> gate was run rather than the ground. **Not seen in a world:** no chunk has been made with the vale on, so the
-> mesa, the bench and the plinth are arithmetic and the probe, not a view.
+> gate was run rather than the ground. The ring's fill was then computed rather than inferred: a one-block
+> `ardaSample -PprobeArgs="map 6527 -3796 7191 -3292 1 build/tmp/ring1.bin"` over the footprint and its sixty-block
+> ring, the cut's own column tops read from the 222 pieces that touch local x < 192 or z < 192, and `Dressing.join`'s
+> rule chain repeated over the two - `held`, `tall`, `mound`, the shore line to the nearest water's own level, the
+> one-block lip and the fill. Not modelled, and named in `build/tmp/plinth.py`: `wander`, the country `bank` cut,
+> the `stray`/`drain` pools and the `sloped` retest. **Not seen in a world:** no chunk has been made with the vale
+> on, so the mesa, the bench and the plinth are arithmetic and the probe, not a view.
 
 > **3 December 2026: the water gate is level with the shelf - measured, and nothing built on it.** The cut's west
 > edge is open at local z 236..247 (world z -3500..-3489); its tops are world 144 at z -3504, 147 at -3488, 154 at

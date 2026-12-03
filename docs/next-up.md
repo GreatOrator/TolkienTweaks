@@ -13,16 +13,18 @@ that runs beside them, because the arm (239 blocks from the west face's far corn
 north face) are both inside its 340-block walk, while the drawn river east of the city is on the side of the valley
 `giveWay` never reads. North reads 167 sixteen blocks out and 142 at forty-eight; west 199 at eleven and 156 at
 sixty. East keeps the crown - 320 and 323 at fifteen and thirty out, 318 at 96 - and south keeps it, 316 to 324 at
-2 to 98. **What that leaves to blend, in order:** the fall's hand-back at 296 out, which arrives with `smooth()`'s
-zero slope and lies level for thirty-two blocks before the drawing takes over (south: 263 at 258, 274 and 290 out,
-then 285 by 354); the east crown, 96 blocks of flat 318 over a drawing at 287, the largest invented rock left and a
-plateau rather than a mountain; the drape's sixty-block ring where the ground has already dropped - a hundred and
-fifty to a hundred and seventy-six blocks of fill round the north wall, ninety on the west, which is the plinth
-read; and shelves and talus on the fall, which cost no rock. **All of it moves ground only inside x 6291..7427 by
-z -4032..-3056** (the vale's 96 + 200), 4,464 chunks, and nothing outside. **For the road:** a pin inside that
-rectangle is on ground the blend moves, and the arrival from the Last Bridge is in its south-west corner - that is
-the stretch to hold, and any pin outside it can be built now. The measured account and the four items are the top
-section of `docs/rivendell-state.md`.
+2 to 98. **What that leaves to blend, in order:** the fall's hand-back at 296 out, which arrives with `smooth()`'s zero slope and
+lies level for thirty-two blocks before the drawing takes over (south: 263 at 258, 274 and 290 out, then 285 by 354);
+the east crown, 96 blocks of flat 318 over a drawing at 287, the largest invented rock left and a plateau rather than a
+mountain; the drape's sixty-block ring, now measured rather than inferred from the vale's heights: it leaves 138 blocks
+of fill at the north wall over the opened half and 0 to 1 over the eastern half where the crown survives (17,483 columns
+and 1,009,555 blocks), 88 on the west (19,188 columns and 797,100 blocks), tapering to nothing by sixty out - and it
+takes 1,371 columns of the north stream's water under it, because the mountain is not exempt from the river it is
+planted over; and shelves and talus on the fall, which cost no rock. **All of it moves ground only inside x 6291..7427
+by z -4032..-3056** (the vale's 96 + 200), 4,464 chunks, and nothing outside. **For the road:** a pin inside that
+rectangle is on ground the blend moves, and the arrival from the Last Bridge is in its south-west corner - that is the
+stretch to hold, and any pin outside it can be built now. The measured account and the four items are the top section of
+`docs/rivendell-state.md`.
 
 **The water gate: the way out is a surveyed road, and the survey says it is level.** The mouth is open at world
 z -3500 to -3489 in the cut's west edge, the shelf outside it is the vale's floor at 142, and the arm's water at the
