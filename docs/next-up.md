@@ -17,21 +17,22 @@ stream still reads as one stream through the ramp - twenty blocks of it move 8 b
 ground it climbed onto (2 to 10 blocks higher, all of it the flank) has not put it in a slot. The bank pass is
 what shapes that, and it has not been seen doing it.
 
-**The fork's arm is redrawn, and the ground it crosses is cut out of the save for it to regenerate into.** The
-arm that runs to the build's mouth now leaves the drawn split at 6462, -3538, thirty blocks across, and reaches
-the mouth at 6586, -3497 fifteen across, 42 blocks south of where the drawing had it: it met the wall north of
-the doorway and the owner wanted the room. **The level is the build's, not the drawing's** - 152 at the fork,
-one block of fall per sixteen of run, 144 at the mouth - because the drawn ground climbs from 153 at the fork to
-175 at the wall and a channel taking the drawing's own heights would run uphill into the city; that is
-`ArdaMap.CHANNELS`. **What is owed is the look**, and the ground for it is already gone: 255 chunks out of
-`World Gen - Part Deux`, the two region files at x 6400..6618 by z -3652..-3424, backed up under
-`run/chunk-trim-backup/20261203-054810`, so the reach makes itself again when the world is loaded. **Then the
-build goes back on** - `/tmcity raw 142` - and what to judge is the gorge: the arm comes in through a hillside
-the drawing stands thirty courses over the water, so the walls are the bank pass's, and the water should meet the
-lake at 144 with no step. **One thing to know before looking:** he took the fall as 14 blocks over 56 and 1 in 3;
-his own endpoints make it 8 over 130, which is 1 in 16, and that is what is built - if the fork's water is meant
-to be 158 (what the drawing reads at his block, 14 over the lake) it is the one number in `CHANNELS` and the grade
-with it.
+**The fork's arm now comes out of the river, and its ground is cut out of the save for it to regenerate into.**
+The arm was drawn to leave the split at 6462, -3538 and met the river twenty-eight blocks short - a tongue of
+drawn bank ran between the two - so its head is moved fifty-four west and eighteen north to 6408, -3556, on the
+same bearing and inside the river's own water: the arm east of 6462 is unchanged, and its first thirty blocks are
+the confluence. It still reaches the mouth at 6586, -3497 fifteen across, 42 blocks south of where the drawing
+had it. **The level is the build's, not the drawing's** - 150 at the head, one block of fall per thirty-one of
+run, 144 at the mouth, 188 blocks of run - because the drawn ground is 150 under the head and 176 at the wall,
+and a channel taking the drawing's own heights would run uphill into the city; that is `ArdaMap.CHANNELS`. **The
+ground for the look is already gone:** 186 chunks out of `World Gen - Part Deux`, the two region files at
+x 6392..6624 by z -3608..-3464, backed up under `run/chunk-trim-backup/20261203-062029`, so the reach makes
+itself again when the world is loaded. **Then the build goes back on** - `/tmcity raw 142` - and the first thing
+to judge is the junction: the arm should read as coming out of the river with no land between, and then the
+gorge, which is the bank pass's. **One thing to know:** he took the fall as 14 blocks over 56 and 1 in 3; his
+endpoints make it 6 over 188, which is 1 in 31, and that is what is built - if the head's water is meant to stand
+higher it is the one number in `CHANNELS` and the grade with it.
+
 
 **Rivendell's site is chosen and the cut is pinned to it: 6587, 142, -3736.** The middle of the build's
 front face - the west wall, the side the drawn river comes from - stands on the block the owner read as water

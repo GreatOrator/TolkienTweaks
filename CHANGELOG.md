@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The arm's head is moved into the river, so the fork comes out of the confluence instead of stopping on the far**
+  **side of a tongue of land.** He saw it in the gorge before anything else: the arm redrawn to leave the split at
+  6462, -3538 began twenty-eight blocks clear of the river's own edge - x 6424 to x 6452 dry right through - so the
+  drawn bank ran between the river and the fork. **The cause was the clearance, not the head:** the arm the drawing
+  had, (6466, -3556) to (6586, -3550), is taken out of the mask 46 blocks either side of its line before the new one
+  is painted, and that circle covers the river's own east bank - so the water the new head was meant to leave from
+  had already been cleared away. **The fix:** the head now stands at 6408, -3556, fifty-four west and eighteen
+  north, on the bearing the approved arm already had - the same line through 6462, -3538, so the arm east of there
+  is unchanged - which puts the whole of its thirty-block band, 6393 to 6423, inside the river's water. **The level
+  follows the ground the head now stands on:** `ArdaMap.CHANNELS` holds
+  `Channel.of(150, 31, 32, {6408, 6586}, {-3556, -3497})` - 150 at the head, the drawn river's own water there,
+  one block of fall per thirty-one of run, 144 at the mouth - so the branch is 188 blocks long and 6 courses of
+  fall rather than 130 and 8. **Measured after:** the arm's centre line is water all 187 blocks to the mouth and a
+  flood fill from the head reaches the mouth - one body of water with no land between - and only 76 cells changed,
+  all of them in x 6424..6584 by z -3568..-3504; the arm reads 32 blocks across at x 6480, 24 at 6540 and 16 at
+  6580 (his 30 to 15 within a cell). **The ground is cut ready:** 186 chunks out of `World Gen - Part Deux` - the
+  two region files at x 6392..6624 by z -3608..-3464, backed up under `run/chunk-trim-backup/20261203-062029` - so
+  the junction regenerates on load. **The bake flag is `--fork`** for this reach alone: the north turn is already
+  in the mask, and a second pass would turn the stream sixty-four blocks. **Checked:** the mask as above,
+  `compileJava` exit 0, diff-check clean. **Not checked:** no world was opened, so the junction is the mask's.
+
 - **The stream along the build's north side is turned 32 blocks north, so the north face has ground to be shaped.**
   It came down to the fork from the north-east and its water reached the north face's own line from x 6587 to
   x 6870 - one block off the wall at the west corner - which left nothing on that side for the terrain work. The

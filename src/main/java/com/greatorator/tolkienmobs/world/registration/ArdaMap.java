@@ -861,16 +861,17 @@ public final class ArdaMap {
      * the pond the village stands beside, its water (79) is the drawn water's own level (77 to 79 inside the
      * footprint, 78 to 79 just outside), so there is nothing to hold down and nothing to grade.
      * <p>
-     * Rivendell is the one entry. Its branch leaves the drawn river's fork east of the city and meets the build's
-     * mouth 130 blocks later, and the drawing holds that ground thirty courses over the lake it runs to: it climbs
-     * from 153 at the fork to 175 at the front wall. A level taken from the drawing would therefore run the branch
-     * uphill into the city. So the level is the build's - 152 where the arm leaves the confluence, down one block
-     * every sixteen of run, which is 144 at the mouth, the lake's own surface - and the corridor beside it is graded
-     * against that water instead of against the hillside, which is what opens the gorge the river comes in by.
+     * Rivendell is the one entry. Its branch leaves the drawn river east of the city - its head standing in the
+     * river's own water, at 150, so the arm comes out of the confluence rather than stopping beside it - and meets
+     * the build's mouth 188 blocks later, where the drawn bank has climbed to 176. A level taken from the drawing
+     * would therefore run the branch uphill into the city. So the level is the build's - 150 where the arm leaves
+     * the river, down one block every thirty-one of run, which is 144 at the mouth, the lake's own surface - and
+     * the corridor beside it is graded against that water instead of against the hillside, which is what opens the
+     * gorge the river comes in by.
      * It is carried before the planting as well as after it, because the reach is being looked at first.
      */
     private static final Channel[] CHANNELS = {
-            Channel.of(152, 16, 32, new int[]{6462, 6586}, new int[]{-3538, -3497}),
+            Channel.of(150, 31, 32, new int[]{6408, 6586}, new int[]{-3556, -3497}),
     };
 
     /** The lowest level a placed build's channel stands at over a column, or {@link Integer#MAX_VALUE} off them. */

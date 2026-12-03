@@ -1617,6 +1617,30 @@ the commonest. **Seen in a world:** in `Mod Test`, on flat ground at y -32, the 
 -31, that water on -31..-29 and its top at 145 - the whole 177-course build with nothing under the river. The
 previous crop is kept at `run/rivendell_cropped/` beside the original at `run/rivendell_original/`.
 
+## Where we stopped - 3 December 2026 (the arm's head)
+
+**The arm that runs to Rivendell's mouth now starts in the river.** He saw it in the gorge before anything else:
+the arm redrawn to leave the split at 6462, -3538 began twenty-eight blocks clear of the river's own edge -
+x 6424 to x 6452 dry right through - so the drawn bank ran between the two and the fork read as a channel beside
+the river rather than out of it. **The cause was the old course's clearance:** the arm the drawing had,
+(6466, -3556) to (6586, -3550), is taken out of the mask 46 blocks either side of its line before the new one is
+painted, and that circle covers the river's own east bank, so the water the new head was meant to leave from was
+already gone. **The head is moved, not the clearance narrowed:** it stands at 6408, -3556 now - fifty-four west
+and eighteen north, on the bearing the approved arm already had, so the arm east of 6462 is unchanged - and its
+whole thirty-block band, 6393 to 6423, is inside the river's water. **The level follows the ground there:**
+`ArdaMap.CHANNELS` holds `Channel.of(150, 31, 32, {6408, 6586}, {-3556, -3497})` - 150 at the head, which is the
+drawn river's own water, one block of fall per thirty-one of run, 144 at the mouth - so the branch is 188 blocks
+of run and 6 of fall where it was 130 and 8. **Measured:** the arm's centre line is water all the way to the
+mouth and a flood fill from the head reaches it, so the two are one body with no land between; 76 cells changed,
+all of them in x 6424..6584 by z -3568..-3504; the arm reads 32 blocks across at x 6480, 24 at 6540 and 16 at
+6580 (his 30 to 15 within a cell of eight). **The ground is cut:** 186 chunks out of `World Gen - Part Deux`
+(`tools/chunk_trim.py --box 6424,6592,-3576,-3496 --margin 2 --apply`, the two region files at x 6392..6624 by
+z -3608..-3464), backed up under `run/chunk-trim-backup/20261203-062029`; `/tmcity raw 142` replaces the build to
+test it. **The bake flag is `--fork`** for this reach alone - the north turn is already in the mask and a second
+pass would turn the stream sixty-four blocks - and `--reaches` still carries both for a bake from the reference.
+**Open:** the junction is the mask's; no world was opened. The branch's own `BRUINEN_*` numbers, the dale and
+`SHOULDER_*` are still the old fork's and want re-scouting before `PLANTED` goes back on.
+
 ## Where we stopped - 3 December 2026 (the north side)
 
 **The stream that ran along the build's north face is turned 32 blocks north.** The owner asked for the room: its

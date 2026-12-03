@@ -123,10 +123,18 @@ MOUTH_HALF = 2
 # a side where the country is steep, so the water in the world reads narrower than the band.
 #
 # The *level* is not here. The drawn ground climbs from 153 at the fork to 175 at the wall, and a channel cut to the
-# drawing's own heights there would run uphill to reach the build: the fall from 152 to 144 over the 130 blocks
+# drawing's own heights there would run uphill to reach the build: the fall from 150 to 144 over the 188 blocks
 # between the two points is carried in code instead, by ArdaMap's CHANNELS, which holds the water to the build's
 # level and grades the corridor beside it against the water that is really there.
-RIVENDELL_FORK_AT = (6462, -3538, 30)            # x, z and width where the arm leaves the confluence
+#
+# The head stands *in* the drawn river, not on its bank. The arm was drawn first to leave the split at 6462, -3538,
+# and it met the river twenty-eight blocks short: clearing the old arm's mouth within forty-six blocks of its own
+# line had taken the drawn bank between the two with it, so the new head stood on the far side of a tongue of land
+# and the arm read as a channel running beside the river rather than out of it. The head is moved fifty-four blocks
+# west and eighteen north, onto the bearing the approved arm already had - the same line through 6462, -3538, so the
+# arm east of there is unchanged - and into water: the band's thirty blocks span 6393 to 6423 and every one of them
+# is the river's own, which leaves the arm coming out of the confluence instead of stopping beside it.
+RIVENDELL_FORK_AT = (6408, -3556, 30)            # x, z and width, its head in the drawn river's own water
 RIVENDELL_FORK_TO = (6586, -3497, 15)            # x, z and width where it meets the build's mouth
 RIVENDELL_FORK_OLD = ((6466, -3556), (6586, -3550), 46)   # the arm as drawn now, and how far either side to clear
 FORK_WATER = 0.30                               # the share of a cell the game reads as water
@@ -257,31 +265,47 @@ def north_turn(rivers, turn=RIVENDELL_NORTH_TURN, start=RIVENDELL_NORTH_FROM, fu
     return rivers
 
 
-def reaches():
-    """Puts the two redraws into the baked river mask as it stands.
+def reaches(only=None):
+    """Puts the redraws into the baked river mask as it stands.
 
     The whole bake is not reproducible from the reference in `Reference` as it is now - the drawing has moved on
     from the masks that were committed, and re-baking rewrites the topography and the ranges as well - so a change
     to one reach is applied to the mask that is in the pack rather than by rebaking the world around it. Both are
     still in `fork()` and `north_turn()`, so a bake that is regenerated from the reference carries them too.
+
+    `only` names one of them for the reaches that have already been applied: the north turn is a translation, and
+    running it over the mask a second time turns the stream sixty-four blocks instead of thirty-two, so the pack's
+    mask that already carries it has to be reached with `--fork` alone.
     """
     path = os.path.join(OUT, "rivers.png")
     raster = np.array(Image.open(path).convert("L"))
-    after = north_turn(fork(raster))
+    after = raster
+    if only in (None, "fork"):
+        after = fork(after)
+    if only in (None, "north"):
+        after = north_turn(after)
     Image.fromarray(after).save(path)
     print("rivers.png    %dx%d L        %5.1f%% marked water  %7.1f kB"
           % (after.shape[1], after.shape[0], 100.0 * (after >= WATER).mean(), os.path.getsize(path) / 1024.0))
-    print("  the fork's arm drawn %d wide at %d,%d narrowing to %d at %d,%d, the old course cleared"
-          % (RIVENDELL_FORK_AT[2], RIVENDELL_FORK_AT[0], RIVENDELL_FORK_AT[1],
-             RIVENDELL_FORK_TO[2], RIVENDELL_FORK_TO[0], RIVENDELL_FORK_TO[1]))
-    print("  the north stream turned %d north from x %d, in full from x %d"
-          % (RIVENDELL_NORTH_TURN, RIVENDELL_NORTH_FROM, RIVENDELL_NORTH_BY))
+    if only in (None, "fork"):
+        print("  the fork's arm drawn %d wide at %d,%d narrowing to %d at %d,%d, the old course cleared"
+              % (RIVENDELL_FORK_AT[2], RIVENDELL_FORK_AT[0], RIVENDELL_FORK_AT[1],
+                 RIVENDELL_FORK_TO[2], RIVENDELL_FORK_TO[0], RIVENDELL_FORK_TO[1]))
+    if only in (None, "north"):
+        print("  the north stream turned %d north from x %d, in full from x %d"
+              % (RIVENDELL_NORTH_TURN, RIVENDELL_NORTH_FROM, RIVENDELL_NORTH_BY))
 
 
 def main(argv=()):
     os.makedirs(OUT, exist_ok=True)
     if "--reaches" in argv:
         reaches()
+        return
+    if "--fork" in argv:
+        reaches("fork")
+        return
+    if "--north" in argv:
+        reaches("north")
         return
     sx, ox, sz, oz = calibration()
     for source, name in (("ME_SimpleTopoTerrain_Rivers_albedo.png", "rivers.png"),

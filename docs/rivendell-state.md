@@ -1,3 +1,14 @@
+> **3 December 2026: the fork's head is moved into the river, so the arm comes out of the confluence.** Drawn
+> first to leave the split at 6462, -3538, it began twenty-eight blocks clear of the river's own edge with a
+> tongue of drawn bank between - the old course's 46-block clearance had taken the river's east bank with it. The
+> head now stands at 6408, -3556, fifty-four west and eighteen north on the same bearing (the arm east of 6462 is
+> unchanged), and its whole thirty-block band is inside the river's water. The level follows the ground the head
+> stands on: 150 at the head, one block of fall per thirty-one of run, 144 at the mouth - 188 blocks of run and 6
+> of fall. **Measured:** the arm's centre line is water all the way, a flood fill from the head reaches the mouth,
+> and 76 cells changed, so the river and the arm are one body with no land between them. 186 chunks are cut out of
+> `World Gen - Part Deux` for the junction to regenerate into. **Not seen in a world:** the mask's water and the
+> code's arithmetic only.
+
 > **3 December 2026: the stream on the north side is turned 32 blocks north.** It came down to the fork from the
 > north-east and its water ran on the north face's own line from x 6587 to x 6870, one block off the west corner,
 > leaving no ground there to shape. The reach is shifted 32 north in the mask - a translation of the drawing's own
