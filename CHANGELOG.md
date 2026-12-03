@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Rivendell cut's own floor is measured at local 63, not the local 1 its frame arithmetic carried.** The
+  cut was rebuilt from the owner's Amulet trim and the frame moved one course from the crop's, so the floor went
+  into the docs as "crop 0 plus one" rather than being read off the build. Reading all 330 pieces back with
+  `build/tmp/analyze_floor.py` - reassembling the 544 by 177 by 384 box and asking, course by course, where each
+  column stops being solid - puts the build's own floor at **local 63**, the water's own surface, with the first
+  standable course at 64. **Everything below it is rock or water:** the bottom course is 208,846 of 208,896
+  columns filled (198,516 stone, 8,732 water, 1,147 sand, 203 cobblestone, 167 dirt, 79 clay, 2 glowstone), and
+  12,356 columns first open at y 64, 11,617 of them on water whose own top is y 63. **The two kept cuts measure
+  the same way and the chain matches the frames exactly:** 68 in the 584-piece original, 62 in the 383-piece
+  crop (six courses came off its bottom), 63 here (the window starts one course lower) - so the crop's floor was
+  at local 62, not local 0, and this cut's is 63, not 1. **Checked:** all three cuts carry the same 11,617 water
+  columns and the same flat paving one course apart (cobblestone 65, end_stone 31, quartz stairs 5), which is
+  what makes the numbers a measurement rather than a coincidence; `compileJava` exit 0 and diff-check clean.
+  **Not seen in a world:** the cut is still unraised, so what a 63-course drop reads as when `/tmcity raw`
+  plants its corner on the ground is the owner's look. The Java comment in `ArdaMap` and the three state docs
+  carry the corrected figure.
+
 - **The Rivendell cut is rebuilt from the owner's own Amulet trim: 330 pieces, 544 by 384 by 177.** The crop in
   the entry below went wrong the first time it stood in a world - "wrong in a way I cannot accurately explain" - so
   the owner went back to the original world, trimmed it in Amulet (it was an old-format world, which is what the
@@ -19,7 +36,8 @@ All notable changes to this project will be documented in this file.
   `rivendell.parts` size agrees with its piece's own NBT size, no cell covered twice, no non-air cell left uncarried,
   and the non-air count read back from the files equals the world box's own count exactly (23,084,359 both), state
   for state. **Geometry:** off the same pin the city stands **5 blocks west, 5 lower and 66 north** of where the
-  584-piece cut put it, its own floor is at **local 1** rather than local 0, and the water outlet reaches the west
+  584-piece cut put it, its own floor is at **local 63** (corrected in the entry above), and the water outlet
+  reaches the west
   face between local z 233 and 246. The 18 folk are moved into the new frame by (52, 1, -66) from the cropped cut's
   table and all 18 land inside the box; the corner markers were found with `tools/ammolite_markers.py` (four block
   markers in the overworld; the twelve ammolite panes in `tolkienmobs:arda` are the old scout's). The previous crop is

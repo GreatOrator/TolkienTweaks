@@ -1608,6 +1608,11 @@ moved into the new frame by (52, 1, -66) from the cropped cut's table and all 18
 when the world was loaded and grass that turned to dirt - not edits. **Verified:** every piece read back, every
 parts line agrees with its piece's NBT size, no cell covered twice, no non-air cell left uncarried, and the rebuilt
 grid's count equals the world box's exactly (23,084,359 both). **Geometry:** off the same pin the city stands 5
-blocks west, 5 lower and 66 north of where the 584-piece cut put it, and its own floor is at local 1. The previous
-crop is kept at `run/rivendell_cropped/` beside the original at `run/rivendell_original/`. **Not seen in a world:**
-files and arithmetic only; `/tmcity raw` in `Mod Test` is the way.
+blocks west, 5 lower and 66 north of where the 584-piece cut put it, and its own floor is at local 63 -
+corrected from the local 1 this entry first carried, which was the crop's frame read as a floor rather than
+the build's own ground. Measured from the pieces, the lowest course a cut's ground is open on is the water's
+surface: 68 in the 584-piece original, 62 in the 383-piece crop (six came off its bottom), 63 here - the same
+5 the pin sees. The cut's bottom course is 63 courses of rock and water under that floor, not the floor;
+`build/tmp/analyze_floor.py` reads all three cuts this way. The previous crop is kept at `run/rivendell_cropped/`
+beside the original at `run/rivendell_original/`. **Not seen in a world:** files and arithmetic only; `/tmcity raw`
+in `Mod Test` is the way.

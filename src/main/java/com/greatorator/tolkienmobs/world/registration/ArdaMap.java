@@ -140,8 +140,12 @@ public final class ArdaMap {
      * 330 pieces, 544 across by 384 deep by 177 tall, taken at the four ammolite blocks he put on the
      * build's bottom corners. Its corner is 5 blocks in from the 584-piece cut's on each x face, 5 above its
      * base and 66 along z, so with the corner on the same pin the city stands 5 west, 66 north and 5 lower
-     * than these constants were measured for, and its own floor is at local 1. The floor these constants
-     * draw is still the 554 by 512 footprint with its crown at 318 - 272 blocks from the corner each side
+     * than these constants were measured for, and its own floor is at local 63. That is measured from the
+     * pieces, not from the window: the lowest course the build's own ground is open on is the water's own
+     * surface, 63 courses above the cut's bottom course - 68 in the 584-piece cut, 62 in the crop whose
+     * bottom six came off, 63 here - so a pin under the corner puts the floor 63 blocks up from it rather
+     * than on it. The floor these constants draw is still the 554 by 512 footprint with its crown at 318 -
+     * 272 blocks from the corner each side
      * against a 544-wide city, and 67 above the build's top - which is the owner's call after he walks the
      * bare cut, not a fault: docs/next-up.md carries it.
      */

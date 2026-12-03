@@ -15,8 +15,14 @@ are dropped and the box carries 78 block entities the old cut had none of. **Wha
 raw` in `Mod Test` plants the corner under your feet and lays it with nothing around it, and running it again six
 hundred blocks away holds a second copy beside the first. Four numbers are known and deliberately not acted on.
 **First,** off the same pin the city now stands 5 blocks west, 5 lower and 66 north of where the 584-piece cut put
-it, and its own floor is at local 1 rather than local 0, so the pin's height and the valley's centre both want
-re-reading once the cut is walked. **Second,** `ArdaMap`'s valley is still drawn to the old 554 by 512 footprint
+it, and its own floor is at local 63, not the local 1 the frame's arithmetic gave. That figure was carried
+across from the crop - its local 0 plus one - rather than read, and it was wrong: a cut's floor is the lowest
+course its own ground is open on, which over the whole footprint is the water's own surface, with the first
+standable course one above it. It measures 68 in the 584-piece original, 62 in the 383-piece crop whose bottom
+six came off, and 63 here, which is also why the city stands exactly 5 lower off the same pin. The cut's bottom
+course is not that floor but 63 courses of rock and water under it, so the pin's height and the valley's centre
+both want re-reading once the cut is walked. **Second,** `ArdaMap`'s valley is still drawn to the old 554 by
+512 footprint
 (`VALLEY_HALF_X` 277, `VALLEY_HALF_Z` 256) with `PLANTED_CROWN` 318 and `PLANTED_FLOOR` 74, which leaves 272 blocks
 of floor each side of a 544-wide city and 67 of rock over its top. **Third,** the build's water outlet now reaches
 the west face between local z 233 and 246 at local y 0 to 2, so `BRUINEN_OUTLET_Z` (`CITY_NORTH + 303`) is about 63
