@@ -6,6 +6,22 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The fork's arm is redrawn, and the ground it crosses is cut out of the save for it to regenerate into.** The
+arm that runs to the build's mouth now leaves the drawn split at 6462, -3538, thirty blocks across, and reaches
+the mouth at 6586, -3497 fifteen across, 42 blocks south of where the drawing had it: it met the wall north of
+the doorway and the owner wanted the room. **The level is the build's, not the drawing's** - 152 at the fork,
+one block of fall per sixteen of run, 144 at the mouth - because the drawn ground climbs from 153 at the fork to
+175 at the wall and a channel taking the drawing's own heights would run uphill into the city; that is
+`ArdaMap.CHANNELS`. **What is owed is the look**, and the ground for it is already gone: 255 chunks out of
+`World Gen - Part Deux`, the two region files at x 6400..6618 by z -3652..-3424, backed up under
+`run/chunk-trim-backup/20261203-054810`, so the reach makes itself again when the world is loaded. **Then the
+build goes back on** - `/tmcity raw 142` - and what to judge is the gorge: the arm comes in through a hillside
+the drawing stands thirty courses over the water, so the walls are the bank pass's, and the water should meet the
+lake at 144 with no step. **One thing to know before looking:** he took the fall as 14 blocks over 56 and 1 in 3;
+his own endpoints make it 8 over 130, which is 1 in 16, and that is what is built - if the fork's water is meant
+to be 158 (what the drawing reads at his block, 14 over the lake) it is the one number in `CHANNELS` and the grade
+with it.
+
 **Rivendell's site is chosen and the cut is pinned to it: 6587, 142, -3736.** The middle of the build's
 front face - the west wall, the side the drawn river comes from - stands on the block the owner read as water
 at 6587, 158, -3544, so the cut's low corner is 192 north of it. **The reason it is the front and not the

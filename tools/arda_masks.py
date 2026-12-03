@@ -15,6 +15,7 @@ Run it from the mod root:  python tools/arda_masks.py
 
 import json
 import os
+import sys
 
 import numpy as np
 from PIL import Image
@@ -115,6 +116,21 @@ MOUTHS = [((-228, 1856), (-280, 1864))]
 # it leaves is four cells and more - and narrow enough to survive the narrowing a coast takes off a channel.
 MOUTH_HALF = 2
 
+# Rivendell's fork. The arm that runs from the drawn river's split to the hidden city's mouth crossed the build's
+# front wall at z -3554 as a body sixty blocks across and more, and the owner wanted it forty-two blocks south, a
+# channel narrowing from thirty blocks to fifteen, and falling to the lake's own 144 where it meets the mouth. The
+# widths here are the drawing's: the game takes a sixth off each bank before it lays the channel, and up to ten more
+# a side where the country is steep, so the water in the world reads narrower than the band.
+#
+# The *level* is not here. The drawn ground climbs from 153 at the fork to 175 at the wall, and a channel cut to the
+# drawing's own heights there would run uphill to reach the build: the fall from 152 to 144 over the 130 blocks
+# between the two points is carried in code instead, by ArdaMap's CHANNELS, which holds the water to the build's
+# level and grades the corridor beside it against the water that is really there.
+RIVENDELL_FORK_AT = (6462, -3538, 30)            # x, z and width where the arm leaves the confluence
+RIVENDELL_FORK_TO = (6586, -3497, 15)            # x, z and width where it meets the build's mouth
+RIVENDELL_FORK_OLD = ((6466, -3556), (6586, -3550), 46)   # the arm as drawn now, and how far either side to clear
+FORK_WATER = 0.30                               # the share of a cell the game reads as water
+
 
 def mouths(rivers, lines, half=MOUTH_HALF):
     """Carries a drawn river's end out to the sea it stops short of.
@@ -139,6 +155,58 @@ def mouths(rivers, lines, half=MOUTH_HALF):
     return rivers
 
 
+def _band(xs, zs, ax, az, bx, bz):
+    """Distance from every cell's centre to a line, and how far along it the nearest point is, 0 to 1."""
+    along_x, along_z = bx - ax, bz - az
+    length = along_x * along_x + along_z * along_z
+    into = np.clip(((xs - ax) * along_x + (zs - az) * along_z) / length, 0.0, 1.0)
+    return np.hypot(xs - (ax + into * along_x), zs - (az + into * along_z)), into
+
+
+def fork(rivers, at=RIVENDELL_FORK_AT, to=RIVENDELL_FORK_TO, old=RIVENDELL_FORK_OLD, water=FORK_WATER):
+    """Takes Rivendell's old arm out of the river mask and draws the new one.
+
+    `at` and `to` are (x, z, width) where the arm leaves the drawn confluence and where it meets the build's mouth,
+    and the width is read between them rather than stepped: a channel thirty blocks across at the fork narrowing to
+    fifteen at the wall. `old` is the arm the drawing has and how far either side of its line to clear - the bake is
+    the drawing's, so the old course has to be taken out before the new one is painted over it, or the wall keeps
+    both mouths.
+
+    A cell is water where its value clears `water` of 255, so the band is painted to put that crossing on the drawn
+    width: full brightness on the line, nothing at the width's own edge over the share the game reads.
+    """
+    reach = int(max(old[2], at[2], to[2]) / water) + BLOCKS_PER_PIXEL
+    west = min(at[0], to[0], old[0][0], old[1][0]) - reach
+    east = max(at[0], to[0], old[0][0], old[1][0]) + reach
+    north = min(at[1], to[1], old[0][1], old[1][1]) - reach
+    south = max(at[1], to[1], old[0][1], old[1][1]) + reach
+    left = max(0, int((west - WORLD_X0) // BLOCKS_PER_PIXEL))
+    right = min(rivers.shape[1] - 1, int((east - WORLD_X0) // BLOCKS_PER_PIXEL))
+    top = max(0, int((north - WORLD_Z0) // BLOCKS_PER_PIXEL))
+    bottom = min(rivers.shape[0] - 1, int((south - WORLD_Z0) // BLOCKS_PER_PIXEL))
+    columns = np.arange(left, right + 1)
+    rows = np.arange(top, bottom + 1)
+    xs = np.broadcast_to((WORLD_X0 + columns * BLOCKS_PER_PIXEL).astype(np.float64),
+                         (len(rows), len(columns)))
+    zs = np.broadcast_to((WORLD_Z0 + rows * BLOCKS_PER_PIXEL).astype(np.float64)[:, None],
+                         (len(rows), len(columns)))
+    window = rivers[top:bottom + 1, left:right + 1]
+
+    away, _ = _band(xs, zs, old[0][0], old[0][1], old[1][0], old[1][1])
+    window[away <= old[2]] = 0
+
+    away, into = _band(xs, zs, at[0], at[1], to[0], to[1])
+    # Painted to put the game's water edge on the drawn width: a cell is water where its share clears `water`, so
+    # the paint has to reach nothing at half the width over the share that is left - 0.3 of the way out, not 0.3
+    # of the width, which drew a band seven thirds as wide as it was asked for.
+    edge = (at[2] + (to[2] - at[2]) * into) / 2.0 / (1.0 - water)
+    share = np.clip(1.0 - away / edge, 0.0, 1.0)
+    painted = np.round(share * 255.0).astype(np.uint8)
+    inside = away < edge
+    window[inside] = np.maximum(window[inside], painted[inside])
+    return rivers
+
+
 def report(name, image, path, raster):
     extra = ""
     if raster.dtype == np.uint8 and image.mode == "L":
@@ -148,14 +216,40 @@ def report(name, image, path, raster):
         os.path.getsize(path) / 1024.0))
 
 
-def main():
+def fork_only():
+    """Puts the fork into the baked river mask as it stands.
+
+    The whole bake is not reproducible from the reference in `Reference` as it is now - the drawing has moved on
+    from the masks that were committed, and re-baking rewrites the topography and the ranges as well - so a change
+    to one reach is applied to the mask that is in the pack rather than by rebaking the world around it. The fork
+    itself is still in `fork()`, so a bake that is regenerated from the reference carries it too.
+    """
+    path = os.path.join(OUT, "rivers.png")
+    raster = np.array(Image.open(path).convert("L"))
+    after = fork(raster)
+    Image.fromarray(after).save(path)
+    print("rivers.png    %dx%d L        %5.1f%% marked water  %7.1f kB"
+          % (after.shape[1], after.shape[0], 100.0 * (after >= WATER).mean(), os.path.getsize(path) / 1024.0))
+    print("  the fork's arm drawn %d wide at %d,%d narrowing to %d at %d,%d, the old course cleared"
+          % (RIVENDELL_FORK_AT[2], RIVENDELL_FORK_AT[0], RIVENDELL_FORK_AT[1],
+             RIVENDELL_FORK_TO[2], RIVENDELL_FORK_TO[0], RIVENDELL_FORK_TO[1]))
+
+
+def main(argv=()):
     os.makedirs(OUT, exist_ok=True)
+    if "--fork-only" in argv:
+        fork_only()
+        return
     sx, ox, sz, oz = calibration()
     for source, name in (("ME_SimpleTopoTerrain_Rivers_albedo.png", "rivers.png"),
                          ("ME_SimpleTopoTerrain_Lakes_albedo.png", "lakes.png")):
         raster = coverage(os.path.join(REFERENCE, source), sx, ox, sz, oz)
         if name == "rivers.png":
             raster = mouths(raster, MOUTHS)
+            raster = fork(raster)
+            print("  Rivendell's fork: %d wide at %d,%d narrowing to %d at %d,%d"
+                  % (RIVENDELL_FORK_AT[2], RIVENDELL_FORK_AT[0], RIVENDELL_FORK_AT[1],
+                     RIVENDELL_FORK_TO[2], RIVENDELL_FORK_TO[0], RIVENDELL_FORK_TO[1]))
         image = Image.fromarray(raster)
         path = os.path.join(OUT, name)
         image.save(path)
@@ -179,4 +273,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

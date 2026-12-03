@@ -131,6 +131,10 @@ def check_region(path):
 
 def trim(path, indexes, apply, backup, world, says):
     """Takes some chunks out of one file. Returns (chunks before, removed, bytes before, after)."""
+    if path.stat().st_size < HEADER:
+        # A file the game made and never wrote a chunk into: there is nothing of the cut in it to take out.
+        says.append("  %s: empty, nothing to take out" % path.name)
+        return 0, 0, path.stat().st_size, path.stat().st_size
     locations, stamps, chunks = read_region(path)
     here = sum(1 for blob in chunks if blob is not None)
     gone = [index for index in indexes if chunks[index] is not None]
@@ -165,7 +169,11 @@ def human(size):
 
 
 def rectangle(args, world):
-    """The block rectangle the cut reaches, as the cut itself works it out."""
+    """The block rectangle the cut reaches, as the cut itself works it out, or the one given."""
+    if args.box:
+        x0, x1, z0, z1 = (int(value) for value in args.box.split(","))
+        margin = args.margin * 16
+        return x0 - margin, x1 + margin, z0 - margin, z1 + margin, "the box given"
     if args.at:
         x, z = (int(v) for v in args.at.split(","))
         door = (x, 0, z)
@@ -204,6 +212,8 @@ def main(argv):
     parser.add_argument("--world", required=True, help="saved world folder holding level.dat")
     parser.add_argument("--pin", default="goblins", help="the pin the cut's door was at")
     parser.add_argument("--at", default=None, metavar="X,Z", help="a block instead of a pin")
+    parser.add_argument("--box", default=None, metavar="X0,X1,Z0,Z1",
+                        help="a block rectangle instead of a pin or a cut, for ground that moved in the masks")
     parser.add_argument("--dimension", default="tolkienmobs/arda", help="which dimension's chunks")
     parser.add_argument("--into", default="auto", choices=["auto"] + list(cs.DIRECTIONS),
                         help="the way the hill rises, or auto to read the save for it")

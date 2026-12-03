@@ -856,13 +856,22 @@ public final class ArdaMap {
     }
 
     /**
-     * The channels this world carries out of a build: one entry per placed build that has one, and empty while none
-     * does. The Shire's village was the one entry - the branch that held its water down and graded the corridor beside
-     * it - and it has none now: at the pond the village stands beside, its water (79) is the drawn water's own level
-     * (77 to 79 inside the footprint, 78 to 79 just outside), so there is nothing to hold down and nothing to grade.
-     * The rule stays for a build whose water does not sit on the drawing's.
+     * The channels this world carries out of a build: one entry per placed build that has one. The Shire's village
+     * was the first - the branch that held its water down and graded the corridor beside it - and it has none now: at
+     * the pond the village stands beside, its water (79) is the drawn water's own level (77 to 79 inside the
+     * footprint, 78 to 79 just outside), so there is nothing to hold down and nothing to grade.
+     * <p>
+     * Rivendell is the one entry. Its branch leaves the drawn river's fork east of the city and meets the build's
+     * mouth 130 blocks later, and the drawing holds that ground thirty courses over the lake it runs to: it climbs
+     * from 153 at the fork to 175 at the front wall. A level taken from the drawing would therefore run the branch
+     * uphill into the city. So the level is the build's - 152 where the arm leaves the confluence, down one block
+     * every sixteen of run, which is 144 at the mouth, the lake's own surface - and the corridor beside it is graded
+     * against that water instead of against the hillside, which is what opens the gorge the river comes in by.
+     * It is carried before the planting as well as after it, because the reach is being looked at first.
      */
-    private static final Channel[] CHANNELS = {};
+    private static final Channel[] CHANNELS = {
+            Channel.of(152, 16, 32, new int[]{6462, 6586}, new int[]{-3538, -3497}),
+    };
 
     /** The lowest level a placed build's channel stands at over a column, or {@link Integer#MAX_VALUE} off them. */
     private static int carriedWater(int blockX, int blockZ) {

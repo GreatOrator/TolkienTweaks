@@ -1617,6 +1617,26 @@ the commonest. **Seen in a world:** in `Mod Test`, on flat ground at y -32, the 
 -31, that water on -31..-29 and its top at 145 - the whole 177-course build with nothing under the river. The
 previous crop is kept at `run/rivendell_cropped/` beside the original at `run/rivendell_original/`.
 
+## Where we stopped - 3 December 2026 (the fork)
+
+**The arm that runs to Rivendell's mouth is redrawn and its ground is cut for regeneration.** The owner's ask:
+shift the split's arm 42 blocks south so it meets the doorway instead of the wall beside it, narrow it from 30
+blocks to 15, and drop it to the lake. **Redrawn** in the river mask by `tools/arda_masks.py`'s `fork()` - 30
+wide at 6462, -3538 narrowing to 15 at 6586, -3497, with the old course cleared 46 blocks either side of
+(6466, -3556) to (6586, -3550) first, or the wall keeps both mouths. Applied with `--fork-only`, because a full
+re-bake no longer reproduces the committed masks: the reference has moved on from them (its topography differs
+at 2.9M pixels) and a bake would rewrite the whole world. The function is in the bake all the same, so a bake
+that is regenerated carries the fork with it. **The level is code, not mask:** `ArdaMap.CHANNELS` holds
+`Channel.of(152, 16, 32, {6462, 6586}, {-3538, -3497})` - 152 at the fork, one block of fall per sixteen of run,
+144 at the mouth - because the drawn ground climbs from 153 at the fork to 175 at the wall and a channel taking
+the drawing's heights would run uphill into the city. The bed is cut under that surface and the corridor is
+graded against the water, which is the gorge. **The ground is ready:** 255 chunks out of `World Gen - Part Deux`
+(`tools/chunk_trim.py --box 6432,6586,-3620,-3456 --margin 2 --apply`, the two region files at x 6400..6618 by
+z -3652..-3424), backed up under `run/chunk-trim-backup/20261203-054810`, so the reach regenerates on load; then
+`/tmcity raw 142` replaces the build to test it. **Open:** the fall he described (14 over 56, 1 in 3) is not the
+fall his endpoints give (8 over 130, 1 in 16), and what is built is the endpoints; `SHOULDER_*` and the branch's
+own `BRUINEN_*` numbers are still the old fork's.
+
 ## Where we stopped - 3 December 2026 (Rivendell's site)
 
 **Rivendell has a site again, and it is pinned rather than walked.** The owner stood in the drawn river at the

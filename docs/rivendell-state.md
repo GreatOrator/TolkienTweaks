@@ -1,3 +1,14 @@
+> **3 December 2026: the fork's arm is redrawn and carried to the lake at the build's own level.** The drawing
+> had the arm meeting the front wall 42 blocks north of the doorway, so it is redrawn: 30 blocks wide at 6462,
+> -3538 narrowing to 15 at 6586, -3497, with the old course - 46 blocks either side of (6466, -3556) to (6586,
+> -3550) - taken out of the mask first. The water is **152 at the fork falling to 144 at the mouth**, the lake's
+> own surface, carried in `ArdaMap.CHANNELS` rather than by the mask: the drawn ground climbs along that run from
+> 153 to 175, and a level taken from the drawing would run the river uphill into the city. The bed is cut under
+> that surface and the corridor beside it is graded against the water, which is the gorge the arm comes in by.
+> The reach's chunks are cut out of `World Gen - Part Deux` (255 of them, two region files, backed up) so the
+> ground makes itself again on load, and `/tmcity raw 142` puts the build back for the look. **Not seen in a
+> world:** the mask and the arithmetic only - no gorge, bed or 144 has been looked at yet.
+
 > **3 December 2026: the site is chosen, then re-anchored on the front of the build.** The owner read the
 > water at **6587, 158, -3544** and set 318 as the most the build's crown may stand; the anchor is the middle
 > of the build's **front face** - the west wall, the side the drawn river comes from - so the pin is **6587,

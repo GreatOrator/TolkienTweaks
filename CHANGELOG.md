@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The fork is redrawn 42 blocks south and carried down to the lake at 144: a channel 30 blocks wide at
+  6462, -3538 narrowing to 15 at 6586, -3497, its water falling from 152 to the build's own level.** The ask was
+  to move the arm that runs to the mouth out from under the wall it met 42 blocks north of the doorway, narrow it
+  from 30 blocks to 15 over the run, and drop it to the lake. **What the drawing said, which changed the plan:**
+  the run is 130 blocks and the drawn ground *climbs* along it, from 153 at the fork to 175 at the front wall, so
+  a level taken from the drawing would run the river uphill into the city and no amount of masking fixes that.
+  The width is therefore painted - `tools/arda_masks.py`'s `fork()`, applied to the baked mask with
+  `--fork-only` because a full re-bake no longer reproduces the committed masks (the reference has moved on: its
+  topography differs at 2.9M pixels) - and the level is carried in code, `ArdaMap.CHANNELS`,
+  `Channel.of(152, 16, 32, {6462, 6586}, {-3538, -3497})`: one block of fall per sixteen of run, which is 144 at
+  the mouth, the lake's own surface. The bed is cut under that surface and the ground beside it is graded
+  against the water that is really there rather than the hillside above it, which is what opens the gorge the
+  arm comes in by. **The old course is taken out of the mask first** - 46 blocks either side of the line the
+  drawing had, (6466, -3556) to (6586, -3550) - or the wall keeps both mouths. **Checked:** the mask reads water
+  down the whole line, 34 blocks across at the fork falling to 13 at the mouth (a cell is eight blocks, so those
+  are his 30 and 15 within one), dry on the old course at the wall and dry either side of the new arm;
+  `compileJava` exit 0, diff-check clean. **Not checked:** no world was opened, so the gorge, the bed and the 144
+  are arithmetic and the mask, nothing more. **The ground is cut ready for it:** 255 chunks were taken out of
+  `World Gen - Part Deux` - the two region files at x 6400..6618 by z -3652..-3424, backed up under
+  `run/chunk-trim-backup/20261203-054810` - so the reach regenerates on load.
+
 - **The site is re-anchored on the front of the build: pin 6587, 142, -3736, and the drawn fork 131 blocks west of
   the wall.** The first pin put the front lake's own middle on the owner's block, which put the fork three blocks
   off the front wall - no room at all between the split and the build for the terrain work, which is the one thing
