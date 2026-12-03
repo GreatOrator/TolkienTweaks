@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The water gate needs no stair: measured against the cut and the vale, the mouth stands level with the
+  shelf.** The owner asked for a road and stair out of the planted city, so the gate was read rather than guessed at.
+  The cut's west edge is open at local z 236 to 247 (world -3500 to -3489) - no piece stands there above the lowest
+  band - and its tops either side are world 147 at z -3488, 144 at -3504, 154 at -3512, 158 at -3480, 174 at -3472 and
+  211 at -3464, so the doorway is a gap in a wall that climbs away from it on both sides. The vale's own ground west
+  of that wall is 142 from the wall out to 96 blocks (the drawing there is 176, brought down to the floor), and the
+  only rise at the gate is the bank that holds the arm's water: at `BANK_REACH` (12) a column within reach of water
+  stands one block over the surface's level at the water's edge and one less for every block out, so 145 at the edge
+  to 142 twelve blocks away. The arm itself is 144 at the mouth (150 at the fork, one per 31 of run over 188). So the
+  walk out is level but for a three-block bank over twelve blocks - a 1-in-4 ramp, which a road's own grade carries
+  in six blocks of run inside the four it may cut - and a flight of steps there would be a stair built to a climb the
+  ground does not have. **Checked:** arithmetic off the 330 pieces, `ArdaMap`'s vale and `BANK_REACH`; no world was
+  opened.
+
 - **The staging plaza is drawn at nothing until it has been sited again.** The ground round the city is planted, and
   the disc came with it onto a corner carried over from the old valley (6504, -3775, the old 5117, -3409 by the same
   83 west and 39 north). It is not where the Company should gather: the owner is re-surveying the whole road from

@@ -1,3 +1,17 @@
+> **3 December 2026: the water gate is level with the shelf - measured, and nothing built on it.** The cut's west
+> edge is open at local z 236..247 (world z -3500..-3489); its tops are world 144 at z -3504, 147 at -3488, 154 at
+> -3512, 158 at -3480, 163 at -3528, 178 at -3536, 211 at -3464 and 239 at -3456 - a gap in a wall that climbs away
+> from the doorway on both sides. Outside it the vale's ground is the floor, 142, out to 96 blocks, where the drawing
+> is 176. The arm's water is 144 at the mouth. The only rise is the bank that holds it: one block over the water's
+> level at its edge and one less for every block out over `BANK_REACH` 12, so 145 at the edge and 142 twelve out.
+> **What that means for the way out:** it is a road, not a climb. A 1-in-4 bank over twelve blocks is carried by a
+> road's own grade in six blocks of run, and `CUT_FILL` 4 lets the pass cut it. A stair here would be built to a fall
+> the ground does not have. The steeper ground is on the flanks - 163 at z -3528, 211 at -3464 - which is where the
+> west face's own read is.
+> **How it is surveyed:** `/tmroad pin <shelf x z> <mouth x z> urban`, then `/tmroad build <minx> <minz> urban`. The
+> pins are the owner's; no line is written here, because the gate is a place to walk out of rather than a route to
+> hold in the code. `TOWNS` is empty, so nothing holds the road at the city's end.
+
 > **3 December 2026: the staging plaza is held until it is sited again.** `Plaza.PLACED` is false, so the planted
 > ground no longer answers a height for the disc, surfaces it or clears its wood - the shape is kept (`RADIUS` 13, a
 > four-block rim, the hash floor) and comes back with the block he marks. The reason is the line rather than the

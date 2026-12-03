@@ -1743,3 +1743,29 @@ happens.
 
 **Still unverified from the planting:** no world has been made with the vale on, so the massif, the vale's opening to
 the arm and the water gate's shelf are the mask and the arithmetic only.
+
+## 3 December 2026 - the water gate surveyed: level, and a road rather than a stair
+
+**What was asked:** a road and stair from the west shelf up to the city's mouth, surveyed from the world rather than
+hard-coded, because the gate is the only way out of the planted city and the walk will show how the west face reads.
+
+**What the cut and the map answer.** The mouth is a gap in the cut's west edge at local z 236..247 - world z -3500 to
+-3489 - with no piece standing there above the lowest band; the edge either side is world 144 at z -3504, 147 at
+-3488, 154 at -3512, 158 at -3480, 163 at -3528, 178 at -3536, 211 at -3464, 239 at -3456. The vale's ground outside
+is the floor (142) all the way out to 96 blocks, where the drawing stands at 176. The arm's water is 144 at the mouth.
+The one rise is the bank that holds that water: `BANK_REACH` is 12, and a column inside it stands one over the water's
+level at the edge, one less for each block out - 145 to 142 across twelve blocks.
+
+**So there is no stair to build at the gate.** A three-block bank over twelve blocks is 1-in-4, and the pass's own
+grade (MAX_STEP 0.5, `CUT_FILL` 4 for a road that names its kind) walks it in six blocks of run without leaving the
+cut it is allowed. Anything stepped here would be inventing a fall. The west face's real climb is on the flanks either
+side of the doorway.
+
+**What was NOT done, on purpose:** no route was written into `Roads.NETWORK` and no pass was added. The gate is
+surveyed the way the other roads are - two pins from the world - and the walk is the owner's:
+`/tmroad pin <shelf x z> <mouth x z> urban`, then `/tmroad build <minx> <minz> urban`. `TOWNS` is empty, so nothing
+holds the road at the city's end; the arm is drawn water, so the plan keeps off it and steps inland if the pins run
+too close, and `RoadPlan` starts and ends a leg on dry ground.
+
+**Still open:** whether the bank should carry a quay - three steps down to the shelf at the gate - which is a built
+thing rather than a road, and wants the owner's eye before the blocks go down.

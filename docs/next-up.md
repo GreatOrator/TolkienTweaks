@@ -6,6 +6,17 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The water gate: the way out is a surveyed road, and the survey says it is level.** The mouth is open at world
+z -3500 to -3489 in the cut's west edge, the shelf outside it is the vale's floor at 142, and the arm's water at the
+mouth is 144 - so the only rise between the city's floor and the open vale is the three-block bank that holds the
+water (`BANK_REACH` 12: 145 at the water's edge, one less a block out). Nothing has to be cut or stepped; what the
+gate wants is a road, and it is the owner's to pin: `/tmroad pin <shelf x z> <mouth x z> urban` from the shelf's foot
+to the arch's north bank, then `/tmroad build <minx> <minz> urban` standing at the near end. A road that names its kind
+is held to the ground it crosses and cuts up to four blocks (`CUT_FILL`), which carries the bank; the arm is drawn
+water, so the pass keeps the line off it and steps inland if the pin runs too close. **If it should read as built
+rather than as a track**, the bank is the place for a flight - three steps down to the shelf - and that is a quay
+rather than a stair, and it is the next decision here: nothing is hard-coded while it is not made.
+
 **The staging plaza is off, and the whole Rivendell-to-Glóin line wants re-surveying.** `Plaza.PLACED` is false:
 the planted ground no longer cuts the disc, surfaces it or clears it, so nothing of the staging ground is drawn until
 he has found where it belongs. **What that line is:** the road and plaza out of Rivendell to Glóin's camp at 8229,
