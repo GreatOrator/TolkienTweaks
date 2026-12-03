@@ -108,10 +108,18 @@ public final class ArdaMap {
      * city's own ground is kept rather than deleted: it is what will be laid at whatever site is chosen for
      * it, and the numbers below are its shape.
      * <p>
-     * Off from 24 November 2026 while the city's site is re-scouted: the drawing alone is the world, and the massif
-     * goes back on - at whatever pin is chosen - when the new site is walked.
+     * **On from 3 December 2026, at the site the owner chose: 6587, 142, -3736.** The cut stood in the world on the
+     * drawn ground and he read the fork's join to the build as correct, so the ground under it is laid for good and
+     * a world made from here raises the city without a command: the floor at 142 over the cut's own 544 by 384
+     * footprint, the massif at the crown for {@link #VALLEY_RIM} blocks outside it, and the vale past that. What the
+     * city's own passes do is read by {@code CityCommands.rouse} and the {@code Dressing} job, both of which ask
+     * {@link #planted()}; with it on they raise and dress the valley as they do any other build.
+     * <p>
+     * The branch and the dale out of the OLD site are not part of it: the city's water now arrives on the drawn arm
+     * east of the city, carried by {@link #CHANNELS}, so {@link #BRANCH} is off and the dale from the old ford at
+     * 5054, -3086 is not built. Those numbers are kept as history and are inert.
      */
-    private static final boolean PLANTED = false;
+    private static final boolean PLANTED = true;
 
     /**
      * Whether the river the city carries is cut out of that ground.
@@ -119,8 +127,15 @@ public final class ArdaMap {
      * The massif and the floor are laid; the branch from the mouth to the drawn Bruinen is not cut yet, so
      * the rock stands where that channel will go. That is the one piece of the city's ground still to draw,
      * which is why it is a switch of its own rather than part of {@link #PLANTED}.
+     * <p>
+     * **Off from 3 December 2026, and it is not coming back at this site.** The course is the OLD city's: it leaves
+     * the west wall at local z 303 and runs 1,500 blocks west to the drawn Bruinen at 5054, -3086, which was the
+     * nearest water to the old pin. At this site the city's water arrives on the drawn arm instead - the river's own
+     * water carried down from 150 at the fork to 144 at the mouth by {@link #CHANNELS} - and that arm is drawn in
+     * `rivers.png`, so there is no channel for the code to cut. Left on, the old course would have carved a canal
+     * across Eriador to a river the city is nowhere near.
      */
-    private static final boolean BRANCH = true;
+    private static final boolean BRANCH = false;
 
     /**
      * The valley the map overrides rather than draws: its middle, the half-widths of its floor, and the
@@ -164,15 +179,21 @@ public final class ArdaMap {
      * of the footprint's 16-block samples are wet. The drawn river crosses the front face over z -3564..-3512,
      * water 159 to 167 there, and the build's own mouth - local z 233..246, world -3503..-3490 - opens nine
      * blocks south of that edge on dry ground at 176, so the river meets the wall north of the doorway and the
-     * 9 to 23 courses it stands over the lake are the join to judge. None of it is dressed while {@link #PLANTED}
-     * is false.
+     * 9 to 23 courses it stands over the lake are the join to judge. The vale is laid there now: {@link #PLANTED}
+     * went back on once he had read the fork's join to the build as correct.
      */
     private static final int CITY_WEST = 6587;
     private static final int CITY_NORTH = -3736;
-    private static final int VALLEY_X = CITY_WEST + 276;
-    private static final int VALLEY_Z = CITY_NORTH + 256;
-    private static final int VALLEY_HALF_X = 277;
-    private static final int VALLEY_HALF_Z = 256;
+    /**
+     * The floor's rectangle, on the cut's own footprint: 544 by 384, so the rock's foot begins at the first block
+     * outside the walls. It was 554 by 512 for the first cut; the re-cut from the owner's Amulet trim is 544 by 384,
+     * and a floor drawn to the old size left 272 blocks of flat ground each way against a 544-wide city - a lawn the
+     * build has no wall on, which the massif's own foot then stood over as a step.
+     */
+    private static final int VALLEY_X = CITY_WEST + 272;
+    private static final int VALLEY_Z = CITY_NORTH + 192;
+    private static final int VALLEY_HALF_X = 272;
+    private static final int VALLEY_HALF_Z = 192;
 
     /**
      * The height the rock stands at where the massif meets the build: the crown of the city itself.
@@ -282,7 +303,9 @@ public final class ArdaMap {
      * at in it, and how far outside the walls that face runs before the massif's foot takes over.
      * <p>
      * The gap is read off the cut rather than guessed: it has no piece at all in x 5645..5753 by z
-     * -3370..-3311 above the lowest band, and those are the two positions the build marks as its corners.
+     * -3370..-3311 above the lowest band, and those are the two positions the build marks as its corners. It is the
+     * old cut's box, carried here rather than re-surveyed, and it is switched off ({@link #SHOULDER}): the re-cut fills
+     * the corner.
      */
     private static final int SHOULDER_WEST = CITY_WEST + 445;
     private static final int SHOULDER_EAST = CITY_WEST + 553;
@@ -290,6 +313,14 @@ public final class ArdaMap {
     private static final int SHOULDER_SOUTH = CITY_NORTH + 59;
     private static volatile int SHOULDER_TOP = VALLEY_CROWN;
     private static final int SHOULDER_RUN = 110;
+    /**
+     * Whether the empty corner is filled with rock at the crown.
+     * <p>
+     * Off from 3 December 2026: the corner was the 554 by 512 cut's, and the re-cut fills it - all 5,940 columns of
+     * x 445..553 by z 0..59 stand at local 176, the build's own crown - so the massif's own climb is what covers it
+     * and a box carried over from the old cut would only lay a course of rock on rock.
+     */
+    private static final boolean SHOULDER = false;
 
     /**
      * The Bruinen: where the city's own water leaves the walls, the water it feeds, and the course between.
@@ -479,9 +510,11 @@ public final class ArdaMap {
     private static final int DALE_ROLL_SCALE = 48;
     static {
         // The dale is the vale's own water carried out along the drawn Bruinen, so it is built only while the
-        // city's ground is laid. With the city off there is no vale to hold the river at, and the run is left empty:
-        // every channel in the circle it would have covered keeps the level the drawing gives it.
-        if (PLANTED) {
+        // city's ground is laid AND the city carries a branch out of it. With the city off there is no vale to hold
+        // the river at, and with the branch off there is no river leaving by that ford: the run is left empty and
+        // every channel keeps the level the drawing gives it. The ford it is built from, 5054, -3086, is the old
+        // site's; the arm at this site is the drawn channel the city's water arrives on.
+        if (PLANTED && BRANCH) {
             ArdaMasks.buildDale(BRUINEN_FORD_X, BRUINEN_FORD_Z, DALE_REACH);
         }
     }
@@ -1804,8 +1837,13 @@ public final class ArdaMap {
         if (mapped == ArdaMasks.NO_GROUND) {
             return Integer.MIN_VALUE;
         }
-        return vale(blockX, blockZ,
-                BLACK_Y + (int) Math.round(mapped / 65535.0D * (WHITE_Y - BLACK_Y)));
+        // Not put through the vale. It used to be, because the old city's branch left the vale at its own floor and
+        // the drawn river it fed had to be held down to it; at this site the vale's floor is 142 and the arm that
+        // carries the city's water stands at 150 at the fork, so the apron pulled the arm to 142 - a channel two
+        // blocks under the lake it feeds, and the join he read as correct undone. A drawn channel keeps the level
+        // the drawing gives it, as every channel outside the vale already does; the arm's fall from 150 to 144 is
+        // {@link #CHANNELS}' own, not the apron's.
+        return BLACK_Y + (int) Math.round(mapped / 65535.0D * (WHITE_Y - BLACK_Y));
     }
 
     /**
@@ -2476,7 +2514,7 @@ public final class ArdaMap {
         // The build leaves one corner of its own footprint empty - no piece stands there above the lowest
         // band - so the rock fills it at the crown rather than the floor: the city then reads as a massif
         // with a city cut into it, rather than a lawn with a hole in one corner.
-        if (blockX >= SHOULDER_WEST && blockX <= SHOULDER_EAST
+        if (SHOULDER && blockX >= SHOULDER_WEST && blockX <= SHOULDER_EAST
                 && blockZ >= SHOULDER_NORTH && blockZ <= SHOULDER_SOUTH) {
             return new Sample(Country.IMLADRIS, SHOULDER_TOP, false, false, ground.upland());
         }

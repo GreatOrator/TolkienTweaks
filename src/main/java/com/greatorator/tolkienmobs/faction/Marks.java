@@ -37,9 +37,12 @@ public final class Marks {
      * country's, which did not move.
      */
     private static final Map<String, BlockPos> VISITED = new LinkedHashMap<>(Map.ofEntries(
-            // The valley, at the last block of the city's own path out of the south gate: the road end /tmtp rivendell
-            // stands a caller on, rather than the low corner the city was cut from.
-            Map.entry("rivendell", new BlockPos(5200, 135, -3034)),
+            // The shelf outside the water gate, where a caller arriving at the city is set down: 17 blocks west of the
+            // west wall at the mouth's own z, on the bank the vale opens to the arm. Carried with the city from the old
+            // site's 5200, 135, -3034 on 3 December 2026 and read off the mask rather than walked - the ground under it
+            // is 145 with the arm's water at 144, so a body stands one above the water at the gate. **It wants a walk**:
+            // the city's own ground and the vale's opening are new, and the first hand in the world should stand it.
+            Map.entry("rivendell", new BlockPos(6570, 146, -3497)),
             // The Shire's village, on the ground inside it rather than at the middle of the footprint its cut was taken
             // in: a board's distance and a jump are both measured from where a player can stand.
             Map.entry("hobbiton", new BlockPos(-150, 67, -382)),

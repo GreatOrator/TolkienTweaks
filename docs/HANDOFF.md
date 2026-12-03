@@ -1701,3 +1701,28 @@ nothing else. **Open with it:** the branch's own numbers (`BRUINEN_FORD_X`, `BRU
 course legs and the dale) are still the old west-side fork's and want re-scouting before `PLANTED` goes back
 on - `SHOULDER_*` with them, its box now falling inside the cut - and the vale is still drawn to the 554 by
 512 footprint of the 584-piece cut while this one is 544 by 384.
+
+## 3 December 2026 - planted for good, and the ground round the city
+
+**Rivendell's ground is on and its old site's passes are off.** The fork's join read as correct in the world, so
+`ArdaMap.PLANTED` is true at 6587, 142, -3736: floor 142 over the cut's 544 by 384 footprint, massif at the crown for
+96 blocks outside it, the vale past that, and the plaza carried to 6504, -3775. `CityCommands.rouse` and the
+`Dressing` job already tick and already ask `planted()`, so nothing new was needed for the city to raise itself; what
+was needed was to stop the old site's machinery from running: `BRANCH` is false (the course ran 1,500 blocks west to
+5054, -3086), the dale from that ford is not built, and the shoulder box - the 554 by 512 cut's empty corner - is
+off, because this cut fills it (5,940 columns at local 176). The valley's rectangle is the cut's now (272 and 192
+from the corner, halves the same, where it was 276/277 and 256).
+
+**The arm's join was the one thing that would have broken.** `channelAt` read every drawn channel through `vale()`,
+which at the old site held the river down to the vale's floor; at this site the floor is 142 and the arm stands at
+150 at the fork, so the apron pulled the arm to 142 - two blocks under the lake it feeds. It no longer goes through
+the vale: a drawn channel keeps the drawing's level, and the arm's 150-to-144 fall is `CHANNELS`'.
+
+**The numbers the next session will want.** At 96 blocks out the drawing stands at 155 west, 182 north, 287 east,
+249 south; the massif stands at 318 on all four. The cut's own edge is at the crown (local 176) on the east, north
+and south and at 258 on the west - so the west is the face the vale shapes and the east is a 31-block fill over a
+mountain that was already there. The rim band is about 21.5M blocks of invented rock. The options - the vale, no rim
+at all, a crest that follows the country, shelves and talus, and the water gate - are ranked in
+`docs/rivendell-state.md`, with what each costs. `/tmtp rivendell` is at 6570, 146, -3497, read off the mask and not
+walked. No world was made with the vale on, so none of this has been seen: it is the pieces, the mask and the
+arithmetic.

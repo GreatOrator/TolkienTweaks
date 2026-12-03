@@ -6,6 +6,20 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**Rivendell is planted for good, and the ground round it is the decision now.** `ArdaMap.PLANTED` is true at
+6587, 142, -3736 (floor 142, crown 318, footprint 544 by 384) and the old site's branch, dale and shoulder box are
+off, so a world made from here raises the city and dresses its ring without a command. **What the vale draws there:**
+318 from the first block outside the walls out to 96, then a 200-block fall to the drawn country - which is 155 at
+the west face's foot, 182 north, 287 east and 249 south at 96 out, so the rim is 163 blocks of invented rock on the
+west and 31 on the east, about 21.5M in the band. The city's own edge is already at the crown on three sides (local
+176) and at 258 on the west, so the west is the face the vale is really shaping. **The options, ranked in
+`docs/rivendell-state.md`:** (1) keep the vale and open the west to the river as it does now, shaping nothing else;
+(2) no rim at all - the drawn mountain is the massif and the dressing's shoulder carries the country to the build's
+own edge, about a fifth of the rock; (3) a crest that follows the country, at the crown only where the drawing is
+under it; (4) shelves and talus on the 200-block fall, the Shire's terrace at city scale; (5) the water gate itself -
+a road up the west shelf to the mouth, no terrain change. **The look owed:** a fresh world with the city raised and
+the ring dressed, walking the west face and the arm.
+
 **The stream along the build's north side now clears it by the 32 blocks he asked for, and its chunks are cut.**
 It used to reach the north face's own line from x 6587 to x 6870, one block off the west corner. The reach is
 shifted 32 blocks north in the mask, easing in from x 6480 to x 6560 so the junction with the confluence keeps

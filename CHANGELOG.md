@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Rivendell's ground is laid for good at the site he chose, and the city comes up by itself.** With the fork's
+  join read as correct in the world, `ArdaMap.PLANTED` is true again: a world made from here draws the floor at 142
+  over the cut's own **544 by 384** footprint, the massif at the crown for 96 blocks outside it, and the vale past
+  that, and `CityCommands.rouse` and the `Dressing` job - which already tick and both read `planted()` - raise the
+  bands and dress the ring as they do for any other build. **What was stale and is now off:** the branch that left
+  the old west wall for the drawn Bruinen at 5054, -3086 (`BRANCH` false, or it would have cut a 1,500-block canal
+  across Eriador), the dale built from that ford, and the shoulder box, which was the 554 by 512 cut's empty corner
+  and is filled in this one - all 5,940 columns of x 445..553 by z 0..59 stand at local 176, the build's own crown.
+  The valley's rectangle is the cut's (`VALLEY_X`/`VALLEY_Z` 272 and 192 from the corner, not 276 and 256), the
+  staging plaza is carried onto the new corner (6504, -3775, the old 5117, -3409 by the same 83 west and 39 north),
+  and `/tmtp rivendell` moves to the shelf outside the water gate at 6570, 146, -3497. **The arm keeps the join he
+  approved:** `channelAt` no longer puts a drawn channel through `vale()`. The apron pulled the arm to the floor -
+  142 at the mouth, two under the lake it feeds - and the arm's own fall is `CHANNELS`' 150 to 144; a drawn channel
+  keeps the drawing's level, as every channel outside the vale already does. **Measured, not seen:** the massif
+  stands at 318 on all four faces at 96 blocks out, against drawn ground of 155 west, 182 north, 287 east and 249
+  south there, and the cut's own edge already stands at the crown on the east, north and south (local 176) and at
+  258 on the west. That makes the rim's first 96 blocks about 21.5M blocks of invented rock, 163 deep on the west and
+  31 on the east, and the fall past it 200 blocks. **Checked:** `compileJava` exit 0, diff-check clean; no world was
+  made, so every figure above is the pieces, the mask and the arithmetic.
+
 - **The arm's head is moved into the river, so the fork comes out of the confluence instead of stopping on the far**
   **side of a tongue of land.** He saw it in the gorge before anything else: the arm redrawn to leave the split at
   6462, -3538 began twenty-eight blocks clear of the river's own edge - x 6424 to x 6452 dry right through - so the

@@ -1,3 +1,58 @@
+> **3 December 2026: the city's ground is planted for good at 6587, 142, -3736, and the passes of the old site are
+> retired.** The fork's join to the build read as correct in the world, so `ArdaMap.PLANTED` is true again: the floor
+> at 142 over the cut's **544 by 384** footprint, the massif at the crown for 96 blocks outside it, the vale past
+> that, and the plaza at 6504, -3775. `CityCommands.rouse` and the `Dressing` job already tick and already read
+> `planted()`, so a world made from here raises the bands and dresses the ring with no command - the city is
+> automatic like the towns. **Off with it:** `BRANCH` (the course to the drawn Bruinen at 5054, -3086 was the old
+> site's, and on it would have cut a 1,500-block canal), the dale built from that ford, and the shoulder box (the
+> new cut fills the corner: 5,940 columns at local 176). **The valley's rectangle is now the cut's** - 272 west and
+> 192 north from the corner, halves the same - where it was 277 and 256 for the 554 by 512 cut. **The arm keeps the
+> join he approved:** `channelAt` no longer reads a drawn channel through `vale()`, which had pulled the arm to the
+> floor (142 at the mouth, two under the lake) instead of `CHANNELS`' 150 to 144. `/tmtp rivendell` moves to the
+> shelf outside the water gate, 6570, 146, -3497 - read off the mask, not walked, and it wants a walk. **Measured:**
+> the massif stands at 318 on all four faces at 96 out, against 155/182/287/249 drawn there; the cut's own edge is
+> at the crown on the east, north and south and at 258 on the west, so the rim is about 21.5M blocks of invented rock
+> (163 deep west, 31 east) with a 200-block fall past it. **Not seen in a world:** the mask, the pieces and the
+> arithmetic only; no chunk has been made with the vale on.
+
+## The ground round the city: the options
+
+The vale is now the default, and it is what a fresh world will show. It is not the only shape this site allows, and
+the four faces are very different ground: at 96 blocks out the drawing stands at 155 west, 182 north, 287 east and
+249 south, while the cut's own edge is at the crown on the east, north and south (local 176, world 318) and at 258 on
+the west. So the west is the only face the vale is really *making*; on the east it fills 31 blocks over a mountain
+that is nearly as tall as the city, and on the north it is a 136-block wall that continues the build's own.
+
+1. **The vale, as planted (default).** Crown at 318 for 96 blocks, a 200-block fall, then the country. Reads as a
+   cut city in a massif and is the only option that gives the city a floor to walk out onto at all. Costs about
+   21.5M blocks of invented rock in the rim band, most of it west and north; the east's 31 blocks are the price of
+   the crown staying level round the build. What to judge: whether the west flank's climb from the arm to the rim
+   (the `giveWay` opening, `MOUTH_RUN` 320) reads as a valley or as a ramp.
+2. **No rim: the drawn mountain is the massif.** Lay the floor only, and let the dressing's shoulder carry the
+   country to the build's own edge over its 60 blocks. About a fifth of the rock, no invented summit, and the east
+   needs nothing at all because the build's edge is already within 31 blocks of the drawing. What it costs is the
+   floor's edge: outside the west wall the ground would be the drawn river valley (150-176) rather than a shelf, so
+   the mouth opens onto the river and the city has no dry ground outside it except what the shoulder makes.
+3. **A crest that follows the country.** Keep the floor and the fall, but take the rim at `min(crown, drawn + n)`:
+   the crown where the drawing is under it (west 155, north 182) and the drawn mountain's own height where it is
+   over it (east 287). One rule, about a third of the rock, and the east stops being a 31-block fill over a mountain
+   that was already there. The risk is a rim that steps where the country does, which wants the noise the massif's
+   ribs already carry.
+4. **Shelves and talus on the fall.** The 200-block fall is a single smooth ramp, and a ramp that long is the thing
+   the eye catches as a cut. Four-block steps with a talus at each foot - the Shire's terraced skirt at city scale -
+   cost no extra rock and break the contour. Cheapest change to the look, and the one an underground site could use
+   unchanged.
+5. **The water gate.** No terrain change: a road and a stair from the west shelf up to the mouth, with the arm as the
+   arrival. The shelf is already there in the vale's opening (ground 144-150 within 30 blocks of the water), and it
+   is the one place a body can walk out of the city today. This is the step that makes the planted ground usable
+   before any of 1-4 is chosen.
+
+What the older builds taught, and what carries: the massif is the answer to a build whose own edge is at the crown
+(Rivendell's is), a **shoulder** is the answer to a build standing over lower country (the Shire's village, twelve
+blocks and a cone), a **terraced skirt** is the answer to a bank inside a footprint (the Shire's fields), and a
+**revetment** is the answer to a face that must not be cut back. Nothing here wants the outward shoulder alone: the
+cut's own edge is the wall, so the ground has to be brought *to* it, not away from it.
+
 > **3 December 2026: the fork's head is moved into the river, so the arm comes out of the confluence.** Drawn
 > first to leave the split at 6462, -3538, it began twenty-eight blocks clear of the river's own edge with a
 > tongue of drawn bank between - the old course's 46-block clearance had taken the river's east bank with it. The

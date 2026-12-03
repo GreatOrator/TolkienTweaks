@@ -14,8 +14,10 @@ import java.util.function.IntBinaryOperator;
  * <p>
  * It is drawn the way a generated road is drawn - a pure function of the column, answered while the ground is made -
  * and not laid by a command, so it stands in every world that raises this ground and nothing has to be built twice.
- * There is one of these, and it is a place rather than a catalogue: the numbers below are the block a scout marked,
- * 5117, -3409, and the thirteen blocks around it.
+ * There is one of these, and it is a place rather than a catalogue: the numbers below are the clearing the city
+ * carries, 6504, -3775 - the old site's 5117, -3409 carried onto the new corner, 83 west and 39 north of it - and the
+ * thirteen blocks around it. At this site the ground under it is the massif's crown, so the disc is a clearing cut
+ * into the rock above the city's north-west corner rather than a floor beside the road.
  * <p>
  * The shape is a clearing rather than a built plaza. Inside the radius the columns take one height - the drawn ground
  * under the middle of the disc - so the ground is level across the whole of it, and over the last four blocks of the
@@ -29,8 +31,8 @@ import java.util.function.IntBinaryOperator;
  */
 public final class Plaza {
     /** The block the scout marked: the middle of the disc, on the vale's floor north of the road's last pin. */
-    private static final int CENTRE_X = 5117;
-    private static final int CENTRE_Z = -3409;
+    private static final int CENTRE_X = 6504;
+    private static final int CENTRE_Z = -3775;
 
     /** How far the level ground reaches, in blocks: thirteen, so the disc is twenty-seven across. */
     private static final int RADIUS = 13;
