@@ -1,3 +1,9 @@
+> **3 December 2026: the drawn river west of the vale has a written crossing.** Four photographs of its two banks -
+> 6,244 and 6,276 on z -3,407, water at 145 over a bed of 134 to 141 - are `ford_6260_-3407` in `Ford.SITES` now: a
+> walk east and west over thirty-one columns of water, raised by the next start of a world that does not hold the
+> name in `fords.txt`. It is not the city's own water and nothing in the vale changed with it; it is the crossing a
+> road in from the west would come down to.
+>
 > **3 December 2026: the vale's massif is the valley's biome, not the Trollshaws'.** The floor was `IMLADRIS` and every
 > column outside it was the drawn country, so the massif the city is cut into - the crown from its walls out to
 > `VALLEY_RIM` 96, and the whole sixty-block ring the drape shapes - read Trollshaws: their grass, their surface rules,

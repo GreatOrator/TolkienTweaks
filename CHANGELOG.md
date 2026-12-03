@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A second crossing is written down: the drawn river west of Rivendell's vale gets a ford at 6,260, -3,407.**
+  The owner sent four photographs of its two banks on 3 December 2026 - the west bank snow at 148 with ice at 6,245
+  on 145, the east bank coarse dirt at 147, the water at 145 between them - and asked for a ford there. `Ford.SITES`
+  takes one row, `ford_6260_-3407`, the middle block and `x` for the axis the walk runs on, and nothing else: the
+  shoal is the signed-off `FordShape` and is not retuned river by river. **What the drawing says** (`ardaSample`
+  over z -3,407): the channel runs 6,245 to 6,275, thirty-one columns of water at 145 over a bed of 134 to 141,
+  `HITHAEGLIR` on both banks and river between, so the middle block is 6,260 with fifteen columns to each bank.
+  **What it reads** (`ardaFord` on x): 813 columns and 4,473 blocks, 138 of them the fan's sediment, the crown at
+  144 - one under the surface - the walk on 281 columns, terraces at 3, 5, 7 and 9 below it, and 157 waterlogged
+  stairs and 57 slabs at the lips. **When it comes up:** `Ford.onServerStarted` raises every entry a world does not
+  hold in `fords.txt`, so the owner's world lays this one at its next start, over ground that is already
+  generated; a fresh world raises it with the Greenway's. **Checked:** `compileJava -x createMinecraftArtifacts`
+  exit 0. **Not seen in a world:** no block has been laid, and a save's own grading moves a bed by a course or
+  two. One thing the photographs show and the drawing does not: the first column of the crossing is frozen (ice at
+  6,245, 145), so the shoal's west end stands under ice rather than in open water.
+
 - **The Imladris biome reaches the vale's own massif, so the ring round Rivendell is the vale and not the Trollshaws.**
   `valley()` gave the floor `Country.IMLADRIS` and left every column outside the floor's rectangle the drawn country,
   while the ground out to `VALLEY_RIM` 96 is the vale's own rock: the massif stands at the city's crown from its walls

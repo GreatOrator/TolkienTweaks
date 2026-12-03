@@ -224,7 +224,18 @@ world that has not had that ford lays and records in `fords.txt`; a spot not yet
 `/tmford here [width] [depth]`, and the shape it reads offline is `./gradlew -I tools/sampleprobe.gradle ardaFord
 -PprobeArgs="x z z|x width depth"`. **Leave alone:** `/tmford raise` in a world the start has already given that
 ford - a second raise reads the shoal's crown as the bed and adds a course to the fan, and the command now says so
-first. **Not seen:** no second crossing has been laid, so a deep or wide river is still the drawing's arithmetic.
+first. **Not seen:** a deep or wide river is still the drawing's arithmetic, and the second crossing (below) has been
+read but not laid.
+
+**A second crossing is written down, and it is the drawing's own numbers.** The owner sent four photographs of the
+two banks of the river west of the vale on 3 December 2026 - 6,244 and 6,276 on z -3,407, water at 145, the beds 134
+to 141 under it - and asked for a ford there. `Ford.SITES` holds `ford_6260_-3407`: the middle block and `x` for the
+axis the walk runs on, thirty-one columns of water from 6,245 to 6,275, crown 144 (one under the surface), the fan
+on the +z shoulder. `ardaFord` reads 813 columns and 4,473 blocks, 138 of them the fan's sediment, the walk on 281
+columns and terraces at 3, 5, 7 and 9 below it. **Nothing was retuned:** the shape is the signed-off one and the
+entry is a row and nothing else. **Not seen:** the next start of a world that does not hold the name in `fords.txt`
+raises it, and no block has been laid yet; the west edge of that crossing is frozen in the save the photographs
+came from (ice at 6,245, 145), so the shoal there stands under ice rather than in open water.
 
 **The vale is off the Misty Mountains' crest now, and the range stands on its own rock on both sides.** The audit's
 last finding was `GLADDEN` on column 24 rows 7-14 - the highest ground in the corridor at 213 to 289 blocks against

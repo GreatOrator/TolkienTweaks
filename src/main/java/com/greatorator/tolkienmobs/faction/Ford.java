@@ -82,9 +82,16 @@ public final class Ford {
      * 1321, -1783 and 1321, -1741, the road between them running north and south, and forty blocks of water ten deep
      * between. Anything added here is raised at a world's first start, and can be laid again by
      * {@code /tmford raise <name>}, without a hand reading the river again.
+     * <p>
+     * The second was added on 3 December 2026 from four photographs of its two banks: the drawn river west of
+     * Rivendell's vale, banks at 6244 and 6276 on z -3407 and the walk between them running east and west,
+     * thirty-one columns of water with the surface at 145 and a bed of 134 to 141 under it. Its shoal is the same
+     * shape as the first's - nothing here is retuned river by river - and 6260 is the middle block, fifteen
+     * columns from either bank.
      */
     private static final List<Site> SITES = List.of(
-            new Site("ford_1321_-1762", 1321, -1762, Direction.Axis.Z, WIDTH, DEPTH));
+            new Site("ford_1321_-1762", 1321, -1762, Direction.Axis.Z, WIDTH, DEPTH),
+            new Site("ford_6260_-3407", 6260, -3407, Direction.Axis.X, WIDTH, DEPTH));
 
     /** Where a world keeps the list of fords it has already been given, beside the level's own folders. */
     private static final String MARKER = "fords.txt";

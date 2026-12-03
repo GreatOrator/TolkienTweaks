@@ -1927,3 +1927,34 @@ or `Roads.java`.
 over the cut's tops in `build/tmp/post.py` for every count above; not modelled are `wander`, the shore rule and the
 `sloped` retest. **Not seen in a world:** no chunk has been made with the rule in, and every number is the cut's tops
 and arithmetic.
+
+## 3 December 2026 - a second ford is written down: the drawn river west of the vale at 6,260, -3,407
+
+**What was asked.** Four photographs of the two banks of the river west of Rivendell's vale on 3 December 2026 -
+the west bank snow at 148 with ice at 6,245 on 145, the east bank coarse dirt at 147, the water at 145 between them
+- and one question: wire a ford at this location.
+
+**What the drawing says** (`ardaSample -PprobeArgs="box 6235 -3407 6285 -3407 1"`): the marked channel runs 6,245
+to 6,275 at z -3,407, thirty-one columns of water at 145 over a bed of 134 to 141, `HITHAEGLIR` on both banks and
+river between. The middle block is 6,260: fifteen columns to each bank.
+
+**What went in.** One row in `Ford.SITES`, beside the Greenway crossing:
+`new Site("ford_6260_-3407", 6260, -3407, Direction.Axis.X, WIDTH, DEPTH)`. Nothing else - the shape is the
+signed-off one and is not retuned river by river, and the axis is `X` because the walk runs east and west over a
+channel that runs north and south. The table's javadoc carries the crossing and where its numbers came from.
+
+**What it reads** (`ardaFord -PprobeArgs="6260 -3407 x 7 1"`): water 145, 31 columns from 6,245 to 6,275, crown
+144, the fan on the +z shoulder; 813 columns and 4,473 blocks, 138 of them the fan's sediment; the walk on 281
+columns one course under the surface and terraces at 3, 5, 7 and 9 below it; the mix cobble 1,156, andesite 1,132,
+stone 744, mossy cobble 527, tuff 434, gravel 171, sand 84, with 157 waterlogged stairs and 57 slabs at the lips.
+The channel is 31 columns wide against the Greenway crossing's 41, its beds 4 to 11 under the surface against that
+one's 10 to 11.
+
+**When it comes up.** `Ford.onServerStarted` raises every entry the world does not hold in `fords.txt`, so the next
+start of the owner's world lays it - the ground at 6,260 is already generated, and the shoal raises blocks through
+`setBlock` on it. **Not seen in a world:** no block has been laid, the numbers are the drawing's, and a save's own
+grading moves a bed by a course or two. One thing the photographs show and the drawing does not: the first column
+of the crossing is frozen (ice at 6,245, 145), so the shoal's west end stands under ice rather than in open water.
+
+**Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0. Changed:
+`faction/Ford.java`, `CHANGELOG.md`, `docs/next-up.md`, this file, `docs/rivendell-state.md`.
