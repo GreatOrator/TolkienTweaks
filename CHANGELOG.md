@@ -2,22 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
-- **The Rivendell cut's own floor is measured at local 63, not the local 1 its frame arithmetic carried.** The
-  cut was rebuilt from the owner's Amulet trim and the frame moved one course from the crop's, so the floor went
-  into the docs as "crop 0 plus one" rather than being read off the build. Reading all 330 pieces back with
-  `build/tmp/analyze_floor.py` - reassembling the 544 by 177 by 384 box and asking, course by course, where each
-  column stops being solid - puts the build's own floor at **local 63**, the water's own surface, with the first
-  standable course at 64. **Everything below it is rock or water:** the bottom course is 208,846 of 208,896
-  columns filled (198,516 stone, 8,732 water, 1,147 sand, 203 cobblestone, 167 dirt, 79 clay, 2 glowstone), and
-  12,356 columns first open at y 64, 11,617 of them on water whose own top is y 63. **The two kept cuts measure
-  the same way and the chain matches the frames exactly:** 68 in the 584-piece original, 62 in the 383-piece
-  crop (six courses came off its bottom), 63 here (the window starts one course lower) - so the crop's floor was
-  at local 62, not local 0, and this cut's is 63, not 1. **Checked:** all three cuts carry the same 11,617 water
-  columns and the same flat paving one course apart (cobblestone 65, end_stone 31, quartz stairs 5), which is
-  what makes the numbers a measurement rather than a coincidence; `compileJava` exit 0 and diff-check clean.
-  **Not seen in a world:** the cut is still unraised, so what a 63-course drop reads as when `/tmcity raw`
-  plants its corner on the ground is the owner's look. The Java comment in `ArdaMap` and the three state docs
-  carry the corrected figure.
+- **The Rivendell cut's own floor is local 2 - the river at its front entrance, three courses on the cut's own
+  bottom - and both figures it has carried are wrong.** The cut was rebuilt from the owner's Amulet trim and the
+  frame moved one course from the crop's, so the floor went into the docs as "crop 0 plus one" without ever
+  being read. Reading all 330 pieces back - reassembling the 544 by 177 by 384 box and asking, course by course,
+  where each column stops being solid - puts it at **local 2**: the cut's bottom course is the ground the city
+  stands on, the river at the front entrance runs three courses deep on it (local 0..2, surface at 2) with
+  nothing beneath, 9,466 columns of x 0..242 by z 143..273 stopping on that water, and the ground beside it
+  opens at local 3. **Seen in a world:** in `Mod Test`, on flat ground at y -32, the cut lays with its first
+  block at -31, that water on -31..-29 and its top at 145 - 176 blocks above the first, the whole 177-course
+  build with nothing under the river. **The first reading was local 63 and it was wrong:** it took the busiest
+  open course in the box for the floor, which is the upper terraces and their water, 48 to 65 up - 12,356
+  columns first open at y 64, 11,617 of them water whose own top is y 63. The floor is the lowest open ground,
+  not the commonest. **Checked:** `compileJava` exit 0 and diff-check clean; the numbers above are the pieces
+  and one world, and the Java comment in `ArdaMap` and the three state docs now carry local 2.
 
 - **The Rivendell cut is rebuilt from the owner's own Amulet trim: 330 pieces, 544 by 384 by 177.** The crop in
   the entry below went wrong the first time it stood in a world - "wrong in a way I cannot accurately explain" - so
@@ -36,7 +34,7 @@ All notable changes to this project will be documented in this file.
   `rivendell.parts` size agrees with its piece's own NBT size, no cell covered twice, no non-air cell left uncarried,
   and the non-air count read back from the files equals the world box's own count exactly (23,084,359 both), state
   for state. **Geometry:** off the same pin the city stands **5 blocks west, 5 lower and 66 north** of where the
-  584-piece cut put it, its own floor is at **local 63** (corrected in the entry above), and the water outlet
+  584-piece cut put it, its own floor is at **local 2** (corrected in the entry above), and the water outlet
   reaches the west
   face between local z 233 and 246. The 18 folk are moved into the new frame by (52, 1, -66) from the cropped cut's
   table and all 18 land inside the box; the corner markers were found with `tools/ammolite_markers.py` (four block

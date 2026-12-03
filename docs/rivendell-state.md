@@ -4,10 +4,10 @@
 > The previous crop is at `run/rivendell_cropped/` (gitignored) and the 584-piece original at
 > `run/rivendell_original/`. Every figure below describes the city as planted from the 584-piece cut: 554 by 512,
 > bands from y 75 to a crown of 318. The new cut has not been raised in a world yet. Off the same pin it stands 5
-> blocks west, 5 lower and 66 north of that old arrangement, its own floor is at local 63 - the water's own surface,
-> sixty-three courses above the cut's bottom course, measured from the pieces rather than from the crop's
-> frame - and its water outlet reaches the west face at local z 233..246; `docs/next-up.md` carries these as
-> things to decide after a walk.
+> blocks west, 5 lower and 66 north of that old arrangement, its own floor is at local 2 - the river at the front
+> entrance stands three courses on the cut's bottom (0..2, surface at 2) with nothing beneath, and the ground
+> beside it opens at 3 - and its water outlet reaches the west face at local z 233..246; `docs/next-up.md`
+> carries these as things to decide after a walk.
 
 # Rivendell - the build, the mountain and the water
 

@@ -1608,11 +1608,11 @@ moved into the new frame by (52, 1, -66) from the cropped cut's table and all 18
 when the world was loaded and grass that turned to dirt - not edits. **Verified:** every piece read back, every
 parts line agrees with its piece's NBT size, no cell covered twice, no non-air cell left uncarried, and the rebuilt
 grid's count equals the world box's exactly (23,084,359 both). **Geometry:** off the same pin the city stands 5
-blocks west, 5 lower and 66 north of where the 584-piece cut put it, and its own floor is at local 63 -
-corrected from the local 1 this entry first carried, which was the crop's frame read as a floor rather than
-the build's own ground. Measured from the pieces, the lowest course a cut's ground is open on is the water's
-surface: 68 in the 584-piece original, 62 in the 383-piece crop (six came off its bottom), 63 here - the same
-5 the pin sees. The cut's bottom course is 63 courses of rock and water under that floor, not the floor;
-`build/tmp/analyze_floor.py` reads all three cuts this way. The previous crop is kept at `run/rivendell_cropped/`
-beside the original at `run/rivendell_original/`. **Not seen in a world:** files and arithmetic only; `/tmcity raw`
-in `Mod Test` is the way.
+blocks west, 5 lower and 66 north of where the 584-piece cut put it, and its own floor is at local 2: the river
+at the build's front entrance runs three courses deep on the cut's own bottom course (0..2, surface at 2) with
+nothing beneath it, and the ground beside it opens at local 3. **This entry first said local 1, then local 63,
+and both were wrong** - the second because the measure took the busiest open course in the box, which is the
+upper terraces and their water at 48 to 65, for the floor, and the floor is the lowest open ground rather than
+the commonest. **Seen in a world:** in `Mod Test`, on flat ground at y -32, the cut lays with its first block at
+-31, that water on -31..-29 and its top at 145 - the whole 177-course build with nothing under the river. The
+previous crop is kept at `run/rivendell_cropped/` beside the original at `run/rivendell_original/`.

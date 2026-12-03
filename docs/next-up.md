@@ -15,16 +15,17 @@ are dropped and the box carries 78 block entities the old cut had none of. **Wha
 raw` in `Mod Test` plants the corner under your feet and lays it with nothing around it, and running it again six
 hundred blocks away holds a second copy beside the first. Four numbers are known and deliberately not acted on.
 **First,** off the same pin the city now stands 5 blocks west, 5 lower and 66 north of where the 584-piece cut put
-it, and its own floor is at local 63, not the local 1 the frame's arithmetic gave. That figure was carried
-across from the crop - its local 0 plus one - rather than read, and it was wrong: a cut's floor is the lowest
-course its own ground is open on, which over the whole footprint is the water's own surface, with the first
-standable course one above it. It measures 68 in the 584-piece original, 62 in the 383-piece crop whose bottom
-six came off, and 63 here, which is also why the city stands exactly 5 lower off the same pin. The cut's bottom
-course is not that floor but 63 courses of rock and water under it, so the pin's height and the valley's centre
-both want re-reading once the cut is walked. **Second,** `ArdaMap`'s valley is still drawn to the old 554 by
-512 footprint
-(`VALLEY_HALF_X` 277, `VALLEY_HALF_Z` 256) with `PLANTED_CROWN` 318 and `PLANTED_FLOOR` 74, which leaves 272 blocks
-of floor each side of a 544-wide city and 67 of rock over its top. **Third,** the build's water outlet now reaches
+it, and its own floor is at local 2. That is read off the pieces and **seen in a world:** the cut's bottom
+course is the ground the city stands on, the river at its front entrance runs three courses deep on it (local
+0..2, surface at 2) with nothing beneath - 9,466 columns of x 0..242 by z 143..273 stop on that water - and the
+ground beside it opens at local 3. In `Mod Test`, on flat ground at y -32, the cut laid with its first block at
+y -31 puts that water on -31..-29 and its top at 145, 176 blocks above the first. An earlier note here said
+local 1, then local 63; the second was the busiest open course in the box, which is the upper terraces and
+their water at 48 to 65, and the floor is the lowest open ground rather than the commonest. The pin's height
+and the valley's centre still want re-reading once the cut is walked. **Second,** `ArdaMap`'s valley is still
+drawn to the old 554 by 512 footprint (`VALLEY_HALF_X` 277, `VALLEY_HALF_Z` 256) with `PLANTED_CROWN` 318 and
+`PLANTED_FLOOR` 74, which leaves 272 blocks of floor each side of a 544-wide city and 67 of rock over its top.
+**Third,** the build's water outlet now reaches
 the west face between local z 233 and 246 at local y 0 to 2, so `BRUINEN_OUTLET_Z` (`CITY_NORTH + 303`) is about 63
 blocks south of it. **Fourth,** the previous crop is kept at `run/rivendell_cropped/` and the 584-piece original at
 `run/rivendell_original/`, both gitignored, so either can be restored with a copy. **Not seen in a world:** the new
