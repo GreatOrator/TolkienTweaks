@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The blend the vale needs is on its east and south faces; its west and north are already the ground's own.**
+  With the city planted, a transect was read down each face with `ardaSample` - a `box` at eight blocks, one line per
+  column - and what the planted ground answers is not what the planting note says. The crown, 318 out to `VALLEY_RIM`
+  96, stands only where no drawn water reaches the band. **East** (z -3550): 320 and 323 fifteen and thirty blocks
+  out, 318 at 96, then 311, 298 and 248 at 380 and 560 - a flat shelf at the roofline over drawn ground of 287 that
+  then falls only thirty-two blocks over the next two hundred: a plateau rather than a mountain. **South** (x 6900):
+  316 to 324 at 2 to 98 out, down through 296, 274 and 263 at 258 to 290, and then back up - the drawing beyond it
+  reads 285 at 354 and 294 at 402, so the fall hands the ground to a hillside that climbs away again, a bench cut
+  into a slope. **West** (z -3620) is 199 eleven blocks out and 156 at sixty; **north** (x 6800) is 167 at sixteen and
+  142 at forty-eight. `giveWay` is why: it walks eight directions to `WATER_REACH` 340 and opens the rock over
+  `MOUTH_RUN` 320, and it only reads water west of the valley's middle, so the arm (239 blocks from the west face's
+  far corner) and the stream (29 blocks off the north face) open both of those bands whole, while the drawn river
+  east of the city never opens the east. The 21.5M blocks of rim the planting note counts are therefore mostly not
+  laid: what is left is the east shelf and the south fall. **Four things to blend, in order:** the fall's hand-back
+  at a fixed 296 out, which arrives with `smooth()`'s zero slope and lies level for thirty-two blocks before the
+  drawing takes over; the east crown, whose 96-block shelf is the largest invented rock left; the drape's sixty-block
+  ring, which fills a hundred and fifty to a hundred and seventy-six blocks of dirt round the north wall where the
+  ground has already dropped to the stream and reads as a plinth; and shelves and talus on the fall, which cost no
+  rock. **All four move ground only inside x 6291..7427 by z -4032..-3056** - the vale's own 96 + 200 - which is
+  4,464 chunks (x 393..464 by z -252..-191) and nothing outside it, so a road pinned inside that rectangle is on
+  ground the blend moves and one outside it is not. **Checked:** `ardaSample` at four faces, five transects; the
+  numbers above are the probe's own. **Not seen in a world:** no chunk has been made with the vale on.
+
 - **The water gate needs no stair: measured against the cut and the vale, the mouth stands level with the
   shelf.** The owner asked for a road and stair out of the planted city, so the gate was read rather than guessed at.
   The cut's west edge is open at local z 236 to 247 (world -3500 to -3489) - no piece stands there above the lowest

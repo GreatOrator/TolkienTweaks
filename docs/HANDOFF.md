@@ -1769,3 +1769,49 @@ too close, and `RoadPlan` starts and ends a leg on dry ground.
 
 **Still open:** whether the bank should carry a quay - three steps down to the shelf at the gate - which is a built
 thing rather than a road, and wants the owner's eye before the blocks go down.
+
+## 3 December 2026 - the blend surveyed: the crown stands only on the east and south
+
+**What was asked:** hold the road and work out what it will take to sit the planted city into the country, so that
+the stretch from the Last Bridge can be gated to the terrain's finish.
+
+**How it was read.** `ardaSample` with a `box` at eight blocks, one transect down each face, from the drawn country
+into the wall: east z -3550, south x 6900, west z -3620 and z -3500 at the mouth, north x 6800. The probe answers
+`ArdaMap.sample`, so with `PLANTED` on it is the planted ground and not the drawing.
+
+**What it says, by distance outside the wall.** East: 320 at fifteen blocks, 323 at thirty, 318 at 96, 311 at 200,
+298 at 296, 292 at 383 and 248 at 560 - a flat shelf at the roofline, then a thirty-two-block fall over two hundred
+and the drawing's own descent beyond. South: 316 to 324 at 2 to 98, then 296, 274 and 263 at 258 to 290, and the
+drawing climbing back to 285 at 354 and 294 at 402 - the fall cuts a bench into a hillside that rises again. West:
+199 at eleven blocks, 178 at 43, 156 at 60, 154 at 96, and the drawn river's bed at 140 to 142 a hundred and forty
+out, then 153 to 171 and 158 to 159 west of it. North: 167 at sixteen, 142 at forty-eight, 149 at eighty, 170 at 96,
+195 at 192, 206 at 288, 232 at 464 - a broad valley rising away, no crown at all.
+
+**Why two faces have no rock: `giveWay`.** It walks eight directions to `WATER_REACH` 340 for drawn water, opens the
+rock over `MOUTH_RUN` 320, and breaks its walk the moment it looks east of the valley's middle - so the drawn river
+east of the city can never open the east, and the drawn mountain has no water in it. The arm runs 239 blocks from
+the west face's far corner and the stream clears the north face by 29, both inside the walk, so the west and north
+bands are river bank from the wall out. The vale's 21.5M blocks of rim are therefore mostly not laid; what is left
+is the east shelf and the south fall, which are the two sides the drawn mountain already stands on.
+
+**The four pieces of work.** (1) The hand-back: the fall ends at a fixed 296 out and `smooth()` arrives with zero
+slope, so the ground lies level for thirty-odd blocks before the drawing takes over - fix by ending the fall where
+it meets the drawn ground, or by matching the exit slope to the drawn gradient read thirty-two blocks out. (2) The
+east crown: `min(crown, drawn + n)`, the crest following the country, which removes a 96-block mesa over a drawing
+at 287 and about 37,000 columns of fill. (3) The drape's skirt: where the ground outside is more than twenty-four
+blocks below the build's edge, stop filling the sixty-block ring to the roofline and let the build's wall be the
+cliff - the north plinth is a hundred and fifty to a hundred and seventy-six blocks of dirt, the west about ninety.
+(4) Shelves and talus on the fall, four-block steps with a talus at each foot: no rock, breaks the single contour.
+
+**The zone.** All four move ground only inside x 6291..7427 by z -4032..-3056 - the vale's 96 + 200 - which is
+4,464 chunks at x 393..464 by z -252..-191, four times the largest trim done so far. A pin inside that rectangle is
+on ground the blend moves; the arrival from the Last Bridge is in its south-west, so its last three hundred blocks
+are the stretch to hold. Nothing outside the rectangle moves.
+
+**Not done, on purpose:** no source changed and no ground moved. The survey is what the gating decision needs, and
+moving terrain under a road being walked is the one thing it must not do yet.
+
+**Still open:** which of the four comes first - the hand-back is the cheapest and the widest, the east crest the
+largest single read - and whether the drape's skirt is a `Dressing` change or a `k` in the city's declaration.
+
+**Not seen in a world:** the probe and the arithmetic only; no chunk has been generated with the vale on.

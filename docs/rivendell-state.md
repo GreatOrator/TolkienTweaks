@@ -1,3 +1,67 @@
+> **3 December 2026: the blend, measured face by face - the crown stands only on the east and south.** The question is
+> what it will take to sit the city into the country, so the planted ground was read rather than reasoned about: one
+> `ardaSample` transect down each face, eight blocks a step, `box 6291 -3620 6600 -3620 8` and its three siblings.
+> What the ground stands at, by distance outside the wall:
+>
+> ```
+>                              60 out  96 out  200 out  296 out
+> east    (z -3550, wall 7131)   318     318      311      298
+> south   (x  6900, wall -3352)  318     318      282      263
+> west    (z -3620, wall 6587)   165     154      155      158
+> north   (x  6800, wall -3736)  167     170      195      206
+> ```
+>
+> The wall column itself is the vale's floor on the east, 142, and the cut's own crown on the south, 316. Beyond the
+> vale's reach the drawn country is 248 east at 560 out, 294 south at 402, 158 west at 400 and 232 north at 464.
+>
+> **`giveWay` is the law of it.** It walks eight directions to `WATER_REACH` 340 looking for drawn water and opens the
+> rock to it over `MOUTH_RUN` 320, and it only ever looks west of the valley's middle (`px > VALLEY_X` breaks the
+> walk) - so the drawn river east of the city never opens the east, and the drawn mountain has no water in it to open
+> to. The arm runs 239 blocks from the west face's far corner and the stream 29 off the north face, both inside the
+> walk, so those two bands are river bank from the wall out. **The vale's rock is therefore only where no water runs
+> beside it:** the east and south, which are the sides the drawn mountain already stands on. The 21.5M blocks of rim
+> the planting note counts are mostly not laid.
+>
+> **What is left to blend is four things, and three of them are small.**
+>
+> 1. **The hand-back.** The fall ends at a fixed 296 out and `smooth()` arrives there with zero slope, so the ground
+>    lies level for thirty or forty blocks and then the drawing takes over at its own gradient: south reads 263 at
+>    258, 274 and 290 out, then 285 by 354. A level ring all the way round, 296 out, is the join the eye will catch
+>    first. What it takes: end the fall where it meets the drawn ground - while the drawing climbs to it, walk the
+>    fall out until the two are the same height - or match the exit slope to the drawn country's own gradient read
+>    thirty-two blocks further out. One function in `valley()`, no new numbers.
+> 2. **The east crown.** Ninety-six blocks flat at 318 over a drawing at 287, then a thirty-two-block fall over two
+>    hundred: a mesa, and the largest mass of invented rock left (about 37,000 columns). What it takes:
+>    `min(crown, drawn + n)` - the crest follows the country, so the east is the drawn mountain with a thirty-one
+>    block shoulder to the build's own edge, and the crown survives only where the drawing is under it. That is
+>    option 3 in the ranking below, and the measurement is what makes it the answer.
+> 3. **The drape's skirt.** On the north the build's edge is 318 and the ground sixteen to forty-eight blocks out is
+>    142 to 167, so the sixty-block ring fills a hundred and fifty to a hundred and seventy-six blocks of dirt round
+>    the north wall (about ninety on the west). That is not the vale's rock but `Dressing`'s fill, and it is the
+>    strongest plinth read there is: a city on a cone. What it takes: where the ground outside stands more than
+>    `k` - twenty-four - below the build's edge, stop capping the ring at the roofline and let the build's own wall
+>    be the cliff, with a twelve to twenty-four block shoulder at its foot and the country beyond. The ring's join
+>    at the wall is unchanged.
+> 4. **Shelves and talus on the fall.** One smooth ramp, 318 down to 263 on the south over two hundred (0.45 a
+>    block at its middle), is what reads as a cut. Four-block steps with a talus at each foot - the Shire's terraced
+>    skirt at city scale - cost no extra rock and break the contour. Option 4, and the only one that changes the
+>    look without changing the height.
+>
+> **The zone, and what may be pinned inside it.** Everything above moves ground only inside **x 6291..7427 by
+> z -4032..-3056**, the vale's own reach of 96 + 200, which is 4,464 chunks (x 393..464 by z -252..-191) - nearly
+> four times the largest trim done so far. A world that already holds the city wants those chunks cut out for the
+> new ground. A road pinned inside that rectangle is on ground these four items move, and a road pinned outside it
+> is not: the arrival from the Last Bridge is in the south-west of it, so its last three hundred blocks are the
+> segment to hold until the terrain is settled. Nothing outside the rectangle moves for any of them.
+>
+> **Not in question:** the floor at 142 inside the footprint stays (the build stands on it), and the drape's cap at
+> the wall stays - the build's own edge is the join at nought blocks out on every face. What changes is only what
+> the ground does between the wall and the drawn country.
+>
+> **Checked:** `ardaSample` on five transects and the four joins read off them; no source changed, so the compile
+> gate was run rather than the ground. **Not seen in a world:** no chunk has been made with the vale on, so the
+> mesa, the bench and the plinth are arithmetic and the probe, not a view.
+
 > **3 December 2026: the water gate is level with the shelf - measured, and nothing built on it.** The cut's west
 > edge is open at local z 236..247 (world z -3500..-3489); its tops are world 144 at z -3504, 147 at -3488, 154 at
 > -3512, 158 at -3480, 163 at -3528, 178 at -3536, 211 at -3464 and 239 at -3456 - a gap in a wall that climbs away
@@ -33,8 +97,11 @@
 > shelf outside the water gate, 6570, 146, -3497 - read off the mask, not walked, and it wants a walk. **Measured:**
 > the massif stands at 318 on all four faces at 96 out, against 155/182/287/249 drawn there; the cut's own edge is
 > at the crown on the east, north and south and at 258 on the west, so the rim is about 21.5M blocks of invented rock
-> (163 deep west, 31 east) with a 200-block fall past it. **Not seen in a world:** the mask, the pieces and the
-> arithmetic only; no chunk has been made with the vale on.
+> (163 deep west, 31 east) with a 200-block fall past it. **Re-measured the same day, and two of those faces do
+> not have it:** `giveWay` opens the whole west band to the arm (199 at 11 blocks out, 156 at 60) and the whole
+> north to the stream (167 at 16, 142 at 48), so the crown stands only on the east and south - the section at the
+> top of this file is the measured account. **Not seen in a world:** the mask, the pieces and the arithmetic only;
+> no chunk has been made with the vale on.
 
 ## The ground round the city: the options
 

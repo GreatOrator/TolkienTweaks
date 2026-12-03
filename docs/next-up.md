@@ -6,6 +6,24 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The blend is measured, and it is a smaller job than the planting note says: the vale's crown only exists on the
+east and south.** One `ardaSample` transect down each face (a `box` at eight blocks) says what the planted ground
+actually stands at, and the west and north are not the vale's rock at all - `giveWay` has opened both to the water
+that runs beside them, because the arm (239 blocks from the west face's far corner) and the stream (29 off the
+north face) are both inside its 340-block walk, while the drawn river east of the city is on the side of the valley
+`giveWay` never reads. North reads 167 sixteen blocks out and 142 at forty-eight; west 199 at eleven and 156 at
+sixty. East keeps the crown - 320 and 323 at fifteen and thirty out, 318 at 96 - and south keeps it, 316 to 324 at
+2 to 98. **What that leaves to blend, in order:** the fall's hand-back at 296 out, which arrives with `smooth()`'s
+zero slope and lies level for thirty-two blocks before the drawing takes over (south: 263 at 258, 274 and 290 out,
+then 285 by 354); the east crown, 96 blocks of flat 318 over a drawing at 287, the largest invented rock left and a
+plateau rather than a mountain; the drape's sixty-block ring where the ground has already dropped - a hundred and
+fifty to a hundred and seventy-six blocks of fill round the north wall, ninety on the west, which is the plinth
+read; and shelves and talus on the fall, which cost no rock. **All of it moves ground only inside x 6291..7427 by
+z -4032..-3056** (the vale's 96 + 200), 4,464 chunks, and nothing outside. **For the road:** a pin inside that
+rectangle is on ground the blend moves, and the arrival from the Last Bridge is in its south-west corner - that is
+the stretch to hold, and any pin outside it can be built now. The measured account and the four items are the top
+section of `docs/rivendell-state.md`.
+
 **The water gate: the way out is a surveyed road, and the survey says it is level.** The mouth is open at world
 z -3500 to -3489 in the cut's west edge, the shelf outside it is the vale's floor at 142, and the arm's water at the
 mouth is 144 - so the only rise between the city's floor and the open vale is the three-block bank that holds the
@@ -15,7 +33,9 @@ to the arch's north bank, then `/tmroad build <minx> <minz> urban` standing at t
 is held to the ground it crosses and cuts up to four blocks (`CUT_FILL`), which carries the bank; the arm is drawn
 water, so the pass keeps the line off it and steps inland if the pin runs too close. **If it should read as built
 rather than as a track**, the bank is the place for a flight - three steps down to the shelf - and that is a quay
-rather than a stair, and it is the next decision here: nothing is hard-coded while it is not made.
+rather than a stair, and it is the next decision here: nothing is hard-coded while it is not made. **On hold from
+3 December 2026:** the road is the owner's walk and it waits for the terrain blend, because its last stretch runs
+across ground the blend moves - the zone is the paragraph above this one.
 
 **The staging plaza is off, and the whole Rivendell-to-Glóin line wants re-surveying.** `Plaza.PLACED` is false:
 the planted ground no longer cuts the disc, surfaces it or clears it, so nothing of the staging ground is drawn until
@@ -35,7 +55,9 @@ west and 31 on the east, about 21.5M in the band. The city's own edge is already
 (2) no rim at all - the drawn mountain is the massif and the dressing's shoulder carries the country to the build's
 own edge, about a fifth of the rock; (3) a crest that follows the country, at the crown only where the drawing is
 under it; (4) shelves and talus on the 200-block fall, the Shire's terrace at city scale; (5) the water gate itself -
-a road up the west shelf to the mouth, no terrain change. **The look owed:** a fresh world with the city raised and
+a road up the west shelf to the mouth, no terrain change. That ranking is before the faces were measured; the measurement, and the
+four pieces of work it leaves, are the paragraph above in this section and the top section of
+`docs/rivendell-state.md`. **The look owed:** a fresh world with the city raised and
 the ring dressed, walking the west face and the arm.
 
 **The stream along the build's north side now clears it by the 32 blocks he asked for, and its chunks are cut.**
