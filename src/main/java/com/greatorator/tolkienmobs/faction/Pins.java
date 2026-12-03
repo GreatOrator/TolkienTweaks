@@ -66,12 +66,14 @@ public final class Pins extends SavedData {
      * underground keeps the y it was cut at.
      */
     private static final Map<String, BlockPos> SOURCE = new LinkedHashMap<>(Map.ofEntries(
-            // Rivendell, sited by the owner on 3 December 2026: 6453, 142, -3772 is the block the new cut's low
-            // corner goes on, with the front lake's own centroid on the block he read as water at 6587, 158, -3544.
-            // A floor at 142 puts the 177-course cut's crown at 318, the highest he allowed, and the lake at the
-            // front entrance at 144 - fourteen under the drawn surface he stood on, which is the fall the look is
-            // for. The city stands x 6453..6996, z -3772..-3389.
-            Map.entry("rivendell", new BlockPos(6453, 142, -3772)),
+            // Rivendell, sited by the owner on 3 December 2026 and re-anchored the same day: 6587, 142, -3736 is the
+            // block the new cut's low corner goes on, chosen so the middle of the build's front face - the west wall,
+            // where the river's mouth is - stands on the water he read at 6587, 158, -3544. The front is the side the
+            // drawn river comes from, and the point of it is distance: the fork at 6456, -3570 is 131 blocks west of
+            // the wall, so the split can be moved and graded without touching the build. Floor 142 puts the 177-course
+            // cut's crown at 318, the highest he allowed, and its front lake at 144. The city stands x 6587..7130,
+            // z -3736..-3353.
+            Map.entry("rivendell", new BlockPos(6587, 142, -3736)),
             // The Shire's village, raised at the pond the owner marked on 26 November 2026: the cut is planted at its low
             // corner, 866, 70, -2917, and this is the same gate in the cut that -463, 44, -124 was in the village walked
             // in Progress Check 3 - the corner plus 237 east, 11 up and 388 south, which is the block the cut leaves

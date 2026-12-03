@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The site is re-anchored on the front of the build: pin 6587, 142, -3736, and the drawn fork 131 blocks west of
+  the wall.** The first pin put the front lake's own middle on the owner's block, which put the fork three blocks
+  off the front wall - no room at all between the split and the build for the terrain work, which is the one thing
+  he wanted it for. The front is the west face, the side the drawn river comes from, so the anchor is now that
+  face's middle: the cut's low corner is 192 north of his block, the city stands x 6587..7130 by z -3736..-3353,
+  and the fork at 6456, -3570 sits **131 blocks out**. **What the distance costs, measured:** the ground under the
+  new footprint reads 159 to 283 (mean 211), so 14.50M blocks of the drawing stand above the floor - sixty-nine a
+  column against forty-three at the old anchor, 5.45M more - and the ring thirty-two out is 219 mean and 284 worst
+  where it was 196 and 266. The river crosses the front face over z -3564..-3512 with water 159 to 167, and the
+  build's own mouth (world z -3503..-3490) opens nine blocks south of that edge on ground at 176, so the river
+  meets the wall just north of the doorway and still stands 9 to 23 courses over the lake at 144. **Code:** the pin
+  in `Pins.SOURCE` and `ArdaMap.CITY_WEST`/`CITY_NORTH`; `PLANTED_FLOOR` stays 142, `PLANTED` stays false, so no
+  ground is laid and no terrain moves. **Checked:** `compileJava` exit 0, diff-check clean; no world was made and
+  the cut has not been raised.
+
 - **Rivendell has a site: the cut is pinned at 6453, 142, -3772, its crown on 318 and its front lake's centre on
   the water the owner read at 6587, 158, -3544.** He stood in the drawn river at the fork and set 318 as the most
   the build may reach, so the pin is that block less the front lake's own centroid - 134 west, 228 north - which is

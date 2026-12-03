@@ -1,13 +1,16 @@
-> **3 December 2026: the site is chosen and the cut is pinned to it.** The owner read the water at
-> **6587, 158, -3544** and set 318 as the most the build's crown may stand, so the pin is that block less the
-> front lake's own centroid - **6453, 142, -3772**, the block the new cut's lowest course goes on - and the city
-> stands x 6453..6996 by z -3772..-3389, floor 142, front lake's surface 144, top 318. `Pins.SOURCE` holds it,
-> `ArdaMap.CITY_WEST`/`CITY_NORTH` and `PLANTED_FLOOR` follow it, and `PLANTED` stays false: none of the vale is
-> laid and no terrain moved, so what the cut does in that country is for a walk rather than for this note. The
-> drawn ground under the footprint reads 152 to 254 (mean 185) - 9.05M blocks above 142, the ring thirty-two out
-> at 196 mean and 266 worst - and the drawn river crosses the front lake 9 to 23 courses above it, 153 at the
-> mouth, 159 at the lake's middle and 167 at its east tip. Everything below describes the 584-piece cut and the
-> old planting at 5200, 75, -3370, and is kept as history.
+> **3 December 2026: the site is chosen, then re-anchored on the front of the build.** The owner read the
+> water at **6587, 158, -3544** and set 318 as the most the build's crown may stand; the anchor is the middle
+> of the build's **front face** - the west wall, the side the drawn river comes from - so the pin is **6587,
+> 142, -3736**, 192 north of that block, and the city stands x 6587..7130 by z -3736..-3353 with its floor at
+> 142, its front lake at 144 and its top at 318. **Why the front rather than the lake's middle:** the drawn
+> fork at 6456, -3570 is 131 blocks west of the wall now, and was three blocks off it when the lake's middle
+> was the anchor - the distance is the room the terrain work has to move in. `Pins.SOURCE` holds it,
+> `ArdaMap.CITY_WEST`/`CITY_NORTH` and `PLANTED_FLOOR` follow it, and `PLANTED` stays false: none of the vale
+> is laid and no terrain moved. The drawn ground under the footprint reads 159 to 283 (mean 211) - 14.50M
+> blocks above 142, the ring thirty-two out at 219 mean and 284 worst - and the drawn river crosses the front
+> face over z -3564..-3512 at 159 to 167, nine blocks north of the build's own mouth and 9 to 23 courses over
+> the lake. Everything below describes the 584-piece cut and the old planting at 5200, 75, -3370, and is kept
+> as history.
 
 > **2 December 2026 (later): the shipped cut is rebuilt from the owner's own Amulet trim.** It is now 330 pieces,
 > 544 wide by 384 deep by 177 tall, cut from the four ammolite blocks he put on the build's bottom corners of a

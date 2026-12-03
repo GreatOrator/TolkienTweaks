@@ -6,21 +6,23 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
-**Rivendell's site is chosen and the cut is pinned to it: 6453, 142, -3772.** The owner read the water at
-6587, 158, -3544 and set 318 as the most the build's crown may stand, so the pin - the block the cut's lowest
-course goes on - is that block less the front lake's own centroid, 134 west and 228 north. The city stands
-x 6453..6996 by z -3772..-3389 with its floor at 142, its front lake at 144 and its top at 318. `Pins.SOURCE`
-holds it and `ArdaMap.CITY_WEST`/`CITY_NORTH`/`PLANTED_FLOOR` follow; `PLANTED` stays false, so no ground is laid
-and nothing is cut. **The look owed:** `/tmcity raw 142` standing anywhere in Arda lays the whole 177-course cut
-with its low corner at 142 and writes nothing else - no marker, no drape, no shoulder, nobody in it - which is the
-build on the drawn ground before any terrain work. **What to expect there:** drawn ground of 152 to 254 under the
-footprint (mean 185, 9.05M blocks above 142), the ring thirty-two out at 196 mean and 266 worst, and the drawn
-river crossing the front lake 9 to 23 courses over it - 153 by the mouth, 159 at the lake's middle, 167 at its
-east tip - so the water at the mouth is one block from the drawn channel and the higher stretch runs over the
-lake rather than into it. The branch's own numbers (`BRUINEN_FORD_X`, `BRUINEN_OUTLET_Z`, the four legs) and
-`SHOULDER_*`, whose box now falls inside the cut, are still the old fork's and want re-scouting before `PLANTED`
-goes back on. The paragraph below is the cut before its site
-was chosen and stands as history.
+**Rivendell's site is chosen and the cut is pinned to it: 6587, 142, -3736.** The middle of the build's
+front face - the west wall, the side the drawn river comes from - stands on the block the owner read as water
+at 6587, 158, -3544, so the cut's low corner is 192 north of it. **The reason it is the front and not the
+lake's middle:** the drawn fork at 6456, -3570 is now **131 blocks west of the wall**, which is the room the
+terrain work needs; anchoring the lake's middle on the same block put the split three blocks off the wall.
+The city stands x 6587..7130 by z -3736..-3353 with its floor at 142, its front lake at 144 and its top at
+318. `Pins.SOURCE` holds it and `ArdaMap.CITY_WEST`/`CITY_NORTH`/`PLANTED_FLOOR` follow; `PLANTED` stays
+false, so no ground is laid and nothing is cut. **The look owed:** `/tmcity raw 142` standing anywhere in
+Arda lays the whole 177-course cut with its low corner at 142 and writes nothing else - no marker, no drape,
+no shoulder, nobody in it - which is the build on the drawn ground before any terrain work. **What to expect
+there:** drawn ground of 159 to 283 under the footprint (mean 211, 14.50M blocks above 142, sixty-nine a
+column), the ring thirty-two out at 219 mean and 284 worst, a twelfth of the 16-block samples wet, and the
+drawn river crossing the front face over z -3564..-3512 at 159 to 167 - nine blocks north of where the
+build's own mouth opens (world z -3503..-3490, dry at 176) and 9 to 23 courses above the lake, which is the
+join to judge. The branch's own numbers (`BRUINEN_FORD_X`, `BRUINEN_OUTLET_Z`, the four legs) and
+`SHOULDER_*`, whose box now falls inside the cut, are still the old fork's and want re-scouting before
+`PLANTED` goes back on. The paragraph below is the cut before its site was chosen and stands as history.
 
 **The cut is rebuilt from the owner's own Amulet trim and waiting to be looked at.** The first crop went wrong when
 it stood in a world, so the owner went back to the original world - old format, so the slicing could not deal with
