@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A pier at the build's own edge is read as the line it stands over, so the drape stops filling to a pillar at a
+  path's mouth.** The owner photographed the west face of Rivendell where its own path leaves the city, at 6589, 197,
+  -3465: cobbles meeting a grey pillar with a second tall piece beside it, and the country sixty blocks under. Read off
+  the cut's own tops, the path is a 197 ledge behind the mouth (the whole row at z 270, from local x 3 at z 271 and x 4
+  at z 272) and the cut closes it with three columns of its own stone - 210 at x 0..2 for z 271, 211 at x 0..3 for
+  z 272. `Dressing.join` took that column as `wall`, `mound` eased `crest` = 210 and 211 out over `HEM_REACH` 60, and
+  the ring filled 63 blocks from ground at 147 and 148. **The rule, in `edgeLine`:** a column of the box's own four
+  faces is a pier when it stands `HEM_POST` 8 or more over the lowest edge column within `HEM_PIER` 4 blocks along the
+  face's run, *and* over the build's own top within 4 columns inside it, *and* the opening it stands over is at or
+  over that wall's line; a pier's line is then the opening's own, and `join`'s `wall`, `tall`, `crest` and `mound` all
+  read it, so the shoulder eases from the opening and not from the stone. **All three tests are what keep it from
+  running away.** The step alone fires on 52 of the four faces' 1,309 edge columns - every eight-to-fifteen block
+  riser of a west face that climbs 150 to 260, one notch per riser. The step and the thinness together fire on 45,
+  because the south face is the city's own crown with its floor thirty blocks under it. All three fire on 26, drops of
+  8 to 14, one column apiece. **At the mouth** the two pier rows read 197, so the ring fills 50 and 49 blocks instead
+  of 63, and the row at -3463 reads 202: the path comes out onto a three-row shelf at its own level instead of between
+  a pillar and the hillside. **What it does not do:** the 210 and 211 stone is inside the footprint and is the cut's
+  own, so it stands - the drape only stops filling over it, and a way through the mouth is still the road's job. **A
+  re-dress takes the old fin down**, not a regeneration: at 197 the column stands 13 over its wall, so `join`'s cut
+  branch (`bank`, `BANK_BLOCKS` 3) carries the standing fill down to the new line. **Checked:** `compileJava -x
+  createMinecraftArtifacts` exit 0, and the rule repeated over the cut's own tops in `build/tmp/post.py` for every
+  count above; not modelled are `wander`, the shore rule and the `sloped` retest. **Not seen in a world:** no chunk has
+  been made with the rule in, and every number here is the cut's tops and arithmetic.
+
 - **The drape's plinth is measured, not inferred: the sixty-block ring leaves 138 blocks of fill at the north wall
   and 88 on the west, and none over the half of the north where the vale's crown survives.** The blend survey said
   the ring fills "a hundred and fifty to a hundred and seventy-six blocks round the north wall (about ninety on the

@@ -1857,3 +1857,50 @@ as it stands is 1.81M blocks of fill on those two faces together, and the fill i
 `wander`, the country `bank` cut, the `stray`/`drain` pools and the `sloped` retest, so the totals are a few columns
 either way. **Not seen in a world:** no chunk has been made with the vale on, and no ground moved - the arithmetic
 and the probe are the whole of it.
+
+## 3 December 2026 - a pier is read as the line it stands over: the west path's mouth leaves at 197
+
+**What was asked.** A photograph of the west face at 6589, 197, -3465, where the city's own path leaves it: cobbles
+meeting a grey pillar with a second tall piece beside it, the country sixty blocks under. Could the drape keep the road
+flat instead of that pillar and the bit beside it? The rule he gave: cap at the wall's own line where the held column
+stands eight or more over its neighbours along the wall, and feed that line to `tall`/`crest`/`mound`.
+
+**What the cut says, and why the obvious reading does not work.** `build/tmp/pillar.py` reads the cut's tops round the
+mouth. The path is a 197 ledge behind it - the whole row at z 270, from local x 3 at z 271 and x 4 at z 272 - and the
+cut closes the mouth with its own stone: 210 at x 0..2 for z 271, 211 at x 0..3 for z 272. The west face beside it is a
+staircase, 150 at z 250, 197 at z 270, 210 to 213 over z 271..274, 221 at z 275, 260 at z 288, so eight-to-fifteen
+block risers are the face's normal shape and the mouth is not a notch in the run at all - the path runs *behind* the
+staircase. Read for the step alone (the rule as stated), the caps land on 52 of the 1,309 edge columns, and every one
+is a riser: one 8-to-21 block notch per riser along a face whose fill is a 60-block cone, which is a crack in the
+hillside rather than a mouth. It also fixes nothing at the mouth, because the pier's lower neighbour is one column
+wide: the 211 at z 272 stands one block over the 210 at z 271 and is not a post by that test, so the pillar would only
+have narrowed.
+
+**The rule as it went in** (`Dressing.edgeLine`, `Dressing.post`, `HEM_POST` 8, `HEM_PIER` 4). A column of the box's
+four faces is a pier when three things hold: it stands `HEM_POST` over the lowest edge column within `HEM_PIER` blocks
+along the face's run (the wall steps down beside it), it stands `HEM_POST` over the build's own top within `HEM_PIER`
+columns inside it (the edge is an end stone and not the build's own thickness), and the opening it stands over is at or
+over that wall's line (a step down to a shelf, not a hole into a hollow). Its line is the opening's own, and `join`'s
+`wall`, `tall`, `crest` and `mound` all read `edgeLine` instead of `outline`, so the shoulder eases from the opening
+rather than from the stone. `join` also takes the pier's line after the ground read, so the stone standing on the
+pier cannot put the old height back. A column off the four faces - a corner, or a hole inside the footprint - is left
+at its own height: a corner belongs to two runs and to neither, and an interior hollow's rim is the city's own cliff.
+
+**What each test is worth, measured over the cut's own tops** (`build/tmp/post.py`): the step alone, 52 columns; the
+step and the thinness, 45 (the south face is the city's own crown at 316 with its floor thirty blocks under it, so
+without the shelf test its whole outer edge reads as a mouth and the fill would come down to 282); all three, 26
+columns, drops of 8 to 14, one column apiece, and the mouth is two of them.
+
+**What it leaves at the mouth.** z -3465 and -3464 read 197, so the ring fills 50 and 49 blocks where it filled 63,
+and z -3463 reads 202: a three-row shelf at the path's own level, with 202 one row further on. The 210 and 211 stone
+is inside the footprint and is the cut's own, so it stays and the drape only stops filling over it. **A way through
+it is the road's** - a corridor through three columns of the cut - and the road is on hold, so nothing here touches it
+or `Roads.java`.
+
+**Re-dress, not regeneration.** At 197 the column stands 13 over its wall, so `join`'s cut branch (`bank`,
+`BANK_BLOCKS` 3) carries the standing fill down to the new line on the next pass over the strip.
+
+**Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0, and the rule repeated
+over the cut's tops in `build/tmp/post.py` for every count above; not modelled are `wander`, the shore rule and the
+`sloped` retest. **Not seen in a world:** no chunk has been made with the rule in, and every number is the cut's tops
+and arithmetic.

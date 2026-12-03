@@ -1,3 +1,31 @@
+> **3 December 2026: the drape's pier rule - the path's mouth on the west face now leaves at its own level.** The owner
+> photographed the end of the city's own path at 6589, 197, -3465 and asked whether the drape could keep the road flat
+> instead of raising the pillar beside it. It can, and this is what it cost.
+>
+> **What the cut says.** The path is a 197 ledge behind the mouth: the whole row at z 270, from local x 3 at z 271 and
+> x 4 at z 272. The cut closes the mouth with its own stone - 210 at x 0..2 for z 271, 211 at x 0..3 for z 272 - and the
+> west face beside it climbs from 150 at z 250 to 260 at z 288. There is no notch in the wall's run at the mouth: the
+> face is a staircase of eight-to-fifteen block risers, and the path runs behind the staircase rather than through a
+> gap in it. So the pillar was not a wall spike; it was `join` reading 210 as `wall` and `mound` easing a 60-block cone
+> down from it, 63 blocks of fill over ground at 147.
+>
+> **The rule, and why it has three tests.** `edgeLine` reads a column of the box's four faces as a pier when it stands
+> `HEM_POST` 8 or more over the lowest edge column within `HEM_PIER` 4 blocks along the face's run, and over the
+> build's own top within four columns inside it, and the opening it stands over is at or over that wall's line. A
+> pier's line is the opening's own, and `join`'s `wall`, `tall`, `crest` and `mound` all read it. **Each test is a
+> measurement:** the step alone fires on 52 of 1,309 edge columns, one notch per riser of the climbing west face; step
+> and thinness on 45, because the south face is the city's own crown with its floor thirty blocks under it; all three
+> on 26, drops of 8 to 14, one column each.
+>
+> **What it leaves at the mouth.** The two pier rows read 197, so the ring fills 50 and 49 blocks there instead of 63,
+> and the row at -3463 reads 202. The mouth is a three-row shelf at the path's own level. The 210 and 211 stone is
+> inside the footprint and is the cut's own, so it stays; the drape has only stopped filling over it, and a corridor
+> through it is the road's. A re-dress takes the old fin down - at 197 the column stands 13 over its wall, which is
+> `join`'s cut branch - so no regeneration is needed.
+>
+> **Not seen in a world:** the cut's tops and the rule repeated over them in `build/tmp/post.py`; no chunk made, no
+> ground moved.
+>
 > **3 December 2026: the blend, measured face by face - the crown stands only on the east and south.** The question is
 > what it will take to sit the city into the country, so the planted ground was read rather than reasoned about: one
 > `ardaSample` transect down each face, eight blocks a step, `box 6291 -3620 6600 -3620 8` and its three siblings.

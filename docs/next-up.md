@@ -39,6 +39,14 @@ rather than a stair, and it is the next decision here: nothing is hard-coded whi
 3 December 2026:** the road is the owner's walk and it waits for the terrain blend, because its last stretch runs
 across ground the blend moves - the zone is the paragraph above this one.
 
+**The path's mouth on the west face leaves at its own level now, and the stone closing it is still the cut's.**
+`Dressing`'s new `edgeLine` reads a thin pier over an opening as the line the opening stands at, so the ring no longer
+fills 63 blocks to the 210 and 211 end stone at 6587, -3465: the two pier rows fill 50 and 49 blocks to 197, the row at
+-3463 fills to 202, and the path comes out onto a three-row shelf at its own level. 26 of the four faces' 1,309 edge
+columns read the new way, drops of 8 to 14, so nothing else on the city moved. **For the road:** the end stone itself
+(210 at local x 0..2, 211 at x 0..3) is inside the footprint, so a way out is a corridor through the cut's own three
+columns - the road's, and the road is on hold. A re-dress takes the old fin down; nothing has to be regenerated.
+
 **The staging plaza is off, and the whole Rivendell-to-Glóin line wants re-surveying.** `Plaza.PLACED` is false:
 the planted ground no longer cuts the disc, surfaces it or clears it, so nothing of the staging ground is drawn until
 he has found where it belongs. **What that line is:** the road and plaza out of Rivendell to Glóin's camp at 8229,

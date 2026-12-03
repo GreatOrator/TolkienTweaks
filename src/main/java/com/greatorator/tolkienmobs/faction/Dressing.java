@@ -179,6 +179,27 @@ public final class Dressing {
     private static final int HEM_HELD = 64;
     /** How far the build's edge must stand over its own deck before a mountain is planted over it. */
     private static final int HEM_TALL = 4;
+    /**
+     * How far a column of the build's own edge must stand over the wall beside it before it is read as a pier and
+     * not as the edge's own line, in blocks.
+     * <p>
+     * The owner asked for this at the path's mouth on Rivendell's west face, 6589, 197, -3465. The cut closes the
+     * mouth with three columns of its own stone at 210 and 211, so the ring read a wall sixty-three blocks over the
+     * ground in front of it and filled to it: the path came out at 197 between a pillar and the hillside instead of
+     * onto a shelf. Eight is the step a wall takes when it is a riser rather than a join - the cut never steps more
+     * than a block or two per column along its own edge, and every riser of a build set into a hillside is eight or
+     * more - so the threshold is what tells a pier from the edge's own height. See {@link #edgeLine}.
+     */
+    private static final int HEM_POST = 8;
+    /**
+     * How thick a pier may be and still read as the end stone of an opening, in blocks.
+     * <p>
+     * The opening's line is looked for inside the edge, and the pier is what stands between them: Rivendell's own
+     * end stone at the path's mouth is three columns thick and the path stands behind the fourth. A wall of the same
+     * city is four or more thick with its own ground behind it, which is why the pier is asked for and not only the
+     * step - see {@link #edgeLine} for what reading the step alone did.
+     */
+    private static final int HEM_PIER = 4;
 
     /**
      * How deep the country keeps its own dirt under its grass, and so how deep a fill keeps it too.
@@ -1016,7 +1037,10 @@ public final class Dressing {
             int gx = hx - box.lowX();
             int gz = hz - box.lowZ();
             int at = gx + gz * wide;
-            int wall = outline[at];
+            // The edge's own line, which is the build's own top unless the column is the end stone of an opening:
+            // there the line is what the opening stands at, and the shoulder eases from that instead.
+            int pier = edgeLine(at);
+            int wall = pier;
             int outX = Math.abs(x - hx);
             int outZ = Math.abs(z - hz);
             // Whether the shape is this column's own wall rather than one looked for past an empty tile column. A
@@ -1044,6 +1068,12 @@ public final class Dressing {
                 // trunk. The ground under the crown is the ground the join is for.
                 int under = standing(level, hx, hz);
                 if (under != Integer.MIN_VALUE) wall = Math.max(wall, under);
+            }
+            if (pier != outline[at]) {
+                // A pier's line is the join even where the stone standing on it is higher. The stone is the cut's
+                // own end to the opening and not the country standing over the edge, which is what the read above
+                // is for - taking its height would put the pillar back that the line was just lowered for.
+                wall = pier;
             }
             int surface = Math.max(level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z),
                     level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z)) - 1;
@@ -1342,7 +1372,95 @@ public final class Dressing {
 
         /** Whether the build's own edge stands tall here: the high points a mountain is planted round. */
         private boolean tall(int at) {
-            return outline[at] != Integer.MIN_VALUE && outline[at] - (origin.getY() + deck) >= HEM_TALL;
+            int line = edgeLine(at);
+            return line != Integer.MIN_VALUE && line - (origin.getY() + deck) >= HEM_TALL;
+        }
+
+        /**
+         * The build's own top at a column of its edge, with a pier read as the line it stands over.
+         * <p>
+         * A pier is the end stone of an opening cut through the build's wall, and it is not the edge's own height:
+         * measured from it, the ring stands a wall of fill over a path the build itself opens. So the join, the
+         * mountain's crest and the mountain's mound all read this instead of the outline, and the shoulder eases from
+         * whatever the opening stands at.
+         * <p>
+         * Three tests, and all of them are needed. The column stands {@link #HEM_POST} or more over a neighbour along
+         * the edge's own run, which is a wall that steps down - but a terrace riser steps down too, and Rivendell's west
+         * face rises from 150 to 260 in steps of eight to fifteen. So the column must also stand {@link #HEM_POST} over
+         * the build's own top within {@link #HEM_PIER} columns inside it, which a riser does not: its own ground is to
+         * its back at its own height. Read for the step alone, the rule took fifty-two columns of Rivendell's ring down
+         * to the terrace below them, one notch per riser.
+         * <p>
+         * And the opening stands at or over the wall's line beside it. Under it, the column is not a pier at all but the
+         * thin crown of a hollow - the city's own floor is thirty blocks under its south crown - and the fill outside
+         * that crown is the cliff the crown was cut for. The mouth's shelf is above the terrace below it, which is what
+         * distinguishes the two on the cut alone.
+         * <p>
+         * The step is read over the pier's own width - the lowest edge column within {@link #HEM_PIER} blocks along the
+         * run - so a mouth is as wide as the stone it was cut through and not one column of it, and nothing spreads
+         * past that: the line can never run away along a face.
+         */
+        private int edgeLine(int at) {
+            int here = outline[at];
+            if (here == Integer.MIN_VALUE) return here;
+            int gx = at % wide;
+            int gz = at / wide;
+            boolean west = gx == 0;
+            boolean east = gx == wide - 1;
+            boolean north = gz == 0;
+            boolean south = gz == deep - 1;
+            int runX = 0;
+            int runZ = 0;
+            int inX = 0;
+            int inZ = 0;
+            if ((west || east) && !(north || south)) {
+                runZ = 1;
+                inX = west ? 1 : -1;
+            } else if ((north || south) && !(west || east)) {
+                runX = 1;
+                inZ = north ? 1 : -1;
+            } else {
+                // A corner belongs to two runs and to neither, so there is no line to read it against - and the ring
+                // only ever reads the four faces: a column inside the footprint is the build's own ground or a hole
+                // in it, which the join dresses as it stands.
+                return here;
+            }
+            int mine = post(gx, gz, runX, runZ, inX, inZ);
+            return mine == Integer.MIN_VALUE ? here : Math.min(here, mine);
+        }
+
+        /**
+         * The line a pier at a column of the build's edge stands over, or {@link Integer#MIN_VALUE} where the edge
+         * is the build's own height there. See {@link #edgeLine}.
+         */
+        private int post(int gx, int gz, int runX, int runZ, int inX, int inZ) {
+            int here = outline[gx + gz * wide];
+            int low = Integer.MAX_VALUE;
+            for (int way = -1; way <= 1; way += 2) {
+                for (int step = 1; step <= HEM_PIER; step++) {
+                    int nx = gx + runX * way * step;
+                    int nz = gz + runZ * way * step;
+                    if (nx < 0 || nx >= wide || nz < 0 || nz >= deep) break;
+                    int beside = outline[nx + nz * wide];
+                    if (beside == Integer.MIN_VALUE) break;
+                    low = Math.min(low, beside);
+                }
+            }
+            if (low == Integer.MAX_VALUE || here - low < HEM_POST) return Integer.MIN_VALUE;
+            for (int step = 1; step <= HEM_PIER; step++) {
+                int nx = gx + inX * step;
+                int nz = gz + inZ * step;
+                if (nx < 0 || nx >= wide || nz < 0 || nz >= deep) return Integer.MIN_VALUE;
+                int inner = outline[nx + nz * wide];
+                if (inner == Integer.MIN_VALUE) return Integer.MIN_VALUE;
+                // The opening's own line and not the lowest wall beside it: a path's mouth is cut through to a
+                // shelf, and the terrace below that shelf is a step further down the wall, not the line the path
+                // leaves at. The shelf is at or over the wall's line beside it, though: below that, the stone is
+                // the thin crown of a hollow - Rivendell's south face is its own crown with the city's floor thirty
+                // blocks under it - and the fill outside it is the cliff the crown was cut for, not a pillar.
+                if (here - inner >= HEM_POST) return inner >= low ? inner : Integer.MIN_VALUE;
+            }
+            return Integer.MIN_VALUE;
         }
 
         /** The nearest column of the build's own edge to a column inside it, as an index into the outline. */
@@ -1374,7 +1492,7 @@ public final class Dressing {
             if (channel[at]) return 0;
             int eat = edge(x, z);
             if (!tall(eat)) return 0;
-            return outline[eat] + HEM_CREST - HEM_DROP;
+            return edgeLine(eat) + HEM_CREST - HEM_DROP;
         }
 
         /**
@@ -1389,7 +1507,7 @@ public final class Dressing {
             if (!tall(at)) return Integer.MIN_VALUE;
             double out = Math.hypot(outX, outZ);
             if (out >= HEM_REACH) return Integer.MIN_VALUE;
-            int crest = outline[at] + HEM_CREST - HEM_DROP;
+            int crest = edgeLine(at) + HEM_CREST - HEM_DROP;
             double t = out / (double) HEM_REACH;
             double ease = t * t * (3.0D - 2.0D * t);
             int line = top + (int) Math.round((crest - top) * (1.0D - ease));
