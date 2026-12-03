@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Imladris biome reaches the vale's own massif, so the ring round Rivendell is the vale and not the Trollshaws.**
+  `valley()` gave the floor `Country.IMLADRIS` and left every column outside the floor's rectangle the drawn country,
+  while the ground out to `VALLEY_RIM` 96 is the vale's own rock: the massif stands at the city's crown from its walls
+  and climbs to a wandering ridge, and the only place the code hands the drawing back is past that ridge, over
+  `VALLEY_FALL`. So the sixty-block ring `Dressing` shapes round the city - and the whole band between the walls and
+  the crest - read as the Trollshaws the vale was cut into, with their grass, their surface rules and their spawning
+  over ground no column of the drawing made; the floor under the build read the vale and was the one part nobody ever
+  sees. The flank out to the ridge is the vale's country now, and past the ridge it is still the drawing's, so the
+  biome border is the crest. **What that moves:** up to 215,040 columns of the vale's 736 by 576 ground before the
+  ridge's rounding, and `ArdaSurvey` - which refuses a column whose country is not the one being surveyed - now stops
+  a walk in from the Trollshaws at the crest rather than at the wall, which is the country `Sites` records. The
+  surface rules, the spawning and the features all follow the biome, so nothing else was touched. **Checked:**
+  `compileJava -x createMinecraftArtifacts` exit 0. **Not seen in a world:** no chunk has been made with it, and the
+  count is the two rectangles' arithmetic, not a sampled map.
+
 - **A pier at the build's own edge is read as the line it stands over, so the drape stops filling to a pillar at a
   path's mouth.** The owner photographed the west face of Rivendell where its own path leaves the city, at 6589, 197,
   -3465: cobbles meeting a grey pillar with a second tall piece beside it, and the country sixty blocks under. Read off

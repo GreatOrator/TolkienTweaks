@@ -1858,6 +1858,29 @@ as it stands is 1.81M blocks of fill on those two faces together, and the fill i
 either way. **Not seen in a world:** no chunk has been made with the vale on, and no ground moved - the arithmetic
 and the probe are the whole of it.
 
+## 3 December 2026 - the vale's massif reads the Imladris biome, not the Trollshaws'
+
+**What was asked:** make sure the Imladris biome is layered over Rivendell. It was, over the floor only.
+
+**What the code did.** `ArdaMap.valley()` set `Country.IMLADRIS` for columns inside the floor's rectangle - the city's
+own 544 by 384 footprint - and left `country = ground.country()` for everything outside it, which is the drawn
+Trollshaws. But the ground out to `VALLEY_RIM` 96 is not the drawing's: the massif stands at the city's crown from its
+walls, climbs to a ridge that wanders in and out, and only past that ridge does `valley()` blend back to the drawn
+country over `VALLEY_FALL` 200. So the band the drape shapes - its 60-block ring - and every block between the walls
+and the crest read the Trollshaws: their grass, their surface rules, their spawning, on ground no column of the
+drawing made. The biome was right where the build covers it and wrong everywhere it shows.
+
+**What changed.** One line in the flank branch: the country out to the ridge is `IMLADRIS`, and past it still the
+drawing's. The border is therefore the crest, which is the line the code already calls the hand-back. `Country`
+drives the biome (`Sample.biome()`), the surface rules are keyed on the biome, and spawning and features follow both,
+so nothing else needed changing. **What it moves with it:** `ArdaSurvey` refuses a column whose country is not the one
+being surveyed, so a walk in from the Trollshaws now stops at the crest rather than at the wall, and that is the
+country `Sites` writes down; up to 215,040 columns of the vale's 736 by 576 ground take the new country before the
+ridge's rounding.
+
+**Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0. **Not seen in a world:**
+no chunk has been made with it, and the column count is two rectangles' arithmetic rather than a sampled map.
+
 ## 3 December 2026 - a pier is read as the line it stands over: the west path's mouth leaves at 197
 
 **What was asked.** A photograph of the west face at 6589, 197, -3465, where the city's own path leaves it: cobbles

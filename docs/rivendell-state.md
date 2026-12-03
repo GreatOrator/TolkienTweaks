@@ -1,3 +1,11 @@
+> **3 December 2026: the vale's massif is the valley's biome, not the Trollshaws'.** The floor was `IMLADRIS` and every
+> column outside it was the drawn country, so the massif the city is cut into - the crown from its walls out to
+> `VALLEY_RIM` 96, and the whole sixty-block ring the drape shapes - read Trollshaws: their grass, their surface rules,
+> their spawning, over ground `valley()` made and no column of the drawing answers for. The country out to the wandering
+> ridge is the valley's now, and past it the drawing's, which is where the code already hands the ground back over
+> `VALLEY_FALL`; the biome border is the crest, and a survey in from the Trollshaws stops there rather than at the
+> wall. Not seen in a world; the compile is the whole of the check.
+>
 > **3 December 2026: the drape's pier rule - the path's mouth on the west face now leaves at its own level.** The owner
 > photographed the end of the city's own path at 6589, 197, -3465 and asked whether the drape could keep the road flat
 > instead of raising the pillar beside it. It can, and this is what it cost.

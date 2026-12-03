@@ -47,6 +47,12 @@ columns read the new way, drops of 8 to 14, so nothing else on the city moved. *
 (210 at local x 0..2, 211 at x 0..3) is inside the footprint, so a way out is a corridor through the cut's own three
 columns - the road's, and the road is on hold. A re-dress takes the old fin down; nothing has to be regenerated.
 
+**The vale's massif is the Imladris biome now, so the ring round the city is the vale.** `valley()` gave the floor the
+valley's country and left the ring the drawn Trollshaws, which is what the drape's sixty blocks were dressed as while
+the ground there was the vale's own rock; the country inside the wandering ridge is `IMLADRIS` now and past it the
+drawing's, so the border is the crest. A survey walking in from the Trollshaws stops there rather than at the wall.
+**Worth a look in a world:** the ring's grass and its spawning are the vale's; nothing was generated to check it.
+
 **The staging plaza is off, and the whole Rivendell-to-Glóin line wants re-surveying.** `Plaza.PLACED` is false:
 the planted ground no longer cuts the disc, surfaces it or clears it, so nothing of the staging ground is drawn until
 he has found where it belongs. **What that line is:** the road and plaza out of Rivendell to Glóin's camp at 8229,

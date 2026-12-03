@@ -2527,6 +2527,14 @@ public final class ArdaMap {
             country = Country.IMLADRIS;
             height = VALLEY_FLOOR;
         } else if (beyond <= ridge) {
+            // The massif is the vale's own rock, and its biome with it. The ground inside the ridge is laid by
+            // `valley()` - the drawing is handed back only *past* the ridge, over VALLEY_FALL - so leaving the
+            // country as the drawn one read the sixty-block ring the drape shapes round the city as the Trollshaws
+            // it was cut into: the Trollshaws' grass, its surface rules and its spawning on ground no column of the
+            // drawing made. The floor was already the vale's; this is the rest of it, out to the crest. Past the
+            // ridge the country is still the drawing's, so a survey walking in from the Trollshaws stops at the
+            // crest, which is the vale's own boundary.
+            country = Country.IMLADRIS;
             // Ribs and gullies, faded in from the floor: without them the flank is a contour map of the
             // city's own footprint, and a contour every couple of blocks is a terrace.
             double ribs = (fractal(x, z, CLIMB_SCALE, 17) - 0.5D) * 2.0D * CLIMB_ROUGH
