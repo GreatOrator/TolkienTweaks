@@ -309,7 +309,11 @@ public final class CityCommands {
                         .executes(context -> band(context, 1))
                         .then(Commands.argument("count", IntegerArgumentType.integer(1, 8))
                                 .executes(context -> band(context, IntegerArgumentType.getInteger(context, "count")))))
-                .then(Commands.literal("raw").executes(CityCommands::raw))
+                .then(Commands.literal("raw")
+                        .executes(CityCommands::raw)
+                        .then(Commands.argument("y", IntegerArgumentType.integer(-64, 511))
+                                .executes(context -> raw(context,
+                                        IntegerArgumentType.getInteger(context, "y")))))
                 .then(Commands.literal("relay").executes(CityCommands::relay))
                 .then(Commands.literal("apron").executes(CityCommands::apron))
                 .then(Commands.literal("drape").executes(CityCommands::drape))
@@ -965,6 +969,18 @@ public final class CityCommands {
      * second copy, which is how two cuts are held side by side to see what changed between them.
      */
     private static int raw(CommandContext<CommandSourceStack> context) {
+        return raw(context, null);
+    }
+
+    /**
+     * Lays the cut with its low corner at a stated height rather than on the ground under the caller's feet.
+     * <p>
+     * The height is for a site whose floor is already decided - the pin a city is scouted against, or a cut held
+     * beside another to see what changed between them - where the ground the caller happens to stand on would put
+     * the build somewhere nobody chose. Nothing else about the word changes: no marker, no ground dressed, no
+     * shoulder, no underpinning, nobody standing in it.
+     */
+    private static int raw(CommandContext<CommandSourceStack> context, Integer floorAt) {
         CommandSourceStack source = context.getSource();
         ServerLevel level = source.getLevel();
         Path folder = folder(level);
@@ -979,7 +995,8 @@ public final class CityCommands {
             int lowZ = parts.stream().mapToInt(Part::dz).min().orElse(0);
             BlockPos feet = BlockPos.containing(source.getPosition());
             int groundY = level.getHeight(Heightmap.Types.MOTION_BLOCKING, feet.getX(), feet.getZ());
-            BlockPos corner = new BlockPos(feet.getX() - lowX, groundY - lowY, feet.getZ() - lowZ);
+            int cornerY = floorAt == null ? groundY : floorAt;
+            BlockPos corner = new BlockPos(feet.getX() - lowX, cornerY - lowY, feet.getZ() - lowZ);
             int laid = 0;
             int over = 0;
             for (int height : bands(parts)) {

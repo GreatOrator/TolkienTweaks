@@ -1616,3 +1616,21 @@ upper terraces and their water at 48 to 65, for the floor, and the floor is the 
 the commonest. **Seen in a world:** in `Mod Test`, on flat ground at y -32, the cut lays with its first block at
 -31, that water on -31..-29 and its top at 145 - the whole 177-course build with nothing under the river. The
 previous crop is kept at `run/rivendell_cropped/` beside the original at `run/rivendell_original/`.
+
+## Where we stopped - 3 December 2026 (Rivendell's site)
+
+**Rivendell has a site again, and it is pinned rather than walked.** The owner stood in the drawn river at the
+fork, read the water at 6587, 158, -3544 and set 318 as the most the build's crown may stand: the cut is 177
+courses tall, so 318 is a floor of 142, and the pin is that water's block less the front lake's own centroid -
+**6453, 142, -3772**, the block the cut's lowest course goes on, with the lake's middle where he stood. The city
+stands x 6453..6996 by z -3772..-3389, its lake surface at 144 and its top at 318. `Pins.SOURCE` holds the pin,
+`ArdaMap.CITY_WEST`/`CITY_NORTH` follow and `PLANTED_FLOOR` is 142 rather than 74; `PLANTED` stays false, so no
+floor, massif, shoulder or dale is laid and nothing is cut. **What the drawing says there:** ground of 152 to 254
+under the footprint (mean 185, 9.05M blocks above 142), the ring thirty-two out at 196 mean and 266 worst, 20% of
+the footprint's 16-block samples wet, and the drawn river crossing the front lake 9 to 23 courses over it - 153
+by the mouth, 159 at the lake's middle, 167 at its east tip. **The look owed is `/tmcity raw 142`**, which now
+takes a height: standing anywhere in Arda it lays the whole cut with its low corner at 142 and writes nothing
+else. **Open with it:** the branch's own numbers (`BRUINEN_FORD_X`, `BRUINEN_OUTLET_Z`, the four course legs and
+the dale) are still the old west-side fork's and want re-scouting before `PLANTED` goes back on - `SHOULDER_*`
+with them, its box now falling inside the cut - and the vale is
+still drawn to the 554 by 512 footprint of the 584-piece cut while this one is 544 by 384.

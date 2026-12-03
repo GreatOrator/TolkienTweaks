@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Rivendell has a site: the cut is pinned at 6453, 142, -3772, its crown on 318 and its front lake's centre on
+  the water the owner read at 6587, 158, -3544.** He stood in the drawn river at the fork and set 318 as the most
+  the build may reach, so the pin is that block less the front lake's own centroid - 134 west, 228 north - which is
+  the corner `plant()` puts the cut's lowest course on. The city then stands x 6453..6996 by z -3772..-3389, its
+  first course at 142 and its top at 318, and the build's own lake (local 0..2) comes out at **144**: fourteen
+  under the surface he read, because the drawing puts the water at 159 there and the lake is flat. That fall is
+  his to judge in a world, not something to bend the ground for first. **The ground under it, measured:** drawn
+  heights 152 to 254 across the footprint (mean 185), so 9.05M blocks of the drawing stand above 142 - 43 a column
+  - the ring thirty-two blocks out reads 196 mean and 266 worst, and 20% of the 16-block samples inside the
+  footprint are drawn water. **The water through it:** the drawn river crosses the front lake at 153 by the mouth
+  (one block from the drawn channel there), 159 at the lake's middle and 167 at its east tip, so it lies 9 to 23
+  courses over the lake the build carries; the upper lake's middle, world 6783, -3554, reads 173 and the spring
+  leaves the east face at local 98. **What changed in the code:** `Pins.SOURCE` holds `rivendell` at 6453, 142,
+  -3772 - a pin means the block the cut's low corner goes on, and the water the owner read is that corner's lake,
+  not the corner - `ArdaMap.CITY_WEST`/`CITY_NORTH` follow it and `PLANTED_FLOOR` is 142 rather than 74, so the
+  vale's own numbers describe this site; `PLANTED` stays false, so no floor, massif, shoulder or dale is laid and
+  no terrain moves. `BRUINEN_FORD_X`, `BRUINEN_OUTLET_Z`, the branch's course legs and `SHOULDER_*` - whose
+  box now falls inside the cut - still describe the old west-side fork and want re-scouting before `PLANTED`
+  goes back on. `/tmcity raw` takes an optional height now
+  (`/tmcity raw 142`): the word laid the corner at the ground under the caller's feet, which is exactly wrong for a
+  site whose floor is decided, and standing anywhere in Arda it now lays the whole 177-course cut with its low
+  corner at 142, with no marker, no ground dressed, no shoulder, no underpinning and nobody in it. **Checked:**
+  `compileJava` exit 0 and diff-check clean; the cut has not been raised and no world was made, so every figure
+  above is the pieces and the drawing.
+
 - **The Rivendell cut's own floor is local 2 - the river at its front entrance, three courses on the cut's own
   bottom - and both figures it has carried are wrong.** The cut was rebuilt from the owner's Amulet trim and the
   frame moved one course from the crop's, so the floor went into the docs as "crop 0 plus one" without ever

@@ -146,13 +146,23 @@ public final class ArdaMap {
      * of x 0..242 by z 143..273 stopping on that water - and the ground beside it opens at local 3. (A first
      * reading put the floor at local 63; that was the busiest open course in the box, which is the upper
      * terraces and their water at 48 to 65, and the floor is the lowest open ground rather than the
-     * commonest.) The floor these constants draw is still the 554 by 512 footprint with its crown at 318 -
-     * 272 blocks from the corner each side
-     * against a 544-wide city, and 67 above the build's top - which is the owner's call after he walks the
-     * bare cut, not a fault: docs/next-up.md carries it.
+     * The floor these constants draw is still the 554 by 512 footprint, 272 blocks from the corner each side
+     * against a 544-wide city, with its crown at 318 - level now with the build's own top, since the floor is 142
+     * and the cut is 177 courses tall.
+     * <p>
+     * **The site is the owner's, chosen on 3 December 2026: 6453, 142, -3772.** It is the block the cut's low
+     * corner goes on, with the front lake's own centroid on the block he read as water at 6587, 158, -3544. The
+     * cut is 177 courses tall, so a floor at 142 puts its crown at 318 - the highest he allowed - and the lake at
+     * the front entrance at 144, fourteen under the drawn surface he stood on: the drawing reads 159 there, so the
+     * fall into the vale is a thing to see in a world rather than to settle before the look. The city then stands
+     * x 6453..6996 by z -3772..-3389, over drawn ground reading 152 to 254 (mean 185) - 9.05M blocks of it above
+     * 142, about 43 a column - with the ring thirty-two blocks out at 196 mean and 266 worst and a fifth of the
+     * footprint's 16-block samples wet. The drawn river crosses the front lake at 153 by the mouth, 159 at the
+     * lake's middle and 167 at its east tip, so it lies 9 to 23 courses over the lake the build carries: that is
+     * the join to judge, and none of it is dressed while {@link #PLANTED} is false.
      */
-    private static final int CITY_WEST = 5200;
-    private static final int CITY_NORTH = -3370;
+    private static final int CITY_WEST = 6453;
+    private static final int CITY_NORTH = -3772;
     private static final int VALLEY_X = CITY_WEST + 276;
     private static final int VALLEY_Z = CITY_NORTH + 256;
     private static final int VALLEY_HALF_X = 277;
@@ -172,7 +182,11 @@ public final class ArdaMap {
      * in still reads as it did.
      */
     private static final int PLANTED_CROWN = 318;
-    private static final int PLANTED_FLOOR = 74;
+    /**
+     * The floor moved from 74 to 142 with the site chosen on 3 December 2026. The cut is 177 courses tall, so 142
+     * is what puts its crown on 318 - the highest the owner allowed - and its front lake's surface on 144.
+     */
+    private static final int PLANTED_FLOOR = 142;
 
     /**
      * The valley's own heights, and how far they have been raised to fit the world they are in.

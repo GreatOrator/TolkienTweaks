@@ -66,10 +66,12 @@ public final class Pins extends SavedData {
      * underground keeps the y it was cut at.
      */
     private static final Map<String, BlockPos> SOURCE = new LinkedHashMap<>(Map.ofEntries(
-            // Rivendell has no pin while its site is re-scouted: the old one, 5200, 75, -3370, was the block the
-            // cut's low corner went on, and both it and the stone inside the city were removed on 24 November 2026.
-            // The new pin goes on the block the replaced cut's lowest band stands on, and the city occupies that y
-            // to y + 243. It is not in this table until the site is walked.
+            // Rivendell, sited by the owner on 3 December 2026: 6453, 142, -3772 is the block the new cut's low
+            // corner goes on, with the front lake's own centroid on the block he read as water at 6587, 158, -3544.
+            // A floor at 142 puts the 177-course cut's crown at 318, the highest he allowed, and the lake at the
+            // front entrance at 144 - fourteen under the drawn surface he stood on, which is the fall the look is
+            // for. The city stands x 6453..6996, z -3772..-3389.
+            Map.entry("rivendell", new BlockPos(6453, 142, -3772)),
             // The Shire's village, raised at the pond the owner marked on 26 November 2026: the cut is planted at its low
             // corner, 866, 70, -2917, and this is the same gate in the cut that -463, 44, -124 was in the village walked
             // in Progress Check 3 - the corner plus 237 east, 11 up and 388 south, which is the block the cut leaves
