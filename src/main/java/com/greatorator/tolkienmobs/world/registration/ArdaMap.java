@@ -136,10 +136,14 @@ public final class ArdaMap {
      * of its own at every face the build leaves open, and that strip is what read as a four-block wall at
      * the river's mouth and again at the spring. There is no apron of flat ground in front of the walls
      * for the join to be dressed across, because there is no join: the lowest band of the city is laid on
-     * the floor, and what the ground does outside the walls is the drape's to shape. The cut itself was
-     * cropped on 2 December 2026 to 440 across by 178 tall (383 pieces), so the floor these constants draw
-     * is now fifty-seven blocks wider than the city on each side and its crown stands sixty-seven over the
-     * build's own top - which is a decision waiting on a look, not a fault: docs/next-up.md carries it.
+     * the floor, and what the ground does outside the walls is the drape's to shape. The cut itself was re-cut on 2 December 2026 from the owner's own Amulet trim of the original world:
+     * 330 pieces, 544 across by 384 deep by 177 tall, taken at the four ammolite blocks he put on the
+     * build's bottom corners. Its corner is 5 blocks in from the 584-piece cut's on each x face, 5 above its
+     * base and 66 along z, so with the corner on the same pin the city stands 5 west, 66 north and 5 lower
+     * than these constants were measured for, and its own floor is at local 1. The floor these constants
+     * draw is still the 554 by 512 footprint with its crown at 318 - 272 blocks from the corner each side
+     * against a 544-wide city, and 67 above the build's top - which is the owner's call after he walks the
+     * bare cut, not a fault: docs/next-up.md carries it.
      */
     private static final int CITY_WEST = 5200;
     private static final int CITY_NORTH = -3370;
@@ -264,9 +268,13 @@ public final class ArdaMap {
     /**
      * The Bruinen: where the city's own water leaves the walls, the water it feeds, and the course between.
      * <p>
-     * The mouth is read off the build rather than guessed. Its 584 pieces carry 302,049 water blocks, and the
-     * water stands against the west wall over x 5200..5201, z -3072..-3063 with its surface at 82 - seven
-     * blocks above the valley's floor. The east wall's only water is an aqueduct at y 239, which is a spring
+     * The mouth is read off the build rather than guessed. Its 584 pieces carried 302,049 water blocks, and
+     * the water stood against the west wall over x 5200..5201, z -3072..-3063 with its surface at 82 - seven
+     * blocks above the valley's floor. The shipped cut is now 330 pieces carrying 263,668, re-cut from the
+     * owner's Amulet trim: its corner is 5 west and 66 north of that frame, and the same water reaches the
+     * new box's west face between local z 233 and 246 at local y 0 to 2, so a re-measured
+     * {@link #BRUINEN_OUTLET_Z} would read {@code CITY_NORTH + 240}, not {@code + 303}. Left as measured
+     * until the pin is decided. The east wall's only water is an aqueduct at y 239, which is a spring
      * inside the city, not an outflow. So the branch leaves west, falls the eight blocks to the vale, and runs
      * round the valley's south side to the drawn Bruinen: the nearest drawn water to the mouth is at 5054,
      * -3086, 147 blocks west, and the straight line to it runs through the city.

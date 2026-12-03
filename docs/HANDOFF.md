@@ -1585,3 +1585,29 @@ exactly. The original 584-piece cut is untouched at `run/rivendell_original/` (5
 same pin; and `ArdaMap`'s valley is still drawn to the old 554 by 512 footprint with its crown at 318, so the drawn
 valley is 57 blocks wider than the city each side and 67 blocks above its top. `docs/next-up.md` carries both, to be
 decided after the owner walks the cropped cut. **Not seen in a world:** the crop is arithmetic and files only.
+
+
+## 2 December 2026 (ninth) - the cut rebuilt from the owner's Amulet trim
+
+The crop above went wrong the first time it stood in a world - "wrong in a way I cannot accurately explain" - so the
+owner did the trim himself, in the tool the old-format world needed. He trimmed the original world in Amulet,
+converted it to 26.1.2, and put four ammolite blocks on the build's bottom corners: 560 and 1103 on x, -640 and
+-257 on z, y 17, with the build rising to y 193. That box is 544 by 384 across and 177 tall. `tools/ammolite_markers.py`
+found them (four block markers in the overworld; the twelve ammolite panes in `tolkienmobs:arda` are the old
+scout's), and `build/tmp/cut_rivendell_world.py` read the box straight out of `run/saves/Rivendell_Imladris` into
+pieces.
+
+**330 pieces, 544 by 384 by 177, four bands, 79.5 MB.** 54 of the 384 tiles are wholly air and are not written. The
+box carries 23,084,359 non-air blocks, 263,668 of them water, and 78 block entities - 33 chests, 26 beds, 9 hoppers,
+9 enchanting tables, a beacon - which ride along as each block's `nbt`, the way `cave.nbt` carries its chests; the
+old cut had none. The four ammolite markers are dropped, being the corners rather than the build. The 18 folk are
+moved into the new frame by (52, 1, -66) from the cropped cut's table and all 18 land inside the box.
+
+**Checked against the cached original.** The new cut is the same build at a window 5, 5, 66 into the 584-piece grid:
+99.997% of block-for-block cells are the same state, and the 1,224 that differ are leaves whose distance decayed
+when the world was loaded and grass that turned to dirt - not edits. **Verified:** every piece read back, every
+parts line agrees with its piece's NBT size, no cell covered twice, no non-air cell left uncarried, and the rebuilt
+grid's count equals the world box's exactly (23,084,359 both). **Geometry:** off the same pin the city stands 5
+blocks west, 5 lower and 66 north of where the 584-piece cut put it, and its own floor is at local 1. The previous
+crop is kept at `run/rivendell_cropped/` beside the original at `run/rivendell_original/`. **Not seen in a world:**
+files and arithmetic only; `/tmcity raw` in `Mod Test` is the way.

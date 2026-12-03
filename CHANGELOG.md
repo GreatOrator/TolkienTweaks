@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Rivendell cut is rebuilt from the owner's own Amulet trim: 330 pieces, 544 by 384 by 177.** The crop in
+  the entry below went wrong the first time it stood in a world - "wrong in a way I cannot accurately explain" - so
+  the owner went back to the original world, trimmed it in Amulet (it was an old-format world, which is what the
+  slicing could not deal with), converted it to 26.1.2 and put four ammolite blocks on the build's bottom corners:
+  x 560 and 1103, z -640 and -257, at y 17, with the build rising to y 193. `build/tmp/cut_rivendell_world.py`
+  reads exactly that box - 544 wide by 384 deep by 177 tall, four bands - out of `run/saves/Rivendell_Imladris` and
+  writes it as **330 pieces** (54 of the 384 tiles are wholly air and are not written) with `rivendell.parts`,
+  `rivendell.npcs` and the build's block entities. Against the cached 584-piece grid it is the same build at offset
+  5, 5, 66: **99.997% of block-for-block cells are the same state**, and the 1,224 that differ are leaves whose
+  distance decayed when the world was loaded and grass that turned to dirt, not edits. The four ammolite markers are
+  dropped - they are the corners, not the build. The box carries **78 block entities the old cut had none of** (33
+  chests, 26 beds, 9 hoppers, 9 enchanting tables, a beacon), and those ride along as each block's `nbt`, the way
+  `cave.nbt` carries its chests. It holds **23,084,359** non-air blocks (was 41,231,016 in 584 pieces, 27,051,834 in
+  the 383), 263,668 of them water, and 79.5 MB of templates (was 88 MB). **Verified:** every piece read back, every
+  `rivendell.parts` size agrees with its piece's own NBT size, no cell covered twice, no non-air cell left uncarried,
+  and the non-air count read back from the files equals the world box's own count exactly (23,084,359 both), state
+  for state. **Geometry:** off the same pin the city stands **5 blocks west, 5 lower and 66 north** of where the
+  584-piece cut put it, its own floor is at **local 1** rather than local 0, and the water outlet reaches the west
+  face between local z 233 and 246. The 18 folk are moved into the new frame by (52, 1, -66) from the cropped cut's
+  table and all 18 land inside the box; the corner markers were found with `tools/ammolite_markers.py` (four block
+  markers in the overworld; the twelve ammolite panes in `tolkienmobs:arda` are the old scout's). The previous crop is
+  kept at `run/rivendell_cropped/` (385 files, 88 MB, gitignored) and the 584-piece original stays at
+  `run/rivendell_original/`. **Checked:** `compileJava` exit 0, diff-check clean. **Not seen in a world:** the new cut
+  has not been raised or walked; `/tmcity raw` in `Mod Test` is the way.
+
 - **The shipped cut is cropped: 57 off each side, 6 off the bottom, 60 off the top.** The owner measured the trim
   himself off the raw build and gave three numbers: 57 blocks off the massif on either side, 6 off the whole bottom
   and 60 off the whole top. The cut is now **383 pieces, 440 wide by 512 deep by 178 tall - four bands** (it was

@@ -30,7 +30,7 @@ public class TolkienStructures {
     public static final ResourceKey<Structure> MAZE = key("maze");
     // Elladan's camp at Thorenhad: the first build pinned to a scouted block rather than scattered by a spread.
     public static final ResourceKey<Structure> THORENHAD_CAMP = key("thorenhad_camp");
-    // Rivendell: 383 pieces at the offsets the cut took them at, generating from the jar on one pinned anchor.
+    // Rivendell: 330 pieces at the offsets the cut took them at, generating from the jar on one pinned anchor.
     public static final ResourceKey<Structure> RIVENDELL = key("rivendell");
 
     public static final ResourceKey<Structure> BARROW = key("ttmbarrow");

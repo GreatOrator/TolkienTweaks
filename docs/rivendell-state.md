@@ -1,10 +1,11 @@
-> **2 December 2026: the shipped cut was cropped after this was written.** The cut under
-> `data/tolkienmobs/structure/rivendell` is now 383 pieces, 440 wide by 512 deep by 178 tall (57 off each side, 6
-> off the bottom, 60 off the top), and the original 584-piece cut is kept at `run/rivendell_original/` (gitignored).
-> Every figure below describes the city that stands in the save, planted from the 584-piece cut: 554 by 512, bands
-> from y 75 to a crown of 318. The cropped cut has not been raised in a world yet, and the two geometry questions it
-> opens - the build's floor sitting at local 0, and `ArdaMap`'s valley still drawn to the old footprint - are
-> carried in `docs/next-up.md`.
+> **2 December 2026 (later): the shipped cut is rebuilt from the owner's own Amulet trim.** It is now 330 pieces,
+> 544 wide by 384 deep by 177 tall, cut from the four ammolite blocks he put on the build's bottom corners of a
+> converted 26.1.2 copy of the original world (`run/saves/Rivendell_Imladris`, x 560..1103, z -640..-257, y 17..193).
+> The previous crop is at `run/rivendell_cropped/` (gitignored) and the 584-piece original at
+> `run/rivendell_original/`. Every figure below describes the city as planted from the 584-piece cut: 554 by 512,
+> bands from y 75 to a crown of 318. The new cut has not been raised in a world yet. Off the same pin it stands 5
+> blocks west, 5 lower and 66 north of that old arrangement, its own floor is at local 1, and its water outlet reaches
+> the west face at local z 233..246; `docs/next-up.md` carries these as things to decide after a walk.
 
 # Rivendell - the build, the mountain and the water
 

@@ -56,7 +56,7 @@ import org.slf4j.Logger;
 /**
  * The hand for standing the city up while it is still being cut.
  * <p>
- * The city ships with the mod: three hundred and eighty-three templates, eighty-eight megabytes of them, under
+ * The city ships with the mod: three hundred and thirty templates, eighty megabytes of them, under
  * {@code data/tolkienmobs/structure/rivendell} in the jar, beside the two tables that say where each piece stands.
  * A world therefore gets the city with nothing beside it. The folder the cut is worked out in - {@code
  * run/rivendell_art}, beside the game directory - is still read, but only for a file the jar does not carry: a re-cut

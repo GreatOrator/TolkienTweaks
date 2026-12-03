@@ -6,26 +6,23 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
-**The cut is cropped and waiting to be looked at in `Mod Test`.** `/tmcity raw` now stands 383 pieces, 440 wide by
-512 deep by 178 tall in four bands, with the massif trimmed 57 a side and 6 and 60 off the bottom and top. The
-numbers are in the CHANGELOG entry; what is owed is the look - run it, walk it, and say what else comes off. Two
-consequences are known and deliberately not acted on yet. **First, the city stands six blocks lower off the same
-pin**, because the six courses that came off the bottom were the cut's own ground and the build's floor is now local
-0 instead of local 6: the pin is still the cut's low corner, so nothing needs moving, but the floor's world height
-changes by six. **Second, the Arda valley is now wider than its city**: `ArdaMap`'s floor is still the old 554 by
-512 footprint (`VALLEY_HALF_X` 277, `VALLEY_HALF_Z` 256) and its crown is still 318, so the drawn valley leaves a
-57-block ledge on each side and its walls stand 67 blocks above the trimmed build's top. Whether the valley should
-be narrowed to the new footprint, dropped with it, or left as the space the city used to fill is the owner's call
-once he has walked the bare cut. `PLANTED_CROWN` 318 and `PLANTED_FLOOR` 74 are the two constants that decide it.
-**Not seen in a world:** the crop is verified arithmetically and the raw build has not been raised yet.
-
-**Rivendell, bare, in `Mod Test`.** `/tmcity raw` stands the cut with nothing around it: the corner goes under your
-feet on the ground the world already has, all 584 pieces go down band by band, and nothing else is written - no
-dressing, no shoulder, no underpinning, no marker, no folk - so the build can be read as a build. It is 554 by 512
-across and 244 tall (six 48-high bands), which in the flat world is a city standing on the grass with the rock it was
-cut out of still around it. **What is owed: the look** - stand where the low corner should be, run it, then walk it
-and say what can come off; running it again six hundred blocks away holds a second copy beside the first, which is
-how a trim is judged. `/tmcity status` and `/tmcity goto` will not see it, by design.
+**The cut is rebuilt from the owner's own Amulet trim and waiting to be looked at.** The first crop went wrong when
+it stood in a world, so the owner went back to the original world - old format, so the slicing could not deal with
+it - trimmed it in Amulet, converted it to 26.1.2 and put four ammolite blocks on the build's bottom corners: x 560
+and 1103, z -640 and -257, at y 17, the build rising to y 193. The shipped cut is now **330 pieces, 544 wide by 384
+deep by 177 tall, four bands**, cut from exactly that box by `build/tmp/cut_rivendell_world.py`; the four markers
+are dropped and the box carries 78 block entities the old cut had none of. **What is owed: the look** - `/tmcity
+raw` in `Mod Test` plants the corner under your feet and lays it with nothing around it, and running it again six
+hundred blocks away holds a second copy beside the first. Four numbers are known and deliberately not acted on.
+**First,** off the same pin the city now stands 5 blocks west, 5 lower and 66 north of where the 584-piece cut put
+it, and its own floor is at local 1 rather than local 0, so the pin's height and the valley's centre both want
+re-reading once the cut is walked. **Second,** `ArdaMap`'s valley is still drawn to the old 554 by 512 footprint
+(`VALLEY_HALF_X` 277, `VALLEY_HALF_Z` 256) with `PLANTED_CROWN` 318 and `PLANTED_FLOOR` 74, which leaves 272 blocks
+of floor each side of a 544-wide city and 67 of rock over its top. **Third,** the build's water outlet now reaches
+the west face between local z 233 and 246 at local y 0 to 2, so `BRUINEN_OUTLET_Z` (`CITY_NORTH + 303`) is about 63
+blocks south of it. **Fourth,** the previous crop is kept at `run/rivendell_cropped/` and the 584-piece original at
+`run/rivendell_original/`, both gitignored, so either can be restored with a copy. **Not seen in a world:** the new
+cut is verified arithmetically and has not been raised.
 
 **A camp's clear is a dome over the camp, not a shaft to the sky.** The inside cut used to take every column of a
 camp's footprint down from its crown to the build's floor, so a tent pitched in a wood stood in a hole cut through
