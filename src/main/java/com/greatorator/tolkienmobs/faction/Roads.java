@@ -177,11 +177,10 @@ public final class Roads {
             /* Last Bridge -> Rivendell*/
             new Named("tolkienmobs:roads/planned_5035_-2829_6205_-3407", Kind.WILD, false, at(5035, -2829),
                     at(6205, -3407), null, false),
-            // The leg exists to cross the ford at 6,260, -3,407, so it is planned as the line between its ends rather
-            // than searched: a searched line crosses a channel wherever the country and the toll make it cheapest,
-            // and what it meets is read where it meets it - which is not where the ford is.
             new Named("tolkienmobs:roads/planned_6205_-3407_6290_-3407", Kind.WILD, false, at(6205, -3407),
-                    at(6290, -3407), null, true)
+                    at(6290, -3407), null, true),
+            new Named("tolkienmobs:roads/planned_6290_-3407_6586_-3465", Kind.WILD, false, at(6290, -3407),
+                    at(6586, -3465), null, false)
             );
     /**
      * Every road the world knows about, which is nothing until one is named.
