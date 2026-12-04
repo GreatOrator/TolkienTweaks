@@ -184,7 +184,7 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_6290_-3407_6586_-3465", Kind.WILD, false, at(6290, -3407),
                     at(6586, -3465), null, false),
 
-            /* Last Bridge -> Rivendell*/
+            /* Ford of Bruinin -> Rivendell*/
             new Named("tolkienmobs:roads/planned_6514_-3723_6552_-3838", Kind.WILD, false, at(6514, -3723),
                     at(6552, -3838), null, false)
             );
