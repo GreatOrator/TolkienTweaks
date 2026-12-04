@@ -95,6 +95,19 @@ public final class Ford {
             new Site("ford_6260_-3407", 6260, -3407, Direction.Axis.X, WIDTH, DEPTH));
 
     /**
+     * The crossings that may not be raised until the build at the end of their road is whole.
+     * <p>
+     * A ford is raised at a world's first start, and that is right for a crossing whose road is already there or is
+     * the country's own business. The Bruinen crossing at 6,260, -3,407 is not: its road is the one out of Rivendell's
+     * vale, which is planned only once the city is finished, and a shoal raised in the river first is a raised bed with
+     * nothing leading to it and a walk a player can wade before the city it serves exists. So it waits for
+     * {@link CityCommands#complete}, and is raised by the band hand at the moment the last band closes, or at the next
+     * start of a world that is already whole. A hand's own {@code /tmford raise} still lays it whenever it is typed:
+     * the set is about what a world is owed unbidden.
+     */
+    private static final Set<String> AFTER_THE_CITY = Set.of("ford_6260_-3407");
+
+    /**
      * How far along a crossing a column may stand and still be that ford's: past either bank of any channel.
      */
     private static final int CROSSING_REACH = 64;
@@ -188,16 +201,51 @@ public final class Ford {
         if (level == null) return;
         Set<String> already = raised(level);
         Set<String> owed = new HashSet<>(already);
+        boolean whole = CityCommands.complete(level);
         for (Site site : SITES) {
             if (already.contains(site.name())) continue;
-            Done done = bar(level, site);
-            if (done == null) {
-                LOGGER.info("Ford {}: no water at {}, {}, so nothing was raised", site.name(), site.x(), site.z());
+            if (AFTER_THE_CITY.contains(site.name()) && !whole) {
+                LOGGER.info("Ford {}: the city its road leads to is not whole, so the river is left as it is",
+                        site.name());
                 continue;
             }
-            LOGGER.info("Ford {}: {} blocks over {} columns, crossing {} of water on {}", site.name(), done.blocks(),
-                    done.columns(), done.span(), site.along().getName());
-            owed.add(site.name());
+            raise(level, site, owed);
+        }
+        if (!owed.equals(already)) remember(level, owed);
+    }
+
+    /**
+     * Raises one written crossing and writes it into the set this world has been given.
+     *
+     * @return false when there is no water at the crossing's middle column, so nothing was laid
+     */
+    private static boolean raise(ServerLevel level, Site site, Set<String> owed) {
+        Done done = bar(level, site);
+        if (done == null) {
+            LOGGER.info("Ford {}: no water at {}, {}, so nothing was raised", site.name(), site.x(), site.z());
+            return false;
+        }
+        LOGGER.info("Ford {}: {} blocks over {} columns, crossing {} of water on {}", site.name(), done.blocks(),
+                done.columns(), done.span(), site.along().getName());
+        owed.add(site.name());
+        return true;
+    }
+
+    /**
+     * Raises the crossings that were waiting for the city at the end of their road, once that city is whole.
+     * <p>
+     * The start already answers a world whose city stands; this is for the session that finishes it, where the last
+     * band closing is the one moment the answer changes. The band hand calls it there, and it is cheap and harmless
+     * when called again or in a world that has been given the crossing: the list in {@value #MARKER} is the record of
+     * what a world holds, and a crossing written there is never raised twice.
+     */
+    public static void raiseDeferred(ServerLevel level) {
+        Set<String> already = raised(level);
+        if (!CityCommands.complete(level)) return;
+        Set<String> owed = new HashSet<>(already);
+        for (Site site : SITES) {
+            if (!AFTER_THE_CITY.contains(site.name()) || already.contains(site.name())) continue;
+            raise(level, site, owed);
         }
         if (!owed.equals(already)) remember(level, owed);
     }

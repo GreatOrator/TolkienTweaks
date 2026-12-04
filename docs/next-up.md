@@ -6,6 +6,14 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The Bruinen crossing waits for the city.** `ford_6260_-3407` is in `Ford.AFTER_THE_CITY`, so a world's first start
+leaves that river alone until `CityCommands.complete` is true for the valley's cut - the shoal is the road out of the
+vale come down to water, and that road is planned only once the city is whole, so a ford raised first was a raised bed
+with nothing leading to it. The band hand raises it the moment the last band closes, so the session that finishes the
+city gets the ford without a restart; a world already whole at start raises it at start, and `/tmford raise
+ford_6260_-3407` still lays it by hand. The other written ford, the one south of Hobbiton, is untouched and raises at
+the first start as before. **Not seen in a world.**
+
 **The builds' walked coordinates are in the tables, and one town is held back.** The owner's list of 4 December 2026 -
 seven towns with jumps, six milestones, and Weathertop - is recorded where each is read: the jumps in `Marks.VISITED`
 (which outranks a pin for `/tmtp` and never moves a build), the milestones under `<place>.stone` pins with a

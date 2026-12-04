@@ -2080,3 +2080,25 @@ at the mark rather than the pin, so the banner is centred on the block he walked
 
 **Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0, `git diff --check` clean,
 no lone LF. **Not seen in a world.**
+
+### The Bruinen ford waits for the city - 4 December 2026
+
+The owner's ask, once he had the list in: the crossing west of the vale (`ford_6260_-3407`, the one photographed on
+3 December) should only spawn once Rivendell is fully raised.
+
+It was raised with the other ford at every world's first start, and that is the wrong order for this one: its road is
+the leg out of the vale, which `Dressing` plans only after the city is whole, so the shoal stood in the river before
+anything led to it - a raised bed a player could wade to with no road to arrive by.
+
+**What is in place.** `Ford.AFTER_THE_CITY` holds the name. `onServerStarted` skips a crossing in that set while
+`CityCommands.complete(level)` is false, and says so once in the log; the raise itself moved into `Ford.raise(level,
+site, owed)` so both hands share it. `CityCommands` calls `Ford.raiseDeferred(level)` where it logs "the whole city is
+down", which is the one moment the answer changes - so a session that finishes the city gets the ford with no
+restart - and a world that is already whole when it starts still raises it at start. `/tmford raise` is untouched: a
+hand's ask is a hand's ask.
+
+**What did not change:** `Ford.written`/`Ford.water` still answer the crossing, so a road planned over it wades the
+ford rather than bridging it - the 3 December decision. Only the shoal waits.
+
+**Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF. **Not seen in a world:** no band pass was
+run and no start; the ordering is read from the code, not watched.

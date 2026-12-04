@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Bruinen ford waits for Rivendell.** `ford_6260_-3407` is in `Ford.AFTER_THE_CITY` now, so a world's first
+  start leaves the river as it is until `CityCommands.complete` answers true for the valley's cut: the crossing is
+  the road out of the vale come down to water, and the road is planned only once the city is whole, so a shoal laid
+  early was a raised bed with nothing leading to it. The band hand raises it the moment the last band closes
+  (`Ford.raiseDeferred`), a world already whole at start still raises it at start, and `/tmford raise ford_6260_-3407`
+  still lays it by hand at any time - the set is what a world is owed unbidden. **Not seen in a world:** no band pass
+  and no start were run; the compile is the whole of the check.
+
 - **Michel Delving is a town at last, on the blocks the owner walked for it.** Its first line in the 4 December list
   was Bree's block to the digit, so it was held back rather than written; the corrected walk puts its jump at 143, 100,
   -2746 and its milestone at -34, 104, -2746, and the four things a town needs are all in place: `Marks.VISITED` holds

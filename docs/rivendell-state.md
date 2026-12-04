@@ -1,3 +1,10 @@
+> **4 December 2026: the Bruinen crossing waits for the city.** `ford_6260_-3407` is in `Ford.AFTER_THE_CITY`
+> now: a world's first start leaves the river alone until `CityCommands.complete` is true for the cut, and the band
+> hand raises the shoal at the moment the last band closes (`Ford.raiseDeferred`), so the crossing exists only once
+> the road out of the vale exists. A world already whole at start raises it at start; `/tmford raise` still lays it by
+> hand. `Ford.written`/`Ford.water` are unchanged, so a road planned over the crossing still wades it rather than
+> bridging it. Not seen in a world.
+
 > **4 December 2026: the city's milestone is back, on the block the owner walked.** `Sites.STANDING` was empty while
 > the site was re-scouted; it carries `rivendell.stone` at 6,881, 212, -3,512 now, and `Marks.VISITED` carries the jump
 > at 6,591, 198, -3,465 - inside the city, where the mask's shelf (6,570, 146, -3,497) was never walked. The stone is
