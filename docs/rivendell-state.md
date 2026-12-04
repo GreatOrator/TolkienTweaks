@@ -1,3 +1,11 @@
+> **4 December 2026: no face along the valley's middle.** `ArdaMap.giveWay` used to drop a whole walk direction
+> when one of its samples stood east of the floor's middle (x 6859), and that half-plane stood as a 130-block wall at
+> x 6863 - the one photographed from 6,795 / -3,869 - with the drawn Bruinen buried under a flat 318 crown east of it.
+> The guard is gone: both rivers open the massif, and the bank climbs away from the water on `mouthRise`'s 320-block
+> curve. In the drawing the steps of sixty blocks or more over x 6,600..7,100 by z -4,000..-3,700 went 271 to 27, the
+> rest being the floor's edge under the build's own walls. Chunks already generated keep the wall; only new ground
+> reads differently.
+
 > **4 December 2026: the Ford of Bruinin -> Rivendell road waits for the city.** The section labelled so
 > (`tolkienmobs:roads/planned_6514_-3723_6552_-3838`) is in `Roads.BUILDS` under `rivendell` now, so `Roads.waits`
 > holds it while `CityCommands.complete` is false and `RoadCorridor` begins it from its own ground the second the last

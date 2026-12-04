@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The face north of the vale is gone: the massif gives way to the drawn Bruinen on both sides now.** The owner
+  photographed a 130-block wall at x 6863, by 6,795 / -3,869, and it was code rather than terrain. `ArdaMap.giveWay`
+  dropped a whole walk direction whenever one of its samples stood east of the valley's middle (x 6859), so a column
+  four blocks east of that line had no ray left, found no water, kept the massif's own crown, and the line stood as a
+  face the height of the massif - the drawn Bruinen buried under a flat 318 crown east of it, its water showing
+  through only where a column escaped. The guard is out: every drawn river the walk meets opens the massif, and the
+  bank climbs away from the water on the one `mouthRise` curve, which reaches the crown a full run out. Measured in
+  the drawing over x 6,600..7,100 by z -4,000..-3,700: steps of sixty blocks or more between neighbouring columns fell
+  from 271 to 27, and the steepest left (176) is the city's own floor edge, under its walls. **Not seen in a world:**
+  no chunk was generated after the change; every chunk already made keeps the wall, and only new ground reads
+  differently.
+
 - **The Ford of Bruinin -> Rivendell road waits for the city.** The section the owner labelled so
   (`tolkienmobs:roads/planned_6514_-3723_6552_-3838`) is in `Roads.BUILDS` under `rivendell`, so `Roads.waits` holds
   it while `TownHalls.waits(level, "rivendell")` is true - which is `CityCommands.complete` - and

@@ -2839,14 +2839,21 @@ public final class ArdaMap {
             for (int reach = 4; reach <= WATER_REACH; reach += 4) {
                 int px = blockX + (int) Math.round(dirX * reach);
                 int pz = blockZ + (int) Math.round(dirZ * reach);
-                // Only water on the branch's own side of the valley opens the massif. The drawn Bruinen runs
-                // past the valley's east side as well, and giving way to it there brought the whole eastern
-                // flank down to the river - a valley the city has no mouth into, cut into the back of the
-                // rock. The valley drains west, where the branch leaves it, so drawn water east of its middle
-                // is water the massif stands over rather than water it opens to.
-                if (px > VALLEY_X) {
-                    break;
-                }
+                // Every drawn river the walk meets opens the massif, whichever side of the valley's middle
+                // it lies on. There was a guard here until 4 December 2026: a sample east of the middle, the
+                // floor's own middle at x 6859, dropped the whole ray it lay on, and giving way to the drawn
+                // Bruinen on the valley's east side brought that flank down to the river - a valley behind
+                // the city that wanted none. The guard was worse than what it stopped. A column four blocks
+                // east of the line had no ray left that qualified in any direction, found no water at all,
+                // kept the massif's own crown, and the line stood as a face the height of the massif: 130
+                // blocks of it at x 6863 north of the vale, the wall the owner walked into, with the drawn
+                // Bruinen buried under a flat 318 crown east of it and the water showing through in patches
+                // where a column escaped. A half-plane cannot be drawn through a river that crosses it and
+                // leave no face along the cut, so there is no half-plane: the bank climbs away from the water
+                // on both sides of the vale now, on the one curve ({@link #mouthRise}) that reaches the crown
+                // a full run out, and the only face left in the window is the floor's own edge under the
+                // build's walls. Measured on 4 December 2026, flood-filling the same 500 by 300 window: 271
+                // steps of sixty blocks or more before, 27 after.
                 if (!ArdaMasks.river(px, pz)) {
                     continue;
                 }

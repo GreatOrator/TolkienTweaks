@@ -2081,6 +2081,44 @@ at the mark rather than the pin, so the banner is centred on the block he walked
 **Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0, `git diff --check` clean,
 no lone LF. **Not seen in a world.**
 
+### The wall north of the vale - 4 December 2026
+
+The owner walked into a 130-block face at 6,795 / 213 / -3,869, east of him at x 6863, and asked what made it and
+whether it could be fixed. Two pictures: the face itself with `6863 214 -3861` on the debug screen, and the same wall
+seen from the floor of the canyon, `tolkienmobs:hithaeglir` round about.
+
+**What the world has.** `tools/world_height.py` against `run/saves/Rivendell Generation` (`tolkienmobs:arda`), on the
+line z -3,870: top block `snow_block` at 167..174 from x 6,700 to 6,856, then `stone` at 306..315 from x 6,860 east.
+`WorldScan slice` at y 214 puts the face between 6,862 and 6,863 and shows it running the whole length of the
+window. Not a chunk seam (it is not on a 16-block boundary) and not old ground beside new: the drawing answers the
+same step, 176..190 west of 6,863 and 296..298 east, with a 14-block step at 6,860 just in front of it.
+
+**Why it is there.** `ArdaMap.giveWay` walks eight directions out from a column to find drawn water, and it carried a
+guard: a sample east of the valley's floor middle (`VALLEY_X`, x 6859) abandoned the whole direction (`break`). The
+guard's reason was real and is in the old comment - giving way to the drawn Bruinen on the valley's east side brought
+that flank down to the river. But a half-plane through a river that crosses it is a face: at x 6863 only the due-west
+ray survives (its 4-block sample lands on 6859), and at 6864 no ray survives at all, so those columns find no water,
+get no carve, and keep the massif's crown. That is the 106-to-130-block step, exactly where the guard's arithmetic
+puts it, and it is why the drawn Bruinen east of it lies under a flat 318 crown with the water showing through only
+in the patches where a column still found a ray.
+
+**Two experiments, measured.** Dropping the ray instead of the sample (`continue`) is not enough: over
+x 6,600..7,100 by z -4,000..-3,700 the steps of sixty blocks or more fall from 271 to 224 and the worst merely moves
+east to about x 6,928, where the eight-ray walk stops finding the western water inside `WATER_REACH` - the same face,
+relocated. Removing the guard is the one that works: 271 to 27, the steepest remaining 176 blocks at x 7,100, z
+-3,740, which is the city's own floor edge under the build's wall (as is the 46 at z -3,352 and the 33 at x 7,128).
+The drawn river now runs open through the massif on the east side too, with the bank climbing away from it on
+`mouthRise`'s 320-block curve.
+
+**What changed.** `ArdaMap.giveWay` has no half-plane any more. The comment in its place says what the guard did,
+what it cost, and what was measured, so the next hand does not re-add it.
+
+**Checked:** `compileJava` exit 0; the drawing probed before and after over the same window, and the wide window
+6,000..7,700 by -4,600..-2,900 (12-block step) probed after - 114 steps of sixty or more, all at the floor's edges
+but for a handful of 60-to-78s at the massif's east skirt, x 7,140..7,200. City floor inside the footprint still 142
+at every sampled column. **Not seen in a world:** no chunk has been generated since; the wall stands until new
+ground is made, and the change cannot reach a chunk that already exists.
+
 ### The Ford of Bruinin -> Rivendell road waits for the city - 4 December 2026
 
 The owner's ask: the road section he has labelled `Ford of Bruinin -> Rivendell` should only spawn once Rivendell is
