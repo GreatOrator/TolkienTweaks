@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The staging plaza is sited at 6513, -3712, the block the owner marked.** It was held on 3 December while the road
+  and the camps out of Rivendell to Glóin's camp were re-surveyed against the new city, and it comes back on the corner
+  he walked: 74 west and 24 north of the planted cut's corner at 6587, -3736, in the vale west of the city, where the
+  drawing reads 157 on the middle column and 156 round it. Nothing of the shape changed - `RADIUS` 13 so the disc is
+  twenty-seven across, the four-block rim eased back into the country, the hash floor earthier in the middle - only
+  `PLACED` and the centre, so the disc is cut, surfaced and cleared where the Company gathers again. **The rim's own
+  note was the old site's and is re-read:** the ground here is 156 either side of the middle and climbs east toward
+  the cut, 158 by seventeen blocks out and 162 by twenty-three, so the ease runs the clearing up into that rise rather
+  than into the wooded bank the last corner had. **What is still open is the line, not the disc:** the road and the
+  camps out to Glóin's camp at 8229, 180, -3654 and the goblin cave with them were surveyed against the old city.
+  **Not seen in a world:** compiled and probed only - the height and the surface are generation passes, so a chunk
+  made before this keeps its own ground and takes only the clearing on load, and the disc has to be made in a new chunk
+  (or a new world) to be looked at. `Plaza.PLACED` is the one switch; `CENTRE_X`/`CENTRE_Z` the survey.
+
 - **A road crosses a written ford by wading it now: two crossings, not two bridges.** The owner added the leg that
   comes down to the new ford - 6,205 to 6,290 on -3,407 - and it was planned as a span: the leg was cut at the water
   and the standard bridge stood over a shoal that already crosses the river. A ford is the river's bed raised, and a

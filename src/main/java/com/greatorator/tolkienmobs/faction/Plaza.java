@@ -14,11 +14,12 @@ import java.util.function.IntBinaryOperator;
  * <p>
  * It is drawn the way a generated road is drawn - a pure function of the column, answered while the ground is made -
  * and not laid by a command, so it stands in every world that raises this ground and nothing has to be built twice.
- * There is one of these, and it is a place rather than a catalogue: the numbers below are 6504, -3775 - the old
- * site's 5117, -3409 carried onto the new corner, 83 west and 39 north of it - and the thirteen blocks around it.
- * **It is drawn at nothing until it has been sited again** ({@link #PLACED}): the road and the plaza from Rivendell to
- * Glóin's camp are being re-surveyed together, and the camps and the goblin cave on that line with them, so where the
- * Company gathers is the owner's to walk rather than a corner carried over from the old valley.
+ * There is one of these, and it is a place rather than a catalogue: the numbers below are 6513, -3712 - the block the
+ * owner stood on in the vale west of the city on 4 December 2026, 74 west and 24 north of the planted cut's corner at
+ * 6587, -3736 - and the thirteen blocks around it.
+ * **The centre is a survey rather than a constant** ({@link #PLACED}): the disc was held from 3 December while the road
+ * and the camps out of Rivendell to Glóin's camp were re-surveyed against the new city, and it came back on the 4th on
+ * the block he marked, where the drawing reads 157 on the middle column and 156 round it.
  * <p>
  * The shape is a clearing rather than a built plaza. Inside the radius the columns take one height - the drawn ground
  * under the middle of the disc - so the ground is level across the whole of it, and over the last four blocks of the
@@ -34,17 +35,16 @@ public final class Plaza {
     /**
      * Whether the disc is drawn at all.
      * <p>
-     * Off from 3 December 2026. The ground round the city is planted and the disc came with it, but the road and the
-     * plaza out of Rivendell to Glóin's camp want re-doing as one survey, and the camps and the goblin cave on that
-     * line with them - so where the Company gathers is a decision to walk, not a number to carry. With it off the
-     * disc answers no height, surfaces nothing and clears nothing; the shape below is kept and comes back with the
-     * block he marks.
+     * Off from 3 December 2026 and on again from the 4th. The ground round the city is planted and the disc came with
+     * it, but the road and the plaza out of Rivendell to Glóin's camp wanted re-doing as one survey, and the camps and
+     * the goblin cave on that line with them - so where the Company gathers was a decision to walk. He has walked it:
+     * the switch is on and the centre is the block he marked.
      */
-    private static final boolean PLACED = false;
+    private static final boolean PLACED = true;
 
-    /** The block the scout marked: the middle of the disc, on the vale's floor north of the road's last pin. */
-    private static final int CENTRE_X = 6504;
-    private static final int CENTRE_Z = -3775;
+    /** The block he marked on 4 December 2026: the middle of the disc, on the vale's ground west of the city. */
+    private static final int CENTRE_X = 6513;
+    private static final int CENTRE_Z = -3712;
 
     /** How far the level ground reaches, in blocks: thirteen, so the disc is twenty-seven across. */
     private static final int RADIUS = 13;
@@ -52,9 +52,10 @@ public final class Plaza {
     /**
      * How many blocks of the rim the country's own ground is eased back in over.
      * <p>
-     * Four, because the ground around the disc is not all one height: the vale's floor is flat but the wooded bank to
-     * the east rises six or seven blocks within the radius. Cut square, that bank would be a cliff standing in the
-     * clearing's edge; eased, it is the clearing running up into the trees.
+     * Four, because the ground around the disc is not all one height: the middle of the vale here reads 157 on its own
+     * column over 156 either side, the north is 155 on four columns, and the ground climbs east toward the cut - 158
+     * by seventeen blocks out, 162 by twenty-three, past the radius. Cut square, the disc's edge would be a step in
+     * that rise; eased, it is the clearing running up into the trees.
      */
     private static final int RIM = 4;
 

@@ -1999,3 +1999,30 @@ planned once - so it wants `/tmroad forget` and a re-plan to walk the ford. Chan
 `faction/Roads.java`, `faction/RoadPlan.java`, `faction/RoadCommands.java`,
 `tools/sampleprobe/com/greatorator/tolkienmobs/faction/RoadProbe.java`, `tools/sampleprobe.gradle`, `CHANGELOG.md`,
 `docs/next-up.md`, `docs/arda-roads.md`, `docs/rivendell-state.md`, this file.
+
+## 4 December 2026 - the staging plaza is sited at 6513, -3712
+
+**What was asked.** The owner marked the middle of the plaza in the vale west of the city and sent the coordinate with
+the block he stood on: 6513, 156, -3712, crosshair on the dirt under his feet.
+
+**What the drawing says** (`ardaSample -PprobeArgs="box 6498 -3712 6528 -3712 1"`, and the same line down z): 157 on
+the column he stood on and 156 on every column either side out past the disc's rim, `IMLADRIS` and dry; north to
+-3,700 four columns read 155; east it climbs toward the cut - 158 at 6,530, 162 at 6,536, seventeen and twenty-three
+blocks out, past `RADIUS` 13.
+
+**What went in.** `Plaza.PLACED` true and `CENTRE_X`/`CENTRE_Z` 6513/-3712, with the class note and the rim's note
+re-read from the probe. The shape is the signed-off one and is not retuned site by site: `RADIUS` 13 (twenty-seven
+across), `RIM` 4, `INNER` 6, the hash floor. **Where it stands:** 74 west and 24 north of the planted cut's corner at
+6587, -3736, so the disc is in the vale outside the west face rather than inside the walls.
+
+**When it comes up.** `heightAt` and `surface` are read while the ground is made, and `clear` on chunk load, so a
+chunk made after this build carries the disc's floor and its surface and every chunk takes the wood off the disc's
+footprint as it loads. A chunk already generated keeps the ground it was made with.
+
+**Not seen in a world:** the height, the surface and the rim are the drawing and the arithmetic. The photograph he
+sent is the ground the disc is cut on, not the disc. **One course to expect:** his world reads 156 on the block he
+stood on where the drawing reads 157 on that column, so a disc cut in a fresh chunk stands one above the ground the
+photograph shows - the rim's ease carries it back down over four blocks rather than stepping.
+
+**Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0, and the two transects
+above. Changed: `faction/Plaza.java`, `CHANGELOG.md`, `docs/next-up.md`, `docs/rivendell-state.md`, this file.

@@ -53,12 +53,14 @@ the ground there was the vale's own rock; the country inside the wandering ridge
 drawing's, so the border is the crest. A survey walking in from the Trollshaws stops there rather than at the wall.
 **Worth a look in a world:** the ring's grass and its spawning are the vale's; nothing was generated to check it.
 
-**The staging plaza is off, and the whole Rivendell-to-Glóin line wants re-surveying.** `Plaza.PLACED` is false:
-the planted ground no longer cuts the disc, surfaces it or clears it, so nothing of the staging ground is drawn until
-he has found where it belongs. **What that line is:** the road and plaza out of Rivendell to Glóin's camp at 8229,
-180, -3654, and the builds along it - the camps and the goblin cave - which all sit against the old city's ground and
-the old route. He is walking the new one himself. **When the plaza comes back** it is one switch and a centre
-(`Plaza.PLACED`, `CENTRE_X`/`CENTRE_Z`); the disc not being drawn is not a plan, it is a hold.
+**The staging plaza is sited: 6513, -3712, and the disc is drawn there again.** `Plaza.PLACED` is true with the
+centre he marked on 4 December 2026 - the column he stood on in the vale west of the city, 74 west and 24 north of the
+planted cut's corner at 6587, -3736, where the drawing reads 157 on the middle column and 156 round it. `RADIUS` 13,
+the four-block rim and the hash floor are the signed-off shape and did not change, so the staging ground is what it
+was, moved onto the corner he walked. It is a generation pass: a chunk made before this keeps its own ground and takes
+only the clearing on load. **Still open on that line:** the road and the camps out of Rivendell to Glóin's camp at
+8229, 180, -3654 - the camps and the goblin cave sit against the old city's ground and the old route, and he is
+walking the new one.
 
 **Rivendell is planted for good, and the ground round it is the decision now.** `ArdaMap.PLANTED` is true at
 6587, 142, -3736 (floor 142, crown 318, footprint 544 by 384) and the old site's branch, dale and shoulder box are

@@ -1,3 +1,12 @@
+> **4 December 2026: the staging plaza is sited at 6513, -3712.** The block he marked in the vale west of the city -
+> 157 on the column, 156 on every column round it - is `Plaza`'s centre and `PLACED` is true again, so the planted
+> ground cuts the disc, surfaces it and clears its wood where the Company gathers. `RADIUS` 13, `RIM` 4 and the hash
+> floor are the signed-off shape and did not change. **Where it stands:** 74 west and 24 north of the planted cut's
+> corner at 6587, -3736, outside the west face rather than inside the walls. **What the probe adds:** the ground climbs
+> east toward the cut - 158 at 6,530 and 162 at 6,536, seventeen and twenty-three blocks out - so the rim eases into
+> that rise; north, four columns at 6,513 read 155. **Not seen in a world:** the height and the surface are generation
+> passes, so a chunk made before this keeps its own ground and takes only the clearing on load.
+
 > **3 December 2026: the drawn river west of the vale has a written crossing.** Four photographs of its two banks -
 > 6,244 and 6,276 on z -3,407, water at 145 over a bed of 134 to 141 - are `ford_6260_-3407` in `Ford.SITES` now: a
 > walk east and west over thirty-one columns of water, raised by the next start of a world that does not hold the
