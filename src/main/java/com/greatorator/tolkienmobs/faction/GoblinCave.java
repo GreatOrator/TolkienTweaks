@@ -53,9 +53,9 @@ import java.util.Set;
  * <p>
  * A cave is the one ground in the campaign that is not a template, so it is not placed: it is taken out
  * of the hill the world already made. The door is where a scout stood - {@code /tmpin place goblins} -
- * and everything else is measured from it. Which way the hill rises is read rather than given, so the
- * same pin in the same world always cuts the same cave and the cave always goes into the hill instead of
- * out of it.
+ * and everything else is measured from it. The way in faces west, as the owner sited it on 4 December 2026,
+ * and the hill east of the pin is the one the cut runs into. Which way the ground rises is still read for a
+ * world cut before the door was written down; a pin that has been walked has answered the question already.
  * <p>
  * Two kinds of room, on purpose. The hall is squared: it is the worked part, cut and floored by whoever
  * holds the pass. The chambers are not - they are built out of overlapping lobes, so their walls have
@@ -73,6 +73,16 @@ import java.util.Set;
 public final class GoblinCave {
     /** The pin the door is read from. A place name, so /tmpin, /tmtp and the catalogue all know it. */
     public static final String PIN = "goblins";
+
+    /**
+     * Which way the door faces. The owner sited it facing west in the northern massif, so the cut goes into the
+     * ridge east of the pin and the way in looks back down the shelf he stood on. The heading is written rather than
+     * read because the ground over a cut cave is the hall's own roof by the time anything asks again: a rise read
+     * after the cut is a rise measured over the cave, not over the hill it was taken out of.
+     */
+    private static final Direction FACE = Direction.WEST;
+    /** The way the cut runs: into the hill, away from the face. */
+    private static final Direction INTO = FACE.getOpposite();
 
     /**
      * The hall's own structure, which is the same room this cut leaves written out as a template so it can
@@ -421,7 +431,7 @@ public final class GoblinCave {
 
         int doorX = pin.getX();
         int doorZ = pin.getZ();
-        Direction into = steepest(level, doorX, doorZ, surface, ground);
+        Direction into = INTO;
         int stepX = into.getStepX();
         int stepZ = into.getStepZ();
         int acrossX = -stepZ;
@@ -610,7 +620,7 @@ public final class GoblinCave {
         Map<Long, Integer> ground = new HashMap<>();
         Integer surface = ground(level, pin.getX(), pin.getZ(), ground);
         if (surface == null) return null;
-        Direction into = steepest(level, pin.getX(), pin.getZ(), surface, ground);
+        Direction into = INTO;
         return dress(level, pin, into, surface - DROP);
     }
 
@@ -769,7 +779,7 @@ public final class GoblinCave {
         Map<Long, Integer> ground = new HashMap<>();
         Integer surface = ground(level, door.getX(), door.getZ(), ground);
         if (surface == null) return null;
-        Direction into = steepest(level, door.getX(), door.getZ(), surface, ground);
+        Direction into = INTO;
         return hallBox(level, door, into, surface - DROP);
     }
 

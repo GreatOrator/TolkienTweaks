@@ -172,13 +172,16 @@ public final class Pins extends SavedData {
             // than templated, so Carrock.autospawn reads this pin on the first start of a world and lays the cut from it:
             // the pin is the corner the pieces are planted on, and /tmpin is still how it is moved.
             Map.entry(Carrock.NAME, new BlockPos(8307, 156, -4165)),
-            // The goblin cave page 27 is fought in, settled along the road at the door the scout walked: the
-            // mountain rises south of it, so the cut runs into the hill there. The shelter camp beyond the way in
-            // is pinned beside it, so the fires have a camp outside them in every world rather than only in the
-            // one they were scouted in - a pin under a template's own name is what Sites raises, and the two of
-            // these are the pair the chapter walks up to.
-            Map.entry(GoblinCave.PIN, new BlockPos(5628, 146, -3621)),
-            Map.entry(Sites.SHELTER_CAMP, new BlockPos(5595, 143, -3621)),
+            // The goblin cave page 27 is fought in, sited by the owner on 4 December 2026 in the northern massif of
+            // the Misty Mountains: the door he stood in at 7,179, 265, -3,988, its mouth facing west, so the cut runs
+            // east into the ridge. The shelter camp beyond the way in is pinned beside and above it - its corner at
+            // 7,222, 275, -3,990, which puts its own west-facing mouth on the block he stood at, 7,222, 275, -3,978 -
+            // so the fires have a camp outside them in every world rather than only in the one they were scouted in:
+            // a pin under a template's own name is what Sites raises, and the two of these are the pair the chapter
+            // walks up to. The old pair - the door 5,628, 146, -3,621 and the camp 5,595, 143, -3,621, beside the
+            // Pinnath Fenui road - is history: a world that already raised them keeps them where they stand.
+            Map.entry(GoblinCave.PIN, new BlockPos(7179, 265, -3988)),
+            Map.entry(Sites.SHELTER_CAMP, new BlockPos(7222, 275, -3990)),
             // The dwarven keep: its own north-west bottom corner, which is the plan the pass was cut to and the box
             // GundabadKeep lays on the first start of a world. Pinned because the hold is a hundred and twenty-two by
             // a hundred and eighty-three and there is exactly one box in the massif it fits - the one the chamber's

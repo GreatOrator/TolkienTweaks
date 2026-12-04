@@ -432,11 +432,14 @@ public final class Sites extends SavedData {
             WILD_TENT, new Seat(0, SEAT_SINK, 0, 3, 0, Direction.WEST),
             BOSS_CASTLE, new Seat(0, SEAT_SINK, 31, 45, 2, Direction.SOUTH),
             BOSS_ARENA, new Seat(0, SEAT_SINK, 0, 0, 1, Direction.WEST),
-            // The shelter camp is an alcove cut into a rock outcrop, its mouth on the file's north face and its floor
+            // The shelter camp is an alcove cut into a rock outcrop, its mouth on the file's west face and its floor
             // the file's own bottom course. Measured from the mouth's own column, the sill comes down level with the
             // ground a player walks up to it on; seated by its highest column it stood a course or two proud of the
-            // hill it was cut into, which is a camp that has to be climbed onto rather than walked into.
-            SHELTER_CAMP, new Seat(0, SEAT_SINK, 11, 0, 0, Direction.NORTH));
+            // hill it was cut into, which is a camp that has to be climbed onto rather than walked into. The file was
+            // turned a quarter on 4 December 2026, when the owner sited the pair of caves in the northern massif and
+            // wanted this one's way in facing west with the goblin door's: the box is 21 by 24 now, and the mouth's
+            // own column - the block the old north face's door named - is 12 along the box from its corner.
+            SHELTER_CAMP, new Seat(0, SEAT_SINK, 0, 12, 0, Direction.WEST));
 
     /**
      * Buildings that stand exactly where their pin is, with the ground under them taken as it is found: no sampling

@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The goblin cave and its shelter camp stand in the northern massif now, both ways in facing west.** The owner
+  walked the pair into the Misty Mountains on 4 December 2026: the goblin door at 7,179, 265, -3,988 on the shelf north
+  of the vale, and the shelter camp at 7,222, 275, -3,978 above and east of it, its own mouth on the same compass. Both
+  numbers are his standing blocks and both are the world's own: `Pins.SOURCE` carries them under `GoblinCave.PIN`
+  (`goblins`) and `Sites.SHELTER_CAMP`, so every world gets the pair where he put them, and `Marks.VISITED` moves the
+  goblins jump to the ground in front of the new mouth. **The cut's heading is written down rather than read.**
+  `GoblinCave` took the direction whose ground rose most over the first twenty-six blocks, which finds the steepest bank
+  from a pin - right for a scout who has found a wall, wrong for a door whose face the owner has already chosen. At this
+  pin the north bank is the steeper one, so the reading would have turned the cave a quarter away from where he stood:
+  `FACE` is `Direction.WEST` and `INTO` its opposite, and the reading stays only for the wall's own re-cut in a world
+  written before the door pin existed. **The shelter camp's template was turned a quarter.** It was cut with its way in on
+  the file's north face; `shelter_cave.nbt` is rewritten block by block - every position through (x, z) -> (z, 23 - x),
+  every `facing` a quarter the same way and every `axis` with it, the box 24 by 21 turned to 21 by 24 - and the file is
+  read back and turned the other way before it replaces the old one, so the 3,427 blocks are proven the same camp with
+  its mouth on the west face. `Sites.DOORWAYS` names the turned mouth's own column, (0, 12) on `Direction.WEST`, which
+  is the block the old north face's door named. **Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF.
+  **Not seen in a world:** neither the cut nor the camp has been raised since the pins moved and the turned template has
+  not been placed - its shape is read from its own file, not from Minecraft.
+
 - **The face north of the vale is gone: the massif gives way to the drawn Bruinen on both sides now.** The owner
   photographed a 130-block wall at x 6863, by 6,795 / -3,869, and it was code rather than terrain. `ArdaMap.giveWay`
   dropped a whole walk direction whenever one of its samples stood east of the valley's middle (x 6859), so a column

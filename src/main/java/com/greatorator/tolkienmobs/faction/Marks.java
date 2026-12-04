@@ -82,8 +82,11 @@ public final class Marks {
             // camp's own template both answer with.
             Map.entry("gloin", new BlockPos(8229, 180, -3654)),
             Map.entry(Sites.GLOIN_CAMP, new BlockPos(8229, 180, -3654)),
-            // The goblin fires of the Pinnath Fenui: the way in, which the page's name for them is read at.
-            Map.entry("goblins", new BlockPos(5605, 145, -3622)),
+            // The goblin fires, at the way in the owner sited them at on 4 December 2026: the shelf five west of the
+            // door at 7,179, 266, -3,988, which is the ground a player arrives on and walks the last few blocks of. Read
+            // off the drawing - the column there tops at 267 - and not walked, so it is the one number here nobody has
+            // stood on yet.
+            Map.entry("goblins", new BlockPos(7174, 268, -3988)),
             // Gundabad: the hold's own gate ground rather than the corner of its 122 by 183 plan, so a jump arrives at
             // the way in and a board measures to the door.
             Map.entry("gundabad", new BlockPos(5578, 190, -6833)),

@@ -2149,3 +2149,17 @@ the city clears the city's own road flag and stops its passes with it - which is
 
 **Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF. **Not seen in a world:** no band pass and no
 start were run; the hold is read from the code, not watched.
+
+## The caves' new ground - 4 December 2026
+
+The goblin cave and its shelter camp stand in the northern massif of the Misty Mountains, both ways in facing west:
+the door at 7,179, 265, -3,988 and the camp's mouth at 7,222, 275, -3,978, its corner at 7,222, 275, -3,990. The pins
+are in `Pins.SOURCE`, the goblins jump in `Marks.VISITED`, and the heading is `GoblinCave.FACE` rather than a reading
+of the ground - at this pin the steeper bank is north, so the old reading would have cut the cave a quarter away from
+the face the owner chose. The camp's template was turned a quarter in the file itself, so the game lays it unturned:
+`shelter_cave.nbt` is 21 by 24 with its mouth on the west face, `Sites.DOORWAYS` names the column (0, 12), and the
+mouth's block is the one the old north face's door named.
+
+**Not seen in a world:** the pair has not been raised since the move - no cut, no placement, no walk - so the shelf's
+ground under the door and the ridge the cut runs into are read from the drawing, and the turned template has been read
+back from its own file rather than seen standing in Minecraft.
