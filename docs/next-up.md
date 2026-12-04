@@ -10,9 +10,10 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 seven towns with jumps, six milestones, and Weathertop - is recorded where each is read: the jumps in `Marks.VISITED`
 (which outranks a pin for `/tmtp` and never moves a build), the milestones under `<place>.stone` pins with a
 `Sites.STANDING` row, and Hobbiton's own in `ArdaMap.hobbitonMilestone`. `docs/builds.md` is the table, with what each
-row now reads. **Open - Michel Delving:** its town block and its milestone are Bree's to the digit, and the town has no
-`Places.CATALOGUE` name, so nothing is written for it. It wants a corrected walk, then the catalogue line and its two
-translation keys before a board may point at it as a town. **Open - two readings:** Gundabad's stone stays on the
+row now reads. **Michel Delving came in on its own blocks the same night:** the jump at 143, 100, -2746 and the milestone at
+-34, 104, -2746 (6 east of the cut's corner pin, 177 west of the jump), and it is a town in the catalogue now with its
+two language keys - the first list had Bree's blocks to the digit, which is why it was held back for an hour. Its old
+`micheldelving` pin is still the block its cut is laid from, untouched. **Open - two readings:** Gundabad's stone stays on the
 facade's ammolite (5,584, 190, -6,830) rather than the jump's own block, because a caller would arrive inside it; and
 Bucklebury's jump (1,383, 98, -3,184) is 246 blocks north of the ground its pin was written on, which wants one look
 in a world. **Not seen in a world:** no stone stood, no jump taken.

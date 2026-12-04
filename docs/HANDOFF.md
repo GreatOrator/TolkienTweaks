@@ -2060,3 +2060,23 @@ jump's own block would teleport a caller into a solid one, since `/tmtp` lands o
 **Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0, `git diff --check` clean,
 no lone LF. **Not seen in a world:** no stone has been stood and no jump taken. The blocks are his; the seating, the
 24-block rule and the arrival y are the code's own arithmetic.
+
+### Michel Delving, on its own blocks - the same night
+
+The first list gave it Bree's town block and Bree's milestone to the digit, and `micheldelving` was not in
+`Places.CATALOGUE`, so the whole town was held back: a jump written then would have put a caller on Bree's ground under
+another town's name. The corrected line came the same night.
+
+| | | |
+|---|---|---|
+| jump | 143, 100, -2746 | `Marks.VISITED` `micheldelving` |
+| milestone | -34, 104, -2746 | `Pins` `micheldelving.stone` + `Sites.STANDING` |
+| the cut's corner | -40, 104, -2740 | `Pins` `micheldelving`, untouched - 183 west and six south of the jump |
+
+**What it needed beyond the two blocks:** a `new Name("micheldelving", Alliance.WEST, false)` in `Places.CATALOGUE`, a
+row in `Places.TOWNS`, and `place.tolkienmobs.micheldelving` with its `.line` in both language providers - a town a
+board may point at and a banner may name, which is what "town" in his list means. `Places.standTowns` draws the circle
+at the mark rather than the pin, so the banner is centred on the block he walked.
+
+**Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0, `git diff --check` clean,
+no lone LF. **Not seen in a world.**

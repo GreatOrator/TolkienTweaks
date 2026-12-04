@@ -1197,6 +1197,8 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
         this.add("place.tolkienmobs.hobbiton.line", "quiet home of the hobbits");
         this.add("place.tolkienmobs.bucklebury", "Bucklebury");
         this.add("place.tolkienmobs.bucklebury.line", "the Eastfarthing's village beyond the Brandywine");
+        this.add("place.tolkienmobs.micheldelving", "Michel Delving");
+        this.add("place.tolkienmobs.micheldelving.line", "the Shire's chief town, where the Mayor sits");
         this.add("place.tolkienmobs.bree", "Bree");
         this.add("place.tolkienmobs.bree.line", "men and hobbits under one hill");
         this.add("place.tolkienmobs.weathertop", "Weathertop");

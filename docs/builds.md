@@ -7,7 +7,8 @@ the tables are `Marks`, `Pins`, `Sites.STANDING` and `ArdaMap`, and the doc is t
 ## What a line means
 
 - **town** - the block `/tmtp` puts a caller on, and the fact that the place is a town (`Places.TOWNS`: a board may
-  point a traveller at it, and its name is announced inside a wider circle than a camp's).
+  point a traveller at it, its name is announced inside a wider circle than a camp's, and its banner's circle is drawn
+  at that block).
 - **milestone** - where that location's travel stone stands. A stone is a block, so the coordinate is the air a player
   stands in, and the stone takes that cell.
 - **no word** - a place with a jump and no stone, which is Weathertop.
@@ -26,8 +27,8 @@ page's needle, and it never moves a build), a **pin** is the block a build is pl
 | Bucklebury | milestone | 1483 93 -3225 | `Pins` `bucklebury.stone` + `Sites.STANDING` |
 | Bree | town | 2276 131 -3322 | `Marks.VISITED` `bree` |
 | Bree | milestone | 2031 124 -3374 | `Pins` `bree.stone` + `Sites.STANDING` |
-| Michael Delving | town | *2276 131 -3322 - held back* | nothing yet - see below |
-| Michael Delving | milestone | *2031 124 -3374 - held back* | nothing yet - see below |
+| Michel Delving | town | 143 100 -2746 | `Marks.VISITED` `micheldelving` |
+| Michel Delving | milestone | -34 104 -2746 | `Pins` `micheldelving.stone` + `Sites.STANDING` |
 | the Forsaken Inn | town | 3411 153 -2740 | `Marks.VISITED` `forsakeninn` |
 | the Forsaken Inn | milestone | 3480 153 -2747 | `Pins` `forsakeninn.stone` + `Sites.STANDING` |
 | Rivendell | town | 6591 198 -3465 | `Marks.VISITED` `rivendell` |
@@ -36,6 +37,10 @@ page's needle, and it never moves a build), a **pin** is the block a build is pl
 | Gundabad | milestone | *5578 190 -6833* | already stands at 5584 190 -6830 - see below |
 | Weathertop | place | 3243 182 -2812 | `Marks.VISITED` `weathertop` |
 
+The 4 December list was given twice: the first had Michel Delving on Bree's two blocks (a copy of the line above it),
+the second gave it its own. Both of Gundabad's and Weathertop's lines came in the first list and were not repeated; they
+are unchanged.
+
 ## What moved, and off what
 
 - **Rivendell's jump** was 6,570, 146, -3,497, the shelf outside the water gate that was read off the mask and never
@@ -43,20 +48,10 @@ page's needle, and it never moves a build), a **pin** is the block a build is pl
   was re-scouted and answers again at 6,881, 212, -3,512.
 - **Hobbiton's jump** was -150, 67, -382, the village the re-base moved away from; the Shire's milestone was that
   village's paving at -503, 47, -314, two thousand blocks from the town it named. Both are on the 26 November cut now.
-- **Bucklebury, Bree, the Forsaken Inn and Weathertop** had no mark at all: their pins are the block a cut was laid
-  from, which is a corner rather than a place to arrive at.
-
-## Held back: Michel Delving
-
-Both of its lines are Bree's blocks to the digit, and `micheldelving` is **not in `Places.CATALOGUE`** - so a jump
-written for it would put a caller on Bree's ground under another town's name, and a stone there would stand a second
-stone in Bree beside the first. What it needs, in order:
-
-1. a walk of the town's own ground (its old pin, -40, 104, -2740, was written as the shelf 906 blocks west of the
-   *old* Hobbiton and is stale by the same move);
-2. a `new Name("micheldelving", Alliance.WEST, false)` line in `Places.CATALOGUE`;
-3. `place.tolkienmobs.micheldelving` and `.line` in the language provider, before it can be announced;
-4. then the mark and the `<place>.stone` pin, as the others have.
+- **Bucklebury, Bree, the Forsaken Inn, Michel Delving and Weathertop** had no mark at all: their pins are the block a
+  cut was laid from, which is a corner rather than a place to arrive at.
+- **Michel Delving had no name either.** It carried a pin for its cut and nothing in `Places.CATALOGUE`, so a board
+  could not point at it and its banner had nothing to say. It is the seventh town now, with its two language keys.
 
 ## Two readings left as they stand
 
@@ -68,8 +63,16 @@ stone in Bree beside the first. What it needs, in order:
   Brandywine crossing). The mark is his walk and does not move the town; whether the village stands where the pin says
   is one look in a world.
 
+## Two things a new town needs, beyond its two blocks
+
+1. `new Name("<id>", Alliance.WEST, false)` in `Places.CATALOGUE`, plus `place.tolkienmobs.<id>` and `.line` in both
+   language providers - or the board has nothing to offer and the banner has nothing to say.
+2. `"<id>"` in `Places.TOWNS`, so the circle is a town's 280 blocks and the stone is a town's business.
+
+Then the mark for the jump and the `<id>.stone` pin with its `Stand`, which is all Michel Delving needed on top.
+
 ## Not here yet
 
 The camps, the crags, the ruins and the road ends already have marks and pins from the chapter surveys (see
-`docs/arda-pins.md`); this file is the towns and their stones. More towns arrive as the roads are reworked, and the
-line a new one needs is the same four steps the table shows: a jump, a `TOWNS` entry, a milestone pin, and a stand.
+`docs/arda-pins.md`); this file is the towns and their stones. More towns arrive as the roads are reworked, and a line
+for a new one takes the same four steps the table shows: a jump, a catalogue name, a milestone pin, and a stand.

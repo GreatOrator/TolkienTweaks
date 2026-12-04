@@ -92,10 +92,11 @@ public final class Places extends SavedData {
      * Gundabad is the fourth as of the owner's own list of visited builds: the hold is a town to a board rather than a
      * camp, and a board pointing a traveller at the pass's own road wants the mountain's name on it. Bucklebury is the
      * fifth, added on 28 November 2026 when its mustering hall was sited: the town east of the Brandywine raises itself
-     * already, and a hall belongs to a town the catalogue knows.
+     * already, and a hall belongs to a town the catalogue knows. Michel Delving is the seventh, added on 4 December 2026
+     * with the rest of the owner's walked list: the Shire's chief town had a pin for its cut and no name for a board.
      */
-    private static final Set<String> TOWNS = Set.of("hobbiton", "bucklebury", "bree", "rivendell", "gundabad",
-            "forsakeninn");
+    private static final Set<String> TOWNS = Set.of("hobbiton", "bucklebury", "bree", "micheldelving", "rivendell",
+            "gundabad", "forsakeninn");
 
     /**
      * The towns a board may point at, in the order the catalogue names them.
@@ -182,6 +183,10 @@ public final class Places extends SavedData {
             // The Eastfarthing's village east of the Brandywine, raised by its own pass: a name so a board may point at
             // it and so its mustering hall has a town to belong to. The stone has nothing to say here.
             new Name("bucklebury", Alliance.WEST, false),
+            // Michel Delving, the Shire's chief town, named on 4 December 2026 from the owner's walked list: it had a
+            // pin for its cut and no name at all, so a board could not point at it and its banner had nothing to say.
+            // The ground a player is told about is the block he walked inside it (`Marks`), not the cut's corner.
+            new Name("micheldelving", Alliance.WEST, false),
             new Name("bree", Alliance.WEST, false),
             new Name("weathertop", Alliance.WEST, true),
             // The inn on the East Road, east of the hill, and the village the owner placed on its ground: a town so a

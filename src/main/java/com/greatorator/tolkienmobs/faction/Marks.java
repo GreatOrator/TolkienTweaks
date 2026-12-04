@@ -58,6 +58,11 @@ public final class Marks {
             // The hilltop, on the crown the 121-square cut raised rather than at the name pin's 146, which is the
             // ground that cut was seated on.
             Map.entry("weathertop", new BlockPos(3243, 182, -2812)),
+            // Michel Delving, the Shire's chief town, walked on 4 December 2026 at 143, 100, -2746 - 183 east and six
+            // north of the corner its cut is pinned from (-40, 104, -2740), which is why the jump is the mark and the
+            // corner stays the pin. Its first line in the owner's list was Bree's block to the digit; this one is its
+            // own, and it is the block the town is announced at as well.
+            Map.entry("micheldelving", new BlockPos(143, 100, -2746)),
             // Thorenhad, which is Elladan's camp: the place's name and the build's name are the same ground, and the
             // walk the chapter makes is to the camp's own door.
             Map.entry("thorenhad", new BlockPos(4647, 117, -3315)),

@@ -543,6 +543,7 @@ public final class Sites extends SavedData {
     private static final List<Stand> STANDING = List.of(
             new Stand("bucklebury.stone", "Bucklebury"),
             new Stand("bree.stone", "Bree"),
+            new Stand("micheldelving.stone", "Michel Delving"),
             new Stand("forsakeninn.stone", "the Forsaken Inn"),
             new Stand("rivendell.stone", "Rivendell"));
     /** Which of the standing stones this world has already set, so the clock does not walk their ground again. */

@@ -113,6 +113,9 @@ public final class Pins extends SavedData {
             // `ArdaMap.hobbitonMilestone`, the second from the ammolite he set into the gate's facade.
             Map.entry("bucklebury.stone", new BlockPos(1483, 93, -3225)),
             Map.entry("bree.stone", new BlockPos(2031, 124, -3374)),
+            // Michel Delving's, at the west end of the town: six east of the cut's own corner pin and 177 west of the
+            // block the jump lands on, which is where his list put it.
+            Map.entry("micheldelving.stone", new BlockPos(-34, 104, -2746)),
             Map.entry("forsakeninn.stone", new BlockPos(3480, 153, -2747)),
             Map.entry("rivendell.stone", new BlockPos(6881, 212, -3512)),
             // Bucklebury, the first village east of the crossing, pinned for a build that does not exist yet: the east

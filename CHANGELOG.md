@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Michel Delving is a town at last, on the blocks the owner walked for it.** Its first line in the 4 December list
+  was Bree's block to the digit, so it was held back rather than written; the corrected walk puts its jump at 143, 100,
+  -2746 and its milestone at -34, 104, -2746, and the four things a town needs are all in place: `Marks.VISITED` holds
+  the jump, `Places.CATALOGUE` names it (with `place.tolkienmobs.micheldelving` and its `.line` in both languages) so a
+  board may point at it, `Places.TOWNS` counts it a town so its banner has a 280-block circle drawn at the walked block
+  rather than at the cut's corner, and `Pins`/`Sites.STANDING` stand its stone under `micheldelving.stone`. Its
+  `micheldelving` pin is untouched: that is the corner its cut is laid from, 183 west and six south of the jump.
+  **Not seen in a world:** no stone stood, no jump taken, and no banner read - the blocks are his and the rest is the
+  pin's own arithmetic.
+
 - **The owner's walked coordinates are recorded, and the towns' jumps and stones now read off them.** Twenty-nine
   lines came in on 4 December 2026 - a block per build for the town jumps and a block per milestone - and each lives in
   the table that reads it rather than in a note: the jumps in `Marks.VISITED`, which outranks a pin for `/tmtp` and the
