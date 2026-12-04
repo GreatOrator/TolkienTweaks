@@ -2116,7 +2116,12 @@ what it cost, and what was measured, so the next hand does not re-add it.
 **Checked:** `compileJava` exit 0; the drawing probed before and after over the same window, and the wide window
 6,000..7,700 by -4,600..-2,900 (12-block step) probed after - 114 steps of sixty or more, all at the floor's edges
 but for a handful of 60-to-78s at the massif's east skirt, x 7,140..7,200. City floor inside the footprint still 142
-at every sampled column. **Not seen in a world:** no chunk has been generated since; the wall stands until new
+at every sampled column. **Taken out of the save:** the owner asked for the ground over it to be made again, so on 4 December
+`tools/chunk_trim.py` took the chunks out of `run/saves/Rivendell Generation`, `tolkienmobs/arda`: x 6,784..7,439 by
+z -4,032..-3,745 (the wall and the buried river north of the city) and x 7,136..7,439 by z -3,744..-3,599 (east of
+it) - 1,020 chunks across region, entities and poi, backed up under `run/chunk-trim-backup/`. The city's own
+footprint and its north wall chunk are untouched, and the tool's read-back check ran on every rewritten file.
+**Not seen in a world:** no chunk has been generated since; the wall stands until new
 ground is made, and the change cannot reach a chunk that already exists.
 
 ### The Ford of Bruinin -> Rivendell road waits for the city - 4 December 2026
