@@ -2,13 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
-- **The Bruinen ford waits for Rivendell.** `ford_6260_-3407` is in `Ford.AFTER_THE_CITY` now, so a world's first
-  start leaves the river as it is until `CityCommands.complete` answers true for the valley's cut: the crossing is
-  the road out of the vale come down to water, and the road is planned only once the city is whole, so a shoal laid
-  early was a raised bed with nothing leading to it. The band hand raises it the moment the last band closes
-  (`Ford.raiseDeferred`), a world already whole at start still raises it at start, and `/tmford raise ford_6260_-3407`
-  still lays it by hand at any time - the set is what a world is owed unbidden. **Not seen in a world:** no band pass
-  and no start were run; the compile is the whole of the check.
+- **The Ford of Bruinin -> Rivendell road waits for the city.** The section the owner labelled so
+  (`tolkienmobs:roads/planned_6514_-3723_6552_-3838`) is in `Roads.BUILDS` under `rivendell`, so `Roads.waits` holds
+  it while `TownHalls.waits(level, "rivendell")` is true - which is `CityCommands.complete` - and
+  `RoadCorridor.mayBegin` refuses it from the ground. The player look asks again once a second, so the section begins
+  by itself the moment the last band of the cut is down, with nothing to type. **The ford is not held:** a first
+  reading gated the crossing's own raise (`ford_6260_-3407`), which was the wrong end of the pair, and it is back as
+  it was - raised at a world's first start like the one south of Hobbiton. **Not seen in a world:** no band pass and
+  no start were run; the compile is the whole of the check.
 
 - **Michel Delving is a town at last, on the blocks the owner walked for it.** Its first line in the 4 December list
   was Bree's block to the digit, so it was held back rather than written; the corrected walk puts its jump at 143, 100,

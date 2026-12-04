@@ -536,10 +536,6 @@ public final class CityCommands {
         } else {
             LOGGER.info("Rivendell: the whole city is down at {} - the ground is dressed from here",
                     Box.of(parts, mark.origin()).spoken());
-            // The last band down is the city whole, which is the moment a crossing that was waiting for it may be
-            // raised: the Bruinen ford on the road out of the vale is held back until this answer is true, because a
-            // shoal in the river with no road to it is a bed raised for nobody.
-            Ford.raiseDeferred(level);
             forgetRaise();
         }
     }

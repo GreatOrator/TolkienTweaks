@@ -1,9 +1,9 @@
-> **4 December 2026: the Bruinen crossing waits for the city.** `ford_6260_-3407` is in `Ford.AFTER_THE_CITY`
-> now: a world's first start leaves the river alone until `CityCommands.complete` is true for the cut, and the band
-> hand raises the shoal at the moment the last band closes (`Ford.raiseDeferred`), so the crossing exists only once
-> the road out of the vale exists. A world already whole at start raises it at start; `/tmford raise` still lays it by
-> hand. `Ford.written`/`Ford.water` are unchanged, so a road planned over the crossing still wades it rather than
-> bridging it. Not seen in a world.
+> **4 December 2026: the Ford of Bruinin -> Rivendell road waits for the city.** The section labelled so
+> (`tolkienmobs:roads/planned_6514_-3723_6552_-3838`) is in `Roads.BUILDS` under `rivendell` now, so `Roads.waits`
+> holds it while `CityCommands.complete` is false and `RoadCorridor` begins it from its own ground the second the last
+> band is down. The ford itself is not held: `ford_6260_-3407` raises at a world's first start as before, and
+> `Ford.written`/`Ford.water` are unchanged, so a road planned over the crossing still wades it rather than bridging
+> it. Not seen in a world.
 
 > **4 December 2026: the city's milestone is back, on the block the owner walked.** `Sites.STANDING` was empty while
 > the site was re-scouted; it carries `rivendell.stone` at 6,881, 212, -3,512 now, and `Marks.VISITED` carries the jump

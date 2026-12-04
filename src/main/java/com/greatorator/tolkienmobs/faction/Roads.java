@@ -709,7 +709,16 @@ public final class Roads {
             // walked in the Michel Delving world and that {@link #NETWORK} now plans again. Naming the town here is
             // what holds it - a road of a build's own waits for that build - so its ground is graded once the town's
             // cut is laid and its ring dressed, and not over the country the pass is about to take away.
-            "tolkienmobs:roads/planned_1477_-3271_1480_-3223", "bucklebury");
+            "tolkienmobs:roads/planned_1477_-3271_1480_-3223", "bucklebury",
+            //
+            // The Ford of Bruinin -> Rivendell section, added on 4 December 2026 at the owner's word: the stretch he
+            // labelled so is to be held until the city is fully raised. Naming the city here is the whole of it - a
+            // road of a build's own waits for that build - so `RoadCorridor.mayBegin` refuses the section while
+            // `TownHalls.waits(level, "rivendell")` is true, and the player look asks again once a second: the road
+            // begins from its own ground the moment the last band of the cut is down, with nothing to type. What is
+            // held is the road and not the crossing: `ford_6260_-3407` still raises at a world's first start, because
+            // the ford is the river's and the road onto it is the city's.
+            "tolkienmobs:roads/planned_6514_-3723_6552_-3838", "rivendell");
 
     /**
      * A town a road arrives on, and the block of that town's own ground the road meets: the gate a leg ends at, or the

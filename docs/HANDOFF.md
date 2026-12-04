@@ -2081,24 +2081,28 @@ at the mark rather than the pin, so the banner is centred on the block he walked
 **Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0, `git diff --check` clean,
 no lone LF. **Not seen in a world.**
 
-### The Bruinen ford waits for the city - 4 December 2026
+### The Ford of Bruinin -> Rivendell road waits for the city - 4 December 2026
 
-The owner's ask, once he had the list in: the crossing west of the vale (`ford_6260_-3407`, the one photographed on
-3 December) should only spawn once Rivendell is fully raised.
+The owner's ask: the road section he has labelled `Ford of Bruinin -> Rivendell` should only spawn once Rivendell is
+fully raised. Said once before that as "the last bridge to Rivendell", which is how the first pass read it as the
+crossing's own ford.
 
-It was raised with the other ford at every world's first start, and that is the wrong order for this one: its road is
-the leg out of the vale, which `Dressing` plans only after the city is whole, so the shoal stood in the river before
-anything led to it - a raised bed a player could wade to with no road to arrive by.
+**The first pass was the wrong end of the pair and was taken back out.** It gated `ford_6260_-3407` itself
+(`Ford.AFTER_THE_CITY`, skipped at the start while `CityCommands.complete` was false, raised by the band hand) and
+that is now gone: `Ford.java` and `CityCommands.java` are as they were before it, and the ford raises at a world's
+first start like the one south of Hobbiton. A ford is the river's; the road onto it is the city's - the owner meant
+the road.
 
-**What is in place.** `Ford.AFTER_THE_CITY` holds the name. `onServerStarted` skips a crossing in that set while
-`CityCommands.complete(level)` is false, and says so once in the log; the raise itself moved into `Ford.raise(level,
-site, owed)` so both hands share it. `CityCommands` calls `Ford.raiseDeferred(level)` where it logs "the whole city is
-down", which is the one moment the answer changes - so a session that finishes the city gets the ford with no
-restart - and a world that is already whole when it starts still raises it at start. `/tmford raise` is untouched: a
-hand's ask is a hand's ask.
+**What is in place instead, and it is one line.** `Roads.BUILDS` names
+`tolkienmobs:roads/planned_6514_-3723_6552_-3838` -> `rivendell`, the section being the `/* Ford of Bruinin ->
+Rivendell */` entry in `Roads.NETWORK`. Everything else was already there: `Roads.waits` holds a road of a build's own
+while `TownHalls.waits(level, "rivendell")` is true (`!CityCommands.complete`), `RoadCorridor.mayBegin` refuses such
+a section from the chunk load and from the player look, and the look asks again every second - so the road grades
+itself from its own ground the moment the last band of the cut is down, with nothing typed. `buildOf` matches the
+section's own id and any `_2`/`_bridge_n` cut of it, so every piece of the leg waits, not just the first.
 
-**What did not change:** `Ford.written`/`Ford.water` still answer the crossing, so a road planned over it wades the
-ford rather than bridging it - the 3 December decision. Only the shoal waits.
+**A side effect worth knowing:** `Roads.build(route)` answers `rivendell` for this road now, so forgetting the road at
+the city clears the city's own road flag and stops its passes with it - which is what "the city's road" means.
 
-**Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF. **Not seen in a world:** no band pass was
-run and no start; the ordering is read from the code, not watched.
+**Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF. **Not seen in a world:** no band pass and no
+start were run; the hold is read from the code, not watched.
