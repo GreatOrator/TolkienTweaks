@@ -115,14 +115,16 @@ public final class Roads {
      * it would not be in the list at all.
      */
     private static final List<Named> NETWORK = List.of(
-            // The road the owner walked on 27 November 2026, out of 868, -2518 and away south-west to 597, -2787,
-            // which he added to this table himself (`a945a485`): three wide of the country's own surface, and the
-            // save he walked it in, `Bucklebury - Redux`, holds it laid across 297 stations. It is written from its
-            // Hobbiton end so that the road reads the way it is walked - out of the village, down to 597, -2787, and
-            // on from there to the bridge - because the arm after it begins on the block it ends on (28 November
-            // 2026). It read the other way round for a day, from 597, -2787 to the village: the arm after it then
-            // began on 868, -2518 as well, and a fresh world read the pair as two roads out of one block. That arm
-            // does not leave this block anymore (see below), so the reason for the reversal went with it.
+            /*
+              Every road the world knows about, which is nothing until one is named.
+              <p>
+              The walked network is gone: each road here was a list of a hundred marks and a crossing written out by hand, and
+              the same road now comes from two ends and the drawing. What is left is the list - a road named in the code and a
+              road planned at a build both arrive here, so the corner a road passes through, the chunk that holds it and the
+              pass that lays it all find it the same way. It is writable for the second of those reasons: a planned road is
+              added the moment it is planned, and it is forgotten when the world is. Its note in the save is what brings it
+              back, and a road whose note is still good owes nothing.
+             */
 
             /* Hobbiton -> Bucklebury */
             new Named("tolkienmobs:roads/planned_864_-2509_597_-2787", Kind.WILD, false, at(864, -2509),
@@ -182,16 +184,7 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_6290_-3407_6586_-3465", Kind.WILD, false, at(6290, -3407),
                     at(6586, -3465), null, false)
             );
-    /**
-     * Every road the world knows about, which is nothing until one is named.
-     * <p>
-     * The walked network is gone: each road here was a list of a hundred marks and a crossing written out by hand, and
-     * the same road now comes from two ends and the drawing. What is left is the list - a road named in the code and a
-     * road planned at a build both arrive here, so the corner a road passes through, the chunk that holds it and the
-     * pass that lays it all find it the same way. It is writable for the second of those reasons: a planned road is
-     * added the moment it is planned, and it is forgotten when the world is. Its note in the save is what brings it
-     * back, and a road whose note is still good owes nothing.
-     */
+
     public static final List<Route> ROUTES = new CopyOnWriteArrayList<>(network(List.of()));
 
     /** The sections this session planned at a build, so another world's can be taken back out of the list. */
