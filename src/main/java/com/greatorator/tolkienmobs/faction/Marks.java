@@ -37,15 +37,27 @@ public final class Marks {
      * country's, which did not move.
      */
     private static final Map<String, BlockPos> VISITED = new LinkedHashMap<>(Map.ofEntries(
-            // The shelf outside the water gate, where a caller arriving at the city is set down: 17 blocks west of the
-            // west wall at the mouth's own z, on the bank the vale opens to the arm. Carried with the city from the old
-            // site's 5200, 135, -3034 on 3 December 2026 and read off the mask rather than walked - the ground under it
-            // is 145 with the arm's water at 144, so a body stands one above the water at the gate. **It wants a walk**:
-            // the city's own ground and the vale's opening are new, and the first hand in the world should stand it.
-            Map.entry("rivendell", new BlockPos(6570, 146, -3497)),
+            // Inside the city, walked by the owner on 4 December 2026: 6591, 198, -3465, his own block. It replaces
+            // the shelf outside the water gate that the mask put a caller on - 6,570, 146, -3,497, 21 west and 52
+            // lower - which was read off the mask and never walked.
+            Map.entry("rivendell", new BlockPos(6591, 198, -3465)),
             // The Shire's village, on the ground inside it rather than at the middle of the footprint its cut was taken
-            // in: a board's distance and a jump are both measured from where a player can stand.
-            Map.entry("hobbiton", new BlockPos(-150, 67, -382)),
+            // in: a board's distance and a jump are both measured from where a player can stand. Walked again on
+            // 4 December 2026 at 1056, 85, -2721, in the village the 26 November cut raised by the pond; the old mark
+            // at -150, 67, -382 was the village the re-base moved away from, two thousand blocks south-west of this.
+            Map.entry("hobbiton", new BlockPos(1056, 85, -2721)),
+            // The Eastfarthing's village and the town on the East Road, both walked on 4 December 2026. Bucklebury's
+            // only other writing is the ground its pin holds (1,380, 95, -3,432, the east bank below the Brandywine
+            // crossing), so this mark is the whole of where a caller arrives - and it is 246 north of that, which is
+            // one thing to look at in a world. Bree's pin is the block its cut was laid from; this is the town's own
+            // ground, ten west and seven north of Barliman.
+            Map.entry("bucklebury", new BlockPos(1383, 98, -3184)),
+            Map.entry("bree", new BlockPos(2276, 131, -3322)),
+            // The inn on the East Road, at the ground he stood on inside the village the world raises there.
+            Map.entry("forsakeninn", new BlockPos(3411, 153, -2740)),
+            // The hilltop, on the crown the 121-square cut raised rather than at the name pin's 146, which is the
+            // ground that cut was seated on.
+            Map.entry("weathertop", new BlockPos(3243, 182, -2812)),
             // Thorenhad, which is Elladan's camp: the place's name and the build's name are the same ground, and the
             // walk the chapter makes is to the camp's own door.
             Map.entry("thorenhad", new BlockPos(4647, 117, -3315)),
@@ -78,7 +90,7 @@ public final class Marks {
 
     /**
      * The block walked on a place or a build, or null when nobody has marked one - which is every name but the
-     * fifteen below, and the answer that leaves the pin and the drawing to speak for the rest.
+     * twenty below, and the answer that leaves the pin and the drawing to speak for the rest.
      */
     @Nullable
     public static BlockPos at(@Nullable String name) {

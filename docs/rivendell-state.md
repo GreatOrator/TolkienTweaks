@@ -1,3 +1,9 @@
+> **4 December 2026: the city's milestone is back, on the block the owner walked.** `Sites.STANDING` was empty while
+> the site was re-scouted; it carries `rivendell.stone` at 6,881, 212, -3,512 now, and `Marks.VISITED` carries the jump
+> at 6,591, 198, -3,465 - inside the city, where the mask's shelf (6,570, 146, -3,497) was never walked. The stone is
+> stood the first time a player comes within `BUILD_REACH` of the pin, taking the ground above it; the jump is what
+> `/tmtp rivendell` and a board's distance read.
+
 > **4 December 2026: the staging plaza is sited at 6513, -3712.** The block he marked in the vale west of the city -
 > 157 on the column, 156 on every column round it - is `Plaza`'s centre and `PLACED` is true again, so the planted
 > ground cuts the disc, surfaces it and clears its wood where the Company gathers. `RADIUS` 13, `RIM` 4 and the hash

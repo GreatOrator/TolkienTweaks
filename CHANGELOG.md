@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The owner's walked coordinates are recorded, and the towns' jumps and stones now read off them.** Twenty-nine
+  lines came in on 4 December 2026 - a block per build for the town jumps and a block per milestone - and each lives in
+  the table that reads it rather than in a note: the jumps in `Marks.VISITED`, which outranks a pin for `/tmtp` and the
+  page's needle and never moves a build; the milestones under `<place>.stone` pins with a `Sites.STANDING` row; and
+  Hobbiton's own in `ArdaMap.hobbitonMilestone`, where the world has always laid it. **What moved:** Rivendell's jump
+  off the mask's shelf (6,570, 146, -3,497, never walked) to the city's own ground at 6,591, 198, -3,465; Hobbiton's
+  off the village the re-base left (-150, 67, -382) to 1,056, 85, -2,721; the Shire's milestone two thousand blocks to
+  1,099, 81, -2,524; and four towns gain a jump and a stone they never had - Bucklebury, Bree, the Forsaken Inn and
+  Rivendell, whose stand has been empty since the city was re-sited. **What is held back:** Michel Delving's town block
+  and milestone are Bree's to the digit, and the town has no catalogue name, so nothing is written for it - it is
+  `docs/builds.md`'s first open item. **Two readings left as they stand:** Gundabad's stone is the ammolite in the
+  gate's facade at 5,584, 190, -6,830, six west of the block he named, because a stone standing on the jump's own
+  block would put a caller inside it; and Weathertop has a jump and no milestone. **Not seen in a world:** no stone has
+  been stood and no jump taken - the blocks are his, and the rest is the pin's own arithmetic.
+
 - **The staging plaza is sited at 6513, -3712, the block the owner marked.** It was held on 3 December while the road
   and the camps out of Rivendell to Glóin's camp were re-surveyed against the new city, and it comes back on the corner
   he walked: 74 west and 24 north of the planted cut's corner at 6587, -3736, in the vale west of the city, where the

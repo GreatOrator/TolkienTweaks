@@ -714,15 +714,15 @@ public final class ArdaMap {
     }
 
     /**
-     * The Shire's milestone: the paving the owner marked at (-503, 101, -314), in the village's north-east where the
-     * paths meet. A travel stone stands here rather than at the pin, because the pin is the corner of the cut.
+     * The Shire's milestone, on the block the owner walked on 4 December 2026: 1099, 81, -2524, inside the village
+     * the 26 November cut raised by the pond. A travel stone stands here rather than at the pin, because the pin is
+     * the corner of the cut - and it is his own feet, so the stone takes the air he stood in.
      * <p>
-     * The mark is a column inside the village rather than a place on the country, so it carries down with the cut
-     * rather than being measured against the drawing: 101 to 54 was the village's own 47 blocks, and the seven the
-     * village came down on 24 November 2026 took it to 47, with the paving it stood in.
+     * It was (-503, 47, -314) - the paving he marked where the paths meet in the village the re-base moved away from,
+     * which left a stone named Hobbiton two thousand blocks from the Shire it named.
      */
     public static BlockPos hobbitonMilestone() {
-        return new BlockPos(-503, 47, -314);
+        return new BlockPos(1099, 81, -2524);
     }
 
     /**

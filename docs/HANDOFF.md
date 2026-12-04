@@ -2026,3 +2026,37 @@ photograph shows - the rim's ease carries it back down over four blocks rather t
 
 **Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0, and the two transects
 above. Changed: `faction/Plaza.java`, `CHANGELOG.md`, `docs/next-up.md`, `docs/rivendell-state.md`, this file.
+
+## 4 December 2026 - the owner's walked coordinates: the towns' jumps and their stones
+
+**What was asked.** The blocks he has walked so far, one list, with `town` meaning both the jump and the fact that it
+is a town, and `milestone` meaning where that location's travel stone goes. More will come as the roads are reworked.
+
+**Where each kind of block lives - and why they are three tables, not one.**
+
+| what | table | why that one |
+|---|---|---|
+| the jump a town answers | `Marks.VISITED` | it is the block a caller means: `/tmtp` reads a mark before a pin and before a place, and a mark never moves a build |
+| the block a build is planted from | `Pins.SOURCE` | the corner of a cut or a template - the wrong end of the same building, and the one the world raises it on |
+| a milestone | `<place>.stone` in `Pins.SOURCE` + a `Sites.STANDING` row | the stand names the stone and the pin is where it stands; a world that already stands its towns gets the stone without a rebuild |
+
+**What went in.** Twelve lines are read by something now. Jumps: Hobbiton 1,056, 85, -2,721 (was -150, 67, -382, the
+village the re-base moved away from); Bucklebury 1,383, 98, -3,184 (new); Bree 2,276, 131, -3,322 (new); the Forsaken
+Inn 3,411, 153, -2,740 (new); Rivendell 6,591, 198, -3,465 (was the mask's shelf at 6,570, 146, -3,497, which was read
+off the mask and never walked); Weathertop 3,243, 182, -2,812 (new, on the cut's crown rather than the name pin's 146);
+Gundabad 5,578, 190, -6,833 (unchanged - it was already his block). Milestones: Hobbiton 1,099, 81, -2,524 in
+`ArdaMap.hobbitonMilestone` (was the old village's paving at -503, 47, -314); Bucklebury 1,483, 93, -3,225; Bree 2,031,
+124, -3,374; the Forsaken Inn 3,480, 153, -2,747; Rivendell 6,881, 212, -3,512 - the last four as new `STANDING` rows.
+
+**What was held back, and why.** Michel Delving's town block and milestone are Bree's numbers to the digit, and
+`micheldelving` is not in `Places.CATALOGUE` at all - so writing either would put a jump and a stone on Bree's ground
+under another town's name. Nothing is written for it; `docs/builds.md` holds the line as given and the two things it
+needs (a corrected walk, then the catalogue entry and its two keys).
+
+**Gundabad's stone stays where it is.** The facade's ammolite is at 5,584, 190, -6,830, six west and three north of the
+block he named; `Stones.stone` refuses a second stone of the same name within 24 blocks, and a stone standing on the
+jump's own block would teleport a caller into a solid one, since `/tmtp` lands on the point as given.
+
+**Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0, `git diff --check` clean,
+no lone LF. **Not seen in a world:** no stone has been stood and no jump taken. The blocks are his; the seating, the
+24-block rule and the arrival y are the code's own arithmetic.

@@ -6,6 +6,17 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The builds' walked coordinates are in the tables, and one town is held back.** The owner's list of 4 December 2026 -
+seven towns with jumps, six milestones, and Weathertop - is recorded where each is read: the jumps in `Marks.VISITED`
+(which outranks a pin for `/tmtp` and never moves a build), the milestones under `<place>.stone` pins with a
+`Sites.STANDING` row, and Hobbiton's own in `ArdaMap.hobbitonMilestone`. `docs/builds.md` is the table, with what each
+row now reads. **Open - Michel Delving:** its town block and its milestone are Bree's to the digit, and the town has no
+`Places.CATALOGUE` name, so nothing is written for it. It wants a corrected walk, then the catalogue line and its two
+translation keys before a board may point at it as a town. **Open - two readings:** Gundabad's stone stays on the
+facade's ammolite (5,584, 190, -6,830) rather than the jump's own block, because a caller would arrive inside it; and
+Bucklebury's jump (1,383, 98, -3,184) is 246 blocks north of the ground its pin was written on, which wants one look
+in a world. **Not seen in a world:** no stone stood, no jump taken.
+
 **The blend is measured, and it is a smaller job than the planting note says: the vale's crown only exists on the
 east and south.** One `ardaSample` transect down each face (a `box` at eight blocks) says what the planted ground
 actually stands at, and the west and north are not the vale's rock at all - `giveWay` has opened both to the water

@@ -535,10 +535,16 @@ public final class Sites extends SavedData {
     private record Stand(String pin, String name) {
     }
 
-    // Empty while Rivendell's site is re-scouted: the city's stone was pinned at 5499, 150, -3080, and a world that
-    // still holds that pin would stand a milestone in the vale the drawing now makes. The stand goes back in with
-    // the new pin, under the same key, and every world then gets the stone at the new city.
-    private static final List<Stand> STANDING = List.of();
+    // The towns whose stones the world does not already lay: one row per milestone the owner walked on 4 December
+    // 2026, each read from the `<place>.stone` pin that holds his block. Hobbiton's stone is not here because
+    // `MilestoneHandler` has always laid it (from `ArdaMap.hobbitonMilestone`), and neither is Gundabad's, which stands
+    // on the ammolite he set into the gate's facade. Rivendell's key was empty while the city was re-sited; the same
+    // key answers again, at 6,881, 212, -3,512.
+    private static final List<Stand> STANDING = List.of(
+            new Stand("bucklebury.stone", "Bucklebury"),
+            new Stand("bree.stone", "Bree"),
+            new Stand("forsakeninn.stone", "the Forsaken Inn"),
+            new Stand("rivendell.stone", "Rivendell"));
     /** Which of the standing stones this world has already set, so the clock does not walk their ground again. */
     private static final Set<String> STOOD = new HashSet<>();
 

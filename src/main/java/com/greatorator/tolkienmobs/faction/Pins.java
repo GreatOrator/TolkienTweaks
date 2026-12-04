@@ -107,6 +107,14 @@ public final class Pins extends SavedData {
             // the town's banner is drawn and a board's distance is measured. The name is the one the books give the inn
             // on the East Road, so the town the world raises is the Forsaken Inn on a map as well as in the drawing.
             Map.entry("forsakeninn", new BlockPos(3462, 136, -2756)),
+            // The milestones of four towns, on the blocks the owner walked on 4 December 2026: his own feet, so the stone
+            // takes the air he stood in. `Sites.STANDING` names each one, and a key here with no row there stands
+            // nothing - Hobbiton's stone and Gundabad's are laid by `MilestoneHandler` instead, the first from
+            // `ArdaMap.hobbitonMilestone`, the second from the ammolite he set into the gate's facade.
+            Map.entry("bucklebury.stone", new BlockPos(1483, 93, -3225)),
+            Map.entry("bree.stone", new BlockPos(2031, 124, -3374)),
+            Map.entry("forsakeninn.stone", new BlockPos(3480, 153, -2747)),
+            Map.entry("rivendell.stone", new BlockPos(6881, 212, -3512)),
             // Bucklebury, the first village east of the crossing, pinned for a build that does not exist yet: the east
             // bank 150 east and 60 south of the Brandywine bridge at 1230, -3490, ground 90, dry from the bridge's own
             // east foot and dry the whole 1,076 blocks to Bree. The town was lifted four blocks on 27 November 2026, so
