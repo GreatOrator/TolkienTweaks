@@ -3,6 +3,8 @@
 > walk east and west over thirty-one columns of water, raised by the next start of a world that does not hold the
 > name in `fords.txt`. It is not the city's own water and nothing in the vale changed with it; it is the crossing a
 > road in from the west would come down to.
+> The leg that comes down to it - 6,205 to 6,290 on -3,407 - is in `Roads.NETWORK` and is planned straight, and it
+> wades the ford now: `Ford.water` answers the shoal's walk, so no bridge is stood over the crossing.
 >
 > **3 December 2026: the vale's massif is the valley's biome, not the Trollshaws'.** The floor was `IMLADRIS` and every
 > column outside it was the drawn country, so the massif the city is cut into - the crown from its walls out to

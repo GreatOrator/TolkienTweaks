@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A road crosses a written ford by wading it now: two crossings, not two bridges.** The owner added the leg that
+  comes down to the new ford - 6,205 to 6,290 on -3,407 - and it was planned as a span: the leg was cut at the water
+  and the standard bridge stood over a shoal that already crosses the river. A ford is the river's bed raised, and a
+  bridge over it is the one thing a ford exists to save. `Ford.water(x, z)` answers a column of a written ford's own
+  footprint - the walk's half-width, the shoulder and the fan either side, and 64 blocks along the crossing - with the
+  shoal's walk: the drawing's water at the ford's middle less the walk's depth, 144 on 145 at 6,260 and 69 on 70 at
+  1,321, -1,762. `Roads.water` asks that before it asks the routes, so a road meeting the water there is told it is a
+  ford whatever road that is. **Three things follow it:** `RoadPlan.sections` keeps a run that meets a written ford as
+  a section of its own - `<leg>_ford_<n>`, between the two dry columns, no pieces - instead of a span, and asks before
+  `crossing` so a ford too wide for `MAX_SPAN` is still a ford; `RoadCommands`' descent may stand on a ford's columns
+  at the shoal's walk instead of stopping at water, so the grade went down the bank and up the far one; and the
+  paving lays a ford's crossing in the shoal's own deposit rather than the country's grass and path. **The new leg
+  is planned straight** - `Roads.Named`'s flag, as the Last Bridge leg is - because a searched line crosses a channel
+  wherever the toll is cheapest: searched, this leg met water in four runs at 6,270, -3,431; 6,276, -3,411; 6,248,
+  -3,382 and 6,265, -3,378, and none of them was the ford. Its id named a far end it does not have, and is
+  `planned_6205_-3407_6290_-3407` now. **What the plan reads** (`ardaRoad ... straight`): 6,205 -> 6,244 road, 6,244
+  -> 6,276 the ford, 6,276 -> 6,290 road; and the Greenway leg 1,321, -1,795 to -1,732 reads 1,321, -1,783 the ford,
+  -1,741, which are the banks the table has held since November. **Checked:** `compileJava -x createMinecraftArtifacts`
+  exit 0, and the two plans above. **Not seen in a world:** no block has been laid, and a world that already laid
+  either leg keeps the stone bar or the bridge it laid until the road is forgotten and planned again.
+
 - **A second crossing is written down: the drawn river west of Rivendell's vale gets a ford at 6,260, -3,407.**
   The owner sent four photographs of its two banks on 3 December 2026 - the west bank snow at 148 with ice at 6,245
   on 145, the east bank coarse dirt at 147, the water at 145 between them - and asked for a ford there. `Ford.SITES`

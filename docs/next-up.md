@@ -227,6 +227,15 @@ ford - a second raise reads the shoal's crown as the bed and adds a course to th
 first. **Not seen:** a deep or wide river is still the drawing's arithmetic, and the second crossing (below) has been
 read but not laid.
 
+**A road wades a written ford now, on both crossings.** `Ford.water(x, z)` answers a column of a ford's own footprint
+with the shoal's walk, `Roads.water` asks it before it asks the routes, and `RoadPlan.sections` keeps such a run as
+`<leg>_ford_<n>` - a road section between the two dry columns rather than a span - so the grade goes down the bank,
+the paving carries the shoal in the shoal's own stone, and nothing is stood. The new leg 6,205 -> 6,290 on -3,407 is
+planned straight for the reason the Last Bridge leg is: searched, it met water in four runs and none was the ford.
+**Leave alone:** `MAX_SPAN` - a written ford is asked before the span, so width no longer decides a crossing that is
+written down. **Not seen in a world:** a leg already laid keeps the bridge or the stone bar it laid until `/tmroad
+forget` and a re-plan.
+
 **A second crossing is written down, and it is the drawing's own numbers.** The owner sent four photographs of the
 two banks of the river west of the vale on 3 December 2026 - 6,244 and 6,276 on z -3,407, water at 145, the beds 134
 to 141 under it - and asked for a ford there. `Ford.SITES` holds `ford_6260_-3407`: the middle block and `x` for the

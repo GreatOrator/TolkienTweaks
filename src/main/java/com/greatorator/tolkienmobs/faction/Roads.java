@@ -176,7 +176,12 @@ public final class Roads {
 
             /* Last Bridge -> Rivendell*/
             new Named("tolkienmobs:roads/planned_5035_-2829_6205_-3407", Kind.WILD, false, at(5035, -2829),
-                    at(6205, -3407), null, false)
+                    at(6205, -3407), null, false),
+            // The leg exists to cross the ford at 6,260, -3,407, so it is planned as the line between its ends rather
+            // than searched: a searched line crosses a channel wherever the country and the toll make it cheapest,
+            // and what it meets is read where it meets it - which is not where the ford is.
+            new Named("tolkienmobs:roads/planned_6205_-3407_6290_-3407", Kind.WILD, false, at(6205, -3407),
+                    at(6290, -3407), null, true)
             );
     /**
      * Every road the world knows about, which is nothing until one is named.
@@ -484,6 +489,12 @@ public final class Roads {
      * run it exactly, so the caller names a reach of its own rather than the span's half-width.
      */
     public static Water water(int x, int z, int across) {
+        // A ford answers before the routes do. It is the river's own crossing, written down in Ford.SITES before
+        // any road was planned over it, and a road that meets its water wades the shoal whatever road that is -
+        // while a span is a fact about the water, a ford is a better one, and asking the routes first is what
+        // stood bridges over fords.
+        Water ford = Ford.water(x, z);
+        if (ford != null) return ford;
         for (Route route : ROUTES) {
             if (!(route instanceof Route.Crossing span)) continue;
             boolean alongX = span.alongX();

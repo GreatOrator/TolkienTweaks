@@ -1958,3 +1958,44 @@ of the crossing is frozen (ice at 6,245, 145), so the shoal's west end stands un
 
 **Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0. Changed:
 `faction/Ford.java`, `CHANGELOG.md`, `docs/next-up.md`, this file, `docs/rivendell-state.md`.
+
+## 3 December 2026 - a road wades a written ford instead of bridging it: both crossings now
+
+**What was asked.** The owner added the leg that comes down to the new ford - 6,205, -3,407 to 6,290, -3,407 - and saw
+it bridged, and asked for the roads to cross on the ford instead: this leg and the Greenway's at 1,321, -1,762.
+
+**Why they were bridged.** `RoadPlan.sections` cuts every run of drawn water out of a leg and stands a
+`Route.Crossing` on it, and `Roads.water` answered `Wet.SPAN` for every crossing. The `Wet.FORD` lane in
+`RoadCommands.carry` - surface at the survey's walk, stone down to the bed, water left standing - had no producer at
+all, so a ford was invisible to the planner: water was water, and a thirty-one column channel is well inside
+`MAX_SPAN` 96.
+
+**What went in.** `Ford.water(x, z)`: a column of a written ford's own footprint - the walk's half-width, the
+shoulder and the fan either side, and `CROSSING_REACH` 64 along the crossing - answers the ford's walk, the drawing's
+water at the ford's middle less the walk's depth (144 on 145 at 6,260; 69 on 70 at 1,321). `Roads.water` asks that
+first, so the answer is the water's rather than a road's. `RoadPlan.sections` keeps a run that meets a written ford
+as its own section - `<leg>_ford_<n>`, between the two dry columns, no pieces - instead of a span, and asks before
+`crossing`, so a ford too wide for `MAX_SPAN` is still a ford. `RoadCommands`' descent gained `stand(ground, x, z)`:
+a water column a ford covers is the shoal's crown, so the walk goes down the bank onto it rather than stopping at the
+water as it does at a span; and `carry` lays a ford's crossing in `FordShape.deposit`'s own top course rather than
+the country's grass and path.
+
+**The new leg is planned straight.** Searched, it met water four times - 6,270, -3,431; 6,276, -3,411; 6,248, -3,382
+and 6,265, -3,378 - because the walk crosses a channel wherever the toll is cheapest, and none of those runs was the
+ford. `Roads.Named`'s `straight` flag, which the Last Bridge leg already carries, plans it as the line between its
+ends, and that line passes over 6,260. Its id named a far end it does not have; it is
+`planned_6205_-3407_6290_-3407` now. `RoadProbe` grew the word `straight`, because the flag is what decides a ford
+leg and a probe that cannot try it cannot answer for one.
+
+**What the plan reads** (`ardaRoad -PprobeArgs="6205,-3407,6290,-3407,straight"` and the Greenway leg the same way):
+6,205 -> 6,244 road, 6,244 -> 6,276 the ford, 6,276 -> 6,290 road; and 1,321, -1,795 -> -1,783 road, -1,783 ->
+-1,741 the ford, -1,741 -> -1,732 road. The Greenway ford's section is exactly the two banks the table has held since
+November, and the new one is the channel 6,245..6,275 with a bank column either side.
+
+**Checked:** `./gradlew compileJava -x createMinecraftArtifacts -q --no-build-cache` exit 0, and the two plans above.
+**Not seen in a world:** no block has been laid, the walk height is the drawing's at the ford's middle rather than
+the save's, and a world that already laid either leg holds the bridge or stone bar it laid - a planned road is
+planned once - so it wants `/tmroad forget` and a re-plan to walk the ford. Changed: `faction/Ford.java`,
+`faction/Roads.java`, `faction/RoadPlan.java`, `faction/RoadCommands.java`,
+`tools/sampleprobe/com/greatorator/tolkienmobs/faction/RoadProbe.java`, `tools/sampleprobe.gradle`, `CHANGELOG.md`,
+`docs/next-up.md`, `docs/arda-roads.md`, `docs/rivendell-state.md`, this file.

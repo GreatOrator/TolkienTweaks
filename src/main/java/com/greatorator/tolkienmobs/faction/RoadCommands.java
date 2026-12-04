@@ -2014,7 +2014,7 @@ public final class RoadCommands {
                     break;
                 }
                 int x = x0 + node / deep, z = z0 + node % deep;
-                if (ground[node] == Integer.MIN_VALUE) ground[node] = surfaceAt(level, x, z);
+                if (ground[node] == Integer.MIN_VALUE) ground[node] = stand(surfaceAt(level, x, z), x, z);
                 if (ground[node] == WATER) continue;
                 for (int dx = -1; dx <= 1; dx++) {
                     for (int dz = -1; dz <= 1; dz++) {
@@ -2026,7 +2026,7 @@ public final class RoadCommands {
                         if (nx >= route.cityX0() && nx <= route.cityX1() && nz >= route.cityZ0() && nz <= route.cityZ1()) continue;
                         int at = (nx - x0) * deep + (nz - z0);
                         if (settled[at]) continue;
-                        if (ground[at] == Integer.MIN_VALUE) ground[at] = surfaceAt(level, nx, nz);
+                        if (ground[at] == Integer.MIN_VALUE) ground[at] = stand(surfaceAt(level, nx, nz), nx, nz);
                         if (ground[at] == WATER) continue;
                         int change = Math.abs(ground[at] - ground[node]);
                         double length = Math.sqrt(dx * dx + dz * dz);
@@ -2058,6 +2058,20 @@ public final class RoadCommands {
                 }
             }
             return !done;
+        }
+
+        /**
+         * The ground a walk may stand on at a column, or {@link #WATER} where it may not.
+         * <p>
+         * Water is the bridge's rather than the road's, and the walk steps round it - except at a ford, where the
+         * crossing is the road's own bed: a written ford's columns are the shoal's crown, so the walk goes down the
+         * bank onto the shoal and up the far one instead of stopping at the water as it does at a span. Asked only
+         * of a column that reads as water, so a span's own columns are still nothing a grade may be read from.
+         */
+        private static int stand(int ground, int x, int z) {
+            if (ground != WATER) return ground;
+            Roads.Water ford = Roads.water(x, z, CROSSING_ACROSS);
+            return ford != null && ford.kind() == Roads.Wet.FORD ? ford.walkOn() : WATER;
         }
 
         /** A height a grade can be read from, or nothing at all when that ground is water or has not been made. */
@@ -2733,7 +2747,13 @@ public final class RoadCommands {
         private void carry(ServerLevel level, int at, int into, Roads.Water over, boolean pier) {
             int seat = over.walkOn();
             level.getChunk(at >> 4, into >> 4);
-            level.setBlock(new BlockPos(at, seat, into), surface(route, at, into), 2);
+            // A ford is paved in the shoal's own stone. Its crown is the river's bed raised, and a road crossing it
+            // is a paving of that bed - the same course the shoal lays there - rather than the country's grass and
+            // path laid on water. A span's deck is still the road's own surface.
+            BlockState crossing = over.kind() == Roads.Wet.FORD
+                    ? FordShape.deposit(at, seat, into, 1, true, false).state(null)
+                    : surface(route, at, into);
+            level.setBlock(new BlockPos(at, seat, into), crossing, 2);
             laid++;
             if (over.kind() != Roads.Wet.FORD && !pier) return;
             int floor = Math.max(level.getMinY(), seat - 48);

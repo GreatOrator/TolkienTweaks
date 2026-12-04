@@ -3,6 +3,7 @@ package com.greatorator.tolkienmobs.faction;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.greatorator.tolkienmobs.world.registration.ArdaMap;
 import com.greatorator.tolkienmobs.world.registration.TolkienDimensions;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
@@ -92,6 +93,53 @@ public final class Ford {
     private static final List<Site> SITES = List.of(
             new Site("ford_1321_-1762", 1321, -1762, Direction.Axis.Z, WIDTH, DEPTH),
             new Site("ford_6260_-3407", 6260, -3407, Direction.Axis.X, WIDTH, DEPTH));
+
+    /**
+     * How far along a crossing a column may stand and still be that ford's: past either bank of any channel.
+     */
+    private static final int CROSSING_REACH = 64;
+
+    /**
+     * The written crossing a column belongs to, or null where no ford is written down over it.
+     * <p>
+     * A ford is a place rather than a line. The shoal is raised over the footprint {@link FordShape} gives it - the
+     * walk's half-width, the shoulder and the fan either side - so every column of that footprint is the same
+     * crossing however far a road's own line runs from the middle, and a road that meets the water anywhere on it
+     * has met the ford. What is read is the footprint's shape and not the water standing in a column, because the
+     * fan is laid over dry ground as well as wet.
+     */
+    static Site written(int x, int z) {
+        for (Site site : SITES) {
+            boolean alongX = site.along() == Direction.Axis.X;
+            int along = Math.abs((alongX ? x : z) - (alongX ? site.x() : site.z()));
+            int across = Math.abs((alongX ? z : x) - (alongX ? site.z() : site.x()));
+            if (across > Math.max(1, site.width() / 2) + 1 + FordShape.SHOULDER + FordShape.FAN) continue;
+            if (along > CROSSING_REACH) continue;
+            return site;
+        }
+        return null;
+    }
+
+    /**
+     * The crossing a road is told about at a column, or null where no ford is written down over its water.
+     * <p>
+     * This is the answer {@link Roads#water} gives before it asks the routes, and it is the whole of how a road
+     * comes to wade a ford instead of bridging it: a ford is the road's own bed - the shoal the river was given -
+     * so the crossing stands at the shoal's walk, one course under the water, rather than at a deck. The water's
+     * level is the drawing's at the ford's middle, which is the level the shoal is raised to; the banks are the
+     * ford's own line, a block either side of that middle, because nothing about a ford needs the pieces a span
+     * does. Asked only of water: a column of the fan that stands dry is the country's.
+     */
+    static Roads.Water water(int x, int z) {
+        Site site = written(x, z);
+        if (site == null || !ArdaMap.sample(x, z).river()) return null;
+        int level = ArdaMap.sample(site.x(), site.z()).water();
+        int walk = level - Math.max(1, site.depth());
+        boolean alongX = site.along() == Direction.Axis.X;
+        return new Roads.Water(alongX ? site.x() - 1 : site.x(), alongX ? site.z() : site.z() - 1,
+                alongX ? site.x() + 1 : site.x(), alongX ? site.z() : site.z() + 1, level, walk,
+                Roads.Wet.FORD);
+    }
 
     /** Where a world keeps the list of fords it has already been given, beside the level's own folders. */
     private static final String MARKER = "fords.txt";

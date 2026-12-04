@@ -92,7 +92,9 @@ the way between them.
   painted road there read as a staircase. Worldgen will have to answer the same question at this bank.
 - **Water.** Shaping ground cannot bridge a river. `docs/rivendell-state.md` already says the Ford is
   water and banks with no bridge — "nothing places a road or a bridge over the Bruinen yet". A route that
-  crosses water needs a ford, a bridge structure, or to stop at the bank.
+  crosses water needs a ford, a bridge structure, or to stop at the bank. A ford written into `Ford.SITES` is
+  walked rather than bridged now: `Roads.water` answers it before the routes, the plan keeps the water as a road
+  section of its own, and the paving carries the shoal. Water with no ford written down is still the span's.
 - **Steep ground.** A road up the High Pass either switchbacks or is cut as a shelf; the reference's flat
   radius does neither, it just flattens whatever was there.
 

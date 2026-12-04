@@ -570,6 +570,7 @@ final class RoadPlan {
         int fromZ = from.getZ();
         int dry = 1;
         int bridges = 0;
+        int forges = 0;
         // The end of the last run of water on the line, and whether a later run met the same channel again.
         int lastWater = -1;
         boolean doubled = false;
@@ -608,6 +609,32 @@ final class RoadPlan {
                 endZ = ground.get(began - 1)[1];
                 endIndex = began - 1;
                 break;
+            }
+            // A crossing written down as a ford is walked rather than bridged. The shoal is already in the
+            // river's bed - Ford raises every written one at the world's start - so the stretch between the two
+            // dry columns is an ordinary road: the pass grades down the bank onto the shoal's walk, carries the
+            // water at the shoal's own height, and climbs the far bank. Nothing is stood and nothing is levelled
+            // to a deck. It is asked before the span so a ford too wide for MAX_SPAN is still a ford, and so a
+            // road that meets one is never given the bridge the water would otherwise take.
+            int[] middleOfRun = ground.get((began + ended) / 2);
+            if (Ford.water(middleOfRun[0], middleOfRun[1]) != null) {
+                int[] nearBank = ground.get(began - 1);
+                int[] farBank = ground.get(ended + 1);
+                if (Math.hypot(nearBank[0] - fromX, nearBank[1] - fromZ) >= 1.0D) {
+                    String name = dry == 1 ? id : id + "_" + dry;
+                    sections.add(new Route.Riverless(name, 0, 0, 0, 0, fromX, fromZ, nearBank[0], nearBank[1]));
+                    marks.put(name, marks(ground, cursor, began, false));
+                    dry++;
+                }
+                String name = id + "_ford_" + (forges + 1);
+                forges++;
+                sections.add(new Route.Riverless(name, 0, 0, 0, 0, nearBank[0], nearBank[1], farBank[0],
+                        farBank[1]));
+                fromX = farBank[0];
+                fromZ = farBank[1];
+                cursor = ended;
+                lastWater = ended;
+                continue;
             }
             Span span = crossing(id + "_bridge_" + (bridges + 1), ground, began, ended);
             if (span.crossing() == null) return new Plan(List.of(), span.refusal(), false);
