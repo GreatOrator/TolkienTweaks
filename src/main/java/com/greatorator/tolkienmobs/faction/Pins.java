@@ -109,7 +109,7 @@ public final class Pins extends SavedData {
             Map.entry("forsakeninn", new BlockPos(3462, 136, -2756)),
             // The milestones of four towns, on the blocks the owner walked on 4 December 2026: his own feet, so the stone
             // takes the air he stood in. `Sites.STANDING` names each one, and a key here with no row there stands
-            // nothing - Hobbiton's stone and Gundabad's are laid by `MilestoneHandler` instead, the first from
+            // nothing of a town's - Hobbiton's stone and Gundabad's are laid by `MilestoneHandler` instead, the first from
             // `ArdaMap.hobbitonMilestone`, the second from the ammolite he set into the gate's facade.
             Map.entry("bucklebury.stone", new BlockPos(1483, 93, -3225)),
             Map.entry("bree.stone", new BlockPos(2031, 124, -3374)),
@@ -234,6 +234,12 @@ public final class Pins extends SavedData {
             // him now.
             Map.entry(Sites.ELLADAN_CAMP + ".end", new BlockPos(4648, 117, -3314)),
             Map.entry(Sites.ELLADAN_CAMP + ".keeper", new BlockPos(4645, 117, -3308)),
+            // The stones that stand at the two camps, on the blocks the owner walked on 5 December 2026: 4,643, 117,
+            // -3,315 at Thorenhad's fire and 4,813, 120, -2,888 at Barachen's, both west of the camp doors. A camp's
+            // stone travels with the camp rather than with a page, so `Sites.stoneAt` reads these keys before it
+            // measures a spot beside the door; the y is the stone's own block, as Hobbiton's is.
+            Map.entry(Sites.ELLADAN_CAMP + ".stone", new BlockPos(4643, 117, -3315)),
+            Map.entry(Sites.BARACHENS_CAMP + ".stone", new BlockPos(4813, 120, -2888)),
             // Where the road out of the valley's crossing ends and the next one begins: the marker at 4972 is both,
             // so the road south to Thorenhad starts here rather than at the water.
             // The ford's marker as the redux world reads it: one block west of where it was first written down, and
@@ -252,12 +258,16 @@ public final class Pins extends SavedData {
             // Chapter two's camp, walked at the High Pass's east mouth: 8215, -3674 is the corner the 28 by 22 camp
             // is laid from, so its south wall stands on the doorway the scout marked at 8229, -3652 and its floor runs
             // twelve blocks north of it, where he stood inside it at 8233, -3664. The .end is that doorway's road
-            // block, the ground outside the wall the camp's own track leaves from.
-            Map.entry(Sites.GLOIN_CAMP, new BlockPos(8215, 181, -3674)),
-            Map.entry(Sites.GLOIN_CAMP + ".end", new BlockPos(8229, 180, -3652)),
+            // block, the ground outside the wall the camp's own track leaves from. **The y is 224, re-walked on 5
+            // December 2026**: the old 180 and 181 were a reading of the drawing before the camp was ever stood, and
+            // the save's own ground at the corner is grass at 224 and coarse dirt at 223 under the fire - the camp
+            // floor is 224, and the .end takes the air over the cobbled step outside the wall at 223. A seat measures
+            // the ground it finds, so the build never stood in the air; every jump to it did.
+            Map.entry(Sites.GLOIN_CAMP, new BlockPos(8215, 224, -3674)),
+            Map.entry(Sites.GLOIN_CAMP + ".end", new BlockPos(8229, 223, -3652)),
             // The camp's own name, written at the middle of the footprint the pin above lays: a page that names
             // Glóin's camp asks for ground by the name, and the middle is where the fire and the man at it stand.
-            Map.entry("gloin", new BlockPos(8229, 180, -3663)),
+            Map.entry("gloin", new BlockPos(8229, 224, -3663)),
             // The departure's own courtyard, read off eleven marker blocks laid on the staging plaza at
             // 5117, -3409 on 10 November 2026 - one block per body, the mithril one Elrond's. The blocks were
             // a survey and are not wanted again: they stand in the world they were laid in and in no other, so

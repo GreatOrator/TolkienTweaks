@@ -2163,3 +2163,32 @@ mouth's block is the one the old north face's door named.
 **Not seen in a world:** the pair has not been raised since the move - no cut, no placement, no walk - so the shelf's
 ground under the door and the ridge the cut runs into are read from the drawing, and the turned template has been read
 back from its own file rather than seen standing in Minecraft.
+
+## The camps' stones and Glóin's ground - 5 December 2026
+
+The owner walked the full list again - Elladan's camp and its stone, Barachen's camp and its stone, the wood ruin, the
+four crags, Glóin's camp, the goblins and the shelter camp, the six towns with their stones, and Weathertop - and it
+was nearly all already right, including the two camps and four crags he had doubted. Three numbers were not, and are
+in the source now.
+
+**Glóin's camp was 44 blocks out in y.** `Pins` and `Marks` had 180/181, which was the drawing's reading before the
+camp was ever stood; the Mod Test save has grass at 224 on the corner column and coarse dirt at 223 under the fire.
+The pin, the `.end`, the `gloin` name and both marks are 224 now, with the `.end` at 223 - the air over the cobbled
+step outside the wall. The seat measures its own ground, so the build was never in the air; the jumps were.
+
+**The two camps' stones are pins.** The stones he walked stand at 4,643, 117, -3,315 (Thorenhad) and 4,813, 120,
+-2,888 (Barachen's fire), both west of the door; `Sites.stoneAt` had been measuring its own spot beside each door,
+two blocks out and one aside. `Sites.stoneAt` now reads a `<structure>.stone` pin first, replacing a marker left
+under it, the way the towns' `STANDING` stones already work. No `.stone` pin exists for any other building, so
+nothing else moves. `Sites.isStructure` has `.stone` in its role list now, beside `.keeper`, `.body`, `.end` and
+`.road`, so a stone key is never read as a building.
+
+**The rest of the list:** the goblins jump is 7,177, 266, -3,987 (the snow shelf two west of the door, walked, in
+place of the drawing's block five west); the shelter camp has a mark at 7,220, 275, -3,978, the ground outside its
+mouth - its pin is the cut's own corner, which is rock; and the third crag's mark is 117, his feet one over the
+marker its road ends on, which keeps 116. Every other number in the list matched what was written.
+
+**Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF. **Not seen in a world:** the stones are not
+standing at the new pins yet - they stand the next time a player comes within reach of either camp, which is also
+when an old world catches up its stone - and no jump was taken. The terrain faults at the river fork and the city's
+north skirt are still diagnosed and untouched. Gundabad is the next walk.

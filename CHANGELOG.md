@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Glóin's camp is at y 224, and the last of the walked numbers are in.** The owner walked the whole list again on
+  5 December 2026 - both camps, the four crags, the ruin, the towns and their stones, Weathertop - and almost all of
+  it was already right. What was not: Glóin's camp was pinned and marked at 180/181, a reading of the drawing before
+  the camp was stood, while the save's own ground is grass at 224 and coarse dirt at 223, so every jump to it arrived
+  forty-four blocks under the floor; the pin, its `.end`, the `gloin` name and both marks are 224 now (the `.end` 223,
+  the air over the cobbled step outside the wall). The third crag's mark is his feet at 117, one over the marker its
+  road ends on, which keeps 116. The goblins jump is 7,177, 266, -3,987, the snow shelf two west of the door, in place
+  of the drawing's un-walked block five west; the shelter camp has a mark at last, 7,220, 275, -3,978, the ground
+  outside its mouth, where its pin is the cut's own corner in the rock. **The two camps' stones are pinned.** The
+  owner walked them at 4,643, 117, -3,315 and 4,813, 120, -2,888, neither of which is where `stoneAt` measures one
+  beside a door, so `Pins.SOURCE` carries `…elledancamp.stone` and `…barachans_camp.stone`, and `Sites.stoneAt` now
+  reads that pin before the door's own answer - an ammolite marker under it is replaced, as a town's stone does -
+  and `Sites.isStructure` skips a `.stone` key for the same reason it already skips `.keeper`, `.body`, `.end` and
+  `.road`, so a stone is not read as a template to raise.
+  **Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF. **Not seen in a world:** the stones are not
+  standing at the new pins yet, and nothing here was walked again after the change; Gundabad is still to come.
+
 - **The goblin cave and its shelter camp stand in the northern massif now, both ways in facing west.** The owner
   walked the pair into the Misty Mountains on 4 December 2026: the goblin door at 7,179, 265, -3,988 on the shelf north
   of the vale, and the shelter camp at 7,222, 275, -3,978 above and east of it, its own mouth on the same compass. Both

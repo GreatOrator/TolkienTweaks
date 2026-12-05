@@ -1297,7 +1297,7 @@ public final class Sites extends SavedData {
     /** Whether a pin's key is a template to build, as against a name to announce or a role at a build. */
     private static boolean isStructure(String key) {
         if (!key.contains("/")) return false;
-        for (String role : List.of(KEEPER_PIN, BODY_PIN, ".end", ".road")) {
+        for (String role : List.of(KEEPER_PIN, BODY_PIN, STONE_PIN, ".end", ".road")) {
             if (key.endsWith(role)) return false;
         }
         return true;
@@ -2483,6 +2483,8 @@ public final class Sites extends SavedData {
     /** The pin a building's man or animal is written under once a scout has marked where it goes. */
     private static final String KEEPER_PIN = ".keeper";
     private static final String BODY_PIN = ".body";
+    /** The pin a building's own travel stone is written under once a scout has walked its spot. */
+    private static final String STONE_PIN = ".stone";
 
     /**
      * The spot a role was pinned at, consuming a scout's marker if one is still standing there: a block of
@@ -2548,8 +2550,14 @@ public final class Sites extends SavedData {
                                 ServerPlayer player) {
         String name = STONE_NAMES.get(structure);
         if (name == null) return;
-        BlockPos spot = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                besideDoor(corner, size, seat));
+        // A stone a scout has walked is where it stands: the pin is the block, as it is for a town's stone, and an
+        // ammolite marker left under it is what the stone replaces. A building with no stone pin keeps the door's own
+        // answer, two blocks out and one aside.
+        BlockPos walked = Pins.at(level, structure + STONE_PIN);
+        BlockPos beside = walked != null ? walked : besideDoor(corner, size, seat);
+        BlockPos spot = level.getBlockState(beside).is(TolkienBlocks.BLOCK_AMMOLITE.get())
+                ? beside
+                : level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, beside);
         Stones.stone(level, spot, name, player);
     }
 

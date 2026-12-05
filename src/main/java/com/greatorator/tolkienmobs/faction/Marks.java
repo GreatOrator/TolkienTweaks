@@ -73,20 +73,25 @@ public final class Marks {
             // The ruin the black horse lies in, at the wall a page sends a player to.
             Map.entry(Sites.WOOD_RUIN, new BlockPos(4787, 121, -3059)),
             // The stone's three crags and Matuna's lair, each at the point the chapter's roads arrive on rather than at
-            // the corner of the hill's box: an arrow to a crag is an arrow to its way in.
+            // the corner of the hill's box: an arrow to a crag is an arrow to its way in. The third is the feet over
+            // the marker its road ends on, re-walked on 5 December 2026; the marker itself keeps its own course.
             Map.entry(Sites.TROLL_CAVE, new BlockPos(4515, 115, -2446)),
             Map.entry(Sites.TROLL_CAVE_2, new BlockPos(4624, 117, -2480)),
-            Map.entry(Sites.TROLL_CAVE_3, new BlockPos(4562, 116, -2398)),
+            Map.entry(Sites.TROLL_CAVE_3, new BlockPos(4562, 117, -2398)),
             Map.entry(Sites.TROLL_CAVE_4, new BlockPos(4684, 122, -3050)),
             // Glóin's camp at the east mouth of the pass: its doorway, which the catalogue's name for the camp and the
-            // camp's own template both answer with.
-            Map.entry("gloin", new BlockPos(8229, 180, -3654)),
-            Map.entry(Sites.GLOIN_CAMP, new BlockPos(8229, 180, -3654)),
-            // The goblin fires, at the way in the owner sited them at on 4 December 2026: the shelf five west of the
-            // door at 7,179, 266, -3,988, which is the ground a player arrives on and walks the last few blocks of. Read
-            // off the drawing - the column there tops at 267 - and not walked, so it is the one number here nobody has
-            // stood on yet.
-            Map.entry("goblins", new BlockPos(7174, 268, -3988)),
+            // camp's own template both answer with. Re-walked on 5 December 2026 at 224, the camp's own floor - the
+            // old 180 was the drawing's reading and put a jump forty-four blocks into the hill under him.
+            Map.entry("gloin", new BlockPos(8229, 224, -3654)),
+            Map.entry(Sites.GLOIN_CAMP, new BlockPos(8229, 224, -3654)),
+            // The goblin fires, at the way in the owner sited them at on 4 December 2026 and walked on 5 December:
+            // 7,177, 266, -3,987, two blocks west of the door on the snow shelf outside it. It replaces the block read
+            // off the drawing five west of the door, which topped at 267 and was never stood on.
+            Map.entry("goblins", new BlockPos(7177, 266, -3987)),
+            // The shelter camp beyond that door: the shelf outside its mouth, 7,220, 275, -3,978, walked on
+            // 5 December 2026. Its pin is the cut's own corner - two east and twelve south of this, in the rock - so
+            // the mark is what puts a caller on the ground the camp opens onto.
+            Map.entry("sheltercave", new BlockPos(7220, 275, -3978)),
             // Gundabad: the hold's own gate ground rather than the corner of its 122 by 183 plan, so a jump arrives at
             // the way in and a board measures to the door.
             Map.entry("gundabad", new BlockPos(5578, 190, -6833)),
