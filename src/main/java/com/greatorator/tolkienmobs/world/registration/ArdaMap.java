@@ -1993,6 +1993,222 @@ public final class ArdaMap {
     }
 
     /**
+     * How far the ground stands from the nearest drawn river, sampled every {@link #RUN_STEP} blocks over the
+     * window the vale gives way in, and the level of that river's water at each sample.
+     * <p>
+     * The run used to be walked in eight rays four blocks at a time. A channel narrow enough to run diagonally
+     * between two of those steps was missed for whole columns, and a column that found no water kept the
+     * massif's crown: north-east of Rivendell it stood seventy to eighty blocks over the bank beside it, in
+     * spikes one column wide. A field cannot step over a channel, and read between its samples it answers a
+     * continuous run, so the cut's contour is continuous too. The profile the run is read into -
+     * {@link #mouthRise} over {@link #MOUTH_RUN} - is unchanged.
+     */
+    private static volatile float[] riverRuns;
+    /** The nearest drawn river's water level at each sample of {@link #riverRuns}. */
+    private static volatile short[] riverLevels;
+    /** The run field's own bounds: its west and north, and its size in samples. */
+    private static volatile int runWest;
+    private static volatile int runNorth;
+    private static volatile int runWide;
+    private static volatile int runDeep;
+    /** How many blocks apart the run field's samples stand. */
+    private static final int RUN_STEP = 4;
+    /** The run of a sample with no drawn river anywhere in the field. */
+    private static final float NO_RUN = Float.MAX_VALUE;
+
+    /**
+     * Builds the run field: the drawn rivers in the vale's window seeded at a sample's half width, then the
+     * run grown out from them, each sample taking the water level of the river nearest it.
+     * <p>
+     * The window reaches {@link #WATER_REACH} past where the vale can cut, so a column at the fall's own edge
+     * still reads the water the old walk would have found from it. Only the rivers' own columns are seeded -
+     * lakes keep their shore by a rule of their own - and the mask's cells are the search's hint: a cell drawn
+     * as river is read a block at a time, and the cells about it too, because the drawing's edge is read
+     * between pixels and a column of a channel can sit just over a cell's line.
+     */
+    private static void buildRiverRuns() {
+        int blocks = Math.max(1, ArdaMasks.maskBlocks());
+        int margin = VALLEY_RIM + (int) Math.ceil(VALLEY_RIM * Math.abs(RIDGE_SWING))
+                + VALLEY_FALL + WATER_REACH + RUN_STEP;
+        int west = (int) Math.floor(VALLEY_X - VALLEY_HALF_X) - margin;
+        int north = (int) Math.floor(VALLEY_Z - VALLEY_HALF_Z) - margin;
+        int east = (int) Math.ceil(VALLEY_X + VALLEY_HALF_X) + margin;
+        int south = (int) Math.ceil(VALLEY_Z + VALLEY_HALF_Z) + margin;
+        int wide = (east - west) / RUN_STEP + 1;
+        int deep = (south - north) / RUN_STEP + 1;
+        float[] runs = new float[wide * deep];
+        short[] levels = new short[wide * deep];
+        java.util.Arrays.fill(runs, NO_RUN);
+        int maskWest = ArdaMasks.maskWest();
+        int maskNorth = ArdaMasks.maskNorth();
+        int fromColumn = Math.floorDiv(west - maskWest, blocks) - 1;
+        int toColumn = Math.floorDiv(east - maskWest, blocks) + 1;
+        int fromRow = Math.floorDiv(north - maskNorth, blocks) - 1;
+        int toRow = Math.floorDiv(south - maskNorth, blocks) + 1;
+        int cellWide = toColumn - fromColumn + 1;
+        int cellDeep = toRow - fromRow + 1;
+        // The cells drawn as river, then the ring about them: a cell's own blocks are read, and the blocks of
+        // its eight neighbours, so a channel crossing the cell's line is not left between two of them.
+        boolean[] scanned = new boolean[cellWide * cellDeep];
+        for (int row = 0; row < cellDeep; row++) {
+            for (int column = 0; column < cellWide; column++) {
+                if (!ArdaMasks.riverCell(fromColumn + column, fromRow + row)) {
+                    continue;
+                }
+                for (int nearRow = Math.max(0, row - 1); nearRow <= Math.min(cellDeep - 1, row + 1); nearRow++) {
+                    for (int nearColumn = Math.max(0, column - 1); nearColumn <= Math.min(cellWide - 1, column + 1);
+                            nearColumn++) {
+                        scanned[nearRow * cellWide + nearColumn] = true;
+                    }
+                }
+            }
+        }
+        for (int row = 0; row < cellDeep; row++) {
+            for (int column = 0; column < cellWide; column++) {
+                if (!scanned[row * cellWide + column]) {
+                    continue;
+                }
+                int cellWest = maskWest + (fromColumn + column) * blocks;
+                int cellNorth = maskNorth + (fromRow + row) * blocks;
+                for (int z = Math.max(north, cellNorth); z <= Math.min(south, cellNorth + blocks - 1); z++) {
+                    for (int x = Math.max(west, cellWest); x <= Math.min(east, cellWest + blocks - 1); x++) {
+                        if (!ArdaMasks.river(x, z)) {
+                            continue;
+                        }
+                        int sample = (z - north) / RUN_STEP * wide + (x - west) / RUN_STEP;
+                        if (runs[sample] != NO_RUN) {
+                            continue;
+                        }
+                        // A sample's own middle stands half its width from the nearest of the channel's
+                        // blocks, so the run it is seeded with is half a step rather than nothing.
+                        runs[sample] = RUN_STEP / 2.0F;
+                        levels[sample] = (short) Math.max(SEA_LEVEL, drawnWater(x, z));
+                    }
+                }
+            }
+        }
+        // Two sweeps, the second back up the field, carry each seed's run across it: the first from the west and
+        // north, the second from the east and south. The level travels with the run, so the water a column gives
+        // way to is the nearest river's own.
+        float across = RUN_STEP;
+        float diagonal = RUN_STEP * 1.4142135F;
+        for (int row = 0; row < deep; row++) {
+            for (int column = 0; column < wide; column++) {
+                nearRun(runs, levels, wide, deep, column - 1, row, column, row, across);
+                nearRun(runs, levels, wide, deep, column - 1, row - 1, column, row, diagonal);
+                nearRun(runs, levels, wide, deep, column, row - 1, column, row, across);
+                nearRun(runs, levels, wide, deep, column + 1, row - 1, column, row, diagonal);
+            }
+        }
+        for (int row = deep - 1; row >= 0; row--) {
+            for (int column = wide - 1; column >= 0; column--) {
+                nearRun(runs, levels, wide, deep, column + 1, row, column, row, across);
+                nearRun(runs, levels, wide, deep, column + 1, row + 1, column, row, diagonal);
+                nearRun(runs, levels, wide, deep, column, row + 1, column, row, across);
+                nearRun(runs, levels, wide, deep, column - 1, row + 1, column, row, diagonal);
+            }
+        }
+        runWest = west;
+        runNorth = north;
+        runWide = wide;
+        runDeep = deep;
+        riverLevels = levels;
+        // Last, so a reader that sees the field sees its bounds and levels with it.
+        riverRuns = runs;
+    }
+
+    /** Carries one sample's run and level to a neighbour, if the neighbour stands further from water. */
+    private static void nearRun(float[] runs, short[] levels, int wide, int deep,
+            int fromColumn, int fromRow, int toColumn, int toRow, float step) {
+        if (fromColumn < 0 || fromRow < 0 || fromColumn >= wide || fromRow >= deep) {
+            return;
+        }
+        int from = fromRow * wide + fromColumn;
+        if (runs[from] == NO_RUN) {
+            return;
+        }
+        int to = toRow * wide + toColumn;
+        float through = runs[from] + step;
+        if (through >= runs[to]) {
+            return;
+        }
+        runs[to] = through;
+        levels[to] = levels[from];
+    }
+
+    /** The run field, built on first use, or null where the mask has no cells to build it from. */
+    private static float[] runField() {
+        float[] runs = riverRuns;
+        if (runs == null) {
+            synchronized (BRUINEN_LOCK) {
+                runs = riverRuns;
+                if (runs == null) {
+                    buildRiverRuns();
+                    runs = riverRuns;
+                }
+            }
+        }
+        return runs;
+    }
+
+    /**
+     * How far a column stands from the nearest drawn river, read between the run field's samples, or -1 where
+     * the column is outside the field.
+     */
+    private static double riverRun(int blockX, int blockZ) {
+        float[] runs = runField();
+        if (runs == null) {
+            return -1.0D;
+        }
+        double across = (blockX - runWest) / (double) RUN_STEP;
+        double along = (blockZ - runNorth) / (double) RUN_STEP;
+        if (across < 0.0D || along < 0.0D || across > runWide - 1 || along > runDeep - 1) {
+            return -1.0D;
+        }
+        int west = (int) Math.floor(across);
+        int north = (int) Math.floor(along);
+        int east = Math.min(runWide - 1, west + 1);
+        int south = Math.min(runDeep - 1, north + 1);
+        double shareX = across - west;
+        double shareZ = along - north;
+        double total = 0.0D;
+        double sum = 0.0D;
+        for (int corner = 0; corner < 4; corner++) {
+            int column = corner % 2 == 0 ? west : east;
+            int row = corner < 2 ? north : south;
+            float value = runs[row * runWide + column];
+            if (value == NO_RUN) {
+                continue;
+            }
+            double weight = (corner % 2 == 0 ? 1.0D - shareX : shareX)
+                    * (corner < 2 ? 1.0D - shareZ : shareZ);
+            sum += value * weight;
+            total += weight;
+        }
+        return total <= 0.0D ? -1.0D : sum / total;
+    }
+
+    /**
+     * The water level of the drawn river nearest a column, or {@link Integer#MIN_VALUE} outside the run field.
+     * Read nearest rather than between samples: a level is a fact about one channel, not something that fades
+     * into another's.
+     */
+    private static int riverRunLevel(int blockX, int blockZ) {
+        float[] runs = runField();
+        short[] levels = riverLevels;
+        if (runs == null || levels == null) {
+            return Integer.MIN_VALUE;
+        }
+        int column = (int) Math.round((blockX - runWest) / (double) RUN_STEP);
+        int row = (int) Math.round((blockZ - runNorth) / (double) RUN_STEP);
+        if (column < 0 || row < 0 || column >= runWide || row >= runDeep) {
+            return Integer.MIN_VALUE;
+        }
+        int level = levels[row * runWide + column];
+        return level == 0 ? Integer.MIN_VALUE : level;
+    }
+
+    /**
      * How high the ground beside a drawn river may stand, or {@link Integer#MAX_VALUE} where no river's valley reaches.
      * <p>
      * Read between cells, like the dale's bank and for the same reason: a cell's own height held for eight blocks of
@@ -2594,6 +2810,8 @@ public final class ArdaMap {
         daleBanks = null;
         riverBanks = null;
         riverRises = null;
+        riverRuns = null;
+        riverLevels = null;
     }
 
     /** How far the valley has been raised above where the city was planted, in blocks. */
@@ -2803,9 +3021,9 @@ public final class ArdaMap {
      * river runs through, it is a slot cut in a plateau. So the ground climbs away from any water on one curve,
      * {@link #mouthRise}, and both rivers open the massif into a valley instead of a trench.
      * <p>
-     * The nearest water is the branch's own course, measured exactly, or the nearest drawn river column found
-     * in eight directions: the walk out to it is the bank's run, and its surface is the level the ground has
-     * to come down to. Nothing is done where the column already stands no higher than that.
+     * The nearest water is the branch's own course, measured exactly, or the nearest drawn river read from the
+     * run field: the distance to it is the bank's run, and its surface is the level the ground has to come down
+     * to. Nothing is done where the column already stands no higher than that.
      */
     private static int giveWay(int blockX, int blockZ, int height) {
         // The course is measured where it runs, and its two ends are water: the city's at the mouth and
@@ -2833,48 +3051,17 @@ public final class ArdaMap {
                 level = bruinenWater(at[0]);
             }
         }
-        for (int step = 0; step < 8; step++) {
-            double dirX = Math.cos(step * Math.PI / 4.0D);
-            double dirZ = Math.sin(step * Math.PI / 4.0D);
-            for (int reach = 4; reach <= WATER_REACH; reach += 4) {
-                int px = blockX + (int) Math.round(dirX * reach);
-                int pz = blockZ + (int) Math.round(dirZ * reach);
-                // Every drawn river the walk meets opens the massif, whichever side of the valley's middle
-                // it lies on. There was a guard here until 4 December 2026: a sample east of the middle, the
-                // floor's own middle at x 6859, dropped the whole ray it lay on, and giving way to the drawn
-                // Bruinen on the valley's east side brought that flank down to the river - a valley behind
-                // the city that wanted none. The guard was worse than what it stopped. A column four blocks
-                // east of the line had no ray left that qualified in any direction, found no water at all,
-                // kept the massif's own crown, and the line stood as a face the height of the massif: 130
-                // blocks of it at x 6863 north of the vale, the wall the owner walked into, with the drawn
-                // Bruinen buried under a flat 318 crown east of it and the water showing through in patches
-                // where a column escaped. A half-plane cannot be drawn through a river that crosses it and
-                // leave no face along the cut, so there is no half-plane: the bank climbs away from the water
-                // on both sides of the vale now, on the one curve ({@link #mouthRise}) that reaches the crown
-                // a full run out, and the only face left in the window is the floor's own edge under the
-                // build's walls. Measured on 4 December 2026, flood-filling the same 500 by 300 window: 271
-                // steps of sixty blocks or more before, 27 after.
-                if (!ArdaMasks.river(px, pz)) {
-                    continue;
-                }
-                // The walk is coarse, and four blocks of error in the run is a step in the ground it
-                // shapes, so the water's own edge is found a block at a time from where the walk met it.
-                int edge = reach;
-                for (int back = 1; back <= 3; back++) {
-                    if (!ArdaMasks.river(blockX + (int) Math.round(dirX * (reach - back)),
-                            blockZ + (int) Math.round(dirZ * (reach - back)))) {
-                        break;
-                    }
-                    edge = reach - back;
-                }
-                double away = edge - 2.0D;
-                if (away < run) {
-                    run = away;
-                                    // The water it gives way to is the water that is drawn there: the range's lift is not
-                // the river's level, and ground lowered to the lifted one still stands over the channel.
-                level = Math.max(SEA_LEVEL, drawnWater(px, pz));
-                }
-                break;
+        // The nearest drawn river is read from the run field rather than walked for. The walk sampled eight
+        // rays four blocks at a time, and a channel thin enough to run diagonally between two of those steps
+        // was missed for whole columns: those columns found no water, kept the massif's crown, and stood as
+        // one-column towers seventy to eighty blocks over the bank beside them. The field cannot step over a
+        // channel, and its run is continuous, so the contour of the cut is too.
+        double drawnRun = riverRun(blockX, blockZ);
+        if (drawnRun >= 0.0D && drawnRun < run) {
+            int drawnLevel = riverRunLevel(blockX, blockZ);
+            if (drawnLevel != Integer.MIN_VALUE) {
+                run = drawnRun;
+                level = drawnLevel;
             }
         }
         // The course's own distance is exact however far a column stands from it, so the rock can give way

@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+
+- **The massif north-east of Rivendell no longer leaves one-column towers over the river.** `giveWay` found the nearest
+  drawn river by walking eight rays four blocks at a time. A channel narrow enough to run diagonally between two of
+  those steps was missed for whole columns; a column that found no water kept the massif's crown, so the bank came out
+  as spikes 70 to 80 blocks high one column wide (299 against 214 beside it, on the line from 7,136, -3,888 to 7,176,
+  -3,928), and the whole north-east skirt was a plateau where the cone should have been. The run is now read from a
+  cached field of distances to the drawn river columns, sampled every four blocks over the vale's own window and
+  `WATER_REACH` past it, and read between its samples, so the run is continuous and cannot step over a channel. Each
+  sample carries the water level of the river nearest it, grown out with the distance, so the ground still comes down
+  to the nearest channel's own level. The field is seeded from the mask's river cells and the ring of cells about them
+  (eight blocks square, and the drawing's edge is read between pixels), built once under `BRUINEN_LOCK`, and dropped
+  by `liftTo` with the river banks it belongs beside. Nothing about the cut's profile changed: `mouthRise`,
+  `MOUTH_RUN`, the ribs and the seam are untouched, and the branch's own course is still measured exactly. **Checked:**
+  `compileJava` exit 0, `git diff --check` clean, no lone LF. Probed before and after, box 7,100 -3,930 to 7,210
+  -3,860 step 4: the tallest column fell from 299 to 238 and the largest step between neighbouring samples from 83 to
+  4 blocks; the recorded tower line (7,136, -3,888 to 7,176, -3,928) reads 216, 216, 217, 218, 220, 223, where it was
+  299, 296, 293, 292, 291, 293, and z -3,904 reads 216 to 226 instead of 216, 292, 219, 292. A 1,200 by 1,100 window
+  over the vale has no step over 40 blocks outside the city's own floor edge and the drawn river's bank. **Not seen in
+  a world:** nothing was loaded; the probe is arithmetic only.
+
 - **The Great East Road's last stretch no longer freezes at the bridge, and sign posts stand on the ground.**
   The road to the Last Bridge (`planned_3535_-2740_4955_-2803`) began from the bridge on 4 December, walked one bend,
   and stopped: a search writes nothing, but the tick gated every pass on `RoadJob.head()`, which while searching is

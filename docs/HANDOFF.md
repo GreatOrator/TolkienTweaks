@@ -2222,3 +2222,32 @@ canopies stay where they are; there is no rule that moves a planted post.
 **Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF. **Not seen in a world:** no pass was stepped
 and no post planted after the change. The road's own note was written mid-search, so the world should ask for that
 section again and the search should now finish wherever the owner meets it.
+
+## The towers north-east of Rivendell - 5 December 2026
+
+The owner reported one-column towers 70 to 80 blocks high on the ridge north-east of the vale, along the line from
+7,136, -3,888 to 7,176, -3,928. `giveWay` was walking eight rays out from the column four blocks at a time and taking
+the first `ArdaMasks.river` sample each ray met. A channel thin enough to run diagonally between two of those samples
+was missed outright for some columns; a column that found no water kept the massif's crown, while its neighbours - whose
+rays happened to cross the channel - came down the `mouthRise` cone to the water. The probe showed the fault exactly:
+299 at the tower columns against 214 beside them, a largest 4-block step of 83 blocks, and rows that alternated between
+about 292 and 220.
+
+**The run is a field now.** `buildRiverRuns` seeds every drawn river column in the vale's window at four-block samples
+(the window is the floor rectangle plus `VALLEY_RIM`, `VALLEY_FALL` and `WATER_REACH`, so it reaches past where the vale
+can cut), grows the distance out from the seeds two sweeps, and carries the nearest seed's water level with it; the
+seeding reads the mask's river cells and the eight cells about each, because a cell is eight blocks square and the
+drawing's edge is read between pixels, so a channel crossing a cell's line is still found. `riverRun` reads the field
+between samples and `riverRunLevel` takes the nearest sample's level; `giveWay` takes the smaller of that run and the
+branch course's exact distance. The field is built once under `BRUINEN_LOCK` like `riverBanks`, and `liftTo` drops it
+with the banks, since a raised world changes the drawn water's level. `mouthRise`, `MOUTH_RUN`, the ribs and the seam
+are untouched - only where the run comes from changed - and the branch's own course is still measured exactly.
+
+**Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF. Probed before and after over box 7,100 -3,930
+to 7,210 -3,860 step 4: maximum height 299 to 238, largest 4-block step 83 to 4. The recorded tower line reads 216,
+216, 217, 218, 220, 223 (was 299, 296, 293, 292, 291, 293); z -3,904 reads 216 to 226 (was 216, 292, 219, 292). A
+1,200 by 1,100 window over the vale (step 8) has no step over 40 blocks outside the city's floor edge and the drawn
+river's bank - the city's east wall at 7,124/-3,356 is still the floor at 142 beside the massif at 317, which is the
+floor's own edge under the walls and not new. **Not seen in a world:** nothing was loaded and no chunk was generated;
+the numbers above are the probe's arithmetic. The city's north skirt and the river-fork fault are still diagnosed and
+untouched, and Gundabad is still the next walk.
