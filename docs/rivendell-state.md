@@ -1,10 +1,20 @@
+> **5 December 2026: the wall north of the city is measured, and a shorter `MOUTH_RUN` is the wrong way.** The apron
+> outside the north wall reads 223 at x 7,050 and 234 at x 7,100 two blocks out - 81 and 92 over the floor at 142 and
+> 95 and 84 under the crown at 318 - with the drawn river at 188 over a bed of 142..177 beyond it and a channel 46
+> deep. Patched and probed at 200, 160 and 120, the apron rose to 251/272/304 and 271/295/318: shortening the run
+> buries the city's skirt - flush with the crown at 120 - and steepens the fall to the bank from 30 to 110 blocks over
+> the same 82. Nothing was kept: `MOUTH_RUN` is 320 and the cone is as it was. A longer run (400/480, not yet probed)
+> or the crest following the drawn country (option 3 below) is what would soften it; the owner has the table and has
+> not chosen. Method and table: `docs/HANDOFF.md`, "The wall north of the city".
+
 > **4 December 2026: no face along the valley's middle.** `ArdaMap.giveWay` used to drop a whole walk direction
 > when one of its samples stood east of the floor's middle (x 6859), and that half-plane stood as a 130-block wall at
 > x 6863 - the one photographed from 6,795 / -3,869 - with the drawn Bruinen buried under a flat 318 crown east of it.
 > The guard is gone: both rivers open the massif, and the bank climbs away from the water on `mouthRise`'s 320-block
 > curve. In the drawing the steps of sixty blocks or more over x 6,600..7,100 by z -4,000..-3,700 went 271 to 27, the
 > rest being the floor's edge under the build's own walls. Chunks already generated keep the wall; only new ground
-> reads differently.
+> reads differently - and the ground over that wall was then taken out of `Rivendell Generation` on 4 December, so it
+> regenerates from this build on the next load.
 
 > **4 December 2026: the Ford of Bruinin -> Rivendell road waits for the city.** The section labelled so
 > (`tolkienmobs:roads/planned_6514_-3723_6552_-3838`) is in `Roads.BUILDS` under `rivendell` now, so `Roads.waits`
@@ -88,13 +98,23 @@
 > The wall column itself is the vale's floor on the east, 142, and the cut's own crown on the south, 316. Beyond the
 > vale's reach the drawn country is 248 east at 560 out, 294 south at 402, 158 west at 400 and 232 north at 464.
 >
-> **`giveWay` is the law of it.** It walks eight directions to `WATER_REACH` 340 looking for drawn water and opens the
-> rock to it over `MOUTH_RUN` 320, and it only ever looks west of the valley's middle (`px > VALLEY_X` breaks the
-> walk) - so the drawn river east of the city never opens the east, and the drawn mountain has no water in it to open
-> to. The arm runs 239 blocks from the west face's far corner and the stream 29 off the north face, both inside the
-> walk, so those two bands are river bank from the wall out. **The vale's rock is therefore only where no water runs
-> beside it:** the east and south, which are the sides the drawn mountain already stands on. The 21.5M blocks of rim
-> the planting note counts are mostly not laid.
+> **Re-read 5 December 2026, east and north only.** The east line now reads 322 at 16 out, 321 at 60, 318 at 96, 302
+> at 200, 290 at 296, 258 at 380 and 246 at 560, against the table's 318, 318, 311, 298 and 248: the crown at 96 did
+> not move, and the fall past it dropped about nine blocks because the east's half-plane is gone and columns within
+> `WATER_REACH` of the northern river give way. The north line at x 6,800 crosses the stream now - water at 168 from
+> 52 out - and reads 169 at 96, 200 at 200 and 207 at 296, so its 167 is the stream's surface and not ground. South
+> and west were not re-read.
+>
+> **`giveWay` is the law of it.** It reads the distance to the drawn river from a field of the mask's river
+> columns, seeded every four blocks over the vale's window and `WATER_REACH` 340 past it, and opens the rock over
+> that run on `MOUTH_RUN`'s 320-block curve; the field carries the nearest channel's water level, so the ground comes
+> down to that channel's own. Until 4 December it walked eight rays and looked only west of the valley's middle, so
+> the east never opened - that half-plane is gone, and a face now gives way wherever drawn water is inside the 340.
+> The arm runs 239 blocks from the west face's far corner and the stream 29 off the north face, both inside the walk,
+> so those two bands are river bank from the wall out, and the east at z -3550 crowns because the drawn river there
+> is further than 340 from it - the ground the east row above reads, not a closed side. **The vale's rock is
+> therefore only where no water is in reach:** the east and the south at that line, the sides the drawn mountain
+> already stands on, so the 21.5M blocks of rim the planting note counts are mostly not laid.
 >
 > **What is left to blend is four things, and three of them are small.**
 >
@@ -189,7 +209,9 @@
 > (163 deep west, 31 east) with a 200-block fall past it. **Re-measured the same day, and two of those faces do
 > not have it:** `giveWay` opens the whole west band to the arm (199 at 11 blocks out, 156 at 60) and the whole
 > north to the stream (167 at 16, 142 at 48), so the crown stands only on the east and south - the section at the
-> top of this file is the measured account. **Not seen in a world:** the mask, the pieces and the arithmetic only;
+> top of this file is the measured account. The east half-plane that was the reason is gone since 4 December and
+the east still crowns at z -3550 only because the drawn river there is out of reach; its fall past 96 has dropped
+about nine blocks. **Not seen in a world:** the mask, the pieces and the arithmetic only;
 > no chunk has been made with the vale on.
 
 ## The ground round the city: the options

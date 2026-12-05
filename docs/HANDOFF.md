@@ -2251,3 +2251,58 @@ river's bank - the city's east wall at 7,124/-3,356 is still the floor at 142 be
 floor's own edge under the walls and not new. **Not seen in a world:** nothing was loaded and no chunk was generated;
 the numbers above are the probe's arithmetic. The city's north skirt and the river-fork fault are still diagnosed and
 untouched, and Gundabad is still the next walk.
+
+## The wall north of the city - measured, and not changed - 5 December 2026
+
+The towers north-east of the vale are fixed (`ba7d5b55`, above). The owner's other fault, the flat wall north of the
+city, is the vale's own shape: `MOUTH_RUN` is still 320 and the cone, the ribs and the seam are as they were. What
+follows is the measurement, so the next hand does not spend an afternoon on the direction that makes it worse.
+
+**What the wall is** (`ardaSample`, one block a step, z -3,736 to -3,900 at x 7,050 and x 7,100): the floor's own
+column at the north wall is 142; two blocks outside it the apron stands 223 at x 7,050 and 234 at x 7,100, a face of
+81 and 92 blocks at the cut's edge, and it runs on north, easing from 223 down to 193 at the drawn river's bank on
+z -3,820 and from 234 to 207 on x 7,100, where the line never meets the water. The crown stands at 318 east of both,
+so the apron is also 95 and 84 blocks under the crown, and the "flat wall" is that apron's face at the floor's edge
+with the shelf behind it. Beyond the river the ground is 199 at z -3,900 and 204 to 207 by z -3,936 and -4,032. An
+eight-block scan of the vale finds no other step over 20 blocks north of the city: the two that are there are the
+floor's own edge, 142 against 220 to 238 across z -3,736, and the river's bank, which reads 58 between a bed of 143
+and a bank of 201 at x 7,084, z -3,844 - the channel is 46 blocks deep under water at 188.
+
+**Shorter is the wrong way.** `MOUTH_RUN` was patched to 200, 160 and 120 in turn and probed on the same two lines,
+then the source was restored byte for byte (`build/tmp/mouth_run.py`; the pristine copy is
+`build/tmp/ArdaMap.orig.java`, sha 45f34f1df7875d25, `git diff` clean and `compileJava` exit 0 after the restore):
+
+| `MOUTH_RUN` | apron 2 out, x 7,050 | x 7,100 | under the crown, x 7,050 / x 7,100 |
+| --- | --- | --- | --- |
+| 320 (committed) | 223 | 234 | 95 / 84 |
+| 200 | 251 | 271 | 67 / 47 |
+| 160 | 272 | 295 | 46 / 23 |
+| 120 | 304 | 318 | 14 / 0 |
+
+The apron at x 7,100 reaches the crown exactly at 120 - the city's rock skirt flush with the ground and buried - and
+the fall from the wall to the bank at x 7,050 steepens from 30 blocks to 110 over the same 82 (0.37 a block to 1.34),
+while the bank's own 193 is the water's line and does not move. **Nothing was kept.**
+
+**What would soften it, neither chosen nor built:** a longer `MOUTH_RUN`, which lowers the shelf instead of raising it
+- the same two lines at 400 and 480 would say how much - or the crest following the drawn country
+(`min(crown, drawn + n)`, option 3 in `docs/rivendell-state.md`), which takes the crown down over the north rather
+than moving the apron at all. The owner has the table and has not chosen; the code is where it was.
+
+## Where the vale's fixes can be seen - 5 December 2026
+
+All three of the vale's recent fixes are generation passes - the guard's removal (4 December), the run field and the
+towers (5 December) - and a chunk keeps the ground it was made with, so what a save shows is decided by which of its
+chunks were cut out. `Rivendell Generation` has already had the ground over the wall and the river taken out of it:
+`tools/chunk_trim.py` removed x 6,784..7,439 by z -4,032..-3,745 and x 7,136..7,439 by z -3,744..-3,599 on 4 December
+(1,020 chunks across region, entities and poi, backed up under `run/chunk-trim-backup/`), so that window regenerates
+from this build the next time the save is loaded - the towers' ridge and the x 6,863 wall should come back as this
+build draws them, with no new world needed for that stretch.
+
+**What the trim does not cover:** the city's own footprint and its north wall chunk, and the nine blocks of apron
+between them and the trim (z -3,744 to -3,736), which are the wall's near face at the floor's edge; the vale's east,
+south and west; and the rest of the save. So the apron right beside the city stays as that save made it, and a
+**second world** made from this build is the only way to see the whole face - recommended as an addition, with the
+old save kept beside it rather than replaced, at the cost of walking chapter one again. **Not seen yet:** no world
+has been made from this build, so every number above is the probe's arithmetic, not a view; when one is made, the
+look owed is the north wall's apron (x 7,050 and 7,100, z -3,740) and the towers' line (7,136, -3,888 to 7,176,
+-3,928), which the probe now reads 216 to 223 where it read 299.

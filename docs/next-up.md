@@ -6,6 +6,23 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The wall north of the city is measured, and a shorter `MOUTH_RUN` is the wrong way.** The apron outside the north
+wall stands 223 at x 7,050 and 234 at x 7,100 two blocks out - 81 and 92 blocks over the floor at 142, and 95 and 84
+under the crown at 318 - with the drawn river at 188 in a bed of 142 to 177 beyond it and a channel 46 deep. Patched
+to 200, 160 and 120 and probed on the same lines, the apron rose to 251, 272 and 304 at x 7,050 and 271, 295 and 318
+at x 7,100: shortening the run buries the city's rock skirt - at 120 the apron is flush with the crown - and steepens
+the fall to the bank from 30 to 110 blocks over 82. Nothing was kept and `MOUTH_RUN` is 320. What would soften it is
+a longer run (400 and 480, not yet probed) or the crest following the drawn country (option 3 in
+`docs/rivendell-state.md`); the owner has the table and has not chosen. Method and table: `docs/HANDOFF.md`, "The
+wall north of the city".
+
+**The vale's fixes are generation passes, so the ground has to be made again to see them.** The 4 December trim
+already took x 6,784..7,439 by z -4,032..-3,745 and x 7,136..7,439 by z -3,744..-3,599 out of `Rivendell
+Generation`, so that window regenerates from this build on the next load - the towers and the x 6,863 wall with it -
+while the city's own footprint, the nine blocks of apron beside its north wall, and everything outside the trim keep
+the ground they were made with. A **second world** is therefore the way to see the whole face; the recommendation is
+to keep the old save beside it and walk chapter one again. **Not seen:** no world has been made from this build.
+
 **The Ford of Bruinin -> Rivendell road waits for the city.** The section the owner labelled so
 (`tolkienmobs:roads/planned_6514_-3723_6552_-3838`) is in `Roads.BUILDS` under `rivendell`, so `Roads.waits` holds it
 while `TownHalls.waits` is true for the city - `CityCommands.complete` - and `RoadCorridor` begins it from its own
@@ -24,13 +41,21 @@ facade's ammolite (5,584, 190, -6,830) rather than the jump's own block, because
 Bucklebury's jump (1,383, 98, -3,184) is 246 blocks north of the ground its pin was written on, which wants one look
 in a world. **Not seen in a world:** no stone stood, no jump taken.
 
+**Re-read 5 December 2026: the east's fall has moved since this was measured, and the reason given for it is gone.**
+`giveWay`'s east half-plane was removed on 4 December and the run now comes from a field of distances to the drawn
+river, so the east opens wherever the river is inside `WATER_REACH`; at z -3550 the crown still stands - 318 at 96 out -
+but the line reads 322 at 16 out and 246 at 560 where this survey recorded 320 and 248, and 302 at 200 out and
+290 at 296 against 311 and 298. The four items below are still the shape of the work; their numbers want re-reading
+before any is built.
+
 **The blend is measured, and it is a smaller job than the planting note says: the vale's crown only exists on the
 east and south.** One `ardaSample` transect down each face (a `box` at eight blocks) says what the planted ground
 actually stands at, and the west and north are not the vale's rock at all - `giveWay` has opened both to the water
 that runs beside them, because the arm (239 blocks from the west face's far corner) and the stream (29 off the
-north face) are both inside its 340-block walk, while the drawn river east of the city is on the side of the valley
-`giveWay` never reads. North reads 167 sixteen blocks out and 142 at forty-eight; west 199 at eleven and 156 at
-sixty. East keeps the crown - 320 and 323 at fifteen and thirty out, 318 at 96 - and south keeps it, 316 to 324 at
+north face) are both inside its 340-block walk, while the drawn river east of the city was on the side of the valley
+`giveWay` never read - that half-plane is gone, and the east is open wherever the river is inside reach, as the
+note above says. North is water from 52 out, 167 the stream's surface there and 142 its bed at forty-eight; west 199 at eleven and 156 at
+sixty. East keeps the crown - 322 at 16 out and 318 at 96 (re-read on 5 December) - and south keeps it, 316 to 324 at
 2 to 98. **What that leaves to blend, in order:** the fall's hand-back at 296 out, which arrives with `smooth()`'s zero slope and
 lies level for thirty-two blocks before the drawing takes over (south: 263 at 258, 274 and 290 out, then 285 by 354);
 the east crown, 96 blocks of flat 318 over a drawing at 287, the largest invented rock left and a plateau rather than a
