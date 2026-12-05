@@ -81,6 +81,55 @@ final class ArdaMasks {
     }
 
     /**
+     * The Hobbiton site: the footprint the village is cut in and the reach the drawn water still has beside it,
+     * where the drawing is not allowed to flood at all.
+     * <p>
+     * The village stands on the pond's north and east banks - {@code ArdaMap}'s footprint, 866..1,417 by
+     * -2,917..-2,449 - and the drawing floods its west edge, its east edge and a branch through its middle. The
+     * village's cut lays its own pond and its own ground over the footprint, so every column the drawing floods under
+     * it is cleared and dressed as dry land, and what the drawing kept flooding just outside the edges survived as
+     * water the build does not have: a pool at either end and a channel running up to the village. The owner
+     * photographed exactly that on 5 December 2026 - the western water at 707, -2,783 and its last blocks at 850,
+     * -2,831, the eastern at 1,441, -2,737 and 1,435, -2,784 - which are the two farthest reaches either side of the
+     * build.
+     * <p>
+     * So the water is taken out of the drawing itself: the footprint, carried 166 blocks west to 700 - the western
+     * water's own end, since nothing is drawn west of 704 on these rows, so that branch goes whole - and 33 east to
+     * 1,450, past the eastern channel's inner bank. Everything at the site then reads as the dry Shire country it
+     * stands in: no water, no bank graded to hold it, no bed cut under the village, and nothing left outside the
+     * walls to poke out of the build.
+     * <p>
+     * The east side is faded rather than cut. The drawn pond runs on east of the build, and a mask taken to nought at
+     * one column leaves that water ending on a straight line with a bank built up along it - a wall of water at the
+     * village's shoulder. Over {@link #HOBBITON_FADE} blocks the water comes back instead, so the pond's own west
+     * shore is a shore: the coverage ramps up, the bed is graded by it, and the ground rises out of the water where
+     * the drawing puts the bank.
+     */
+    private static final int HOBBITON_WEST = 700;
+    private static final int HOBBITON_EAST = 1450;
+    private static final int HOBBITON_NORTH = -2917;
+    private static final int HOBBITON_SOUTH = -2449;
+    /** How far outside that core the drawing's water is faded back in, in blocks. */
+    private static final int HOBBITON_FADE = 24;
+
+    /**
+     * How much of the drawing's water a column keeps: none inside the Hobbiton site, all of it
+     * {@link #HOBBITON_FADE} blocks outside, and a ramp between the two.
+     * <p>
+     * Multiplied into the water masks rather than tested beside them, so every read of the drawing agrees: a column
+     * half way out keeps half its river, the channel narrows to nothing, its bank stops being grown, and a lake's bed
+     * grades up through the same ramp as the water it holds.
+     */
+    private static double wetness(int blockX, int blockZ) {
+        double out = Math.max(Math.max(HOBBITON_WEST - blockX, blockX - HOBBITON_EAST),
+                Math.max(HOBBITON_NORTH - blockZ, blockZ - HOBBITON_SOUTH));
+        if (out <= 0.0D) {
+            return 0.0D;
+        }
+        return out >= HOBBITON_FADE ? 1.0D : out / HOBBITON_FADE;
+    }
+
+    /**
      * Whether the river mask runs through a column, narrowed by a third.
      * <p>
      * The rivers the map is drawn from are wide - the bake marks a channel forty blocks across and more
@@ -192,7 +241,7 @@ final class ArdaMasks {
 
     /** Whether the drawing marks a column as water, before any narrowing. */
     private static boolean drawn(int blockX, int blockZ) {
-        return cover(RIVERS, blockX, blockZ) >= WATER;
+        return cover(RIVERS, blockX, blockZ) * wetness(blockX, blockZ) >= WATER;
     }
 
     /**
@@ -314,13 +363,17 @@ final class ArdaMasks {
         if (column < 0 || column >= WIDTH || row < 0 || row >= HEIGHT) {
             return false;
         }
+        double wet = wetness(WEST + column * BLOCKS + BLOCKS / 2, NORTH + row * BLOCKS + BLOCKS / 2);
+        if (wet <= 0.0D) {
+            return false;
+        }
         int fineColumn = Math.floorDiv(column * BLOCKS + WEST - BRUINEN_WEST, BRUINEN_BLOCKS);
         int fineRow = Math.floorDiv(row * BLOCKS + NORTH - BRUINEN_NORTH, BRUINEN_BLOCKS);
         if (fineColumn >= 0 && fineColumn < BRUINEN_WIDE && fineRow >= 0 && fineRow < BRUINEN_DEEP
                 && BRUINEN[fineRow * BRUINEN_WIDE + fineColumn]) {
             return true;
         }
-        return RIVERS.length != 0 && (RIVERS[row * WIDTH + column] & 0xFF) >= WATER * 255.0D;
+        return RIVERS.length != 0 && (RIVERS[row * WIDTH + column] & 0xFF) * wet >= WATER * 255.0D;
     }
 
     /**
@@ -334,13 +387,17 @@ final class ArdaMasks {
         if (column < 0 || column >= WIDTH || row < 0 || row >= HEIGHT) {
             return false;
         }
+        double wet = wetness(WEST + column * BLOCKS + BLOCKS / 2, NORTH + row * BLOCKS + BLOCKS / 2);
+        if (wet <= 0.0D) {
+            return false;
+        }
         int fineColumn = Math.floorDiv(column * BLOCKS + WEST - BRUINEN_WEST, BRUINEN_BLOCKS);
         int fineRow = Math.floorDiv(row * BLOCKS + NORTH - BRUINEN_NORTH, BRUINEN_BLOCKS);
         if (fineColumn >= 0 && fineColumn < BRUINEN_WIDE && fineRow >= 0 && fineRow < BRUINEN_DEEP
                 && BRUINEN[fineRow * BRUINEN_WIDE + fineColumn]) {
             return true;
         }
-        return RIVERS.length != 0 && (RIVERS[row * WIDTH + column] & 0xFF) >= WATER * 255.0D;
+        return RIVERS.length != 0 && (RIVERS[row * WIDTH + column] & 0xFF) * wet >= WATER * 255.0D;
     }
 
     /**
@@ -491,7 +548,7 @@ final class ArdaMasks {
     private static final byte[] LAKE_SHEETS = coverage("lake-ids.png");
 
     static int lakeId(int blockX, int blockZ) {
-        if (LAKE_SHEETS.length == 0) {
+        if (LAKE_SHEETS.length == 0 || wetness(blockX, blockZ) <= 0.0D) {
             return 0;
         }
         int column = Math.floorDiv(blockX - WEST, BLOCKS);
@@ -642,12 +699,12 @@ final class ArdaMasks {
      * game has without a distance field: used to grade the bed, it turns the sheet's edge into a slope.
      */
     static double lakeCoverage(int blockX, int blockZ) {
-        return cover(LAKES, blockX, blockZ);
+        return cover(LAKES, blockX, blockZ) * wetness(blockX, blockZ);
     }
 
     /** Whether the lake mask covers a column. */
     static boolean lake(int blockX, int blockZ) {
-        return cover(LAKES, blockX, blockZ) >= WATER;
+        return cover(LAKES, blockX, blockZ) * wetness(blockX, blockZ) >= WATER;
     }
 
     /**
