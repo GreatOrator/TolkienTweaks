@@ -1215,6 +1215,14 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
         this.add("place.tolkienmobs.thorenhad", "Thorenhad");
         this.add("place.tolkienmobs.barachen.line", "a scout's camp in the Trollshaws");
         this.add("place.tolkienmobs.barachen", "Barachen's Camp");
+        this.add("place.tolkienmobs.bandrith", "Cave of Bandrith");
+        this.add("place.tolkienmobs.bandrith.line", "the troll Bandrith's hall under a crag of the Trollshaws");
+        this.add("place.tolkienmobs.hoklond", "Cave of Hoklond");
+        this.add("place.tolkienmobs.hoklond.line", "the troll Hoklond's hall under a crag of the Trollshaws");
+        this.add("place.tolkienmobs.sholdroth", "Cave of Sholdroth");
+        this.add("place.tolkienmobs.sholdroth.line", "the troll Sholdroth's hall under a crag of the Trollshaws");
+        this.add("place.tolkienmobs.matuna", "Matuna's Lair");
+        this.add("place.tolkienmobs.matuna.line", "the wood-troll's lair in the wood east of the valley");
         this.add("place.tolkienmobs.gloin", "Glóin's Camp");
         this.add("place.tolkienmobs.gloin.line", "a dwarf camp at the east end of the High Pass");
         this.add("place.tolkienmobs.goblins", "The Goblin Fires");

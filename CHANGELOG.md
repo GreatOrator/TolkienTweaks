@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The portal out of the overworld arrives at the village that stands, every banner a build announces is drawn round
+  the block `/tmtp` lands on, and the words the build was missing are in.** `ArdaMap.hobbitonGate()` was still (-470,
+  43, -123) - the gravel of the village walked in Progress Check 3 - so a traveller stepping through a doorway in the
+  overworld came out at ground the 26 November cut had left 2,869 blocks south-west of the Shire, which is where the
+  owner arrived when he tested it on 5 December. The crossing is 1095, 81, -2528 now: he stood at 1096.7, 81, -2528.35
+  on the village's cobbles, and a doorway is two wide, so the portal is built on the block west of him and a traveller
+  steps out at 1096, 81, -2528.5, inside the footprint the village's own pass clears. The same constant is the circle
+  the Shire's banner is drawn round, so the town is announced as the doorway is stepped out of, as it was before the
+  move. **The banners then follow the walked ground.** `Places.standTowns` is `Places.standPlaces`, and it stands
+  every catalogue name the pack knows the ground of rather than the seven towns: the mark the owner walked at the way
+  in first, then the pin the build is planted from, so a banner fires at a door instead of at the corner of a
+  template, on the very block `/tmtp` puts a caller. A name already standing at its ground is left alone, one standing
+  where the ground has since been walked again is re-stood, and a world holding the old centres moves its circles on
+  the next start. `Places.ensure` asks the same ground first, so a page naming ground nobody has stood on lands on the
+  walked block where one exists. **The troll caves are named.** Bandrith's, Hoklond's, Sholdroth's and Matuna's are
+  cut rather than templated and had no catalogue entry at all, so no banner could fire at any of them; `bandrith`,
+  `hoklond`, `sholdroth` and `matuna` are in the catalogue now - "Cave of Bandrith", "Cave of Hoklond", "Cave of
+  Sholdroth" and "Matuna's Lair" - and `Places.AT_BUILD` draws each one round the mark at its own door, which `Marks`
+  holds under the crag's template key. None of the four is a town: a board still does not point a traveller at a cave.
+  **The US lines that were never generated are in.** `place.tolkienmobs.micheldelving` and
+  `place.tolkienmobs.forsakeninn`, name and line both, were written into both lang providers by the 4 December re-read
+  and were in neither generated file - datagen was never run over them - so the Forsaken Inn's banner had no words in
+  either language. They are in `en_us.json` and `zh_cn.json` now, with the four new names' worth of lines, and a sweep
+  of every literal `tolkienmobs` key in the code against the US file leaves nothing unanswered but sound-event ids,
+  which are not translation keys, and the keys the lang helpers build by concatenation. Both generated files were edited by hand rather than
+  regenerated, because `runData` needs the same patched jar `createMinecraftArtifacts` is denied on this
+  machine: the twelve entries sit in their sorted places, and a later run writes the same lines from the
+  providers, which carry them. **Checked:** `compileJava -x
+  createMinecraftArtifacts` exit 0; `git diff --check` clean; no lone LF in the five CRLF sources; both generated lang
+  files parse, stay key-sorted and gain their twelve entries; both providers keep CRLF. **Not seen in a world:** no
+  doorway was stepped through and no banner was watched - the arrival block is the owner's own stand, and the circles
+  are arithmetic on the constants.
 - **The massif north-east of Rivendell no longer leaves one-column towers over the river.** `giveWay` found the nearest
   drawn river by walking eight rays four blocks at a time. A channel narrow enough to run diagonally between two of
   those steps was missed for whole columns; a column that found no water kept the massif's crown, so the bank came out

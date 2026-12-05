@@ -200,6 +200,14 @@ public final class Places extends SavedData {
             // The scout's camp the West walks to after the caves: south of the Great East Road, in
             // the same country as Thorenhad, and named rather than built for the same reason.
             new Name("barachen", Alliance.WEST, false),
+            // Chapter one's three crags, named for the trolls the stone asks after - Bandrith, Hoklond and Sholdroth -
+            // and Matuna's lair, the fourth. Each is cut rather than templated, so a build has no name to be
+            // announced: these lines are what a banner at a cave door is written from. None of them is a town - a board
+            // does not point a traveller at a cave - and the stone at each door names it on the travel list.
+            new Name("bandrith", Alliance.WEST, false),
+            new Name("hoklond", Alliance.WEST, false),
+            new Name("sholdroth", Alliance.WEST, false),
+            new Name("matuna", Alliance.WEST, false),
             // Chapter two, and the north: Glóin's camp at the east end of the pass out of the valley, the
             // old fortress the Dourhands hold and the vault on its eastern road, the dwarf-vault at the
             // source of the Bruinen where the key-stone was hidden, and the Witch-king's capital in Angmar
@@ -382,8 +390,9 @@ public final class Places extends SavedData {
         // picked: the ground was walked before the name was written, so there is nothing left to ask
         // the survey. It is also the only way a name stands in a country the map never paints - the
         // valley is pinned this way, since no column of the drawing samples as IMLADRIS until the city
-        // is built.
-        BlockPos scouted = Pins.at(player.level(), id);
+        // is built. The mark walked at a build's own door is that same answer and comes first, so a page and
+        // a banner cannot be drawn round a pin the build was only planted from.
+        BlockPos scouted = knownGround(player.level(), id);
         if (scouted != null) return set(level, id, scouted, radius);
         // A name is written where the drawing puts it, and the drawing's pick inside a cell is fixed
         // by the cell and the name, so a place needs no distance of its own: two players asking for the
@@ -466,32 +475,57 @@ public final class Places extends SavedData {
             "bucklebury", ArdaMap.buckleburyCentre());
 
     /**
-     * The towns stood where their pins are, with no player to ask.
+     * The places that are a build's own rather than the drawing's, keyed to the pin the build is planted from.
+     * <p>
+     * The three crags and Matuna's lair are cut by the pack rather than named by the books, so each has a line of its
+     * own in the catalogue and no pin under its own name: the ground a banner is drawn round is the block the owner
+     * walked at that build's way in, which {@link Marks} keeps under the template's key.
+     */
+    private static final Map<String, String> AT_BUILD = Map.of(
+            "bandrith", Sites.TROLL_CAVE,
+            "hoklond", Sites.TROLL_CAVE_2,
+            "sholdroth", Sites.TROLL_CAVE_3,
+            "matuna", Sites.TROLL_CAVE_4);
+
+    /**
+     * The ground a place is stood on where the pack knows it: the block a hand walked at its way in.
+     * <p>
+     * A mark outranks a pin here as it does for a jump, because the two are different blocks: a pin is the corner a
+     * template is planted from, so a banner drawn round it fires at a wall, while the mark is the doorway or the ground
+     * outside it - the same block {@code /tmtp} puts a caller on. A name the pack knows neither of answers null, and
+     * the drawing is left to place it.
+     */
+    @Nullable
+    private static BlockPos knownGround(Level level, String id) {
+        String build = AT_BUILD.getOrDefault(id, id);
+        BlockPos marked = Marks.at(build);
+        if (marked != null) return marked;
+        return Pins.at(level, build);
+    }
+
+    /**
+     * The names stood where the pack knows their ground, with no player to ask.
      * <p>
      * {@link #ensure} is the campaign's way of naming ground a page needs, and it needs somebody standing there to ask
-     * with. A town is not that: the village stands at a corner the code knows, and the moment it stands a board can be
-     * pointed at it, whether or not a player has ever walked in. So the start of the world stands every town the map
-     * pins - a town with no pin is ground the drawing has to be asked about, and the drawing is only asked when
-     * somebody is there to be told. A name already written, by the campaign or by a scout, is left alone.
+     * with. A build is not that: the village stands at a corner the code knows and a crag at a block the owner walked,
+     * so the start of the world stands every name that has ground of its own - a name with none is ground the drawing
+     * has to be asked about, and the drawing is only asked when somebody is there to be told.
+     * <p>
+     * The block a name is stood on is the block its banner is drawn round, so it is the block {@code /tmtp} puts a
+     * caller on: the mark the owner walked at the way in, before the pin the build was planted from. A circle drawn
+     * round a pin is a circle round a wall. A name already standing at its ground is left alone; one standing where the
+     * ground has since been walked again is re-stood, because the circle is this code's rather than a scout's.
      */
-    public static void standTowns(ServerLevel level) {
-        for (String id : TOWNS) {
-            if (known(id) == null) continue;
-            // A town with an arrival point is drawn round that, and re-stood when the point moves: the circle is this
-            // code's rather than a scout's, so a world told about the old centre is told about the new one.
-            BlockPos arrival = ANNOUNCE.get(id);
-            if (arrival != null) {
-                Place existing = place(level, id);
-                if (existing != null && existing.centre().equals(arrival) && existing.radius() == TOWN_RADIUS) continue;
-                set(level, id, arrival, TOWN_RADIUS);
-                continue;
-            }
-            if (place(level, id) != null) continue;
-            // A mark outranks the pin for a town as it does for a jump: the block the owner walked inside the village
-            // is where the banner's circle is drawn and where a board's distance is measured, and it is the same block
-            // /tmtp and the page's needle point at.
-            BlockPos pin = Marks.at(id) != null ? Marks.at(id) : Pins.at(level, id);
-            if (pin != null) set(level, id, pin, TOWN_RADIUS);
+    public static void standPlaces(ServerLevel level) {
+        for (Name name : CATALOGUE) {
+            String id = name.id();
+            BlockPos ground = ANNOUNCE.get(id);
+            if (ground == null) ground = knownGround(level, id);
+            if (ground == null) continue;
+            int radius = TOWNS.contains(id) ? TOWN_RADIUS : DEFAULT_RADIUS;
+            Place existing = place(level, id);
+            if (existing != null && existing.centre().equals(ground) && existing.radius() == radius) continue;
+            set(level, id, ground, radius);
         }
     }
 

@@ -726,15 +726,20 @@ public final class ArdaMap {
     }
 
     /**
-     * Where a traveller out of the overworld steps into Arda: the gravel of the village's own crossing at
-     * (-470, 97, -123), which the owner walked to and gave as the Shire's arrival.
+     * Where a traveller out of the overworld steps into Arda: the crossing inside the village the 26 November 2026 cut
+     * raised by the pond, on the block the owner walked on 5 December 2026.
      * <p>
-     * Down with the village, to 43: the crossing is a column of the village and not a height on the country, so it
-     * moves with the cut rather than being measured against the drawing - 47 with the re-based drawing and seven
-     * more with the village's own seven on 24 November 2026.
+     * His own feet were 1096.7, 81, -2528.35, on the cobbles with the grass east of him, and a doorway is two wide:
+     * the portal is built on the block west of him, 1095, 81, -2528, so its second column is the one he stands in and a
+     * traveller steps out at 1096, 81, -2528.5. That block is the village's own ground rather than a height read off
+     * the drawing, so it moves with the cut as the old crossing did.
+     * <p>
+     * It was (-470, 43, -123) - the gravel of the village walked in Progress Check 3, which the re-base and the
+     * village's own move on 26 November 2026 left 2,869 blocks south-west of the one that stands now - so every
+     * traveller out of the overworld arrived at ground the village no longer occupies.
      */
     public static BlockPos hobbitonGate() {
-        return new BlockPos(-470, 43, -123);
+        return new BlockPos(1095, 81, -2528);
     }
 
     /** The middle of the village's footprint at its own ground: where a name for it is written. */

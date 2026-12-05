@@ -1094,6 +1094,14 @@ public class TolkienLangProviderCN extends TolkienLangHelperCN {
         this.add("place.tolkienmobs.thorenhad", "索伦哈德");
         this.add("place.tolkienmobs.barachen.line", "巨魔荒野中一名斥候的营地");
         this.add("place.tolkienmobs.barachen", "巴拉亨的营地");
+        this.add("place.tolkienmobs.bandrith", "班德里思之洞");
+        this.add("place.tolkienmobs.bandrith.line", "巨魔荒野崖下，巨魔班德里思的厅堂");
+        this.add("place.tolkienmobs.hoklond", "霍克隆德之洞");
+        this.add("place.tolkienmobs.hoklond.line", "巨魔荒野崖下，巨魔霍克隆德的厅堂");
+        this.add("place.tolkienmobs.sholdroth", "绍德罗斯之洞");
+        this.add("place.tolkienmobs.sholdroth.line", "巨魔荒野崖下，巨魔绍德罗斯的厅堂");
+        this.add("place.tolkienmobs.matuna", "马图纳的巢穴");
+        this.add("place.tolkienmobs.matuna.line", "山谷以东林中的木巨魔巢穴");
         this.add("place.tolkienmobs.gloin", "格罗因的营地");
         this.add("place.tolkienmobs.gloin.line", "高地隘口东端的矮人营地");
         this.add("place.tolkienmobs.gundabad", "刚达巴");

@@ -2002,8 +2002,12 @@ them at the overworld's spawn point.** Not the same coordinates on both sides, w
 It was one method, as expected. `ArdaPortalBlock.getPortalDestination` used to take the traveller's own x and z as the
 crossing in the other world; it now takes a place:
 
-- **overworld to Arda:** the crossing is `ArdaMap.hobbitonGate()` - (-470, 97, -123), the gravel of the village's own
-  crossing that the owner walked to and gave as the Shire's arrival.
+- **overworld to Arda:** the crossing is `ArdaMap.hobbitonGate()` - **(1095, 81, -2528) since 5 December 2026**, the
+  block beside the one the owner stood on at the village's crossing inside the Shire the 26 November cut raised by the
+  pond (his feet: 1096.7, 81, -2528.35; a doorway is two wide, so it is built on the block west of him and a traveller
+  steps out at 1096, 81, -2528.5). It was (-470, 97, -123), the old village's gravel, which the re-base left 2,869
+  blocks south-west of the ground that stands - so every traveller out of the overworld arrived at the wrong end of
+  the Shire until this moved. The same constant is the circle the Shire's banner is drawn round.
 - **Arda to the overworld:** the crossing is the overworld's respawn data (`ServerLevel.getRespawnData().pos()`), which
   is the world's spawn point, so the way home is always the same doorway.
 - Both ends then do what they always did: a portal standing within 16 blocks of the crossing is used, and if there is

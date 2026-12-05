@@ -2306,3 +2306,56 @@ old save kept beside it rather than replaced, at the cost of walking chapter one
 has been made from this build, so every number above is the probe's arithmetic, not a view; when one is made, the
 look owed is the north wall's apron (x 7,050 and 7,100, z -3,740) and the towers' line (7,136, -3,888 to 7,176,
 -3,928), which the probe now reads 216 to 223 where it read 299.
+
+## The arrival, the banners and the words - 5 December 2026
+
+**`ArdaMap.hobbitonGate()` was the old village's crossing, and that is what the portal was still doing.** The portal out
+of the overworld reads that one constant, and it had not moved with the Shire: it was (-470, 43, -123), the gravel of
+the village walked in Progress Check 3, 2,869 blocks south-west of the village the 26 November cut raised by the pond.
+A test doorway on 5 December put the owner there. It is **1095, 81, -2528** now, which is the block he stood beside:
+his own feet were 1096.7, 81, -2528.35, and since a doorway is two wide the portal is built on the block west of him
+and the traveller steps out at 1096, 81, -2528.5. The block is inside the village footprint (x 866..1417 by
+-2917..-2449) that the pass clears, so a village raised by that pass cannot bury the doorway it arrives at. The same
+constant is `Places.ANNOUNCE`'s `hobbiton`, so the Shire's banner still fires as a traveller steps out.
+
+**Why the walls and the banners could disagree at all.** `Places.standTowns` stood the towns, and a town without an
+`ANNOUNCE` point was drawn round `Marks.at(id)` - the block the owner walked - or, failing that, its pin, while
+`/tmtp` reads a mark before a pin and a pin before a place. Every name that is not a town was stood by `ensure` when a
+page asked for it, and `ensure` took the **pin** first: for a cut camp or a crag that is the corner the template is
+planted from, so the banner fired at the back of the build while the jump landed at the door. The standing pass is
+`Places.standPlaces` now, it walks the whole catalogue, and it stands each name on the mark first and the pin second -
+`knownGround` - so a banner's circle and a `/tmtp` landing are the same block. `ensure` asks the same ground first, so
+the two cannot drift when a page names ground for the first time. **A world keeps its own centres until the next
+start:** a name standing anywhere but its known ground is re-stood, which is how a save that has been played since
+before this change picks the moved circles up.
+
+**The troll caves had no words at all.** Bandrith's, Hoklond's and Sholdroth's crags and Matuna's lair are cut by the
+pack, not templated, and the catalogue is the only thing a banner can announce from - and none of the four was in it,
+so no banner could fire at any cave door no matter where the circle was drawn. Four names are in the catalogue now,
+with `Places.AT_BUILD` mapping each to the crag it belongs to so the circle is drawn round the walked mark:
+`bandrith` -> `Sites.TROLL_CAVE` (4515, 115, -2446), `hoklond` -> `TROLL_CAVE_2` (4624, 117, -2480), `sholdroth` ->
+`TROLL_CAVE_3` (4562, 117, -2398) and `matuna` -> `TROLL_CAVE_4` (4684, 122, -3050). The words are "Cave of Bandrith",
+"Cave of Hoklond", "Cave of Sholdroth" and "Matuna's Lair" - the last keeps the books' name for it and `Sites`'
+traveller-stone name, where the other three follow the shape the owner asked for. They are **not** towns, so a board
+still offers only the towns. `/tmtp bandrith` and the rest answer now, through the place; `/tmtp troll_cave` answers
+through the mark as it always did.
+
+**The two place names the 4 December re-read added never reached the generated files.** `micheldelving` and
+`forsakeninn` (name and line, both languages) were written into `TolkienLangProviderUS` and `TolkienLangProviderCN` and
+datagen was never run over them, so `en_us.json` and `zh_cn.json` were missing all four keys each and the Forsaken
+Inn's banner read nothing in either language - the owner's own suspicion, confirmed. All four are in both generated
+files now, and the four new cave names went into both providers and both files with them. **The US sweep:** every
+literal `tolkienmobs` key in the code was compared with `en_us.json`; what is left unanswered is sound-event ids
+(`ambient.tolkienmobs.*`, `music_disc.tolkienmobs.*`, which the game resolves through `sounds.json` and never
+translates) and the keys the lang helpers build by concatenation (`block.tolkienmobs.barrel_` and its neighbours, and
+`screen.tolkienmobs.code` + a description id). No hand-written key is missing. **Both generated files were
+edited by hand, not regenerated:** `runData` cannot run on this machine - it needs the same patched jar
+`createMinecraftArtifacts` is denied - so the twelve entries were written into `en_us.json` and `zh_cn.json` in
+their sorted places, formatting and all. A later datagen run writes the same lines from the providers, which
+carry them.
+
+**What a session picking this up should know.** The docs above this section that name `Places.standTowns` describe the
+pass as it was before 5 December; it is `standPlaces` now and stands more than towns. The numbers in the older portal
+sections - (-470, 97, -123) and the footprint x -700..-149 by -512..-44 - are the old village's, kept as history. **Not
+seen in a world:** nothing here has been walked. The arrival block is the owner's own stand and the doorway's two-wide
+build is `buildExit`'s arithmetic; no banner has been watched firing at a cave door or at the new crossing.

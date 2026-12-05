@@ -109,9 +109,10 @@ public class MilestoneHandler extends SavedData {
             // same name already standing a short walk away is left alone.
             stonesDone = plantTownStones(arda, true);
             OrcPieces.raise(arda);
-            // The towns this world is given rather than surveys: a board points at a town, so the ones that stand have
-            // a name from the first start, whether or not a player has walked into any of them.
-            Places.standTowns(arda);
+            // The ground this world is given rather than surveys: a board points at a town and a cave's banner at its
+            // door, so every name the pack knows the ground of is stood from the first start, whether or not a player
+            // has walked into any of them.
+            Places.standPlaces(arda);
         }
     }
 
