@@ -2193,6 +2193,11 @@ standing at the new pins yet - they stand the next time a player comes within re
 when an old world catches up its stone - and no jump was taken. The terrain faults at the river fork and the city's
 north skirt are still diagnosed and untouched. Gundabad is the next walk.
 
+**Glóin's camp itself is still to be scouted** - the owner corrected the record on 5 December: the 8229, 224,
+-3654 in his list was not a new placement, so the 224 put in above is only the ground at the old column (the Mod
+Test save has coarse dirt at 223 and grass at 224 there). Its pin, `.end`, `gloin` name and both marks move
+together when he walks the real spot; nothing else about the camp was changed.
+
 ## The stalled Last Bridge stretch, and the posts in the trees - 5 December 2026
 
 Two faults the owner found walking chapter one.
