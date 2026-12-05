@@ -181,12 +181,18 @@ public final class Roads {
                     at(6205, -3407), null, false),
             new Named("tolkienmobs:roads/planned_6205_-3407_6290_-3407", Kind.WILD, false, at(6205, -3407),
                     at(6290, -3407), null, true),
+
+            /* Ford of Bruinin -> Rivendell*/
             new Named("tolkienmobs:roads/planned_6290_-3407_6586_-3465", Kind.WILD, false, at(6290, -3407),
                     at(6586, -3465), null, false),
 
-            /* Ford of Bruinin -> Rivendell*/
+            /* Pass of Caradhras */
+            new Named("tolkienmobs:roads/planned_6475_-3490_6513_-3702", Kind.WILD, false, at(6475, -3490),
+                    at(6513, -3702), null, false),
             new Named("tolkienmobs:roads/planned_6514_-3723_6552_-3838", Kind.WILD, false, at(6514, -3723),
-                    at(6552, -3838), null, false)
+                    at(6552, -3838), null, false),
+            new Named("tolkienmobs:roads/planned_6552_-3838_6513_-3702", Kind.WILD, false, at(6552, -3838),
+                    at(7244, -3999), null, false)
             );
 
     public static final List<Route> ROUTES = new CopyOnWriteArrayList<>(network(List.of()));
