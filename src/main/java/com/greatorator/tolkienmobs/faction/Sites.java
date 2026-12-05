@@ -167,8 +167,13 @@ public final class Sites extends SavedData {
     /**
      * The troll cave the stone's cave page is asked in. The mod's own caves are a Mirkwood jigsaw, a
      * country away from the road this line walks, so the campaign cuts its own and raises it ahead of the
-     * player rather than sending them to a cave the world generator never put there. Cut by
-     * {@code tools/make_troll_cave.py}: a crag with the inside taken out of it.
+     * player rather than sending them to a cave the world generator never put there.
+     * <p>
+     * The crag is the owner's rising hollow cavern now, and all four crags are that one build: he cut the hill in
+     * game, took its tunnel through the south face, and it replaces the four the generator used to make ({@code
+     * tools/make_troll_cave.py}), which are still in the git history if the old hills are ever wanted back. The
+     * template is kept in the pack's root as well, so the world generator can name the same build when the hollow
+     * is given a country of its own.
      */
     public static final String TROLL_CAVE = "tolkienmobs:key_structures/troll_cave";
     /** The second crag, cut by the same hand and asked for the second cave of the stone's page. */
@@ -395,21 +400,27 @@ public final class Sites extends SavedData {
      */
     private static final int SEAT_SINK = 4;
     /**
-     * Where each crag's way in is, in its own template's blocks, and the layer its floor sits on.
+     * Where each crag's way in is, in its own template's blocks: the column on the footprint's edge, the layer of the
+     * block a walker stands on, and the face it opens through.
      * <p>
-     * A crag has no door in a wall: it is a hill with a tunnel cut into its east flank, so the mouth is the one thing
-     * that has to meet the ground and the one thing that can be measured for it. These numbers are read off the cuts
-     * with a flood fill of a template's outside air - the three the stone asks in open at y 6 on the east flank at
-     * x 46, z 31, and Matuna's lair at y 15 - and written here rather than guessed, the way a camp's doorway is.
+     * A crag has no door in a wall: it is a hill with a tunnel cut into its flank, so the mouth is the one thing that
+     * has to meet the ground and the one thing that can be measured for it. These numbers are read off the template
+     * rather than guessed, the way a camp's doorway is.
+     * <p>
+     * The rising hollow cavern's tunnel comes out of the south face at x 16, two columns wide on the file's southern
+     * edge, with the course a walker stands on at y 14 and the two courses over it clear. That floor being fourteen
+     * blocks up from the file's base is what sets the whole hill that far down when it is raised: the mouth is
+     * the datum, so its floor comes down level with the ground outside it and the hollow is under the hill where it
+     * was dug. Nothing else about the build has to know how deep it is.
      */
-    private record Mouth(int x, int z, int floor) {
+    private record Mouth(int x, int z, int floor, Direction front) {
     }
 
     private static final Map<String, Mouth> CRAG_MOUTHS = Map.of(
-            TROLL_CAVE, new Mouth(46, 31, 5),
-            TROLL_CAVE_2, new Mouth(46, 31, 5),
-            TROLL_CAVE_3, new Mouth(46, 31, 5),
-            TROLL_CAVE_4, new Mouth(46, 31, 14));
+            TROLL_CAVE, new Mouth(16, 32, 14, Direction.SOUTH),
+            TROLL_CAVE_2, new Mouth(16, 32, 14, Direction.SOUTH),
+            TROLL_CAVE_3, new Mouth(16, 32, 14, Direction.SOUTH),
+            TROLL_CAVE_4, new Mouth(16, 32, 14, Direction.SOUTH));
     /** A building that stands on its ground rather than in it: hall, tent, house, arena. */
     private static final Seat ON_SURFACE = new Seat(0, SEAT_SINK, 0, 0, -1, Direction.NORTH);
     /**
@@ -1691,7 +1702,7 @@ public final class Sites extends SavedData {
         // at the ground outside it and a player walks off the hillside straight into the tunnel; seated by the crown
         // instead, the tunnel is buried by the hill's own height and the crag is one nobody can enter. The crown is the
         // cap - the most a crag may ever be set into its ground.
-        return new Seat(0, crown + 1, mouth.x(), mouth.z(), mouth.floor(), Direction.EAST);
+        return new Seat(0, crown + 1, mouth.x(), mouth.z(), mouth.floor(), mouth.front());
     }
 
     /** The highest block a crag's file draws, or -1 when the file cannot be read. */
