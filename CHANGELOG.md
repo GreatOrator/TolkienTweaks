@@ -7,20 +7,27 @@ All notable changes to this project will be documented in this file.
   whole hill in a 33 by 34 by 33 box, and the capture carried the sky above the hill as air: 17,917 of its 23,039 air
   cells sat over the highest solid block in their own column. A template writes its air as air, so every crag the
   campaign raises - all four are this one build - dropped a square valley around itself, the hill standing in a pit
-  whose walls were the box's own edges. The air outside the build is `minecraft:structure_void` now, by the rule
-  `tools/HallVariants.java` uses for the alliance halls with the hill's own shape as the datum: air above a column's
-  highest solid is outside, a column with no solid block at all is all outside, and the bottom course is outside too -
-  it is air in every column but the mouth's own, and written as air it would take a course off the ground under the
-  crag. The 4,261 air cells below their column's top are the hollow, the tunnel and the cave's pockets and stay air,
-  because air in a template is what carves the inside out, and the mouth's two clear courses at the south face are
-  still clear so the way in is where it was. 18,778 cells became void. All six packaged copies are the same file and
-  were cut together - `structure/rising_hollow_cavern.nbt`, the four `key_structures/troll_cave*.nbt` and
+  whose walls were the box's own edges. Those cells are not in the template at all now. The first attempt at this
+  turned them into `minecraft:structure_void`, the way `tools/HallVariants.java` cuts the alliance halls, and the save
+  showed the failure plainly: 21,661 structure void blocks standing in the crag's box afterwards, the bottom course's
+  1,057 cells at the crag's own base layer. This game places structure void as a real block rather than passing over it,
+  so the square came back invisible instead of gone. A template is a list, and a cell that is not in it is never
+  written, so the outside air is simply left out: air above a column's highest solid, every cell of a column with no
+  solid block at all, and the bottom course, which is air in every column but the mouth's own and as air would take a
+  course off the ground under the crag. 18,778 cells are gone from the file. The 4,261 cells below their column's top -
+  the hollow, the tunnel and the cave's pockets - are still there as air, because air in a template is what carves the
+  inside out, and the mouth's two clear courses at the south face are still clear. All six packaged copies were cut
+  together - `structure/rising_hollow_cavern.nbt`, the four `key_structures/troll_cave*.nbt` and
   `key_structures/rising_hollow_cavern.nbt` - and the two worlds' `generated/tolkienmobs/structure/` copies with them.
-  **Checked:** every file round-trips through the NBT reader with all 37,026 cells and its size and DataVersion, the
-  six packaged copies hash the same, a slice through the hollow still shows it open under a twelve-course ceiling,
-  the mouth's courses are still air, and the solids are unchanged at 5,643 stone and 2,771 cobblestone;
-  `compileJava -x createMinecraftArtifacts` exit 0; `git diff --check` clean, no lone LF. **Not seen in a world:** no
-  crag has been raised from the new file, so the valley and its absence are arithmetic on the file's cells.
+  No other shipped template holds a structure void. **Checked:** every file reads back with 18,248 cells - 4,261 air,
+  13,987 solid - forty palette states and no void state, at its own size and DataVersion, and the six packaged copies
+  hash the same; a slice through the hollow still shows it open under a twelve-course ceiling, the mouth's courses are
+  still air, and the solids are unchanged at 5,643 stone and 2,771 cobblestone; `processResources` exit 0, so
+  `build/resources` holds the same 54,588 bytes; `git diff --check` clean, no lone LF. The three crags' chunk squares in
+  "Almost There" were taken out a second time after the 16:24 session left the invisible square standing, 27 chunks of
+  region, entities and poi, so the ground they hold is made again from the seed. **Not seen in a world:** no crag has
+  been raised from the new file, so the square's absence is arithmetic on the file's cells and on the blocks the last
+  session left behind.
 - **Arda's spawn is the new crossing inside the Shire, so `/spawn` and a bed-less death in Arda land on the block the
   portal arrives at.** `MilestoneHandler` writes the spawn record on every start, and only when it has moved. 26.1
   keeps one respawn record for the server - `LevelData.RespawnData`, which carries its own dimension, and every
