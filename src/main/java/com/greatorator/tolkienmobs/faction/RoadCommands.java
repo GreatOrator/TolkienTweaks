@@ -204,6 +204,29 @@ public final class RoadCommands {
     private static final int STEP_BLOCKS = 1;
     /** How many times the two step sweeps are alternated after the last pass, so both ends agree. */
     private static final int SETTLE_PASSES = 8;
+
+    /**
+     * The shortest tread a stepped grade holds: how many columns stand at one level before the next riser.
+     * <p>
+     * One block of drop is a slab column and then the block below it - two half steps, which is what a walker takes
+     * without a jump - so a tread of two columns spends one block of climb in three blocks of travel. Two is how a
+     * player builds a stair out of slabs; a longer tread is a ramp with a step in it, and it would take the climb out
+     * of the country the road is meant to be laid on.
+     */
+    private static final int TREAD = 2;
+    /** How far ahead the grade is read before a stretch is laid in treads, in stations. */
+    private static final int TREAD_WINDOW = 32;
+    /** The blocks a stretch must climb over {@link #TREAD_WINDOW} before it is laid in treads at all. */
+    private static final int TREAD_CLIMB = 4;
+    /**
+     * The steepest grade a tread can hold, in blocks per block of travel.
+     * <p>
+     * A tread of {@link #TREAD} columns spends a block of drop on two half steps, so a treaded road is one block in
+     * three at its steepest; past that the treads shorten to a single column, which is the half step per column the
+     * grade lays anywhere, and there is nothing left to group. A road that wants its treads the whole way has to be a
+     * third or gentler - the number the command answers a leg it will not lay with.
+     */
+    private static final double TREAD_STEEPEST = 1.0D / (TREAD + 1.0D);
     /**
      * How many blocks of air stand over a road's own surface, by how far out from the middle of the road the column
      * is: five over the middle and the first column out, four at the second, three at the third, and none past it.
@@ -487,6 +510,14 @@ public final class RoadCommands {
         List<Route> sections = plan.sections();
         if (sections.isEmpty()) {
             source.sendFailure(Component.literal("A road needs two ends, and both of those blocks are unset."));
+            return 0;
+        }
+        // A grade a tread cannot hold is a road the surveyor has to walk farther, and the number is the plan's own:
+        // three blocks of run for every block climbed, against the line it actually drew. Nothing is laid on a refusal,
+        // so the pin can be moved and the command given again - which is the whole reason for saying it.
+        RoadPlan.Advice steep = RoadPlan.advice(from, to, sections);
+        if (steep != null) {
+            source.sendFailure(Component.literal("No road would be laid: " + steep.line()));
             return 0;
         }
         for (Route section : sections) saySection(section);
@@ -2442,6 +2473,85 @@ public final class RoadCommands {
                     height[i] = Mth.clamp(height[i], height[i + 1] - MAX_STEP, height[i + 1] + MAX_STEP);
                 }
             }
+            treads(pins);
+        }
+
+        /**
+         * Lays the settled grade in treads wherever the country lets it.
+         * <p>
+         * The profile is already half a block a station at its steepest, which on a fell is a staircase with no tread on
+         * it at all: one slab after another, every column a riser. A tread is the same climb spent in one place - two
+         * columns at one level, then the column at the half between, then the level below - so the walker reads steps
+         * rather than a ramp, and the height the grade settled at is not changed: the steps are spaced as the climb
+         * asks, and every window lands exactly on the station the next one starts from.
+         * <p>
+         * It is only done where a tread can be held: a window whose own grade is a third or gentler, whose ground climbs
+         * the few blocks a step is for, and which holds no mark, no crossing and no station standing in water. And a
+         * tread may not take a column further off its own ground than the grade already had it by more than the one
+         * step the tread is worth: a step that would deepen the cut is left as the half step it was.
+         */
+        private void treads(Map<Integer, Integer> pins) {
+            int i = 0;
+            while (i < n - 1) {
+                int j = Math.min(n - 1, i + TREAD_WINDOW);
+                int run = j - i;
+                double change = height[j] - height[i];
+                if (Math.abs(change) < 1.0D || Math.abs(change) / run > TREAD_STEEPEST
+                        || Math.abs(ground[j] - ground[i]) < TREAD_CLIMB || !treadable(pins, i, j)) {
+                    i = j;
+                    continue;
+                }
+                // The climb counted in half steps, and spent in blocks of two: a slab column and then the block
+                // below it are the two halves of one riser, and a spare half is the window's own last step.
+                int half = (int) Math.round(Math.abs(change) * 2.0D);
+                int blocks = half / 2;
+                int spare = half - blocks * 2;
+                int span = run - spare;
+                // A tread of TREAD columns needs TREAD + 1 columns per block, and a window without room for that
+                // is left on the grade it settled: a step squeezed in is no tread at all.
+                if (blocks < 1 || blocks * (TREAD + 1) > span) {
+                    i = j;
+                    continue;
+                }
+                double[] was = Arrays.copyOfRange(height, i, j + 1);
+                int down = change < 0 ? -1 : 1;
+                double level = height[i];
+                int from = i;
+                for (int block = 1; block <= blocks; block++) {
+                    int at = i + (int) Math.round(block * (double) span / (double) blocks);
+                    for (int c = from; c < at - 1; c++) height[c] = level;
+                    height[at - 1] = level + down * MAX_STEP;
+                    level += down;
+                    height[at] = level;
+                    from = at;
+                }
+                // Whatever the window has left over keeps the block it ended on, but the spare half, which is the
+                // window's own arrival: it is a step of half a block from the block before it, never a whole one.
+                for (int c = from + 1; c <= j; c++) height[c] = c == j ? height[j] : level;
+                if (!within(i, j, was)) System.arraycopy(was, 0, height, i, was.length);
+                i = j;
+            }
+        }
+
+        /** Whether a window may be trodden: no mark pinned on it, and no station standing in water or air. */
+        private boolean treadable(Map<Integer, Integer> pins, int from, int to) {
+            for (int i = from; i <= to; i++) {
+                if (pins.containsKey(i) || ground[i] == WATER || ground[i] == VOID) return false;
+            }
+            return true;
+        }
+
+        /** Whether a trodden window keeps every column as near its own ground as the grade already had it, within a step. */
+        private boolean within(int from, int to, double[] was) {
+            for (int c = from; c <= to; c++) {
+                if (ground[c] == WATER || ground[c] == VOID) continue;
+                // A tread spends its climb in one place, so a column stands up to a block further off its ground
+                // than the grade had it while the level is held; any more than that is a deeper cut than the step
+                // is worth, and the window is left as the half step per column it was.
+                double held = Math.abs(was[c - from] - ground[c]) + STEP_BLOCKS;
+                if (Math.abs(height[c] - ground[c]) > held) return false;
+            }
+            return true;
         }
 
         /**

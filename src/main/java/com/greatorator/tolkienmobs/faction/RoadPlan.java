@@ -141,6 +141,14 @@ final class RoadPlan {
      */
     private static final double LAYABLE_GRADE = 0.5D;
     /**
+     * The run a treaded road needs for each block it climbs.
+     * <p>
+     * A tread of two columns and the two half steps under it spend one block of drop on three blocks of travel, so a
+     * road laid in treads is a third or gentler. This is the number the command answers with: a leg that climbs
+     * {@code c} needs {@code 3c} of road, and what it is short of that is how much farther the surveyor has to walk.
+     */
+    private static final int TREAD_RUN = 3;
+    /**
      * How far off its own line one switchback traverse stands, in blocks.
      * <p>
      * A switchback lengthens a road by crossing the fall rather than by walking up it, so the offset is the whole of
@@ -381,6 +389,67 @@ final class RoadPlan {
         /** Whether the plan refused the road outright, as against having nothing to say yet. */
         boolean refused() {
             return refusal != null;
+        }
+    }
+
+    /**
+     * How much longer a road has to be before it can be laid in treads, or null when it already can.
+     * <p>
+     * This is the surveyor's answer rather than the grade's. The grade can lay half a block a station, but a tread
+     * holds one block of drop in three blocks of travel, so a road that wants its steps has to be a third or
+     * gentler - and a leg that is not is a leg somebody has to walk farther, or break into a switchback whose arms
+     * each climb less. The number is read off the plan's own line rather than off the crow's way between the two
+     * pins, because a plan that has already crossed the fall and come back is long enough: refusing it would be
+     * refusing the road it drew.
+     * <p>
+     * The length is mark to mark, which is the walk the pass searches, and the climb is read at the plan's two ends
+     * off {@link ArdaMap} - the drawing, not the ground, since no chunk has been made there yet.
+     */
+    static Advice advice(BlockPos from, BlockPos to, List<Route> sections) {
+        if (from == null || to == null || sections.isEmpty()) return null;
+        int here = ArdaMap.sample(from.getX(), from.getZ()).height();
+        int there = ArdaMap.sample(to.getX(), to.getZ()).height();
+        int climb = Math.abs(there - here);
+        if (climb <= 0) return null;
+        int run = 0;
+        for (Route section : sections) run += length(section);
+        int needed = climb * TREAD_RUN;
+        return run >= needed ? null : new Advice(climb, run, needed, needed - run);
+    }
+
+    /** One section's own line, mark to mark, in blocks: the walk the pass takes, not the shortest way. */
+    private static int length(Route section) {
+        if (section instanceof Route.Crossing span) {
+            return (int) Math.round(Math.hypot(span.farX() - span.bankX(), span.farZ() - span.bankZ()));
+        }
+        Route.Riverless road = (Route.Riverless) section;
+        double run = 0.0D;
+        int x = road.pathX();
+        int z = road.pathZ();
+        for (BlockPos mark : bends(section.id())) {
+            run += Math.hypot(mark.getX() - x, mark.getZ() - z);
+            x = mark.getX();
+            z = mark.getZ();
+        }
+        run += Math.hypot(road.farX() - x, road.farZ() - z);
+        return (int) Math.round(run);
+    }
+
+    /**
+     * The climb a plan's own line cannot hold, and how much farther it would have to be walked.
+     * <p>
+     * {@code climb} is what the road rises end to end, {@code run} the length of the line it drew, {@code needed}
+     * three times the climb, and {@code shortfall} what the line is short of that. The last is the number the
+     * surveyor asked for: how much farther out the far pin has to go before the road can be laid in treads.
+     */
+    record Advice(int climb, int run, int needed, int shortfall) {
+        /** The sentence the command refuses the road with. */
+        String line() {
+            return "the grade is too steep: the road climbs " + climb + " over " + run
+                    + " blocks, and a road laid in treads needs " + TREAD_RUN + " blocks of run for every one"
+                    + " it climbs - " + needed + ". Walk the far end " + shortfall
+                    + " blocks farther out, or break the leg with a switchback so each arm climbs less,"
+                    + " and give the command again.";
         }
     }
 
