@@ -144,8 +144,10 @@ public final class RoadCorridor {
         for (RoadCommands.RoadJob job : List.copyOf(RoadCommands.passes())) {
             Route route = job.route();
             if (!(event.getServer().getLevel(TolkienDimensions.ARDA) instanceof ServerLevel level)) continue;
-            int[] head = job.head();
-            if (!level.hasChunkAt(new BlockPos(head[0], level.getMinY(), head[1]))) continue;
+            // A search is stepped from anywhere on the road it is planning, because it writes nothing and reads the
+            // ground it needs; a grade is stepped on the block it is laying, where a write into an unloaded chunk
+            // would be dropped. See {@link RoadCommands.RoadJob#loaded}.
+            if (!job.loaded(level)) continue;
             boolean more;
             try {
                 more = job.step(level);

@@ -1070,6 +1070,38 @@ public final class RoadCommands {
             return new int[]{route.pathX(), route.pathZ()};
         }
 
+        /**
+         * Whether the ground this pass is working over is loaded, so the tick can step it.
+         * <p>
+         * A search writes nothing: it only reads ground, and reads it by asking the world for each chunk it walks.
+         * It used to be gated on {@link #head()}, which while a road is being searched is the end the ask came from -
+         * so the Great East Road's stretch to the Last Bridge, begun at the bridge, froze there the moment that end
+         * unloaded: its search was one bend in, its head was 1,400 blocks behind the player walking from Bree, and no
+         * line said why. The legs' recorded bends and both of the road's ends are ground the search runs over, so any
+         * one of them loaded is enough to keep it moving. A grade is still stepped on the block it is laying, where a
+         * write into an unloaded chunk would be dropped.
+         */
+        boolean loaded(ServerLevel level) {
+            if (stage == Stage.SEARCH) {
+                if (bends != null) {
+                    for (BlockPos bend : bends) {
+                        if (built(level, bend.getX(), bend.getZ())) return true;
+                    }
+                }
+                if (built(level, route.pathX(), route.pathZ())) return true;
+                return route instanceof Route.Riverless dry
+                        ? built(level, dry.farX(), dry.farZ())
+                        : route instanceof Route.Crossing span && built(level, span.farX(), span.farZ());
+            }
+            int[] head = head();
+            return built(level, head[0], head[1]);
+        }
+
+        /** Whether the chunk holding one block of the road is made. */
+        private static boolean built(ServerLevel level, int x, int z) {
+            return level.hasChunkAt(new BlockPos(x, level.getMinY(), z));
+        }
+
         /** One step of whichever stage the pass is in; false once the road is down. */
         private boolean stage(ServerLevel level) throws IOException {
             // Which bridge this span is stood with is the crossing's own answer, resolved once rather than asked

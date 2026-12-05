@@ -2192,3 +2192,28 @@ marker its road ends on, which keeps 116. Every other number in the list matched
 standing at the new pins yet - they stand the next time a player comes within reach of either camp, which is also
 when an old world catches up its stone - and no jump was taken. The terrain faults at the river fork and the city's
 north skirt are still diagnosed and untouched. Gundabad is the next walk.
+
+## The stalled Last Bridge stretch, and the posts in the trees - 5 December 2026
+
+Two faults the owner found walking chapter one.
+
+**The road to the Last Bridge would not lay.** The log has it begun from the ground at 4,984, -2,840 on 4 December,
+bent through its four recorded points, and then nothing - and a minute later the owner forgot it. The pass was not
+refused: `RoadJob.head()` reports the end the ask came from while a road is being searched, and `RoadCorridor` only
+steps a pass whose head chunk is loaded. Begun at the bridge, its search ran from the Bree end, the player left the
+bridge for Thorenhad, that chunk unloaded, and the search was never stepped again. `RoadJob.loaded` now lets a search
+step while any of its recorded bends or either of its ends is loaded; only a grade keeps the head gate, because only
+a grade writes, and it writes where the head is.
+
+**The posts were on treetops.** Not because the hardened leaves are untagged: they have been in `minecraft:leaves`
+since 15 November and the generated tag ships all nine of them, so a chunk made after that reads its ground under a
+hardened canopy correctly. A chunk keeps the heightmap it was generated with, though, and the Trollshaws' woods
+predate the tag - so the stored no-leaves height is the canopy, `SignPosts` planted its plinth there, and the
+once-only rule kept it there for ever. `SignPosts.topAt` now walks down through `RoadPaint.cover` (leaves, logs,
+replaceable plants, vine, snow) to the first block that is ground, for the verge search and for the existing-post
+check alike, so a post lands beside the road whatever its chunk's heightmap says. Posts already standing in old
+canopies stay where they are; there is no rule that moves a planted post.
+
+**Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF. **Not seen in a world:** no pass was stepped
+and no post planted after the change. The road's own note was written mid-search, so the world should ask for that
+section again and the search should now finish wherever the owner meets it.

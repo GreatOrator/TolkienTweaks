@@ -622,8 +622,7 @@ public final class SignPosts {
                 if (!level.hasChunk(px >> 4, pz >> 4)) continue;
                 read = true;
                 if (!clear(lines, px, pz)) continue;
-                int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, px, pz);
-                posts.add(new BlockPos(px, top, pz));
+                posts.add(new BlockPos(px, topAt(level, px, pz) + 1, pz));
             }
             if (!posts.isEmpty()) break;
         }
@@ -649,7 +648,7 @@ public final class SignPosts {
                 int px = x + dx;
                 int pz = z + dz;
                 if (!level.hasChunk(px >> 4, pz >> 4)) continue;
-                int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, px, pz);
+                int top = topAt(level, px, pz);
                 for (int down = 0; down <= FOOT; down++) {
                     BlockState state = level.getBlockState(new BlockPos(px, top - down, pz));
                     if (state.is(TolkienBlocks.SIGN_POST_PLINTH.get())) return true;
@@ -657,6 +656,27 @@ public final class SignPosts {
             }
         }
         return false;
+    }
+
+    /**
+     * The highest block in a column that is not what grows on it: the ground a post's plinth stands on, or the cap
+     * of a post already standing there.
+     * <p>
+     * The heightmap alone is not an answer. A chunk keeps the heights it was made with, so a wood grown before the
+     * hardened leaves were tagged as leaves still reports its canopy as the top of the column - and a post planted
+     * from that height stands on the treetops, which is where the road's own signs were being found. This walks
+     * down from the heightmap through everything {@link RoadPaint#cover} calls cover, the same list the road pass
+     * reads a column's ground through, so a post and the road beside it agree about where the ground is. The tag
+     * still matters - hardened leaves are leaves now - but a chunk already made does not learn it.
+     */
+    private static int topAt(ServerLevel level, int x, int z) {
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos(x, y, z);
+        BlockState state = level.getBlockState(at);
+        while (y > level.getMinY() && (state.isAir() || RoadPaint.cover(state))) {
+            state = level.getBlockState(at.setY(--y));
+        }
+        return y;
     }
 
     /** The ways a post's arms are turned on, as the four compass directions, with two ways down one line read once. */

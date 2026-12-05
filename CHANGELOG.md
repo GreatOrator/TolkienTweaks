@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Great East Road's last stretch no longer freezes at the bridge, and sign posts stand on the ground.**
+  The road to the Last Bridge (`planned_3535_-2740_4955_-2803`) began from the bridge on 4 December, walked one bend,
+  and stopped: a search writes nothing, but the tick gated every pass on `RoadJob.head()`, which while searching is
+  the end the ask came from. Once that end unloaded the search was never stepped again, however much of the road was
+  walked, and no line said why. `RoadJob.loaded` now answers that gate for a search from the road's own recorded
+  bends and both of its ends - the ground the search reads - while a grade is still stepped on the block it writes.
+  The signs were the heightmap, not the tag: the hardened leaves have been in `minecraft:leaves` since 15 November
+  (`src/generated/resources/.../leaves.json` has all nine), and a new chunk's no-leaves heightmap already ignores
+  them. But a chunk keeps the heightmap it was made with, so a wood grown before that still reports its canopy as
+  ground - and `SignPosts` read `MOTION_BLOCKING_NO_LEAVES` directly, planting on treetops and then refusing to move
+  the post because a post is planted once. `SignPosts.topAt` now walks down from the heightmap through everything
+  `RoadPaint.cover` calls cover - the same list the road pass reads a column's ground through - for the verge and for
+  the check for a post already standing, so a board and the road beside it agree where the ground is. **Checked:**
+  `compileJava` exit 0, `git diff --check` clean, no lone LF. **Not seen in a world:** no road was stepped and no
+  post planted since the change; posts already standing on old treetops are not moved, since a post is planted once.
+
 - **Glóin's camp is at y 224, and the last of the walked numbers are in.** The owner walked the whole list again on
   5 December 2026 - both camps, the four crags, the ruin, the towns and their stones, Weathertop - and almost all of
   it was already right. What was not: Glóin's camp was pinned and marked at 180/181, a reading of the drawing before
