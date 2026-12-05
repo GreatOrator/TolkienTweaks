@@ -371,9 +371,15 @@ public class ArdaPortalBlock extends TolkienBlock implements Portal {
         }
 
         // A doorway is a place rather than a coordinate: one lit anywhere in the overworld opens onto the Shire's own
-        // crossing in Hobbiton, and the way back opens on the overworld's spawn, so a traveller never has to remember
-        // where they came in to get home. Both ends are found-or-built by the same two calls the same-coordinate
-        // crossing used, which is what keeps a portal standing at either end instead of a drop out of the air.
+        // crossing in Hobbiton, and the way back opens on the world's spawn, so a traveller never has to remember where
+        // they came in to get home. Both ends are found-or-built by the same two calls the same-coordinate crossing
+        // used, which is what keeps a portal standing at either end instead of a drop out of the air.
+        //
+        // The world's spawn has named Arda since 5 December 2026 - `MilestoneHandler` writes it to this same crossing, so
+        // /spawn and a bed-less death land in Hobbiton (`LevelData.RespawnData` carries its own dimension, and the
+        // server keeps one record for every dimension). Only the block is read here, as it always was, so the way home
+        // stands at the crossing's own column on the overworld's map - the two worlds share a map, so that is the same
+        // place, and it is the same doorway every time rather than wherever the traveller stepped in.
         BlockPos crossing = serverLevel.dimension() == TolkienDimensions.ARDA
                 ? destination.getRespawnData().pos()
                 : ArdaMap.hobbitonGate();

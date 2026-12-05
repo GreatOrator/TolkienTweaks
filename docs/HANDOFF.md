@@ -2359,3 +2359,20 @@ pass as it was before 5 December; it is `standPlaces` now and stands more than t
 sections - (-470, 97, -123) and the footprint x -700..-149 by -512..-44 - are the old village's, kept as history. **Not
 seen in a world:** nothing here has been walked. The arrival block is the owner's own stand and the doorway's two-wide
 build is `buildExit`'s arithmetic; no banner has been watched firing at a cave door or at the new crossing.
+
+**Arda's spawn record is written to the same crossing, and that record is the server's only one.** `/spawn` and a death
+with no bed behind it read `LevelData.RespawnData`, and in 26.1 `ServerLevel.getRespawnData` and `setRespawnData` both
+delegate to `MinecraftServer`, whose single effective record carries its own dimension (`ServerLevel#getRespawnData`
+returns `this.getServer().getRespawnData()`; the write goes to `worldData.overworldData().setSpawn(...)` and broadcasts
+the new default spawn). So there is no separate Arda spawn to set: writing it from Arda **is** `/setworldspawn` from
+inside Arda, and every dimension reads that one record. `MilestoneHandler.onServerStarted` does it on every start, and
+only when the record has moved - `RespawnData.of(TolkienDimensions.ARDA, ArdaMap.hobbitonGate(), 0, 0)` - so a start
+neither dirties `level.dat` nor re-sends the default spawn.
+
+**What one record means, and what the owner should expect.** A bed-less death and `/spawn` land at 1095, 81, -2528 in
+Arda from anywhere, including from the overworld; a bed or a respawn anchor still overrides the record for the player
+who set it, so a bed in the overworld keeps putting its owner in the overworld. The portal's way home reads only the
+record's block (`destination.getRespawnData().pos()`), so the overworld end now stands at the crossing's own column in
+the overworld rather than at whatever the old spawn was: the two worlds share a map, so it is the same place, and it is
+still the same doorway every time. **Not seen in a world:** nobody has died bed-less or typed `/spawn` since the write,
+and the overworld ground at the new home doorway (1095, -2528 of the overworld's own terrain) has not been looked at.

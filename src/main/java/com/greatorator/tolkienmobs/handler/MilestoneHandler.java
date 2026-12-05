@@ -17,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.world.level.storage.LevelData;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import com.greatorator.tolkienmobs.faction.Carrock;
@@ -113,6 +114,16 @@ public class MilestoneHandler extends SavedData {
             // door, so every name the pack knows the ground of is stood from the first start, whether or not a player
             // has walked into any of them.
             Places.standPlaces(arda);
+            // Arda's own spawn is the crossing the portal arrives at, so /spawn and a bed-less death in Arda both land
+            // on the block a doorway out of the overworld puts a traveller on. 26.1 keeps one spawn record for the
+            // server and names the dimension inside it, which is why this is the same write /setworldspawn makes from
+            // inside Arda: the record names Arda, and every dimension reads that one record. Written only when it has
+            // moved, so a start neither dirties level.dat nor re-sends the default spawn to the players already on.
+            BlockPos crossing = ArdaMap.hobbitonGate();
+            LevelData.RespawnData spawn = arda.getRespawnData();
+            if (!spawn.pos().equals(crossing) || !TolkienDimensions.ARDA.equals(spawn.dimension())) {
+                arda.setRespawnData(LevelData.RespawnData.of(TolkienDimensions.ARDA, crossing, 0.0F, 0.0F));
+            }
         }
     }
 

@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Arda's spawn is the new crossing inside the Shire, so `/spawn` and a bed-less death in Arda land on the block the
+  portal arrives at.** `MilestoneHandler` writes the spawn record on every start, and only when it has moved. 26.1
+  keeps one respawn record for the server - `LevelData.RespawnData`, which carries its own dimension, and every
+  level's `getRespawnData`/`setRespawnData` delegate to `MinecraftServer`'s single effective record - so this is the
+  same write `/setworldspawn` makes from inside Arda and there is no per-level spawn to set beside it. It points at
+  Arda and at 1095, 81, -2528, the crossing `ArdaMap.hobbitonGate()` gives the portal. What one record means: `/spawn`
+  from anywhere, and a death with no bed or respawn anchor behind it, now land at that crossing - a bed or an anchor
+  still overrides the record for that player, and a bed set in the overworld keeps putting its owner there. The
+  portal's way home reads only the record's block, so the overworld end of a doorway stands at the crossing's own
+  column in the overworld; the two worlds share a map, so that is the same place, and it is still the same doorway
+  every time rather than wherever the traveller stepped in. The record is compared before it is written, so a start
+  neither dirties `level.dat` nor re-sends the default spawn to players already on. **Checked:** `compileJava -x
+  createMinecraftArtifacts` exit 0, `git diff --check` clean, no lone LF. **Not seen in a world:** nobody has died
+  without a bed or typed `/spawn` since the write went in, and the overworld ground under the new home doorway has not
+  been looked at.
 - **The portal out of the overworld arrives at the village that stands, every banner a build announces is drawn round
   the block `/tmtp` lands on, and the words the build was missing are in.** `ArdaMap.hobbitonGate()` was still (-470,
   43, -123) - the gravel of the village walked in Progress Check 3 - so a traveller stepping through a doorway in the

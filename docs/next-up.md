@@ -2008,8 +2008,10 @@ crossing in the other world; it now takes a place:
   steps out at 1096, 81, -2528.5). It was (-470, 97, -123), the old village's gravel, which the re-base left 2,869
   blocks south-west of the ground that stands - so every traveller out of the overworld arrived at the wrong end of
   the Shire until this moved. The same constant is the circle the Shire's banner is drawn round.
-- **Arda to the overworld:** the crossing is the overworld's respawn data (`ServerLevel.getRespawnData().pos()`), which
-  is the world's spawn point, so the way home is always the same doorway.
+- **Arda to the overworld:** the crossing is the world spawn's block (`ServerLevel.getRespawnData().pos()`), so the
+  way home is always the same doorway. Since 5 December 2026 that record names **Arda** - `MilestoneHandler` writes
+  it to the Hobbiton crossing, so `/spawn` and a bed-less death land there - and only its block is read here, so the
+  overworld end stands at the crossing's own column in the overworld. A bed still overrides the record per player.
 - Both ends then do what they always did: a portal standing within 16 blocks of the crossing is used, and if there is
   none one is built and lit on the ground there, so a traveller never arrives somewhere with no way back.
 
