@@ -15,16 +15,18 @@ import java.util.zip.GZIPOutputStream;
  *       half so the band still reads as the same carpentered detail in another wood;</li>
  *   <li>the warden behind the counter is that alliance's folk, standing where the hall's own template
  *       put him;</li>
- *   <li>the outside air becomes {@code minecraft:structure_void}, so a hall dropped into a hillside
- *       dresses its own ground and does not clear the country around it. Air the build encloses - its
- *       rooms, the space under its roof - stays air, which is what keeps the inside hollow.</li>
+ *   <li>the outside air is left out of the file entirely, so a hall dropped into a hillside dresses its
+ *       own ground and does not clear the country around it. Air the build encloses - its rooms, the
+ *       space under its roof - stays air, which is what keeps the inside hollow. It is <em>not</em>
+ *       written as {@code minecraft:structure_void}: this game places structure void as a block, so a
+ *       hall cut that way cleared exactly the ground it was meant to leave. See
+ *       {@code docs/structure-void.md}.</li>
  * </ul>
  *
  * usage: HallVariants <source.nbt> <outDir>
  */
 public class HallVariants {
 
-    static final String VOID = "minecraft:structure_void";
     static final String AIR = "minecraft:air";
     /**
      * The trim band's stair, whichever wood it is cut in. A hall is authored in acacia and each
@@ -141,13 +143,11 @@ public class HallVariants {
 
         Map<String, Integer> out = new LinkedHashMap<>();
         out.put(AIR, 0);
-        out.put(VOID, 1);
         List<Object> newPalette = new ArrayList<>();
         newPalette.add(state(AIR, ""));
-        newPalette.add(state(VOID, ""));
         List<int[]> positions = new ArrayList<>();
         List<Integer> indexes = new ArrayList<>();
-        int voids = 0, airs = 0, kept = 0;
+        int dropped = 0, airs = 0, kept = 0;
 
         for (int x = 0; x < width; x++) {
             for (int z = 0; z < depth; z++) {
@@ -157,28 +157,25 @@ public class HallVariants {
                     String name = raw.split("\\{")[0];
                     String suffix = raw.substring(name.length());
                     suffix = suffix.substring(1, suffix.length() - 1);
-                    String emit;
-                    if (!isAir(name)) {
-                        // Only the block changes: the trim keeps every facing and half it had, so
-                        // the band reads as the same carpentry in the alliance's own material.
-                        emit = TRIM.contains(name) ? variant.stairs() : name;
-                        kept++;
-                    } else if (margin(x, z, width, depth)) {
-                        // The build is drawn to a one-block margin and its eaves overhang that
-                        // margin. Air there is outside the hall however much roof stands above it,
-                        // so the margin is void and the country under the eaves is left standing.
-                        emit = VOID;
-                        suffix = "";
-                        voids++;
-                    } else if (columnTop != Integer.MIN_VALUE && y < columnTop) {
-                        emit = AIR;
+                    if (isAir(name)) {
+                        // Air the build encloses - a room, the space under a roof - is written, because
+                        // that air is what keeps the room hollow. Air outside it is written as nothing at
+                        // all: a cell the template does not list is a cell the placer never touches, and
+                        // that is the only thing that leaves the country the hall is dropped into standing.
+                        // Structure void is no substitute - this game places it as a block, so a file full
+                        // of it raises an invisible lattice and cuts exactly what the air cut.
+                        if (margin(x, z, width, depth) || columnTop == Integer.MIN_VALUE || y >= columnTop) {
+                            dropped++;
+                            continue;
+                        }
                         suffix = "";
                         airs++;
                     } else {
-                        emit = VOID;
-                        suffix = "";
-                        voids++;
+                        // Only the block changes: the trim keeps every facing and half it had, so
+                        // the band reads as the same carpentry in the alliance's own material.
+                        kept++;
                     }
+                    String emit = isAir(name) ? AIR : (TRIM.contains(name) ? variant.stairs() : name);
                     String paletteKey = suffix.isEmpty() ? emit : emit + "{" + suffix + "}";
                     if (!out.containsKey(paletteKey)) {
                         out.put(paletteKey, out.size());
@@ -202,8 +199,8 @@ public class HallVariants {
         root.put("palette", newPalette);
         root.put("blocks", newBlocks);
         root.put("entities", List.of(warden(variant), vendor(variant), herald(variant)));
-        System.out.printf("  %s: kept=%d air=%d void=%d palette=%d%n",
-                variant.file(), kept, airs, voids, newPalette.size());
+        System.out.printf("  %s: kept=%d air=%d dropped=%d palette=%d%n",
+                variant.file(), kept, airs, dropped, newPalette.size());
     }
 
     /** The warden: an NPC of the alliance's folk, standing behind the counter and not wandering off. */

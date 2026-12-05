@@ -207,6 +207,12 @@ placed features, tags or loot, regenerate and commit the generated JSON alongsid
 - **Check what the air is for before dropping it.** Some of it is load-bearing: a passage's air is what keeps the
   passage open, and air above a roof is what stops the rock closing over the build. Trim only the part that is
   removing ground nobody asked to remove, and say in the commit which pieces were trimmed.
+- **Do not reach for `minecraft:structure_void`.** It reads like the answer - a block whose whole job is "leave
+  this cell alone" - and it is not one: this game's placement does not skip it, so a template full of it raises an
+  invisible lattice and cuts exactly what the air cut. The rising hollow cavern was cut that way once, and the save
+  came back holding 21,661 structure void blocks with its bottom course standing at the crag's base layer and the
+  square still in the ground. Leave the cell out of `blocks` instead: a cell the template does not list is the only
+  one a placer never touches. `docs/structure-void.md` is the note and `tools/structure_void_audit.py` the check.
 
 ### The gate's end tiles carry no air
 

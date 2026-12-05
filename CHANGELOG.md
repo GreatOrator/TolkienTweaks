@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Structure void is written down as the thing not to do, and the hall cutter no longer writes it.** `docs/structure-void.md`
+  already had the mechanic and the trap; it now has both failures with their numbers - the shelter camp's outcrop,
+  and the crag whose outside air was written as `structure_void` after being written as air, which left 21,661 of the
+  block standing in the save, the template's whole bottom course at the crag's base layer, and the square still cut.
+  The rule is in `AGENTS.md` beside the capture's-air rules, so a session reading that file before touching a
+  template meets it without opening the doc: a template's outside air is left out of `blocks`, never replaced with
+  void, because unlisted cells are the only ones a placer never touches. `tools/HallVariants.java` followed the old
+  advice and made the outside air void when it cut the alliance halls; it drops those cells instead now, and its
+  javadoc says why. **Checked:** the tool compiles (`javac` 25) and was run over `faction_hall.nbt`: each of the three
+  variants comes out 16 by 15 by 16 with 2,525 listed cells of its 3,840 box - 968 air, 1,557 blocks, no void and no
+  void state in the palette. **Not seen in a world:** the halls it cut were not shipped - the templates in the tree
+  were left exactly as they are - and nothing here was raised.
 - **The crag no longer takes a box-shaped bite out of the ground it is raised on.** The rising hollow cavern is a
   whole hill in a 33 by 34 by 33 box, and the capture carried the sky above the hill as air: 17,917 of its 23,039 air
   cells sat over the highest solid block in their own column. A template writes its air as air, so every crag the

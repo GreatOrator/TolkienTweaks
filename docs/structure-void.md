@@ -56,6 +56,24 @@ Two ways to fix a dense template, and only one of them works:
 - **Drop the outside cells entirely.** The template keeps the room's own air (so the room is carved) and lists
   nothing outside it (so the hill is untouched). This is what a structure block would have written.
 
+### It has bitten twice
+
+The shelter camp was the first time. The rising hollow cavern was the second, and it is worth reading because the
+wrong fix was reached for twice: once by writing the air, once by writing void.
+
+The crag is a whole hill in a 33 by 34 by 33 box, and 17,917 of its 23,039 air cells were the sky above the hill.
+Written as air, they cut a square valley around every crag the campaign raised, the hill standing in a pit whose
+walls were the box's edges.
+
+They were then written as `structure_void`, and the square came back. The save held **21,661 structure void
+blocks** inside the crag's box afterwards, and the template's entire bottom course - 1,057 cells - was standing at
+the crag's own base layer, so the block had been placed like any other. This version's placement does not skip it.
+An invisible lattice and a hole in the ground are the same thing to the terrain.
+
+The crag's file lists 18,248 cells now instead of 37,026: the 4,261 air cells below their column's top - the
+hollow, the tunnel and the pockets - and the 13,987 solids, with nothing outside them. `tools/HallVariants.java`,
+which used to make the outside air void when it cut the three alliance halls, leaves those cells out instead.
+
 ## The audit
 
 `tools/structure_void_audit.py` reads every template under `src/main/resources/data` and reports the shape of it:
@@ -88,4 +106,5 @@ entries that no cell pointed at.
 1. Save with a structure block; do not hand-write `structure_void` into a file.
 2. Check the shape before shipping it: a build that sits in a hill should list far fewer entries than its box,
    and its air should be the room's own air, not the air around the outside.
-3. A build that should clear the hill around it is dense on purpose — the crags and the camps' mouth boxes are.
+3. A build that should clear the hill around it is dense on purpose — the camps' mouth boxes are. The crags are
+   not: a crag lists only its own hill and its own hollow, and leaves the sky above it out.
