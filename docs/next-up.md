@@ -21,6 +21,14 @@ stone stays at 5,584, 190, -6,830, the ammolite in the gate's facade, rather tha
 -6,833, which would put a caller inside a solid stone; his word settles it. **Not seen in a world:** no jump was taken
 and no body was watched being stood.
 
+**The walk itself has a sheet.** `docs/chapter-one-walk.md` is the quest-phase test sheet for chapter one: the
+nineteen steps in the order the pages hand over, the block to arrive on at each, what has to be standing there,
+which bodies the world stands against which a page does, what is allowed to be absent, and the six things a
+failed stop has to report. The two images beside it are `docs/images/arda-map-places.png` - the whole of Arda
+with every pin, milestone and road end, redrawn from `Pins.SOURCE` and `Marks` rather than from the old canon
+anchors - and `docs/images/arda-map-places-chapter-one.png`, the Trollshaws as a plan at two blocks to the
+pixel. **Not seen in a world:** no step was walked and the images are drawn from the code.
+
 **The wall north of the city is measured, and a shorter `MOUTH_RUN` is the wrong way.** The apron outside the north
 wall stands 223 at x 7,050 and 234 at x 7,100 two blocks out - 81 and 92 blocks over the floor at 142, and 95 and 84
 under the crown at 318 - with the drawn river at 188 in a bed of 142 to 177 beyond it and a channel 46 deep. Patched

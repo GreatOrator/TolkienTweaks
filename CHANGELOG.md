@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Chapter one has a walk sheet, and the map is drawn from the pins rather than from the old canon anchors.**
+  `docs/chapter-one-walk.md` is the quest-phase test sheet: the nineteen steps in the order the pages hand over, the
+  block to arrive on at each, what has to be standing there, which bodies the world stands and which a page does,
+  what is allowed to be absent, and the six things a failed stop has to report. `docs/images/arda-map-places.png` is
+  redrawn from `Pins.SOURCE` and `Marks` with the roads' two ends over it, and
+  `docs/images/arda-map-places-chapter-one.png` is the Trollshaws as a plan at two blocks to the pixel, because nine
+  stops inside 900 blocks are four pixels apart on the world sheet. The old sheet's six places were canon-map
+  readings - Rivendell at 4,628, -3,577 - rather than the ground the code plants. **Checked:** `compileJava` exit 0,
+  `git diff --check` clean, no lone LF in a touched file. **Not seen in a world:** no step was walked.
+
 - **The chapter-one list is written down where the next session reads it, and the handbooks agree on the crag mouths.**
   `docs/builds.md` carries the rest of the owner's 6 December list beside the towns it already held - the two camps with
   their stones, the wood ruin, the four crags, the goblin fires, the shelter camp and Gloin's camp - each with the table

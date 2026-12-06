@@ -3,6 +3,9 @@
 Every location the campaign's pages walk to. **Chapter one is scouted** - Rivendell and the eight below are
 pinned, and the pins are in `Pins.SOURCE`, so every world has them.
 
+**For the quest-phase test**, which is the walk rather than the scouting: `docs/chapter-one-walk.md` gives the
+order, the arrival block at each stop, what has to be standing there and what a failure has to report.
+
 | location | pin as | pinned at |
 | --- | --- | --- |
 | Rivendell | `place rivendell` | `5200, 75, -3370` |
