@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Dol Guldur's first-start lay waits a chunk a tick instead of generating 196 inside the start.** Yesterday's
+  autospawn laid all 33 pieces where it was asked - in the start event - and `CutCommands.lay` asks for a chunk before
+  it writes into it, so the first start of a world generated the box's 196 chunks, held every one of them, and wrote a
+  million blocks on the thread still loading the world, with no line in the log until it finished or failed. Against the
+  Shire's own measured pass - whose first write into 1,326 fresh chunks held a *tick* for forty-three seconds - that is
+  not a shape to ship at this size. It is the towns' shape now: the start reads the pin and opens a pass, and the
+  server's own tick asks for one chunk of ground with a forced ticket and lays one piece, inside 5 ms a tick, until
+  the note is written about 230 ticks later. A dedicated server's pause-when-empty is lifted for the pass and given back
+  with it, the tickets are released at the end and at a stop, and a failure mid-pass drops the pass without a note so
+  the next start lays the cut again rather than standing half a fortress. **Carrock is left alone on purpose:** 3 by 6
+  chunks and 36,079 blocks is about a second of work, which is not the same question. **Checked:** `compileJava` only;
+  none of this has been started in a world.
+
 - **Dol Guldur stands itself in every new world.** The fortress was cut and shipped with no pin and no autospawn:
   it was placed, cleared and draped by hand at 9,200, 133, -712, and a world made after it held nothing there. It is
   the Carrock's shape now - `DolGuldur.NAME` in `Pins.SOURCE` at the cut's own low north-west corner, and

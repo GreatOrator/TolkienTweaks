@@ -245,27 +245,44 @@ statement here is the save's own blocks and `tools/arda_ground.py`, not a client
 
 ## It stands itself
 
-`DolGuldur` copies the Carrock's shape, which this file said to do when it was wanted: the table's lowest offsets
-come off the pin, `CutCommands.lay` writes the 33 pieces, and a `_stands.txt` note beside the world's own cut records
-the dimension, the corner and the table's fingerprint. A world with no note, or one whose note names another corner
-or another cut, has the pieces laid; every start after that reads the line and does nothing. So a world made after
-this ships holds Dol Guldur without a command being typed, and `Almost There`, whose fortress was placed by hand,
-gets one extra lay over what already stands - the same blocks written again - and then a note like any other world's.
+`DolGuldur` copies the Carrock's pin and note, and the Shire's clock. `autospawn` runs in the server's start pass
+(`MilestoneHandler.onServerStarted`, after the Carrock's) and writes nothing: it reads the pin under `dolguldur` -
+`Pins.SOURCE`, the cut's own low north-west corner at 9,200, 133, -712, the same block `/tmcut place` is given - and
+opens a pass if this world holds no `_stands.txt` note for the fortress. `MilestoneHandler.onServerTick` steps that pass
+a chunk of ground and a piece at a time, and the note holding the corner and the table's fingerprint is written when
+the last piece is down. A world whose note names this corner and this cut reads one line and does nothing.
 
-**What the first start pays.** The box is 224 by 224, so the fourteen by fourteen chunks under it are generated to
-take the blocks: `CutCommands.lay` asks for a chunk before it writes into it, and a chunk that is not loaded cannot
-take a block. That is the one-time cost of a world nobody has walked; it is the same thing `/tmcut place` does at the
-corner, only without a hand typing it.
+**Why the lay is not in the start.** The box is 224 by 224, so the lay is 14 by 14 chunks - 196 of them - and a
+million blocks. `CutCommands.lay` asks the level for a chunk before it writes into it, and a chunk that is not loaded
+is generated right there, so a lay made inside the start event generates all 196 on the thread still loading the
+world, holds every one of them at once, and says nothing in the log until it is over. The Shire's raising measured the
+same thing in its own first attempt: a single write into 1,326 freshly generated chunks held a *tick* for forty-three
+seconds. Asked a chunk a tick, the same cost is paid in ticks that run thirty-odd milliseconds rather than one that
+holds the server - so the ground here is asked for with a forced ticket and taken, one chunk a tick, exactly as
+`Hobbiton.Standing#awaitGround` does it, and then one piece a tick, the whole step capped at 5 ms of wall clock. The
+pass is about 196 + 33 = 229 ticks, eleven seconds of a start with nobody on it.
+
+**A world with nobody on it.** A dedicated server stops ticking its world after `pause-when-empty-seconds` with no
+players, and this pass runs before anybody has logged in. The setting is moved to zero for the pass and put back when
+the fortress stands, the way the Shire's pass does it, and a server stopped mid-pass gives it back as it goes. The
+Shire's log has the case the lift exists for: `Server empty for 5 seconds, pausing` part way through, and the pass
+never took another step.
+
+**A stop or a failure mid-pass.** The forced tickets are given back when the last piece lands and on a
+`ServerStoppedEvent`, so a server killed mid-pass does not leave 196 chunks forced in `chunks.dat`. The note is written
+last, so a world that stopped between the ground and the pieces lays the cut again on its next start rather than
+believing half a fortress is whole; a piece that cannot be read releases the ground and drops the pass with a warning.
 
 **What is not in it: the clear and the drape.** They stay the two hand passes at the corner -
-`/tmcut clear dolguldur 9200 133 -712`, then `/tmcut drape dolguldur 9200 133 -712`. The clear cuts the country off
-the build's own top and takes its own trees out of the bank, and the drape grades the ring thirty-two blocks out;
-between them they reach about three hundred and twenty chunks and write well over a million blocks. A start event is
-not the place for that - the towns raise themselves on a chunk ticket over minutes for exactly this reason - so a
-fresh world holds the cut with the country standing round it as the drawing made it, up to thirteen blocks above the
-cut's edge in the columns measured here, until somebody asks for the two passes.
+`/tmcut clear dolguldur 9200 133 -712`, then `/tmcut drape dolguldur 9200 133 -712` - because neither has been written
+to be stepped: between them they reach about three hundred and twenty chunks and write well over a million blocks. A
+fresh world therefore holds the cut with the country standing round it as the drawing made it, up to thirteen blocks
+above the cut's edge in the columns measured here, until somebody asks for the two passes.
 
-**Not a page's ground yet.** There is no row in `Pins.NEEDED` and no catalogue name, because nothing in either
-chapter asks for Dol Guldur: the pin is what stands the build, not what points a page at it. **Not seen in a world:**
-nothing here has been started. The pin, the table's own extents (224 by 110 by 224, 33 pieces, bands at 0, 48 and 96)
-and the note's shape are read off the jar, and `compileJava` is the only check that ran.
+**Not a page's ground yet.** There is no row in `Pins.NEEDED` and no catalogue name, because nothing in either chapter
+asks for Dol Guldur: the pin is what stands the build, not what points a page at it.
+
+**Not seen in a world.** Nothing here has been started. The pin, the table's own extents (224 by 110 by 224, 33 pieces,
+bands at 0, 48 and 96), the pass's own chunk rectangle (14 by 14) and the note's shape are read off the jar, and
+`compileJava` is the only check that ran. The tick budget, the release on a stop and the pause lift are the towns'
+measured numbers applied here, not this build's own measurement.

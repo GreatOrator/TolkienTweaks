@@ -194,6 +194,10 @@ public class MilestoneHandler extends SavedData {
      * not refused for good. This asks again every ten seconds until both towns' stones are standing, and then stops.
      */
     public static void onServerTick(ServerTickEvent.Post event) {
+        // Dol Guldur, a chunk of ground and a piece a tick: a 196-chunk lay is the towns' problem as well as the
+        // stones' clock, so it is stepped before this method's own early return rather than inside it. A server with
+        // no pass in flight pays one null read.
+        DolGuldur.onServerTick(event.getServer());
         if (stonesDone || event.getServer().getTickCount() % STONE_RETRY != 0) return;
         ServerLevel arda = event.getServer().getLevel(TolkienDimensions.ARDA);
         if (arda == null) return;
