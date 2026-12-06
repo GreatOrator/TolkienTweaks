@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "group": "fangornoak",
+  "key": {
+    "#": "tolkienmobs:stripped_log_fangornoak"
+  },
+  "pattern": [
+    "###",
+    "   ",
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "tolkienmobs:shelf_fangornoak"
+  }
+}

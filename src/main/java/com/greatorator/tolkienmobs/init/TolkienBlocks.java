@@ -1346,6 +1346,11 @@ public class TolkienBlocks {
     public static final DeferredBlock<Block> LADDER_MALLORN = registerBlock("ladder_mallorn", properties -> new LadderBlock(properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.LADDER));
 
+    public static final DeferredBlock<Block> SHELF_MALLORN = registerBlock("shelf_mallorn",
+            properties -> new ShelfBlock(properties),
+            BlockBehaviour.Properties.of()
+                    .strength(2.0F, 3.0F).ignitedByLava().noOcclusion().sound(SoundType.WOOD));
+
     // Mirkwood
     public static final DeferredBlock<Block> LOG_MIRKWOOD = registerBlock("log_mirkwood",
                 properties -> new RotatedPillarBlock(properties),
@@ -1460,6 +1465,11 @@ public class TolkienBlocks {
     public static final DeferredBlock<Block> LADDER_MIRKWOOD = registerBlock("ladder_mirkwood", properties -> new LadderBlock(properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.LADDER));
 
+    public static final DeferredBlock<Block> SHELF_MIRKWOOD = registerBlock("shelf_mirkwood",
+            properties -> new ShelfBlock(properties),
+            BlockBehaviour.Properties.of()
+                    .strength(2.0F, 3.0F).ignitedByLava().noOcclusion().sound(SoundType.WOOD));
+
         // Culumalda
     public static final DeferredBlock<Block> LOG_CULUMALDA = registerBlock("log_culumalda",
                 properties -> new RotatedPillarBlock(properties),
@@ -1549,6 +1559,11 @@ public class TolkienBlocks {
             BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().strength(1f, 1f).ignitedByLava());
     public static final DeferredBlock<Block> LADDER_CULUMALDA = registerBlock("ladder_culumalda", properties -> new LadderBlock(properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.LADDER));
+
+    public static final DeferredBlock<Block> SHELF_CULUMALDA = registerBlock("shelf_culumalda",
+            properties -> new ShelfBlock(properties),
+            BlockBehaviour.Properties.of()
+                    .strength(2.0F, 3.0F).ignitedByLava().noOcclusion().sound(SoundType.WOOD));
 
         // Lebethron
     public static final DeferredBlock<Block> LOG_LEBETHRON = registerBlock("log_lebethron",
@@ -1640,6 +1655,11 @@ public class TolkienBlocks {
     public static final DeferredBlock<Block> LADDER_LEBETHRON = registerBlock("ladder_lebethron", properties -> new LadderBlock(properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.LADDER));
 
+    public static final DeferredBlock<Block> SHELF_LEBETHRON = registerBlock("shelf_lebethron",
+            properties -> new ShelfBlock(properties),
+            BlockBehaviour.Properties.of()
+                    .strength(2.0F, 3.0F).ignitedByLava().noOcclusion().sound(SoundType.WOOD));
+
         // Fangorn Oak
     public static final DeferredBlock<Block> LOG_FANGORNOAK = registerBlock("log_fangornoak",
                 properties -> new RotatedPillarBlock(properties),
@@ -1730,6 +1750,11 @@ public class TolkienBlocks {
     public static final DeferredBlock<Block> LADDER_FANGORNOAK = registerBlock("ladder_fangornoak", properties -> new LadderBlock(properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.LADDER));
 
+    public static final DeferredBlock<Block> SHELF_FANGORNOAK = registerBlock("shelf_fangornoak",
+            properties -> new ShelfBlock(properties),
+            BlockBehaviour.Properties.of()
+                    .strength(2.0F, 3.0F).ignitedByLava().noOcclusion().sound(SoundType.WOOD));
+
         // Deadwood
     public static final DeferredBlock<Block> LOG_DEADWOOD = registerBlock("log_deadwood",
                 properties -> new RotatedPillarBlock(properties),
@@ -1807,6 +1832,11 @@ public class TolkienBlocks {
             BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().strength(1f, 1f).ignitedByLava());
     public static final DeferredBlock<Block> LADDER_DEADWOOD = registerBlock("ladder_deadwood", properties -> new LadderBlock(properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.LADDER));
+
+    public static final DeferredBlock<Block> SHELF_DEADWOOD = registerBlock("shelf_deadwood",
+            properties -> new ShelfBlock(properties),
+            BlockBehaviour.Properties.of()
+                    .strength(2.0F, 3.0F).ignitedByLava().noOcclusion().sound(SoundType.WOOD));
 
         // Dwarven Maple
     public static final DeferredBlock<Block> LOG_DWARVEN_MAPLE = registerBlock("log_dwarven_maple",
@@ -1898,6 +1928,11 @@ public class TolkienBlocks {
             BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().strength(1f, 1f).ignitedByLava());
     public static final DeferredBlock<Block> LADDER_DWARVEN_MAPLE = registerBlock("ladder_dwarven_maple", properties -> new LadderBlock(properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.LADDER));
+
+    public static final DeferredBlock<Block> SHELF_DWARVEN_MAPLE = registerBlock("shelf_dwarven_maple",
+            properties -> new ShelfBlock(properties),
+            BlockBehaviour.Properties.of()
+                    .strength(2.0F, 3.0F).ignitedByLava().noOcclusion().sound(SoundType.WOOD));
 
     // Flowers & Plants
     public static final DeferredBlock<Block> PIPEWEED = registerBlockWithoutBlockItem("pipeweed", properties -> new PipeweedCropBlock(properties),

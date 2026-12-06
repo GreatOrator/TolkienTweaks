@@ -7,10 +7,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.Half;
+import net.minecraft.world.level.block.state.properties.SideChainPart;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import com.greatorator.tolkienmobs.datagen.modelgen.*;
 import com.greatorator.tolkienmobs.datagen.modelgen.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.function.Consumer;
@@ -195,6 +197,53 @@ public abstract class BlockModelHelper extends BlockStateProvider {
 				.uvLock(true)
 				.build();
 		}, FenceGateBlock.POWERED);
+	}
+
+	/**
+	 * A shelf in one of the mod's woods. Everything it does - the three item slots, the hotbar swap,
+	 * the redstone chain and its comparator output - is vanilla's {@link ShelfBlock}; what a mod shelf
+	 * needs of its own is art. The board draws from its own wood, so the wood's planks are the texture
+	 * and the stripped log's is the break particle, as vanilla's shelves are.
+	 */
+	protected void shelfBlock(DeferredBlock<Block> shelf, String wood) {
+		Identifier all = prefix("block/planks_" + wood);
+		Identifier particle = prefix("block/stripped_log_" + wood);
+		ModelFile body = shelfModel(name(shelf.get()), "template_shelf_body", all, particle);
+		ModelFile unpowered = shelfModel(name(shelf.get()) + "_unpowered", "template_shelf_unpowered", all, particle);
+		ModelFile unconnected = shelfModel(name(shelf.get()) + "_unconnected", "template_shelf_unconnected", all, particle);
+		ModelFile left = shelfModel(name(shelf.get()) + "_left", "template_shelf_left", all, particle);
+		ModelFile center = shelfModel(name(shelf.get()) + "_center", "template_shelf_center", all, particle);
+		ModelFile right = shelfModel(name(shelf.get()) + "_right", "template_shelf_right", all, particle);
+		shelfModel(name(shelf.get()) + "_inventory", "template_shelf_inventory", all, particle);
+
+		// Vanilla's own shelf state: the board faces one way, an unpowered shelf shows its plain front,
+		// and a powered one picks a presentation from the link it has in its chain.
+		MultiPartBlockStateBuilder builder = getMultipartBuilder(shelf.get());
+		for (Direction facing : Direction.Plane.HORIZONTAL) {
+			int y = (((int) facing.toYRot()) + 180) % 360;
+			builder.part().modelFile(body).rotationY(y).uvLock(true).addModel()
+					.condition(ShelfBlock.FACING, facing).condition(ShelfBlock.POWERED, true);
+			builder.part().modelFile(unpowered).rotationY(y).uvLock(true).addModel()
+					.condition(ShelfBlock.FACING, facing).condition(ShelfBlock.POWERED, false);
+			builder.part().modelFile(unconnected).rotationY(y).uvLock(true).addModel()
+					.condition(ShelfBlock.FACING, facing).condition(ShelfBlock.POWERED, true)
+					.condition(ShelfBlock.SIDE_CHAIN_PART, SideChainPart.UNCONNECTED);
+			builder.part().modelFile(left).rotationY(y).uvLock(true).addModel()
+					.condition(ShelfBlock.FACING, facing).condition(ShelfBlock.POWERED, true)
+					.condition(ShelfBlock.SIDE_CHAIN_PART, SideChainPart.LEFT);
+			builder.part().modelFile(center).rotationY(y).uvLock(true).addModel()
+					.condition(ShelfBlock.FACING, facing).condition(ShelfBlock.POWERED, true)
+					.condition(ShelfBlock.SIDE_CHAIN_PART, SideChainPart.CENTER);
+			builder.part().modelFile(right).rotationY(y).uvLock(true).addModel()
+					.condition(ShelfBlock.FACING, facing).condition(ShelfBlock.POWERED, true)
+					.condition(ShelfBlock.SIDE_CHAIN_PART, SideChainPart.RIGHT);
+		}
+	}
+
+	private ModelFile shelfModel(String name, String template, Identifier all, Identifier particle) {
+		return models().withExistingParent(name, "block/" + template)
+				.texture("all", all)
+				.texture("particle", particle);
 	}
 
 	protected void woodFence(Block fence, String texName, String variant) {

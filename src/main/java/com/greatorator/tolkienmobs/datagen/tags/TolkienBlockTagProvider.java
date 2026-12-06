@@ -3,8 +3,12 @@ package com.greatorator.tolkienmobs.datagen.tags;
 import com.greatorator.tolkienmobs.init.TolkienBlocks;
 import com.greatorator.tolkienmobs.init.TolkienTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
@@ -14,6 +18,10 @@ import java.util.concurrent.CompletableFuture;
 import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
 
 public class TolkienBlockTagProvider extends BlockTagsProvider {
+    /** Vanilla has a shelf tag but no constant for it, so the key is named here. */
+    private static final TagKey<Block> WOODEN_SHELVES = TagKey.create(Registries.BLOCK,
+            Identifier.fromNamespaceAndPath("minecraft", "wooden_shelves"));
+
     public TolkienBlockTagProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(packOutput, lookupProvider, MODID);
     }
@@ -616,7 +624,22 @@ public class TolkienBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.STONE_ORE_REPLACEABLES)
                 .add(TolkienBlocks.MOUNTAIN_STONE.get());
         tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(TolkienBlocks.SHELF_MALLORN.get())
+                .add(TolkienBlocks.SHELF_MIRKWOOD.get())
+                .add(TolkienBlocks.SHELF_CULUMALDA.get())
+                .add(TolkienBlocks.SHELF_LEBETHRON.get())
+                .add(TolkienBlocks.SHELF_FANGORNOAK.get())
+                .add(TolkienBlocks.SHELF_DEADWOOD.get())
+                .add(TolkienBlocks.SHELF_DWARVEN_MAPLE.get())
                 .add(TolkienBlocks.LIVING_ROOTS.get());
+        tag(WOODEN_SHELVES)
+                .add(TolkienBlocks.SHELF_MALLORN.get())
+                .add(TolkienBlocks.SHELF_MIRKWOOD.get())
+                .add(TolkienBlocks.SHELF_CULUMALDA.get())
+                .add(TolkienBlocks.SHELF_LEBETHRON.get())
+                .add(TolkienBlocks.SHELF_FANGORNOAK.get())
+                .add(TolkienBlocks.SHELF_DEADWOOD.get())
+                .add(TolkienBlocks.SHELF_DWARVEN_MAPLE.get());
         tag(BlockTags.MINEABLE_WITH_HOE)
                 .add(TolkienBlocks.PIPEWEED.get())
                 .add(TolkienBlocks.PIPEWEED_OLDTOBY.get())

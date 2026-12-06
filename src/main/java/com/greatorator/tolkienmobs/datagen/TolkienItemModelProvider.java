@@ -351,6 +351,13 @@ public class TolkienItemModelProvider extends ItemModelProvider {
         withExistingParent(TolkienBlocks.LEAFPILE_LEBETHRON.getId().getPath(), TolkienMobsMain.prefix("block/leafpile_lebethron2"));
         withExistingParent(TolkienBlocks.LEAFPILE_FANGORNOAK.getId().getPath(), TolkienMobsMain.prefix("block/leafpile_fangornoak2"));
         withExistingParent(TolkienBlocks.LEAFPILE_DWARVEN_MAPLE.getId().getPath(), TolkienMobsMain.prefix("block/leafpile_dwarven_maple2"));
+        shelf(TolkienBlocks.SHELF_MALLORN);
+        shelf(TolkienBlocks.SHELF_MIRKWOOD);
+        shelf(TolkienBlocks.SHELF_CULUMALDA);
+        shelf(TolkienBlocks.SHELF_LEBETHRON);
+        shelf(TolkienBlocks.SHELF_FANGORNOAK);
+        shelf(TolkienBlocks.SHELF_DEADWOOD);
+        shelf(TolkienBlocks.SHELF_DWARVEN_MAPLE);
         generated(TolkienBlocks.MOSS_PATCH.getId().getPath(), TolkienMobsMain.prefix("block/patch/moss"));
         generated(TolkienBlocks.CLOVER_PATCH.getId().getPath(), TolkienMobsMain.prefix("block/patch/clover"));
 
@@ -582,6 +589,11 @@ public class TolkienItemModelProvider extends ItemModelProvider {
 
     private String blockName(Supplier<? extends Block> block) {
         return BuiltInRegistries.BLOCK.getKey(block.get()).getPath();
+    }
+
+    /** A shelf is drawn from its full-face inventory model, which is the board seen straight on. */
+    private void shelf(Supplier<? extends Block> shelf) {
+        withExistingParent(blockName(shelf), TolkienMobsMain.prefix("block/" + blockName(shelf) + "_inventory"));
     }
 
     private ItemModelBuilder trinketItem(Item item, Identifier texture, Identifier overlay) {

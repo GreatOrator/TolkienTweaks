@@ -83,7 +83,17 @@ public class TolkienRegistration {
                 TolkienBlocks.LEBETHRON_HANGING_SIGN.get(), TolkienBlocks.LEBETHRON_HANGING_WALL_SIGN.get(),
                 TolkienBlocks.FANGORNOAK_HANGING_SIGN.get(), TolkienBlocks.FANGORNOAK_HANGING_WALL_SIGN.get(),
                 TolkienBlocks.DEADWOOD_HANGING_SIGN.get(), TolkienBlocks.DEADWOOD_HANGING_WALL_SIGN.get(),
-                TolkienBlocks.DWARVEN_MAPLE_HANGING_SIGN.get(), TolkienBlocks.DWARVEN_MAPLE_HANGING_WALL_SIGN.get());    }
+                TolkienBlocks.DWARVEN_MAPLE_HANGING_SIGN.get(), TolkienBlocks.DWARVEN_MAPLE_HANGING_WALL_SIGN.get());
+
+        // A shelf is vanilla's block entity - its slots, its hotbar swap, its redstone chain and its
+        // comparator output - and the only thing it cannot know is the mod's own shelves, so they are
+        // added to vanilla's shelf type rather than given a type of their own.
+        event.modify(BlockEntityType.SHELF,
+                TolkienBlocks.SHELF_MALLORN.get(), TolkienBlocks.SHELF_MIRKWOOD.get(),
+                TolkienBlocks.SHELF_CULUMALDA.get(), TolkienBlocks.SHELF_LEBETHRON.get(),
+                TolkienBlocks.SHELF_FANGORNOAK.get(), TolkienBlocks.SHELF_DEADWOOD.get(),
+                TolkienBlocks.SHELF_DWARVEN_MAPLE.get());
+    }
 
     private static void registerBlockStateModels(RegisterBlockStateModels event) {
         event.registerModel(TolkienMobsMain.prefix("patch"), UnbakedPatchModel.CODEC);

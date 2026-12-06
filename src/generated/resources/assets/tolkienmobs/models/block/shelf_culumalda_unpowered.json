@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_unpowered",
+  "textures": {
+    "all": "tolkienmobs:block/planks_culumalda",
+    "particle": "tolkienmobs:block/stripped_log_culumalda"
+  }
+}

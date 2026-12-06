@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dwarven_maple": {
+      "conditions": {
+        "items": [
+          {
+            "items": "tolkienmobs:stripped_log_dwarven_maple"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tolkienmobs:shelf_dwarven_maple"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dwarven_maple"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tolkienmobs:shelf_dwarven_maple"
+    ]
+  }
+}

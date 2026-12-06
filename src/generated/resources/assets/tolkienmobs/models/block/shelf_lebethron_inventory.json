@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_inventory",
+  "textures": {
+    "all": "tolkienmobs:block/planks_lebethron",
+    "particle": "tolkienmobs:block/stripped_log_lebethron"
+  }
+}

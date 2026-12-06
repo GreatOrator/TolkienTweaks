@@ -2427,3 +2427,12 @@ otherwise. The row is the only one of his list not re-walked.
 
 **Not seen in a world:** no jump was taken, no road re-laid, and no body watched being stood. The crag arithmetic is
 the template's own numbers and the marks are his walk.
+**The seven woods have shelves.** A sweep of every vanilla wood block and item against the mod's seven woods found one
+hole - vanilla's shelf, added with the Copper Age - and closed it: `shelf_mallorn` through `shelf_dwarven_maple`, each a
+plain vanilla `ShelfBlock`, added to `BlockEntityType.SHELF` through `BlockEntityTypeAddBlocksEvent` the way the mod's
+signs already extend vanilla's sign types. The storage, the hotbar swap, the powered chain and its comparator output
+therefore come with the block, and vanilla's `ShelfRenderer` draws what is on it; the board draws from the wood's own
+planks and breaks with its stripped log's particles. The stone families needed nothing: all six already carry the base
+block, cobbled, mossy cobbled, bricks, cracked, mossy and chiseled bricks and smooth stone, with stairs, slab, wall,
+button and pressure plate. **Not seen in a world:** compiled only, and the datagen output was written by hand because
+`runData` still dies in `createMinecraftArtifacts`; the JSON matches what the providers emit.

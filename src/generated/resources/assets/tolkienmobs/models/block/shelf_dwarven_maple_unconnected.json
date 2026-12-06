@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_unconnected",
+  "textures": {
+    "all": "tolkienmobs:block/planks_dwarven_maple",
+    "particle": "tolkienmobs:block/stripped_log_dwarven_maple"
+  }
+}

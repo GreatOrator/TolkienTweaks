@@ -1,0 +1,254 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_unpowered"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_unpowered",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_unpowered",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_unpowered",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_unconnected"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_unconnected",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_unconnected",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_unconnected",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_left"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_left",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_left",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_left",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_center"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_center",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_center",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_center",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_right"
+      },
+      "when": {
+        "facing": "north",
+        "powered": "true",
+        "side_chain": "right"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_right",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "right"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_right",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "right"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_fangornoak_right",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "right"
+      }
+    }
+  ]
+}

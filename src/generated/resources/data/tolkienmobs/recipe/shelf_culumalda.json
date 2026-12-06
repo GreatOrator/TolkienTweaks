@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "group": "culumalda",
+  "key": {
+    "#": "tolkienmobs:stripped_log_culumalda"
+  },
+  "pattern": [
+    "###",
+    "   ",
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "tolkienmobs:shelf_culumalda"
+  }
+}

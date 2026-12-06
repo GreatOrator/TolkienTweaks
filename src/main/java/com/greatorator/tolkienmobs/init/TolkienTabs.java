@@ -241,6 +241,13 @@ public class TolkienTabs {
                         output.accept(TolkienBlocks.LADDER_FANGORNOAK.asItem());
                         output.accept(TolkienBlocks.LADDER_DEADWOOD.asItem());
                         output.accept(TolkienBlocks.LADDER_DWARVEN_MAPLE.asItem());
+                        output.accept(TolkienBlocks.SHELF_MALLORN.asItem());
+                        output.accept(TolkienBlocks.SHELF_MIRKWOOD.asItem());
+                        output.accept(TolkienBlocks.SHELF_CULUMALDA.asItem());
+                        output.accept(TolkienBlocks.SHELF_LEBETHRON.asItem());
+                        output.accept(TolkienBlocks.SHELF_FANGORNOAK.asItem());
+                        output.accept(TolkienBlocks.SHELF_DEADWOOD.asItem());
+                        output.accept(TolkienBlocks.SHELF_DWARVEN_MAPLE.asItem());
                         output.accept(TolkienItems.MALLORN_BOAT);
                         output.accept(TolkienItems.MALLORN_CHEST_BOAT);
                         output.accept(TolkienItems.MIRKWOOD_BOAT);

@@ -152,6 +152,13 @@ public class TolkienBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(TolkienBlocks.LADDER_FANGORNOAK.get());
         dropSelf(TolkienBlocks.LADDER_DEADWOOD.get());
         dropSelf(TolkienBlocks.LADDER_DWARVEN_MAPLE.get());
+        dropSelf(TolkienBlocks.SHELF_MALLORN.get());
+        dropSelf(TolkienBlocks.SHELF_MIRKWOOD.get());
+        dropSelf(TolkienBlocks.SHELF_CULUMALDA.get());
+        dropSelf(TolkienBlocks.SHELF_LEBETHRON.get());
+        dropSelf(TolkienBlocks.SHELF_FANGORNOAK.get());
+        dropSelf(TolkienBlocks.SHELF_DEADWOOD.get());
+        dropSelf(TolkienBlocks.SHELF_DWARVEN_MAPLE.get());
 
             // Mirkwood
         dropSelf(TolkienBlocks.LOG_MIRKWOOD.get());

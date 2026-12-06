@@ -222,6 +222,7 @@ public abstract class TolkienLangHelperCN extends LanguageProvider {
         this.add("block.tolkienmobs.stairs_" + woodPrefix, woodName + "楼梯");
         this.add("block.tolkienmobs." + woodPrefix + "_button", woodName + "按钮");
         this.add("block.tolkienmobs.ladder_" + woodPrefix, woodName + "梯子");
+        this.add("block.tolkienmobs.shelf_" + woodPrefix, woodName + "架子");
         this.add("block.tolkienmobs.fence_" + woodPrefix, woodName + "栅栏");
         this.add("block.tolkienmobs.fence_gate_" + woodPrefix, woodName + "栅栏门");
         this.add("block.tolkienmobs.pressure_plate_" + woodPrefix, woodName + "压力板");

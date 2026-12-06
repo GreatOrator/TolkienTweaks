@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "group": "mirkwood",
+  "key": {
+    "#": "tolkienmobs:stripped_log_mirkwood"
+  },
+  "pattern": [
+    "###",
+    "   ",
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "id": "tolkienmobs:shelf_mirkwood"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_right",
+  "textures": {
+    "all": "tolkienmobs:block/planks_mirkwood",
+    "particle": "tolkienmobs:block/stripped_log_mirkwood"
+  }
+}

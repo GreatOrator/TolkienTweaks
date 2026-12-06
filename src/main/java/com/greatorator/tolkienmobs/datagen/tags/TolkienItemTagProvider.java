@@ -4,9 +4,12 @@ import com.greatorator.tolkienmobs.init.TolkienBlocks;
 import com.greatorator.tolkienmobs.init.TolkienItems;
 import com.greatorator.tolkienmobs.init.TolkienTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
@@ -17,6 +20,10 @@ import java.util.concurrent.CompletableFuture;
 import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
 
 public class TolkienItemTagProvider extends ItemTagsProvider {
+    /** Vanilla has a shelf tag but no constant for it, so the key is named here. */
+    private static final TagKey<Item> WOODEN_SHELVES = TagKey.create(Registries.ITEM,
+            Identifier.fromNamespaceAndPath("minecraft", "wooden_shelves"));
+
     public TolkienItemTagProvider(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pLookupProvider) {
         super(pOutput, pLookupProvider, MODID);
     }
@@ -571,6 +578,15 @@ public class TolkienItemTagProvider extends ItemTagsProvider {
                 .add(TolkienBlocks.PLANKS_LEBETHRON.get().asItem())
                 .add(TolkienBlocks.PLANKS_MALLORN.get().asItem())
                 .add(TolkienBlocks.PLANKS_MIRKWOOD.get().asItem());
+
+        tag(WOODEN_SHELVES)
+                .add(TolkienBlocks.SHELF_MALLORN.get().asItem())
+                .add(TolkienBlocks.SHELF_MIRKWOOD.get().asItem())
+                .add(TolkienBlocks.SHELF_CULUMALDA.get().asItem())
+                .add(TolkienBlocks.SHELF_LEBETHRON.get().asItem())
+                .add(TolkienBlocks.SHELF_FANGORNOAK.get().asItem())
+                .add(TolkienBlocks.SHELF_DEADWOOD.get().asItem())
+                .add(TolkienBlocks.SHELF_DWARVEN_MAPLE.get().asItem());
 
         tag(ItemTags.BARS)
                 .add(TolkienBlocks.MITHRIL_BARS.get().asItem())

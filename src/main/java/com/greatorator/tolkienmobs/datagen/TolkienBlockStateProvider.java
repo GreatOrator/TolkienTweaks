@@ -108,6 +108,7 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         sign(TolkienBlocks.MALLORN_SIGN, TolkienBlocks.MALLORN_WALL_SIGN, "planks_mallorn");
         hangingSign(TolkienBlocks.MALLORN_HANGING_SIGN, TolkienBlocks.MALLORN_HANGING_WALL_SIGN, "stripped_log_mallorn");
         ladder(TolkienBlocks.LADDER_MALLORN, TolkienBlocks.PLANKS_MALLORN);
+        shelfBlock(TolkienBlocks.SHELF_MALLORN, "mallorn");
 
         blockItem(TolkienBlocks.TORCH_MALLORN);
         hardenedLeavesBlock(TolkienBlocks.HARDENED_LEAVES_MALLORN);
@@ -155,6 +156,7 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         sign(TolkienBlocks.MIRKWOOD_SIGN, TolkienBlocks.MIRKWOOD_WALL_SIGN, "planks_mirkwood");
         hangingSign(TolkienBlocks.MIRKWOOD_HANGING_SIGN, TolkienBlocks.MIRKWOOD_HANGING_WALL_SIGN, "stripped_log_mirkwood");
         ladder(TolkienBlocks.LADDER_MIRKWOOD, TolkienBlocks.PLANKS_MIRKWOOD);
+        shelfBlock(TolkienBlocks.SHELF_MIRKWOOD, "mirkwood");
 
         blockItem(TolkienBlocks.TORCH_MIRKWOOD);
         blockItem(TolkienBlocks.HARDENED_LEAVES_MIRKWOOD);
@@ -193,6 +195,7 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         sign(TolkienBlocks.CULUMALDA_SIGN, TolkienBlocks.CULUMALDA_WALL_SIGN, "planks_culumalda");
         hangingSign(TolkienBlocks.CULUMALDA_HANGING_SIGN, TolkienBlocks.CULUMALDA_HANGING_WALL_SIGN, "stripped_log_culumalda");
         ladder(TolkienBlocks.LADDER_CULUMALDA, TolkienBlocks.PLANKS_CULUMALDA);
+        shelfBlock(TolkienBlocks.SHELF_CULUMALDA, "culumalda");
 
         blockItem(TolkienBlocks.TORCH_CULUMALDA);
         hardenedLeavesBlock(TolkienBlocks.HARDENED_LEAVES_CULUMALDA);
@@ -231,6 +234,7 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         sign(TolkienBlocks.LEBETHRON_SIGN, TolkienBlocks.LEBETHRON_WALL_SIGN, "planks_lebethron");
         hangingSign(TolkienBlocks.LEBETHRON_HANGING_SIGN, TolkienBlocks.LEBETHRON_HANGING_WALL_SIGN, "stripped_log_lebethron");
         ladder(TolkienBlocks.LADDER_LEBETHRON, TolkienBlocks.PLANKS_LEBETHRON);
+        shelfBlock(TolkienBlocks.SHELF_LEBETHRON, "lebethron");
 
         blockItem(TolkienBlocks.TORCH_LEBETHRON);
         hardenedLeavesBlock(TolkienBlocks.HARDENED_LEAVES_LEBETHRON);
@@ -269,6 +273,7 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         sign(TolkienBlocks.FANGORNOAK_SIGN, TolkienBlocks.FANGORNOAK_WALL_SIGN, "planks_fangornoak");
         hangingSign(TolkienBlocks.FANGORNOAK_HANGING_SIGN, TolkienBlocks.FANGORNOAK_HANGING_WALL_SIGN, "stripped_log_fangornoak");
         ladder(TolkienBlocks.LADDER_FANGORNOAK, TolkienBlocks.PLANKS_FANGORNOAK);
+        shelfBlock(TolkienBlocks.SHELF_FANGORNOAK, "fangornoak");
 
         blockItem(TolkienBlocks.TORCH_FANGORNOAK);
         hardenedLeavesBlock(TolkienBlocks.HARDENED_LEAVES_FANGORNOAK);
@@ -301,6 +306,7 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         sign(TolkienBlocks.DEADWOOD_SIGN, TolkienBlocks.DEADWOOD_WALL_SIGN, "planks_deadwood");
         hangingSign(TolkienBlocks.DEADWOOD_HANGING_SIGN, TolkienBlocks.DEADWOOD_HANGING_WALL_SIGN, "stripped_log_deadwood");
         ladder(TolkienBlocks.LADDER_DEADWOOD, TolkienBlocks.PLANKS_DEADWOOD);
+        shelfBlock(TolkienBlocks.SHELF_DEADWOOD, "deadwood");
 
         blockItem(TolkienBlocks.TORCH_DEADWOOD);
         blockItem(TolkienBlocks.WALL_TORCH_DEADWOOD);
@@ -338,6 +344,7 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         sign(TolkienBlocks.DWARVEN_MAPLE_SIGN, TolkienBlocks.DWARVEN_MAPLE_WALL_SIGN, "planks_dwarven_maple");
         hangingSign(TolkienBlocks.DWARVEN_MAPLE_HANGING_SIGN, TolkienBlocks.DWARVEN_MAPLE_HANGING_WALL_SIGN, "stripped_log_dwarven_maple");
         ladder(TolkienBlocks.LADDER_DWARVEN_MAPLE, TolkienBlocks.PLANKS_DWARVEN_MAPLE);
+        shelfBlock(TolkienBlocks.SHELF_DWARVEN_MAPLE, "dwarven_maple");
 
         blockItem(TolkienBlocks.TORCH_DWARVEN_MAPLE);
         hardenedLeavesBlock(TolkienBlocks.HARDENED_LEAVES_DWARVEN_MAPLE);

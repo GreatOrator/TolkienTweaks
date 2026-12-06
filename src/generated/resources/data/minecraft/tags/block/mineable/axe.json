@@ -1,5 +1,12 @@
 {
   "values": [
+    "tolkienmobs:shelf_mallorn",
+    "tolkienmobs:shelf_mirkwood",
+    "tolkienmobs:shelf_culumalda",
+    "tolkienmobs:shelf_lebethron",
+    "tolkienmobs:shelf_fangornoak",
+    "tolkienmobs:shelf_deadwood",
+    "tolkienmobs:shelf_dwarven_maple",
     "tolkienmobs:living_roots"
   ]
 }

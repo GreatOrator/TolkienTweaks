@@ -89,6 +89,21 @@ public abstract class TolkienRecipeHelper extends RecipeProvider {
         chestBoat(chestBoat, planks);
     }
 
+    /**
+     * A shelf is six stripped logs - three along the top and three along the bottom - and gives six,
+     * which is vanilla's own shelf recipe for every one of its woods.
+     */
+    protected void shelfRecipe(RecipeOutput pRecipeOutput, String group, ItemLike shelf, ItemLike strippedLog) {
+        shaped(RecipeCategory.DECORATIONS, shelf, 6)
+                .pattern("###")
+                .pattern("   ")
+                .pattern("###")
+                .define('#', strippedLog)
+                .group(group)
+                .unlockedBy("has_" + group, has(strippedLog))
+                .save(pRecipeOutput);
+    }
+
     protected void mossyRecipe(RecipeOutput pRecipeOutput, ItemLike wall, ItemLike base) {
         shaped(RecipeCategory.MISC, wall)
                 .pattern("IV ")

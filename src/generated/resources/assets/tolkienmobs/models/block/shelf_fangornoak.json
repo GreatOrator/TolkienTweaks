@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_shelf_body",
+  "textures": {
+    "all": "tolkienmobs:block/planks_fangornoak",
+    "particle": "tolkienmobs:block/stripped_log_fangornoak"
+  }
+}

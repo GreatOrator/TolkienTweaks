@@ -222,6 +222,7 @@ public abstract class TolkienLangHelperUS extends LanguageProvider {
         this.add("block.tolkienmobs.stairs_" + woodPrefix, woodName + " Stairs");
         this.add("block.tolkienmobs." + woodPrefix + "_button", woodName + " Button");
         this.add("block.tolkienmobs.ladder_" + woodPrefix, woodName + " Ladder");
+        this.add("block.tolkienmobs.shelf_" + woodPrefix, woodName + " Shelf");
         this.add("block.tolkienmobs.fence_" + woodPrefix, woodName + " Fence");
         this.add("block.tolkienmobs.fence_gate_" + woodPrefix, woodName + " Fence Gate");
         this.add("block.tolkienmobs.pressure_plate_" + woodPrefix, woodName + " Pressure Plate");

@@ -3,6 +3,27 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The mod's seven woods have shelves, which was the last wood shape they were missing.** A
+  sweep of every vanilla wood block and item against the mod's seven woods - log, wood, stripped log
+  and wood, planks, stairs, slab, fence and gate, door, trapdoor, pressure plate, button, standing
+  and wall sign, hanging sign and its wall form, leaves, sapling, potted sapling, boat and chest
+  boat - found one hole: vanilla's **shelf**, added with the Copper Age, which none of the mod's
+  woods had. All seven have one now (`shelf_mallorn` ... `shelf_dwarven_maple`), and they are
+  vanilla's own `ShelfBlock`: three item slots, the hotbar swap, the redstone chain that joins up to
+  three shelves and the comparator output that reads it are all inherited, and vanilla's
+  `ShelfRenderer` draws the stored items. The only thing a mod shelf needs of its own is a place in
+  the shelf's block entity type, which is what `BlockEntityTypeAddBlocksEvent` is for - the mod
+  already extends vanilla's sign and hanging-sign types the same way - so no block entity, renderer
+  or block class was written. The board draws from the wood's own planks and breaks with its
+  stripped log's particles; the recipe is vanilla's (six stripped logs, three over three, six
+  shelves); they are in `#minecraft:mineable/axe` and `#minecraft:wooden_shelves` as blocks and as
+  items. **The stone side needed nothing:** all six stone families (angainor, dark stone, dwarven
+  stone, elven marble, iron stone, mountain stone) already carry the base block, cobbled,
+  mossy cobbled, bricks, cracked, mossy and chiseled bricks and smooth stone, each with stairs,
+  slab, wall, button and pressure plate where vanilla gives one. **Checked:** `compileJava` only -
+  nothing has been placed in a world, so the shelf's storage, chain and item display are unverified
+  in game.
+
 - **`tools/render_cut.py` draws a cut before and after a palette change.** A cut is a folder of templates and
   a `.parts` table, and this reads one from the working tree or from any git revision of it and draws the
   exposed faces of every block - top, east and south, farthest first - side by side, `--before` on the left
