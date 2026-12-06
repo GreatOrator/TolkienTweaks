@@ -238,8 +238,34 @@ statement here is the save's own blocks and `tools/arda_ground.py`, not a client
 
 - **Ready:** `/tmcut table dolguldur` and `/tmcut place dolguldur <x> <y> <z>` work in any world off the jar
   alone, and the folder is the same one a world's own pass would read.
-- **Not done here:** the raise pass. The cut carries its own hill - laying it plants 224 by 224 of ground over
-  whatever is there - so it is placed, cleared and draped by hand at the corner the owner gave, 9200, 133,
-  -712. No pin, plan or autospawn has been added. The Carrock's `Carrock.autospawn` is the shape to copy when
-  that is wanted: a pin under the name, `plantedAt` from the table, `CutCommands.lay` per piece, and a
-  `_stands.txt` note holding the corner and the fingerprint so a world lays it once.
+- **Standing itself since 6 December 2026:** `DolGuldur.autospawn`, asked from the server's start pass
+  (`MilestoneHandler.onServerStarted`, after the Carrock's) and pinned in `Pins.SOURCE` under `dolguldur` at the
+  cut's own low north-west corner, 9,200, 133, -712 - the same block `/tmcut place` is given. The section below is
+  what it does and what it leaves to a hand.
+
+## It stands itself
+
+`DolGuldur` copies the Carrock's shape, which this file said to do when it was wanted: the table's lowest offsets
+come off the pin, `CutCommands.lay` writes the 33 pieces, and a `_stands.txt` note beside the world's own cut records
+the dimension, the corner and the table's fingerprint. A world with no note, or one whose note names another corner
+or another cut, has the pieces laid; every start after that reads the line and does nothing. So a world made after
+this ships holds Dol Guldur without a command being typed, and `Almost There`, whose fortress was placed by hand,
+gets one extra lay over what already stands - the same blocks written again - and then a note like any other world's.
+
+**What the first start pays.** The box is 224 by 224, so the fourteen by fourteen chunks under it are generated to
+take the blocks: `CutCommands.lay` asks for a chunk before it writes into it, and a chunk that is not loaded cannot
+take a block. That is the one-time cost of a world nobody has walked; it is the same thing `/tmcut place` does at the
+corner, only without a hand typing it.
+
+**What is not in it: the clear and the drape.** They stay the two hand passes at the corner -
+`/tmcut clear dolguldur 9200 133 -712`, then `/tmcut drape dolguldur 9200 133 -712`. The clear cuts the country off
+the build's own top and takes its own trees out of the bank, and the drape grades the ring thirty-two blocks out;
+between them they reach about three hundred and twenty chunks and write well over a million blocks. A start event is
+not the place for that - the towns raise themselves on a chunk ticket over minutes for exactly this reason - so a
+fresh world holds the cut with the country standing round it as the drawing made it, up to thirteen blocks above the
+cut's edge in the columns measured here, until somebody asks for the two passes.
+
+**Not a page's ground yet.** There is no row in `Pins.NEEDED` and no catalogue name, because nothing in either
+chapter asks for Dol Guldur: the pin is what stands the build, not what points a page at it. **Not seen in a world:**
+nothing here has been started. The pin, the table's own extents (224 by 110 by 224, 33 pieces, bands at 0, 48 and 96)
+and the note's shape are read off the jar, and `compileJava` is the only check that ran.

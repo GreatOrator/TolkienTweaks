@@ -171,6 +171,14 @@ public final class Pins extends SavedData {
             // than templated, so Carrock.autospawn reads this pin on the first start of a world and lays the cut from it:
             // the pin is the corner the pieces are planted on, and /tmpin is still how it is moved.
             Map.entry(Carrock.NAME, new BlockPos(8307, 156, -4165)),
+            // Dol Guldur, the fortress of the southern Mirkwood, on the summit of Arda's drawn mound: the cut's own
+            // low north-west corner at 9,200, 133, -7,12, which centres its middle column on the summit column the
+            // drawing makes at 9,312, -600. The fortress is cut rather than templated, so DolGuldur.autospawn reads
+            // this pin on the first start of a world and lays the thirty-three pieces from it: a world made after
+            // this ships holds Dol Guldur without a command being typed. The clear and the drape are not in that
+            // pass - they are the two hand passes at the same corner - so the pin stands a cut in country nobody
+            // has graded round it yet.
+            Map.entry(DolGuldur.NAME, DolGuldur.CORNER),
             // The goblin cave page 27 is fought in, sited by the owner on 4 December 2026 in the northern massif of
             // the Misty Mountains: the door he stood in at 7,179, 265, -3,988, its mouth facing west, so the cut runs
             // east into the ridge. The shelter camp beyond the way in is pinned beside and above it - its corner at

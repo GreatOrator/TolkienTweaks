@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Dol Guldur stands itself in every new world.** The fortress was cut and shipped with no pin and no autospawn:
+  it was placed, cleared and draped by hand at 9,200, 133, -712, and a world made after it held nothing there. It is
+  the Carrock's shape now - `DolGuldur.NAME` in `Pins.SOURCE` at the cut's own low north-west corner, and
+  `DolGuldur.autospawn` in the server's start pass, which lays the 33 pieces when this world has no `_stands.txt`
+  note for it and reads one line on every start after. The note holds the corner and the table's fingerprint, so a
+  re-cut is laid again over what is there and a cut nobody touched is left alone. The first start of a world pays for
+  it: the fourteen by fourteen chunks under the 224 by 224 box are generated to take the blocks, because a chunk that
+  is not loaded cannot be written. The clear and the drape are **not** in it - they are the two hand passes at the
+  corner - so a fresh world holds the cut in country nobody has graded round it yet. **Checked:** `compileJava` only.
+
 - **The clear's bank no longer buries the build's own trees.** A bank is measured from the build's own top
   with its trees left out, so its line can fall in the middle of one of the build's own trees: the grass cap
   then lands on a leaf with the crown's trunk taken off above it, and the tree reads as buried in the ground -
