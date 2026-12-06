@@ -156,12 +156,57 @@ is not a table edit: `CutCommands.fingerprint` hashes the table, so a corrected 
 every world that holds the Shire would raise it again on its next start. That is the owner's call, not this
 file's.
 
+## The join on Arda's mound - 9200, 133, -712
+
+The owner gave the site on 6 December 2026: the corner is **9200, 133, -712**, which centres the box on the
+summit column of the drawn mound - `arda_ground.heights(9312, -600)` is 173, and the cut's own middle column
+stands its ground on 173 - so the box is x 9200..9423, z -712..-489, y 133..242. `/tmcut place`,
+`/tmcut clear` and `/tmcut drape` all read that corner.
+
+Two passes ran in `Almost There` on 6 December and were measured back out of its region files:
+
+| pass | what its own log said | what the save measures |
+| --- | --- | --- |
+| `/tmcut clear dolguldur 9200 133 -712` (12:54:13) | 49,482 columns cut back to the build, 843,572 blocks of the country removed, 50 deep at the worst, 0 trees left standing on its own ground, 7,842 columns of its edge kept a bank | the cut's own blocks are intact (30,122 leaves, 7,329 logs, 164 wood); the interior surface is the cut's own top for every column beyond the rim band and one block over it, up to twelve, in the band |
+| `/tmcut drape dolguldur 9200 133 -712` (12:55:08) | 43,453 columns cut down, 5,481 built up, 0 left for the water | 0 ring columns with a fill top over air and 0 topped by a tree; the ring's ground matches a smoothstep from the cut's **tree-free** rim within +-2 across a 4,960-column window; against the drawing it is 10 under at one block out, 9 at eight, 6 at twenty, 3 at thirty-two and 0 from fifty-two out |
+
+That second line is the fault the owner photographed from 9427, 159, -711 on 6 December, facing west along the
+box's north-east corner: a straight twelve-block cliff on their left at the box's own line, and wide terraced
+strips falling away on their right. The drape had not counted any crown as ground - the fill tops are all
+ground and the crest is the tree-free rim - but the **rim is where the cut's trees stand**, so joining the ring
+to the rim is joining it to the trees' roots: 266 of the 892 edge columns are topped by the cut's own tree,
+and 213 stand three or more under the drawn ground (182 of them tree-topped). The clear had already kept a
+bank of the country up to twelve over that rim, so inside the box the ground stood at the country's own level
+and outside it the drape cut down to the rim, sixty blocks wide: a bowl round a build that was never in one,
+with the bank's face left as the cliff.
+
+## What the join does now
+
+- **The line is the ground standing at the build's edge**, for every column and not only for decks and
+  villages - `standing`, read down through leaves, wood and the air a bough reaches over. A join measured from
+  a player's eye rather than from the cut's tile was already the rule for a deck; it is the rule for a hill
+  cut's rim too.
+- **The mountain's crest is that line**, not `edgeLine(at)` - `mound` takes the line as an argument.
+- **An edge column that carries the cut's own trees** joins at the country's own ground outside it, a raise
+  only, so a wall with a tree at its edge keeps the wall's line and a pier keeps the line it stands over.
+- **A column the join leaves exactly as it stands keeps its trees**, and a fill takes the plants off the
+  column it is laid through - the waterline is still read first, but nothing is cleared until the pass knows
+  it is moving that column's ground.
+
+On `Almost There` a re-drape under these rules fills **27,079** ring columns (the bowl going back up), cuts
+**382** and leaves **36,443** exactly as they stand. **Still open:** 31 edge columns stand three or more under
+the drawn ground with no tree on them, so their ring is still carried down to the rim; the ring in `Almost
+There` is already bald, because the first pass cut its trees and no drape plants them again - a fresh world is
+where the trees staying is seen; and the towns' `DRESS_VERSION`s are deliberately not bumped, so a world that
+holds a Shire, Bree, Bucklebury or Michel Delving keeps the ring it has. **Not seen in a world:** every
+statement here is the save's own blocks and `tools/arda_ground.py`, not a client.
+
 ## What is ready, and what is not
 
 - **Ready:** `/tmcut table dolguldur` and `/tmcut place dolguldur <x> <y> <z>` work in any world off the jar
   alone, and the folder is the same one a world's own pass would read.
-- **Not done here:** the site. No pin, plan or raise pass has been added, because the cut carries its own hill
-  - laying it plants 224 by 224 of ground over whatever is there - and where that goes in Arda is the owner's
-  to say, not a number this page can invent. The Carrock's `Carrock.autospawn` is the shape to copy once the
-  block is given: a pin under the name, `plantedAt` from the table, `CutCommands.lay` per piece, and a
+- **Not done here:** the raise pass. The cut carries its own hill - laying it plants 224 by 224 of ground over
+  whatever is there - so it is placed, cleared and draped by hand at the corner the owner gave, 9200, 133,
+  -712. No pin, plan or autospawn has been added. The Carrock's `Carrock.autospawn` is the shape to copy when
+  that is wanted: a pin under the name, `plantedAt` from the table, `CutCommands.lay` per piece, and a
   `_stands.txt` note holding the corner and the fingerprint so a world lays it once.

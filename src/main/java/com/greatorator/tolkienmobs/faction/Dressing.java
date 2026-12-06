@@ -1053,22 +1053,28 @@ public final class Dressing {
             // A spring at the wall is not a deck: the column is held for its water, but the ground over that
             // water is still ground the drape is for.
             boolean spring = false;
-            if (banked || !mountain) {
-                // A deck is a floor tile rather than a roofline, so the ground outside meets the rock standing over
-                // that deck inside the box and is never cut down to the deck itself. A shoulder is measured from the
-                // ground the village's edge actually stands at, and at the Shire's north edge that is not the cut's
-                // own top: the clear keeps the country standing at the line there, so the edge of the village is
-                // twelve blocks over its own cut - and a shoulder filled to the cut alone left the bank's face
-                // standing one column wide above it, which is the wall the owner photographed on 27 November.
-                //
-                // It is read down through whatever stands on the edge. A height that counts leaves answers with a
-                // crown, so a tree growing on the line lifted the whole shoulder to its own top and the fill came up
-                // through the leaves - the drape counting tree tops instead of the ground under them, which the owner
-                // photographed on 27 November and again on the 28th. A height without leaves still answers with a
-                // trunk. The ground under the crown is the ground the join is for.
-                int under = standing(level, hx, hz);
-                if (under != Integer.MIN_VALUE) wall = Math.max(wall, under);
-            }
+            // The join is measured from the ground a player can see at the build's edge, whatever that edge is: a
+            // deck, a village's field, or the rim of a hill cut. A cut's own rim is not that ground - it is where the
+            // cut's trees stand. Dol Guldur's rim stands nine to twelve blocks under the country's own ground at the
+            // box's line, because its outermost pieces are trees rooted at the rim, so a ring draped from the rim for
+            // sixty blocks was a bowl cut round a build that was never standing in one, with the country's bank left
+            // as a cliff at the box's own line. The owner's words for it on 6 December 2026 were that the drape was
+            // counting trees as ground.
+            //
+            // A deck is a floor tile rather than a roofline, so the ground outside meets the rock standing over
+            // that deck inside the box and is never cut down to the deck itself. A shoulder is measured from the
+            // ground the village's edge actually stands at, and at the Shire's north edge that is not the cut's
+            // own top: the clear keeps the country standing at the line there, so the edge of the village is
+            // twelve blocks over its own cut - and a shoulder filled to the cut alone left the bank's face
+            // standing one column wide above it, which is the wall the owner photographed on 27 November.
+            //
+            // It is read down through whatever stands on the edge. A height that counts leaves answers with a
+            // crown, so a tree growing on the line lifted the whole shoulder to its own top and the fill came up
+            // through the leaves - the drape counting tree tops instead of the ground under them, which the owner
+            // photographed on 27 November and again on the 28th. A height without leaves still answers with a
+            // trunk. The ground under the crown is the ground the join is for.
+            int under = standing(level, hx, hz);
+            if (under != Integer.MIN_VALUE) wall = Math.max(wall, under);
             if (pier != outline[at]) {
                 // A pier's line is the join even where the stone standing on it is higher. The stone is the cut's
                 // own end to the opening and not the country standing over the edge, which is what the read above
@@ -1180,14 +1186,15 @@ public final class Dressing {
             // so the river lost its surface to a pass that laid no ground. A fluid between the top and the ground is the
             // river's whatever floats on it, so the walk takes it as the column's waterline and clears nothing above the
             // ground but what grows there on dry land.
+            //
+            // Nothing is cleared here any more, only read: what grows over the column comes off with the ground
+            // the cut takes, or in the fill that lays ground through it, once the pass knows it is moving this
+            // column at all. Taking the plants off first made a bald strip of every ring a join left untouched.
             for (int y = surface; y > top; y--) {
-                BlockState over = level.getBlockState(new BlockPos(x, y, z));
-                if (!over.getFluidState().isEmpty()) {
-                    if (wet < 0) wet = y;
-                    continue;
+                if (!level.getBlockState(new BlockPos(x, y, z)).getFluidState().isEmpty()) {
+                    wet = y;
+                    break;
                 }
-                if (wet >= 0) continue;
-                level.setBlock(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState(), 2);
             }
             if (!skin.getFluidState().isEmpty()) {
                 // Water out in the ring is a pool lying on the drawn ground, so the pass works down to the ground
@@ -1208,6 +1215,16 @@ public final class Dressing {
             if (!skin.isSolid()) {
                 skipped++;
                 return;
+            }
+            // A column of the build's own edge that carries the cut's own trees is the trees' and not the build's
+            // line. The rim under a tree is where that tree is rooted, and Dol Guldur's outermost pieces are trees
+            // standing on its rim: 266 of the box's 892 edge columns are topped by the cut's own tree, and 182 of
+            // the 213 that stand three or more under the drawn ground are those. A join measured there carried the
+            // ring down to the roots. The country's own
+            // ground at this column outside the box is the join at such a column, and it is only ever a raise: a wall
+            // with a tree at its edge keeps the wall's own line, and a pier keeps the line it stands over.
+            if (pier == outline[at] && whole[at] != Integer.MIN_VALUE && whole[at] > outline[at]) {
+                wall = Math.max(wall, top);
             }
             double out = Math.hypot(outX, outZ);
             double share = Math.min(1.0D, out / (double) reach);
@@ -1231,7 +1248,7 @@ public final class Dressing {
             // the squares before it - a straight build edge makes a straight plate and a corner makes a square one. The
             // same twenty blocks read this way is the same join with nothing to stand on and nothing to fall off: one
             // block down for every one or two out, all the way to the country.
-            int ridge = mountain ? mound(outX, outZ, at, top) : Integer.MIN_VALUE;
+            int ridge = mountain ? mound(outX, outZ, at, top, wall) : Integer.MIN_VALUE;
             boolean onFlank = ridge != Integer.MIN_VALUE && ridge != top;
             // On the mountain's own flank the mountain's line is the join, not a floor under the ring's: it is the same
             // shape rising to the crest and the same shape cutting the country down to it.
@@ -1298,6 +1315,14 @@ public final class Dressing {
                 skipped++;
                 return;
             }
+            // A column the join leaves exactly as it stands is left exactly as it stands, trees and all. The pass
+            // took every plant off the ring's columns before it knew whether it was moving any of them, so a join
+            // that came to nought still came out as a bald strip round the build - and a ring whose ground is the
+            // country's own is a ring whose trees are the country's too.
+            if (down == top) {
+                skipped++;
+                return;
+            }
             // A bank is measured against the build's own ground at the wall, not against its deck. The deck is the
             // village's floor, and the country along its north edge stood four blocks over the edge the village
             // actually draws there - under the deck, so the deck's rule called it a groove and left a four-block
@@ -1338,6 +1363,15 @@ public final class Dressing {
                 level.setBlock(new BlockPos(x, down, z), skin, 2);
                 cut++;
             } else if (top < cap) {
+                // The plants over a column the fill is laid through come off first: a crown left standing over new
+                // ground is a tree buried to its shoulders with its leaves at the old ground's height. The cut takes
+                // them with the country it takes; a fill takes nothing of its own, so it takes them here.
+                for (int y = surface; y > top; y--) {
+                    BlockState over = level.getBlockState(new BlockPos(x, y, z));
+                    if (!over.getFluidState().isEmpty()) continue;
+                    if (wet >= 0 && y < wet) continue;
+                    level.setBlock(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+                }
                 // A shoulder is ground, so its face is the country's own shape: the same band of dirt under the grass
                 // that every drawn riser shows, and stone only under that. Rock to the surface made a fill read as a
                 // quarry face however gently it was sloped, because every one-block step of it exposed stone.
@@ -1498,16 +1532,21 @@ public final class Dressing {
         /**
          * The mountain's own top over a column of the ring, or {@link Integer#MIN_VALUE} where none is planted.
          * <p>
-         * The crest is the same height the crest inside the edge is, so the hill runs through the build's own edge
-         * without a step, and it falls to the country the column already stands at over {@link #HEM_REACH} blocks: a
+         * Its crest is the line the join itself starts from - the ground standing at the build's own edge, which is
+         * the build's top where nothing stands over it and the country's bank where the clear kept one - and not the
+         * cut's own rim. A rim is where the cut's trees stand, so a crest read from it carried the mountain's foot down
+         * to the feet of the trees round the build and the ring outside was a bowl sixty blocks across: see
+         * {@link #join} and {@link #standing}.
+         * <p>
+         * From that crest it falls to the country the column already stands at over {@link #HEM_REACH} blocks: a
          * smoothstep, so the foot of the mountain is flat where it meets the ground and the mountain is the country's
          * own slope and not a plate of fill with a face at its end.
          */
-        private int mound(int outX, int outZ, int at, int top) {
+        private int mound(int outX, int outZ, int at, int top, int wall) {
             if (!tall(at)) return Integer.MIN_VALUE;
             double out = Math.hypot(outX, outZ);
             if (out >= HEM_REACH) return Integer.MIN_VALUE;
-            int crest = edgeLine(at) + HEM_CREST - HEM_DROP;
+            int crest = wall;
             double t = out / (double) HEM_REACH;
             double ease = t * t * (3.0D - 2.0D * t);
             int line = top + (int) Math.round((crest - top) * (1.0D - ease));

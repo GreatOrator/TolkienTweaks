@@ -3,6 +3,27 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The drape no longer drapes from the trees.** Dol Guldur's stage-one drape cut a sixty-block bowl round a
+  build that was never standing in one, with the country's bank left as a cliff at the box's own line. The
+  join's line was the cut's own rim, and the rim is where the cut's outermost pieces stand: 266 of the box's
+  892 edge columns are topped by the cut's own tree, and 213 of them stand three or more blocks under the
+  drawn ground - 182 of those tree-topped - so the ring was carried down to the trees' roots and the country
+  beside the build was left nine to twelve blocks proud. Four changes in `Dressing.Job.join`: the line is now
+  the ground standing at the build's own edge for every column and not only for decks and villages (read down
+  through leaves, wood and the air a bough reaches over, which is what `standing` has always done for decks);
+  the mountain's crest is that same line rather than `edgeLine(at)` (`mound` takes it as an argument); an edge
+  column the cut draws its own trees over joins at the country's own ground outside it, a raise only, so a
+  wall with a tree at its edge keeps the wall's line; and a column the join leaves exactly as it stands keeps
+  its trees, because the pass used to take every plant off the ring before it knew it was moving any of them.
+  The waterline is still read where it was read; what is cleared is now cleared in the fill that lays ground
+  through it. **Measured in `Almost There`** (the world after the first drape): a re-drape fills 27,079 ring
+  columns - the bowl going back up - cuts 382 and leaves 36,443 exactly as they stand, where the first pass
+  took 43,453 down. **Still open:** 31 edge columns stand three or more under the drawn ground with no tree on
+  them, so their ring is still carried to the rim; the ring of `Almost There` is already bald, because the
+  first pass cut its trees and no drape puts them back; and the towns' `DRESS_VERSION`s are not bumped here,
+  so a world that holds one keeps the ring it has until the owner asks for a re-dress. **Checked:**
+  `compileJava` only - no world has been dressed with this rule.
+
 - **The mod's seven woods have shelves, which was the last wood shape they were missing.** A
   sweep of every vanilla wood block and item against the mod's seven woods - log, wood, stripped log
   and wood, planks, stairs, slab, fence and gate, door, trapdoor, pressure plate, button, standing
