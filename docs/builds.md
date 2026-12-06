@@ -58,7 +58,8 @@ are unchanged.
 - **Gundabad's stone.** `ArdaMap.gundabadStone()` is 5,584, 190, -6,830 - the ammolite the owner set into the gate's
   facade - six west and three north of the block on his list. `Stones.stone` refuses a second stone of the same name
   within 24 blocks, and `/tmtp` lands on the point as given, so a stone standing on the jump's own block would put a
-  caller inside a solid one. It stays at the facade.
+  caller inside a solid one. It stays at the facade for now; he repeated 5,578, 190, -6,833 for both rows on
+  6 December 2026, so this is the one reading his word settles.
 - **Bucklebury's jump** is 246 blocks north of the ground its pin holds (1,380, 95, -3,432, the east bank below the
   Brandywine crossing). The mark is his walk and does not move the town; whether the village stands where the pin says
   is one look in a world.
@@ -71,8 +72,27 @@ are unchanged.
 
 Then the mark for the jump and the `<id>.stone` pin with its `Stand`, which is all Michel Delving needed on top.
 
-## Not here yet
+## The rest of the chapter-one list
 
-The camps, the crags, the ruins and the road ends already have marks and pins from the chapter surveys (see
-`docs/arda-pins.md`); this file is the towns and their stones. More towns arrive as the roads are reworked, and a line
-for a new one takes the same four steps the table shows: a jump, a catalogue name, a milestone pin, and a stand.
+The 6 December 2026 list was the whole chapter and not only its towns, and every row of it was checked against the table
+it is read from. These are the builds below the towns - the camps, the crags, the ruin, the goblin fires, the shelter
+camp and Gloin's camp - with the block he gave and where it is read. Weathertop's row is in the table above, and
+Gundabad's are the pair under "Two readings left as they stand".
+
+| build | block (x y z) | read by |
+| --- | --- | --- |
+| Thorenhad (Elladan's camp) | 4647 117 -3315 | `Marks.VISITED` `thorenhad` and `ELLADAN_CAMP`; road end 4648 117 -3314; stone 4643 117 -3315 |
+| Barachen's fire | 4819 120 -2887 | `Marks.VISITED` `barachen` and `BARACHENS_CAMP`; stone 4813 120 -2888 |
+| the wood ruin | 4787 121 -3059 | `Marks.VISITED` `WOOD_RUIN` |
+| Bandrith's crag | 4476 115 -2443 | `Marks.VISITED` `TROLL_CAVE` and its `.end` |
+| Hoklond's crag | 4584 117 -2477 | `Marks.VISITED` `TROLL_CAVE_2` and its `.end` |
+| Sholdroth's crag | 4524 117 -2395 | `Marks.VISITED` `TROLL_CAVE_3` and its `.end` |
+| Matuna's lair | 4649 122 -3047 | `Marks.VISITED` `TROLL_CAVE_4` and its `.end` |
+| the goblin fires | 7177 266 -3987 | `Marks.VISITED` `goblins` (the cave's own pin is 7179 265 -3988) |
+| the shelter camp | 7220 275 -3978 | `Marks.VISITED` `sheltercave` (its pin is the cut's corner, 7222 275 -3990) |
+| Gloin's camp | 8229 224 -3654 | `Marks.VISITED` `gloin` and `GLOIN_CAMP`; the camp's pin is 8215 224 -3674 |
+
+A crag's block is its mouth's own column, so it is also its `.end` pin - the mark, the road head and the jump are one
+block - while the site pin stays the hill the crag is cut from. A mark never moves a build: the pins are the blocks the
+cuts are planted from. More towns arrive as the roads are reworked, and a line for a new one takes the same four steps
+the table above shows: a jump, a catalogue name, a milestone pin, and a stand.

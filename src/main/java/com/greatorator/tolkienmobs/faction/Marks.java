@@ -105,7 +105,7 @@ public final class Marks {
 
     /**
      * The block walked on a place or a build, or null when nobody has marked one - which is every name but the
-     * twenty below, and the answer that leaves the pin and the drawing to speak for the rest.
+     * twenty-two below, and the answer that leaves the pin and the drawing to speak for the rest.
      */
     @Nullable
     public static BlockPos at(@Nullable String name) {

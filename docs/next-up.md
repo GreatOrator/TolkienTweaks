@@ -6,6 +6,21 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The chapter-one list is on the code, the four crags are marked at their mouths, and the bodies each build should
+stand are tabled.** The owner's finalised list of 6 December 2026 - every build in the chapter, Gundabad the one row he
+did not re-walk - was read against the four places a block is written: `Marks.VISITED`, the `.stone` pins with
+`Sites.STANDING`, `ArdaMap.hobbitonMilestone` and `Pins.SOURCE`. Every row already matched except the four crags, whose
+marks were still the ammolite 27-28 blocks west of each hill; a crag's mark is now the block a walker stands on at the
+tunnel mouth - its pin's x + 16 and z + 34, two courses out from the south face - and the four `.end` pins were moved
+onto the same blocks, so a jump, a needle and a re-laid road arrive at one block: 4,476, 115, -2,443; 4,584, 117,
+-2,477; 4,524, 117, -2,395; 4,649, 122, -3,047. The crag pins themselves did not move. **Barliman comes up with Bree:**
+the raise calls `standBarliman` beside `inhabit`, so the innkeeper no longer waits for `/bree folk`. **Who stands
+where** is audited and tabled in `docs/arda-pins.md` under "Who stands here, and when": every body the chapter meets,
+and whether the world stands it on its own or a page does - no giver was missing. **Open, one reading:** Gundabad's
+stone stays at 5,584, 190, -6,830, the ammolite in the gate's facade, rather than the jump's own block 5,578, 190,
+-6,833, which would put a caller inside a solid stone; his word settles it. **Not seen in a world:** no jump was taken
+and no body was watched being stood.
+
 **The wall north of the city is measured, and a shorter `MOUTH_RUN` is the wrong way.** The apron outside the north
 wall stands 223 at x 7,050 and 234 at x 7,100 two blocks out - 81 and 92 blocks over the floor at 142, and 95 and 84
 under the crown at 318 - with the drawn river at 188 in a bed of 142 to 177 beyond it and a channel 46 deep. Patched
@@ -1621,7 +1636,9 @@ been written and read back.
   each section before the world is entered, and the roads should lay themselves as the ground comes in - two bridges
   on the old forest road and none on the high pass legs. That the roads cover the same destinations as the twenty-one
   walked routes is not a guess: the owner read the two lists against each other and signed it off, so nothing from the
-  old network is still owed.
+  old network is still owed. **Re-pinned on 6 December 2026:** the four high-pass legs' crag ends are the tunnel mouths now -
+  4,476, -2,443; 4,584, -2,477; 4,524, -2,395; 4,649, -3,047 - so the four ends in this line are the ones the legs
+  were planned from then, and `Roads` names the mouth blocks.
 - **Road Test 2 laid nothing, and the reason is where the roads are.** The fresh world was entered at Rivendell
   (raised at 5200..5753 x, -3370..-2859 z) and left there: the old forest road runs 8229, -3654 to 11813, -3901 and the
   high pass legs sit at 4515..4819 x, so the nearest road line to the city's west edge is 380 blocks away, and the

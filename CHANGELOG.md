@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The chapter-one list is written down where the next session reads it, and the handbooks agree on the crag mouths.**
+  `docs/builds.md` carries the rest of the owner's 6 December list beside the towns it already held - the two camps with
+  their stones, the wood ruin, the four crags, the goblin fires, the shelter camp and Gloin's camp - each with the table
+  that reads it, and its Gundabad bullet names the one reading still open rather than presenting the stone as settled.
+  `docs/arda-pins.md` has the roster of bodies, split by what stands them: the world's own camps, steed, townsfolk and
+  villagers against the givers, cave troll, Matuna, Dugorim, the wraith, the Witch-king and the Company a page stands.
+  `docs/next-up.md` opens with the same state. The older passages that still called a crag's road end the
+  27-28-block ammolite are marked as the old answer and given the mouth blocks, and `Marks`' javadoc now counts the
+  twenty-two keys the table holds rather than twenty. **Checked:** `compileJava` exit 0, `git diff --check` clean, no
+  lone LF in a touched file. **Not seen in a world:** nothing here was walked.
 - **The four crags are marked, and their roads end, at the ground outside their tunnel mouths.** The owner re-walked
   the chapter's ground and gave the arrival block for every build in one list; all of it already matched `Marks` and
   the pins except the four crags, whose marks were still the ammolite 27-28 blocks west of each hill and whose `.end`

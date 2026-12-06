@@ -61,6 +61,36 @@ is one course above where this rule places it, and the rule is the one they aske
 walled box - so "front" is a convention here and not a doorway. The convention is +z: the face at the
 greater z is the front, which is the face that meets the yard it was built against.
 
+## Who stands here, and when
+
+A body is stood by one of two clocks, and the difference is what a quest walk has to allow for: the **world** stands a
+body because a build is there, and a **page** stands one because a player carries the page it belongs to. The 6 December
+2026 audit read every body the chapter meets against the code that stands it, and found none missing.
+
+| body | where | stood by |
+| --- | --- | --- |
+| Elladan | Thorenhad, at the camp's fire | the world: `Sites.CAMP_OWNERS` with `SCENERY`'s `Body.KEEPER`, wearing the campaign giver tags, so `keepElladan` finds him rather than standing a second |
+| Barachen | Barachen's fire, at the camp | the world, the same way (`keepBarachen`) |
+| the fallen steed | the wood ruin | the world: `SCENERY`'s `Body.STEED`, tag `tolkienmobs:fallen_steed` |
+| Bree's twenty | Bree, as the town finishes its raise | the world: `Bree.inhabit`, tag `tolkienmobs:bree_folk` |
+| Barliman Butterbur | Bree, with the twenty | the world: `Bree.standBarliman`, from the `Bree.BARLIMAN` pin - the one body in the chapter that needs a pin to exist at all |
+| the Shire's villagers | the Hobbiton village, as it is raised | the world: `Hobbiton`'s own `FOLK`, one named villager to a face |
+| Rivendell's people | the valley's square, or the planted city's own folk once the city stands | the world: `keepValleyStanding` - `standCityFolk` for a planted city, else six valley Elves and `standValleyFolk` |
+| Ulmug and his kin | the goblin hall, as the cave raises it | the world, from the cave: `GoblinCave`'s own bench, tag `tolkienmobs:goblin_hall_ulmug`; the cave's mouth opens for a player carrying one of the hold's pages |
+| Glorfindel | Rivendell | the page: `keepGlorfindel` |
+| Elrond, Legolas | Rivendell's courtyard | the page: `keepElrond`, `keepLegolas`, through `keepElfInValley` |
+| Gloin | Gloin's camp, at the fire | the page: `keepGloin`, anchored to `Sites.siteOf` being the camp and `built`, not to the mark |
+| Gimli | Gundabad's stair | the page: `keepGimli`, from the hold's site |
+| the cave troll | the crag the player is at, on its deepest floor | the page: `keepCaveTroll`, one per player and named for the cave |
+| Matuna | the ground ahead of the player | the page: `keepMatuna` -> `standMatunaUp`, on the call his page makes - not at his lair |
+| Dugorim, then the wraith | the keep's throne hall | the page: `keepDugorim`, then `keepNazgul` after he falls |
+| the Witch-king and the ring of the Nine | the castle and the arena | the page: `keepWitchKing` |
+| the Company | the departure courtyard | the page: `Departure` |
+
+Two consequences worth keeping when the chapter is walked: a camp with no pin still has its man, because the world
+stands him from the build; and Gloin is the one giver whose post is the **site** rather than the mark, so a mark moved
+does not move him. **Not seen in a world:** this is the tables read against each other, not a walk.
+
 ## The orc pieces bring no draping
 
 They are on `Sites.SELF_DRESSED` as well, so the world does not dress the ground around them: no `sweep` -

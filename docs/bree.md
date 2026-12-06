@@ -157,8 +157,8 @@ was stood in and homed twenty-four blocks to it.
   counted by its tag, so no one is stood twice and a town re-raised over itself does not collect a crowd.
 - **Barliman is at his door, if the door is pinned.** `Bree.BARLIMAN` is `bree.barliman` in `Pins`, and with no pin in a
   world he is not stood at all - a named body in a field is worse than one nobody has placed yet. In this survey the pin is
-  **2,286, 132, -3,329**, the block the owner stood in when he walked the moved town on 29 November 2026, and `/bree folk`
-  stands him there once.
+  **2,286, 132, -3,329**, the block the owner stood in when he walked the moved town on 29 November 2026. The town's raise
+  stands him there with its twenty now, and `/bree folk` is that same pass on demand.
 
 | what you see | what it means | what to change |
 | --- | --- | --- |

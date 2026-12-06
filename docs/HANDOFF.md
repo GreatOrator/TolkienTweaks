@@ -261,7 +261,10 @@ the four crags and the cluster into one network.
 
 Answered: the `.end` pins are the crag ends, and Barachen's terminus stays 4892, 74, -3097. The five routes and
 the three bends are written in `Roads` - the four crags, the ruin's connector and Barachen's two bends - and
-`RoadCorridor` starts a pass for anything in `ROUTES`, so nothing else has to be told about them.
+`RoadCorridor` starts a pass for anything in `ROUTES`, so nothing else has to be told about them. **Re-answered on
+6 December 2026:** the crag ends are the **mouth blocks**, not the 27-28-block offsets this question asks about, and
+the four `.end` pins were moved onto them (4,476, 115, -2,443 and its three neighbours) so that the mark and the
+road head are one block. The numbers in the question above are the old answer and stand as history.
 
 ## Open
 
@@ -2333,8 +2336,9 @@ before this change picks the moved circles up.
 pack, not templated, and the catalogue is the only thing a banner can announce from - and none of the four was in it,
 so no banner could fire at any cave door no matter where the circle was drawn. Four names are in the catalogue now,
 with `Places.AT_BUILD` mapping each to the crag it belongs to so the circle is drawn round the walked mark:
-`bandrith` -> `Sites.TROLL_CAVE` (4515, 115, -2446), `hoklond` -> `TROLL_CAVE_2` (4624, 117, -2480), `sholdroth` ->
-`TROLL_CAVE_3` (4562, 117, -2398) and `matuna` -> `TROLL_CAVE_4` (4684, 122, -3050). The words are "Cave of Bandrith",
+`bandrith` -> `Sites.TROLL_CAVE` (4,476, 115, -2,443, its mouth since 6 December 2026), `hoklond` ->
+`TROLL_CAVE_2` (4,584, 117, -2,477), `sholdroth` -> `TROLL_CAVE_3` (4,524, 117, -2,395) and `matuna` ->
+`TROLL_CAVE_4` (4,649, 122, -3,047). The words are "Cave of Bandrith",
 "Cave of Hoklond", "Cave of Sholdroth" and "Matuna's Lair" - the last keeps the books' name for it and `Sites`'
 traveller-stone name, where the other three follow the shape the owner asked for. They are **not** towns, so a board
 still offers only the towns. `/tmtp bandrith` and the rest answer now, through the place; `/tmtp troll_cave` answers
@@ -2376,3 +2380,50 @@ record's block (`destination.getRespawnData().pos()`), so the overworld end now 
 the overworld rather than at whatever the old spawn was: the two worlds share a map, so it is the same place, and it is
 still the same doorway every time. **Not seen in a world:** nobody has died bed-less or typed `/spawn` since the write,
 and the overworld ground at the new home doorway (1095, -2528 of the overworld's own terrain) has not been looked at.
+
+
+## The chapter-one list, the crag mouths and the bodies at each build - 6 December 2026
+
+**The owner's finalised list was checked row by row, and the four crags were the only rows that moved.** Every line of
+it was read against the table it would be written in: `Marks.VISITED` for a jump, `Sites.STANDING` with the `.stone`
+pins for a milestone, `ArdaMap.hobbitonMilestone` for the Shire's, and `Pins.SOURCE` for a build. Thorenhad, Barachen's
+fire, the wood ruin, the goblin fires, the shelter camp, Gloin's camp, Weathertop, the seven towns with their stones and
+Gundabad's jump were all already exact - several are the blocks this file recorded on 4 and 5 December, unchanged. The
+four crags were the exception: their marks were still the ammolite the scout laid 27-28 blocks west of each hill, while
+the mouth is on the build's own column. A crag's mouth is its pin's x + 16 and z + 34 - the template's mouth stands at
+local 16, 32, its floor at 14, facing south, and the two courses below that are the ground a walker stands on - so
+`Marks` and the four `.end` pins now read 4,476, 115, -2,443 (Bandrith); 4,584, 117, -2,477 (Hoklond); 4,524, 117,
+-2,395 (Sholdroth); 4,649, 122, -3,047 (Matuna). The pins are untouched, so no crag moves, and the road ends are the
+same blocks `Roads` already names after the owner's own edit, so a jump, a needle and a re-laid road arrive together.
+Nothing that stands a body reads a mark: the cave troll is stood on the crag's own deepest floor and Matuna on the
+ground the page calls him to, so the move changes where a player arrives and not who is waiting.
+
+**Barliman comes up with Bree now.** The raise stood the town's twenty and stopped; the innkeeper waited for
+`/bree folk`, which a world that raised the town and reloaded never typed, and the note in the class already said that
+was not how he arrives. `standBarliman` is called beside `inhabit` at the end of the pass, and he still refuses to be
+stood twice.
+
+**Every body the chapter meets was accounted for, and the roster is `docs/arda-pins.md`, "Who stands here, and when".**
+The split that matters in a quest walk is what stands a body: the world stands the two camps' men (`Sites.CAMP_OWNERS`
+with `SCENERY`'s keeper, wearing the campaign giver tags so `keepElladan`/`keepBarachen` find them), the ruin's steed,
+Bree's twenty and Barliman, the Shire's named villagers, Rivendell's folk (the city's own once it is planted, the six
+valley Elves and the folk when it is not) and Ulmug with his kin as the cave raises itself; a page stands Glorfindel,
+Elrond, Legolas, Gloin (from the camp's **site**, not its mark), Gimli, the cave troll, Matuna, Dugorim and then the
+wraith, the Witch-king with the ring of the Nine, and the Company at the departure. No giver was missing from either
+half, so nothing of the audit wanted code beyond Barliman.
+
+**The other records brought in line.** `docs/builds.md` carries the rest of the list now - the camps, the ruin, the
+crags, the goblin fires, the shelter camp and Gloin's camp, each with the table that reads it - and its Gundabad bullet
+says the one reading still open rather than presenting the stone as settled. `docs/next-up.md` opens with the same
+state. The old question above, "is a cave road's crag end the recorded `.end` pin, 27-28 blocks out", is marked as the
+old answer with this one beside it, and so is the paragraph that listed the four cave names at the old marks; the
+history logs keep their old numbers, because a log is what a number was at the time. `Marks`' javadoc counted "the
+twenty" keys where the table holds twenty-two, which is corrected.
+
+**Open - one reading.** Gundabad's stone stands at 5,584, 190, -6,830, the ammolite in the gate's facade, and his list
+repeats 5,578, 190, -6,833 for both rows. `Stones.stone` refuses a second stone within 24 blocks and `/tmtp` lands on
+the jump's own block, so a stone there would put a caller inside it; the stone stays at the facade until he says
+otherwise. The row is the only one of his list not re-walked.
+
+**Not seen in a world:** no jump was taken, no road re-laid, and no body watched being stood. The crag arithmetic is
+the template's own numbers and the marks are his walk.
