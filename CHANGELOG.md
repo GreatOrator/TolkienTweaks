@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bree's inn is furnished, sat in and lived in, and the town is kept at thirty bodies.** Four things the owner
+  asked for on 6 December 2026, all of them Bree's own. **Barliman has his floor block:** the pin is now
+  `2,286, 131, -3,329`, the inn's planks the owner named, and his feet are the course over it - 132, which is the air
+  the old pin named - so `Bree.feetOf` reads either, and a world whose own save holds the old block stands him in the
+  same place. **The owner's chair is the mod's bench:** the cut laid an oak stair with an oak wall sign beside it at
+  `2,292, 132, -3,338` as a seat, and `bree_5_0_5.nbt` now carries `tolkienmobs:log_bench[facing=south]` there
+  instead, its back against the room's north window wall and the sign gone. The cut's `.parts` table is untouched, so
+  no world re-raises the town over it; a world raised before the change has the two blocks swapped once by
+  `Bree.benchTheChair`, guarded on the stair still being the cut's own. **Strider sits on it:**
+  `middle-earth/strider.png` now has a body - a named human with no giver tags and no page, homed to the inn, put on a
+  `SeatEntity` at the bench's own seven-pixel seat height, and frozen with `setNoAi` the moment he sits, which is what
+  the crown gets in its throne room. **The inn and the street are populated:** six of the town's people now stand on
+  the inn's own floor (seven courses over the deck the other twenty are on), homed twelve blocks so they walk the
+  taproom rather than out of the door, and two of them sit on the cut's other two stair-chairs. **A world that was
+  raised before any of this is filled in:** `Bree.keep` runs from `Campaign.tick` whenever a player is within 400 of
+  `ArdaMap.breeCentre()`, tops the twenty on the deck up, then the six in the inn, seats the pair, and puts Barliman
+  and Strider back - every body counted by a tag, so a visit tops the town up and never doubles it, and nothing
+  generates a chunk to stand somebody in. **Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF in a
+  touched file, and the edited cut piece read back out of its own NBT (bench at part `(22, 13, 23)` facing south, the
+  sign cell gone). **Not seen in a world:** no body was watched standing, walking or sitting, and the bench, the seats
+  and the skin were not looked at in game.
+
 - **Arwen keeps Elrond's house with him, and wears the skin the owner drew for her.** `middle-earth/arwen.png`
   now has a body: a named human of the valley stood a step from Elrond - off his own feet when the city is planted
   and off his library door while only the valley is pinned - homed to ten blocks so she walks the room rather

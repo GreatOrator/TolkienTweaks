@@ -1,5 +1,8 @@
 package com.greatorator.tolkienmobs.faction;
 
+import com.greatorator.tolkienmobs.block.custom.LogBenchBlock;
+import com.greatorator.tolkienmobs.entity.SeatEntity;
+import com.greatorator.tolkienmobs.init.TolkienBlocks;
 import com.greatorator.tolkienmobs.init.TolkienEntities;
 import com.greatorator.tolkienmobs.world.registration.ArdaMap;
 import com.greatorator.tolkienmobs.world.registration.TolkienDimensions;
@@ -7,6 +10,7 @@ import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -16,8 +20,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
@@ -118,6 +124,47 @@ public final class Bree {
     public static final String BARLIMAN = "bree.barliman";
     private static final String BARLIMAN_NAME = "Barliman Butterbur";
     private static final String BARLIMAN_TAG = "tolkienmobs:bree_barliman";
+
+    /**
+     * The inn, as the cut lays it: the room both the owner's chair and Barliman's post are in, in blocks east and
+     * south of the cut's corner, and the course its own floor stands at - the planks are twelve over the corner, and a
+     * body stands one over them.
+     * <p>
+     * Read off the cut on 6 December 2026: spruce and birch planks run from x 2,282 to 2,298 and z -3,340 to -3,306,
+     * with the inn's roof eight courses over its floor. The box is the whole building rather than one of its rooms, so
+     * the people stood in it walk the taproom, the passage and the rooms off it.
+     */
+    private static final int INN_LOW_X = 252, INN_HIGH_X = 268;
+    private static final int INN_LOW_Z = 261, INN_HIGH_Z = 295;
+    private static final int INN_FLOOR = 13;
+    /** How many of the town's people stand in the inn, how far one may walk, and how many columns are looked along. */
+    private static final int INN_FOLK = 6;
+    private static final int INN_HOME = 12;
+    private static final int INN_TRIES = 600;
+    private static final String INN_TAG = "tolkienmobs:bree_inn_folk";
+    /**
+     * The chair the owner walked into on 6 December 2026: an oak stair with an oak wall sign beside it, set up in the
+     * inn to read as a seat. He asked for the pair to be one of the mod's log benches, so the cut lays a bench there now
+     * - its back against the room's north wall, facing south into the taproom - and {@link #benchTheChair} swaps the two
+     * in a world that was raised before it did.
+     */
+    private static final int CHAIR_X = 262, CHAIR_Y = 13, CHAIR_Z = 263;
+    private static final int CHAIR_SIGN_X = 263;
+    /** Where a bench's seat is drawn, and where the flat of a bottom stair is: the height a body put on one sits at. */
+    private static final double BENCH_SEAT = 7.0D / 16.0D;
+    private static final double STAIR_SEAT = 0.5D;
+    /**
+     * The inn's two other stair-chairs, in blocks east and south of the cut's corner, each with the yaw a body sitting
+     * on it faces: an armchair facing east, and one facing west across the taproom.
+     */
+    private static final int[][] STAIR_CHAIRS = {{258, 271, 270}, {262, 275, 90}};
+    /** Strider, who sits in the inn: the name his face is looked for under, and the tag he is counted by. */
+    private static final String STRIDER = "Strider";
+    private static final String STRIDER_TAG = "tolkienmobs:bree_strider";
+    /** The patrons sat on the inn's stair-chairs, one to a chair, each with a slot of its own. */
+    private static final String SEATED_TAG = "tolkienmobs:bree_seated";
+    /** How near a player has to be to the town's middle for its people to be kept in it: the footprint's own reach. */
+    private static final int KEEP_REACH = 400;
 
     /** One probe as the note keeps it: the top of a column and the block under it, or -1 and nothing when unread. */
     private record Probe(int top, @Nullable String block) {
@@ -329,20 +376,250 @@ public final class Bree {
     private static boolean standBarliman(ServerLevel level) {
         BlockPos pin = Pins.at(level, BARLIMAN);
         if (pin == null || !level.isLoaded(pin)) return false;
+        BlockPos feet = feetOf(level, pin);
         if (!level.getEntities((Entity) null, new AABB(pin).inflate(8),
                 body -> body.entityTags().contains(BARLIMAN_TAG)).isEmpty()) return false;
         Entity body = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
         if (!(body instanceof Mob man)) return false;
-        man.snapTo(pin.getX() + 0.5D, pin.getY(), pin.getZ() + 0.5D,
+        man.snapTo(feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D,
                 level.getRandom().nextFloat() * 360.0F, 0.0F);
         man.setCustomName(Component.literal(BARLIMAN_NAME));
         man.setCustomNameVisible(true);
         man.setPersistenceRequired();
         man.addTag(BARLIMAN_TAG);
-        man.setHomeTo(pin, FOLK_HOME / 2);
+        man.setHomeTo(feet, FOLK_HOME / 2);
         if (!level.addFreshEntity(man)) return false;
-        LOGGER.info("Bree: {} is at the door of his inn, {}", BARLIMAN_NAME, pin.toShortString());
+        LOGGER.info("Bree: {} is at the door of his inn, {}", BARLIMAN_NAME, feet.toShortString());
         return true;
+    }
+
+    /**
+     * The block a pinned body's feet stand in: a pin naming the floor gives the air over it, and a pin naming the air
+     * gives itself.
+     * <p>
+     * Barliman's pin has been written both ways - as the block a body stood in when the owner walked the moved town,
+     * and as the floor block under it when he read the inn's own stone on 6 December 2026. They are the same place, and
+     * a world that saved either should stand him on the inn's floor rather than in it or a course over it.
+     */
+    private static BlockPos feetOf(ServerLevel level, BlockPos pin) {
+        return solid(level, pin) ? pin.above() : pin;
+    }
+
+    /** Whether a block is one a body can stand on, or walk into. */
+    private static boolean solid(ServerLevel level, BlockPos at) {
+        return !level.getBlockState(at).getCollisionShape(level, at).isEmpty();
+    }
+
+    /**
+     * Puts the mod's log bench where the cut's chair stood, and takes the sign out from beside it.
+     * <p>
+     * The cut laid an oak stair with an oak wall sign beside it as a seat; the owner asked for the pair to be one bench
+     * instead, so the cut lays the bench itself now. A world raised before it did still holds the two, and this swaps
+     * them once - guarded on the stair still being the cut's own, so a corner a hand has furnished differently is left
+     * alone.
+     */
+    private static void benchTheChair(ServerLevel level, BlockPos corner) {
+        BlockPos stair = corner.offset(CHAIR_X, CHAIR_Y, CHAIR_Z);
+        if (!level.isLoaded(stair) || !level.getBlockState(stair).is(Blocks.OAK_STAIRS)) return;
+        level.setBlock(stair, TolkienBlocks.LOG_BENCH.get().defaultBlockState()
+                .setValue(LogBenchBlock.FACING, Direction.SOUTH), 3);
+        BlockPos sign = corner.offset(CHAIR_SIGN_X, CHAIR_Y, CHAIR_Z);
+        if (level.getBlockState(sign).is(Blocks.OAK_WALL_SIGN) || level.getBlockState(sign).is(Blocks.OAK_SIGN)) {
+            level.setBlock(sign, Blocks.AIR.defaultBlockState(), 3);
+        }
+        LOGGER.info("Bree: the inn's chair is a bench now, at {}", stair.toShortString());
+    }
+
+    /** Stands one of the inn's own people on the floor it was given, homed to the room rather than to the town. */
+    private static boolean standInnFolk(ServerLevel level, BlockPos spot) {
+        Entity body = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
+        if (!(body instanceof Mob person)) return false;
+        person.snapTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D,
+                level.getRandom().nextFloat() * 360.0F, 0.0F);
+        person.setPersistenceRequired();
+        person.addTag(INN_TAG);
+        person.setHomeTo(spot, INN_HOME);
+        return level.addFreshEntity(person);
+    }
+
+    /** The inn as the box its people are counted and stood in. */
+    private static AABB innBox(BlockPos corner) {
+        return new AABB(corner.getX() + INN_LOW_X, corner.getY() + INN_FLOOR - 2,
+                corner.getZ() + INN_LOW_Z, corner.getX() + INN_HIGH_X + 1,
+                corner.getY() + INN_FLOOR + 6, corner.getZ() + INN_HIGH_Z + 1);
+    }
+
+    /**
+     * Whether a column of the inn will take a body: the inn's floor under it, two blocks of air over it, a roof within
+     * twelve courses and nobody already standing in it - a body or a player, since a patron stood in the same block as
+     * the player who walked in is a patron inside him.
+     * <p>
+     * The roof is what tells the inn from the terrace outside it - a column of the street has sky over it, and the
+     * town's twenty are the ones stood there.
+     */
+    private static boolean innFloor(ServerLevel level, BlockPos spot) {
+        if (!level.isLoaded(spot)) return false;
+        if (!solid(level, spot.below())) return false;
+        if (solid(level, spot) || solid(level, spot.above())) return false;
+        boolean roof = false;
+        for (int up = 2; up <= 12 && !roof; up++) roof = solid(level, spot.above(up));
+        if (!roof) return false;
+        return level.getEntities((Entity) null, new AABB(spot), found -> found instanceof LivingEntity).isEmpty();
+    }
+
+    /**
+     * Stands six of Bree's people inside the inn, and no further than that.
+     * <p>
+     * The town's twenty are stood on the deck across the footprint, which is the street; the inn's floor is seven
+     * courses over that deck, so its people are read off its own floor instead. A visit tops the room up to its six and
+     * no further, because a body is counted by its tag, and nothing here asks for a chunk: a column in a chunk the
+     * level does not hold is passed over.
+     */
+    private static int inhabitInn(ServerLevel level, BlockPos corner) {
+        int feet = corner.getY() + INN_FLOOR;
+        // Counted with a margin round the room: a body that has stepped out of the door is still the inn's, and
+        // counting only the room would stand a fresh one for every patron that walked to the street.
+        int there = level.getEntities((Entity) null, innBox(corner).inflate(INN_HOME),
+                body -> body.entityTags().contains(INN_TAG)).size();
+        int stood = 0;
+        RandomSource random = level.getRandom();
+        for (int tries = 0; there + stood < INN_FOLK && tries < INN_TRIES; tries++) {
+            int x = random.nextInt(corner.getX() + INN_LOW_X, corner.getX() + INN_HIGH_X + 1);
+            int z = random.nextInt(corner.getZ() + INN_LOW_Z, corner.getZ() + INN_HIGH_Z + 1);
+            BlockPos spot = new BlockPos(x, feet, z);
+            if (!innFloor(level, spot)) continue;
+            if (standInnFolk(level, spot)) stood++;
+        }
+        if (stood > 0) {
+            LOGGER.info("Bree: {} of the town's folk are in the inn at {}", stood, corner.toShortString());
+        }
+        return stood;
+    }
+
+    /**
+     * The seat standing in a block, or a new one at the height it was given.
+     * <p>
+     * A seat is what a bench hands a player who right-clicks it, so a body put on a chair is put on the same thing: an
+     * invisible entity at the chair's own seat height. It is looked for first, so a chair keeps one seat however many
+     * times a visit comes back to it.
+     */
+    @Nullable
+    private static SeatEntity seatAt(ServerLevel level, BlockPos cell, double height) {
+        for (SeatEntity seat : level.getEntities(TolkienEntities.ENTITY_TTM_SEAT.get(), new AABB(cell), found -> true)) {
+            return seat;
+        }
+        SeatEntity seat = TolkienEntities.ENTITY_TTM_SEAT.get().create(level, EntitySpawnReason.EVENT);
+        if (seat == null) return null;
+        seat.setPos(cell.getX() + 0.5D, cell.getY() + height, cell.getZ() + 0.5D);
+        return level.addFreshEntity(seat) ? seat : null;
+    }
+
+    /** Puts a body on a chair, facing the way the chair does, and answers whether it sat. */
+    private static boolean sit(ServerLevel level, Mob body, BlockPos cell, float yaw, double height) {
+        SeatEntity seat = seatAt(level, cell, height);
+        if (seat == null) return false;
+        body.snapTo(cell.getX() + 0.5D, cell.getY(), cell.getZ() + 0.5D, yaw, 0.0F);
+        body.setYRot(yaw);
+        body.setYHeadRot(yaw);
+        // A seated body keeps its own mind off: a chair is not a walk, and a patron that turns away from the
+        // table is a patron standing up. The same answer the crown is given in its own throne room.
+        boolean sat = body.startRiding(seat, true, true);
+        if (sat) body.setNoAi(true);
+        return sat;
+    }
+
+    /**
+     * Seats Strider in the inn, on the bench the owner's chair was made into.
+     * <p>
+     * He is one of Bree's people with a name over him and no work to hand: his face is found by the name, the same way
+     * Barliman's is, and he is not a giver. A world that already holds him keeps the body it has - this only puts him
+     * back on the bench when he is standing beside it, which is what a reload of a seat that is not saved looks like.
+     */
+    private static void standStrider(ServerLevel level, BlockPos corner) {
+        BlockPos bench = corner.offset(CHAIR_X, CHAIR_Y, CHAIR_Z);
+        if (!level.isLoaded(bench) || !level.getBlockState(bench).is(TolkienBlocks.LOG_BENCH.get())) return;
+        Mob strider = null;
+        for (Entity seen : level.getEntities((Entity) null, new AABB(bench).inflate(24),
+                found -> found.entityTags().contains(STRIDER_TAG))) {
+            if (strider != null) {
+                // One of him: a world that was stood twice keeps the first.
+                seen.discard();
+                continue;
+            }
+            if (seen instanceof Mob body) strider = body;
+        }
+        if (strider == null) {
+            Entity body = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
+            if (!(body instanceof Mob man)) return;
+            man.setCustomName(Component.literal(STRIDER));
+            man.setCustomNameVisible(true);
+            man.setPersistenceRequired();
+            man.addTag(STRIDER_TAG);
+            man.setHomeTo(bench, INN_HOME);
+            if (!level.addFreshEntity(man)) return;
+            strider = man;
+        }
+        if (!strider.isPassenger() && !sit(level, strider, bench, 0.0F, BENCH_SEAT)) {
+            LOGGER.warn("Bree: {} could not be seated on the inn's bench", STRIDER);
+        }
+    }
+
+    /**
+     * Seats a pair of the inn's people on its two remaining stair-chairs.
+     * <p>
+     * The chairs are the cut's own furniture - an oak stair with a sign at each arm - so they are read where they stand:
+     * a chair a hand has taken out is left empty rather than sat on, and a body is found by the chair's own slot in the
+     * tag, so a visit re-seats the patron it stood instead of filling the inn with a pair per chair.
+     */
+    private static void seatInnFolk(ServerLevel level, BlockPos corner) {
+        for (int at = 0; at < STAIR_CHAIRS.length; at++) {
+            BlockPos chair = corner.offset(STAIR_CHAIRS[at][0], CHAIR_Y, STAIR_CHAIRS[at][1]);
+            if (!level.isLoaded(chair) || !level.getBlockState(chair).is(Blocks.OAK_STAIRS)) continue;
+            String slot = SEATED_TAG + "_" + at;
+            Mob patron = null;
+            for (Entity seen : level.getEntities((Entity) null, new AABB(chair).inflate(8),
+                    found -> found.entityTags().contains(slot))) {
+                if (patron != null) {
+                    seen.discard();
+                    continue;
+                }
+                if (seen instanceof Mob body) patron = body;
+            }
+            if (patron == null) {
+                Entity body = at == 0
+                        ? TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT)
+                        : TolkienEntities.ENTITY_TTM_HOBBIT.get().create(level, EntitySpawnReason.EVENT);
+                if (!(body instanceof Mob person)) continue;
+                person.setPersistenceRequired();
+                person.addTag(slot);
+                person.setHomeTo(chair, 4);
+                if (!level.addFreshEntity(person)) continue;
+                patron = person;
+            }
+            if (!patron.isPassenger()) sit(level, patron, chair, STAIR_CHAIRS[at][2], STAIR_SEAT);
+        }
+    }
+
+    /**
+     * Keeps the town lived in while a player is near enough to see it.
+     * <p>
+     * The raise stands the town's people, its inn's and both of its named bodies in one pass. A world that was raised
+     * before any of them existed had none of that, and a town whose people were killed or left is a town of empty
+     * streets, so this is the pass a player's own presence keeps running: the twenty on the deck, the six in the inn,
+     * the two on its chairs, Barliman at his post and Strider on the bench. Everything is counted by a tag, so a visit
+     * tops a town up and never doubles it, and nothing here generates a chunk to stand somebody in.
+     */
+    public static void keep(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        if (ArdaMap.breeCentre().distToCenterSqr(player.position()) > KEEP_REACH * KEEP_REACH) return;
+        BlockPos corner = ArdaMap.breePlan();
+        if (!stands(level, corner)) return;
+        benchTheChair(level, corner);
+        inhabit(level);
+        standBarliman(level);
+        inhabitInn(level, corner);
+        standStrider(level, corner);
+        seatInnFolk(level, corner);
     }
 
     /** Stands the town's people now, in a town that already stands. */
@@ -357,13 +634,19 @@ public final class Bree {
             source.sendFailure(Component.literal("Bree does not stand here yet - its people come up with the town."));
             return 0;
         }
+        BlockPos corner = ArdaMap.breePlan();
+        benchTheChair(level, corner);
         int stood = inhabit(level);
+        int inn = inhabitInn(level, corner);
         boolean barliman = standBarliman(level);
-        String tail = stood == 0 && !barliman
+        standStrider(level, corner);
+        seatInnFolk(level, corner);
+        String tail = stood == 0 && inn == 0 && !barliman
                 ? " Nobody was owed a place: every one the town has is taken, or its ground is not loaded here."
                 : barliman ? " Barliman stands at the door of his inn." : "";
-        source.sendSuccess(() -> Component.literal("Stood " + stood + " of Bree's folk." + tail), true);
-        return stood + (barliman ? 1 : 0);
+        source.sendSuccess(() -> Component.literal("Stood " + stood + " of Bree's folk and " + inn
+                + " of the inn's." + tail), true);
+        return stood + inn + (barliman ? 1 : 0);
     }
 
     /**
@@ -479,10 +762,16 @@ public final class Bree {
                 // dressed the ground round it, and a body stood in that ground first would have been left in the
                 // country it was cleared out of. The innkeeper is one of those people and comes up with them: he used
                 // to wait for `/bree folk`, which is a world that raised its town and then reloaded with the inn's
-                // door and nobody in front of it.
+                // door and nobody in front of it. The inn's own people and the pair on its chairs are stood here
+                // for the same reason: they belong to a building that has just been laid, and a body stood in
+                // that ground first would have been left in the country the clear took out.
                 if (!work.dressOnly) {
+                    benchTheChair(level, work.planted);
                     inhabit(level);
                     standBarliman(level);
+                    inhabitInn(level, work.planted);
+                    standStrider(level, work.planted);
+                    seatInnFolk(level, work.planted);
                 }
                 if (work.dressOnly) {
                     LOGGER.info("Bree: the ground round the town is dressed in {} ticks ({} s)", work.ticks,

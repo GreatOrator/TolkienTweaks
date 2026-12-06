@@ -72,8 +72,10 @@ body because a build is there, and a **page** stands one because a player carrie
 | Elladan | Thorenhad, at the camp's fire | the world: `Sites.CAMP_OWNERS` with `SCENERY`'s `Body.KEEPER`, wearing the campaign giver tags, so `keepElladan` finds him rather than standing a second |
 | Barachen | Barachen's fire, at the camp | the world, the same way (`keepBarachen`) |
 | the fallen steed | the wood ruin | the world: `SCENERY`'s `Body.STEED`, tag `tolkienmobs:fallen_steed` |
-| Bree's twenty | Bree, as the town finishes its raise | the world: `Bree.inhabit`, tag `tolkienmobs:bree_folk` |
-| Barliman Butterbur | Bree, with the twenty | the world: `Bree.standBarliman`, from the `Bree.BARLIMAN` pin - the one body in the chapter that needs a pin to exist at all |
+| Bree's twenty | Bree, on the deck, as the town finishes its raise | the world: `Bree.inhabit`, tag `tolkienmobs:bree_folk`; `Bree.keep` tops them up while a player is near |
+| Bree's inn: six of its people, two of them seated | the inn's own floor, seven courses over the deck | the world: `Bree.inhabitInn` (tag `tolkienmobs:bree_inn_folk`) and `Bree.seatInnFolk` (tags `tolkienmobs:bree_seated_0`, `_1`) |
+| Strider | the inn, seated on the log bench the owner's chair became | the world: `Bree.standStrider`, tag `tolkienmobs:bree_strider`, no giver tags and no page |
+| Barliman Butterbur | Bree, at his post: the inn's floor block 2,286, 131, -3,329, his feet on 132 | the world: `Bree.standBarliman`, from the `Bree.BARLIMAN` pin - the one body in the chapter that needs a pin to exist at all |
 | the Shire's villagers | the Hobbiton village, as it is raised | the world: `Hobbiton`'s own `FOLK`, one named villager to a face |
 | Rivendell's people | the valley's square, or the planted city's own folk once the city stands | the world: `keepValleyStanding` - `standCityFolk` for a planted city, else six valley Elves and `standValleyFolk` |
 | Arwen | Rivendell, a step from Elrond | the world: `keepValleyStanding` -> `standArwen`, tag `tolkienmobs:arwen`, homed to ten blocks so she stays in the house |

@@ -22,6 +22,7 @@ The slug is the name lowercased, with accents flattened to the letter under them
 | Glorfindel | `glorfindel` | Rivendell: pages 5, 6, 7, 8 |
 | Legolas | `legolas` | Rivendell: pages 13, 14, 15 |
 | Arwen | `arwen` | Rivendell: keeps Elrond's house, no page of hers |
+| Strider | `strider` | Bree: seated on the inn's bench, no page of his |
 | Elladan | `elladan` | Thorenhad: pages 2, 3, 4, 5, 8, 9, 10, 11, 12 |
 | Barachen | `barachen` | his fire: pages 10, 11 |
 | Glóin | `gloin` | the pass camp: chapter two |

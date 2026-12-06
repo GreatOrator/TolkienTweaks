@@ -3409,6 +3409,9 @@ public final class Campaign extends SavedData {
         Waypoint.keepCurrent(player);
         tellStoneHere(player);
         keepValleyStanding(player);
+        // Bree's people are the world's too, and a town raised before they existed has none: this is the same pass
+        // a raise ends with, run whenever a player is near enough to see the town.
+        Bree.keep(player);
         keepGlorfindel(player);
         keepCaveOpen(player);
         keepCaveTroll(player);

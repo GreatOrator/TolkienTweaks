@@ -147,7 +147,10 @@ side. What good looks like:
 
 **Walk in from the hall and up the town's own street.** Twenty of Bree's people stand in the town once it stands -
 twelve Men, four hobbits of the Shire and four dwarves - each on a flat column of the deck, each walking the street it
-was stood in and homed twenty-four blocks to it.
+was stood in and homed twenty-four blocks to it. Six more stand inside the inn, on its own floor seven courses over
+that deck, and two of those sit on its stair-chairs; two named bodies are in the inn as well, Barliman at his post and
+Strider on the bench. That is thirty bodies in the town when the raise is done, and the same roll is kept whenever a
+player comes back to it.
 
 - **The people are on the ground, not in it.** Every one of them stands on a column whose top is within a block of the
   deck at 76, so a hobbit is on the paving and not up to its waist in it.
@@ -155,18 +158,52 @@ was stood in and homed twenty-four blocks to it.
   the deck, and those columns are passed over.
 - **The roll is the town's, not the visit's.** A second pass tops the town up to twenty and no further, and a body is
   counted by its tag, so no one is stood twice and a town re-raised over itself does not collect a crowd.
-- **Barliman is at his door, if the door is pinned.** `Bree.BARLIMAN` is `bree.barliman` in `Pins`, and with no pin in a
+- **Barliman is at his post, if it is pinned.** `Bree.BARLIMAN` is `bree.barliman` in `Pins`, and with no pin in a
   world he is not stood at all - a named body in a field is worse than one nobody has placed yet. In this survey the pin is
-  **2,286, 132, -3,329**, the block the owner stood in when he walked the moved town on 29 November 2026. The town's raise
-  stands him there with its twenty now, and `/bree folk` is that same pass on demand.
+  **2,286, 131, -3,329**, the inn's own floor block, which the owner named on 6 December 2026; his feet are the course
+  over it, 132. A world whose save holds the old pin - the air block itself - stands him in the same place, because
+  `Bree.feetOf` reads either. The town's raise stands him there with its people, `/bree folk` is that same pass on
+  demand, and `Bree.keep` puts him back when a player walks into a town that was raised before he existed.
 
 | what you see | what it means | what to change |
 | --- | --- | --- |
-| Nobody in the town at all | the town stands but the folk have not been asked for; they come with a raise, and a town that was already standing needs the word | `/bree folk` - the pass that stands them, in a town whose note says it stands |
+| Nobody in the town at all | the town stands but the folk have not been asked for; a town that was already standing is topped up by the keeping clock, and a world older than that clock has never had it | walk into the town - `Bree.keep` stands them within 400 blocks of `ArdaMap.breeCentre()` - or `/bree folk` |
 | Fewer than twenty, and the command says nobody was owed a place | the columns it could read were taken ones, or the town is not loaded round the caller | walk into the town and `/bree folk` again - it tops up, it never doubles |
 | People standing in a doorway or inside a wall | the column under them is flat ground but not street: the town has open floors inside its buildings | the rule is the deck and the clearance above it, so a tighter one is a change in `Bree.inhabit` - the village's own rule is the same one |
-| Barliman standing in a field, some way from any door | the pin is the block he stands in, and it is the wrong block | move the pin: `bree.barliman` in `Pins` is one line |
+| Barliman standing in a field, some way from any door | the pin is the wrong block | move the pin: `bree.barliman` in `Pins` is one line - the block he stands on, not the air he stands in |
 | Barliman with the wrong face, or the missing-texture checker | `middle-earth/barliman_butterbur.png` is not in the pack, or the name over him is spelled differently from the file | the file is `assets/tolkienmobs/textures/entity/middle-earth/barliman_butterbur.png`; a name is looked for by its slug, so `Barliman Butterbur` asks for `barliman_butterbur` |
+
+## 5. Is the inn lived in?
+
+**Walk in through the inn's own door.** The inn's people are read off the inn rather than off the street: its floor is
+seven courses over the deck the town's twenty stand on, so `Bree.inhabitInn` looks for a column with the inn's floor
+under it, two blocks of air over it, a roof within twelve courses and nobody already in it, then stands six of the
+town's people there - homed twelve blocks to the room, so they walk the taproom, the passage and the rooms off it
+rather than out of the door.
+
+- **The chair the owner named is a bench.** The cut laid an oak stair with an oak wall sign beside it at
+  `2,292, 132, -3,338`, set up to read as a seat. It lays `tolkienmobs:log_bench[facing=south]` there now - its back
+  against the room's north window wall, facing into the taproom - and no sign; a world raised before it did has the
+  pair swapped once by `Bree.benchTheChair`, guarded on the stair still being the cut's own. The cut's `.parts` table
+  is unchanged, so the note a world keeps still recognises the town and nothing is re-laid over it.
+- **Strider sits on it.** `Bree.standStrider` stands him, names him, and puts him on a `SeatEntity` at the bench's own
+  seven-pixel seat height - the same seat a player right-clicks out of the bench. He carries no giver tag and has no
+  page, and his face is `middle-earth/strider.png`, found by the name. A seat is not saved, so a reload finds him
+  standing beside the bench and the next look seats him again.
+- **Two of the inn's people sit on its other stair-chairs.** `Bree.STAIR_CHAIRS` names the armchair facing east at
+  `2,288, 132, -3,330` and the one facing west at `2,292, 132, -3,326`, both the cut's own furniture. A chair a hand
+  has taken out is left empty rather than sat in, and each body carries a slot of its own in the tag
+  (`tolkienmobs:bree_seated_0`, `_1`), so a visit re-seats the patron it stood rather than standing a second one.
+- **A seated body keeps its own mind off.** `Mob#setNoAi` is set the moment it sits, the answer the crown is given in
+  its own throne room: a chair is not a walk, and a patron that turns away from the table is a patron standing up.
+
+| what you see | what it means | what to change |
+| --- | --- | --- |
+| The town stands and nobody is in it | it was raised before the people existed, or its people were killed | walk into it - `Bree.keep` tops it up while a player is within 400 of `ArdaMap.breeCentre()` - or `/bree folk` |
+| The street has people and the inn does not | the room's floor is not where `INN_FLOOR` says, or no roof is read over its columns | `Bree.INN_FLOOR` (13; feet at 132) and the room's box, `INN_LOW_X`..`INN_HIGH_Z` |
+| Strider standing beside the bench, not on it | the seat was lost to a reload, or the bench was broken | `Bree.keep` seats him again; the bench is `tolkienmobs:log_bench` at the chair's own block |
+| A patron in mid-air, or sunk into a stair | the seat height is not the chair's | `Bree.BENCH_SEAT` (7/16) for the bench, `Bree.STAIR_SEAT` (1/2) for a bottom stair |
+| The bench gone, and the old stair and sign back | a world raised from a cut older than the change, and nothing has looked at the corner since | `/bree folk` - `Bree.benchTheChair` swaps the pair the first time the inn is loaded |
 
 ## The numbers, and which sum each feeds
 
@@ -183,6 +220,9 @@ was stood in and homed twenty-four blocks to it.
 | `PROBE_SLACK`, `PROBES` | 6, seven columns | the same | when the world decides the town is gone | whether a town re-raises itself |
 | `DRESS_VERSION` | 3 | the same | what the drape's rules were when it was written | whether a held world dresses again |
 | `CityCommands.DRAPE_REACH` | 32 | the same | how far out the ring dresses | the ring, city and Shire both |
+| `INN_FLOOR`, `INN_FOLK`, `INN_HOME` | 13, 6, 12 | new | the inn's floor over the cut's corner, its six people, and how far they walk | the room's people; a floor read wrong stands them in its wall |
+| `CHAIR_X`, `CHAIR_Y`, `CHAIR_Z` | 262, 13, 263 | new | the block the owner's chair stood on: the bench, and Strider's seat | where the cut lays the bench and where he sits |
+| `STAIR_CHAIRS` | two, facing east and west | new | the inn's other two stair-chairs, and the yaw a body on each faces | which seats the pair take |
 
 **What the re-base moved.** The drawing's own frame changed on 24 November 2026 - black to y 0, white to 318, water to
 25 - so every height taken from it moved. **The x and z did not:** 1024 and -256 were chosen on the ground, in cells

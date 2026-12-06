@@ -150,13 +150,12 @@ public final class Pins extends SavedData {
             // already holds the hall takes it up when its pin moves (TownHalls lifts a hall pinned elsewhere), so
             // this is a move and not a second hall; a world that holds the old town at 1024, -256 keeps that town.
             Map.entry(TownHalls.key("bree"), new BlockPos(2030, 125, -3373)),
-            // Barliman Butterbur, at the ground the owner gave him: the block he stood in when he walked the moved town
-            // on 29 November 2026, 2,286, 132, -3,329 - 256 east and 272 south of the cut's corner, which is inside the
-            // 496 by 672 footprint and 64 south of its middle. A body's own block, so the ground under it is 131. The pin
-            // is the block he stands in rather than a door's, so Bree.standBarliman reads the one key and the inn can be
-            // built to him later; with no pin in a world he is not stood at all, and a world that already holds a
-            // Barliman of its own keeps him where it put him.
-            Map.entry(Bree.BARLIMAN, new BlockPos(2286, 132, -3329)),
+            // Barliman Butterbur, at the ground the owner gave him on 6 December 2026: 2,286, 131, -3,329, the inn's own
+            // floor - 256 east and 272 south of the cut's corner, inside the 496 by 672 footprint and 64 south of its
+            // middle. The pin is the block he stands on, so his feet are the course over it, 132, which is the air the
+            // old pin named. Bree.standBarliman reads either: a world whose own save holds the air block stands him on
+            // the floor, and a world that already holds a Barliman keeps him where it put him.
+            Map.entry(Bree.BARLIMAN, new BlockPos(2286, 131, -3329)),
             // Bucklebury's mustering hall, sited on the owner's own block of 28 November 2026: 1481, 93, -3213, the grass
             // he stood on between the two arms of the town's lake, 92 under his feet. A 16 by 16 box hung east and south
             // of that block takes the water - the scan of `Road Construction - 2` puts 81 of its 256 columns in the lake -
