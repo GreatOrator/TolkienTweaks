@@ -197,9 +197,19 @@ rather than out of the door.
 - **A seated body keeps its own mind off.** `Mob#setNoAi` is set the moment it sits, the answer the crown is given in
   its own throne room: a chair is not a walk, and a patron that turns away from the table is a patron standing up.
 
+- **Two clocks, because the work is not one price.** The bench, its two chairs, Barliman and Strider are checked
+  every second - each is one query over a handful of blocks, and none of them reads the cut - so a reload or a stray
+  blow is put right almost at once. The town itself is counted and topped up every `TOP_UP_TICKS` (600, half a
+  minute): the count is two entity queries, over the footprint and over the inn, and the cut's table is read only
+  when a count comes back short. A town that is already whole costs two queries and one small note, once a pass, and
+  players standing together share the pass rather than running one each. The cheap half only puts bodies back in a
+  town that count found standing, and the whole pass is Arda's own: a player standing at these numbers in another
+  dimension reads none of it.
+
+
 | what you see | what it means | what to change |
 | --- | --- | --- |
-| The town stands and nobody is in it | it was raised before the people existed, or its people were killed | walk into it - `Bree.keep` tops it up while a player is within 400 of `ArdaMap.breeCentre()` - or `/bree folk` |
+| The town stands and nobody is in it | it was raised before the people existed, or its people were killed | walk into it - within 400 of `ArdaMap.breeCentre()`, `Bree.keep` counts the town every `TOP_UP_TICKS` (600) and stands what is short - or `/bree folk` |
 | The street has people and the inn does not | the room's floor is not where `INN_FLOOR` says, or no roof is read over its columns | `Bree.INN_FLOOR` (13; feet at 132) and the room's box, `INN_LOW_X`..`INN_HIGH_Z` |
 | Strider standing beside the bench, not on it | the seat was lost to a reload, or the bench was broken | `Bree.keep` seats him again; the bench is `tolkienmobs:log_bench` at the chair's own block |
 | A patron in mid-air, or sunk into a stair | the seat height is not the chair's | `Bree.BENCH_SEAT` (7/16) for the bench, `Bree.STAIR_SEAT` (1/2) for a bottom stair |
@@ -223,6 +233,7 @@ rather than out of the door.
 | `INN_FLOOR`, `INN_FOLK`, `INN_HOME` | 13, 6, 12 | new | the inn's floor over the cut's corner, its six people, and how far they walk | the room's people; a floor read wrong stands them in its wall |
 | `CHAIR_X`, `CHAIR_Y`, `CHAIR_Z` | 262, 13, 263 | new | the block the owner's chair stood on: the bench, and Strider's seat | where the cut lays the bench and where he sits |
 | `STAIR_CHAIRS` | two, facing east and west | new | the inn's other two stair-chairs, and the yaw a body on each faces | which seats the pair take |
+| `TOP_UP_TICKS` | 600 | new | how often the town is counted and topped up, while the seats and the named bodies are checked every second | how often a missing body is stood, and how often the cut's table is read |
 
 **What the re-base moved.** The drawing's own frame changed on 24 November 2026 - black to y 0, white to 318, water to
 25 - so every height taken from it moved. **The x and z did not:** 1024 and -256 were chosen on the ground, in cells

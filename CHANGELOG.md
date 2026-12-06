@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bree's keeping pass is two clocks, and the slow one reads the cut only when somebody is missing.** It ran
+  once a second and every run read the cut's 462-line `.parts` table and swept the whole footprint for tagged bodies
+  before deciding nothing was missing. Now the cheap half runs on the campaign's own second - the bench, its two
+  stair-chairs, Barliman and Strider, each one query over a handful of blocks, no cut read and no town sweep - and the
+  town is counted and topped up on `Bree.TOP_UP_TICKS` (600, half a minute), where the count is two entity queries
+  over the footprint and the inn and the cut's table is read only if a count comes back short. The town's note is read
+  once a pass rather than once a second, and a box for the count now comes from `ArdaMap`'s footprint numbers rather
+  than from the cut, which is what took the table read off the frequent path entirely; players standing together in
+  town share one top-up rather than running one each. The cheap half also only acts in a town the count found
+  standing, and the pass is Arda's own, so a player at these numbers in another dimension reads nothing. **Checked:** `compileJava` exit 0, `git diff --check` clean, no
+  lone LF in a touched file. **Not timed in a world:** the change removes a per-second file read and a per-second
+  footprint scan from the code, and that is all that is claimed - no server tick was measured, and nobody watched the
+  town fill on either clock.
+
 - **Bree's inn is furnished, sat in and lived in, and the town is kept at thirty bodies.** Four things the owner
   asked for on 6 December 2026, all of them Bree's own. **Barliman has his floor block:** the pin is now
   `2,286, 131, -3,329`, the inn's planks the owner named, and his feet are the course over it - 132, which is the air

@@ -165,6 +165,19 @@ public final class Bree {
     private static final String SEATED_TAG = "tolkienmobs:bree_seated";
     /** How near a player has to be to the town's middle for its people to be kept in it: the footprint's own reach. */
     private static final int KEEP_REACH = 400;
+    /**
+     * How often the town itself is counted and topped up, in ticks: half a minute. The cheap checks run on the
+     * campaign's own second; this is the one that reads the cut's table, so it is the one held back.
+     */
+    private static final int TOP_UP_TICKS = 600;
+    /** The game time the last top-up ran at, so players standing together share one pass instead of one each. */
+    private static long toppedUp = -TOP_UP_TICKS;
+    /**
+     * Whether the last top-up found the town standing. The cheap checks are only allowed to put bodies back in a
+     * town this says is there: a named body stood where the town has been taken out is a body in a field, which is
+     * the one thing the innkeeper's own pass has always refused to do.
+     */
+    private static boolean townStands;
 
     /** One probe as the note keeps it: the top of a column and the block under it, or -1 and nothing when unread. */
     private record Probe(int top, @Nullable String block) {
@@ -603,23 +616,65 @@ public final class Bree {
     /**
      * Keeps the town lived in while a player is near enough to see it.
      * <p>
-     * The raise stands the town's people, its inn's and both of its named bodies in one pass. A world that was raised
-     * before any of them existed had none of that, and a town whose people were killed or left is a town of empty
-     * streets, so this is the pass a player's own presence keeps running: the twenty on the deck, the six in the inn,
-     * the two on its chairs, Barliman at his post and Strider on the bench. Everything is counted by a tag, so a visit
-     * tops a town up and never doubles it, and nothing here generates a chunk to stand somebody in.
+     * Two clocks, because the work is not one price. The cheap checks run whenever the campaign's own clock ticks -
+     * once a second - and they are the bench, its seats, Strider, Barliman and the pair on the stair-chairs: each is
+     * one query over a handful of blocks, none of them reads the cut, and they are what a reload or a stray blow
+     * actually costs the inn. The town itself is counted and topped up on a slower clock, {@link #TOP_UP_TICKS}, and
+     * only then is the cut's table read to stand anybody: counting the town is a scan of the whole footprint and a
+     * top-up is a read of the cut, and doing both once a second to find nothing missing is a tax on every player who
+     * walks down the street. Several players near the town share one pass, not one each.
+     * <p>
+     * Everything is counted by a tag, so a visit tops a town up and never doubles it, and nothing here generates a
+     * chunk to stand somebody in.
      */
     public static void keep(ServerPlayer player) {
         if (!(player.level() instanceof ServerLevel level)) return;
+        if (!level.dimension().equals(TolkienDimensions.ARDA)) return;
         if (ArdaMap.breeCentre().distToCenterSqr(player.position()) > KEEP_REACH * KEEP_REACH) return;
         BlockPos corner = ArdaMap.breePlan();
-        if (!stands(level, corner)) return;
+        if (level.getGameTime() - toppedUp >= TOP_UP_TICKS) {
+            toppedUp = level.getGameTime();
+            sweep(level, corner);
+        }
+        // Only in a town the last pass found standing: the cheap checks stand no body in a country the town has
+        // been taken out of.
+        if (townStands) keepSeated(level, corner);
+    }
+
+    /**
+     * Puts back the bodies a reload or a blow takes, in a handful of blocks: the bench, the two stair-chairs, the
+     * innkeeper and Strider. None of it reads the cut or counts the town, which is what lets it run every second.
+     */
+    private static void keepSeated(ServerLevel level, BlockPos corner) {
         benchTheChair(level, corner);
-        inhabit(level);
         standBarliman(level);
-        inhabitInn(level, corner);
         standStrider(level, corner);
         seatInnFolk(level, corner);
+    }
+
+    /**
+     * Counts the town and the inn, and stands what is missing - the slow half of the keeping pass.
+     * <p>
+     * The note is read once a pass rather than once a second, and the cut's table is read only when a count comes back
+     * short, because the table is only what standing somebody costs. A town that is already whole is two entity
+     * queries and one small file.
+     */
+    private static void sweep(ServerLevel level, BlockPos corner) {
+        townStands = stands(level, corner);
+        if (!townStands) return;
+        if (folkCount(level, footprint(corner), FOLK_TAG) < FOLK) inhabit(level);
+        if (folkCount(level, innBox(corner).inflate(INN_HOME), INN_TAG) < INN_FOLK) inhabitInn(level, corner);
+    }
+
+    /** The town's own footprint as a box, out of the map's numbers rather than the cut's table. */
+    private static AABB footprint(BlockPos corner) {
+        return new AABB(corner.getX(), corner.getY() - 48, corner.getZ(),
+                corner.getX() + ArdaMap.BREE_WIDE, corner.getY() + 128, corner.getZ() + ArdaMap.BREE_DEEP);
+    }
+
+    /** How many bodies wearing a tag stand in a box. */
+    private static int folkCount(ServerLevel level, AABB box, String tag) {
+        return level.getEntities((Entity) null, box, body -> body.entityTags().contains(tag)).size();
     }
 
     /** Stands the town's people now, in a town that already stands. */
