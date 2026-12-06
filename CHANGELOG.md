@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The clear's bank no longer buries the build's own trees.** A bank is measured from the build's own top
+  with its trees left out, so its line can fall in the middle of one of the build's own trees: the grass cap
+  then lands on a leaf with the crown's trunk taken off above it, and the tree reads as buried in the ground -
+  a block of ground sitting on a tree with open air beneath. Measured in `Almost There` after place, clear and
+  drape, on 6 December 2026: **649 columns** of the box's own edge, every one of them ground laid directly on
+  `hardened_leaves_mirkwood`, and the ring outside held none. Where the cut draws its own trees up to the
+  bank's line there is no bank now: the country over the build's ground still comes off, but the cut's own
+  blocks are passed over, so the tree stands free on the ground it was drawn on. A column with no drawn wood
+  over it is graded exactly as before. A world already dressed keeps its buried trees until `clear` is run at
+  the corner again, which is what takes the cap off them. **Checked:** `compileJava` only.
+
 - **A cut whose edge is its own ground is banked, not buried.** `/tmcut drape` asked for
   `CityCommands.DRAPE_REACH` - sixty blocks - for every cut it dressed, and sixty is the city's number: it is
   what plants the mountain over a build whose walls are its edge. A hill cut is the other case, its outermost

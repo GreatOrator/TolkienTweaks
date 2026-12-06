@@ -456,9 +456,26 @@ public final class CutCommands {
                 // the band at the footprint's line. Away from the band, where the build already stands over the
                 // country and where the column is water, this is nought and the sweep is exactly what it always was.
                 int down = ceiling + rim(level, x, z, xi, zi, wide, deep, ceiling);
+                // A bank laid over the build's own trees buries them. The top it is measured from is the build's
+                // ground with its trees left out, so the bank's line can fall in the middle of one of them: the cap
+                // then lands on a leaf with the crown's trunk taken off above it, a course of grass over a tree the
+                // owner found buried in the bank on 6 December 2026. Where the cut draws its own trees up to that
+                // line there is no bank at all: the country over the build's ground comes off and the cut's own
+                // blocks are passed over, so the tree stands free on the ground it was drawn on.
+                boolean spare = false;
+                for (int y = ceiling + 1; y <= down; y++) {
+                    if (!shape.solid(index, y - planted.getY())) continue;
+                    if (!tree(level.getBlockState(at.set(x, y, z)))) continue;
+                    spare = true;
+                    down = ceiling;
+                    break;
+                }
                 for (int y = surface; y > down; y--) {
                     at.set(x, y, z);
-                    if (level.getBlockState(at).isAir()) continue;
+                    BlockState country = level.getBlockState(at);
+                    if (country.isAir()) continue;
+                    // The build's own blocks are the build's: only the country over them is what this sweep is for.
+                    if (spare && shape.solid(index, y - planted.getY())) continue;
                     level.setBlock(at, Blocks.AIR.defaultBlockState(), 2);
                     taken++;
                 }

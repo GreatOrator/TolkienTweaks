@@ -210,6 +210,24 @@ pass starts from country no drape has touched: `place`, then `clear`, then `drap
 that should show is the ring untouched wherever the country already stands at the build's edge and a bank nine
 to twelve columns wide where it does not.
 
+### Trees buried in the bank - 6 December 2026
+
+The stage-one drape left none, but the clear's bank puts ground on the build's own trees. A bank is measured
+from the build's own top **with its trees left out**, so its line can land in the middle of one of them: the
+grass cap goes on a leaf and the crown's trunk is taken off above it, and the tree reads as buried in the
+ground - a block of ground sitting on a tree block with open air under it. Measured in `Almost There` after
+`place`, `clear` and `drape`: **649 columns** of the box's own edge carry that, every one of them ground laid
+directly on `hardened_leaves_mirkwood`, and the ring outside carries none - the band at the footprint's line
+is the clear's (the drape returns before it at `CutCommands.RIM_REACH`).
+
+Fixed on 6 December 2026 in `CutCommands.clearColumns`: where the cut draws its own trees up to the bank's
+line there is no bank at all - the country over the build's ground still comes off, the cut's own blocks are
+passed over, and the tree stands free on the ground it was drawn on. A column with no drawn wood over it is
+graded exactly as before. **A world already dressed keeps its buried trees:** run `/tmcut clear` again at the
+corner, which is what takes the cap off them, then `/tmcut drape`. **Not seen in a world:** the change is
+compiled and the columns it applies to are the 649 measured here; the bank's new look at those columns has not
+been looked at.
+
 **Still open:** 31 edge columns stand three or more under the drawn ground with no tree on them, so their ring
 is still carried down to the rim; the trees the first pass cut are gone from `Almost There` for good, so a fresh
 world is where their staying is seen; and the towns' `DRESS_VERSION`s are deliberately not bumped, so a world
