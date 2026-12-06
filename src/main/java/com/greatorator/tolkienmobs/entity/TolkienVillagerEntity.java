@@ -181,7 +181,12 @@ public class TolkienVillagerEntity extends Villager implements GeoEntity {
         return TolkienVariant.byId(this.getTypeVariant() & 255);
     }
 
-    protected void setVariant(TolkienVariant variant) {
+    /**
+     * The face a body of the mod's folk wears. Public because the passes that stand a town set it before the body
+     * is added: a body created and placed by hand never runs the spawn pass that would have chosen one, so without
+     * this every body of a town is the same person.
+     */
+    public void setVariant(TolkienVariant variant) {
         this.entityData.set(VARIANT, variant.getId() & 255);
     }
 

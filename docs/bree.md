@@ -158,6 +158,16 @@ player comes back to it.
   the deck, and those columns are passed over.
 - **The roll is the town's, not the visit's.** A second pass tops the town up to twenty and no further, and a body is
   counted by its tag, so no one is stood twice and a town re-raised over itself does not collect a crowd.
+- **Nobody is a twin.** A body is dressed when it is stood: `Bree.dress` gives it the face of its folk that the
+  fewest of the town's people already wear, at random among those, so the town fills with different people before
+  any face is worn twice. The pack has drawn sixteen men's faces, sixteen hobbits' and ten dwarves', so sixteen Men
+  (twelve on the street, three in the inn, one on a stair-chair), seven hobbits (four, two and one) and five dwarves
+  (four and one) stand one to a face. A world that stood its people before this had every one of them in the first
+  file - one man over and over, which is what the owner saw on 6 December 2026 - and `Bree.reface` mends that in
+  place on the slow clock: the oldest of a pair keeps its face and the other is dressed again. A room that was stood
+  as six Men is turned over in the same pass, since nineteen Men is three more than the pack has faces for: a body
+  past the third Man in the inn is replaced where it stands by the hobbit or dwarf its place in the room's roll
+  gives it. A town already in its mix costs the one query and is not touched.
 - **Barliman is at his post, if it is pinned.** `Bree.BARLIMAN` is `bree.barliman` in `Pins`, and with no pin in a
   world he is not stood at all - a named body in a field is worse than one nobody has placed yet. In this survey the pin is
   **2,286, 131, -3,329**, the inn's own floor block, which the owner named on 6 December 2026; his feet are the course
@@ -177,9 +187,9 @@ player comes back to it.
 
 **Walk in through the inn's own door.** The inn's people are read off the inn rather than off the street: its floor is
 seven courses over the deck the town's twenty stand on, so `Bree.inhabitInn` looks for a column with the inn's floor
-under it, two blocks of air over it, a roof within twelve courses and nobody already in it, then stands six of the
-town's people there - homed twelve blocks to the room, so they walk the taproom, the passage and the rooms off it
-rather than out of the door.
+under it, two blocks of air over it, a roof within twelve courses and nobody already in it, then stands its six
+there - three Men of Bree, two hobbits and a dwarf - homed twelve blocks to the room, so they walk the taproom, the
+passage and the rooms off it rather than out of the door.
 
 - **The chair the owner named is a bench.** The cut laid an oak stair with an oak wall sign beside it at
   `2,292, 132, -3,338`, set up to read as a seat. It lays `tolkienmobs:log_bench[facing=south]` there now - its back
@@ -231,6 +241,8 @@ rather than out of the door.
 | `DRESS_VERSION` | 3 | the same | what the drape's rules were when it was written | whether a held world dresses again |
 | `CityCommands.DRAPE_REACH` | 32 | the same | how far out the ring dresses | the ring, city and Shire both |
 | `INN_FLOOR`, `INN_FOLK`, `INN_HOME` | 13, 6, 12 | new | the inn's floor over the cut's corner, its six people, and how far they walk | the room's people; a floor read wrong stands them in its wall |
+| `INN_MEN`, `INN_HOBBIES` | 3, 2 | new | what the inn's six are - three Men, two hobbits and a dwarf - which is also what keeps the town's sixteen Men to one face apiece | which kind stands in the common room |
+| `MEN_FACES`, `HOBBIT_FACES`, `DWARF_FACES` | 16, 16, 10 | new | the faces each folk is handed, one per file the renderer has, so the variants that repeat a file are never dealt | how many bodies can stand before a face repeats |
 | `CHAIR_X`, `CHAIR_Y`, `CHAIR_Z` | 262, 13, 263 | new | the block the owner's chair stood on: the bench, and Strider's seat | where the cut lays the bench and where he sits |
 | `STAIR_CHAIRS` | two, facing east and west | new | the inn's other two stair-chairs, and the yaw a body on each faces | which seats the pair take |
 | `TOP_UP_TICKS` | 600 | new | how often the town is counted and topped up, while the seats and the named bodies are checked every second | how often a missing body is stood, and how often the cut's table is read |

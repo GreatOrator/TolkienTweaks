@@ -2,6 +2,11 @@ package com.greatorator.tolkienmobs.faction;
 
 import com.greatorator.tolkienmobs.block.custom.LogBenchBlock;
 import com.greatorator.tolkienmobs.entity.SeatEntity;
+import com.greatorator.tolkienmobs.entity.TolkienVillagerEntity;
+import com.greatorator.tolkienmobs.entity.npc.DwarfEntity;
+import com.greatorator.tolkienmobs.entity.npc.HobbitEntity;
+import com.greatorator.tolkienmobs.entity.npc.HumanEntity;
+import com.greatorator.tolkienmobs.entity.util.TolkienVariant;
 import com.greatorator.tolkienmobs.init.TolkienBlocks;
 import com.greatorator.tolkienmobs.init.TolkienEntities;
 import com.greatorator.tolkienmobs.world.registration.ArdaMap;
@@ -39,6 +44,9 @@ import javax.annotation.Nullable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
@@ -111,6 +119,15 @@ public final class Bree {
      * be this town.
      */
     private static final int MEN = 12, HOBBITS = 4;
+    /**
+     * The faces each of the town's folk is drawn with: the variants the renderers have a file apiece for, and no
+     * more. A man's run {@code human1.png} to {@code human16.png} and a hobbit's {@code hobbit1.png} to
+     * {@code hobbit16.png}, one file per variant in order; a dwarf has ten. The variants past those repeat the
+     * first files, so handing one out would be a twin by itself.
+     */
+    private static final TolkienVariant[] MEN_FACES = faces(16);
+    private static final TolkienVariant[] HOBBIT_FACES = faces(16);
+    private static final TolkienVariant[] DWARF_FACES = faces(10);
     /** How many columns the town looks along to find its people a place to stand. */
     private static final int FOLK_TRIES = 1600;
     /**
@@ -139,6 +156,14 @@ public final class Bree {
     private static final int INN_FLOOR = 13;
     /** How many of the town's people stand in the inn, how far one may walk, and how many columns are looked along. */
     private static final int INN_FOLK = 6;
+    /**
+     * What the inn's six are: three Men of Bree, two hobbits and a dwarf.
+     * <p>
+     * The common room of the Prancing Pony is where the three kinds meet, and the mix is also what keeps the town
+     * to one man to a face: the street's twelve, the inn's three and the one on a stair-chair make sixteen Men,
+     * which is the number of faces the pack has drawn for them.
+     */
+    private static final int INN_MEN = 3, INN_HOBBIES = 2;
     private static final int INN_HOME = 12;
     private static final int INN_TRIES = 600;
     private static final String INN_TAG = "tolkienmobs:bree_inn_folk";
@@ -375,6 +400,7 @@ public final class Bree {
         person.setPersistenceRequired();
         person.addTag(FOLK_TAG);
         person.setHomeTo(spot, FOLK_HOME);
+        if (person instanceof TolkienVillagerEntity folk) dress(level, folk, footprint(ArdaMap.breePlan()));
         return level.addFreshEntity(person);
     }
 
@@ -443,15 +469,25 @@ public final class Bree {
         LOGGER.info("Bree: the inn's chair is a bench now, at {}", stair.toShortString());
     }
 
-    /** Stands one of the inn's own people on the floor it was given, homed to the room rather than to the town. */
-    private static boolean standInnFolk(ServerLevel level, BlockPos spot) {
-        Entity body = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
+    /**
+     * Stands one of the inn's own people on the floor it was given, homed to the room rather than to the town.
+     * <p>
+     * Which kind of folk it is, is its place in the inn's own roll: three Men, two hobbits and a dwarf. A body
+     * stood to replace one that has gone takes the kind its count falls in, so a room that lost a patron gets one
+     * of the same mix back rather than six Men again.
+     */
+    private static boolean standInnFolk(ServerLevel level, BlockPos spot, int index) {
+        EntityType<? extends Mob> kind = index < INN_MEN ? TolkienEntities.ENTITY_TTM_HUMAN.get()
+                : index < INN_MEN + INN_HOBBIES ? TolkienEntities.ENTITY_TTM_HOBBIT.get()
+                : TolkienEntities.ENTITY_TTM_DWARF.get();
+        Entity body = kind.create(level, EntitySpawnReason.EVENT);
         if (!(body instanceof Mob person)) return false;
         person.snapTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D,
                 level.getRandom().nextFloat() * 360.0F, 0.0F);
         person.setPersistenceRequired();
         person.addTag(INN_TAG);
         person.setHomeTo(spot, INN_HOME);
+        if (person instanceof TolkienVillagerEntity folk) dress(level, folk, footprint(ArdaMap.breePlan()));
         return level.addFreshEntity(person);
     }
 
@@ -501,7 +537,7 @@ public final class Bree {
             int z = random.nextInt(corner.getZ() + INN_LOW_Z, corner.getZ() + INN_HIGH_Z + 1);
             BlockPos spot = new BlockPos(x, feet, z);
             if (!innFloor(level, spot)) continue;
-            if (standInnFolk(level, spot)) stood++;
+            if (standInnFolk(level, spot, there + stood)) stood++;
         }
         if (stood > 0) {
             LOGGER.info("Bree: {} of the town's folk are in the inn at {}", stood, corner.toShortString());
@@ -606,6 +642,7 @@ public final class Bree {
                 person.setPersistenceRequired();
                 person.addTag(slot);
                 person.setHomeTo(chair, 4);
+                if (person instanceof TolkienVillagerEntity folk) dress(level, folk, footprint(corner));
                 if (!level.addFreshEntity(person)) continue;
                 patron = person;
             }
@@ -662,6 +699,7 @@ public final class Bree {
     private static void sweep(ServerLevel level, BlockPos corner) {
         townStands = stands(level, corner);
         if (!townStands) return;
+        reface(level, corner);
         if (folkCount(level, footprint(corner), FOLK_TAG) < FOLK) inhabit(level);
         if (folkCount(level, innBox(corner).inflate(INN_HOME), INN_TAG) < INN_FOLK) inhabitInn(level, corner);
     }
@@ -675,6 +713,135 @@ public final class Bree {
     /** How many bodies wearing a tag stand in a box. */
     private static int folkCount(ServerLevel level, AABB box, String tag) {
         return level.getEntities((Entity) null, box, body -> body.entityTags().contains(tag)).size();
+    }
+
+    /** The first {@code count} variants: the ones a folk's renderer numbers its files by. */
+    private static TolkienVariant[] faces(int count) {
+        return Arrays.copyOf(TolkienVariant.values(), count);
+    }
+
+    /** The faces a body of this folk is handed, or null for one the town does not dress. */
+    @Nullable
+    private static TolkienVariant[] facesOf(TolkienVillagerEntity body) {
+        if (body instanceof HumanEntity) return MEN_FACES;
+        if (body instanceof HobbitEntity) return HOBBIT_FACES;
+        if (body instanceof DwarfEntity) return DWARF_FACES;
+        return null;
+    }
+
+    /** Which of a folk's faces a variant is, or -1 for one the town does not hand out. */
+    private static int indexOf(TolkienVariant[] faces, TolkienVariant variant) {
+        for (int at = 0; at < faces.length; at++) {
+            if (faces[at] == variant) return at;
+        }
+        return -1;
+    }
+
+    /**
+     * Gives a body the face it is to wear, before it is stood.
+     * <p>
+     * The face is one of its folk's own, drawn at random from the ones the fewest of the town's people already
+     * wear, so the town fills with different faces before any of them is worn twice. The box is the whole
+     * footprint rather than the part of the town being stood, so the inn's people are not twins of the street's;
+     * Barliman and Strider are passed over, because a named body wears art of its own and its variant is never
+     * what is seen.
+     */
+    private static void dress(ServerLevel level, TolkienVillagerEntity person, AABB town) {
+        TolkienVariant[] faces = facesOf(person);
+        if (faces == null) return;
+        int[] worn = new int[faces.length];
+        for (Entity seen : level.getEntities(person, town,
+                found -> found.getClass() == person.getClass() && !found.hasCustomName())) {
+            if (!(seen instanceof TolkienVillagerEntity body)) continue;
+            int at = indexOf(faces, body.getTolkienVariant());
+            if (at >= 0) worn[at]++;
+        }
+        int fewest = Integer.MAX_VALUE;
+        for (int count : worn) fewest = Math.min(fewest, count);
+        int among = 0;
+        for (int count : worn) if (count == fewest) among++;
+        int pick = level.getRandom().nextInt(among);
+        for (int at = 0; at < faces.length; at++) {
+            if (worn[at] != fewest || pick-- > 0) continue;
+            person.setVariant(faces[at]);
+            return;
+        }
+    }
+
+    /**
+     * Re-faces a town that was stood before its people were given faces of their own.
+     * <p>
+     * Every body of it wore its folk's first face, because nothing in the way Bree stands a body ever chose one: a
+     * street of the same man over and over, which is what the owner saw on 6 December 2026. The oldest of a pair
+     * keeps the face it has and the rest are dressed again, so a town that is already right costs one query and is
+     * not touched, and a town that is wrong is mended where it stands rather than being stood again.
+     * <p>
+     * The inn's mix is put right first, because it decides how many Men there are to find faces for: a room walked
+     * in on 6 December 2026 held six Men and no other kind, and the town's nineteen Men are three more than the
+     * pack has faces for.
+     */
+    private static void reface(ServerLevel level, BlockPos corner) {
+        AABB town = footprint(corner);
+        List<TolkienVillagerEntity> folk = townFolk(level, town);
+        if (mixInn(level, folk)) folk = townFolk(level, town);
+        for (TolkienVariant[] faces : new TolkienVariant[][]{MEN_FACES, HOBBIT_FACES, DWARF_FACES}) {
+            boolean[] worn = new boolean[faces.length];
+            for (TolkienVillagerEntity body : folk) {
+                if (facesOf(body) != faces) continue;
+                int at = indexOf(faces, body.getTolkienVariant());
+                if (at < 0) continue;
+                if (!worn[at]) {
+                    worn[at] = true;
+                    continue;
+                }
+                dress(level, body, town);
+            }
+        }
+    }
+
+    /** The bodies Bree dressed that stand in a box, oldest first, so two passes agree on which of a pair moves. */
+    private static List<TolkienVillagerEntity> townFolk(ServerLevel level, AABB town) {
+        List<TolkienVillagerEntity> folk = new ArrayList<>();
+        for (Entity seen : level.getEntities((Entity) null, town, Bree::isTownFolk)) {
+            folk.add((TolkienVillagerEntity) seen);
+        }
+        folk.sort(Comparator.comparingInt(Entity::getId));
+        return folk;
+    }
+
+    /**
+     * Puts the inn back to the mix of kinds its roll gives it.
+     * <p>
+     * The room's six were stood as six Men before it had a roll, and a town of nineteen Men is three more than the
+     * pack has faces for. A body past the third Man is replaced where it stands by the hobbit or dwarf its place in
+     * the roll gives it, so the room reads the way its people are meant to and the town comes back to one Man to a
+     * face. A room already in its mix is read and left alone; a replacement dressed by hand is dressed for its face
+     * by the same pass as any other body stood in the inn.
+     *
+     * @return whether any body was replaced, which means the caller's list of the town's folk is stale
+     */
+    private static boolean mixInn(ServerLevel level, List<TolkienVillagerEntity> folk) {
+        List<TolkienVillagerEntity> men = new ArrayList<>();
+        for (TolkienVillagerEntity body : folk) {
+            if (body instanceof HumanEntity && body.entityTags().contains(INN_TAG)) men.add(body);
+        }
+        if (men.size() <= INN_MEN) return false;
+        for (int at = INN_MEN; at < men.size(); at++) {
+            Mob going = men.get(at);
+            BlockPos spot = going.blockPosition();
+            going.discard();
+            standInnFolk(level, spot, at);
+        }
+        return true;
+    }
+
+    /** Whether an entity is one of the bodies Bree dressed; a named one is not, since its variant is unseen. */
+    private static boolean isTownFolk(Entity found) {
+        if (!(found instanceof TolkienVillagerEntity) || found.hasCustomName()) return false;
+        for (String tag : found.entityTags()) {
+            if (tag.equals(FOLK_TAG) || tag.equals(INN_TAG) || tag.startsWith(SEATED_TAG)) return true;
+        }
+        return false;
     }
 
     /** Stands the town's people now, in a town that already stands. */

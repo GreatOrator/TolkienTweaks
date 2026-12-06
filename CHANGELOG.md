@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bree's people are given faces of their own, and the town is not a street of twins.** Every body Bree stood kept
+  the folk's first face, because nothing in the way a town's people are created and placed ever chose one: the pack's
+  `human1.png` was the whole town, which is the skin the owner walked into on 6 December 2026. `Bree.dress` now picks
+  the face a body wears before it is added - one of its folk's own, at random among those the fewest of the town's
+  people already wear, counted over the whole footprint so the inn's people are not twins of the street's - and the
+  inn's six are three Men, two hobbits and a dwarf rather than six Men, which is what keeps the town's sixteen Men
+  to one face apiece (the pack has sixteen men's faces, sixteen hobbits' and ten dwarves'; the variants after those
+  repeat a file and are never dealt). A world that was stood before this is mended in place: `Bree.reface` runs on
+  the slow clock, finds a body whose face another already wears and dresses it again, so nothing is re-stood and a
+  town that is already right costs one query. The same pass turns over a room that was stood as six Men before the
+  roll existed - a body past the third Man in the inn is replaced where it stands by the hobbit or dwarf its place
+  gives it, because nineteen Men is three more than the pack has faces for - so an existing world reaches one Man to
+  a face without being raised again. **Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF
+  in a touched file. **Not seen in a world:** nobody has looked at the town since, so what is claimed is that the
+  code deals a different variant to each body - not that the street reads as thirty different people.
+
 - **Bree's keeping pass is two clocks, and the slow one reads the cut only when somebody is missing.** It ran
   once a second and every run read the cut's 462-line `.parts` table and swept the whole footprint for tagged bodies
   before deciding nothing was missing. Now the cheap half runs on the campaign's own second - the bench, its two
