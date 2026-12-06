@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Dol Guldur is cut and shipped, ready for a world to place it.** Four ammolite markers at y 50 box the
+  fortress in the `Dol Guldur` save's overworld - 912 and 1135 across, 880 and 1103 south - and everything
+  inside them and above that course is cut: **224 by 110 by 224, 1,005,407 blocks in 42 kinds, 33 pieces of
+  48** and a `dolguldur.parts` table, 2.8 MB, in the jar at `data/tolkienmobs/structure/dolguldur/`. The
+  markers themselves are left out, nothing under them comes with the cut, and the box carries the hill the
+  fortress is set into - stone, dirt, red sand, podzol, grass and the wood inside it - because the owner asked
+  for the markers up rather than for the walls alone: 12,457 blocks of stone brick family, cobble, its stairs
+  and slabs and cobweb stand over 224 columns, and the build's own material runs x 913 to 1135 and z 882 to
+  1097, so nothing of it is cut off at a corner. **The cut found a tool bug and fixed it:** `cut_world.py`
+  wrote its piece sizes across, deep, tall, which `CutCommands.lay` reads as deep and tall - invisible on a
+  48-cube and a clipped top of sixteen courses on every other piece; it writes across, tall, deep now and every
+  line was re-checked against its own piece. `hobbiton.parts` carries the same transposition (its `48 42 48`
+  pieces read `48 48 42`, so the lay clips each six columns deep) and is not touched here, because the
+  fingerprint hashes the table and a corrected one would raise the Shire again in every world. **Checked:** the
+  pieces against the table - 33 of 33 sizes, extents 0..223 by 0..109 by 0..223, 1,005,407 blocks, no ammolite.
+  **Not done:** the site - no pin, plan or raise pass, since the cut carries its own 224 by 224 of ground and
+  where that goes in Arda is the owner's call; see `docs/dolguldur.md`.
+
 - **Every unnamed body of the mod's folk is given a face of its own, not only Bree's people.** The rule that dressed
   Bree's town is now the mod's own and runs where the folk are, not where they are placed: `Faces.spread` counts the
   faces a body's kin already wear (ninety-six blocks round it, or the whole footprint for Bree's town) and deals it

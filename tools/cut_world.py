@@ -163,8 +163,11 @@ def main():
                     oz + (cell // tile) % tile)] = state
         name = "%s_%d_%d_%d" % (args.name, tx, ty, tz)
         if gb.write_tile(blocks, (ox, oy, oz), dims, out / (name + ".nbt"), False):
+            # The table's three sizes are across, tall, deep - the order grab_build writes them and the order
+            # CutCommands.parts reads them back as. Written deep-then-tall they are invisible on a 48-cube and
+            # silently clip every other piece: the lay takes the table's tall for its sky and its deep for its z.
             parts.append((name + ".nbt", tx * tile, ty * tile, tz * tile,
-                          dims[0], dims[2], dims[1]))
+                          dims[0], dims[1], dims[2]))
             written += len(blocks)
     (out / (args.name + ".parts")).write_text(
         "".join("%s %d %d %d %d %d %d\n" % part for part in parts), encoding="utf-8")
