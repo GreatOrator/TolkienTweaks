@@ -262,13 +262,18 @@ public final class Sites extends SavedData {
     }
 
     private static final List<Scenery> SCENERY = List.of(
-            // A camp is a fire with somebody minding it, and both camps are ground the world raises rather than
-            // ground a page builds: a player who walks to Thorenhad or Barachen's fire before any page finds the
-            // camp standing with its keeper, and a page that names it later finds that same camp instead of
-            // pitching a second. A crag is a hill with a way in and nothing at it; the ruin keeps the animal the
-            // rider came off, which the world leaves there whether or not anyone is sent to look.
+            // A camp is a fire with somebody minding it, and all three camps are ground the world raises rather
+            // than ground a page builds: a player who walks to Thorenhad, Barachen's fire or Gloin's camp before any
+            // page finds the camp standing with its keeper, and a page that names it later finds that same camp
+            // instead of pitching a second. A crag is a hill with a way in and nothing at it; the ruin keeps the
+            // animal the rider came off, which the world leaves there whether or not anyone is sent to look.
             new Scenery(ELLADAN_CAMP, Body.KEEPER),
             new Scenery(BARACHENS_CAMP, Body.KEEPER),
+            // Gloin's camp is raised from its pin like the other two, and it is the one the second chapter opens on:
+            // with no keeper here the world stood the walls and left the fire cold until a page sent somebody over,
+            // so a player who walked to the pass mouth first found an empty camp. He is the one owner who is a dwarf
+            // rather than a man, which is what the flag on {@link Owner} is for.
+            new Scenery(GLOIN_CAMP, Body.KEEPER),
             new Scenery(WOOD_RUIN, Body.STEED),
             new Scenery(TROLL_CAVE, Body.NONE),
             new Scenery(TROLL_CAVE_2, Body.NONE),
@@ -594,12 +599,15 @@ public final class Sites extends SavedData {
      * Thorenhad and the line put Elladan a few blocks away when his first page came up, and a player who walked to
      * the camp before taking one found the stranger and nobody else.
      */
-    private record Owner(String name, String tag, Alliance alliance) {
+    private record Owner(String name, String tag, Alliance alliance, boolean dwarf) {
     }
 
     private static final Map<String, Owner> CAMP_OWNERS = Map.of(
-            ELLADAN_CAMP, new Owner(Campaign.ELLADAN, Campaign.ELLADAN_TAG, Alliance.WEST),
-            BARACHENS_CAMP, new Owner(Campaign.BARACHEN, Campaign.BARACHEN_TAG, Alliance.WEST));
+            ELLADAN_CAMP, new Owner(Campaign.ELLADAN, Campaign.ELLADAN_TAG, Alliance.WEST, false),
+            BARACHENS_CAMP, new Owner(Campaign.BARACHEN, Campaign.BARACHEN_TAG, Alliance.WEST, false),
+            // Gloin is the pass camp's, and he stands on the pack's own dwarf rather than on a man's model: his face
+            // is drawn under `middle-earth/gloin.png` and the dwarf render finds it by the name he wears.
+            GLOIN_CAMP, new Owner(Campaign.GLOIN, Campaign.GLOIN_TAG, Alliance.WEST, true));
 
     /** The tag the body minding a camp wears, so it can be told from any other of its folk. */
     public static final String KEEPER_TAG = "tolkienmobs:camp_keeper";
@@ -2346,15 +2354,23 @@ public final class Sites extends SavedData {
     /**
      * Puts somebody at the fire.
      * <p>
-     * At a camp the campaign names after a man, that man is who is there: Elladan at Thorenhad and Barachen at his
-     * own fire, wearing the campaign's giver tags so the pages they hand and take are theirs, and written into
-     * {@link Keepers} under the tag the line knows them by - so the line finds the body the world stood rather
+     * At a camp the campaign names after a man, that man is who is there: Elladan at Thorenhad, Barachen at his own
+     * fire and Gloin at the pass camp, wearing the campaign's giver tags so the pages they hand and take are theirs,
+     * and written into {@link Keepers} under the tag the line knows them by - so the line finds the body the world
+     * stood rather than
      * than standing a second one beside it. At any other camp the keeper is an ordinary body of the mod's folk
      * with a drawn name: a fire by the road is a place a player is sent to, and the man minding it is what makes
      * it one rather than what makes it another bench to take work from.
      */
     private static void standKeeper(ServerLevel level, BlockPos corner, Vec3i size, Seat seat, String structure) {
-        Entity entity = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
+        // Who the camp is named after decides what is stood: the two Elves are men, and Gloin is a dwarf.
+        Owner owner = CAMP_OWNERS.get(structure);
+        Entity entity;
+        if (owner != null && owner.dwarf()) {
+            entity = TolkienEntities.ENTITY_TTM_DWARF.get().create(level, EntitySpawnReason.EVENT);
+        } else {
+            entity = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
+        }
         if (!(entity instanceof Mob keeper)) return;
         // The building's own door decides where the man stands: two blocks outside it, on the ground the
         // road arrives on, rather than on the far side of the walls - which was the answer for a fair-weather
@@ -2387,7 +2403,6 @@ public final class Sites extends SavedData {
         // build - and without this each of them would put a second man at it. A camp with a man's name on it wants
         // that man and no other: a nameless body stood there before he was drawn is a keeper to take away, not a
         // second one to keep standing beside him.
-        Owner owner = CAMP_OWNERS.get(structure);
         List<Mob> minding = level.getEntitiesOfClass(Mob.class, new AABB(stand).inflate(KEEPER_REACH),
                 found -> found.entityTags().contains(KEEPER_TAG)
                         || (owner != null && found.entityTags().contains(owner.tag())));

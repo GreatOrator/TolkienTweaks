@@ -49,7 +49,8 @@ Page 36 is the front's last: settling it leaves the line finished rather than po
 ## The bodies
 
 ``Glóin` and `Gimli` are keepers like the Elves: a tag, a name, a skin, and a body kept at one stand point so a
-reload does not stack them. Glóin wears `gloin.png` on a human model scaled to a dwarf's height; Gimli stands in
+reload does not stack them. Glóin stands on the pack's own dwarf, wearing `gloin.png` found by the name he wears, and
+his camp stands him the way Thorenhad stands Elladan; Gimli stands in
 **his own cave east of the gate**, on the room's own dais at `GundabadCave.post()` - the page that sends the player
 below the hold is met under the mountain rather than beside the well. **Ulmug**, **Dugorim** and **Drugoth** are quarries counted
 in prose — a goblin, a dwarf, a wight — because the pages name the fires and the room rather than tagging one

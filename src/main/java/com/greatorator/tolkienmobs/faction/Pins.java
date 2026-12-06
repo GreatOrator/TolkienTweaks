@@ -272,6 +272,11 @@ public final class Pins extends SavedData {
             // the ground it finds, so the build never stood in the air; every jump to it did.
             Map.entry(Sites.GLOIN_CAMP, new BlockPos(8215, 224, -3674)),
             Map.entry(Sites.GLOIN_CAMP + ".end", new BlockPos(8229, 223, -3652)),
+            // Gloin's own spot inside the camp, beside the barrels: the block the scout stood in at 8233, -3664,
+            // four east of the middle and one north of it. The world's keeper is stood on this pin when the camp is
+            // raised, and the page's keeper is the same block read from the same middle, so the two hands agree on one
+            // spot rather than leaving him outside the door in one world and beside the barrels in another.
+            Map.entry(Sites.GLOIN_CAMP + ".keeper", new BlockPos(8233, 224, -3664)),
             // The camp's own name, written at the middle of the footprint the pin above lays: a page that names
             // Glóin's camp asks for ground by the name, and the middle is where the fire and the man at it stand.
             Map.entry("gloin", new BlockPos(8229, 224, -3663)),

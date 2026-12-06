@@ -567,8 +567,9 @@ public final class Campaign extends SavedData {
      * named model under {@code geckolib/models/merchant/gloin.json} - which the pack does not draw, so he
      * stands on the folk's own model. A dwarf with art of his own wears it; every other dwarf is untouched.
      */
-    private static final String GLOIN = "Glóin";
-    private static final String GLOIN_TAG = "tolkienmobs:campaign_gloin";
+    static final String GLOIN = "Glóin";
+    /** Read by {@link Sites}'s camp owners as well: the world stands him at the camp, and the page finds him there. */
+    static final String GLOIN_TAG = "tolkienmobs:campaign_gloin";
     /** Who this session has been given page 2-2's key, so the hand-over is one moment rather than every look. */
     private static final Set<UUID> CAMP_KEYED = new HashSet<>();
     /** The camp's name on the ground, as the catalogue writes it. */
@@ -1939,22 +1940,29 @@ public final class Campaign extends SavedData {
     }
 
     /**
-     * Stands Glóin at the camp while a page names him, which from page 26 to the end of the chapter is
-     * most of them.
+     * Keeps Glóin at the camp while a page names him, which from page 26 to the end of the chapter is most of
+     * them.
      * <p>
-     * The camp is a site rather than a place: it did not exist until the campaign built it, so there is no
-     * middle to stand him at until the build has happened. He is therefore stood from the site the player
-     * already carries - built, and the camp's own - and found by his tag afterwards, so a reloaded world
-     * keeps one dwarf at the fire instead of one every time the player looks. He is a campaign giver like
-     * the Elves in the valley, which is what lets the same right-click hand the page and take it back.
+     * The camp is a site rather than a place, and the world raises it from its pin with its keeper already stood
+     * (see `Sites`'s `CAMP_OWNERS`, which names him): a player who walks to the pass mouth before any page finds
+     * a dwarf at the fire rather than an empty camp. This is the page's half - he is found by his tag and recalled
+     * to the camp's own ground when a page lands him there, so a world that has him keeps one dwarf instead of one
+     * every time the player looks. The ground is asked of the camp rather than of whatever site the player carries,
+     * because page 2-3 pitches Gundabad over that site and the pages after it are still handed in at this fire. He
+     * is a campaign giver like the Elves in the valley, which is what lets the same right-click hand the page and
+     * take it back.
      */
     private static void keepGloin(ServerPlayer player) {
         if (!(player.level() instanceof ServerLevel level)) return;
         if (!carriesWordFor(player, GLOIN) && !holdsOrTakes(player, GLOIN)) return;
+        // The camp is the world's ground and stands whether or not the page that raised it was this player's: a
+        // player who has walked on to Gundabad still takes the chapter's later pages back to this fire, and a keeper
+        // read off whatever site they happened to be carrying was never stood for those pages.
         Sites.Site site = Sites.siteOf(player);
-        if (site == null || !Sites.GLOIN_CAMP.equals(site.structure()) || !site.built()) return;
-        if (!site.dimension().equals(level.dimension())) return;
-        BlockPos middle = site.centre();
+        BlockPos middle = site != null && Sites.GLOIN_CAMP.equals(site.structure()) && site.built()
+                && site.dimension().equals(level.dimension())
+                ? site.centre() : Sites.raisedAt(level, Sites.GLOIN_CAMP);
+        if (middle == null) return;
         if (middle.distToCenterSqr(player.position()) > GLOIN_REACH * GLOIN_REACH) return;
         BlockPos post = floorNear(level, middle.offset(GLOIN_STAND[0], 0, GLOIN_STAND[1]));
         Entity keeper = keeperWith(level, GLOIN_TAG);

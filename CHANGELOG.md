@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Glóin stands at his camp the way the other camps' men do.** His camp was raised from its pin in every world
+  with no body written for it in `Sites.SCENERY`, and `Campaign.keepGloin` was the only hand that ever stood him - for a
+  player carrying one of his pages, and only while that player's own site was the camp. So the world raised the walls
+  and left the fire cold until a page sent somebody there, and once page 2-3 pitched Gundabad over the player's site,
+  the camp's later pages - page 2-4's plans read at its table among them - stopped looking for him at all. He is
+  Thorenhad's and Barachen's fire's shape now: `SCENERY` says the camp carries a keeper and `CAMP_OWNERS` names him,
+  `Owner` carries a `dwarf` flag so the world stands the pack's own dwarf (wearing `gloin.png` by the name he wears)
+  rather than a man's model, and `keepGloin` reads the camp's own standing ground (`Sites.raisedAt`) rather than
+  whatever site the player happens to carry, so a page still recalls him instead of standing a second. The scout's
+  block inside the camp is the `.keeper` pin now, so the world and the page stand him at one spot. **Checked:**
+  `compileJava` only; nothing has been walked to.
+
 - **Dol Guldur joins its own mound: the clear and the drape are in the start pass now.** The pass stood the pieces
   and left the country to be cut off and the ring graded by hand, so a fresh world held a fortress in ungraded
   country. It is the Shire's four stages now, stepped from the server tick at 5 ms a tick: the ground (342 chunks, the

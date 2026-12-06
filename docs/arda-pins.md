@@ -82,7 +82,7 @@ body because a build is there, and a **page** stands one because a player carrie
 | Ulmug and his kin | the goblin hall, as the cave raises it | the world, from the cave: `GoblinCave`'s own bench, tag `tolkienmobs:goblin_hall_ulmug`; the cave's mouth opens for a player carrying one of the hold's pages |
 | Glorfindel | Rivendell | the page: `keepGlorfindel` |
 | Elrond, Legolas | Rivendell's courtyard | the page: `keepElrond`, `keepLegolas`, through `keepElfInValley` |
-| Gloin | Gloin's camp, at the fire | the page: `keepGloin`, anchored to `Sites.siteOf` being the camp and `built`, not to the mark |
+| Gloin | Gloin's camp, at the fire | the world: `Sites.CAMP_OWNERS` with `SCENERY`'s `Body.KEEPER`, on the pack's dwarf and tagged so `keepGloin` finds him; the page recalls him to the camp's own ground rather than standing a second |
 | Gimli | Gundabad's stair | the page: `keepGimli`, from the hold's site |
 | the cave troll | the crag the player is at, on its deepest floor | the page: `keepCaveTroll`, one per player and named for the cave |
 | Matuna | the ground ahead of the player | the page: `keepMatuna` -> `standMatunaUp`, on the call his page makes - not at his lair |
@@ -91,8 +91,9 @@ body because a build is there, and a **page** stands one because a player carrie
 | the Company | the departure courtyard | the page: `Departure` |
 
 Two consequences worth keeping when the chapter is walked: a camp with no pin still has its man, because the world
-stands him from the build; and Gloin is the one giver whose post is the **site** rather than the mark, so a mark moved
-does not move him. **Not seen in a world:** this is the tables read against each other, not a walk.
+stands him from the build; and Gloin's post is the camp's own `.keeper` pin rather than a mark, so a mark moved does
+not move him, and the world and the page stand him on the same block. **Not seen in a world:** this is the tables read
+against each other, not a walk.
 
 ## The orc pieces bring no draping
 
