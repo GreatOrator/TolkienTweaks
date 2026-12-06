@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Every unnamed body of the mod's folk is given a face of its own, not only Bree's people.** The rule that dressed
+  Bree's town is now the mod's own and runs where the folk are, not where they are placed: `Faces.spread` counts the
+  faces a body's kin already wear (ninety-six blocks round it, or the whole footprint for Bree's town) and deals it
+  one of the faces the fewest of them wear, at random among those, so a crowd fills with different people before any
+  face is worn twice. A body whose face nobody near it wears is not touched, which is what lets the same rule mend an
+  old world: a twin is the one body that is not left alone. Because it is asked on a body's first tick in a world,
+  every pass that stands a person by hand is covered without being touched - the Shire's villages, the halls' givers,
+  a scene's cast, Bree's town and inn - and a saved body is dressed only when it shares a face, so nothing is
+  reshuffled on load. The pools are the files the renderers actually have: sixteen for a man, hobbit, elf, orc or
+  Southron, ten for a dwarf, never a variant that repeats one. Named bodies are passed over, their art being the file
+  drawn under their name. Bree keeps its own pass over the whole footprint, so its sixteen Men stay one to a face.
+  Wandering traders are the one folk not covered: they are spawned by a country's own spawn pass, which picks a
+  variant already, and no pass of ours places one by hand. **Checked:** `compileJava` exit 0, `git diff --check`
+  clean, no lone LF in a touched file. **Not seen in a world:** nobody has walked a village, a hall or a scene since,
+  so what is claimed is that each body is dealt a face of its own - not that any crowd now reads as different people.
+
 - **Bree's people are given faces of their own, and the town is not a street of twins.** Every body Bree stood kept
   the folk's first face, because nothing in the way a town's people are created and placed ever chose one: the pack's
   `human1.png` was the whole town, which is the skin the owner walked into on 6 December 2026. `Bree.dress` now picks

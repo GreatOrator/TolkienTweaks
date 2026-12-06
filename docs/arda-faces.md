@@ -14,6 +14,26 @@ The named file is asked for last of all, before the variant face, and only when 
 
 The slug is the name lowercased, with accents flattened to the letter under them, spaces, dashes and underscores becoming `_`, and everything else dropped: `Glóin` is `gloin.png`, `The Rider` would be `the_rider.png`. A missing named file is passed over in silence - art arrives by degrees - but a missing alliance cloth is logged, because that one is the pack's own promise.
 
+## How an unnamed body gets its face
+
+An unnamed body wears one of the faces drawn for its folk - sixteen for a man, a hobbit, an elf, an orc or a
+Southron, ten for a dwarf - and the choice is made so that no two bodies standing together are the same person.
+
+`Faces.spread` counts the faces a body's kin already wear in a box: ninety-six blocks round a body stood by any of
+the mod's passes, and the whole footprint for Bree's own town. The body is given one of the faces the fewest of them
+wear, at random among those, so a crowd fills with different people before any face is worn twice. **A body whose
+face nobody near it wears is left exactly as it is,** which is what keeps a saved town from being reshuffled every
+time it loads - and what mends one that was stood before the rule existed, since a twin is the one body that is not
+left alone.
+
+Two things follow. **A crowd is never one person:** the bodies a pass stands by hand are created, placed and added
+without a variant, so before this rule every one of a town's people wore the first file of its folk. **And it is the
+folk themselves that ask:** the rule runs on a body's first tick in a world, not in the passes, so a pass written
+later is dressed without being told to be - the Shire's villages, the halls' givers, a scene's cast and Bree's own
+town and inn are all covered by the one hook. A named body is passed over: its art is the file drawn under its name
+(above), so its variant is never what is seen. The variants past a folk's last file repeat the first ones, so the
+pool is the files and no more.
+
 ## The cast
 
 | body | slug | where it stands |

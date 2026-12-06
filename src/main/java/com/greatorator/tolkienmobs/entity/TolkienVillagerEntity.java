@@ -1,5 +1,6 @@
 package com.greatorator.tolkienmobs.entity;
 
+import com.greatorator.tolkienmobs.entity.util.Faces;
 import com.greatorator.tolkienmobs.entity.util.TableIdle;
 import com.greatorator.tolkienmobs.entity.util.TolkienVariant;
 import net.minecraft.util.Util;
@@ -84,10 +85,22 @@ public class TolkienVillagerEntity extends Villager implements GeoEntity {
     /** The hall idle: the yaw this body was placed at, captured the first time it is asked. */
     private final TableIdle.Pose tablePose = new TableIdle.Pose();
 
+    /** Whether this body has been given a face of its own since it was last loaded: asked once per load. */
+    private boolean faceResolved;
+
     @Override
     public void tick() {
         super.tick();
         this.tablePose.tick(this);
+        // A face of its own, once, on the first tick of its life in a world. A body one of the mod's passes stands
+        // is created and added by hand and nothing on that path picks a variant, so without this every one of a
+        // town's people is the same person; faces are dealt by the folk themselves rather than by the passes, so a
+        // pass written later is dressed without being told to be. A body whose face nobody near it wears is left
+        // alone, and a named body is passed over, its art being the file drawn under its name.
+        if (!this.level().isClientSide() && !this.faceResolved) {
+            this.faceResolved = true;
+            Faces.spread(this, Faces.NEARBY);
+        }
         // A body of the mod's folk that has been given a home keeps to it, whatever kind of folk it is.
         // The valley and the camp both place their people with a home area rather than on a leash, and a
         // villager's stroll is written for a village: without this the walk carries them out of the gate

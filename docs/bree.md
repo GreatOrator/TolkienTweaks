@@ -158,9 +158,12 @@ player comes back to it.
   the deck, and those columns are passed over.
 - **The roll is the town's, not the visit's.** A second pass tops the town up to twenty and no further, and a body is
   counted by its tag, so no one is stood twice and a town re-raised over itself does not collect a crowd.
-- **Nobody is a twin.** A body is dressed when it is stood: `Bree.dress` gives it the face of its folk that the
-  fewest of the town's people already wear, at random among those, so the town fills with different people before
-  any face is worn twice. The pack has drawn sixteen men's faces, sixteen hobbits' and ten dwarves', so sixteen Men
+- **Nobody is a twin, and the rule is the mod's rather than Bree's.** A body is dressed when it is stood:
+  `Faces.spread` gives it the face of its folk that the fewest of its kin already wear, at random among those, so a
+  crowd fills with different people before any face is worn twice. Every unnamed body of the mod's folk is dressed by
+  that same rule on its first tick - a hall's givers, a village's hobbits, a scene's cast - so the rule itself is in
+  `docs/arda-faces.md`; Bree alone asks it over the whole footprint rather than over ninety-six blocks. The pack has
+  drawn sixteen men's faces, sixteen hobbits' and ten dwarves', so sixteen Men
   (twelve on the street, three in the inn, one on a stair-chair), seven hobbits (four, two and one) and five dwarves
   (four and one) stand one to a face. A world that stood its people before this had every one of them in the first
   file - one man over and over, which is what the owner saw on 6 December 2026 - and `Bree.reface` mends that in
@@ -242,7 +245,7 @@ passage and the rooms off it rather than out of the door.
 | `CityCommands.DRAPE_REACH` | 32 | the same | how far out the ring dresses | the ring, city and Shire both |
 | `INN_FLOOR`, `INN_FOLK`, `INN_HOME` | 13, 6, 12 | new | the inn's floor over the cut's corner, its six people, and how far they walk | the room's people; a floor read wrong stands them in its wall |
 | `INN_MEN`, `INN_HOBBIES` | 3, 2 | new | what the inn's six are - three Men, two hobbits and a dwarf - which is also what keeps the town's sixteen Men to one face apiece | which kind stands in the common room |
-| `MEN_FACES`, `HOBBIT_FACES`, `DWARF_FACES` | 16, 16, 10 | new | the faces each folk is handed, one per file the renderer has, so the variants that repeat a file are never dealt | how many bodies can stand before a face repeats |
+| `Faces.NEARBY` | 96 | new | how far a body looks for kin when its first tick gives it a face; Bree looks over the whole footprint instead | how far apart two bodies must stand for one face to be worn by both |
 | `CHAIR_X`, `CHAIR_Y`, `CHAIR_Z` | 262, 13, 263 | new | the block the owner's chair stood on: the bench, and Strider's seat | where the cut lays the bench and where he sits |
 | `STAIR_CHAIRS` | two, facing east and west | new | the inn's other two stair-chairs, and the yaw a body on each faces | which seats the pair take |
 | `TOP_UP_TICKS` | 600 | new | how often the town is counted and topped up, while the seats and the named bodies are checked every second | how often a missing body is stood, and how often the cut's table is read |

@@ -3,9 +3,8 @@ package com.greatorator.tolkienmobs.faction;
 import com.greatorator.tolkienmobs.block.custom.LogBenchBlock;
 import com.greatorator.tolkienmobs.entity.SeatEntity;
 import com.greatorator.tolkienmobs.entity.TolkienVillagerEntity;
-import com.greatorator.tolkienmobs.entity.npc.DwarfEntity;
-import com.greatorator.tolkienmobs.entity.npc.HobbitEntity;
 import com.greatorator.tolkienmobs.entity.npc.HumanEntity;
+import com.greatorator.tolkienmobs.entity.util.Faces;
 import com.greatorator.tolkienmobs.entity.util.TolkienVariant;
 import com.greatorator.tolkienmobs.init.TolkienBlocks;
 import com.greatorator.tolkienmobs.init.TolkienEntities;
@@ -45,10 +44,13 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
+import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
 import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
 
@@ -119,15 +121,6 @@ public final class Bree {
      * be this town.
      */
     private static final int MEN = 12, HOBBITS = 4;
-    /**
-     * The faces each of the town's folk is drawn with: the variants the renderers have a file apiece for, and no
-     * more. A man's run {@code human1.png} to {@code human16.png} and a hobbit's {@code hobbit1.png} to
-     * {@code hobbit16.png}, one file per variant in order; a dwarf has ten. The variants past those repeat the
-     * first files, so handing one out would be a twin by itself.
-     */
-    private static final TolkienVariant[] MEN_FACES = faces(16);
-    private static final TolkienVariant[] HOBBIT_FACES = faces(16);
-    private static final TolkienVariant[] DWARF_FACES = faces(10);
     /** How many columns the town looks along to find its people a place to stand. */
     private static final int FOLK_TRIES = 1600;
     /**
@@ -400,7 +393,7 @@ public final class Bree {
         person.setPersistenceRequired();
         person.addTag(FOLK_TAG);
         person.setHomeTo(spot, FOLK_HOME);
-        if (person instanceof TolkienVillagerEntity folk) dress(level, folk, footprint(ArdaMap.breePlan()));
+        if (person instanceof TolkienVillagerEntity folk) Faces.spread(folk, footprint(ArdaMap.breePlan()));
         return level.addFreshEntity(person);
     }
 
@@ -487,7 +480,7 @@ public final class Bree {
         person.setPersistenceRequired();
         person.addTag(INN_TAG);
         person.setHomeTo(spot, INN_HOME);
-        if (person instanceof TolkienVillagerEntity folk) dress(level, folk, footprint(ArdaMap.breePlan()));
+        if (person instanceof TolkienVillagerEntity folk) Faces.spread(folk, footprint(ArdaMap.breePlan()));
         return level.addFreshEntity(person);
     }
 
@@ -642,7 +635,7 @@ public final class Bree {
                 person.setPersistenceRequired();
                 person.addTag(slot);
                 person.setHomeTo(chair, 4);
-                if (person instanceof TolkienVillagerEntity folk) dress(level, folk, footprint(corner));
+                if (person instanceof TolkienVillagerEntity folk) Faces.spread(folk, footprint(corner));
                 if (!level.addFreshEntity(person)) continue;
                 patron = person;
             }
@@ -715,66 +708,13 @@ public final class Bree {
         return level.getEntities((Entity) null, box, body -> body.entityTags().contains(tag)).size();
     }
 
-    /** The first {@code count} variants: the ones a folk's renderer numbers its files by. */
-    private static TolkienVariant[] faces(int count) {
-        return Arrays.copyOf(TolkienVariant.values(), count);
-    }
-
-    /** The faces a body of this folk is handed, or null for one the town does not dress. */
-    @Nullable
-    private static TolkienVariant[] facesOf(TolkienVillagerEntity body) {
-        if (body instanceof HumanEntity) return MEN_FACES;
-        if (body instanceof HobbitEntity) return HOBBIT_FACES;
-        if (body instanceof DwarfEntity) return DWARF_FACES;
-        return null;
-    }
-
-    /** Which of a folk's faces a variant is, or -1 for one the town does not hand out. */
-    private static int indexOf(TolkienVariant[] faces, TolkienVariant variant) {
-        for (int at = 0; at < faces.length; at++) {
-            if (faces[at] == variant) return at;
-        }
-        return -1;
-    }
-
-    /**
-     * Gives a body the face it is to wear, before it is stood.
-     * <p>
-     * The face is one of its folk's own, drawn at random from the ones the fewest of the town's people already
-     * wear, so the town fills with different faces before any of them is worn twice. The box is the whole
-     * footprint rather than the part of the town being stood, so the inn's people are not twins of the street's;
-     * Barliman and Strider are passed over, because a named body wears art of its own and its variant is never
-     * what is seen.
-     */
-    private static void dress(ServerLevel level, TolkienVillagerEntity person, AABB town) {
-        TolkienVariant[] faces = facesOf(person);
-        if (faces == null) return;
-        int[] worn = new int[faces.length];
-        for (Entity seen : level.getEntities(person, town,
-                found -> found.getClass() == person.getClass() && !found.hasCustomName())) {
-            if (!(seen instanceof TolkienVillagerEntity body)) continue;
-            int at = indexOf(faces, body.getTolkienVariant());
-            if (at >= 0) worn[at]++;
-        }
-        int fewest = Integer.MAX_VALUE;
-        for (int count : worn) fewest = Math.min(fewest, count);
-        int among = 0;
-        for (int count : worn) if (count == fewest) among++;
-        int pick = level.getRandom().nextInt(among);
-        for (int at = 0; at < faces.length; at++) {
-            if (worn[at] != fewest || pick-- > 0) continue;
-            person.setVariant(faces[at]);
-            return;
-        }
-    }
-
     /**
      * Re-faces a town that was stood before its people were given faces of their own.
      * <p>
      * Every body of it wore its folk's first face, because nothing in the way Bree stands a body ever chose one: a
      * street of the same man over and over, which is what the owner saw on 6 December 2026. The oldest of a pair
-     * keeps the face it has and the rest are dressed again, so a town that is already right costs one query and is
-     * not touched, and a town that is wrong is mended where it stands rather than being stood again.
+     * keeps the face it has and the rest are handed one by {@link Faces}, so a town that is already right costs one
+     * query and is not touched, and a town that is wrong is mended where it stands rather than being stood again.
      * <p>
      * The inn's mix is put right first, because it decides how many Men there are to find faces for: a room walked
      * in on 6 December 2026 held six Men and no other kind, and the town's nineteen Men are three more than the
@@ -784,18 +724,14 @@ public final class Bree {
         AABB town = footprint(corner);
         List<TolkienVillagerEntity> folk = townFolk(level, town);
         if (mixInn(level, folk)) folk = townFolk(level, town);
-        for (TolkienVariant[] faces : new TolkienVariant[][]{MEN_FACES, HOBBIT_FACES, DWARF_FACES}) {
-            boolean[] worn = new boolean[faces.length];
-            for (TolkienVillagerEntity body : folk) {
-                if (facesOf(body) != faces) continue;
-                int at = indexOf(faces, body.getTolkienVariant());
-                if (at < 0) continue;
-                if (!worn[at]) {
-                    worn[at] = true;
-                    continue;
-                }
-                dress(level, body, town);
-            }
+        // One face to a body of each folk: the oldest keeps the face it has, and a body wearing one that another
+        // already wears is handed a face of its own.
+        Map<Class<?>, Set<TolkienVariant>> worn = new HashMap<>();
+        for (TolkienVillagerEntity body : folk) {
+            if (Faces.poolFor(body) == null) continue;
+            if (worn.computeIfAbsent(body.getClass(), kind -> EnumSet.noneOf(TolkienVariant.class))
+                    .add(body.getTolkienVariant())) continue;
+            Faces.spread(body, town);
         }
     }
 
