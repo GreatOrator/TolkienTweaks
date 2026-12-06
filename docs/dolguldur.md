@@ -31,7 +31,7 @@ and none is.
 
 ## What the box holds
 
-**1,005,407 blocks, 37 kinds, 162 block states.** It is a fortress standing on a hill and not a building on
+**1,005,407 blocks, 31 kinds, 155 block states.** It is a fortress standing on a hill and not a building on
 air: the cut carries the ground the fortress is set into, which is what the markers ask for - stone, dirt,
 coarse dirt, red sand, podzol and grass, with every log and every leaf in it now Mirkwood's.
 
@@ -72,9 +72,10 @@ or double, walls keep the sides they connect to.
 | mossy cobblestone wall | mossy cobbled dark stone wall | 3 |
 
 **12,046 blocks, in 16 of the 33 pieces** - the other 17 are pure hillside and carry none of the stone work.
-Nothing else moved for this swap: the hill's stone, dirt, red sand, podzol and grass, the cobwebs, the iron
-bars, the glass and the fire are the ones the save had. Plain `stone` is deliberately not in it, because the
-stone in this box is the hill the fortress stands on and not the build.
+Nothing else moved for this swap: the hill's stone, dirt, coarse dirt, podzol and grass and the cobwebs are
+the ones the save had, and the ground, the bars and the rest of the vanilla that used to stand in the box has
+its own swap below. Plain `stone` is deliberately not in it, because the stone in this box is the hill the
+fortress stands on and not the build.
 
 ### Wood and leaves
 
@@ -94,6 +95,35 @@ the one its hardened-Mirkwood trees are grown from - while a vanilla leaf carrie
 waterlogged, so those go with the swap. Hardened and not `leaves_mirkwood` so the trees in the cut do not
 decay or shed once they are standing in a world. The vines stay vines - they are not wood - and the nether
 brick fence stays nether brick.
+
+### Ground and the spare pieces
+
+Mirkwood's own floor is `woodlandFloor` in `TolkienSurfaceRules`: grass, dirt, coarse dirt and podzol, and
+nothing else. Those four are native and were left alone - so were the stone the hill is made of and the
+cobwebs, which the mod's `WebFeature` strings through Mirkwood's trees beside exactly the mirkwood wood and
+hardened leaves this cut now holds. What the save's hill also carried was a badlands tint and a few pieces
+from other places, and those are gone:
+
+| the save had | the cut wears | blocks |
+| --- | --- | --- |
+| red sand | coarse dirt | 26,245 |
+| sand | dirt | 5,092 |
+| nether brick fence | mirkwood fence | 32 |
+| iron bars | morguliron bars | 16 |
+| orange stained glass pane | morguliron bars | 8 |
+| netherrack | cobbled dark stone | 28 |
+| dead bush | short grass | 1,297 |
+
+**32,718 blocks.** The two ground pairs are chosen to keep the hill's roughness rather than flatten it to one
+soil: the red sand was the dry stain through it and coarse dirt is the woodland's own dry ground, and the sand
+was the palest patches. The nether brick fence is the railing on the timber walks - twenty of its neighbours
+were mirkwood logs before the wood swap - so it becomes a mirkwood fence and keeps its connections. The iron
+bars are a grille set in mossy dark brick, and the orange panes sit over the fire in the burnt pit; both are
+morguliron's now, which is the right iron for Dol Guldur and the only window furniture the mod has. The
+netherrack was that pit's floor, under its fire and lava, and is cobbled dark stone so the pit reads as
+scorched stone rather than as a piece of the Nether. The dead bushes were the last desert tell on the hill and
+are short grass. Grass and vines are vanilla still, but both take the biome's tint, so they come up Mirkwood's
+own colour where the cut lands - there was nothing to swap.
 
 The palette is checked against the pieces themselves, not by eye: every swapped block was counted out of
 the cut after the edit, and the blockstates and models for the dark stone and the mirkwood families exist

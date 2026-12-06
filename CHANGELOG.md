@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Dol Guldur's hill is Mirkwood ground now.** The last vanilla pieces in the cut that would read as imported
+  are swapped - **32,718 blocks**: red sand and sand to coarse dirt and dirt (26,245 and 5,092), the nether
+  brick fence to a mirkwood fence (32), the iron bars and the orange stained glass panes to morguliron bars
+  (16 and 8), the burnt pit's netherrack to cobbled dark stone (28), and the dead bushes to short grass
+  (1,297). Red sand and sand are not Mirkwood's ground at any noise value, the nether brick is a Nether
+  material hanging off mirkwood logs, and dead bush is a desert shrub; grass, dirt, coarse dirt, podzol,
+  cobweb and stone stay because they *are* the biome's floor (`woodlandFloor`) and its own webbing
+  (`WebFeature`), and the grass takes the biome tint where it lands. The cut now reads 31 kinds and 155 block
+  states. **Checked:** counts read back out of all 33 pieces, none of the seven vanilla blocks left anywhere
+  in the cut, and before/after renders drawn from the previous commit's pieces and the working tree - same
+  geometry, the orange staining across the hill gone. See `docs/dolguldur.md`.
+
 - **Dol Guldur's timber and trees are Mirkwood's now.** Every wooden thing in the cut is the mirkwood
   family, and its trees are Mirkwood trees, so the fortress lands in Mirkwood without reading as imported:
   **37,621 blocks** - oak, dark oak and birch logs to `log_mirkwood` (7,329), oak and birch wood to
