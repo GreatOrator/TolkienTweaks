@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Dol Guldur is built in the mod's dark stone now.** The cut came out of the save in vanilla stone brick;
+  its whole stone-brick and cobble material is now the mod's dark stone family, through the foundation
+  courses - **12,046 blocks in 16 of the 33 pieces**: stone bricks, cracked and mossy to dark stone bricks,
+  cracked and mossy dark stone bricks; the family's stairs to the family's dark stairs (1,445); cobblestone,
+  its stairs, slab and wall to cobbled dark stone and its stairs, slab and wall (1,398); mossy cobblestone and
+  its wall to their dark forms (10). The edit is palette-only, so the shapes the builder made are kept -
+  stairs keep facing, half and shape, slabs keep bottom, top or double, walls keep their connections - and
+  nothing else in the box moved: the hill's stone, dirt, red sand, podzol, grass, leaves and wood, the
+  cobwebs, the iron bars, the glass and the fire are as the save had them, and plain `stone` is not swapped
+  because in this box it is the hill. **Checked:** the counts read back out of the pieces after the edit, the
+  family's blockstates and models present under `src/generated/resources`, and before/after renders drawn
+  from the pieces - the geometry identical, the fortress grey and then dark. See `docs/dolguldur.md`.
+
 - **Dol Guldur is cut and shipped, ready for a world to place it.** Four ammolite markers at y 50 box the
   fortress in the `Dol Guldur` save's overworld - 912 and 1135 across, 880 and 1103 south - and everything
   inside them and above that course is cut: **224 by 110 by 224, 1,005,407 blocks in 42 kinds, 33 pieces of

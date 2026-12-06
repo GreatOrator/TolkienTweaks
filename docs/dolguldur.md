@@ -37,17 +37,50 @@ coarse dirt, red sand, podzol, grass, oak leaves and the dark oak of the wood in
 
 | the build's own material | blocks |
 | --- | --- |
-| stone bricks | 3,421 |
-| cracked stone bricks | 2,905 |
-| mossy stone bricks | 2,751 |
-| stone brick stairs | 1,445 |
-| cobblestone | 677 |
-| cobblestone stairs | 592 |
+| dark stone bricks | 3,421 |
+| cracked dark stone bricks | 2,905 |
+| mossy dark stone bricks | 2,751 |
+| dark stone brick stairs | 1,445 |
+| cobbled dark stone | 677 |
+| cobbled dark stone stairs | 592 |
 | cobweb | 355 |
-| stone brick slab | 116 |
+| dark stone brick slab | 116 |
 
-That is **12,457 blocks of built material over 224 columns**, read as the stone brick family, cobble, its
-stairs and slabs, cobweb, iron, glass, torch and the like; the rest of the box is the hill and its wood.
+That is **12,457 blocks of built material over 224 columns** - the dark stone brick and cobble families,
+cobweb, iron, glass, fire and the like; the rest of the box is the hill and its wood.
+
+## The palette
+
+The cut came out of the save in vanilla stone brick and is worn now in **the mod's dark stone family**:
+stone bricks, its cracked and mossy forms, cobble and its mossy form, and each family's stairs, slabs and
+walls, all the way down through the foundation courses. The swap is a palette edit and not a rebuild, so
+every shape is the one the builder made - stairs keep their facing, half and shape, slabs keep bottom, top
+or double, walls keep the sides they connect to.
+
+| the save had | the cut wears | blocks |
+| --- | --- | --- |
+| stone bricks | dark stone bricks | 3,421 |
+| cracked stone bricks | cracked dark stone bricks | 2,905 |
+| mossy stone bricks | mossy dark stone bricks | 2,751 |
+| stone brick stairs | dark stone brick stairs | 1,445 |
+| cobblestone | cobbled dark stone | 677 |
+| cobblestone stairs | cobbled dark stone stairs | 592 |
+| stone brick slab | dark stone brick slab | 116 |
+| cobblestone wall | cobbled dark stone wall | 98 |
+| cobblestone slab | cobbled dark stone slab | 31 |
+| mossy cobblestone | mossy cobbled dark stone | 7 |
+| mossy cobblestone wall | mossy cobbled dark stone wall | 3 |
+
+**12,046 blocks, in 16 of the 33 pieces** - the other 17 are pure hillside and had nothing to swap. Nothing
+else moved: the hill's stone, dirt, red sand, podzol and grass, its leaves and wood, the cobwebs, the iron
+bars, the glass and the fire are the ones the save had. Plain `stone` is deliberately not in the swap,
+because the stone in this box is the hill the fortress stands on and not the build.
+
+The palette is checked against the pieces themselves, not by eye: every swapped block was counted out of
+the cut after the edit, and the family's blockstates and models exist under `src/generated/resources`. The
+before and after were also drawn from the pieces to look at - the same geometry, the fortress's own material
+in grey and then in the dark family, with the hill and canopy left out in one view so the walls and their
+foundations can be seen.
 
 ## The pieces
 
