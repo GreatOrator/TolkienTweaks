@@ -687,11 +687,11 @@ public final class Dressing {
                     return true;
                 }
                 dressed = true;
-                LOGGER.info("Rivendell: the ground is dressed - {} columns cut down, {} filled up, {} left for the "
+                LOGGER.info("{}: the ground is dressed - {} columns cut down, {} filled up, {} left for the "
                         + "water, {} left alone, {} cleared of a tree standing on nothing, {} inside the walls cut "
                         + "down to the cut, {} of the build's own edge banked up, {} of the build carried under the "
                         + "mountain, {} of the ring on its flank, {} of the river's surface taken by the fill "
-                        + "({} west, {} north, {} east, {} south)",
+                        + "({} west, {} north, {} east, {} south)", where(),
                         cut, filled, open, skipped, orphaned, inside, skirted, covered, mounted, replaced,
                         riverWest, riverNorth, riverEast, riverSouth);
                 write(level, true, road);
@@ -747,6 +747,12 @@ public final class Dressing {
                     if (name.contains("water")) watered[at] = Math.max(watered[at], y);
                 }
             }
+        }
+
+        /** The cut this job dresses, as the folder it was read from names it: what its summary calls the build. */
+        private String where() {
+            Path name = this.folder == null ? null : this.folder.getFileName();
+            return name == null ? "The ground" : name.toString();
         }
 
         /** Whether a top is soil, so a fill under it keeps the country's own band of dirt over its stone. */

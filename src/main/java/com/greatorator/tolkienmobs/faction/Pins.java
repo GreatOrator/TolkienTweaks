@@ -175,9 +175,9 @@ public final class Pins extends SavedData {
             // low north-west corner at 9,200, 133, -7,12, which centres its middle column on the summit column the
             // drawing makes at 9,312, -600. The fortress is cut rather than templated, so DolGuldur.autospawn reads
             // this pin on the first start of a world and lays the thirty-three pieces from it: a world made after
-            // this ships holds Dol Guldur without a command being typed. The clear and the drape are not in that
-            // pass - they are the two hand passes at the same corner - so the pin stands a cut in country nobody
-            // has graded round it yet.
+            // this ships raises Dol Guldur without a command being typed, the clear and the drape with it: the pass
+            // lays the pieces, clears the country out of the footprint and dresses the ring at the cut's own 32,
+            // a chunk and a band at a time, and notes the corner when the last of it lands.
             Map.entry(DolGuldur.NAME, DolGuldur.CORNER),
             // The goblin cave page 27 is fought in, sited by the owner on 4 December 2026 in the northern massif of
             // the Misty Mountains: the door he stood in at 7,179, 265, -3,988, its mouth facing west, so the cut runs

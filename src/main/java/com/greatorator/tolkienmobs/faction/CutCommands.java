@@ -389,7 +389,7 @@ public final class CutCommands {
             // cut whose outermost pieces are the country's own slope, and its ring is a short bank rather than the
             // mountain's sixty-block falloff. See GROUND_REACH.
             int deck = deck(level, name);
-            int reach = deck > CityCommands.DECK_LIFT ? GROUND_REACH : CityCommands.DRAPE_REACH;
+            int reach = reach(level, name);
             CityCommands.Drape done = Dressing.drape(level, folder(level).resolve(name),
                     piece -> raw(level, name, piece), cityParts, planted, cityBox, true, deck, reach);
             int cut = done.cut();
@@ -403,6 +403,18 @@ public final class CutCommands {
             source.sendFailure(Component.literal("The cut could not be read: " + failed.getMessage()));
             return 0;
         }
+    }
+
+    /**
+     * How far outside a named cut the ring is dressed, in blocks: the short bank for a cut whose table says its own
+     * edge is ground, and the city's shoulder for one that does not.
+     * <p>
+     * Read from the cut rather than handed in by a caller, so `/tmcut drape` and the world's own raise of the same
+     * build cannot disagree about how wide the join is: Dol Guldur's mound is dressed at 32 by both, because
+     * `dolguldur.parts` opens with `deck 39` and 39 is over the city's own floor.
+     */
+    static int reach(ServerLevel level, String cut) {
+        return deck(level, cut) > CityCommands.DECK_LIFT ? GROUND_REACH : CityCommands.DRAPE_REACH;
     }
 
     /**

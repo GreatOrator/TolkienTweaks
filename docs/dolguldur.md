@@ -240,49 +240,69 @@ statement here is the save's own blocks and `tools/arda_ground.py`, not a client
   alone, and the folder is the same one a world's own pass would read.
 - **Standing itself since 6 December 2026:** `DolGuldur.autospawn`, asked from the server's start pass
   (`MilestoneHandler.onServerStarted`, after the Carrock's) and pinned in `Pins.SOURCE` under `dolguldur` at the
-  cut's own low north-west corner, 9,200, 133, -712 - the same block `/tmcut place` is given. The section below is
-  what it does and what it leaves to a hand.
+  cut's own low north-west corner, 9,200, 133, -712 - the same block `/tmcut place` is given. Since the same day it
+  runs the clear and the drape too, stepped a chunk and a band a tick: the section below is all four stages.
 
 ## It stands itself
 
-`DolGuldur` copies the Carrock's pin and note, and the Shire's clock. `autospawn` runs in the server's start pass
+`DolGuldur` copies the Carrock's pin and note and the Shire's clock. `autospawn` runs in the server's start pass
 (`MilestoneHandler.onServerStarted`, after the Carrock's) and writes nothing: it reads the pin under `dolguldur` -
 `Pins.SOURCE`, the cut's own low north-west corner at 9,200, 133, -712, the same block `/tmcut place` is given - and
-opens a pass if this world holds no `_stands.txt` note for the fortress. `MilestoneHandler.onServerTick` steps that pass
-a chunk of ground and a piece at a time, and the note holding the corner and the table's fingerprint is written when
-the last piece is down. A world whose note names this corner and this cut reads one line and does nothing.
+opens a pass if this world holds no `_stands.txt` note for the fortress. `MilestoneHandler.onServerTick` steps that
+pass through the three commands in the order they have to run, and the note holding the corner and the table's
+fingerprint is written when the ring is dressed. A world whose note names this corner and this cut reads one line and
+does nothing.
 
-**Why the lay is not in the start.** The box is 224 by 224, so the lay is 14 by 14 chunks - 196 of them - and a
-million blocks. `CutCommands.lay` asks the level for a chunk before it writes into it, and a chunk that is not loaded
-is generated right there, so a lay made inside the start event generates all 196 on the thread still loading the
-world, holds every one of them at once, and says nothing in the log until it is over. The Shire's raising measured the
-same thing in its own first attempt: a single write into 1,326 freshly generated chunks held a *tick* for forty-three
-seconds. Asked a chunk a tick, the same cost is paid in ticks that run thirty-odd milliseconds rather than one that
-holds the server - so the ground here is asked for with a forced ticket and taken, one chunk a tick, exactly as
-`Hobbiton.Standing#awaitGround` does it, and then one piece a tick, the whole step capped at 5 ms of wall clock. The
-pass is about 196 + 33 = 229 ticks, eleven seconds of a start with nobody on it.
+### The four stages, and what each one costs
 
-**A world with nobody on it.** A dedicated server stops ticking its world after `pause-when-empty-seconds` with no
-players, and this pass runs before anybody has logged in. The setting is moved to zero for the pass and put back when
-the fortress stands, the way the Shire's pass does it, and a server stopped mid-pass gives it back as it goes. The
-Shire's log has the case the lift exists for: `Server empty for 5 seconds, pausing` part way through, and the pass
-never took another step.
+| stage | one unit of it | units | what it is |
+| --- | --- | --- | --- |
+| ground | a chunk asked for with a forced ticket and taken | 342 | the 224-block box and the drape's 32-block ring |
+| lay | one piece of the cut | 33 | `CutCommands.lay`, the command's own lay |
+| clear | 200 columns of the footprint | 251 | `CutCommands.clearColumns`, the command's own sweep, a band at a time |
+| drape | one step of the shared job | a few hundred | `Dressing.begin`, at the cut's own reach of 32 |
 
-**A stop or a failure mid-pass.** The forced tickets are given back when the last piece lands and on a
-`ServerStoppedEvent`, so a server killed mid-pass does not leave 196 chunks forced in `chunks.dat`. The note is written
-last, so a world that stopped between the ground and the pieces lays the cut again on its next start rather than
-believing half a fortress is whole; a piece that cannot be read releases the ground and drops the pass with a warning.
+About a thousand ticks - fifty seconds to a minute - at no more than 5 ms of wall clock a tick. The clear is the banded
+call the Shire's raise uses, and the drape is the stepping job it uses; neither is a second idea about how a cut's
+footprint is cleared or how a ring is graded. Both read the cut's own pieces, so the pass dresses the same outline
+`/tmcut clear` and `/tmcut drape` do.
 
-**What is not in it: the clear and the drape.** They stay the two hand passes at the corner -
-`/tmcut clear dolguldur 9200 133 -712`, then `/tmcut drape dolguldur 9200 133 -712` - because neither has been written
-to be stepped: between them they reach about three hundred and twenty chunks and write well over a million blocks. A
-fresh world therefore holds the cut with the country standing round it as the drawing made it, up to thirteen blocks
-above the cut's edge in the columns measured here, until somebody asks for the two passes.
+### Why it is stepped and not done in the start
 
-**Not a page's ground yet.** There is no row in `Pins.NEEDED` and no catalogue name, because nothing in either chapter
-asks for Dol Guldur: the pin is what stands the build, not what points a page at it.
+The lay alone is 196 chunks and the ring reaches 32 blocks out again, so the whole pass is 342 chunks and well over a
+million block writes: the cut's 1,005,407 blocks, the country the clear takes out of the footprint - 843,572 blocks
+when it ran by hand on 6 December - and the ring. `CutCommands.lay` and `CutCommands.clearColumns` both ask the level
+for a chunk before they write into it, and a chunk that is not loaded is generated right there, so the same work inside
+the start event would generate all of that on the thread still loading the world and say nothing in the log until it
+was over. The Shire's raising measured that shape in its own first attempt: a single write into 1,326 freshly generated
+chunks held a tick for forty-three seconds. Asked a chunk a tick, the same cost is paid in ticks that run thirty-odd
+milliseconds - so the ground is asked for with a forced ticket and taken, one chunk a tick, as
+`Hobbiton.Standing#awaitGround` does it, and the rest goes a piece, a band and a step a tick.
 
-**Not seen in a world.** Nothing here has been started. The pin, the table's own extents (224 by 110 by 224, 33 pieces,
-bands at 0, 48 and 96), the pass's own chunk rectangle (14 by 14) and the note's shape are read off the jar, and
-`compileJava` is the only check that ran. The tick budget, the release on a stop and the pause lift are the towns'
-measured numbers applied here, not this build's own measurement.
+### A world with nobody on it
+
+A dedicated server stops ticking its world after `pause-when-empty-seconds` with no players, and this pass runs before
+anybody has logged in. The setting is moved to zero for the pass and put back when the fortress stands, the way the
+Shire's pass does it, and a server stopped mid-pass gives it back as it goes. The Shire's log has the case the lift
+exists for: `Server empty for 5 seconds, pausing` part way through, and the pass never took another step.
+
+### A stop or a failure mid-pass
+
+The forced tickets are given back when the ring is dressed and on a `ServerStoppedEvent`, so a server killed mid-pass
+does not leave 342 chunks forced in `chunks.dat`. The note is written last, so a world that stopped anywhere in the pass
+runs all four stages again on its next start rather than believing a half-graded fortress is whole; a piece that cannot
+be read releases the ground and drops the pass with a warning.
+
+### What this has not seen
+
+Nothing here has been started in a world. The pin, the table's own extents (224 by 110 by 224, 33 pieces, bands at 0,
+48 and 96), the pass's chunk rectangle (18 by 19) and the reach (32, from `deck 39` over the city's floor) are read off
+the jar, and `compileJava` is the only check that ran. The stage order is the order the owner ran by hand on the box in
+`Almost There` - place, clear, drape - and the passes are the commands' own, but no fresh world has been through it: the
+ground the clear and the drape will meet there is the drawing's, not a world already graded once, and the join on that
+ground is the thing to look at when a new world is made.
+
+### Not a page's ground yet
+
+There is no row in `Pins.NEEDED` and no catalogue name, because nothing in either chapter asks for Dol Guldur: the pin
+is what stands the build, not what points a page at it.

@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Dol Guldur joins its own mound: the clear and the drape are in the start pass now.** The pass stood the pieces
+  and left the country to be cut off and the ring graded by hand, so a fresh world held a fortress in ungraded
+  country. It is the Shire's four stages now, stepped from the server tick at 5 ms a tick: the ground (342 chunks, the
+  box and the drape's 32-block ring, a chunk a tick with a forced ticket), the lay (33 pieces), the clear (200 columns
+  a band, 251 bands, through the same `CutCommands.clearColumns` the command calls) and the drape (`Dressing.begin`'s
+  own stepped job). About a thousand ticks - a minute or so - and the note is written only when the ring is dressed,
+  so a stop half way raises the whole fortress again instead of standing a half-graded one. Two shared fixes came with
+  it: `CutCommands.reach` is now the one place the ring's reach is decided, read from the cut's own `deck` line by both
+  the command and the pass, and the drape's summary line names the build it dressed instead of always saying
+  "Rivendell" - the Shire's raise had been logging under Rivendell's name since it was written. **Checked:**
+  `compileJava` only; none of it has been started in a world.
+
 - **Dol Guldur's first-start lay waits a chunk a tick instead of generating 196 inside the start.** Yesterday's
   autospawn laid all 33 pieces where it was asked - in the start event - and `CutCommands.lay` asks for a chunk before
   it writes into it, so the first start of a world generated the box's 196 chunks, held every one of them, and wrote a

@@ -101,11 +101,10 @@ public class MilestoneHandler extends SavedData {
         // there depends on anything else in this pass, so it goes last; a world that already notes the rock is left
         // exactly as it is.
         Carrock.autospawn(event.getServer());
-        // Dol Guldur, the fortress of the southern Mirkwood: the same shape as the rock, and the largest cut the pack
-        // ships - 33 pieces, 224 by 110 by 224, planted on Arda's mound at 9,200, 133, -712. A world that already
-        // notes the fortress is left exactly as it is, and the first start of a world pays for it in the fourteen by
-        // fourteen chunks under the box, which have to be made to take the blocks. Nothing after it depends on this
-        // pass, so it goes last with the rock.
+        // Dol Guldur, the fortress of the southern Mirkwood: the largest cut the pack ships - 33 pieces, 224 by 110 by
+        // 224, planted on Arda's mound at 9,200, 133, -712 - and the only one whose raise is stepped: the lay, the
+        // clear and the drape are one pass over 342 chunks, stepped a chunk and a band a tick from onServerTick. A
+        // world that already notes the fortress is left exactly as it is; this call only opens the pass.
         DolGuldur.autospawn(event.getServer());
         // The orc pieces standing at marks somebody walked out - the two ranks of towers and the huts on the plaza - go up
         // in the same pass, after the gate, because the towers stand on its own footprint. A piece that is whole is left
