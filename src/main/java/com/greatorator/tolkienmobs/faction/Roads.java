@@ -127,11 +127,13 @@ public final class Roads {
              */
 
             /* Hobbiton -> Bucklebury */
-            new Named("tolkienmobs:roads/planned_864_-2509_597_-2787", Kind.WILD, false, at(864, -2509),
-                    at(597, -2787), null, false),
-            new Named("tolkienmobs:roads/planned_864_-2509_1140_-3131", Kind.WILD, false, at(597, -2787),
-                    at(1140, -3131), null, false),
-            new Named("tolkienmobs:roads/planned_1140_-3131_1379_-3183", Kind.WILD, false, at(1140, -3131),
+            new Named("tolkienmobs:roads/planned_1418_-2787_1446_-2828", Kind.WILD, false, at(1418, -2787),
+                    at(1446, -2828), null, false),
+            new Named("tolkienmobs:roads/planned_1446_-2828_1441_-2948", Kind.WILD, false, at(1446, -2828),
+                    at(1441, -2948), null, false),
+            new Named("tolkienmobs:roads/planned_1441_-2948_1139_-3131", Kind.WILD, false, at(1441, -2948),
+                    at(1139, -3131), null, false),
+            new Named("tolkienmobs:roads/planned_1139_-3131_1379_-3183", Kind.WILD, false, at(1139, -3131),
                     at(1379, -3183), "bucklebury", false),
 
             /* Bucklebury Muster hall */
@@ -145,8 +147,8 @@ public final class Roads {
                     at(2029, -3375), null, false),
 
             /* Hobbiton -> Michael Delving */
-            new Named("tolkienmobs:roads/planned_152_-2740_1408_-2787", Kind.WILD, false, at(152, -2740),
-                    at(1408, -2787), null, false),
+            new Named("tolkienmobs:roads/planned_152_-2740_864_-2509", Kind.WILD, false, at(152, -2740),
+                    at(864, -2509), null, false),
 
             /* Michael Delving -> Greenway */
             new Named("tolkienmobs:roads/planned_-40_-2580_1321_-1795", Kind.WILD, false, at(-40, -2580),
@@ -186,13 +188,43 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_6290_-3407_6586_-3465", Kind.WILD, false, at(6290, -3407),
                     at(6586, -3465), null, false),
 
+            /* Rivendell -> Elledan's Camp*/
+            new Named("tolkienmobs:roads/planned_4944_-2833_4647_-3315", Kind.WILD, false, at(4944, -2833),
+                    at(4647, -3315), null, false),
+
+            /* Rivendell -> Barachen's Camp*/
+            new Named("tolkienmobs:roads/planned_4901_-2904_4819_-2887", Kind.WILD, false, at(4901, -2904),
+                    at(4819, -2887), null, false),
+
+            /* Rivendell -> Bandrith's Cave*/
+            new Named("tolkienmobs:roads/planned_4901_-2904_4561_-2305", Kind.WILD, false, at(4476, -2443),
+                    at(4561, -2305), null, false),
+
+            /* Rivendell -> Hoklond's Cave*/
+            new Named("tolkienmobs:roads/planned_4584_-2477_4561_-2305", Kind.WILD, false, at(4584, -2477),
+                    at(4561, -2305), null, false),
+
+            /* Rivendell -> Sholdroth's Cave*/
+            new Named("tolkienmobs:roads/planned_4524_-2395_4561_-2305", Kind.WILD, false, at(4524, -2395),
+                    at(4561, -2305), null, false),
+
+            /* Rivendell -> Matuna's Cave*/
+            new Named("tolkienmobs:roads/planned_4649_-3047_4860_-2966", Kind.WILD, false, at(4649, -3047),
+                    at(4860, -2966), null, false),
+
+            /* Elledan's Camp -> Troll Caves */
+            new Named("tolkienmobs:roads/planned_4901_-2904_4647_-3315", Kind.WILD, false, at(4944, -2833),
+                    at(4561, -2305), null, false),
+
             /* Pass of Caradhras */
             new Named("tolkienmobs:roads/planned_6475_-3490_6513_-3702", Kind.WILD, false, at(6475, -3490),
                     at(6513, -3702), null, false),
             new Named("tolkienmobs:roads/planned_6514_-3723_6552_-3838", Kind.WILD, false, at(6514, -3723),
                     at(6552, -3838), null, false),
-            new Named("tolkienmobs:roads/planned_6552_-3838_6513_-3702", Kind.WILD, false, at(6552, -3838),
-                    at(7244, -3999), null, false)
+            new Named("tolkienmobs:roads/planned_6552_-3838_7244_-3999", Kind.WILD, false, at(6552, -3838),
+                    at(7244, -3999), null, false),
+            new Named("tolkienmobs:roads/planned_7244_-3999_8228_-6351", Kind.WILD, false, at(7244, -3999),
+                    at(8228, -6351), null, false)
             );
 
     public static final List<Route> ROUTES = new CopyOnWriteArrayList<>(network(List.of()));
