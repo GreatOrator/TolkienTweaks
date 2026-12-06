@@ -27,7 +27,7 @@ stop.
 - A world made from **this build**. A save made before it keeps its own pins and the ground it already raised, so a
   missing build in an old save is not a failure of this code - write down which world you walked.
 - Creative and op 2, so `/tmtp`, `/tmpin` and `/tmplace` work. `/tmpin list` prints what the world has pinned;
-  `/tmpin checklist` prints the fifteen ground asks as `this world` / `every world` / `not pinned`.
+  `/tmpin checklist` prints every ground ask as `this world` / `every world` / `not pinned`.
 - Keep `run/logs/latest.log` open, or copy it at the end. Every placement and every body says a line in it.
 
 ## The route, in the order the pages go

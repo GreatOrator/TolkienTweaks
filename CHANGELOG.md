@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The scouting list's pin table is read out of the code again, and Rivendell is where the city actually stands.**
+  `docs/quest-locations.md` still carried the numbers the list was written with before any of the ground was walked -
+  Rivendell at 5,200, 75, -3,370 and Elladan's camp at 4,634, 92, -3,314 - so the one table a scout takes into the
+  world contradicted `Pins.SOURCE` and the walk sheet on ten of its eleven rows. Every row is the pin now, with the
+  door or the mark a caller arrives on beside it; Matuna's lair is a row of its own - a fourth crag at
+  4,633, 122, -3,081 - rather than a note that it reused one of the three; the spots the list called still to mark
+  are the three that are (Carn Dum, the castle and the arena), with the key-stone, Gloin's camp and Gundabad pinned
+  since; and Rivendell's milestone is described as the hand-written pin it is at 6,881, 212, -3,512. The "fifteen"
+  in the `/tmpin checklist` line is gone from this file and from the walk sheet rather than counted again - the
+  command prints `Pins.needed()`, which is seventeen today. **Checked:** `compileJava` exit 0, `git diff --check`
+  clean, no lone LF in a touched file. **Not seen in a world:** the tables read against each other, nothing walked.
+
 - **Chapter one has a walk sheet, and the map is drawn from the pins rather than from the old canon anchors.**
   `docs/chapter-one-walk.md` is the quest-phase test sheet: the nineteen steps in the order the pages hand over, the
   block to arrive on at each, what has to be standing there, which bodies the world stands and which a page does,
