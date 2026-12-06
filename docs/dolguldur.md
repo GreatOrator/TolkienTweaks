@@ -127,9 +127,10 @@ own colour where the cut lands - there was nothing to swap.
 
 The palette is checked against the pieces themselves, not by eye: every swapped block was counted out of
 the cut after the edit, and the blockstates and models for the dark stone and the mirkwood families exist
-under `src/generated/resources`. The before and after were also drawn from the pieces to look at - the same
-geometry, the fortress grey and then dark, the canopy green and then Mirkwood's - with the hill and canopy
-left out in one view so the walls and their foundations can be seen.
+under `src/generated/resources`. The before and after were also drawn from the pieces to look at, with
+`tools/render_cut.py --cut dolguldur --before ad5120af` - the cut as it was first shipped beside the cut as
+it stands, every block coloured from the pack's own texture by name: the same geometry, the fortress grey and
+then dark, the canopy green and then Mirkwood's.
 
 ## The pieces
 

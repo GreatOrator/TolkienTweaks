@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+- **`tools/render_cut.py` draws a cut before and after a palette change.** A cut is a folder of templates and
+  a `.parts` table, and this reads one from the working tree or from any git revision of it and draws the
+  exposed faces of every block - top, east and south, farthest first - side by side, `--before` on the left
+  and `--after` on the right (`HEAD` and the working tree by default). It also counts what changed between
+  the two cell by cell and names the pairs, so a palette pass has a number beside the picture. Colours are
+  the pack's own art looked up by block name - the blockstate's model, the model's textures, the sheet
+  averaged over its opaque pixels - instead of a table of hand-picked values; only the vanilla blocks, which
+  this pack has no art for, keep a tint, and `--report` names any block it could not colour. It takes a cut
+  by name (`--cut dolguldur`), a folder (`--folder` for a world's own cuts), `--isolate` to draw only one
+  material, and `--scale` for the size; the picture goes to `build/tmp/<cut>-render.png`. **Checked:** run
+  against `dolguldur` (1,005,407 cells, 42 kinds against 31, 82,385 cells changed, in about ten seconds),
+  `carrock` (36,079 cells, one template folder, two seconds), and `bree`, the pack's largest cut at 36 million
+  blocks in a 496 by 108 by 672 box - 7,767,258 cells, 138 kinds and 502,708 faces, read and drawn in four
+  minutes and forty-eight seconds without building a Python object per cell.
+
 - **Dol Guldur's hill is Mirkwood ground now.** The last vanilla pieces in the cut that would read as imported
   are swapped - **32,718 blocks**: red sand and sand to coarse dirt and dirt (26,245 and 5,092), the nether
   brick fence to a mirkwood fence (32), the iron bars and the orange stained glass panes to morguliron bars
