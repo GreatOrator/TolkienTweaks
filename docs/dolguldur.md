@@ -193,12 +193,27 @@ with the bank's face left as the cliff.
   column it is laid through - the waterline is still read first, but nothing is cleared until the pass knows
   it is moving that column's ground.
 
-On `Almost There` a re-drape under these rules fills **27,079** ring columns (the bowl going back up), cuts
-**382** and leaves **36,443** exactly as they stand. **Still open:** 31 edge columns stand three or more under
-the drawn ground with no tree on them, so their ring is still carried down to the rim; the ring in `Almost
-There` is already bald, because the first pass cut its trees and no drape plants them again - a fresh world is
-where the trees staying is seen; and the towns' `DRESS_VERSION`s are deliberately not bumped, so a world that
-holds a Shire, Bree, Bucklebury or Michel Delving keeps the ring it has. **Not seen in a world:** every
+- **The reach for a cut whose edge is its own ground is the shoulder's**, not the mountain's sixty:
+  `/tmcut drape` passes `CutCommands.GROUND_REACH` 32 when the cut's table names a floor over the city's own
+  `DECK_LIFT`, and `dolguldur.parts` now opens with `deck 39` - its rim's own top (172) over its corner (133).
+  No column of the edge is `tall` over that floor, so the mountain is never planted at all and the join is the
+  one-block-out cone: a bank as wide as the step it covers, nine to twelve columns here, with the ring beyond
+  it left exactly as it stands.
+
+**The save was then reset under it.** The first drape had already cut the ring, and no drape can put back
+ground it did not take: dressed again at sixty blocks it laid **18,010** columns of fill over the bowl and left
+a shallower ramp of made ground, which is worse to look at than the cut it was repairing - on 6 December the
+chunks round the corner (chunk x 570..593, z -49..-27: the box, its sixty-block ring and two chunks of margin,
+552 chunk slots plus 65 entity and 1 POI chunk) were taken out of `Almost There`'s region files instead, with
+the originals kept in `build/tmp/save_backup/`. The ground there generates from the drawing again, so the next
+pass starts from country no drape has touched: `place`, then `clear`, then `drape`, at the same corner. What
+that should show is the ring untouched wherever the country already stands at the build's edge and a bank nine
+to twelve columns wide where it does not.
+
+**Still open:** 31 edge columns stand three or more under the drawn ground with no tree on them, so their ring
+is still carried down to the rim; the trees the first pass cut are gone from `Almost There` for good, so a fresh
+world is where their staying is seen; and the towns' `DRESS_VERSION`s are deliberately not bumped, so a world
+that holds a Shire, Bree, Bucklebury or Michel Delving keeps the ring it has. **Not seen in a world:** every
 statement here is the save's own blocks and `tools/arda_ground.py`, not a client.
 
 ## What is ready, and what is not

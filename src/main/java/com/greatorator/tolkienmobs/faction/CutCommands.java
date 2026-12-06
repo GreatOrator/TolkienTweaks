@@ -348,14 +348,28 @@ public final class CutCommands {
     }
 
     /**
+     * How far outside a cut whose edge is its own ground the ring is dressed, in blocks.
+     * <p>
+     * The reach is the whole difference between the city's drape and a village's: sixty blocks with the mountain
+     * planted over the build's own high points, or a short one with the ring carried down to the land at the build's
+     * own edge, one block for one out. A cut that names its own floor in its table is a cut whose edge is ground -
+     * a hill cut, where the outermost pieces are the country's own slope and the ring is a bank against it - and a
+     * sixty-block falloff there is not a shoulder but a ramp of laid ground the width of the reach. The bank only
+     * ever touches as many columns as the step it has to cover, so this number bounds the pass rather than shaping
+     * it: thirty-two is the towns' own shoulder, and it leaves no step for a bank that runs out of ring.
+     */
+    private static final int GROUND_REACH = 32;
+
+    /**
      * Dresses the ground round a cut that is already standing to its own outline.
      * <p>
      * The same pass the city gets, for the same reason: a build laid on Arda is a rectangle of one country dropped on
      * another, and its edge is a wall wherever the two do not happen to meet. The drape reads the cut's own outline -
      * the highest block the build puts in each of its columns - and settles the ring of ground outside the footprint
      * to it, cutting down what stands over the outline and filling up what stands under it, easing back into the
-     * country over {@code Dressing.DRAPE_REACH}. Water at the build's edge is left alone, because filling beside a
-     * river is what closes its mouth.
+     * country over {@code CityCommands.DRAPE_REACH} - or over the short bank of {@link #GROUND_REACH} where the cut
+     * says its own edge is ground. Water at the build's edge is left alone, because filling beside a river is what
+     * closes its mouth.
      */
     private static int drape(CommandContext<CommandSourceStack> context, BlockPos corner) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
@@ -371,8 +385,13 @@ public final class CutCommands {
             BlockPos planted = plantedAt(parts, pointed);
             List<CityCommands.Part> cityParts = cityParts(parts);
             CityCommands.Box cityBox = CityCommands.Box.of(cityParts, planted);
+            // The table's own floor line says whether this cut's edge is ground: a deck over the city's two is a
+            // cut whose outermost pieces are the country's own slope, and its ring is a short bank rather than the
+            // mountain's sixty-block falloff. See GROUND_REACH.
+            int deck = deck(level, name);
+            int reach = deck > CityCommands.DECK_LIFT ? GROUND_REACH : CityCommands.DRAPE_REACH;
             CityCommands.Drape done = Dressing.drape(level, folder(level).resolve(name),
-                    piece -> raw(level, name, piece), cityParts, planted, cityBox, true, deck(level, name));
+                    piece -> raw(level, name, piece), cityParts, planted, cityBox, true, deck, reach);
             int cut = done.cut();
             int filled = done.filled();
             int open = done.open();

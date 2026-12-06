@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A cut whose edge is its own ground is banked, not buried.** `/tmcut drape` asked for
+  `CityCommands.DRAPE_REACH` - sixty blocks - for every cut it dressed, and sixty is the city's number: it is
+  what plants the mountain over a build whose walls are its edge. A hill cut is the other case, its outermost
+  pieces being the country's own slope, so its ring came out as a sixty-block falloff of laid ground round a
+  build that needed a bank against it. A cut's table already says which case it is in, because the `deck` line
+  is how high its own floor stands over the corner it is planted on: a cut that names a floor over the city's
+  own `DECK_LIFT` is a cut whose edge is ground. Those now dress at `CutCommands.GROUND_REACH` 32 - the towns'
+  own shoulder - and `dolguldur.parts` says `deck 39`, its rim's top (172) over its corner (133). With no
+  column of the edge `tall` over that floor the mountain is never planted at all, so the join is the
+  one-block-out cone: a bank as wide as the step it covers, nine to twelve columns at this site, and the ring
+  beyond that left exactly as it stands. A cut that says nothing about its floor keeps sixty and the mountain.
+  **The table's hash changes**, so this is a different cut: the corner has to be placed again. **Checked:**
+  `compileJava` only - no ring has been dressed at the short reach.
+
 - **The drape no longer drapes from the trees.** Dol Guldur's stage-one drape cut a sixty-block bowl round a
   build that was never standing in one, with the country's bank left as a cliff at the box's own line. The
   join's line was the cut's own rim, and the rim is where the cut's outermost pieces stand: 266 of the box's
