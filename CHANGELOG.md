@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The four crags are marked, and their roads end, at the ground outside their tunnel mouths.** The owner re-walked
+  the chapter's ground and gave the arrival block for every build in one list; all of it already matched `Marks` and
+  the pins except the four crags, whose marks were still the ammolite 27-28 blocks west of each hill and whose `.end`
+  pins were that same marker. A crag's road head is now the block a walker stands on at the mouth - the pin's own
+  x + 16 and z + 34, two courses out from the south face - so a jump, a needle and the re-laid road all arrive at one
+  block: 4,476, 115, -2,443; 4,584, 117, -2,477; 4,524, 117, -2,395; 4,649, 122, -3,047. The pins are untouched, so no
+  crag moves. The same list confirmed Thorenhad (4,647, 117, -3,315), Barachen's fire (4,819, 120, -2,887), the wood
+  ruin, the goblin fires and the shelter cave, Glóin's camp, Weathertop and the seven towns with their stones.
+  **Checked:** `compileJava` exit 0, `processResources` exit 0. **Not seen in a world:** nothing of this was walked.
+- **Barliman Butterbur comes up with Bree.** The raise stood the town's twenty folk and stopped there, leaving the
+  innkeeper to `/bree folk`, which the class's own notes already said was not how he arrives: a world that raised the
+  town in one session and reloaded had the inn's door and nobody in front of it. `standBarliman` is called with
+  `inhabit` at the end of the pass now, and he still refuses to be stood twice.
 - **Structure void is written down as the thing not to do, and the hall cutter no longer writes it.** `docs/structure-void.md`
   already had the mechanic and the trap; it now has both failures with their numbers - the shelter camp's outcrop,
   and the crag whose outside air was written as `structure_void` after being written as air, which left 21,661 of the

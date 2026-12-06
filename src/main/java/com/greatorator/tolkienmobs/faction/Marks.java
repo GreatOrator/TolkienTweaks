@@ -72,13 +72,15 @@ public final class Marks {
             Map.entry(Sites.BARACHENS_CAMP, new BlockPos(4819, 120, -2887)),
             // The ruin the black horse lies in, at the wall a page sends a player to.
             Map.entry(Sites.WOOD_RUIN, new BlockPos(4787, 121, -3059)),
-            // The stone's three crags and Matuna's lair, each at the point the chapter's roads arrive on rather than at
-            // the corner of the hill's box: an arrow to a crag is an arrow to its way in. The third is the feet over
-            // the marker its road ends on, re-walked on 5 December 2026; the marker itself keeps its own course.
-            Map.entry(Sites.TROLL_CAVE, new BlockPos(4515, 115, -2446)),
-            Map.entry(Sites.TROLL_CAVE_2, new BlockPos(4624, 117, -2480)),
-            Map.entry(Sites.TROLL_CAVE_3, new BlockPos(4562, 117, -2398)),
-            Map.entry(Sites.TROLL_CAVE_4, new BlockPos(4684, 122, -3050)),
+            // The stone's three crags and Matuna's lair, each at the ground just outside its tunnel mouth: an arrow to a
+            // crag is an arrow to its way in, and the way in is two courses south of the south face on the mouth's own
+            // column. Re-walked on 6 December 2026 with the rest of the chapter's ground, and the roads re-laid to the
+            // same blocks - so the mark and the road's head are one block. The pins are untouched, and every crag's
+            // mouth is its pin's x + 16 and z + 34, which is what the four numbers below are.
+            Map.entry(Sites.TROLL_CAVE, new BlockPos(4476, 115, -2443)),
+            Map.entry(Sites.TROLL_CAVE_2, new BlockPos(4584, 117, -2477)),
+            Map.entry(Sites.TROLL_CAVE_3, new BlockPos(4524, 117, -2395)),
+            Map.entry(Sites.TROLL_CAVE_4, new BlockPos(4649, 122, -3047)),
             // Glóin's camp at the east mouth of the pass: its doorway, which the catalogue's name for the camp and the
             // camp's own template both answer with. Re-walked on 5 December 2026 at 224, the camp's own floor - the
             // old 180 was the drawing's reading and put a jump forty-four blocks into the hill under him.

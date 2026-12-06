@@ -245,16 +245,16 @@ public final class Pins extends SavedData {
             // The ford's marker as the redux world reads it: one block west of where it was first written down, and
             // two lower, which is the ground beside the road's last block rather than on it.
             Map.entry("ford.road", new BlockPos(4971, 118, -3075)),
-            // The four crags' road ends, read off the ammolite markers set down in the redux world once the crags were
-            // standing. Each sits on its crag's footprint edge, twenty-seven or twenty-eight blocks out from the
-            // middle of it, which is the ground a road arriving at a crag has to meet. Recorded so that a road to any
-            // of the stone's three, or to Matuna's lair, has an end to grade to instead of the survey's guess. The
-            // chapter's other road ends were written down earlier: the ruin's, Barachen's fire's, Thorenhad's door
-            // and the valley's two banks.
-            Map.entry(Sites.TROLL_CAVE + ".end", new BlockPos(4515, 115, -2446)),
-            Map.entry(Sites.TROLL_CAVE_2 + ".end", new BlockPos(4624, 117, -2479)),
-            Map.entry(Sites.TROLL_CAVE_3 + ".end", new BlockPos(4562, 116, -2398)),
-            Map.entry(Sites.TROLL_CAVE_4 + ".end", new BlockPos(4689, 122, -3050)),
+            // The four crags' road ends, re-walked with the rest of the chapter's ground on 6 December 2026 and
+            // re-written from the ammolite 27-28 blocks west of each hill to the mouth itself: the roads that were laid
+            // now arrive at the block a walker stands on to go in, two courses out from the south face on the mouth's
+            // own column. Each is its crag's mark in {@link Marks} to the block and its pin's x + 16, z + 34, so a
+            // route graded to the end and a jump to the build meet at one spot. The chapter's other road ends were
+            // written down earlier: the ruin's, Barachen's fire's, Thorenhad's door and the valley's two banks.
+            Map.entry(Sites.TROLL_CAVE + ".end", new BlockPos(4476, 115, -2443)),
+            Map.entry(Sites.TROLL_CAVE_2 + ".end", new BlockPos(4584, 117, -2477)),
+            Map.entry(Sites.TROLL_CAVE_3 + ".end", new BlockPos(4524, 117, -2395)),
+            Map.entry(Sites.TROLL_CAVE_4 + ".end", new BlockPos(4649, 122, -3047)),
             // Chapter two's camp, walked at the High Pass's east mouth: 8215, -3674 is the corner the 28 by 22 camp
             // is laid from, so its south wall stands on the doorway the scout marked at 8229, -3652 and its floor runs
             // twelve blocks north of it, where he stood inside it at 8233, -3664. The .end is that doorway's road

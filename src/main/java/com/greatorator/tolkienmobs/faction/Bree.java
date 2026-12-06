@@ -477,8 +477,13 @@ public final class Bree {
                 if (!work.dressOnly) TownHalls.raise(level, "bree");
                 // The town's people come last for the same reason its hall does: the pass has just laid the cut and
                 // dressed the ground round it, and a body stood in that ground first would have been left in the
-                // country it was cleared out of.
-                if (!work.dressOnly) inhabit(level);
+                // country it was cleared out of. The innkeeper is one of those people and comes up with them: he used
+                // to wait for `/bree folk`, which is a world that raised its town and then reloaded with the inn's
+                // door and nobody in front of it.
+                if (!work.dressOnly) {
+                    inhabit(level);
+                    standBarliman(level);
+                }
                 if (work.dressOnly) {
                     LOGGER.info("Bree: the ground round the town is dressed in {} ticks ({} s)", work.ticks,
                             String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D));
