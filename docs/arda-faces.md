@@ -8,9 +8,9 @@ Who wears what, how the renderer finds it, and which files under `textures/entit
 
 1. **a keeper** at a built camp - `middle-earth/<slug>.png` if it is drawn, else `middle-earth/ranger.png`, else the front's giver cloth below;
 2. **a giver** - `middle-earth/<slug>.png` if it is drawn, else the alliance's cloth from `GIVER_BY_ALLIANCE` (which logs a warning when missing), else the variant face;
-3. **everyone else** - the variant face, and the winter one in a cold biome.
+3. **everyone else** - `middle-earth/<slug>.png` if it is drawn, else the variant face, and the winter one in a cold biome.
 
-The named file is only asked for when the body is a giver (carries `quest_giver` and an alliance tag) or a keeper (`tolkienmobs:camp_keeper`), and only when it has a custom name. An ordinary villager is never looked up, however many files are drawn for the names it might have had.
+The named file is asked for last of all, before the variant face, and only when the body has a custom name - a giver's and a keeper's own file is asked for first, so it wins, but an ordinary named body wears its art too: Barliman Butterbur is a townsman and Arwen is a body of the valley, and neither carries `quest_giver`. An unnamed villager is never looked up, however many files are drawn for the names it might have had.
 
 The slug is the name lowercased, with accents flattened to the letter under them, spaces, dashes and underscores becoming `_`, and everything else dropped: `Glóin` is `gloin.png`, `The Rider` would be `the_rider.png`. A missing named file is passed over in silence - art arrives by degrees - but a missing alliance cloth is logged, because that one is the pack's own promise.
 
@@ -21,6 +21,7 @@ The slug is the name lowercased, with accents flattened to the letter under them
 | Elrond | `elrond` | Rivendell: pages 1, 2, 12, 13, 15, and 2-1, 2-10, 2-11 |
 | Glorfindel | `glorfindel` | Rivendell: pages 5, 6, 7, 8 |
 | Legolas | `legolas` | Rivendell: pages 13, 14, 15 |
+| Arwen | `arwen` | Rivendell: keeps Elrond's house, no page of hers |
 | Elladan | `elladan` | Thorenhad: pages 2, 3, 4, 5, 8, 9, 10, 11, 12 |
 | Barachen | `barachen` | his fire: pages 10, 11 |
 | Glóin | `gloin` | the pass camp: chapter two |

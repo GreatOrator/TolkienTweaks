@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Arwen keeps Elrond's house with him, and wears the skin the owner drew for her.** `middle-earth/arwen.png`
+  now has a body: a named human of the valley stood a step from Elrond - off his own feet when the city is planted
+  and off his library door while only the valley is pinned - homed to ten blocks so she walks the room rather
+  than the country, and found again by her own tag, so a visit stands nobody twice and one that was killed is put
+  back on the next look. She is a face and not a page: no giver tag, nothing to hand over, and no row in
+  `Campaign.PAGE_LINES`. `docs/arda-faces.md` also now says what the renderer has actually done since Barliman - a
+  named body's own file is asked for whoever it is, not only a giver or a keeper. **Checked:** `compileJava` exit
+  0, `git diff --check` clean, no lone LF in a touched file. **Not seen in a world:** no body was watched
+  walking and the skin was not looked at in game.
+
 - **Every block on the chapter-one walk sheet is now checked against the code, and not one of them was wrong.**
   `tools/verify_walk_blocks.py` reads `Marks.VISITED`, `Pins.SOURCE`, `Sites.STANDING`, the four crags' marks,
   `ArdaMap.hobbitonMilestone()` and `gundabadStone()` and `TownHalls.key` out of the Java rather than by hand, then

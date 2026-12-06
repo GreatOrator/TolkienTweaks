@@ -76,6 +76,7 @@ body because a build is there, and a **page** stands one because a player carrie
 | Barliman Butterbur | Bree, with the twenty | the world: `Bree.standBarliman`, from the `Bree.BARLIMAN` pin - the one body in the chapter that needs a pin to exist at all |
 | the Shire's villagers | the Hobbiton village, as it is raised | the world: `Hobbiton`'s own `FOLK`, one named villager to a face |
 | Rivendell's people | the valley's square, or the planted city's own folk once the city stands | the world: `keepValleyStanding` - `standCityFolk` for a planted city, else six valley Elves and `standValleyFolk` |
+| Arwen | Rivendell, a step from Elrond | the world: `keepValleyStanding` -> `standArwen`, tag `tolkienmobs:arwen`, homed to ten blocks so she stays in the house |
 | Ulmug and his kin | the goblin hall, as the cave raises it | the world, from the cave: `GoblinCave`'s own bench, tag `tolkienmobs:goblin_hall_ulmug`; the cave's mouth opens for a player carrying one of the hold's pages |
 | Glorfindel | Rivendell | the page: `keepGlorfindel` |
 | Elrond, Legolas | Rivendell's courtyard | the page: `keepElrond`, `keepLegolas`, through `keepElfInValley` |

@@ -238,6 +238,17 @@ public final class Campaign extends SavedData {
             GLORFINDEL_TAG, new int[]{0, 8},
             ELROND_TAG, new int[]{-18, 0},
             LEGOLAS_TAG, new int[]{-6, -15});
+
+    /**
+     * Arwen, who keeps Elrond's house with him. She is a face of the valley rather than a page's speaker:
+     * no giver tag, nothing to hand over, and a name over her only so that the pack's own
+     * {@code middle-earth/arwen.png} is what she is wearing.
+     */
+    private static final String ARWEN = "Arwen";
+    private static final String ARWEN_TAG = "tolkienmobs:arwen";
+    /** How far from Elrond's own post she is stood, and how far from it she is allowed to stroll. */
+    private static final int ARWEN_STEP = 3;
+    private static final int ARWEN_HOME = 10;
     /**
      * The Wood-troll Legolas names, and the tag of the one body his page is about.
      * <p>
@@ -2352,10 +2363,59 @@ public final class Campaign extends SavedData {
         BlockPos city = CityCommands.plantedCorner(level);
         if (city != null) {
             standCityFolk(level, city, CityCommands.plantedFolk(level));
+            standArwen(level, valley);
             return;
         }
         standValleyElves(level, valley);
         standValleyFolk(level, valley);
+        standArwen(level, valley);
+    }
+
+    /**
+     * Stands Arwen in Elrond's house, a step from wherever he is keeping it.
+     * <p>
+     * She is one of the valley's own people and not a page's: no giver tag, no work to hand and no gold
+     * name, just a body homed to the room she was put in. Her post is read off Elrond rather than written
+     * down, because he keeps the house from the library door while only the valley is pinned and from the
+     * build's own mark once the city is planted - a step to his side is the same room either way. She is
+     * found again by her tag, so a visit stands nobody twice and one that was killed is put back on the
+     * next look. Her name is the whole of the art: {@code HumanRender} asks for
+     * {@code middle-earth/<slug>.png} under the name a body is wearing.
+     */
+    private static void standArwen(ServerLevel level, Places.Place valley) {
+        Entity him = null;
+        for (Entity seen : level.getEntities((Entity) null, new AABB(valley.centre()).inflate(VALLEY_CITY),
+                found -> found.entityTags().contains(ARWEN_TAG) || found.entityTags().contains(ELROND_TAG))) {
+            if (seen.entityTags().contains(ARWEN_TAG)) return;
+            him = seen;
+        }
+        BlockPos post = arwenStand(level, valley, him);
+        if (post == null) return;
+        Entity entity = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
+        if (!(entity instanceof Mob elf)) return;
+        elf.snapTo(post.getX() + 0.5D, post.getY(), post.getZ() + 0.5D,
+                level.getRandom().nextFloat() * 360.0F, 0.0F);
+        elf.setPersistenceRequired();
+        elf.addTag(ARWEN_TAG);
+        elf.setHomeTo(post, ARWEN_HOME);
+        elf.setCustomName(Component.literal(ARWEN));
+        elf.setCustomNameVisible(true);
+        level.addFreshEntity(elf);
+    }
+
+    /**
+     * The ground she keeps: a step from Elrond while he is standing, and his own step from the middle of
+     * the square when he is not - the library door the line keeps him at - so her room is his room in a
+     * world that has only the valley pinned as well as in one whose city stands.
+     */
+    @Nullable
+    private static BlockPos arwenStand(ServerLevel level, Places.Place valley, @Nullable Entity him) {
+        BlockPos beside = him == null ? null : him.blockPosition().offset(ARWEN_STEP, 0, 0);
+        if (beside == null) {
+            int[] step = VALLEY_STANDS.getOrDefault(ELROND_TAG, new int[]{0, 0});
+            beside = valley.centre().offset(step[0] + ARWEN_STEP, 0, step[1]);
+        }
+        return floorNear(level, beside);
     }
 
     /**
