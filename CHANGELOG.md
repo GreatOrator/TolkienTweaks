@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Dol Guldur's timber and trees are Mirkwood's now.** Every wooden thing in the cut is the mirkwood
+  family, and its trees are Mirkwood trees, so the fortress lands in Mirkwood without reading as imported:
+  **37,621 blocks** - oak, dark oak and birch logs to `log_mirkwood` (7,329), oak and birch wood to
+  `wood_mirkwood` (164), the oak fence to `fence_mirkwood` (6), and every leaf in the box - the canopy on
+  the hill as much as any on the build - to `hardened_leaves_mirkwood` (30,122). Logs and wood keep their
+  axis and the fence keeps its connections; the leaves lose their state, because hardened mirkwood leaves
+  are a plain block where a vanilla leaf carries distance, persistent and waterlogged. Hardened and not
+  `leaves_mirkwood`, so the trees in the cut do not decay or shed once they stand in a world. The vines
+  stay vines and the nether brick fence stays nether brick - neither is wood, and the stone work is the dark
+  family from before. **Checked:** the counts read back out of the pieces, the mirkwood blockstates and
+  models present, and before/after renders drawn from the pieces - same geometry, green canopy and then
+  Mirkwood's. See `docs/dolguldur.md`.
+
 - **Dol Guldur is built in the mod's dark stone now.** The cut came out of the save in vanilla stone brick;
   its whole stone-brick and cobble material is now the mod's dark stone family, through the foundation
   courses - **12,046 blocks in 16 of the 33 pieces**: stone bricks, cracked and mossy to dark stone bricks,

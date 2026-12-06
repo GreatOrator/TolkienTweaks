@@ -31,9 +31,9 @@ and none is.
 
 ## What the box holds
 
-**1,005,407 blocks, 42 kinds, 199 block states.** It is a fortress standing on a hill and not a building on
+**1,005,407 blocks, 37 kinds, 162 block states.** It is a fortress standing on a hill and not a building on
 air: the cut carries the ground the fortress is set into, which is what the markers ask for - stone, dirt,
-coarse dirt, red sand, podzol, grass, oak leaves and the dark oak of the wood inside it.
+coarse dirt, red sand, podzol and grass, with every log and every leaf in it now Mirkwood's.
 
 | the build's own material | blocks |
 | --- | --- |
@@ -71,16 +71,35 @@ or double, walls keep the sides they connect to.
 | mossy cobblestone | mossy cobbled dark stone | 7 |
 | mossy cobblestone wall | mossy cobbled dark stone wall | 3 |
 
-**12,046 blocks, in 16 of the 33 pieces** - the other 17 are pure hillside and had nothing to swap. Nothing
-else moved: the hill's stone, dirt, red sand, podzol and grass, its leaves and wood, the cobwebs, the iron
-bars, the glass and the fire are the ones the save had. Plain `stone` is deliberately not in the swap,
-because the stone in this box is the hill the fortress stands on and not the build.
+**12,046 blocks, in 16 of the 33 pieces** - the other 17 are pure hillside and carry none of the stone work.
+Nothing else moved for this swap: the hill's stone, dirt, red sand, podzol and grass, the cobwebs, the iron
+bars, the glass and the fire are the ones the save had. Plain `stone` is deliberately not in it, because the
+stone in this box is the hill the fortress stands on and not the build.
+
+### Wood and leaves
+
+The timber and the trees go the same way, so the build reads as Mirkwood's own and lands in Mirkwood without
+looking imported:
+
+| the save had | the cut wears | blocks |
+| --- | --- | --- |
+| oak, dark oak and birch logs | mirkwood log | 7,329 |
+| oak and birch wood | mirkwood wood | 164 |
+| oak fence | mirkwood fence | 6 |
+| oak, birch and jungle leaves | hardened mirkwood leaves | 30,122 |
+
+**37,621 blocks.** The logs and the wood keep their axis and the fence keeps the sides it connects to. The
+leaves lose their state entirely: `hardened_leaves_mirkwood` is a plain block - the mod's own frozen leaf,
+the one its hardened-Mirkwood trees are grown from - while a vanilla leaf carries distance, persistent and
+waterlogged, so those go with the swap. Hardened and not `leaves_mirkwood` so the trees in the cut do not
+decay or shed once they are standing in a world. The vines stay vines - they are not wood - and the nether
+brick fence stays nether brick.
 
 The palette is checked against the pieces themselves, not by eye: every swapped block was counted out of
-the cut after the edit, and the family's blockstates and models exist under `src/generated/resources`. The
-before and after were also drawn from the pieces to look at - the same geometry, the fortress's own material
-in grey and then in the dark family, with the hill and canopy left out in one view so the walls and their
-foundations can be seen.
+the cut after the edit, and the blockstates and models for the dark stone and the mirkwood families exist
+under `src/generated/resources`. The before and after were also drawn from the pieces to look at - the same
+geometry, the fortress grey and then dark, the canopy green and then Mirkwood's - with the hill and canopy
+left out in one view so the walls and their foundations can be seen.
 
 ## The pieces
 
