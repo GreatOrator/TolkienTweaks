@@ -224,9 +224,13 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_6552_-3838_7244_-3999", Kind.WILD, false, at(6552, -3838),
                     at(7244, -3999), null, false),
             new Named("tolkienmobs:roads/planned_7244_-3999_8228_-6351", Kind.WILD, false, at(7244, -3999),
-                    at(8228, -6351), null, false)
+                    at(8228, -6351), null, false),
 
             /* Old Forest Road */
+            new Named("tolkienmobs:roads/planned_8228_-6351_8433_-3656", Kind.WILD, false, at(8228, -6351),
+                    at(8433, -3656), null, false),
+            new Named("tolkienmobs:roads/planned_8433_-3656_8552_-3656", Kind.WILD, false, at(8433, -3656),
+                    at(8552, -3656), null, false)
             );
 
     public static final List<Route> ROUTES = new CopyOnWriteArrayList<>(network(List.of()));
