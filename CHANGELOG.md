@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Every block on the chapter-one walk sheet is now checked against the code, and not one of them was wrong.**
+  `tools/verify_walk_blocks.py` reads `Marks.VISITED`, `Pins.SOURCE`, `Sites.STANDING`, the four crags' marks,
+  `ArdaMap.hobbitonMilestone()` and `gundabadStone()` and `TownHalls.key` out of the Java rather than by hand, then
+  reads the sheet through them three ways: every one of its 74 block numbers must be a block one of those tables
+  writes; each stop section may carry only its own keys' blocks, so a right number under a wrong label fails; and the
+  route table's nineteen steps must follow `Campaign.PAGE_LINES` - the fifteen pages in the order the speakers hand
+  them over, 1-1 through 25, with each step's giver and turn-in checked, the three cave readings folded back to the one
+  page they belong to. It exits non-zero on a drift, and was run against seven deliberately broken copies of the sheet
+  (a wrong milestone, a swapped keeper, an arrival off by one, two steps out of order, a wrong giver, 1-1 handed over
+  by Elrond, 1-1 answered by Glorfindel) to prove it fails rather than passing quietly. **The sheet was right as it
+  stood:** nothing was corrected, and the one herald reading the check turned on - page 1-1 given by nobody, which is
+  the hall's herald, and taken back by Elrond - is what `Campaign` says in its comment and in the page's own two
+  fields. **Checked:** `compileJava` exit 0, `git diff --check` clean, no lone LF in a touched file. **Not seen in a
+  world:** the numbers and the order, not the ground.
+
 - **The scouting list's pin table is read out of the code again, and Rivendell is where the city actually stands.**
   `docs/quest-locations.md` still carried the numbers the list was written with before any of the ground was walked -
   Rivendell at 5,200, 75, -3,370 and Elladan's camp at 4,634, 92, -3,314 - so the one table a scout takes into the

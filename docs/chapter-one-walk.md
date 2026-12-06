@@ -4,7 +4,8 @@ A test sheet for the quest phase of chapter one. Every block on it is read out o
 `Marks.VISITED` for an arrival, `Pins.SOURCE` for a build, `Sites.STANDING` and the camp `.stone` keys for a milestone,
 `Sites.SCENERY` for the body a build carries - so the sheet and the world cannot disagree about the number, only about
 whether the thing is actually there. **Compiled 6 December 2026. Not walked:** nothing on this page has been seen in a
-world, it is the tables read against each other.
+world, it is the tables read against each other - and every block, label and step on it is checked against those tables
+by `tools/verify_walk_blocks.py`, which exits non-zero the moment one drifts.
 
 The pictures are beside it: `images/arda-map-places.png` is the whole of Arda with every confirmed pin, milestone and
 road end, and `images/arda-map-places-chapter-one.png` is the Trollshaws drawn out at two blocks to the pixel, which is
