@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The pads' field clearance has a tool.** `tools/carn_field_clearance.py` reads the five pads out
+  of `ArdaHolds` and the field's sizes, chunk and margin out of `FieldFeature`, and re-derives the
+  shares `docs/carn-dum-region.md` quotes - 84.5%, 63.4%, 85.7%, 91.7% and 86.1% - weighting a
+  draw the way the generator makes one: a width, a depth, then a corner. It also says whether a
+  belt holds each pad, because a pad outside both rectangles is never asked for a field. **Not
+  seen in a world:** arithmetic on the generator's numbers, as the region note says.
 - **A field can land on every one of the five Fasach pads, so the generator refuses them.** A field
   is one chunk's work - 9 to 14 by 7 to 14 inside the chunk's own 14-square interior - and a pad is
   16 to 26 across, so measured over the rectangles each pad's chunks can draw, 63% to 92% of them

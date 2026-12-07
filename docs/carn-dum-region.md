@@ -227,8 +227,10 @@ keep 60 from each other.
 
 **The fields keep off the pads.** A field is one chunk's work - 9 to 14 by 7 to 14 inside the
 chunk's own 14-square interior - and a pad is 16 to 26 across, so the generator can lay one
-over every one of the five. Measured over the rectangles each pad's chunks can draw: 84.5% of
-those over Falroid's farmhouse would touch its 20 square, 336 of them lying wholly on it;
+over every one of the five. `tools/carn_field_clearance.py` reads the pads out of `ArdaHolds`
+and the field's sizes out of `FieldFeature`, and weights a draw as the generator draws it - a
+width, a depth, then a corner - so the shares cannot drift from the code: 84.5% of the draws
+over Falroid's farmhouse would touch its 20 square, 336 of its rectangles lying wholly on it;
 63.4% of the second farmhouse's; 85.7% of the cottage's, 99 of its 144 columns at worst;
 91.7% of Larran's barn's; and 86.1% of Falroid's barn's. Nothing in the generator refused
 them: a pad is level to within two blocks, which is the whole of the relief a field allows,
