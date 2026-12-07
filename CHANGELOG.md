@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The hold mouth is drawn, and serves both holds.** Gath Wor and Dan Gurch needed one piece - a rock face
+  30-40 wide with a gate in it and a yard behind - and nothing in the pack is a gate cut into a slope, so
+  `tools/carn_hold_mouth.py` draws it the way the palisade was drawn: `carn_hold_mouth.nbt`, 34 by 19 by 30,
+  34 wide across the face with a crest 13 to 18 broken by a fixed hash, a gatehouse of iron stone brick in a
+  recess cut over the six-wide, four-tall passage, two Fangorn posts under a raised morguliron portcullis, and
+  a yard 32 by 27 behind it - cobbled mountain stone under moss and gravel, walls seven to ten high so the
+  face over them is a cliff, wall torches, and a forge with campfires, barrels, a chest and stacked timber at
+  the back. The same file turned on the spot serves the second hill. Every block is the mod's own and was
+  checked against `TolkienBlocks` before the file was written, which read back 3,759 cells matching.
+  `docs/images/carn-dum-hold-mouth.png` draws it front on and in the round. **Not seen in a world.**
+
 - **The fields stay in their chunk and stand on their own ground.** Two faults in `FieldFeature`: a field was
   drawn round its origin, so one placed near a chunk edge laid part of itself in a neighbour the decoration
   had not reached - it is now kept inside its own chunk with a margin at the edge, as a marsh pool is, and is

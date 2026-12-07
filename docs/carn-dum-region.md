@@ -117,14 +117,17 @@ could stand in for. It is the one build on the sheet read from a kilometre.
 
 A hold cut into the north-east crags. Ground **184**, mask 155, and **49 over a district against 8 over a
 building**: the mouth is level and the ground falls away from it, which is the shape a gate cut into a slope
-wants. **Still needed:** a rock face 30-40 wide with a gate and a yard behind it - item 4 below, and the same
-piece again at Dan Gurch.
+wants. **Sourced:** the hold mouth - `carn_hold_mouth.nbt`, 34 by 19 by 30, a rock face with a six-wide gate
+and a yard 27 deep behind it, drawn by `tools/carn_hold_mouth.py` rather than cut from a save. **Still
+needed:** the ground under it, which is the hill the face is set into - the piece carries the mouth and the
+yard, and the slope outside it is the drawing's.
 
 ### 8. Dan Gurch
 
 The second hold, in the south-east: ground **165**, mask 82, **50 over a district against 8 over a building**
-- the same shape as Gath Wor, and **the same piece twice** is the honest answer to sourcing it: the hold mouth
-of item 4, which does not exist yet.
+- the same shape as Gath Wor, and **the same piece twice** is the honest answer to sourcing it:
+`carn_hold_mouth.nbt` serves this mouth as it serves that one, turned to face its own slope, so the two holds
+are one piece of stonework and two hills.
 
 ### 9. Aughaire
 
@@ -201,19 +204,17 @@ drawing.
 
 ## What is sourced, and what is still needed
 
-**In `carndum/` and ready to stand:** the landmark tower; the gate, wall run, wall corner and corner tower for
-Urugarth; the palisade's run, corner and gate; five pieces of town; the two village pieces and the barrow; the
-farmhouse; and the **great barn** - twenty files, every one in Carn Dum's own stone and Fangorn oak, drawn on
-`docs/images/carn-dum-wall-kit.png`, `docs/images/carn-dum-palisade.png`, `docs/images/carn-dum-town-kit.png`
-and `docs/images/carn-dum-barn.png`. `tools/carn_wall_kit.py`, `tools/carn_palisade.py`,
-`tools/carn_town_kit.py` and `tools/carn_barn.py` make them and read each file back. None has been stood in a
-world.
+**In `carndum/` and ready to stand:** the landmark tower; the hold mouth, which serves Gath Wor and Dan Gurch;
+the gate, wall run, wall corner and corner tower for Urugarth; the palisade's run, corner and gate; five
+pieces of town; the two village pieces and the barrow; the farmhouse; and the great barn - twenty-one files,
+every one in Carn Dum's own stone and Fangorn oak, drawn on `docs/images/carn-dum-wall-kit.png`,
+`docs/images/carn-dum-hold-mouth.png`, `docs/images/carn-dum-palisade.png`,
+`docs/images/carn-dum-town-kit.png` and `docs/images/carn-dum-barn.png`. `tools/carn_wall_kit.py`,
+`tools/carn_hold_mouth.py`, `tools/carn_palisade.py`, `tools/carn_town_kit.py` and `tools/carn_barn.py` make
+them and read each file back. None has been stood in a world.
 
 **Still needed, in the order it is worth having:**
 
-- **The hold mouth** for Gath Wor and Dan Gurch - a rock face 30-40 wide, a gate in it and a yard behind, and
-  the same piece used twice. The largest hole in the list, and nothing in the pack is a gate cut into a slope:
-  `key_structures/shelter_cave` is a hillside shelter with no face and no gate.
 - **Retaining walls and stairs** for imlad Balchorth, where the town drops 40 over a district: the stairs can
   be courses of the wall, the retaining wall is a piece nobody has.
 - **A house 8-12 wide** for Aughaire. The smallest the pack has is `orcs/orc_tower` at 12, filed as
@@ -337,6 +338,32 @@ own fog, water and ground: it is in the biome source's own list and in the swamp
 the fen has mud under it rather than the upland's grass. **Not seen in a world:** every one of the three is
 compiled on the drawing's own numbers and has not been walked, so field size against the two steadings - and
 whether the fen reads as 40% water or as a flat with ponds in it - is what to look at first.
+
+## The hold mouth
+
+The two holds, Gath Wor in the north-east and Dan Gurch in the south-east, are the same piece twice: a rock
+face with a gate in it and a yard behind, 34 wide, 19 tall and 30 deep, drawn by `tools/carn_hold_mouth.py` on
+the palisade's pattern - a generator rather than a cut, because nothing in the pack is a gate into a slope.
+
+- **The face** is 34 wide and 13 to 18 tall, `mountain_stone` broken by courses of `cobbled_mountain_stone`
+  and `mossy_cobbled_mountain_stone`, shouldered up at both ends and broken along the crest, with a plinth of
+  rock stepping into the yard at its foot so it is thicker at the bottom than at the top.
+- **The gatehouse** stands in a recess cut into the rock over the gateway: brick courses up to the height of
+  the step beside them, then a stepped pediment and a keystone, in `iron_stone_bricks` with its cracked and
+  chiseled courses. The passage is six wide and four tall, right through the face.
+- **The gate** is two `log_fangornoak` posts under a `morguliron_bars` portcullis raised into the lintel, so
+  the way in is open and the gate is visibly a gate rather than a hole.
+- **The yard** is 32 by 27 behind the gate, floored in `cobbled_mountain_stone` with moss and gravel in it,
+  walled two blocks thick and seven to ten high, lower than the face so the hill over it is a cliff and not a
+  wall's equal. `wall_torch_fangornoak` on both side walls and either side of the passage light it, and the
+  back holds a forge of chiseled brick with two campfires, barrels, a chest and timber stacked against the
+  wall.
+
+The piece is cut face north and yard south, so either hold gets it by turning it on the spot, and the crest
+and the wall tops are broken by a fixed hash rather than by chance: the same file is the same hill every time.
+`docs/images/carn-dum-hold-mouth.png` draws it front on and in the round. **Not seen in a world:** the face
+has not been set into a slope, so how much of the 19 blocks of it stands clear of the hill - and whether the
+yard wants its own floor raised - is what the pins' crags will say.
 
 ## What is not known
 
