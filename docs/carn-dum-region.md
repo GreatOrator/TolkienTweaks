@@ -103,6 +103,47 @@ and terraces, not a grid. **Sourced:** the Himbar kit, piece for piece, and the 
 and corner - `carn_terrace_wall.nbt`, `carn_terrace_stair.nbt` and `carn_terrace_corner.nbt`, in "The
 terrace wall" below. 329 from Barad Gularan.
 
+#### How it stands
+
+The site is one flank of the valley, not its floor. From `x 4170` to `4222` and `z -7604` to `-7469` the drawn
+ground climbs **140 to 172** in 135 blocks - near one in four, flattening at the head - and five terraces
+carry it, six apart, each 52 long and 27 deep, stepping south:
+
+| terrace | level | ground under it | what stands on it |
+|---|---|---|---|
+| 1 | 144 | 140 to 148 | the well and a hut, and the way in at the stair's foot |
+| 2 | 150 | 144 to 155 | `carn_town_house_b` and a hut |
+| 3 | 156 | 152 to 164 | `carn_town_house_a` and a hut |
+| 4 | 162 | 158 to 166 | `carn_town_house_a` and a hut |
+| 5 | 168 | 163 to 172 | `carn_town_hall`, its door to the pin |
+
+The ladder is the ground's own: the five pads' medians are 144, 149, 157, 163 and 167, so every terrace lands
+within four of the ground it replaces and the mean gap is 1.9. Six is the step because that is what the
+flank gives over 27 deep; the wall's nine rows are then sunk three and show six, which is the sheet's own
+figure, and the same 27 deep gives the run's 18 and the corner's 9 without a cut.
+
+**The front of each terrace is three pieces** - a corner, the stair's seven, and two runs - so the 52 is not
+a cutting: `carn_terrace_corner` for its nine, the stair through the gap, then 18 and 18. The ground falls
+one to six along that front, which is why it is three pieces and not one: each is sunk to its own end's
+ground, so the wall steps down the hill in courses rather than in a ramp. The west side of each terrace is
+the corner's nine and one run.
+
+**The stairs fall at the west end of every step**, four of them, 7 wide, climbing six. The flight is nine
+long for a six step, so its top two treads are set into the terrace above - buried the way the wall's plinth
+is - and the four line up in `x 4179..4186` from 144 to 168, so the town has one stair from its foot to its
+head. Below the first wall the ground flattens to 141 and then to 129 by `z -7700`: that is the valley floor,
+and the way in.
+
+**The pin is a sixth step, and it is three, not six.** At `4190,-7458` the ground is **171**, three above the
+hall's terrace, so it is a bank and a shelf rather than a wall - the site's own pin stands on it, and so does
+the way up to Barad Gularan. South of it the ground climbs again, 183 by `z -7372` and 192 by `-7316`: that
+is the crag's foot, where a terrace would be a cutting, so the town ends.
+
+`docs/images/carn-dum-balchorth.png` draws it from `arda_ground` - the five rows from above and a cut at
+`x 4206` - and `tools/carn_balchorth_view.py` makes that sheet. **Not seen in a world:** nothing here is
+placed or built, so whether the fronts read as terraces from below, and whether four flights up are enough
+to walk 24, is the ground's to say.
+
 ### 5. Gorthwail
 
 The hall on the north-west edge, above Fasach-Falroid's fields. Ground **86**, 9 over a building and 26 over a

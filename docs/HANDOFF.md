@@ -2447,8 +2447,7 @@ is sited too, on pad 1 at 4,168, -7,912. The three jobs the sheet called ground 
 `ArdaDistricts` holds the five rectangles over the pins, `FieldFeature` lays the two Fasachs' fields,
 `angmar_pines` plants Gorochlad's and Maechad's belts - on vanilla spruce trunks under the mod's pine needles,
 which is the base game's own pine and needs no wood of its own - and `malenhad` is a new biome the map answers
-inside the fen, all three kept to their own rectangle by `DistrictModifier`. `docs/carn-dum-region.md` carries
-what is still missing: retaining stairs for imlad Balchorth, the last piece of art the
-country asks for, filed as `carn_terrace_wall`, `carn_terrace_stair` and `carn_terrace_corner` and drawn in
-`docs/images/carn-dum-terrace.png`. **Not seen in a world:** no piece of the thirty has been stood
+inside the fen, all three kept to their own rectangle by `DistrictModifier`. `docs/carn-dum-region.md` carries the piece list, which is now complete, and how imlad
+Balchorth stands: five terraces at 144, 150, 156, 162 and 168 under the pin, six apart, 52 by 27,
+the stair through every step - drawn in `docs/images/carn-dum-balchorth.png`. **Not seen in a world:** no piece of the thirty has been stood
 anywhere, no camp walked, and none of the districts visited.

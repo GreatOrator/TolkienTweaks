@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **imlad Balchorth stands as five terraces, and the site says where they go.** Measured from
+  `arda_ground` over `x 4170..4222`, `z -7604..-7469`: the flank climbs 140 to 172, and five terraces six
+  apart carry it - 144, 150, 156, 162, 168, each 52 by 27, with a mean gap of 1.9 between the ground and the
+  level it is cut to and no block more than four off. The front of each is a corner, the stair's seven and
+  two runs, so the wall steps down the hill in courses instead of in a ramp; the four flights line up in
+  `x 4179..4186`, one stair from foot to head. The pin at `4190,-7458` is 171 - a bank three above the hall,
+  not a wall - and the crag past it is 183, where a terrace would be a cutting. The rows and what stands on
+  each are in `docs/carn-dum-region.md`, drawn in `docs/images/carn-dum-balchorth.png`. **Not seen in a
+  world.**
 - **The terrace kit turns a corner.** `carn_terrace_corner.nbt` is the wall's own section through a right
   angle: 9 by 9 and 9 high, two legs of nine, with the same plinth, face, string course, last course and
   coping, pilasters on both leg ends and six out, and a chiseled quoin where the two faces meet at the outer
