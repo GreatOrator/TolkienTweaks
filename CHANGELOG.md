@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 
 
+- **What a Malenhad marsh pass would take.** `docs/malenhad.md` reads the sheet's marsh at `3680, -7040` (ground
+  **82**) and finds **at least 103,008 blocks** of low ground over about **400 chunks**, 79 to 92, median 84, with
+  **34% of it already drawn as water** - and all of that water **river rather than lake** (572 samples to 0), so it
+  is one block deep over ground at its own level and the lake bed never applies. What is missing is everything
+  below the drawing's 8-block pixel: mud, reeds, drowned stumps and the pools in the hollows, and the pack already
+  has the parts - `tolkienmobs:reed` (a cane that takes any wet-footed root with water within 3),
+  `MudSplatterFeature` (grass to `minecraft:mud`), `StumpFeature` (a fangornoak stump in rooted dirt with a dead
+  bush, though its predicate wants grass), `MarshPoolFeature` (a disc of 3 to 8 whose water line is the lowest
+  ground in it, cut up to 3, lip 3, depth 3, one chunk), and the whole `marshesGen` furnish behind the MARSHES and
+  DEAD_MARSHES biomes. **Generation cannot supply it:** a country is chosen per drawn cell with its own height
+  (`Country.MARSHES` is 64 by 3, Angmar is 79 to 92), `ArdaBiomeSource`'s overlays are water biomes only, and a
+  generated chunk keeps its biome and ground. So it wants a **script** - `tools/marsh_fill.py` in the
+  `cut_world.py` family, not a template and not a `/tmcut`-style job - reading the water the save already has and
+  writing mud, reeds, stumps and pool beds round it. **Two decisions are called out:** the fen will freeze
+  (`angmarGen` adds surface freezing, and no per-district biome can stop it), and the stumps need either a widened
+  `placeOn` or script-placed blocks. **Checked:** the numbers were re-read from `arda_ground` and the water masks
+  as the doc was written, and the doc contains no unreplaced token. **Not seen in a world:** nothing built,
+  flooded or written, and no marsh script exists yet.
+
 - **Angmar's districts are pinned, so the sheet can be sourced against.** `docs/carn-dum-region.md` puts every
   named place on the Angmar reference sheet on a block of Angmar's own cells, with the ground under it: **the nine
   the sheet builds** - Carn Dûm `4264,-8000` (88), Urugarth `4200,-7820` (107), Himbar `4470,-7980` (89), imlad
