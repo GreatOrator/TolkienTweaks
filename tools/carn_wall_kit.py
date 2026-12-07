@@ -2,7 +2,8 @@
 """Swaps Carn Dum's wall kit into its own materials and cuts the pieces Urugarth needs.
 
 `docs/carn-dum-region.md` asks for a gatehouse 40-60 wide with a 5-7 passage, wall runs 24-32 and a
-corner tower 16-20. The owner's `carn_dum_wall.nbt`, in the project's root, is the first of those: 56
+corner tower 16-20. The owner's `carn_dum_wall.nbt`, in the project's root, was the first of those (it was
+removed after the cut, the three pieces below being the record of it): 56
 long, 15 tall, 19 deep, a hollow curtain wall with a walkway inside it, a 6-wide passage through it and
 a square tower either side of the gate. This tool reads that file and writes three pieces of it:
 
@@ -148,6 +149,10 @@ def main(argv):
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--write', action='store_true', help='write the pieces')
     args = parser.parse_args(argv[1:])
+
+    if not SOURCE.exists():
+        raise SystemExit('%s is gone: the gate, run and corner it cut were written in 56733312 and are committed. '
+                         'Put the file back to cut them again.' % SOURCE.name)
 
     source, source_size = read(SOURCE)
     gate = swap(source)

@@ -208,11 +208,21 @@ drawing.
    `docs/images/carn-dum-wall-kit.png` draws all five of them. **Not seen in a world:** no piece of the kit
    has been stood anywhere.
 3. **The town kit** for Himbar and imlad Balchorth: wall 8-10 with a gate, 3-4 houses 12-20, plaza or well,
-   hall, retaining walls and stairs.
+   hall, retaining walls and stairs. **Sourced, in `carndum/`:** `carn_town_house_a.nbt`, 20 by 19 by 19, from
+   `orcs/orc_hut`; `carn_town_house_b.nbt`, 15 by 14 by 20, from `orcs/orc_hall_2`; `carn_town_hut.nbt`, 13 by
+   12 by 14, from `orcs/orc_tent`; `carn_town_hall.nbt`, 35 by 34 by 22, from `orcs/orc_hall`; and
+   `carn_town_well.nbt`, 12 by 11 by 14, from `micheldelving/well`. The wall and its gate are the gate piece
+   in item 2, and a line of the run tiles the 8-10 wall this item asks for.
 4. **The hold mouth** for Gath Wor and Dan Gurch: a rock face 30-40 wide with a gate and a yard, twice.
 5. **The village kit** for Aughaire - 2-3 houses 8-12 and a chief's hall 16-20 - and the hall for Gorthwail at
-   30-40 with a palisade.
-6. **The farm steading** for the two Fasachs: farmhouse 12-16, barn 12 by 20, and field ground.
+   30-40 with a palisade. **Sourced:** `carn_village_farm.nbt`, 16 by 16 by 28, from `orcs/orc_farm`;
+   `carn_village_tower.nbt`, 12 by 22 by 13, from `orcs/orc_tower`, which is the closest the pack comes to the
+   8-12 house; and for the chief's hall at 16-20, `carn_town_house_b.nbt` from item 3. Gorthwail's hall at
+   30-40 is `carn_town_hall.nbt`, the same 35-wide piece, and the barrow the pack already had is
+   `carn_barrow.nbt`, 27 by 20 by 25, cut from `key_structures/tombom`.
+6. **The farm steading** for the two Fasachs: farmhouse 12-16, barn 12 by 20, and field ground. **Sourced:**
+   `carn_dum_farmhouse.nbt`, 20 by 20 by 27, the owner's own piece, swapped in place - it carries its own
+   field and crop, so the ground comes with it. A barn 12 by 20 is not sourced yet.
 
 In the pack already, needing no new art: the castle; `orcs/` for the camps (tent, hut, hall, hall_2, farm,
 butcher, lava pit, ram, tower); `key_structures/shelter_cave` for a hold out of a hillside; `tombom` for the
@@ -221,6 +231,20 @@ fangornoak, deadwood, pine leaves, brambles, moss patch, living roots.
 
 The land comes before most of it: the marsh is the only one of these that no existing tool can do, and without
 it the west stays a plain with standing water drawn on a picture.
+
+## The town and village kits, and how they were swapped
+
+`tools/carn_town_kit.py` reads each of the pieces above out of the pack's own `structure/` folder, swaps its
+palette by material and writes the copy into `carndum/`: vanilla stone to Angmar's mountain stone, cobblestone
+to cobbled mountain stone, stone brick to iron stone brick with its cracked, chiseled and cut courses, bricks
+to dark stone brick, smooth sandstone and quartz to smooth mountain stone, andesite to mountain stone, and
+every oak and spruce piece - logs, planks, stairs, slabs, fences, gates, doors, trapdoors, buttons, plates,
+ladders - to Fangorn oak, with iron bars to morguliron and wall torches to the mod's own. Every target name is
+read out of `TolkienBlocks` first, so a block the pack does not have is dropped rather than written. What is
+left alone is the ground and the crops, and the pieces' own dressing: wool, beds, carpets, chests, barrels,
+furnaces, signs, torches and glass. Red wool is the orcs' colour and reads as a banner in Angmar as well as it
+did where it came from. `docs/images/carn-dum-town-kit.png` draws all nine of them. **Not seen in a world:**
+none of the nine has been stood on ground.
 
 ## What is not known
 

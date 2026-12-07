@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The town and village kits are in Angmar's materials, in `carndum/`.** Nine pieces the pack already had:
+  `carn_town_house_a` (20 x 19 x 19, from `orcs/orc_hut`), `carn_town_house_b` (15 x 14 x 20, from
+  `orcs/orc_hall_2`), `carn_town_hut` (13 x 12 x 14, from `orcs/orc_tent`), `carn_town_hall` (35 x 34 x 22,
+  from `orcs/orc_hall`), `carn_town_well` (12 x 11 x 14, from `micheldelving/well`), `carn_village_farm` (16 x
+  16 x 28, from `orcs/orc_farm`), `carn_village_tower` (12 x 22 x 13, from `orcs/orc_tower`), `carn_barrow`
+  (27 x 20 x 25, the pack's own `tombom`) and the owner's `carn_dum_farmhouse` (20 x 20 x 27), swapped in
+  place. `tools/carn_town_kit.py` swaps by material - mountain and iron stone, dark stone brick, Fangorn oak,
+  morguliron - holds every target name to `TolkienBlocks`, and reads each file back;
+  `docs/images/carn-dum-town-kit.png` draws all nine. The root `carn_dum_wall.nbt` is removed now that its
+  gate, run and corner are cut. **Not seen in a world:** none of the nine is placed.
+
 - **The landmark tower and Urugarth's wall kit are in Carn Dum's own stone.** `carndum/carn_dum_tower.nbt` is
   swapped in place - 23 by 71 by 23, cobbled mountain stone, iron stone brick, `dark_stone_bricks` where it
   was nether brick, `morguliron_bars` for its spires - with its black wool core, beacons and glowstone left as
