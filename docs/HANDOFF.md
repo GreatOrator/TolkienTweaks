@@ -2437,6 +2437,38 @@ block, cobbled, mossy cobbled, bricks, cracked, mossy and chiseled bricks and sm
 button and pressure plate. **Not seen in a world:** compiled only, and the datagen output was written by hand because
 `runData` still dies in `createMinecraftArtifacts`; the JSON matches what the providers emit.
 
+## The Withywindle, and the wood's two names: 7 December 2026
+
+The owner's ask was the wood's stream drawn into the river layer - "use the center tmtp for the old forest for
+the start, then from there wind it to the brandywine river", 5 to 9 blocks wide and not a straight line.
+`Reference/withywindle.png` is the course: out of the wood's east, west along its north side, then
+south-southwest into the river. The world's own drawing is not the book's: `locate biome tolkienmobs:old_forest`
+answers around 1,080-1,472 by z 956-1,280, which is the country's cell 11-12 by 22 and the anchor `/tmtp` uses,
+1,280, 1,280 - the Bucklebury pin at z -3,432 is a different part of the map and not where the wood is - and the
+nearest Brandywine is the band at x 168-264 between z 1,200 and 1,350, named 5 in `river-names.png`. So the
+mouth is at 262, 1,230, not by Bucklebury.
+
+The river is not painted into `rivers.png`: eight blocks to the pixel cannot draw it. A one-cell band would be
+a staircase of eight-block squares a thousand blocks long, and the game's own narrowing would leave six blocks
+at its best and nothing where the country falls. It is baked instead as `withywindle.png` at three blocks to
+the pixel, the way the Bruinen's corner is - `window`-style resample of the coarse mask for the base, so the
+Brandywine inside the window keeps the shape it has, and the course painted over it at nine blocks - and
+`ArdaMasks` reads the window ahead of the coarse cell in `river()`, `waterCell()` and `riverCell()`. `fine()`
+took a width and a depth rather than the Bruinen's own, and `fineWater()` is the one test the three readers
+share. `tools/arda_masks.py --withy` writes the sheet from the mask as it stands, and the full bake calls the
+same function after the fork and the north turn.
+
+**Seen in a throwaway world** made from this build: `if block` water at y 63 and 64 and `if biome
+tolkienmobs:river` at all eleven points probed along the course, from the anchor to the mouth. **Not seen:** the
+channel's look from the ground, and whether the banks read as a stream rather than a canal - the sheet is
+nine blocks across from end to end.
+
+The wood's two templates are named in the same session. `Sites.TOMBOM` and `Sites.OLD_MAN_WILLOW` are
+`tombom.nbt` and `old_man_willow.nbt`; `PinCommands.BUILDINGS` carries `tombom`, `bombadil`, `willow` and
+`oldmanwillow`, so `/tmpin build` and the command that lays a building both know them, and both are surveyed in
+`Country.OLD_FOREST` in `Sites.CANON` for the day a page names one. **Not seen in a world:** neither pinned nor
+stood.
+
 **Carn Dum's pieces are in `carndum/`, and the country's districts are grown.** Thirty files stand in
 Angmar's materials: the castle, the bridge, the tower, the hold mouth that serves Gath Wor and Dan Gurch,
 Urugarth's gate, run, corner and wall tower, five town pieces, two village pieces and the barrow, the

@@ -236,6 +236,17 @@ public final class Sites extends SavedData {
 
     public static final String WOOD_RUIN = "tolkienmobs:key_structures/ttmruin_large_2";
     /**
+     * Tom Bombadil's house, the pack's own cut, at the eastern edge of the Old Forest where the Withywindle leaves
+     * the wood. No page surveys it: the owner pins it to the ground he has walked, and a pinned structure is raised
+     * whether or not it is named in {@link #SCENERY}.
+     */
+    public static final String TOMBOM = "tolkienmobs:key_structures/tombom";
+    /**
+     * Old Man Willow on the Withywindle's own bank, the pack's other cut, pinned the same way: the tree stands where
+     * the wood was walked rather than at a country's middle.
+     */
+    public static final String OLD_MAN_WILLOW = "tolkienmobs:key_structures/old_man_willow";
+    /**
      * The chapter's own buildings, which the world raises whether or not a page has named them.
      * <p>
      * A crag, the ruin the rider is found at and Elladan's own camp are ground the campaign cuts rather than
@@ -326,7 +337,11 @@ public final class Sites extends SavedData {
             // cell is pinned for it, because a building 122 by 183 can only stand where the ground is
             // level enough to take it, and the massif is three peaks: the search has to be free to walk
             // out from the country's middle to the ground under them.
-            Map.entry(GUNDABAD, ArdaMap.Country.GUNDABAD));
+            Map.entry(GUNDABAD, ArdaMap.Country.GUNDABAD),
+            // The wood's two: a page that ever names the house or the willow surveys for it in the Old Forest, and a
+            // pin set by hand overrides that and puts it where the owner stood.
+            Map.entry(TOMBOM, ArdaMap.Country.OLD_FOREST),
+            Map.entry(OLD_MAN_WILLOW, ArdaMap.Country.OLD_FOREST));
     /**
      * The cell of the drawing a landmark the books pinpoint is asked for in, as {column, row}.
      * <p>

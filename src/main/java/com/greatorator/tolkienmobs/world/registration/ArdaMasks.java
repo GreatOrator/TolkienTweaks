@@ -41,7 +41,20 @@ final class ArdaMasks {
     private static final int BRUINEN_NORTH = -4100;
     private static final int BRUINEN_WIDE = (5400 - BRUINEN_WEST) / BRUINEN_BLOCKS;
     private static final int BRUINEN_DEEP = (-2900 - BRUINEN_NORTH) / BRUINEN_BLOCKS;
-    private static final boolean[] BRUINEN = fine("bruinen.png");
+    private static final boolean[] BRUINEN = fine("bruinen.png", BRUINEN_WIDE, BRUINEN_DEEP);
+    /**
+     * The Withywindle's own corner, baked at three blocks to the pixel for the reason the Bruinen's is.
+     * <p>
+     * The drawing's cell is eight blocks across, which cannot say a channel nine blocks wide: the wood's stream
+     * would come out as a run of whole squares between the Old Forest and the Brandywine. The window holds the
+     * wood and the water west of it, and inside it the fine sheet answers instead of the coarse one.
+     */
+    private static final int WITHY_BLOCKS = 3;
+    private static final int WITHY_WEST = 64;
+    private static final int WITHY_NORTH = 1024;
+    private static final int WITHY_WIDE = (1408 - WITHY_WEST) / WITHY_BLOCKS;
+    private static final int WITHY_DEEP = (1474 - WITHY_NORTH) / WITHY_BLOCKS;
+    private static final boolean[] WITHY = fine("withywindle.png", WITHY_WIDE, WITHY_DEEP);
     private static final byte[] LAKES = coverage("lakes.png");
     /**
      * The named rivers, one byte per cell: 0 where the channel has no name of its own and 1..4 for the
@@ -146,6 +159,9 @@ final class ArdaMasks {
         int row = Math.floorDiv(blockZ - BRUINEN_NORTH, BRUINEN_BLOCKS);
         if (column >= 0 && column < BRUINEN_WIDE && row >= 0 && row < BRUINEN_DEEP) {
             return BRUINEN[row * BRUINEN_WIDE + column];
+        }
+        if (fineWater(blockX, blockZ, WITHY_WEST, WITHY_NORTH, WITHY_WIDE, WITHY_DEEP, WITHY_BLOCKS, WITHY)) {
+            return true;
         }
         if (!drawn(blockX, blockZ)) {
             return false;
@@ -373,6 +389,10 @@ final class ArdaMasks {
                 && BRUINEN[fineRow * BRUINEN_WIDE + fineColumn]) {
             return true;
         }
+        if (fineWater(WEST + column * BLOCKS + BLOCKS / 2, NORTH + row * BLOCKS + BLOCKS / 2,
+                WITHY_WEST, WITHY_NORTH, WITHY_WIDE, WITHY_DEEP, WITHY_BLOCKS, WITHY)) {
+            return true;
+        }
         return RIVERS.length != 0 && (RIVERS[row * WIDTH + column] & 0xFF) * wet >= WATER * 255.0D;
     }
 
@@ -395,6 +415,10 @@ final class ArdaMasks {
         int fineRow = Math.floorDiv(row * BLOCKS + NORTH - BRUINEN_NORTH, BRUINEN_BLOCKS);
         if (fineColumn >= 0 && fineColumn < BRUINEN_WIDE && fineRow >= 0 && fineRow < BRUINEN_DEEP
                 && BRUINEN[fineRow * BRUINEN_WIDE + fineColumn]) {
+            return true;
+        }
+        if (fineWater(WEST + column * BLOCKS + BLOCKS / 2, NORTH + row * BLOCKS + BLOCKS / 2,
+                WITHY_WEST, WITHY_NORTH, WITHY_WIDE, WITHY_DEEP, WITHY_BLOCKS, WITHY)) {
             return true;
         }
         return RIVERS.length != 0 && (RIVERS[row * WIDTH + column] & 0xFF) * wet >= WATER * 255.0D;
@@ -838,18 +862,29 @@ final class ArdaMasks {
     }
 
     /** A mask baked over its own window at its own blocks-to-the-pixel. */
-    private static boolean[] fine(String name) {
-        boolean[] mask = new boolean[BRUINEN_WIDE * BRUINEN_DEEP];
+    private static boolean[] fine(String name, int wide, int deep) {
+        boolean[] mask = new boolean[wide * deep];
         BufferedImage image = read(name);
-        if (image == null || image.getWidth() != BRUINEN_WIDE || image.getHeight() != BRUINEN_DEEP) {
+        if (image == null || image.getWidth() != wide || image.getHeight() != deep) {
             return mask;
         }
-        for (int y = 0; y < BRUINEN_DEEP; y++) {
-            for (int x = 0; x < BRUINEN_WIDE; x++) {
-                mask[y * BRUINEN_WIDE + x] = (image.getRGB(x, y) & 0xFF) > 100;
+        for (int y = 0; y < deep; y++) {
+            for (int x = 0; x < wide; x++) {
+                mask[y * wide + x] = (image.getRGB(x, y) & 0xFF) > 100;
             }
         }
         return mask;
+    }
+
+    /**
+     * Whether one of the fine bakes marks a column as water. False outside the window and false where the bake left
+     * the column dry, so a caller can go on to the coarse cell without having to ask where the window ends.
+     */
+    private static boolean fineWater(int blockX, int blockZ, int west, int north, int wide, int deep, int blocks,
+                                     boolean[] mask) {
+        int column = Math.floorDiv(blockX - west, blocks);
+        int row = Math.floorDiv(blockZ - north, blocks);
+        return column >= 0 && column < wide && row >= 0 && row < deep && mask[row * wide + column];
     }
 
     private static BufferedImage read(String name) {

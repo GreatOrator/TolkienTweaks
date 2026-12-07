@@ -40,6 +40,17 @@ WATER = 77
 BRUINEN_X0, BRUINEN_X1 = 4200, 5400
 BRUINEN_Z0, BRUINEN_Z1 = -4100, -2900
 BRUINEN_BLOCKS = 3
+WITHY_X0, WITHY_X1 = 64, 1408
+WITHY_Z0, WITHY_Z1 = 1024, 1474
+WITHY_BLOCKS = 3
+# The Withywindle, from the point `/tmtp oldforest` lands on - the middle of the wood - west through it and into
+# the Brandywine south of the forest. Read off Reference/withywindle.png: it leaves the house at the wood's east
+# edge, runs west along its north side, and bends south-southwest to the water.
+WITHY_POINTS = ((1280, 1280), (1240, 1222), (1192, 1166), (1132, 1116), (1064, 1086),
+                (996, 1072), (928, 1086), (864, 1122), (804, 1166), (742, 1182),
+                (684, 1152), (624, 1112), (562, 1092), (502, 1112), (450, 1160),
+                (400, 1200), (348, 1216), (300, 1210), (262, 1230))
+WITHY_WIDTH = 9.0
 
 
 def calibration():
@@ -229,6 +240,59 @@ def fork(rivers, at=RIVENDELL_FORK_AT, to=RIVENDELL_FORK_TO, old=RIVENDELL_FORK_
     return rivers
 
 
+def _course(points, step=4.0):
+    """The points, run through a Catmull-Rom spline and sampled every few blocks."""
+    padded = [points[0]] + list(points) + [points[-1]]
+    course = []
+    for i in range(1, len(padded) - 2):
+        p0, p1, p2, p3 = padded[i - 1], padded[i], padded[i + 1], padded[i + 2]
+        span = max(2, int(round(((p2[0] - p1[0]) ** 2 + (p2[1] - p1[1]) ** 2) ** 0.5 / step)))
+        for s in range(span):
+            t = s / float(span)
+            t2, t3 = t * t, t * t * t
+            course.append((0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t
+                                  + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2
+                                  + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+                           0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t
+                                  + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2
+                                  + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)))
+    course.append(points[-1])
+    return course
+
+
+def withywindle(rivers):
+    """Bakes the Withywindle into a fine sheet of its own, the way the Bruinen has one.
+
+    Eight blocks to the pixel cannot draw a channel seven blocks wide: the mask would say every square the course
+    touched is river, and a thousand blocks of that is a staircase of eight-block steps, not a stream. So the
+    corner the wood stands in is baked again at three blocks to the pixel - the coarse mask resampled over the
+    window, so the Brandywine the river runs into keeps the shape it has - and the course is painted on top.
+
+    Returns the window's own raster, one byte per fine cell, which is what the game reads inside it.
+    """
+    left = (WITHY_X0 - WORLD_X0) // BLOCKS_PER_PIXEL
+    top = (WITHY_Z0 - WORLD_Z0) // BLOCKS_PER_PIXEL
+    right = (WITHY_X1 - WORLD_X0) // BLOCKS_PER_PIXEL
+    bottom = (WITHY_Z1 - WORLD_Z0) // BLOCKS_PER_PIXEL
+    wide = (WITHY_X1 - WITHY_X0) // WITHY_BLOCKS
+    deep = (WITHY_Z1 - WITHY_Z0) // WITHY_BLOCKS
+    coarse = Image.fromarray(rivers[top:bottom, left:right])
+    base = np.array(coarse.resize((wide, deep), Image.BILINEAR))
+    fine = np.where(base >= WATER, 255, 0).astype(np.uint8)
+
+    course = _course(WITHY_POINTS)
+    xs = np.broadcast_to((WITHY_X0 + np.arange(wide) * WITHY_BLOCKS + WITHY_BLOCKS / 2.0)[None, :], (deep, wide))
+    zs = np.broadcast_to((WITHY_Z0 + np.arange(deep) * WITHY_BLOCKS + WITHY_BLOCKS / 2.0)[:, None], (deep, wide))
+    wet = np.zeros((deep, wide), dtype=bool)
+    for (ax, az), (bx, bz) in zip(course, course[1:]):
+        away, _ = _band(xs, zs, ax, az, bx, bz)
+        wet |= away <= WITHY_WIDTH / 2.0
+    fine[wet] = 255
+    print("withywindle   %d blocks of course, %d x %d cells at %d blocks, %d water cells (%.1f%% of the window)"
+          % (len(course), wide, deep, WITHY_BLOCKS, int(wet.sum()), 100.0 * wet.mean()))
+    return fine
+
+
 def report(name, image, path, raster):
     extra = ""
     if raster.dtype == np.uint8 and image.mode == "L":
@@ -310,6 +374,15 @@ def main(argv=()):
     if "--north" in argv:
         reaches("north")
         return
+    if "--withy" in argv:
+        path = os.path.join(OUT, "rivers.png")
+        rivers = np.array(Image.open(path).convert("L"))
+        fine = withywindle(rivers)
+        out = os.path.join(OUT, "withywindle.png")
+        Image.fromarray(fine).save(out)
+        print("withywindle.png %dx%d L        %7.1f kB" % (fine.shape[1], fine.shape[0],
+                                                         os.path.getsize(out) / 1024.0))
+        return
     sx, ox, sz, oz = calibration()
     for source, name in (("ME_SimpleTopoTerrain_Rivers_albedo.png", "rivers.png"),
                          ("ME_SimpleTopoTerrain_Lakes_albedo.png", "lakes.png")):
@@ -317,6 +390,7 @@ def main(argv=()):
         if name == "rivers.png":
             raster = mouths(raster, MOUTHS)
             raster = north_turn(fork(raster))
+            withywindle(raster)
             print("  Rivendell's fork: %d wide at %d,%d narrowing to %d at %d,%d"
                   % (RIVENDELL_FORK_AT[2], RIVENDELL_FORK_AT[0], RIVENDELL_FORK_AT[1],
                      RIVENDELL_FORK_TO[2], RIVENDELL_FORK_TO[0], RIVENDELL_FORK_TO[1]))

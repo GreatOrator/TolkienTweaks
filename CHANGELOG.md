@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Withywindle is drawn, from the wood's middle to the Brandywine.** `Reference/withywindle.png` puts the
+  stream out of the Old Forest's east and into the river south of it; the world's own drawing puts the wood's
+  `/tmtp` middle at 1,280, 1,280 and the Brandywine's east bank at x 256 by z 1,230, so the course runs west
+  along the wood's north, bends south and back, and joins the river at 262, 1,230 - about a thousand blocks,
+  four bends, nine blocks across. Eight-block cells cannot say a channel that narrow without turning it into a
+  staircase of squares, so its corner is baked again at three blocks to the pixel the way the Bruinen's is:
+  `arda_masks.py --withy` writes `withywindle.png`, 448 by 150, over the coarse mask resampled, and `ArdaMasks`
+  reads it ahead of the coarse cell in `river()`, `waterCell()` and `riverCell()`, so the channel, the banks
+  grown from it and the dale it sits in all follow the same drawing. **Seen in a throwaway world made from this
+  build:** water at y 63 and 64 and `tolkienmobs:river` at all eleven points probed along the course, the first
+  of them the anchor itself, and every dry column either side of them left dry.
+- **The Old Forest's two templates answer to names.** `Sites.TOMBOM` and `Sites.OLD_MAN_WILLOW` are the pack's
+  own cuts, `tombom.nbt` and `old_man_willow.nbt`; `/tmpin build tombom` (or `bombadil`) and `/tmpin build
+  willow` (or `oldmanwillow`) pin them, and the command that lays a building asks the same table, so the four
+  names work there too. Nothing has to be added to `Sites.SCENERY`: a pinned structure is raised whether or not
+  the chapter's own list names it. Both are surveyed in `Country.OLD_FOREST` in `Sites.CANON`, so a page that
+  ever asks for one unpinned looks in the wood, and a hand-set pin overrides that. **Not seen in a world:**
+  neither was pinned and neither was stood; the names and the template paths are compiled.
 - **The tools' frame, and the two belts, are read rather than copied.** `tools/arda_frame.py` reads
   where the masks start and end, their eight blocks to the pixel, the drawing's cell and its origin
   out of `ArdaMasks` and `ArdaMap`; `arda_ground`, `arda_scout`, `arda_view`, `arda_roads`,

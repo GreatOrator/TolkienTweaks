@@ -96,6 +96,12 @@ public final class PinCommands {
         BUILDINGS.put("pit", Sites.ORC_LAVA_PIT);
         BUILDINGS.put("lavapit", Sites.ORC_LAVA_PIT);
         BUILDINGS.put("lava", Sites.ORC_LAVA_PIT);
+        // The Old Forest's two, which no page surveys: the house the wood is named for and the willow the Withywindle
+        // runs past. These are the names /tmpin build and the command that lays a building both answer to.
+        BUILDINGS.put("tombom", Sites.TOMBOM);
+        BUILDINGS.put("bombadil", Sites.TOMBOM);
+        BUILDINGS.put("willow", Sites.OLD_MAN_WILLOW);
+        BUILDINGS.put("oldmanwillow", Sites.OLD_MAN_WILLOW);
     }
 
     /**

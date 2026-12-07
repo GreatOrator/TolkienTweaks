@@ -6,6 +6,17 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The Withywindle runs through the Old Forest, and the wood's two buildings can be pinned.** The stream is a
+bake of its own at three blocks to the pixel - `withywindle.png`, 448 by 150 cells - read inside its window
+ahead of the coarse river mask in `river()`, `waterCell()` and `riverCell()`. It starts on the `/tmtp
+oldforest` point at 1,280, 1,280, snakes west through the wood and joins the Brandywine's east bank at 262,
+1,230, nine blocks across. `/tmpin build tombom` (or `bombadil`) and `/tmpin build willow` (or `oldmanwillow`)
+pin Tom Bombadil's house and Old Man Willow, and nothing stands either until the pins are walked onto the
+ground. **Seen in a throwaway world:** water and the river biome at every point probed along the course.
+**Not seen:** either building pinned or stood; and the wood's extent is one probe's answer - `locate` puts
+old-forest ground 32 blocks from the anchor - so the upper reach is placed against the country's cell, not
+against a walked boundary.
+
 **The chapter-one list is on the code, the four crags are marked at their mouths, and the bodies each build should
 stand are tabled.** The owner's finalised list of 6 December 2026 - every build in the chapter, Gundabad the one row he
 did not re-walk - was read against the four places a block is written: `Marks.VISITED`, the `.stone` pins with
