@@ -148,9 +148,9 @@ and `carn_town_house_b` for the chief's hall. **Still needed:** a house 8-12 wid
 a building, 38 over a district), Larran lower and by the water at **107** (2 and 17, with 8% of the district
 drawn as water and the river 68 away). **Sourced:** one farmhouse - `carn_dum_farmhouse`, with its own field -
 and the barn for them, `carn_barn.nbt`, big enough to serve both. **Grown:** the fields themselves, at
-generation - `angmar_fields` lays worked fields of 24 to 40 blocks inside both belts, furrowed, bounded in
-hedge and drystone, and refuses any ground that moves more than two blocks across the whole field. **Still
-needed:** the second steading.
+generation - `angmar_fields` lays worked fields of 9 to 14 blocks inside both belts, one to a chunk, furrowed
+and bounded in hedge and drystone, standing on filled ground where the ground steps, and refused where the
+ground moves more than two blocks across the whole field. **Still needed:** the second steading.
 
 **Malenhad** is the marsh and **Nân Vaithen** the water inside it: Malenhad at **83** with 40% of a district
 square drawn as water, Nân Vaithen at **81** on the one block found here that the drawing marks as a river
@@ -314,13 +314,14 @@ over the drawing first: `ArdaDistricts` holds five, two field belts, two pine be
 pins this sheet was read at. `tools/arda_districts.py` reads those rectangles straight out of the Java and
 answers the ground under each from the masks, so the numbers in this section and the code cannot drift apart.
 
-- **The fields** are `FieldFeature`, placed as `angmar_fields`: a rectangle of 24 to 40 by 16 to 30, its top
-  turned to furrows - every third column the ridge the plough turned up, the rows between them wheat or
-  beetroot, the pair the farmhouse already carries - its rim planted in runs of six, a fangorn oak hedge and
-  then a drystone wall of cobbled mountain stone, with a three-wide gap for the gate. It is refused on ground
-  that moves more than two blocks, so a rolling belt comes out as fields on the flats with the slopes between
-  them left to the broom, which is what the two Fasachs are: Larran is flat from end to end at 99 to 109, and
-  Falroid rolls 96 to 122.
+- **The fields** are `FieldFeature`, placed as `angmar_fields`: a rectangle of 9 to 14 by 7 to 14 kept inside
+  the chunk it landed in, with a margin at the edge, its top turned to furrows - every third column the ridge
+  the plough turned up, the rows between them wheat or beetroot, the pair the farmhouse already carries - its
+  rim planted in runs of six, a fangorn oak hedge and then a drystone wall of cobbled mountain stone, with a
+  three-wide gap for the gate. Where the ground steps a block or two under it the step is filled with dirt, so
+  no furrow is laid over air. It is refused on ground that moves more than two blocks, so a rolling belt comes
+  out as fields on the flats with the slopes between them left to the broom, which is what the two Fasachs
+  are: Larran is flat from end to end at 99 to 109, and Falroid rolls 96 to 122.
 - **The pine belts** are the mod's own pine, placed as `angmar_pines` six to a chunk inside Gorochlad's and
   Maechad's rectangles, on the slopes the sheet draws them on.
 - **The marsh** is a biome rather than a feature: the map answers `malenhad` inside the fen rectangle and the

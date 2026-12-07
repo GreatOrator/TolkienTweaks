@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The fields stay in their chunk and stand on their own ground.** Two faults in `FieldFeature`: a field was
+  drawn round its origin, so one placed near a chunk edge laid part of itself in a neighbour the decoration
+  had not reached - it is now kept inside its own chunk with a margin at the edge, as a marsh pool is, and is
+  9 to 14 by 7 to 14 rather than 24 to 40 across; and where the ground stepped a block or two the furrow was
+  laid at the field's highest level with air under it, so the step is filled with dirt first. Compiled; **not
+  seen in a world.**
+
 - **The Fasachs' fields, the pine belts over them and Malenhad's fen are grown at generation.** The last three
   jobs the region sheet called ground were not pieces any save could give, so they are drawn: `ArdaDistricts`
   holds five rectangles over the pins the sheet was read at, `DistrictModifier` - a new placement modifier -
