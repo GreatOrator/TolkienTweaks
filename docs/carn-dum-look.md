@@ -11,8 +11,9 @@ The owner found a castle and dropped it in as
     src/main/resources/data/tolkienmobs/structure/carndum/carn_dum_castle.nbt
     tolkienmobs:carndum/carn_dum_castle
 
-**169 by 113 by 145**, 240,873 cells, 357 palette states, `DataVersion` 4790, 761,927 bytes, and **no block
-entities** - so its chests and signs carry no contents and a locked chest in it would have no lock. It is one
+**169 by 113 by 145**, 240,870 cells, 330 palette states, `DataVersion` 4790, 754,173 bytes, and **no block
+entities** - so its chests and signs carry no contents and a locked chest in it would have no lock. The counts are
+after the palette pass, the door repair and the storage pass; each is below. It is one
 template and not a `.parts` cut, which is the same shape as Gundabad's own (122 by 26 by 183, 580,476 cells), so
 nothing here has to be cut into pieces to be placed.
 
@@ -25,11 +26,11 @@ whole of it, and the tallest spire at y 107. The hill is the build, which answer
 open: **Carn Dum does not need a plinth, a built crag or a scree slope.** What it needs is to be set into the plain
 so its own skirt reads as the hill's foot.
 
-**Its way in is the south face.** Of the four faces' boundary columns, exactly one carries an air corridor with
-ground under it and headroom over it - x 81, the middle of the 169 - and it is 18 blocks deep before the lower
-town opens out. The door in that gap is an acacia door at the same column, which is the builder's own and is now
-fangornoak like the rest. Every other door in the box is interior: the lower town's at 6 to 8, the upper levels'
-morguliron ones at 15 to 20 and 40 to 41.
+**It has no gate, and it wants none.** The file is a hillside town: paths climb its own skirt off the plain, and
+nothing on the outside has to be aimed at. The only opening that crossed the box's boundary turned out to be three
+door cells alone in the empty margin - crop debris from the template's edge, removed (§ *The doors and the
+storage*) - so there is no doorway for a seat to measure its sill against. Every door in the box is interior: the
+lower town's at 6 to 8, the upper levels' morguliron ones at 15 to 20 and 40 to 41.
 
     python tools/render_cut.py --folder src/main/resources/data/tolkienmobs/structure/carndum \
         --before worktree --after worktree --out build/tmp/carndum.png
@@ -39,7 +40,7 @@ draws it from the file, without a world.
 ## The palette it wears now
 
 It came in a warm desert-ish cut of vanilla: grey stone, sandstone, sand, spruce and dark oak, and a green grass
-apron, with **460 cells of `minecraft:undefined`** where the builder's own fence mod had gone missing. It is
+apron, with **481 cells of `minecraft:undefined`** where the builder's own fence mod had gone missing. It is
 Angmar's now - cold blue-grey rock, a rust-red rough course, dark fangornoak timber, pines, and Morgul iron. The
 swap is **palette-only**: one entry for one entry, so no block list was touched and the shape the builder made is
 exactly where they put it.
@@ -54,7 +55,8 @@ exactly where they put it.
 | dark oak and oak leaves | `hardened_leaves_pine` | 2,585 | Angmar's pines; hardened, so nothing in the town sheds once it stands |
 | iron bars, iron doors, iron blocks | `morguliron_bars`, `door_morguliron`, `block_morguliron` | 90 | the Witch-king's iron, not a smith's |
 | dandelions, poppies, tulips, bluets, sunflowers, lilac, rose bush | `dead_bush` | 319 | Angmar is blighted; the gardens are weeds now |
-| `minecraft:undefined` (the missing fence) | `fence_fangornoak` | 460 | its own states were the fence's - east, west, north, south |
+| `minecraft:undefined` (the missing fence) | `fence_fangornoak` | 481 | its own states were the fence's - east, west, north, south |
+| purple and pink shulker boxes | `barrel_morguliron` (36) and `barrel_fangornoak` (16) | 52 | the pack's own storage; see *The doors and the storage* |
 | bricks, acacia door, dark oak and red sandstone slabs | the stone and timber above | 20 | stragglers |
 
 **Left alone on purpose:** glass and panes, the wool awnings and hangings (cloth is cloth), the hay, melon and
@@ -62,9 +64,9 @@ pumpkins of the town's plots, the furniture and the mechanisms - pistons, hopper
 redstone blocks and lamps, and 15 TNT, which is a working trap the builder left and not a material - and the coal
 and iron ore in the crag, which is what a crag is made of.
 
-**The one thing the palette cannot fix:** 36 purple shulker boxes and 7 pink ones are still storage in the town,
-and 548 white wool and the rest of the coloured wool are its market cloth. Nothing breaks; it is just worth a pass
-before the castle is raised for good, because a shulker box is a container, not a wall.
+**The shulker boxes are gone with the palette**, because they were the other imported thing in the box: 52 of
+them, 36 purple and 16 pink, now the pack's own barrels (§ below). The 548 white wool and the rest of the coloured
+wool stay - cloth is cloth, and a market's awnings are not an End artefact.
 
 **Carn Dum is not Dol Guldur.** Dol Guldur is `dark_stone` - near-black - and it was the whole point of that cut's
 palette pass. This one is deliberately the other grey: the mountains' blue, with iron-stone rust in the rough
@@ -77,23 +79,25 @@ seated by its doorway rather than by its footprint's highest column:
 
     sink = min(cap, max(0, high - (sill - 1 - doorY)))
 
-Read off this template, the seat is
+This template has **no doorway to give it**, so it takes the rule every other doorless building takes:
+`ON_SURFACE`, the build's own `Seat(0, SEAT_SINK, 0, 0, -1, Direction.NORTH)`, and no `DOORWAYS` row at all.
 
-    new Seat(0, 9, 81, 144, 7, Direction.SOUTH)
+    sink = min(4, max(0, (96 - 82) / 2)) = 4
 
-- **doorX 81, doorZ 144** - the gate's column, on the template's southern edge.
-- **doorY 7** - the course the gate's block stands on. The gate's corridor has ground at 7 and headroom at 8, so a
-  walker steps in at 8, and the floor is 7.
-- **front SOUTH** - the way it opens.
-- **cap 9, not the default `SEAT_SINK` 4.** This is the number that matters. On the north-west plain
-  (4,264, -8,000) the drawing's ground under the 169 by 145 footprint runs **82 to 96** (mean 88.6, median 89),
-  and the gate's own column reads **95**. `sink` therefore wants to be 9 for the gate's floor course to sit on
-  the ground outside it: `96 - (95 - 1 - 7) = 9`. Capped at 4 the castle stands five blocks proud and its gate is
-  a wall you have to climb; the cap is there per build for exactly this, and 9 is this build's number.
+- **floor 0, cap `SEAT_SINK` 4** - the other branch of `plane`: half the drop under the footprint, never more than
+  four. On the north-west plain (4,264, -8,000) the drawing's ground under the 169 by 145 footprint runs **82 to
+  96** (mean 88.6, median 89), so half the drop is 7 and the cap takes it to 4.
+- **doorY -1** - no doorway, which is what turns the doorway branch off.
+- **The base lands at y 92.** Its lowest four courses - skirt stone and coarse dirt - are **buried**, and the rest
+  of the skirt is the hill. That is enough for the town to sit above the highest ground (its floor course lands at
+  99 against the plain's 96) while the north-west foot, where the plain falls to 82, stands about ten proud.
 
-Two things follow from that seat. The template's base lands at y 87, so its lowest nine courses - the skirt's
-stone and dirt - are **buried**, which is intended: the hill then rises out of the plain rather than sitting on
-it. And **the castle must be its own site**: `carndum`, with its own pin, plan and seat. `Sites.BOSS_CASTLE` is
+**Withdrawn from this file's first draft:** `new Seat(0, 9, 81, 144, 7, Direction.SOUTH)`. It was read off the
+boundary column at x 81, which looked like a gate and was three orphan doors in the margin; the cap of 9 was
+arithmetic on a door that is not there. A hill town is entered over its skirt, and sinking it 9 would have put the
+lower town's floor course at 94 - under the plain at the south end of the footprint.
+
+**The castle must be its own site** too: `carndum`, with its own pin, plan and seat. `Sites.BOSS_CASTLE` is
 `key_structures/boss_castle`, 46 by 52 by 46, and belongs to the finale's castle and arena, which are still on
 hold. Nothing here should reuse that row.
 
@@ -104,8 +108,9 @@ In the order they block each other.
 1. **The pin.** Nothing else can be measured until the owner walks one of the three Angmar sites and stands on the
    block the circle's middle should be at: `/tmpin place carndum` (`docs/arda-pinning.md`). The numbers below are
    the north-west plain's, 4,264, -8,000; a different site means re-reading them.
-2. **The site and its seat** - a `carndum` entry with the seat above, so `Sites` raises the castle from the pin
-   with the gate at the ground. Until this exists the template is a file and nothing more.
+2. **The site** - a `carndum` entry with no `DOORWAYS` row, so `Sites` seats the castle on its own footprint
+   (`ON_SURFACE`, half the drop capped at 4) and the drape grades the ring to its skirt. Until this exists the
+   template is a file and nothing more.
 3. **The camps on its borders (page 33).** Page 2-8 is a `LOCATION` page at `carndum`, and the notes put the camps
    on the border of the name rather than at it. Five 48-block pads are already inside 240 blocks of the north-west
    plain, all dry and flat (`docs/carn-dum-ground.md`); three of them take the mod's own orc pieces, which need no
@@ -120,8 +125,8 @@ In the order they block each other.
    `orcs/orc_hall` (35 x 34 x 22) is the one piece that wants a pad of its own - pad 3 at 4,040, -8,072 - and pad 5
    at 4,200, -8,120 is the spare. The pieces are `ON_THE_PIN` and `FRONT_CORNER` already: they are pinned by hand
    against a wall or the back of a yard and sit one course below the pin, so they want a walk, not a plan.
-4. **The approach.** The gate opens south onto ground that is already flat - 94, 95, 95 and 96 over the 24 blocks
-   in front of it - so the first stage is a track from that apron out to the camp line and no cutting at all.
+4. **The approach.** The south edge stands on ground that is already flat - 94 to 96 over the 24 blocks south of
+   it - so the first stage is a track from the skirt's foot out to the camp line and no cutting at all.
    After that the drawn road's end is at 5,578, -6,769, **1,647 away**: the road to Carn Dum is its own build and
    its own chapter of work, not a corner of this one.
 5. **The wight's ground (page 36).** 2-11 is a `HUNT` on `tolkienmobs:entityttmbarrow`, so the page needs a body
@@ -138,12 +143,12 @@ The whole of this is **burying the skirt and filling one shoulder**; there is no
 
 - **Nothing to cut.** The plain is dry, the mountain mask reads 0 to 2, and the nearest river is 594 away. No
   cliff, no channel, no water line.
-- **Bury the base by 9**, as the seat does (§ above). The skirt's own stone, coarse dirt and gravel become the
-  hill's foot; no plinth, no built crag, no scree.
-- **The apron in front of the gate needs nothing.** x 4,261, z -7,928 south for 24 blocks reads 94 to 96 - a
-  gentle rise, and flat enough that a walker steps out of the gate onto it.
-- **The north-west shoulder wants about six courses of fill.** The footprint is 82 at its lowest against the
-  base's 87, so the castle's back and west feet stand 5 to 6 proud where the plain falls away; a bank at the
+- **Bury the base by 4**, which is what `ON_SURFACE` does on this footprint (§ above). The skirt's own stone,
+  coarse dirt and gravel become the hill's foot; no plinth, no built crag, no scree.
+- **The apron south of the footprint needs nothing.** x 4,261, z -7,928 south for 24 blocks reads 94 to 96 - a
+  gentle rise, and flat enough to walk up.
+- **The north-west shoulder wants about ten courses of fill.** The footprint is 82 at its lowest against the
+  base's 92, so the castle's back and west feet stand about ten proud where the plain falls away; a bank at the
   drape's own 32-block reach closes it, and the alternative - leaving it - reads as a crag's back wall, which is
   also honest. Decide it in a world, not from the drawing.
 - **Five pads, no grading of their own** - 4,168, -7,912 (96); 4,328, -7,976 (89); 4,040, -8,072 (79); 4,392,
@@ -151,16 +156,36 @@ The whole of this is **burying the skirt and filling one shoulder**; there is no
 - **The ground between the castle and the camps** is the plain at 79 to 96 over about 200 blocks: a track, not a
   road cut.
 
+## The doors and the storage
+
+**The doors came out of the save half broken.** 41 of the box's 41 door pairs had an upper half carrying the same
+`east`/`left` default instead of its own door's facing and hinge, so every door in the town would have stood with
+its top turned a quarter from its bottom; three more cells were lower halves alone - 81, 7, 144 and 117, 10, 5 and
+7 - with nothing within three blocks of them, where the crop that made the box had cut their buildings away.
+
+- **The 41 uppers now carry their lower's facing, hinge, open and powered**, and the lowers that never declared
+  `powered` are given it, so both halves of every door say the same thing rather than one of them leaning on the
+  default. All 41 pairs now match.
+- **The three orphans are gone.** A door with no wall, no ground and no building around it is debris; adding an
+  upper half would only have made it debris two blocks tall. Their cells are left out of the template, which is
+  what a placer leaves alone, so they are air.
+
+**The 52 shulker boxes are the pack's barrels now.** 36 purple - the ones set into the rock and the floors as
+caches - are `barrel_morguliron`; 16 pink, the ones standing in the open, are `barrel_fangornoak`; each keeps the
+facing it stood with, because a shulker box's and a barrel's `facing` mean the same thing. A shulker box is an End
+artefact, and in Angmar it read the way the desert palette did; storage is something a town actually needs, so the
+storage stays and the box goes.
+
 ## How these numbers were taken
 
-The template read back with `tools/grab_build.py` - size, palette, counts, the gate found by walking the four
-faces' boundary columns for ground, headroom and a corridor at least four blocks deep - and drawn with
-`tools/render_cut.py` before and after the palette pass. The seat arithmetic is `Sites.plane`'s own formula, read
-out of the source. Heights are `tools/arda_ground.py`'s drawing heights, the same ones `docs/carn-dum-ground.md`
-used, sampled every two blocks over the footprint and every two along the gate's line.
+The template read back with `tools/grab_build.py` - size, palette, counts, the doors paired column by column and
+compared property by property - and drawn with `tools/render_cut.py` before and after each pass. The seat
+arithmetic is `Sites.plane`'s own formula, read out of the source. Heights are `tools/arda_ground.py`'s drawing
+heights, the same ones `docs/carn-dum-ground.md` used, sampled every two blocks over the footprint and every two
+along its southern edge.
 
-**Checked:** the file reads back at 240,873 cells in 169 by 113 by 145, `DataVersion` 4790, with every one of its
-357 palette states resolving to a blockstate the pack has, every stair, slab, door, trapdoor and gate keeping its
-shape properties, and 240,873 blocks before and after - the palette swap moved nothing. **Not seen in a world:**
-nothing has been placed, no gate has been walked through, and no ground of this has been stood on. The heights
-are the drawing's, not a generated world's.
+**Checked:** the file reads back at 240,870 cells in 169 by 113 by 145, `DataVersion` 4790, with every one of its
+330 palette states resolving to a blockstate the pack has, every stair, slab, trapdoor and gate keeping its shape
+properties, 41 door pairs and none mismatched, no shulker box left, and a render before and after that changed
+nothing else. **Not seen in a world:** nothing has been placed, no door has been opened, no barrel has been
+filled, and no ground of this has been stood on. The heights are the drawing's, not a generated world's.

@@ -3,6 +3,27 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Carn Dum's doors are whole and its shulker boxes are barrels.** The template came out of the save with its
+  doors half broken: **41 of 41 pairs** had an upper half carrying the same `east`/`left` default instead of its own
+  door's facing and hinge, so every door in the town would have stood with its top turned a quarter from its
+  bottom, and three more cells were lower halves alone - **81, 7, 144** and **117, 10, 5** and **7** - sitting in
+  the box's empty margin where the crop had cut their buildings away. The 41 uppers now carry their lower's
+  facing, hinge, open and powered, and the lowers that never declared `powered` are given it, so both halves say
+  the same thing instead of one relying on the default; all 41 pairs match. The three orphans are gone: they were
+  debris, not gateways, and an upper half would only have made debris two blocks tall. **The 52 shulker boxes are
+  the pack's own barrels** - 36 purple, the caches set into the rock and the floors, as `barrel_morguliron`; 16
+  pink, the ones standing in the open, as `barrel_fangornoak`; each keeping the facing it stood with. A shulker box
+  is an End artefact and read in Angmar exactly the way the old desert palette did, while storage is something the
+  town needs. **The castle has no gate**, so the seat yesterday's bullet gave it is withdrawn: the boundary column
+  at x 81 was those orphan doors and not a way in, and a hill town is entered over its own skirt. `carndum` wants
+  a site with no `DOORWAYS` row - `ON_SURFACE`, half the drop capped at 4 - which buries the base 4 rather than 9
+  and leaves the north-west foot about ten courses proud for the drape. **Also corrected:** there were 52 boxes,
+  not 43 (36 purple and 16 pink); the earlier count read one state of pink rather than the block. **Checked:** the
+  file read back - 240,870 cells (three fewer, the orphans), 330 palette states, every one resolving to a
+  blockstate the pack has, 41 door pairs and none mismatched, no shulker box left, every stair, slab, trapdoor and
+  gate still holding its shape, and renders before and after that changed nothing else. **Not seen in a world:**
+  no door has been opened, no barrel filled, and nothing placed.
+
 - **Carn Dum's castle is in, and it is Angmar's stone now.** The owner's build sits at
   `src/main/resources/data/tolkienmobs/structure/carndum/carn_dum_castle.nbt` - **169 by 113 by 145**, 240,873
   cells, one template like Gundabad's rather than a `.parts` cut, and no block entities in it. It is not a keep on
@@ -14,7 +35,7 @@ All notable changes to this project will be documented in this file.
   iron stone** for the rough courses and the rust vein (14,398), coarse dirt for every dirt, grass and sand block
   (74,383 - Angmar's floor is bare), **fangornoak** for every timber (17,500 cells of planks, logs,
   stairs, slabs, fences, doors, torches and barrels), hardened pine for the trees, morguliron for the bars, doors and blocks, dead bush
-  for the 319 flowers, and the 460 cells of `minecraft:undefined` - a fence whose mod the save had lost - restored
+  for the 319 flowers, and the 481 cells of `minecraft:undefined` - a fence whose mod the save had lost - restored
   as fangornoak fence, their own east/west/north/south states intact. Deliberately **not** `dark_stone`: that is
   Dol Guldur's, and the two fortresses should not read as one quarry. The seat it will want is
   `new Seat(0, 9, 81, 144, 7, Direction.SOUTH)` - and the 9 is the number to argue with, because `SEAT_SINK` is
@@ -25,6 +46,9 @@ All notable changes to this project will be documented in this file.
   **Checked:** the file read back - 240,873 cells before and after, all 357 palette states resolving to a
   blockstate the pack has, every stair, slab, door, trapdoor and gate keeping its shape, and renders drawn before
   and after the swap. **Not seen in a world:** nothing placed, no gate walked, and the heights are the drawing's.
+  **Corrected in the bullet above:** the fence cells were 481, not 460; the castle has no gate - the boundary
+  column was three orphan doors - so the seat named here is withdrawn for `ON_SURFACE`; and there were 52
+  shulker boxes, not 43.
 
 - **Every teleport row is read off the map again, because the anchors had drifted far past Angmar.** The
   table in `docs/arda-teleports.md` was hand-computed before `/tmtp` existed, and the map has moved under it:
