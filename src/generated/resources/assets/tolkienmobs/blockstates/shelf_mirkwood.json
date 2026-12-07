@@ -2,85 +2,28 @@
   "multipart": [
     {
       "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood"
+        "model": "tolkienmobs:block/shelf_mirkwood",
+        "uvlock": true
       },
       "when": {
         "facing": "north",
         "powered": "true"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood",
-        "y": 90
-      },
-      "when": {
-        "facing": "east",
-        "powered": "true"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood",
-        "y": 180
-      },
-      "when": {
-        "facing": "south",
-        "powered": "true"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood",
-        "y": 270
-      },
-      "when": {
-        "facing": "west",
-        "powered": "true"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_unpowered"
-      },
-      "when": {
-        "facing": "north",
-        "powered": "false"
       }
     },
     {
       "apply": {
         "model": "tolkienmobs:block/shelf_mirkwood_unpowered",
-        "y": 90
+        "uvlock": true
       },
       "when": {
-        "facing": "east",
+        "facing": "north",
         "powered": "false"
       }
     },
     {
       "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_unpowered",
-        "y": 180
-      },
-      "when": {
-        "facing": "south",
-        "powered": "false"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_unpowered",
-        "y": 270
-      },
-      "when": {
-        "facing": "west",
-        "powered": "false"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_unconnected"
+        "model": "tolkienmobs:block/shelf_mirkwood_unconnected",
+        "uvlock": true
       },
       "when": {
         "facing": "north",
@@ -90,40 +33,8 @@
     },
     {
       "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_unconnected",
-        "y": 90
-      },
-      "when": {
-        "facing": "east",
-        "powered": "true",
-        "side_chain": "unconnected"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_unconnected",
-        "y": 180
-      },
-      "when": {
-        "facing": "south",
-        "powered": "true",
-        "side_chain": "unconnected"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_unconnected",
-        "y": 270
-      },
-      "when": {
-        "facing": "west",
-        "powered": "true",
-        "side_chain": "unconnected"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_left"
+        "model": "tolkienmobs:block/shelf_mirkwood_left",
+        "uvlock": true
       },
       "when": {
         "facing": "north",
@@ -133,40 +44,8 @@
     },
     {
       "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_left",
-        "y": 90
-      },
-      "when": {
-        "facing": "east",
-        "powered": "true",
-        "side_chain": "left"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_left",
-        "y": 180
-      },
-      "when": {
-        "facing": "south",
-        "powered": "true",
-        "side_chain": "left"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_left",
-        "y": 270
-      },
-      "when": {
-        "facing": "west",
-        "powered": "true",
-        "side_chain": "left"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_center"
+        "model": "tolkienmobs:block/shelf_mirkwood_center",
+        "uvlock": true
       },
       "when": {
         "facing": "north",
@@ -176,40 +55,8 @@
     },
     {
       "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_center",
-        "y": 90
-      },
-      "when": {
-        "facing": "east",
-        "powered": "true",
-        "side_chain": "center"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_center",
-        "y": 180
-      },
-      "when": {
-        "facing": "south",
-        "powered": "true",
-        "side_chain": "center"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_center",
-        "y": 270
-      },
-      "when": {
-        "facing": "west",
-        "powered": "true",
-        "side_chain": "center"
-      }
-    },
-    {
-      "apply": {
-        "model": "tolkienmobs:block/shelf_mirkwood_right"
+        "model": "tolkienmobs:block/shelf_mirkwood_right",
+        "uvlock": true
       },
       "when": {
         "facing": "north",
@@ -219,7 +66,66 @@
     },
     {
       "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_unpowered",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_unconnected",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_left",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_center",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
         "model": "tolkienmobs:block/shelf_mirkwood_right",
+        "uvlock": true,
         "y": 90
       },
       "when": {
@@ -230,7 +136,66 @@
     },
     {
       "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_unpowered",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_unconnected",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_left",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_center",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
         "model": "tolkienmobs:block/shelf_mirkwood_right",
+        "uvlock": true,
         "y": 180
       },
       "when": {
@@ -241,7 +206,66 @@
     },
     {
       "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_unpowered",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_unconnected",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "unconnected"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_left",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "left"
+      }
+    },
+    {
+      "apply": {
+        "model": "tolkienmobs:block/shelf_mirkwood_center",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "powered": "true",
+        "side_chain": "center"
+      }
+    },
+    {
+      "apply": {
         "model": "tolkienmobs:block/shelf_mirkwood_right",
+        "uvlock": true,
         "y": 270
       },
       "when": {

@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "decorations",
+  "category": "misc",
   "group": "dwarven_maple",
   "key": {
     "#": "tolkienmobs:stripped_log_dwarven_maple"

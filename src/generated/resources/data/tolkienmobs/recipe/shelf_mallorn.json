@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "decorations",
+  "category": "misc",
   "group": "mallorn",
   "key": {
     "#": "tolkienmobs:stripped_log_mallorn"

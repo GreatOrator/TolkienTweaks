@@ -223,14 +223,52 @@ public final class Roads {
                     at(6552, -3838), null, false),
             new Named("tolkienmobs:roads/planned_6552_-3838_7244_-3999", Kind.WILD, false, at(6552, -3838),
                     at(7244, -3999), null, false),
-            new Named("tolkienmobs:roads/planned_7244_-3999_8228_-6351", Kind.WILD, false, at(7244, -3999),
-                    at(8228, -6351), null, false),
+            new Named("tolkienmobs:roads/planned_7244_-3999_8228_-3651", Kind.WILD, false, at(7244, -3999),
+                    at(8228, -3651), null, false),
+
+            /* Pass of Caradhras -> Gunbdabad */
+            new Named("tolkienmobs:roads/planned_6872_-3981_6457_-5023", Kind.WILD, false, at(6872, -3981),
+                    at(6457, -5023), null, false),
+            new Named("tolkienmobs:roads/planned_6457_-5023_6455_-5128", Kind.WILD, false, at(6457, -5023),
+                    at(6455, -5128), null, false),
+            new Named("tolkienmobs:roads/planned_6455_-5128_6285_-5558", Kind.WILD, false, at(6455, -5128),
+                    at(6285, -5558), null, false),
+            new Named("tolkienmobs:roads/planned_6285_-5558_6260_-5735", Kind.WILD, false, at(6285, -5558),
+                    at(6260, -5735), null, false),
+            new Named("tolkienmobs:roads/planned_6260_-5735_5948_-6051", Kind.WILD, false, at(6260, -5735),
+                    at(5948, -6051), null, false),
+            new Named("tolkienmobs:roads/planned_5948_-6051_5578_-6833", Kind.WILD, false, at(5948, -6051),
+                    at(5578, -6833), null, false),
 
             /* Old Forest Road */
-            new Named("tolkienmobs:roads/planned_8228_-6351_8433_-3656", Kind.WILD, false, at(8228, -6351),
+            new Named("tolkienmobs:roads/planned_8228_-3651_8433_-3656", Kind.WILD, false, at(8228, -3651),
                     at(8433, -3656), null, false),
             new Named("tolkienmobs:roads/planned_8433_-3656_8552_-3656", Kind.WILD, false, at(8433, -3656),
-                    at(8552, -3656), null, false)
+                    at(8552, -3656), null, false),
+            new Named("tolkienmobs:roads/planned_8552_-3656_11852_-3637", Kind.WILD, false, at(8552, -3656),
+                    at(11852, -3637), null, false),
+            new Named("tolkienmobs:roads/planned_11852_-3637_11852_-3705", Kind.WILD, false, at(11852, -3637),
+                    at(11852, -3705), null, false),
+
+            /* Old Forest Road -> Dol Guldur */
+            new Named("tolkienmobs:roads/planned_8433_-3656_8639_-3406", Kind.WILD, false, at(8552, -3656),
+                    at(8639, -3406), null, false),
+            new Named("tolkienmobs:roads/planned_8639_-3406_8682_-3117", Kind.WILD, false, at(8639, -3406),
+                    at(8682, -3117), null, false),
+            new Named("tolkienmobs:roads/planned_8682_-3117_8755_-2994", Kind.WILD, false, at(8682, -3117),
+                    at(8755, -2994), null, false),
+            new Named("tolkienmobs:roads/planned_8755_-2994_8707_-2745", Kind.WILD, false, at(8755, -2994),
+                    at(8707, -2745), null, false),
+            new Named("tolkienmobs:roads/planned_8707_-2745_8695_-2564", Kind.WILD, false, at(8707, -2745),
+                    at(8695, -2564), null, false),
+            new Named("tolkienmobs:roads/planned_8695_-2564_8560_-645", Kind.WILD, false, at(8695, -2564),
+                    at(8560, -645), null, false),
+            new Named("tolkienmobs:roads/planned_8560_-645_9230_-645", Kind.WILD, false, at(8560, -645),
+                    at(9230, -645), null, false),
+
+            /* Great South Road -> Mordor */
+            new Named("tolkienmobs:roads/planned_8560_-645_7945_-49", Kind.WILD, false, at(8560, -645),
+                    at(7945, -49), null, false)
             );
 
     public static final List<Route> ROUTES = new CopyOnWriteArrayList<>(network(List.of()));

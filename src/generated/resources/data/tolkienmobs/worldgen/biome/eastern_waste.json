@@ -16,7 +16,9 @@
     [],
     [],
     [],
-    [],
+    [
+      "tolkienmobs:angmar_fields"
+    ],
     [],
     [
       "tolkienmobs:legacy_coal_ore",
@@ -30,6 +32,7 @@
     [],
     [],
     [
+      "tolkienmobs:angmar_pines",
       "tolkienmobs:deadwood_fallen_log",
       "tolkienmobs:flower_brambles_placed",
       "tolkienmobs:random_rubble",
