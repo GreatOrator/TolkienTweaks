@@ -147,7 +147,8 @@ and `carn_town_house_b` for the chief's hall. **Still needed:** a house 8-12 wid
 a building, 38 over a district), Larran lower and by the water at **107** (2 and 17, with 8% of the district
 drawn as water and the river 68 away). **Sourced:** one farmhouse - `carn_dum_farmhouse`, with its own field.
 **Still needed:** the fields themselves, furrows, hedges and drystone boundaries, a barn, and the second
-steading; `orcs/orc_farm` is the orc version and the wrong scale for these.
+steading; `orcs/orc_farm` is the orc version and the wrong scale for these. The barn for them is
+`carn_barn.nbt`, big enough to serve both farms.
 
 **Malenhad** is the marsh and **Nân Vaithen** the water inside it: Malenhad at **83** with 40% of a district
 square drawn as water, Nân Vaithen at **81** on the one block found here that the drawing marks as a river
@@ -192,10 +193,11 @@ drawing.
 ## What is sourced, and what is still needed
 
 **In `carndum/` and ready to stand:** the landmark tower; the gate, wall run, wall corner and corner tower for
-Urugarth; five pieces of town; four of village and a barrow; and the farmhouse - sixteen files, every one in
-Carn Dum's own stone and Fangorn oak, drawn on `docs/images/carn-dum-wall-kit.png` and
-`docs/images/carn-dum-town-kit.png`. `tools/carn_wall_kit.py` and `tools/carn_town_kit.py` cut and swap them
-and read each file back. None has been stood in a world.
+Urugarth; five pieces of town; four of village and a barrow; the farmhouse; and the **great barn** - seventeen
+files, every one in Carn Dum's own stone and Fangorn oak, drawn on `docs/images/carn-dum-wall-kit.png`,
+`docs/images/carn-dum-town-kit.png` and `docs/images/carn-dum-barn.png`. `tools/carn_wall_kit.py`,
+`tools/carn_town_kit.py` and `tools/carn_barn.py` cut and swap them and read each file back. None has been
+stood in a world.
 
 **Still needed, in the order it is worth having:**
 
@@ -205,7 +207,6 @@ and read each file back. None has been stood in a world.
 - **A palisade** for Gorthwail and for the stretches of Urugarth's wall the gate piece and its runs do not
   reach - a line of stakes with a gate of its own, in Fangorn oak. Nothing in the pack is a palisade; the wall
   run is rubble and crenellation, not timber.
-- **A barn 12 by 20** for the two Fasachs, to stand beside the farmhouse.
 - **Retaining walls and stairs** for imlad Balchorth, where the town drops 40 over a district: the stairs can
   be courses of the wall, the retaining wall is a piece nobody has.
 - **A house 8-12 wide** for Aughaire. The smallest the pack has is `orcs/orc_tower` at 12, filed as
@@ -214,49 +215,11 @@ and read each file back. None has been stood in a world.
   Gorochlad and Maechad; and **the marsh** for Malenhad and Nân Vaithen, the one terrain job no tool has.
   Ground, not pieces.
 
-1. **The landmark tower** for Barad Gularan: 24-32 wide, 60-90 tall. The only piece read at distance.
-   **Sourced:** `carndum/carn_dum_tower.nbt`, 23 by 71 by 23 - a shade under the width the sheet asks for and
-   well inside its height. It is swapped in place into Carn Dum's materials: cobbled mountain stone for its
-   cobblestone, iron stone brick with the cracked and chiseled courses for its stone brick,
-   `dark_stone_bricks` where it was nether brick, `morguliron_bars` for its fence spires, Fangorn-oak logs for
-   its spruce. Its black wool core, beacons, glowstone, glass and bedrock are left as they stand: the wool
-   reads as the tower's dark interior and the rest are light and footing, and none of them has an Angmar block
-   that would do the job.
-2. **The gate and wall runs** for Urugarth: gatehouse 40-60 wide, passage 5-7, wall runs 24-32, corner tower
-   16-20. **Sourced, in `carndum/`:** the gatehouse is `carn_dum_wall_gate.nbt`, 56 by 15 by 19, cut whole
-   from the owner's own `carn_dum_wall.nbt` - a 6-wide passage through it, iron bars over the passage, and a
-   walkway inside the hollow wall - which is the sheet's width and passage to the block. Its two returns are
-   cut out as `carn_dum_wall_run.nbt`, 18 by 15 by 6, whose crenellation turns over every six columns so a
-   line of them tiles, and as `carn_dum_wall_corner.nbt`, 18 by 15 by 18, which is that run turned through a
-   right angle and joined to itself - short of the sheet's 24-32, so a run is two pieces end to end. The
-   corner tower is `urugarth_wall_tower.nbt`, 19 by 61 by 19: the stepped tower cut from the Medieval wall
-   save at 19,38,14 to 37,98,32, the one piece of that set that reads as a tower rather than a three-course
-   fence, swapped to Fangorn oak and cobbled mountain stone. Every piece of the kit is in Carn Dum's own
-   stone; `tools/carn_wall_kit.py` cuts and swaps them and reads each file back, and
-   `docs/images/carn-dum-wall-kit.png` draws all five of them. **Not seen in a world:** no piece of the kit
-   has been stood anywhere.
-3. **The town kit** for Himbar and imlad Balchorth: wall 8-10 with a gate, 3-4 houses 12-20, plaza or well,
-   hall, retaining walls and stairs. **Sourced, in `carndum/`:** `carn_town_house_a.nbt`, 20 by 19 by 19, from
-   `orcs/orc_hut`; `carn_town_house_b.nbt`, 15 by 14 by 20, from `orcs/orc_hall_2`; `carn_town_hut.nbt`, 13 by
-   12 by 14, from `orcs/orc_tent`; `carn_town_hall.nbt`, 35 by 34 by 22, from `orcs/orc_hall`; and
-   `carn_town_well.nbt`, 12 by 11 by 14, from `micheldelving/well`. The wall and its gate are the gate piece
-   in item 2, and a line of the run tiles the 8-10 wall this item asks for. **Still needed:** retaining walls
-   and stairs for imlad Balchorth's terraces, where a district drops 40.
-4. **The hold mouth** for Gath Wor and Dan Gurch: a rock face 30-40 wide with a gate and a yard, twice.
-   **Still needed:** all of it. Nothing in the pack is a gate cut into a slope
-   (`key_structures/shelter_cave` is a hillside shelter with no face and no gate), and this is the largest
-   hole in the list.
-5. **The village kit** for Aughaire - 2-3 houses 8-12 and a chief's hall 16-20 - and the hall for Gorthwail at
-   30-40 with a palisade. **Sourced:** `carn_village_farm.nbt`, 16 by 16 by 28, from `orcs/orc_farm`;
-   `carn_village_tower.nbt`, 12 by 22 by 13, from `orcs/orc_tower`, which is the closest the pack comes to the
-   8-12 house; and for the chief's hall at 16-20, `carn_town_house_b.nbt` from item 3. Gorthwail's hall at
-   30-40 is `carn_town_hall.nbt`, the same 35-wide piece, and the barrow the pack already had is
-   `carn_barrow.nbt`, 27 by 20 by 25, cut from `key_structures/tombom`. **Still needed:** a palisade and yard
-   for Gorthwail, and a house 8-12 wide for Aughaire.
 6. **The farm steading** for the two Fasachs: farmhouse 12-16, barn 12 by 20, and field ground. **Sourced:**
    `carn_dum_farmhouse.nbt`, 20 by 20 by 27, the owner's own piece, swapped in place - it carries its own
-   field and crop, so the ground comes with it. **Still needed:** a barn 12 by 20, and the fields themselves,
-   which are ground rather than a piece.
+   field and crop, so the ground comes with it - and the barn is `carn_barn.nbt`, 62 by 32 by 44: a great
+   barn, three times the sheet's 12 by 20, so the steading is answered with a fortress granary rather than a
+   cottage barn. **Still needed:** the fields themselves, which are ground rather than a piece.
 
 In the pack already, needing no new art: the castle; `orcs/` for the camps (tent, hut, hall, hall_2, farm,
 butcher, lava pit, ram, tower), of which the tent, hut, halls, farm and tower are the pieces swapped for the
@@ -285,6 +248,27 @@ redstone and its levers, the loom and the carpets stood in open air and are gone
 them; and the thirteen player heads in the farmhouse are skulls now. No piece carries text from the world it
 came out of. `docs/images/carn-dum-town-kit.png` draws all nine of them. **Not seen in a world:** none of the
 nine has been stood on ground.
+
+## The great barn
+
+`tools/carn_barn.py` cuts it out of the owner's **Barn** world - the flat test ground at y -61, marked with
+ammolite blocks at three of the four corners of the area - and files it as `carndum/carn_barn.nbt`: 62 by 32
+by 44, 15,651 blocks, the floor course at the bottom of the cut and the ridge 31 above it. It is a long timber
+nave with an aisle along one side, a hay loft over the pens, stalls, store barrels and chests, and a fodder
+patch at one end.
+
+The swap is the kits' own: oak, spruce and dark oak - bark blocks, stripped wood, planks, stairs, slabs,
+fences, gates, doors, trapdoors, buttons and plates - go to Fangorn oak, stone and andesite to mountain stone,
+cobblestone to cobbled mountain stone with its mossy course, stone brick and its mossy form to iron stone
+brick, fence spires to morguliron, and wall torches to the mod's own. Hay, barrels, chests, lanterns, chains,
+campfires, cauldrons and the workbenches are left as they stand.
+
+What comes out rather than swaps: the **33 barriers** the builder left in the pen walls, which are invisible
+and solid and would stop a player walking a barn that looks open; the yard grass, flowers and leaves, which
+are the test world's ground; the **326 carpets**, by the kits' own rule; and the builder's marker block.
+**Nine lamps** stood on fence posts, which the game will not hold up, so their posts are Fangorn logs now and
+the light stays. `docs/images/carn-dum-barn.png` draws the result. **Not seen in a world:** nothing placed, so
+how a 62-wide barn sits in the Fasach fields is still unmeasured.
 
 ## What is not known
 

@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The great barn is cut and filed for Carn Dum.** The owner built it in a Barn test world on flat ground, 62
+  by 32 by 44 at 9,-61,-2, and `tools/carn_barn.py` takes it out as `carndum/carn_barn.nbt` in Angmar's
+  materials: oak, spruce and dark oak - bark, stripped wood, planks, stairs, slabs, fences, gates, doors,
+  trapdoors, buttons and plates - to Fangorn oak, stone and andesite to mountain stone, cobblestone to cobbled
+  mountain stone with its mossy course, stone brick and its mossy form to iron stone brick, fence spires to
+  morguliron, and the wall torches to the mod's own. 15,651 blocks, a long timber nave with an aisle, a hay
+  loft over the pens, stalls, barrels, chests and a fodder patch. Stripped rather than swapped: 33 barriers
+  the builder left in the pen walls, the yard grass, flowers and leaves, 326 carpets and the marker block;
+  nine lamps stood on fence posts and their posts are Fangorn logs now. `docs/images/carn-dum-barn.png` draws
+  it. At 62 wide it is a great barn rather than the sheet's 12 by 20, so it answers the Fasach steading with a
+  fortress granary. **Not seen in a world.**
+
 - **Nothing in the nine kits is left standing in the air.** Where the pack stood a torch or a lantern on a
   fence post - three in the village farm, five in the farmhouse - the post is a Fangorn log now, so the light
   has something under it. Against their sources, the nine pieces have no cell that lost its support: house_a

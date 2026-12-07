@@ -2436,3 +2436,14 @@ planks and breaks with its stripped log's particles. The stone families needed n
 block, cobbled, mossy cobbled, bricks, cracked, mossy and chiseled bricks and smooth stone, with stairs, slab, wall,
 button and pressure plate. **Not seen in a world:** compiled only, and the datagen output was written by hand because
 `runData` still dies in `createMinecraftArtifacts`; the JSON matches what the providers emit.
+
+**Carn Dum's pieces are in `carndum/`, and the barn came in from a test world.** Seventeen files stand in
+Angmar's materials: the castle, the bridge, the tower, Urugarth's gate, run, corner and wall tower, five town
+pieces, four village pieces and the barrow, the farmhouse, and now `carn_barn.nbt`, 62 by 32 by 44, cut by
+`tools/carn_barn.py` from the owner's Barn world at 9,-61,-2 with the ammolite markers round it and swapped
+like the rest - Fangorn oak for oak, spruce and dark oak, mountain and iron stone for the vanilla stone, with
+33 barriers, 326 carpets, the yard grass and the marker stripped and nine lamps given log posts. The barn is a
+great barn rather than the sheet's 12 by 20, so the Fasach steading is answered with a granary.
+`docs/carn-dum-region.md` carries what is sourced and what is still missing - the hold mouth, a palisade,
+retaining stairs, a small house, the fields, a pine and the marsh. **Not seen in a world:** no piece of the
+seventeen has been stood anywhere.
