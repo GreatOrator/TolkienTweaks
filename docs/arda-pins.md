@@ -82,7 +82,7 @@ body because a build is there, and a **page** stands one because a player carrie
 | Ulmug and his kin | the goblin hall, as the cave raises it | the world, from the cave: `GoblinCave`'s own bench, tag `tolkienmobs:goblin_hall_ulmug`; the cave's mouth opens for a player carrying one of the hold's pages |
 | Glorfindel | Rivendell | the page: `keepGlorfindel` |
 | Elrond, Legolas | Rivendell's courtyard | the page: `keepElrond`, `keepLegolas`, through `keepElfInValley` |
-| Gloin | Gloin's camp, at the fire | the world: `Sites.CAMP_OWNERS` with `SCENERY`'s `Body.KEEPER`, on the pack's dwarf and tagged so `keepGloin` finds him; the page recalls him to the camp's own ground rather than standing a second |
+| Gloin, and two of his folk | Gloin's camp, at the fire | the world: `Sites.CAMP_OWNERS` with `SCENERY`'s `Body.KEEPER`, on the pack's dwarf and tagged so `keepGloin` finds him; the two are nameless, homed to the fire and tagged `tolkienmobs:camp_folk`; the page recalls him to the camp's own ground rather than standing a second |
 | Gimli | Gundabad's stair | the page: `keepGimli`, from the hold's site |
 | the cave troll | the crag the player is at, on its deepest floor | the page: `keepCaveTroll`, one per player and named for the cave |
 | Matuna | the ground ahead of the player | the page: `keepMatuna` -> `standMatunaUp`, on the call his page makes - not at his lair |

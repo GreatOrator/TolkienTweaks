@@ -1,6 +1,8 @@
 package com.greatorator.tolkienmobs.faction;
 
+import com.greatorator.tolkienmobs.entity.TolkienVillagerEntity;
 import com.greatorator.tolkienmobs.entity.passive.NazgulSteedEntity;
+import com.greatorator.tolkienmobs.entity.util.Faces;
 import com.greatorator.tolkienmobs.init.TolkienBlocks;
 import com.greatorator.tolkienmobs.init.TolkienEntities;
 import com.greatorator.tolkienmobs.world.registration.ArdaMap;
@@ -598,25 +600,43 @@ public final class Sites extends SavedData {
      * camp stood instead of standing a second one beside it. Without that the world put a nameless stranger at
      * Thorenhad and the line put Elladan a few blocks away when his first page came up, and a player who walked to
      * the camp before taking one found the stranger and nobody else.
+     * <p>
+     * {@code folk} is how many ordinary bodies of the camp's own kind stand at the fire besides him. A camp the world
+     * set up for a company wants more than its keeper: one man at a ring of benches reads as a place nobody has come
+     * back to.
      */
-    private record Owner(String name, String tag, Alliance alliance, boolean dwarf) {
+    private record Owner(String name, String tag, Alliance alliance, boolean dwarf, int folk) {
     }
 
     private static final Map<String, Owner> CAMP_OWNERS = Map.of(
-            ELLADAN_CAMP, new Owner(Campaign.ELLADAN, Campaign.ELLADAN_TAG, Alliance.WEST, false),
-            BARACHENS_CAMP, new Owner(Campaign.BARACHEN, Campaign.BARACHEN_TAG, Alliance.WEST, false),
+            ELLADAN_CAMP, new Owner(Campaign.ELLADAN, Campaign.ELLADAN_TAG, Alliance.WEST, false, 0),
+            BARACHENS_CAMP, new Owner(Campaign.BARACHEN, Campaign.BARACHEN_TAG, Alliance.WEST, false, 0),
             // Gloin is the pass camp's, and he stands on the pack's own dwarf rather than on a man's model: his face
-            // is drawn under `middle-earth/gloin.png` and the dwarf render finds it by the name he wears.
-            GLOIN_CAMP, new Owner(Campaign.GLOIN, Campaign.GLOIN_TAG, Alliance.WEST, true));
+            // is drawn under `middle-earth/gloin.png` and the dwarf render finds it by the name he wears. His camp is
+            // the one built as a company's - a fire, tents, benches and barrels round it - so two of his folk mind it
+            // with him rather than the keeper standing alone in a camp made for a dozen.
+            GLOIN_CAMP, new Owner(Campaign.GLOIN, Campaign.GLOIN_TAG, Alliance.WEST, true, 2));
 
     /** The tag the body minding a camp wears, so it can be told from any other of its folk. */
     public static final String KEEPER_TAG = "tolkienmobs:camp_keeper";
+    /** The tag a camp's ordinary folk wear, so a visit tops the fire's company up rather than doubling it. */
+    public static final String CAMP_FOLK_TAG = "tolkienmobs:camp_folk";
     /** The tag the animal left at the ruin wears, so a second visit does not leave a second one. */
     public static final String BODY_TAG = "tolkienmobs:fallen_steed";
     /** How close to a camp's fire another keeper counts as already minding it, in blocks. */
     private static final int KEEPER_REACH = 32;
     /** How far above a written spot a body is looked for, in blocks: a camp's floor sits above its door's ground. */
     private static final int BODY_LIFT = 8;
+    /** How far from the fire one of a camp's folk may wander, in blocks: the camp, not the pass it stands in. */
+    private static final int CAMP_FOLK_HOME = 12;
+    /** How near the keeper a body counts as one of the camp's folk, and how far a face is spread among them. */
+    private static final double CAMP_FOLK_WAY = 32.0D;
+    /**
+     * Where a camp's folk stand, from the keeper's own block: across the fire from him and either side of it. Four
+     * spots for two bodies, because a camp's furniture is not laid out by this class - a column a table or a barrel
+     * stands in is passed over and the next is tried, and the visit after that fills the gap.
+     */
+    private static final int[][] CAMP_FOLK_STANDS = {{-3, 2}, {3, 2}, {-2, -2}, {2, -2}};
 
     private static final Map<UUID, Site> SITES = new HashMap<>();
     /** The road passes being laid for the world's own builds, by the key of the site that owns each. */
@@ -2357,8 +2377,8 @@ public final class Sites extends SavedData {
      * At a camp the campaign names after a man, that man is who is there: Elladan at Thorenhad, Barachen at his own
      * fire and Gloin at the pass camp, wearing the campaign's giver tags so the pages they hand and take are theirs,
      * and written into {@link Keepers} under the tag the line knows them by - so the line finds the body the world
-     * stood rather than
-     * than standing a second one beside it. At any other camp the keeper is an ordinary body of the mod's folk
+     * stood rather than standing a second one beside it. At any other camp the keeper is an ordinary body of the
+     * mod's folk
      * with a drawn name: a fire by the road is a place a player is sent to, and the man minding it is what makes
      * it one rather than what makes it another bench to take work from.
      */
@@ -2406,6 +2426,9 @@ public final class Sites extends SavedData {
         List<Mob> minding = level.getEntitiesOfClass(Mob.class, new AABB(stand).inflate(KEEPER_REACH),
                 found -> found.entityTags().contains(KEEPER_TAG)
                         || (owner != null && found.entityTags().contains(owner.tag())));
+        // Before the keeper's own check, because a camp that already has its man still wants its company: this runs
+        // on every approach, and it is the visit that finds the keeper already standing that has to fill the rest.
+        if (owner != null) standCampFolk(level, stand, owner);
         if (!minding.isEmpty()) {
             if (owner == null) return;
             if (minding.stream().anyMatch(found -> found.entityTags().contains(owner.tag()))) return;
@@ -2434,6 +2457,42 @@ public final class Sites extends SavedData {
         keeper.setCustomName(QuestPool.giverName(level.getRandom()));
         keeper.setCustomNameVisible(true);
         level.addFreshEntity(keeper);
+    }
+
+    /**
+     * Stands the ordinary folk a camp keeps besides the man it is named after.
+     * <p>
+     * Gloin's camp is the one the world built as a company's - a fire with tents, benches and barrels round it - and
+     * the keeper on his own in all of that read as a camp nobody had come back to. The pair stand on the keeper's own
+     * course and never a course up, so a column whose floor is a barrel or a tent's roof is passed over rather than
+     * stood on. They are counted by their own tag, which is what lets this run on every approach without doubling
+     * them, and they are homed to the fire so they keep the camp rather than wandering the pass.
+     */
+    private static void standCampFolk(ServerLevel level, BlockPos keeperStand, Owner owner) {
+        int wanted = owner.folk();
+        if (wanted <= 0) return;
+        int standing = level.getEntitiesOfClass(Mob.class, new AABB(keeperStand).inflate(CAMP_FOLK_WAY),
+                body -> body.entityTags().contains(CAMP_FOLK_TAG)).size();
+        for (int[] step : CAMP_FOLK_STANDS) {
+            if (standing >= wanted) return;
+            BlockPos spot = room(level, keeperStand.offset(step[0], 0, step[1]));
+            if (spot == null || spot.getY() != keeperStand.getY()) continue;
+            if (!level.getEntitiesOfClass(Mob.class, new AABB(spot),
+                    body -> body.entityTags().contains(CAMP_FOLK_TAG)).isEmpty()) continue;
+            Entity body = owner.dwarf()
+                    ? TolkienEntities.ENTITY_TTM_DWARF.get().create(level, EntitySpawnReason.EVENT)
+                    : TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
+            if (!(body instanceof Mob folk)) continue;
+            folk.snapTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D,
+                    level.getRandom().nextFloat() * 360.0F, 0.0F);
+            folk.setPersistenceRequired();
+            folk.addTag(CAMP_FOLK_TAG);
+            folk.setHomeTo(keeperStand, CAMP_FOLK_HOME);
+            // No name and no giver's tags: a camp's company is its own people. A face of its own off the folk's own
+            // sheet is what makes the pair read as two dwarves rather than as one dwarf stood twice.
+            if (folk instanceof TolkienVillagerEntity villager) Faces.spread(villager, CAMP_FOLK_WAY);
+            if (level.addFreshEntity(folk)) standing++;
+        }
     }
 
     /**

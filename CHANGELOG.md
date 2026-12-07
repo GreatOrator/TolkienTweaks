@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Two dwarves keep Glóin's camp with him.** His camp was built as a company's - a fire, tents, benches and barrels
+  round it - and one keeper alone in all of that read as a camp nobody had come back to. `Sites.CAMP_OWNERS` now gives
+  a camp a count of ordinary folk besides its man, and Glóin's is two: they stand on the keeper's own course, four
+  spots being tried so a column a table or a barrel stands in is passed over, they are tagged
+  `tolkienmobs:camp_folk` so the dressing that runs on every approach tops them up rather than doubling them, they are
+  homed to the fire so they keep the camp rather than wandering the pass, and they wear a face of their own off the
+  folk's own sheet (`Faces.spread`) rather than a name. The other two camps name none: Elladan's and Barachen's fires
+  are a man at a fire, and a stranger there is the wild tent's errand. **Checked:** `compileJava` only; nothing has
+  been walked to.
+
 - **Glóin stands at his camp the way the other camps' men do.** His camp was raised from its pin in every world
   with no body written for it in `Sites.SCENERY`, and `Campaign.keepGloin` was the only hand that ever stood him - for a
   player carrying one of his pages, and only while that player's own site was the camp. So the world raised the walls
