@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The crag has a blockout, and the readback that fixed its height was the wrong one.** `tools/crag_build.py`
+  draws the shape before any block is written - two fins 59 thick with the 50-wide slot between them, the slot
+  110 long and floored at the base, a talus falling 1.7 blocks per block out that meets the drawing 91 and 95
+  blocks west and east of the fins and 102 north of them, and a preview render (`run/crag.png`): the plan over
+  two sections, across the fins and along the slot. **Checked:** 5,976,443 blocks over the drawing in 70,487
+  raised columns, all 24,505 footprint columns left at their drawn height, and the fins reading 240 and 248.
+  **Corrected in the bullet below:** 145 is the template's *depth* and its height is 113, so y 112 is its top
+  row and not air above it; and a pin names the footprint's north-west *corner*, not its middle, so the ground
+  under it is 85 to 104 and the seat's landing is **100**, not 92 - crown **212**, bridge **220**, the fins
+  clearing it by 28 and 36. `docs/carn-dum-look.md` carries the new levels, west and east for the fins, and
+  apron south of the footprint reading 102 to 110, which is a cut and not nothing. **Not seen in a world:** no
+  block of the crag has been written.
 - **The crag's heights are settled before any of it is built.** The 240 peak and the castle were colliding, and
   the collision was arithmetic on the template's 145-cell height: **the file's highest occupied cell is y 112**
   and the 32 courses above it are empty, so over the seat's landing at 92 the crown is **204**, not 233.

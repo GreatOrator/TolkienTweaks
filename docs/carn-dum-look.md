@@ -82,15 +82,17 @@ seated by its doorway rather than by its footprint's highest column:
 This template has **no doorway to give it**, so it takes the rule every other doorless building takes:
 `ON_SURFACE`, the build's own `Seat(0, SEAT_SINK, 0, 0, -1, Direction.NORTH)`, and no `DOORWAYS` row at all.
 
-    sink = min(4, max(0, (96 - 82) / 2)) = 4
+    sink = min(4, max(0, (104 - 85) / 2)) = 4
 
 - **floor 0, cap `SEAT_SINK` 4** - the other branch of `plane`: half the drop under the footprint, never more than
-  four. On the north-west plain (4,264, -8,000) the drawing's ground under the 169 by 145 footprint runs **82 to
-  96** (mean 88.6, median 89), so half the drop is 7 and the cap takes it to 4.
+  four. On the north-west plain (4,264, -8,000) the drawing's ground under the 169 by 145 footprint, sampled
+  from the pin as its north-west corner every seven blocks, runs **85 to 104**, so half the drop is 9 and the
+  cap takes it to 4.
 - **doorY -1** - no doorway, which is what turns the doorway branch off.
-- **The base lands at y 92.** Its lowest four courses - skirt stone and coarse dirt - are **buried**, and the rest
+- **The base lands at y 100.** Its lowest four courses - skirt stone and coarse dirt - are **buried**, and the rest
   of the skirt is the hill. That is enough for the town to sit above the highest ground (its floor course lands at
-  99 against the plain's 96) while the north-west foot, where the plain falls to 82, stands about ten proud.
+  108 against the plain's 104) while the north-west foot, where the plain falls to 85, stands about fifteen
+  proud.
 
 **Withdrawn from this file's first draft:** `new Seat(0, 9, 81, 144, 7, Direction.SOUTH)`. It was read off the
 boundary column at x 81, which looked like a gate and was three orphan doors in the margin; the cap of 9 was
@@ -108,62 +110,63 @@ first hand-built Carn Dum in the Arda world (`12264, 39, 2957`, overworld): **tw
 open slot between them**, the town in the mouth of the slot and a bridge across it. That is what the scan there
 found - fins about 28 to 30 blocks thick, a 12-wide slot open from around y 105 to a 214 summit, and the old
 build's stone-brick bridge across it at 120 (`run/carndum_wall_z2674.png` draws the section). At Carn Dum's own
-scale the slot widens to about 50 and runs back a little over a hundred, so its floor can take the town's rear
-third.
+scale the slot widens to about 50 and runs back 110, so its floor can take the town's rear third.
 
-**The peak and the keep clashed, and the measurement settles it.** The file is 145 tall, so a base at 88 and a
-145-tall castle looked like a crown at 233 - four blocks under a peak of 240. It is not: **the highest occupied
-cell in `carn_dum_castle.nbt` is y 112**, and the 32 courses above it are empty air. Read over the seat's own
-landing, the crown stands at 204.
+**The keep does not clash with the peak, now that the template has been read the right way round.** The file is
+**113 tall and 145 deep** - 145 is its depth, not its height - so its highest occupied cell is its top row, y
+112. Over the seat's own landing at 100 the crown stands at **212**, and the west fin clears it by 28 and the
+east by 36.
 
 | Level | What stands there | How it was got |
 |---|---|---|
-| 82 to 96 | the drawn ground under the footprint | `arda_ground`, mean 88.6 |
-| **92** | **the base, and the slot's floor** | the seat: `min(4, (96 - 82) / 2)` |
-| 199 | the tallest spire's tip | template y 107 |
-| **204** | **the crown, the file's highest cell** | template y 112 |
-| **212** | **the bridge across the slot** | 8 above the crown |
-| **240** | **the south fin** | the owner's peak, 36 above the crown |
-| **248** | **the north fin, the summit** | 44 above the crown |
+| 85 to 104 | the drawn ground under the footprint | `arda_ground`, at the seat's stride of 7 |
+| **100** | **the base, and the slot's floor** | the seat: `min(4, (104 - 85) / 2)` |
+| 207 | the tallest spire's tip | template y 107 |
+| **212** | **the crown, the template's top row** | template y 112 |
+| **220** | **the bridge across the slot** | 8 above the crown |
+| **240** | **the west fin** | the owner's peak, 28 above the crown |
+| **248** | **the east fin, the summit** | 36 above the crown |
 
 **Decided:**
 
-- **The base stays at 92**, because the seat fixes it and not the crag: floor 0, cap 4, half the drop under the
-  169 by 145 footprint. Nothing about the crag may move it.
-- **The keep is inside the rock and not through it.** The crown at 204 stands **36 below the south fin and 44
-  below the north**, which is the keep in the mouth of the slot; a peak of 240 that it poked through would have
+- **The base stays at 100**, because the seat fixes it and not the crag: floor 0, cap 4, half the drop under the
+  169 by 145 footprint, sampled from the pin as its north-west corner. Nothing about the crag may move it.
+- **The keep is inside the rock and not through it.** The crown at 212 stands **28 below the west fin and 36
+  below the east**, which is the keep in the mouth of the slot; a peak of 240 that it poked through would have
   been a keep wearing a hat.
-- **240 stands, as the south fin.** It is 6 above Barad Gularan's drawn 234, which is the "highest thing in
+- **240 stands, as the west fin.** It is 6 above Barad Gularan's drawn 234, which is the "highest thing in
   Angmar" the owner asked for.
-- **The north fin is 8 higher, at 248**, because the old crag's own summit stood at the slot's north side (214
-  at `12270, 2674`) and a pair of level fins reads as a wall rather than a split peak. At 248 Carn Dum is 14
-  above Barad Gularan.
-- **The bridge is at 212**, eight above the crown, 50 long and 16 wide, so the town's two halves join over their
-  own roofs; the fins clear it by 28 and 36.
-- **The slot is 50 wide, 110 long and 148 deep** - floor at 92, open sky to 240 - with the town's rear third in
+- **The east fin is 8 higher, at 248**, because the old crag's own summit stood east of its slot - 214 at
+  `12270, 2674`, with the slot at x 12250 to 12262 - and a pair of level fins reads as a wall rather than a
+  split peak. At 248 Carn Dum is 14 above Barad Gularan.
+- **The bridge is at 220**, eight above the crown, 50 long and 16 wide, so the town's two halves join over their
+  own roofs; the fins clear it by 20 and 28.
+- **The slot is 50 wide, 110 long and 148 deep** - floor at 100, open sky to 240 - with the town's rear third in
   its mouth, and the fins' inner faces full height.
 
-Every height above is an offset from the base, so a different site keeps the decision: **crown +112, bridge
-+120, south fin +148, north fin +156**. If the pin moves the base, the crag moves with it and the shape does not
-change.
+The crown, the bridge and the slot's depth are offsets from the base, so a re-pin keeps them: **crown +112,
+bridge +120, slot 148 deep to the east fin's 248**. The two fins are heights of their own, **240 and 248**,
+because a peak that rises with its hill stops being the highest thing in Angmar; if a pin puts the base much
+above 100 the clearance closes and the two heights have to be looked at again.
 
-**This does not make the crag a plinth.** The castle still lands on its own 27-course skirt at 92 (*What it is*),
+**This does not make the crag a plinth.** The castle still lands on its own 27-course skirt at 100 (*What it is*),
 and the crag stands behind and around the town rather than under it. The two meet at the base and along the
 slot's walls, which is the one place the crag's south face has to be drawn against the template's own skirt
 rather than against the plain.
 
-**Checked:** the template read back again for this decision - 240,870 cells, highest occupied cell y 112 of 145,
-nothing above it - and the levels are that read over the seat's landing at 92, which is `min(4, (96 - 82) / 2)`
-on the ground `arda_ground` gives under the footprint. **Not seen in a world:** the crag does not exist, no cell
-of it has been written, and the base is the north-west plain's (4,264, -8,000) until the site is pinned.
+**Checked:** the template read back - 240,870 cells, 169 by 113 by 145, its highest occupied cell its top row at
+y 112 - and the levels are that read over the seat's landing, `min(4, (104 - 85) / 2)` on the ground
+`arda_ground` gives under the footprint at `Sites.plane`'s own stride of 7 from the pin. `tools/crag_build.py`
+derives the landing the same way and prints the same 100. **Not seen in a world:** the crag does not exist, no
+cell of it has been written, and the base is the north-west plain's (4,264, -8,000) until the site is pinned.
 
 
 ## What still has to be built
 
 In the order they block each other.
 
-1. **The pin.** Nothing else can be measured until the owner walks one of the three Angmar sites and stands on the
-   block the circle's middle should be at: `/tmpin place carndum` (`docs/arda-pinning.md`). The numbers below are
+1. **The pin.** Nothing else can be measured until the owner walks one of the three Angmar sites and stands on the block
+   the build's north-west corner should be at: `/tmpin place carndum` (`docs/arda-pinning.md`). The numbers below are
    the north-west plain's, 4,264, -8,000; a different site means re-reading them.
 2. **The site** - a `carndum` entry with no `DOORWAYS` row, so `Sites` seats the castle on its own footprint
    (`ON_SURFACE`, half the drop capped at 4) and the drape grades the ring to its skirt. Until this exists the
@@ -196,16 +199,18 @@ In the order they block each other.
 
 ## The terrain edits, with numbers
 
-The whole of this is **burying the skirt and filling one shoulder**; there is no cut to make.
+The whole of this is **burying the skirt, filling one shoulder and cutting the apron**; nothing else is graded.
 
-- **Nothing to cut.** The plain is dry, the mountain mask reads 0 to 2, and the nearest river is 594 away. No
+- **No cliff, channel or water to cut.** The plain is dry, the mountain mask reads 0 to 2, and the nearest river is 594 away. No
   cliff, no channel, no water line.
 - **Bury the base by 4**, which is what `ON_SURFACE` does on this footprint (§ above). The skirt's own stone,
   coarse dirt and gravel become the hill's foot; no plinth, no built crag, no scree.
-- **The apron south of the footprint needs nothing.** x 4,261, z -7,928 south for 24 blocks reads 94 to 96 - a
-  gentle rise, and flat enough to walk up.
-- **The north-west shoulder wants about ten courses of fill.** The footprint is 82 at its lowest against the
-  base's 92, so the castle's back and west feet stand about ten proud where the plain falls away; a bank at the
+- **The apron south of the footprint is above the base.** The 24 blocks south of it, x 4,264 to 4,432, read
+  102 to 110, so the entrance edge at 100 stands 2 to 10 under the ground it opens onto: a cut, not a fill.
+  Decide it in a world, not from the drawing.
+- **The north-west shoulder wants about fifteen courses of fill.** The footprint is 85 at its lowest against
+  the base's 100, so the castle's back and west feet stand about fifteen proud where the plain falls away; a
+  bank at the
   drape's own 32-block reach closes it, and the alternative - leaving it - reads as a crag's back wall, which is
   also honest. Decide it in a world, not from the drawing.
 - **Five pads, no grading of their own** - 4,168, -7,912 (96); 4,328, -7,976 (89); 4,040, -8,072 (79); 4,392,
