@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The crag's heights are settled before any of it is built.** The 240 peak and the castle were colliding, and
+  the collision was arithmetic on the template's 145-cell height: **the file's highest occupied cell is y 112**
+  and the 32 courses above it are empty, so over the seat's landing at 92 the crown is **204**, not 233.
+  Decided in `docs/carn-dum-look.md`: **base 92** (the seat's own landing, `min(4, (96 - 82) / 2)`, not the
+  crag's to move), **crown 204**, **bridge 212**, **south fin 240** - the owner's peak, 6 over Barad Gularan's
+  drawn 234 - and **north fin 248**, 8 higher because the old crag's summit stood at the slot's north side.
+  The slot is **50 wide, 110 long and 148 deep**, the town's rear third in its mouth, the keep 36 and 44 under
+  the fins. Every level is recorded as an offset from the base (+112, +120, +148, +156), so re-pinning the site
+  moves the crag without changing its shape. **Checked:** the template read back at 240,870 cells with nothing
+  above y 112, against `arda_ground`'s 82 to 96 under the footprint. **Not seen in a world:** no crag exists.
+
 - **Malenhad's extent now says what bounds it.** `docs/malenhad.md` names the cutoff its size depends on -
   ground at or below **88** plus every drawn water column connected to the pin - and measures it against its
   neighbours inside Angmar's cells (1,572,864 blocks): **175,376 blocks at 88**, 11% of the district, against

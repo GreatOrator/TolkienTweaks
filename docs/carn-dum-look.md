@@ -101,6 +101,63 @@ lower town's floor course at 94 - under the plain at the south end of the footpr
 `key_structures/boss_castle`, 46 by 52 by 46, and belongs to the finale's castle and arena, which are still on
 hold. Nothing here should reuse that row.
 
+## The crag the castle stands in
+
+The castle is not to stand alone on the plain. It is to be set into a generated crag shaped like the owner's
+first hand-built Carn Dum in the Arda world (`12264, 39, 2957`, overworld): **two thin rock fins with a narrow
+open slot between them**, the town in the mouth of the slot and a bridge across it. That is what the scan there
+found - fins about 28 to 30 blocks thick, a 12-wide slot open from around y 105 to a 214 summit, and the old
+build's stone-brick bridge across it at 120 (`run/carndum_wall_z2674.png` draws the section). At Carn Dum's own
+scale the slot widens to about 50 and runs back a little over a hundred, so its floor can take the town's rear
+third.
+
+**The peak and the keep clashed, and the measurement settles it.** The file is 145 tall, so a base at 88 and a
+145-tall castle looked like a crown at 233 - four blocks under a peak of 240. It is not: **the highest occupied
+cell in `carn_dum_castle.nbt` is y 112**, and the 32 courses above it are empty air. Read over the seat's own
+landing, the crown stands at 204.
+
+| Level | What stands there | How it was got |
+|---|---|---|
+| 82 to 96 | the drawn ground under the footprint | `arda_ground`, mean 88.6 |
+| **92** | **the base, and the slot's floor** | the seat: `min(4, (96 - 82) / 2)` |
+| 199 | the tallest spire's tip | template y 107 |
+| **204** | **the crown, the file's highest cell** | template y 112 |
+| **212** | **the bridge across the slot** | 8 above the crown |
+| **240** | **the south fin** | the owner's peak, 36 above the crown |
+| **248** | **the north fin, the summit** | 44 above the crown |
+
+**Decided:**
+
+- **The base stays at 92**, because the seat fixes it and not the crag: floor 0, cap 4, half the drop under the
+  169 by 145 footprint. Nothing about the crag may move it.
+- **The keep is inside the rock and not through it.** The crown at 204 stands **36 below the south fin and 44
+  below the north**, which is the keep in the mouth of the slot; a peak of 240 that it poked through would have
+  been a keep wearing a hat.
+- **240 stands, as the south fin.** It is 6 above Barad Gularan's drawn 234, which is the "highest thing in
+  Angmar" the owner asked for.
+- **The north fin is 8 higher, at 248**, because the old crag's own summit stood at the slot's north side (214
+  at `12270, 2674`) and a pair of level fins reads as a wall rather than a split peak. At 248 Carn Dum is 14
+  above Barad Gularan.
+- **The bridge is at 212**, eight above the crown, 50 long and 16 wide, so the town's two halves join over their
+  own roofs; the fins clear it by 28 and 36.
+- **The slot is 50 wide, 110 long and 148 deep** - floor at 92, open sky to 240 - with the town's rear third in
+  its mouth, and the fins' inner faces full height.
+
+Every height above is an offset from the base, so a different site keeps the decision: **crown +112, bridge
++120, south fin +148, north fin +156**. If the pin moves the base, the crag moves with it and the shape does not
+change.
+
+**This does not make the crag a plinth.** The castle still lands on its own 27-course skirt at 92 (*What it is*),
+and the crag stands behind and around the town rather than under it. The two meet at the base and along the
+slot's walls, which is the one place the crag's south face has to be drawn against the template's own skirt
+rather than against the plain.
+
+**Checked:** the template read back again for this decision - 240,870 cells, highest occupied cell y 112 of 145,
+nothing above it - and the levels are that read over the seat's landing at 92, which is `min(4, (96 - 82) / 2)`
+on the ground `arda_ground` gives under the footprint. **Not seen in a world:** the crag does not exist, no cell
+of it has been written, and the base is the north-west plain's (4,264, -8,000) until the site is pinned.
+
+
 ## What still has to be built
 
 In the order they block each other.
