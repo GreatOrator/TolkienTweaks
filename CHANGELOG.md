@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The bridge has a drawing: a side cut and the soffit from below.** `docs/images/carn-dum-bridge.png`
+  is drawn from `carndum/carn_dum_bridge.nbt` itself by `tools/carn_bridge_view.py`, so it cannot drift from
+  the file: the side is a cut at z 2 with the kerb half a course in front of the parapet, the deck above it,
+  and the soffit stepping from three rows at each springing up to one at the centre; the second view looks
+  up at the soffit, banded by how far each column hangs, so the arch reads as the shallow segment it is.
+  **Not seen in a world:** it is a drawing of a file, not a bridge.
+
 - **The bridge is drawn at the slot's own width, 50 by 16, in Carn Dum's stone.**
   `carndum/carn_dum_bridge.nbt` replaces the 28-long piece, which could not reach across the 50-wide slot: the
   new one is 50 long, 8 tall and 16 wide, its deck on rows 3 and 4, so a piece stood at 215 walks at 220 and

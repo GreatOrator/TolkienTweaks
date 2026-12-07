@@ -194,7 +194,10 @@ and fourteen mountain-stone buttons and four wall torches face the walkway from 
 faces. Its stone is the castle's own - `iron_stone_bricks` with `mossy_iron_stone_bricks` weathered
 through it, `chiseled_iron_stone_bricks` on the two end faces, `slab_iron_stone_bricks` and
 `stairs_iron_stone_bricks` for the cut courses - so the bridge stands in the town's masonry and not in
-vanilla stone brick. `tools/carn_bridge.py` draws it, writes it and reads it back cell for cell.
+vanilla stone brick. `tools/carn_bridge.py` draws it, writes it and reads it back cell for cell, and
+`docs/images/carn-dum-bridge.png` is drawn from the file: the side cut at z 2 - the kerb half a course in
+front of the parapet, the deck above it, the soffit stepping from three rows at each springing up to one
+at the centre - and the soffit itself looked up at from below, banded by how far each column hangs.
 **Not seen in a world:** the piece has never been stood in the slot.
 
 **Checked:** the template read back - 240,870 cells, 169 by 113 by 145, its highest occupied cell its top row
