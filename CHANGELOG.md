@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The crag's four jobs are on the list of what still blocks it.** `docs/carn-dum-look.md` now carries them
+  in the order they block: the pin; the `carnDumCrag` hook in `ArdaMap`, before the site because the drape
+  grades the ring to the ground as it stands; the height-keyed branch in `angmarSurface()`; the site; and the
+  two built pieces, the bridge at 220 and the dressed slot mouth. The camps, the approach, the wight's ground
+  and the three places that are not this chapter follow, renumbered. The approach step also loses its "94 to
+  96, no cutting" reading: the apron is 102 to 110, so it is the cut the ground section names. **Not seen in a
+  world:** none of this is built.
+
 - **The crag is terrain, not a build, and it says what the generator owes it.** No template is laid for the
   rock: it is a `carnDumCrag` hook in `ArdaMap`, chained where `breeHill` is - last in the height chain, so
   the valley pass cuts the country first and the crag cuts what is left - with flat fin tops, flanks falling a

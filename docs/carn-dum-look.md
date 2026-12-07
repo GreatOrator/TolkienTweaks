@@ -188,16 +188,29 @@ the crag exists, and the base is the north-west plain's (4,264, -8,000) until th
 
 In the order they block each other.
 
-1. **The pin.** Nothing else can be measured until the owner walks one of the three Angmar sites and stands on the block
-   the build's north-west corner should be at: `/tmpin place carndum` (`docs/arda-pinning.md`). The numbers below are
-   the north-west plain's, 4,264, -8,000; a different site means re-reading them.
-2. **The site** - a `carndum` entry with no `DOORWAYS` row, so `Sites` seats the castle on its own footprint
+1. **The pin.** Nothing else can be measured until the owner walks one of the three Angmar sites and stands
+   on the block the build's north-west corner should be at: `/tmpin place carndum` (`docs/arda-pinning.md`).
+   The numbers below are the north-west plain's, 4,264, -8,000; a different site means re-reading them.
+2. **The crag, as terrain.** `carnDumCrag` in `ArdaMap`, chained in the place `breeHill` holds - outermost in
+   the height chain, so it cuts what `breeHill` and `gundabadPass` leave - raising the two fins, the slot and
+   the talus against the drawing, with the map's own folded noise on the flanks. It comes before the site
+   because the drape grades the ring around the castle to the ground as it stands: seat the castle first and
+   the ring is graded to a plain the hook then buries. `tools/crag_build.py` is the shape to build it from,
+   and the footprint itself must stay at the drawing's height, since that is what the seat samples.
+3. **The rock's surface.** A height-keyed branch in `angmarSurface()`, above the ground the fins rise from,
+   so the fins are bare rock and the talus stays the coarse dirt it already is. It ships with the hook and
+   nothing waits on it, but without it the crag comes out grassed like the plain it stands over.
+4. **The site** - a `carndum` entry with no `DOORWAYS` row, so `Sites` seats the castle on its own footprint
    (`ON_SURFACE`, half the drop capped at 4) and the drape grades the ring to its skirt. Until this exists the
-   template is a file and nothing more.
-3. **The camps on its borders (page 33).** Page 2-8 is a `LOCATION` page at `carndum`, and the notes put the camps
-   on the border of the name rather than at it. Five 48-block pads are already inside 240 blocks of the north-west
-   plain, all dry and flat (`docs/carn-dum-ground.md`); three of them take the mod's own orc pieces, which need no
-   new art:
+   template is a file and nothing more; by this point the crag stands, so the ring is graded to rock.
+5. **The two built pieces.** The bridge at 220 across the slot and the dressed stone at the slot's mouth, once
+   the castle is seated and the crag stands: the bridge joins the town's two halves over the slot, and the
+   mouth is cut stone where the castle's skirt meets a generated face. Both are laid by hand like the town,
+   not part of the hook, and the mouth cannot be dressed until the crag is there to meet.
+6. **The camps on its borders (page 33).** Page 2-8 is a `LOCATION` page at `carndum`, and the notes put the
+   camps on the border of the name rather than at it. Five 48-block pads are already inside 240 blocks of the
+   north-west plain, all dry and flat (`docs/carn-dum-ground.md`); three of them take the mod's own orc
+   pieces, which need no new art:
 
    | Pad | Block | Ground | Piece | Size |
    |---|---|---|---|---|
@@ -205,20 +218,21 @@ In the order they block each other.
    | 1 | 4,168, -7,912 | 96 | `orcs/orc_hut` and `orcs/orc_tower` | 20 x 19 x 19, 12 x 22 x 13 |
    | 4 | 4,392, -8,072 | 81 | `orcs/orc_butcher` and `orcs/orc_lava_pit` | 20 x 19 x 19, 22 x 15 x 22 |
 
-   `orcs/orc_hall` (35 x 34 x 22) is the one piece that wants a pad of its own - pad 3 at 4,040, -8,072 - and pad 5
-   at 4,200, -8,120 is the spare. The pieces are `ON_THE_PIN` and `FRONT_CORNER` already: they are pinned by hand
-   against a wall or the back of a yard and sit one course below the pin, so they want a walk, not a plan.
-4. **The approach.** The south edge stands on ground that is already flat - 94 to 96 over the 24 blocks south of
-   it - so the first stage is a track from the skirt's foot out to the camp line and no cutting at all.
-   After that the drawn road's end is at 5,578, -6,769, **1,647 away**: the road to Carn Dum is its own build and
-   its own chapter of work, not a corner of this one.
-5. **The wight's ground (page 36).** 2-11 is a `HUNT` on `tolkienmobs:entityttmbarrow`, so the page needs a body
-   and a place to meet it, not a circle. `key_structures/tombom.nbt` is 27 by 20 by 25 and is already a barrow;
-   a mound of the castle's own at one of the pads, or a cut of its own later, are the alternatives. This is the
-   one build here that has not been chosen.
-6. **Not this chapter, and not this file:** the walled town the reference sheet draws (Himbar), the watch-line of
-   towers on the Rammas Deluon, and Barad Gularan. They are the country's, and the chapter's pages do not go to
-   them.
+   `orcs/orc_hall` (35 x 34 x 22) is the one piece that wants a pad of its own - pad 3 at 4,040, -8,072 - and
+   pad 5 at 4,200, -8,120 is the spare. The pieces are `ON_THE_PIN` and `FRONT_CORNER` already: they are
+   pinned by hand against a wall or the back of a yard and sit one course below the pin, so they want a walk,
+   not a plan.
+7. **The approach.** The apron south of the castle is the cut the ground section names - 102 to 110, two to
+   ten over the base - so the first stage is that cut and a track from the skirt's foot out to the camp line.
+   After that the drawn road's end is at 5,578, -6,769, **1,647 away**: the road to Carn Dum is its own build
+   and its own chapter of work, not a corner of this one.
+8. **The wight's ground (page 36).** 2-11 is a `HUNT` on `tolkienmobs:entityttmbarrow`, so the page needs a
+   body and a place to meet it, not a circle. `key_structures/tombom.nbt` is 27 by 20 by 25 and is already a
+   barrow; a mound of the castle's own at one of the pads, or a cut of its own later, are the alternatives.
+   This is the one build here that has not been chosen.
+9. **Not this chapter, and not this file:** the walled town the reference sheet draws (Himbar), the watch-line
+   of towers on the Rammas Deluon, and Barad Gularan. They are the country's, and the chapter's pages do not
+   go to them.
 
 ## The terrain edits, with numbers
 
