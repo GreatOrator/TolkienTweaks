@@ -2449,5 +2449,5 @@ is sited too, on pad 1 at 4,168, -7,912. The three jobs the sheet called ground 
 which is the base game's own pine and needs no wood of its own - and `malenhad` is a new biome the map answers
 inside the fen, all three kept to their own rectangle by `DistrictModifier`. `docs/carn-dum-region.md` carries
 what is still missing: retaining stairs for imlad Balchorth, the last piece of art the
-country asks for. **Not seen in a world:** no piece of the twenty-seven has been stood
+country asks for, now specified and drawn in `docs/images/carn-dum-terrace-sketch.png`. **Not seen in a world:** no piece of the twenty-seven has been stood
 anywhere, no camp walked, and none of the districts visited.

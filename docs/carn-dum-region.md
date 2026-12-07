@@ -100,7 +100,8 @@ thing that has to hold a contour, and it drops only 17 across a district, so a s
 Terraced houses in the valley under Barad Gularan - *imlad* is a narrow valley with steep sides, and the
 ground is one: **171** with the mask lifting it 134. It drops **40 over a district**, so the town is stairs
 and terraces, not a grid. **Sourced:** the Himbar kit, piece for piece. **Still needed:** retaining walls and
-stairs to hold the terraces. 329 from Barad Gularan.
+stairs to hold the terraces, sized in the needs list below and drawn in
+`docs/images/carn-dum-terrace-sketch.png`. 329 from Barad Gularan.
 
 ### 5. Gorthwail
 
@@ -223,8 +224,16 @@ make them and read each file back. None has been stood in a world.
 
 **Still needed:** one piece, and it is not in the pack:
 
-- **Retaining walls and stairs** for imlad Balchorth, where the town drops 40 over a district: the stairs can
-  be courses of the wall, the retaining wall is a piece nobody has.
+- **Retaining walls and stairs** for imlad Balchorth: a wall run 18 long and 8 courses high, three of
+  them a plinth buried in the lower terrace, so it stands five to nine proud wherever the step falls - in
+  iron stone brick over cobbled mountain stone, a coping slab flush with the upper ground, and a buttress
+  every 6; and the stair beside it, 5 wide to walk and 9 long, the wall's own courses stepped one to a
+  block with the cheeks standing two courses above the treads. The ground says why it is that size: the
+  valley climbs about one in six - 161 at 4190,-7510 to 176 at 4190,-7400, 147 at 4100,-7458 to 179 at
+  4280,-7458 - and each 20-block house site drops four to eight, so the wall holds a house row's step
+  rather than the district's forty. `docs/images/carn-dum-terrace-sketch.png` draws the face, the flight
+  and the section. **Not in the pack:** `carn_dum_wall_run` is 18 long and 15 high, which is two houses
+  of step, and nothing else is a terrace.
 
 The other four asks that stood here - a house 8-12 wide for Aughaire, Fasach-Larran's second farmhouse,
 Urugarth's interior and the second farmstead - are answered by the owner's six builds; see below.

@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The terrace wall imlad Balchorth needs is specified and drawn.** The valley climbs about one in six -
+  161 at 4190,-7510 to 176 at 4190,-7400, 147 at 4100,-7458 to 179 at 4280,-7458 - and each 20-block house
+  site drops four to eight, so the last piece of art the country asks for holds a house row's step, not the
+  district's forty: a wall run 18 long and 8 courses high with three buried as a plinth, a coping slab flush
+  with the upper ground and a buttress every 6, and a stair 5 wide and 9 long with the wall's own courses
+  stepped one to a block, cheeks two above the treads. `tools/carn_terrace_sketch.py` draws the face, the
+  flight and the section - the section being the panel that says the wall is sunk by its step rather than
+  built nine courses high on flat ground. **No piece is filed and nothing is placed:** it is the sheet to
+  build from or to match a build against.
+
 - **The last four asks of the Carn Dum list come in as the owner's builds.** Aughaire had no house: it has
   `carn_dum_house.nbt`, walls 13 by 15 and 23 courses above the floor. Fasach-Larran had no farmhouse: it has
   `carn_dum_farmhouse_2.nbt`, 18 by 19 and 21 tall. Urugarth had an empty inside: it has
