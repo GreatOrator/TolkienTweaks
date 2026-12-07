@@ -182,6 +182,21 @@ whether Angmar wants stone above the line or only the crag does.
 carries no gate. Everything else - the fins, the slot's floor and walls, the talus - is terrain, so the town
 and the crag meet at the base and at the mouth and nowhere else.
 
+**The bridge's piece is drawn, and it is Carn Dum's stone.** `carndum/carn_dum_bridge.nbt` is 50 long,
+8 tall and 16 wide - the slot's width and the doc's two numbers - with its deck on rows 3 and 4, so a
+piece stood at 215 walks at 220 and its springings, on row 0, are into the two fins' faces three rows
+above the crown. Under the deck the masonry arches: every column hangs one row below the deck's bottom
+plus two more at each springing and none at the centre, and the column where that step falls takes an
+upside-down stair facing the shallower neighbour, so the soffit is a shallow segment and not a
+staircase. The deck is 16 wide with a parapet of cobbled mountain stone on each edge and a kerb slab
+inside it, the walkway between them 12 wide; four flat Fangorn-oak trapdoors sit over the abutments,
+and fourteen mountain-stone buttons and four wall torches face the walkway from the parapets' inner
+faces. Its stone is the castle's own - `iron_stone_bricks` with `mossy_iron_stone_bricks` weathered
+through it, `chiseled_iron_stone_bricks` on the two end faces, `slab_iron_stone_bricks` and
+`stairs_iron_stone_bricks` for the cut courses - so the bridge stands in the town's masonry and not in
+vanilla stone brick. `tools/carn_bridge.py` draws it, writes it and reads it back cell for cell.
+**Not seen in a world:** the piece has never been stood in the slot.
+
 **Checked:** the template read back - 240,870 cells, 169 by 113 by 145, its highest occupied cell its top row
 at y 112 - and the levels are that read over the seat's landing, `min(4, (104 - 85) / 2)` on the ground
 `arda_ground` gives under the footprint at `Sites.plane`'s own stride of 7 from the pin. `tools/crag_build.py`
@@ -219,10 +234,11 @@ In the order they block each other.
 4. **The site** - a `carndum` entry with no `DOORWAYS` row, so `Sites` seats the castle on its own footprint
    (`ON_SURFACE`, half the drop capped at 4) and the drape grades the ring to its skirt. Until this exists the
    template is a file and nothing more; by this point the crag stands, so the ring is graded to rock.
-5. **The two built pieces.** The bridge at 220 across the slot and the dressed stone at the slot's mouth, once
-   the castle is seated and the crag stands: the bridge joins the town's two halves over the slot, and the
-   mouth is cut stone where the castle's skirt meets a generated face. Both are laid by hand like the town,
-   not part of the hook, and the mouth cannot be dressed until the crag is there to meet.
+5. **The two built pieces.** `carndum/carn_dum_bridge.nbt`, 50 long by 8 tall by 16 wide, stood at 215 so
+   its walk is 220, and the dressed stone at the slot's mouth, once the castle is seated and the crag
+   stands: the bridge joins the town's two halves over the slot, and the mouth is cut stone where the
+   castle's skirt meets a generated face. Both are laid by hand like the town, not part of the hook, and
+   the mouth cannot be dressed until the crag is there to meet.
 6. **The camps on its borders (page 33).** Page 2-8 is a `LOCATION` page at `carndum`, and the notes put the
    camps on the border of the name rather than at it. Five 48-block pads are already inside 240 blocks of the
    north-west plain, all dry and flat (`docs/carn-dum-ground.md`); three of them take the mod's own orc

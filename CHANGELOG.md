@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The bridge is drawn at the slot's own width, 50 by 16, in Carn Dum's stone.**
+  `carndum/carn_dum_bridge.nbt` replaces the 28-long piece, which could not reach across the 50-wide slot: the
+  new one is 50 long, 8 tall and 16 wide, its deck on rows 3 and 4, so a piece stood at 215 walks at 220 and
+  its springings sit in the fins' faces three rows above the crown. Under the deck the masonry arches - one
+  row, two at each springing and none at the centre - with an upside-down stair at every step; the deck
+  carries a cobbled-mountain-stone parapet and kerb on each edge over a 12-wide walkway, four flat Fangorn-oak
+  trapdoors over the abutments, fourteen mountain-stone buttons and four wall torches. Every block is the
+  castle's own set - `iron_stone_bricks` with `mossy_iron_stone_bricks` weathered through it,
+  `chiseled_iron_stone_bricks`, `slab_iron_stone_bricks` and `stairs_iron_stone_bricks` - so the bridge stands
+  in the town's masonry rather than vanilla stone brick. `tools/carn_bridge.py` draws it, writes it and reads
+  it back cell for cell. **Not seen in a world:** the piece has never been stood in the slot.
+
 - **The crag's rock line is now written down as 148, with what it covers.** `docs/carn-dum-look.md` names the
   height in the crag section and in the build list: `angmarSurface()` puts stone at and above y 148, forty-eight
   over the base, leaving the talus below it the coarse dirt, podzol and grass it had. It also says plainly that
