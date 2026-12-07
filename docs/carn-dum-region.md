@@ -82,7 +82,9 @@ A palisaded fort on the pass road below the castle, timber towers on a wall of r
 plain's first rise at **107**, and it drops 7 over a building and 27 over a district - a knoll, which is what
 a pass fort wants. **Sourced:** the gatehouse 56 wide with its 6-wide passage, wall runs of 18 that pair end
 to end to the sheet's 24-32, a 19-wide corner tower, and the timber palisade for the stretches the stone does
-not reach - the run of 16, its corner and a gate, all in Fangorn oak. **Still needed:** the fort's interior.
+not reach - the run of 16, its corner and a gate, all in Fangorn oak. **The interior** is
+`carn_dum_barracks.nbt` and `carn_dum_storehouse.nbt`, in "The owner's six builds": the fort has its
+barracks and its stores behind the wall.
 At **191** from the castle it and Carn Dum are one approach.
 
 ### 3. Himbar
@@ -134,7 +136,9 @@ are one piece of stonework and two hills.
 
 The village in the south-west, between the fields and the marsh: ground **85**, **1 over a building and 4 over
 a district** - the flattest pin in the country. **Sourced:** the farm, the watchtower standing in for a house
-and `carn_town_house_b` for the chief's hall. **Still needed:** a house 8-12 wide, of which the pack has none.
+and `carn_town_house_b` for the chief's hall. **The house** is `carn_dum_house.nbt`: its walls 13 by 15
+and its box 19 by 21 across the roof and porch, 23 courses of wall above the floor - the sheet's 8-12, at
+the upper end, and the only piece here built for a village.
 
 ## The country between them
 
@@ -207,32 +211,23 @@ drawing.
 
 **In `carndum/` and ready to stand:** the landmark tower; the hold mouth, which serves Gath Wor and Dan Gurch;
 the gate, wall run, wall corner and corner tower for Urugarth; the palisade's run, corner and gate; five
-pieces of town; the two village pieces and the barrow; the farmhouse; and the great barn - twenty-one files,
+pieces of town; the two village pieces and the barrow; the farmhouse; the great barn; and the owner's six
+builds - Aughaire's house, Larran's second farmhouse, Urugarth's barracks and storehouse, the second
+steading's cottage and barn - twenty-seven files,
 every one in Carn Dum's own stone and Fangorn oak, drawn on `docs/images/carn-dum-wall-kit.png`,
 `docs/images/carn-dum-hold-mouth.png`, `docs/images/carn-dum-palisade.png`,
-`docs/images/carn-dum-town-kit.png` and `docs/images/carn-dum-barn.png`. `tools/carn_wall_kit.py`,
-`tools/carn_hold_mouth.py`, `tools/carn_palisade.py`, `tools/carn_town_kit.py` and `tools/carn_barn.py` make
-them and read each file back. None has been stood in a world.
+`docs/images/carn-dum-town-kit.png`, `docs/images/carn-dum-barn.png` and
+`docs/images/carn-dum-additions.png`. `tools/carn_wall_kit.py`, `tools/carn_hold_mouth.py`,
+`tools/carn_palisade.py`, `tools/carn_town_kit.py`, `tools/carn_barn.py` and `tools/carn_dum_builds.py`
+make them and read each file back. None has been stood in a world.
 
-**Still needed, in the order it is worth having:**
+**Still needed:** one piece, and it is not in the pack:
 
 - **Retaining walls and stairs** for imlad Balchorth, where the town drops 40 over a district: the stairs can
   be courses of the wall, the retaining wall is a piece nobody has.
-- **A house 8-12 wide** for Aughaire. The smallest the pack has is `orcs/orc_tower` at 12, filed as
-  `carn_village_tower`, and it is a watchtower rather than a house.
-- **The second farmhouse** for Fasach-Larran. The sheet asks for two steadings and one is sourced -
-  `carn_dum_farmhouse`, 20 by 20 by 27, at Fasach-Falroid - with the barn and the fields to serve both, so
-  Larran has its belt of fields and nothing yet to farm them from.
-- **Urugarth's interior.** The fort has its gate, its wall, its corner tower and its palisade, and nothing
-  inside them: the sheet draws barracks and storehouses behind the wall, and the pack has no piece of either
-  at this scale.
 
-6. **The farm steading** for the two Fasachs: farmhouse 12-16, barn 12 by 20, and field ground. **Sourced:**
-   `carn_dum_farmhouse.nbt`, 20 by 20 by 27, the owner's own piece, swapped in place - it carries its own
-   field and crop, so the ground comes with it - and the barn is `carn_barn.nbt`, 62 by 32 by 44: a great
-   barn, three times the sheet's 12 by 20, so the steading is answered with a fortress granary rather than a
-   cottage barn. **Grown:** the field ground, as fields - see "Fields, pines and the marsh" below. **Still
-   needed:** the second steading.
+The other four asks that stood here - a house 8-12 wide for Aughaire, Fasach-Larran's second farmhouse,
+Urugarth's interior and the second farmstead - are answered by the owner's six builds; see below.
 
 In the pack already, needing no new art: the castle; `orcs/` for the camps (tent, hut, hall, hall_2, farm,
 butcher, lava pit, ram, tower), of which the tent, hut, halls, farm and tower are the pieces swapped for the
@@ -398,6 +393,52 @@ pad 1:
   the track arrives. **Not seen in a world:** no yard has been walked, so how the gate lines up with the
   approach is arithmetic rather than a fit, and no camp has been stood on any pad.
 
+## The owner's six builds
+
+Four asks stood at the head of this list - a house for Aughaire, a second farmhouse for Fasach-Larran,
+Urugarth's interior and the second farmstead - and the owner built all six pieces for them. They came in
+vanilla, and `tools/carn_dum_builds.py` swaps each in place the way the town kit and the great barn were
+swapped, then reads it back cell for cell.
+
+- **Aughaire's house**, `carn_dum_house.nbt`: 19 by 21 in its box and 28 tall, but its walls are 13 by 15 with
+  23 courses above the floor and the ridge 27 above it, so it is a house rather than the watchtower the
+  village had. 233 trapdoors are its shutters, 223 stripped logs its frame, and 233 cells of its stone are
+  dark stone brick. The sheet asked for 8-12 wide; its walls are one block over that, and its box is 19 by 21
+  across the roof and the porch.
+- **Fasach-Larran's second farmhouse**, `carn_dum_farmhouse_2.nbt`: 18 by 19 and 21 tall, walls 14 to 16 wide,
+  carrying 256 cells of dirt and 13 of grass - the bank it was built against. 388 planks, 251 trapdoors and
+  240 stripped wood: the most timber of the six.
+- **The second steading**, `carn_dum_farmhouse_3.nbt` and `carn_dum_barn_2.nbt`: the cottage is 16 by 9 and 19
+  tall with its own ground - 45 farmland under potatoes and wheat, six melon, six pumpkin, its hay - and the
+  barn is 26 by 15 and 10 tall, 208 iron stone brick stairs, 157 Fangorn logs and 71 cells of white wool in
+  its stalls. That is the sheet's 16-wide house and its 12 by 20 barn, where the first steading answered the
+  same ask with a 20 by 20 farmhouse and a 62-wide granary.
+- **Urugarth's interior**, `carn_dum_barracks.nbt` and `carn_dum_storehouse.nbt`: the barracks is 41 by 32 and
+  33 tall, of which a 29 by 30 compound stands on two courses of its own lawn - 803 mountain stone, 385 iron
+  stone brick, 193 morguliron bars - and the storehouse is 16 by 16 and 17 tall, 150 dark stone brick stairs,
+  107 mossy brick, ten rails and a cellar in dark stone. The fort has barracks and stores behind its wall now,
+  and the sheet's yard with them.
+
+**The swap is by material, and it is the kits' own.** `carn_dum_builds.py` borrows `carn_town_kit`'s table and
+extends it to the rest of the vanilla palette these six use: **calcite** and smooth sandstone to the smooth
+mountain stone the castle's quartz became, **diorite** to mountain stone, **granite** to iron stone for its
+rust, **deepslate** in all its cuts and **nether brick** to dark stone brick, **infested stone brick** to
+plain iron stone brick so no silverfish come with the barracks, **red terracotta** to iron stone, **soul
+sand** to dark stone, **birch, jungle, mangrove and bamboo** to Fangorn oak, **iron doors** to Fangorn doors,
+**flowering azalea leaves** to hardened Fangorn leaves and **torches** to the mod's own. Every target is read
+out of `TolkienBlocks` first, so a block the pack does not have is dropped rather than written.
+
+**What came out is what the kits take out.** 255 tufts of yard grass and fern that were the test world's
+ground, 34 signs - and their block entities with them, so no piece carries text from the world it came out of
+- 56 beds, 7 potted plants, 3 lily pads and 11 garden flowers. What stays is the ground the pieces were cut
+with, the farmland and its crops, the cloth, the chests, barrels, hay, cauldrons, furnaces and campfires, and
+the dressing a garrison would keep: 22 cells of vine in the barracks, its white wall banners, its skeleton
+skulls and a chipped anvil, and the storehouse's ten rails.
+
+`docs/images/carn-dum-additions.png` draws all six from the files. **Not seen in a world:** none has been
+stood, so how the house's 13 by 15 walls read beside `carn_town_house_b`'s 15, and whether a 16 by 9 cottage
+is enough for the two Fasachs, is what the ground will say.
+
 ## What is not known
 
 - **The heights are the drawing's, not a world's.** Every number here is `arda_ground` reading `arda.png`; no
@@ -407,5 +448,5 @@ pad 1:
   Which is right is a question for the ground, not the tool.
 - **Only `carndum` has a site.** None of these has a `Sites` row, a seat or a teleport, and the castle's own
   seat is still waiting on the owner walking three blocks and calling `/tmpin place carndum`.
-- **The sizes are the sheet's drawing,** not measured off a build. The castle is the only piece whose size is
-  known (169 by 113 by 145).
+- **The sizes are the sheet's drawing,** not measured off a build, except the pieces that have been cut or
+  drawn and read back: the castle's 169 by 113 by 145, and the boxes in "The owner's six builds".

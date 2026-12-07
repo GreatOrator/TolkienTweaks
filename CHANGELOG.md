@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The last four asks of the Carn Dum list come in as the owner's builds.** Aughaire had no house: it has
+  `carn_dum_house.nbt`, walls 13 by 15 and 23 courses above the floor. Fasach-Larran had no farmhouse: it has
+  `carn_dum_farmhouse_2.nbt`, 18 by 19 and 21 tall. Urugarth had an empty inside: it has
+  `carn_dum_barracks.nbt`, 41 by 32 with a 29 by 30 compound on its own lawn, and `carn_dum_storehouse.nbt`,
+  16 by 16. And the second steading is the pair `carn_dum_farmhouse_3.nbt` (16 by 9, with its plot) and
+  `carn_dum_barn_2.nbt` (26 by 15). All six came in vanilla and `tools/carn_dum_builds.py` swaps them in place
+  by material - calcite, diorite and granite to the mountain and iron stone, deepslate and nether brick to
+  dark stone brick, birch, jungle, mangrove and bamboo to Fangorn oak, iron doors to Fangorn ones, infested
+  brick to plain iron stone brick so no silverfish come with the barracks - and strips what the kits strip:
+  255 tufts of yard grass, 34 signs, 56 beds, 7 potted plants, 3 lily pads and 11 garden flowers, with the
+  block entities. Every file read back cell for cell, and `docs/images/carn-dum-additions.png` draws the six.
+  **Not seen in a world.**
+
 - **The camp at Carn Dum has its ground.** Page 33's camps wanted a place rather than art - the tent, hut,
   hall, farm and tower are already swapped into the town kit - so the five surveyed pads on the north-west
   plain were checked against the castle as `Sites` actually lays it: from the pin as the north-west corner, so

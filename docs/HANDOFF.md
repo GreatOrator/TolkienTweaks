@@ -2437,15 +2437,17 @@ block, cobbled, mossy cobbled, bricks, cracked, mossy and chiseled bricks and sm
 button and pressure plate. **Not seen in a world:** compiled only, and the datagen output was written by hand because
 `runData` still dies in `createMinecraftArtifacts`; the JSON matches what the providers emit.
 
-**Carn Dum's pieces are in `carndum/`, and the country's districts are grown.** Twenty-one files stand in
+**Carn Dum's pieces are in `carndum/`, and the country's districts are grown.** Twenty-seven files stand in
 Angmar's materials: the castle, the bridge, the tower, the hold mouth that serves Gath Wor and Dan Gurch,
 Urugarth's gate, run, corner and wall tower, five town pieces, two village pieces and the barrow, the
-farmhouse, the great barn at 62 by 32 by 44, and the palisade `tools/carn_palisade.py` draws. Page 33's camp
+farmhouse, the great barn at 62 by 32 by 44, the palisade `tools/carn_palisade.py` draws, and the owner's
+six later builds `tools/carn_dum_builds.py` swaps - Aughaire's house, Larran's second farmhouse,
+Urugarth's barracks and storehouse, and the second steading's cottage and barn. Page 33's camp
 is sited too, on pad 1 at 4,168, -7,912. The three jobs the sheet called ground are not files at all:
 `ArdaDistricts` holds the five rectangles over the pins, `FieldFeature` lays the two Fasachs' fields,
 `angmar_pines` plants Gorochlad's and Maechad's belts - on vanilla spruce trunks under the mod's pine needles,
 which is the base game's own pine and needs no wood of its own - and `malenhad` is a new biome the map answers
 inside the fen, all three kept to their own rectangle by `DistrictModifier`. `docs/carn-dum-region.md` carries
-what is still missing: retaining stairs for imlad Balchorth, a house of 8-12 for Aughaire, the second Fasach
-farmhouse and Urugarth's interior. **Not seen in a world:** no piece of the twenty-one has been stood
+what is still missing: retaining stairs for imlad Balchorth, the last piece of art the
+country asks for. **Not seen in a world:** no piece of the twenty-seven has been stood
 anywhere, no camp walked, and none of the districts visited.
