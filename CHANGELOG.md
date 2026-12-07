@@ -3,6 +3,8 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Carn Dûm's three candidates are Ettenmoors ground, not Angmar, and the map's own country is what says so.** The candidates were read off `tools/arda_scout.py`, which answers the drawing's heights and nothing about which country the drawing puts over a column; `ArdaMap.sample` - the answer the generator's biome source and surface rules start from - puts **ETTENMOORS** on all three of 4,968, -6,344, 4,488, -6,350 and 4,360, -6,648. Angmar's cells over that end of the map are columns 17-18 by rows 4-6, x 3,584..4,607 by z -8,192..-6,657; the Ettenmoors take row 7 (z -6,656..-6,145) across it, and the Misty Mountains begin at x 4,608. A Carn Dûm built on the old three would be dressed, surfaced and spawned by the Ettenmoors' biome while `carndum` stays canon'd `ANGMAR` in `Places`. The fourth point the doc offered, 4,792, -8,184, is **HITHAEGLIR** - real mountain ground - and is struck. Three Angmar sites replace them, all dry and all on Angmar cells: 4,264, -8,000 (88, 3 / 14 / 21 blocks of drop at 32 / 160 / 224), 4,416, -7,936 (92, 6 / 20 / 29) and 4,096, -8,128 (77, 4 / 16 / 21), with five 48-block pads beside them for page 33's camps. The doc also repeated 4,864, -7,168 as Angmar's anchor; `ArdaMap.anchor(ANGMAR)` is **4,352, -7,424** today - the six cells' middle, at y 186 - and 4,864, -7,168 is the hand-written teleport sheet's figure, which is Misty Mountains ground and no anchor at all. **Checked:** the map's own `sample` and the drawing, off-game; no ground was walked.
+
 - **Carn Dûm's ground is scouted, and it is what the quest line turns on next.** `carndum` is a `Places` name with
   no mark and no pin, so it surveys from Angmar's own anchor - 4,864, -7,168, on the Gundabad massif's slope at
   y 235 - which is where a page asking for it would write its circle today. Three candidates are measured against
@@ -10,7 +12,7 @@ All notable changes to this project will be documented in this file.
   room and level going, the meadow between the two rivers (4,488, -6,350) best for a walled town, and the valley
   (4,360, -6,648) the most defensible - plus three flat pads nearby for page 33's camps. Nothing is pinned: the
   owner walks one first. The Witch-king's castle and arena are **not** this build - they stay on hold for the
-  finale's own chapter. **Checked:** the drawing only (`tools/arda_scout.py`); no ground was walked.
+  finale's own chapter. **Corrected in the bullet above:** all three of those candidates are Ettenmoors ground, and the fourth point offered there is Misty Mountains. **Checked:** the drawing only (`tools/arda_scout.py`); no ground was walked.
 
 - **The final scouting list is in, and the two rows that disagreed with the tables are fixed.** Eleven of the list's
   thirteen rows were already the block the code holds, so the work is the two that were not. **Glóin's camp** moves
