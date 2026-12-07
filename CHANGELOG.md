@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Carn Dum's castle is in, and it is Angmar's stone now.** The owner's build sits at
+  `src/main/resources/data/tolkienmobs/structure/carndum/carn_dum_castle.nbt` - **169 by 113 by 145**, 240,873
+  cells, one template like Gundabad's rather than a `.parts` cut, and no block entities in it. It is not a keep on
+  a plain: the file carries its own crag, 27 courses of ground with the town built on top of it, so Carn Dum needs
+  no plinth built for it - which is what `docs/carn-dum-ground.md` had been waiting on. Its one way in is the
+  south face at x 81, the middle of the 169, with the gate's floor on course 7. The palette is Angmar's now, and
+  the swap is palette-only - one entry for one entry, so not a block moved: mountain stone for the crag (86,098
+  cells, the old stone, sandstone and grey terracotta), **mountain stone bricks** for the dressed walls, **cobbled
+  iron stone** for the rough courses and the rust vein (14,398), coarse dirt for every dirt, grass and sand block
+  (74,383 - Angmar's floor is bare), **fangornoak** for every timber (17,500 cells of planks, logs,
+  stairs, slabs, fences, doors, torches and barrels), hardened pine for the trees, morguliron for the bars, doors and blocks, dead bush
+  for the 319 flowers, and the 460 cells of `minecraft:undefined` - a fence whose mod the save had lost - restored
+  as fangornoak fence, their own east/west/north/south states intact. Deliberately **not** `dark_stone`: that is
+  Dol Guldur's, and the two fortresses should not read as one quarry. The seat it will want is
+  `new Seat(0, 9, 81, 144, 7, Direction.SOUTH)` - and the 9 is the number to argue with, because `SEAT_SINK` is
+  4 and on the north-west plain the footprint's highest column (96) stands nine over the gate's (95), so capped at
+  4 the castle comes up with its gate five blocks off the ground. `docs/carn-dum-look.md` carries the palette
+  table, the seat arithmetic, the three pads with their orc pieces, the barrow still to choose and the terrain -
+  which is a burial of nine courses and about six of fill on the north-west shoulder, and no cut at all.
+  **Checked:** the file read back - 240,873 cells before and after, all 357 palette states resolving to a
+  blockstate the pack has, every stair, slab, door, trapdoor and gate keeping its shape, and renders drawn before
+  and after the swap. **Not seen in a world:** nothing placed, no gate walked, and the heights are the drawing's.
+
 - **Every teleport row is read off the map again, because the anchors had drifted far past Angmar.** The
   table in `docs/arda-teleports.md` was hand-computed before `/tmtp` existed, and the map has moved under it:
   Angmar's own row stood at 4,864, -7,168, which is Misty Mountains ground, while `ArdaMap.anchor(ANGMAR)` is
