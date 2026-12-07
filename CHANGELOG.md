@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Nothing in the nine kits is left standing in the air.** Where the pack stood a torch or a lantern on a
+  fence post - three in the village farm, five in the farmhouse - the post is a Fangorn log now, so the light
+  has something under it. Against their sources, the nine pieces have no cell that lost its support: house_a
+  and the well each had one before the swap and none after, and the strip took away twelve cells that were
+  already unsupported (signs, two chains and a lantern that now hang over a barrel). The barrow's sixteen
+  barrels are the bookshelves' own cells, one course along the walls, so they sit flush rather than stacked.
+  **Not seen in a world.**
+
 - **The town and village kits are stripped of the hobbit dressing their authors left in them.** The well's
   sunflowers, lilac, potted flower and sign, the barrow's cake and fourteen beds, the house's potted flower,
   sign and redstone, the farm's lily pad and signs, the farmhouse's lily pads, loom, levers, carpets and signs

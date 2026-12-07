@@ -197,6 +197,31 @@ def read(path):
     return gb.blocks_from_template(gb.read_nbt(path.read_bytes()))
 
 
+# What the pack stands on a fence post and the game will not: a torch needs a solid top face, a fence post
+# has none. The post becomes a log of the same height, so the light stays and nothing is left in the air.
+STANDS = {'minecraft:torch', 'minecraft:soul_torch', 'minecraft:lantern', 'minecraft:campfire',
+          'minecraft:redstone_torch'}
+
+
+def support(blocks):
+    posts = 0
+    for pos, state in list(blocks.items()):
+        if state[0] not in STANDS:
+            continue
+        if any(p[0] == 'hanging' and p[1] == 'true' for p in (state[1] if len(state) > 1 else ())):
+            continue
+        below_pos = (pos[0], pos[1] - 1, pos[2])
+        below = blocks.get(below_pos)
+        if below is None:
+            continue
+        name = below[0].split(':')[-1]
+        if (name.endswith('_fence') or name.endswith('_fence_gate') or name.startswith('fence_')
+                or name.startswith('fence_gate_')):
+            blocks[below_pos] = ('tolkienmobs:log_fangornoak', ())
+            posts += 1
+    return posts
+
+
 def swap(blocks, table):
     out = {}
     stripped = 0
@@ -233,11 +258,12 @@ def main(argv):
     for source, path, rel in jobs:
         blocks, size = read(source)
         swapped, stripped = swap(blocks, table)
+        posts = support(swapped)
         c = collections.Counter(state[0] for state in swapped.values())
         left = collections.Counter(name for name in c
                                    if name.startswith('minecraft:') and name not in KEEP)
-        print('%-30s from %-26s %3d x %3d x %3d  %5d cells, %d stripped'
-              % (path.stem, rel, size[0], size[1], size[2], len(swapped), stripped))
+        print('%-30s from %-26s %3d x %3d x %3d  %5d cells, %d stripped, %d posts'
+              % (path.stem, rel, size[0], size[1], size[2], len(swapped), stripped, posts))
         print('   %s' % ', '.join('%s(%d)' % (name.split(':', 1)[-1], n) for name, n in c.most_common(5)))
         if left:
             print('   left vanilla: %s' % dict(left))
