@@ -24,7 +24,7 @@ Where a caller arrives on a different block, the door or the mark, that one is g
 | Matuna's lair | `build cave4` | `4633, 122, -3081` - the mouth and road end are `4649, 122, -3047` |
 
 Three left: Carn Dûm, the witch-king's castle and the arena in Angmar. The other three this list used to carry are
-pinned too - the key-stone to the cave east of the gate (`GundabadCave.post()`), Glóin's camp at `8215, 224, -3674`,
+pinned too - the key-stone to the cave east of the gate (`GundabadCave.post()`), Glóin's camp at `8215, 180, -3674`,
 and the hold itself on `ArdaMap.keepPlan()`.
 
 **Rivendell's milestone is written by hand.** The city is raised by `/tmcity` rather than by `Sites`, so its stone
@@ -99,7 +99,7 @@ its stone, and the road from the ruin already ends at that door. Page 10 still w
 | 33, 34, 36 | Carn Dûm | `place carndum` | Angmar, no cell - from the country's middle | a 32-block circle | the camps on its borders; the wight is a hunt, so the circle is all the ground it needs |
 
 The names `gloin` and `gundabad` exist in the catalogue but no page targets them today - the pages target the
-person and the building. Both answer anyway: `gloin` has its own pin at the fire, `8229, 224, -3663`, and
+person and the building. Both answer anyway: `gloin` has its own pin at the fire, `8229, 181, -3663`, and
 `gundabad` is served by the gate's mark at `5578, 190, -6833`, so a later page naming either finds ground without
 a new pin.
 

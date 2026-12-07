@@ -58,6 +58,10 @@ public final class Marks {
             // The hilltop, on the crown the 121-square cut raised rather than at the name pin's 146, which is the
             // ground that cut was seated on.
             Map.entry("weathertop", new BlockPos(3243, 182, -2812)),
+            // Dol Guldur: the fortress is cut rather than templated, so it had no mark at all and /tmtp had no answer
+            // for it. The owner walked the courtyard on the final list - 9,230, 167, -645, inside the 224-square the
+            // cut is planted over. The pin is the corner the pass lays from, which would put a caller on the hill.
+            Map.entry(DolGuldur.NAME, new BlockPos(9230, 167, -645)),
             // Michel Delving, the Shire's chief town, walked on 4 December 2026 at 143, 100, -2746 - 183 east and six
             // north of the corner its cut is pinned from (-40, 104, -2740), which is why the jump is the mark and the
             // corner stays the pin. Its first line in the owner's list was Bree's block to the digit; this one is its
@@ -82,10 +86,12 @@ public final class Marks {
             Map.entry(Sites.TROLL_CAVE_3, new BlockPos(4524, 117, -2395)),
             Map.entry(Sites.TROLL_CAVE_4, new BlockPos(4649, 122, -3047)),
             // Glóin's camp at the east mouth of the pass: its doorway, which the catalogue's name for the camp and the
-            // camp's own template both answer with. Re-walked on 5 December 2026 at 224, the camp's own floor - the
-            // old 180 was the drawing's reading and put a jump forty-four blocks into the hill under him.
-            Map.entry("gloin", new BlockPos(8229, 224, -3654)),
-            Map.entry(Sites.GLOIN_CAMP, new BlockPos(8229, 224, -3654)),
+            // camp's own template both answer with. On the owner's final scouting list: 8,229, 181, -3,654, the course
+            // a caller stands in at the door. The drawn ground at the column reads 179, so the camp's seat puts its
+            // floor on 180 and this is the block over it; the 224 written here on 5 December was the floor of the
+            // world the camp was first stood in, and a jump to it now lands forty-three blocks over this camp.
+            Map.entry("gloin", new BlockPos(8229, 181, -3654)),
+            Map.entry(Sites.GLOIN_CAMP, new BlockPos(8229, 181, -3654)),
             // The goblin fires, at the way in the owner sited them at on 4 December 2026 and walked on 5 December:
             // 7,177, 266, -3,987, two blocks west of the door on the snow shelf outside it. It replaces the block read
             // off the drawing five west of the door, which topped at 267 and was never stood on.

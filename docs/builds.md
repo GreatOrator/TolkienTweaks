@@ -90,7 +90,7 @@ Gundabad's are the pair under "Two readings left as they stand".
 | Matuna's lair | 4649 122 -3047 | `Marks.VISITED` `TROLL_CAVE_4` and its `.end` |
 | the goblin fires | 7177 266 -3987 | `Marks.VISITED` `goblins` (the cave's own pin is 7179 265 -3988) |
 | the shelter camp | 7220 275 -3978 | `Marks.VISITED` `sheltercave` (its pin is the cut's corner, 7222 275 -3990) |
-| Gloin's camp | 8229 224 -3654 | `Marks.VISITED` `gloin` and `GLOIN_CAMP`; the camp's pin is 8215 224 -3674 |
+| Gloin's camp | 8229 181 -3654 | `Marks.VISITED` `gloin` and `GLOIN_CAMP`; the camp's pin is 8215 180 -3674 and its milestone 8230 180 -3650 |
 
 A crag's block is its mouth's own column, so it is also its `.end` pin - the mark, the road head and the jump are one
 block - while the site pin stays the hill the crag is cut from. A mark never moves a build: the pins are the blocks the

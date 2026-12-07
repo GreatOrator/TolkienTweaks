@@ -203,7 +203,7 @@ reads now, hill rising south, floor 157, hall ceiling 169, far wall 5628, -3401.
 have since been taken back out of that save (`tools/chunk_trim.py`), so the ground will be made again
 when it is walked and its exact height may land a block or two from this reading - the cave is measured
 from the door's ground either way, so the shape does not move with it. **That pin is a test** — it sits ~530 blocks
-  from the departure plaza and ~2,600 blocks west of Glóin's camp's own pin (8215, 224, -3674), not at
+  from the departure plaza and ~2,600 blocks west of Glóin's camp's own pin (8215, 180, -3674), not at
   the pass.
 - The real door is still to be pinned: the plan is a **special pin on the High Pass road**, about 1,200
   blocks from Glóin's camp, once the shape is settled. Nothing in the code assumes the test pin.

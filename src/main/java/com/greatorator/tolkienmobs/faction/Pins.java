@@ -265,21 +265,25 @@ public final class Pins extends SavedData {
             // Chapter two's camp, walked at the High Pass's east mouth: 8215, -3674 is the corner the 28 by 22 camp
             // is laid from, so its south wall stands on the doorway the scout marked at 8229, -3652 and its floor runs
             // twelve blocks north of it, where he stood inside it at 8233, -3664. The .end is that doorway's road
-            // block, the ground outside the wall the camp's own track leaves from. **The y is 224, re-walked on 5
-            // December 2026**: the old 180 and 181 were a reading of the drawing before the camp was ever stood, and
-            // the save's own ground at the corner is grass at 224 and coarse dirt at 223 under the fire - the camp
-            // floor is 224, and the .end takes the air over the cobbled step outside the wall at 223. A seat measures
-            // the ground it finds, so the build never stood in the air; every jump to it did.
-            Map.entry(Sites.GLOIN_CAMP, new BlockPos(8215, 224, -3674)),
-            Map.entry(Sites.GLOIN_CAMP + ".end", new BlockPos(8229, 223, -3652)),
+            // block, the ground outside the wall the camp's own track leaves from. **The y is 180, on the owner's
+            // final scouting list**: the drawn ground at the corner reads 179, the camp's seat puts its floor on 180,
+            // and the door's block and the man's are the course over it, 181. The 224 written here on 5 December was
+            // the floor of the world the camp was first stood in; it is not this ground, and a jump to it lands in
+            // the air. A seat measures the ground it finds, so the build itself never stood on either number.
+            Map.entry(Sites.GLOIN_CAMP, new BlockPos(8215, 180, -3674)),
+            Map.entry(Sites.GLOIN_CAMP + ".end", new BlockPos(8229, 180, -3652)),
             // Gloin's own spot inside the camp, beside the barrels: the block the scout stood in at 8233, -3664,
             // four east of the middle and one north of it. The world's keeper is stood on this pin when the camp is
             // raised, and the page's keeper is the same block read from the same middle, so the two hands agree on one
             // spot rather than leaving him outside the door in one world and beside the barrels in another.
-            Map.entry(Sites.GLOIN_CAMP + ".keeper", new BlockPos(8233, 224, -3664)),
+            Map.entry(Sites.GLOIN_CAMP + ".keeper", new BlockPos(8233, 181, -3664)),
+            // The camp's own milestone, on the final list's block: 8,230, 180, -3,650, four west and four north of
+            // the door on the camp's own floor. `Sites.stoneAt` reads it before it measures a spot beside the door, so
+            // the stone stands where the owner walked rather than where the template's doorway would put it.
+            Map.entry(Sites.GLOIN_CAMP + ".stone", new BlockPos(8230, 180, -3650)),
             // The camp's own name, written at the middle of the footprint the pin above lays: a page that names
             // Glóin's camp asks for ground by the name, and the middle is where the fire and the man at it stand.
-            Map.entry("gloin", new BlockPos(8229, 224, -3663)),
+            Map.entry("gloin", new BlockPos(8229, 181, -3663)),
             // The departure's own courtyard, read off eleven marker blocks laid on the staging plaza at
             // 5117, -3409 on 10 November 2026 - one block per body, the mithril one Elrond's. The blocks were
             // a survey and are not wanted again: they stand in the world they were laid in and in no other, so

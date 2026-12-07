@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The final scouting list is in, and the two rows that disagreed with the tables are fixed.** Eleven of the list's
+  thirteen rows were already the block the code holds, so the work is the two that were not. **Glóin's camp** moves
+  from 224 to the list's 180/181: the drawn ground at the column reads 179, so the camp's seat puts its floor on 180
+  and its door and its keeper on 181 - the pin, the `.end`, the `gloin` name, both marks and the keeper's spot all
+  move together, and its milestone is pinned for the first time at 8,230, 180, -3,650 (the camp had no `.stone` row,
+  so `stoneAt` was measuring a spot beside its door instead). **Dol Guldur** had no mark at all - it is cut and stood
+  by the pass rather than templated, so `/tmtp dolguldur` had no answer; the owner's courtyard block, 9,230, 167,
+  -645, is `Marks.VISITED` under `DolGuldur.NAME` now. One row is left alone on purpose: Gundabad's milestone repeats
+  the town's own block (5,578, 190, -6,833), while the hold's stone has stood on the ammolite in the gate's facade at
+  5,584, 190, -6,830 since 4 December - a stone at the block a jump lands on is a stone a caller is set down inside.
+  Towns, crags, the ruin, the goblin fires, the shelter camp and the other seven milestones already agreed to the
+  block, so nothing else in the list moved. **Checked:** `compileJava` only; the camp's new height is the owner's
+  walk, not something seen here.
+
 - **Two dwarves keep Glóin's camp with him.** His camp was built as a company's - a fire, tents, benches and barrels
   round it - and one keeper alone in all of that read as a camp nobody had come back to. `Sites.CAMP_OWNERS` now gives
   a camp a count of ordinary folk besides its man, and Glóin's is two: they stand on the keeper's own course, four
