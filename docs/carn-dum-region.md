@@ -197,7 +197,7 @@ the upper end, and the only piece here built for a village.
 **Fasach-Falroid** and **Fasach-Larran** are the sheet's farmland: Falroid on the west rise at **113** (7 over
 a building, 38 over a district), Larran lower and by the water at **107** (2 and 17, with 8% of the district
 drawn as water and the river 68 away). **Sourced:** one farmhouse - `carn_dum_farmhouse`, with its own field -
-and the barn for them, `carn_barn.nbt`, big enough to serve both. **Grown:** the fields themselves, at
+and the barn for them, `carn_barn.nbt`, 19 by 17 across and 18 high. **Grown:** the fields themselves, at
 generation - `angmar_fields` lays worked fields of 9 to 14 blocks inside both belts, one to a chunk, furrowed
 and bounded in hedge and drystone, standing on filled ground where the ground steps, and refused where the
 ground moves more than two blocks across the whole field.
@@ -213,15 +213,17 @@ so its two yards sit 61 apart on the plain:
 | Larran, its second farmhouse | `carn_dum_farmhouse_2`, 18 by 19 | `3689, -7519` | 106 to 107, drop 1 |
 | Larran, the second steading | `carn_dum_farmhouse_3`, 16 by 9 | `3652, -7462` | 102 to 104, drop 2 |
 | the same yard | `carn_dum_barn_2`, 26 by 15 | `3678, -7458` | 104 to 105, drop 1 |
+| Falroid, the same yard | `carn_barn`, 19 by 17 | `3761, -7837` | 112 to 114, drop 2 |
 
 None of the four is wet, the river runs 232 from Falroid's and 64 from the second farmhouse, and none is
 nearer than 60 to another holding: the cottage and the small barn stand 26 apart in one yard whose ground
 steps 2 between them, and the second farmhouse is 61 south of that yard.
 `docs/images/carn-dum-fasach-pads.png` draws both belts with the four footprints on them.
 
-**The granary still has no pad.** `carn_barn` is 62 by 44, and the flattest 62-square in either belt is
-Larran's at three blocks over - the ground `carn_dum_farmhouse_2` now stands on - while Falroid's best drops
-six. It takes that ground and moves the house, or it is cut a shelf; that is a decision, not a pick.
+**The barn has the fifth.** It stands in Falroid's own yard at `3761, -7837`, 19 by 17 on ground 112 to
+114, dropping 2 under it - 40 from the farmhouse it serves, dry, 199 from the river and inside the belt
+with room to spare. A barn is not a holding, so it keeps the steading's yard where the four holdings
+keep 60 from each other.
 
 **Malenhad** is the marsh and **Nân Vaithen** the water inside it: Malenhad at **83** with 40% of a district
 square drawn as water, Nân Vaithen at **81** on the one block found here that the drawing marks as a river
@@ -274,7 +276,7 @@ drawing.
 
 **In `carndum/` and ready to stand:** the landmark tower; the hold mouth, which serves Gath Wor and Dan Gurch;
 the gate, wall run, wall corner and corner tower for Urugarth; the palisade's run, corner and gate; five
-pieces of town; the two village pieces and the barrow; the farmhouse; the great barn; and the owner's six
+pieces of town; the two village pieces and the barrow; the farmhouse; the barn; and the owner's six
 builds - Aughaire's house, Larran's second farmhouse, Urugarth's barracks and storehouse, the second
 steading's cottage and barn, and the terrace's wall, stair and corner - thirty files, every one in Carn Dum's
 own stone and Fangorn oak, drawn on `docs/images/carn-dum-wall-kit.png`,
@@ -321,26 +323,30 @@ them; and the thirteen player heads in the farmhouse are skulls now. No piece ca
 came out of. `docs/images/carn-dum-town-kit.png` draws all nine of them. **Not seen in a world:** none of the
 nine has been stood on ground.
 
-## The great barn
+## The barn
 
-`tools/carn_barn.py` cuts it out of the owner's **Barn** world - the flat test ground at y -61, marked with
-ammolite blocks at three of the four corners of the area - and files it as `carndum/carn_barn.nbt`: 62 by 32
-by 44, 15,651 blocks, the floor course at the bottom of the cut and the ridge 31 above it. It is a long timber
-nave with an aisle along one side, a hay loft over the pens, stalls, store barrels and chests, and a fodder
-patch at one end.
+`tools/carn_barn.py` takes the owner's own upload - `carndum/carn_barn.nbt` is both the source and the result
+- and files it trimmed and swapped: **19 by 18 by 17, 1,880 blocks**, the plinth at course 0 and the ridge at
+17. It is a cobbled plinth, a ground floor open between its posts for carts and stock, an aisle roof either
+side of the nave, a plank floor at course 5, a loft over it with its hay, and a gable to the top. The sections
+read where an isometric of something this deep does not, so `docs/images/carn-dum-barn.png` draws a long
+section, the gable and the loft plan.
 
-The swap is the kits' own: oak, spruce and dark oak - bark blocks, stripped wood, planks, stairs, slabs,
-fences, gates, doors, trapdoors, buttons and plates - go to Fangorn oak, stone and andesite to mountain stone,
-cobblestone to cobbled mountain stone with its mossy course, stone brick and its mossy form to iron stone
-brick, fence spires to morguliron, and wall torches to the mod's own. Hay, barrels, chests, lanterns, chains,
-campfires, cauldrons and the workbenches are left as they stand.
+The upload was 29 wide: the barn is 19 of that, and the other ten are the builder's hay hoist - a post and a
+line of beams run out past the west wall with four hooks on it. The trim keeps x 5 to 23, which drops 57
+cells, and the two hooks still standing in the gable go with them, because a hook with no line on it is
+nothing.
 
-What comes out rather than swaps: the **33 barriers** the builder left in the pen walls, which are invisible
-and solid and would stop a player walking a barn that looks open; the yard grass, flowers and leaves, which
-are the test world's ground; the **326 carpets**, by the kits' own rule; and the builder's marker block.
-**Nine lamps** stood on fence posts, which the game will not hold up, so their posts are Fangorn logs now and
-the light stays. `docs/images/carn-dum-barn.png` draws the result. **Not seen in a world:** nothing placed, so
-how a 62-wide barn sits in the Fasach fields is still unmeasured.
+The swap is the kits' own: oak, spruce and dark oak - planks, logs, stairs, slabs, fences, gates, trapdoors
+and buttons - go to Fangorn oak, stone, andesite and **diorite** to mountain stone, polished andesite to its
+smooth cut, cobblestone to cobbled mountain stone, stone brick and chiseled stone brick to iron stone brick,
+iron bars to morguliron, the wall torches to the mod's own and the hoppers to store barrels. Hay and the four
+glowstone in the loft are left as they stand.
+
+Nothing else had to come out this time: the upload carries no barriers, no yard grass or flowers, no carpets
+and no lamp posts, so the four rules that emptied the first barn have nothing to do here. **Not seen in a
+world:** nothing placed, so whether the aisle roofs and the raised floor read from the yard is the first
+placement's to say.
 
 ## The palisade
 
@@ -461,7 +467,7 @@ pad 1:
 
 Four asks stood at the head of this list - a house for Aughaire, a second farmhouse for Fasach-Larran,
 Urugarth's interior and the second farmstead - and the owner built all six pieces for them. They came in
-vanilla, and `tools/carn_dum_builds.py` swaps each in place the way the town kit and the great barn were
+vanilla, and `tools/carn_dum_builds.py` swaps each in place the way the town kit and this barn were
 swapped, then reads it back cell for cell.
 
 - **Aughaire's house**, `carn_dum_house.nbt`: 19 by 21 in its box and 28 tall, but its walls are 13 by 15 with
@@ -476,7 +482,7 @@ swapped, then reads it back cell for cell.
   tall with its own ground - 45 farmland under potatoes and wheat, six melon, six pumpkin, its hay - and the
   barn is 26 by 15 and 10 tall, 208 iron stone brick stairs, 157 Fangorn logs and 71 cells of white wool in
   its stalls. That is the sheet's 16-wide house and its 12 by 20 barn, where the first steading answered the
-  same ask with a 20 by 20 farmhouse and a 62-wide granary.
+  same ask with a 20 by 20 farmhouse and a 19 by 17 barn.
 - **Urugarth's interior**, `carn_dum_barracks.nbt` and `carn_dum_storehouse.nbt`: the barracks is 41 by 32 and
   33 tall, of which a 29 by 30 compound stands on two courses of its own lawn - 803 mountain stone, 385 iron
   stone brick, 193 morguliron bars - and the storehouse is 16 by 16 and 17 tall, 150 dark stone brick stairs,

@@ -2440,7 +2440,7 @@ button and pressure plate. **Not seen in a world:** compiled only, and the datag
 **Carn Dum's pieces are in `carndum/`, and the country's districts are grown.** Thirty files stand in
 Angmar's materials: the castle, the bridge, the tower, the hold mouth that serves Gath Wor and Dan Gurch,
 Urugarth's gate, run, corner and wall tower, five town pieces, two village pieces and the barrow, the
-farmhouse, the great barn at 62 by 32 by 44, the palisade `tools/carn_palisade.py` draws, and the owner's
+farmhouse, the barn at 19 by 18 by 17, the palisade `tools/carn_palisade.py` draws, and the owner's
 six later builds `tools/carn_dum_builds.py` swaps - Aughaire's house, Larran's second farmhouse,
 Urugarth's barracks and storehouse, and the second steading's cottage and barn. Page 33's camp
 is sited too, on pad 1 at 4,168, -7,912. The three jobs the sheet called ground are not files at all:

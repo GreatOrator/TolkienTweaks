@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
-"""Cuts the owner's barn out of the `Barn` test world and files it in `carndum/`, in Carn Dum's materials.
+"""Files the owner's barn in `carndum/`, in Carn Dum's materials.
 
-The barn was built on flat test ground with three ammolite markers round it; the markers are outside the barn
-itself, so the cut is taken to the barn: 62 by 32 by 44 at 9,-61,-2, the floor course at the bottom and the
-ridge at -30. What comes out is the great barn the farm steading was missing - a long timber nave with its
-aisles, a hay loft, pens, stalls and store - swapped by material the way the town and village kits were:
+The barn came twice. The first was cut out of the owner's **Barn** test world and was 62 by 32 by 44 - wider
+than either Fasach field belt holds. This is the second, the smaller barn the owner built and left in the
+file's own place: 29 by 18 by 17 as uploaded, of which the barn is 19 by 17 across and 18 high. The ten wasted
+cells of width are the builder's hay hoist - a post and its line run out three and five blocks past the west
+wall - so the trim keeps x 5 to 23 and drops the rest, hooks and all, because a line with no tripwire in it is
+nothing the game holds up.
+
+What the piece is, course by course: a cobbled plinth, a ground floor open between its posts with an aisle
+roof either side of the nave, a plank floor at course 5, a loft above it and a gable to course 17. It is the
+barn the first steading was missing, and small enough for the ground the belts actually give.
+
+The swap is the kits' own:
 
     oak, spruce and dark oak   -> Fangorn oak (logs, bark blocks, planks, stairs, slabs, fences, gates,
                                   doors, trapdoors, buttons and plates)
-    stone, andesite            -> mountain stone
+    stone, andesite, diorite   -> mountain stone
     cobblestone                -> cobbled mountain stone, and its mossy form
     stone bricks, mossy bricks -> iron stone bricks, and the mossy course
     wall torch, iron bars      -> the mod's own
@@ -18,7 +26,9 @@ invisible and solid, so they would stop a player walking a barn that looks open;
 leaves** are the test world's ground rather than the barn; and the **carpets**, because the town kit already
 rules that a carpet is hobbit dressing. A rail left on nothing goes too, the same rule the kits use.
 
-    python tools/carn_barn.py            # say what would be cut and swapped, write nothing
+The piece is its own source: what the owner uploads is what gets trimmed and swapped.
+
+    python tools/carn_barn.py            # say what would be trimmed and swapped, write nothing
     python tools/carn_barn.py --write    # write carndum/carn_barn.nbt and read it back
 """
 import argparse
@@ -32,11 +42,10 @@ sys.path.insert(0, str(HERE))
 import carn_town_kit as kit  # noqa: E402
 import grab_build as gb  # noqa: E402
 
-WORLD = HERE.parent / 'run/saves/Barn'
-DIM = 'minecraft:overworld'
-LOW = (9, -61, -2)
-HIGH = (70, -30, 41)
 OUT = HERE.parent / 'src/main/resources/data/tolkienmobs/structure/carndum/carn_barn.nbt'
+
+# The barn's own extent in the uploaded box: x 5 to 23. Everything outside is the builder's hay hoist.
+TRIM = (5, 0, 0, 23, 17, 16)
 
 # The kit's tables cover log, planks, stairs, slab, fence, gate, door, trapdoor, button and plate; the barn is
 # built of bark blocks and mossy brick courses as well, so those are added here.
@@ -55,6 +64,7 @@ EXTRA = {
     'minecraft:mossy_cobblestone_slab': 'tolkienmobs:slab_mossy_cobbled_mountain_stone',
     'minecraft:mossy_cobblestone_stairs': 'tolkienmobs:stairs_mossy_cobbled_mountain_stone',
     'minecraft:infested_cobblestone': 'tolkienmobs:cobbled_mountain_stone',
+    'minecraft:diorite': 'tolkienmobs:mountain_stone',
 }
 
 # Not the barn: the builder's invisible walls, the test world's own ground, and the dressing the kits drop.
@@ -71,6 +81,7 @@ STRIP = {
     'minecraft:brown_carpet': 'a carpet',
     'minecraft:yellow_carpet': 'a carpet',
     'minecraft:cyan_wool': 'the builder\'s marker',
+    'minecraft:tripwire_hook': 'a hook on the builder\'s hoist line',
 }
 
 # What has to stand on something: a rail on air goes, a lantern over a post gets the post made solid.
@@ -80,8 +91,12 @@ POSTS = ('fence', 'fence_gate')
 
 
 def cut():
-    blocks, size, low = gb.blocks_from_world(str(WORLD), DIM, LOW, HIGH)
-    return blocks, size, low
+    blocks, size = gb.blocks_from_template(gb.read_nbt(OUT.read_bytes()))
+    x0, y0, z0, x1, y1, z1 = TRIM
+    kept = {p: s for p, s in blocks.items() if x0 <= p[0] <= x1 and y0 <= p[1] <= y1 and z0 <= p[2] <= z1}
+    print('uploaded: %d cells in %d x %d x %d; kept x %d..%d z %d..%d, %d cells' % (
+        len(blocks), size[0], size[1], size[2], x0, x1, z0, z1, len(kept)))
+    return kept, (x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1), (x0, y0, z0)
 
 
 def transform(blocks, table):
@@ -137,8 +152,7 @@ def main(argv):
 
     blocks, size, low = cut()
     blocks = {p: s for p, s in blocks.items() if s[0] != 'minecraft:air'}
-    print('cut from %s: %d cells, %d x %d x %d at %d,%d,%d' % (
-        WORLD.name, len(blocks), size[0], size[1], size[2], low[0], low[1], low[2]))
+    print('kept: %d cells, %d x %d x %d' % (len(blocks), size[0], size[1], size[2]))
 
     swapped, dropped = transform(blocks, table)
     settled, settled_dropped = settle(swapped)

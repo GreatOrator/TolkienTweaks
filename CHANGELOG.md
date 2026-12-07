@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The barn is the small one now, trimmed and swapped, with a pad in Falroid's yard.** The owner replaced
+  the 62-wide granary with a smaller barn, uploaded in the same file. It is 19 by 17 across and 18 high - a
+  cobbled plinth, a ground floor open between its posts for carts and stock, an aisle roof either side of
+  the nave, a plank floor at course 5, a loft over it and a gable to 17 - and it is the barn Falroid's
+  steading was missing. `tools/carn_barn.py` reads the upload, keeps x 5 to 23 of it (the other ten are the
+  builder's hay hoist, a post and a line of beams with four hooks on it, cut through and dropped), swaps it
+  into Angmar's stone and Fangorn oak with diorite and chiseled brick added to the table, and reads back all
+  1,880 cells. **Sited** at `3761,-7837` in Falroid's yard: 19 by 17, ground 112 to 114 with a drop of 2,
+  dry, 40 from the farmhouse it serves and 199 from the river - a barn keeps the yard, so it does not take
+  the 60 the four holdings keep from each other. `docs/images/carn-dum-barn.png` draws it in section, and
+  the pads sheet now carries it as pad 5. **Not seen in a world.**
 - **The four Fasach pieces have pads.** Read with `arda_scout` over both field belts: `carn_dum_farmhouse`
   at `3738,-7870` on Falroid's north-west shoulder, level within 1 at 115 to 116; `carn_dum_farmhouse_2` at
   `3689,-7519`, 106 to 107; and the second steading's `carn_dum_farmhouse_3` and `carn_dum_barn_2` at

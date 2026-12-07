@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Draws both Fasach field belts with the pads the four steadings were given.
+"""Draws both Fasach field belts with the pads the four steadings and their barn were given.
 
     python tools/carn_fasach_view.py
 
-writes ``docs/images/carn-dum-fasach-pads.png``: each belt as the drawn ground, its wet corners, and the four
+writes ``docs/images/carn-dum-fasach-pads.png``: each belt as the drawn ground, its wet corners, and the five
 footprints on the ground `arda_scout` reported level.
 """
 import pathlib
@@ -20,12 +20,13 @@ import arda_scout  # noqa: E402
 import carn_wall_kit_view as v  # noqa: E402
 
 OUT = HERE / 'docs/images/carn-dum-fasach-pads.png'
-W, H = 1280, 680
+W, H = 1280, 700
 BELTS = [('Fasach-Falroid', (3700, 3820, -7920, -7800)), ('Fasach-Larran', (3640, 3760, -7560, -7440))]
 PADS = [('1', 3738, -7870, 20, 20, 'carn_dum_farmhouse'),
         ('2', 3689, -7519, 18, 19, 'carn_dum_farmhouse_2'),
         ('3', 3652, -7462, 16, 9, 'carn_dum_farmhouse_3'),
-        ('4', 3678, -7458, 26, 15, 'carn_dum_barn_2')]
+        ('4', 3678, -7458, 26, 15, 'carn_dum_barn_2'),
+        ('5', 3761, -7837, 19, 17, 'carn_barn')]
 
 sx, ox, sz, oz = arda_scout.calibration()
 river = arda_scout.raster('river') > 100
@@ -66,10 +67,10 @@ def belt(paint, name, box, left, top, scale):
 def main():
     img = Image.new('RGB', (W, H), v.PAGE)
     draw = ImageDraw.Draw(img)
-    draw.text((30, 22), 'The Fasach belts, and where the four steadings stand', font=v.font(27, True),
+    draw.text((30, 22), 'The Fasach belts, and where the five pieces stand', font=v.font(27, True),
               fill=v.INK)
     draw.text((30, 58), 'Each pad is the flattest dry square in its belt that holds the piece: read with '
-                        '`arda_scout` at 20, 18, 16 and 26 wide.',
+                        '`arda_scout` at 20, 18, 16, 26 and 19 wide.',
               font=v.font(13), fill=v.MUTED)
 
     scale = 3.25
@@ -91,13 +92,13 @@ def main():
             paint.rectangle([mx - 4, my - 4, mx + 4, my + 4], fill=(196, 78, 64))
             paint.text((px + 8, py + bd * scale + 3), tag, font=v.font(13, True), fill=(40, 38, 34))
 
-    draw.rounded_rectangle((30, 578, 1250, 646), radius=10, fill=v.CARD, outline=v.BORDER, width=1)
+    draw.rounded_rectangle((30, 572, 1250, 660), radius=10, fill=v.CARD, outline=v.BORDER, width=1)
     for i, (tag, x, z, bw, bd, piece) in enumerate(PADS):
-        column = i // 2
-        row = i % 2
-        draw.text((44 + column * 606, 588 + row * 24), '%s  %-22s %d by %d  at %d, %d'
+        column = i % 2
+        row = i // 2
+        draw.text((44 + column * 606, 584 + row * 22), '%s  %-22s %d by %d  at %d, %d'
                   % (tag, piece, bw, bd, x, z), font=v.font(11), fill=v.INK)
-    draw.text((30, 658), 'Heights from `arda_ground`, wet squares from the drawing\'s river and lake layers; '
+    draw.text((30, 670), 'Heights from `arda_ground`, wet squares from the drawing\'s river and lake layers; '
                          'blue is water. Nothing is placed in a world.', font=v.font(11), fill=v.MUTED)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT, 'PNG', optimize=True)
