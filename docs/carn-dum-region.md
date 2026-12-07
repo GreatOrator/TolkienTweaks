@@ -71,61 +71,65 @@ A rough plan, 32 blocks to a column and 64 to a row, the glyphs in the table abo
 
 The crag and the castle on it, round towers at the corners. The build is in - `carn_dum_castle.nbt`, 169 by
 113 by 145 - and `carndum` is planned as `ON_SURFACE` with the base buried 4; see `carn-dum-look.md`. The
-ground is the plain at **88**. **Needs:** nothing new for the castle itself. The camps and the barrow on the
-plain round it are pages 33-36.
+ground is the plain at **88**. **Sourced:** the castle itself, and the barrow is `carn_barrow`. **Still
+needed:** the camps of pages 33-36 - the pack's tent, hut and halls are swapped for the town kit, but nothing
+is laid out as a camp.
 
 ### 2. Urugarth
 
 A palisaded fort on the pass road below the castle, timber towers on a wall of rubble. The ground is the
 plain's first rise at **107**, and it drops 7 over a building and 27 over a district - a knoll, which is what
-a pass fort wants. **Needs:** a gatehouse 40-60 wide with a 5-7 wide passage, straight wall runs of 24-32 and
-a corner tower 16-20; nothing in the pack is a fort on a road. At **191** from the castle it and Carn Dûm are
-one approach.
+a pass fort wants. **Sourced:** the gatehouse 56 wide with its 6-wide passage, wall runs of 18 that pair end
+to end to the sheet's 24-32, and a 19-wide corner tower - item 2 below. **Still needed:** a timber palisade
+for the stretches the stone wall does not reach, and the fort's interior. At **191** from the castle it and
+Carn Dûm are one approach.
 
 ### 3. Himbar
 
 The walled town on the northern plain, the road in at one gate and out at the other. Ground **89** - the
-flattest of the three northern pins, 5 over a building and 17 over a district. **Needs:** a town wall 8-10
-high with a gate, three or four house types 12-20 wide, a plaza or well and a hall; laid out at 20 to 30
-houses this is the sheet's largest settlement. The wall line is the only thing that has to hold a contour, and
-it drops only 17 across a district, so a skirt will do it.
+flattest of the three northern pins, 5 over a building and 17 over a district. **Sourced:** the gate piece for
+the town wall, its run for the 8-10 line, four house types from 15 to 20 wide, a hall 35 wide and a well -
+item 3 below; laid out at 20 to 30 houses this is the sheet's largest settlement. The wall line is the only
+thing that has to hold a contour, and it drops only 17 across a district, so a skirt will do it.
 
 ### 4. imlad Balchorth
 
 Terraced houses in the valley under Barad Gularan - *imlad* is a narrow valley with steep sides, and the
 ground is one: **171** with the mask lifting it 134. It drops **40 over a district**, so the town is stairs
-and terraces, not a grid. **Needs:** the Himbar kit with retaining walls and stairs; no separate art. 329 from
-Barad Gularan.
+and terraces, not a grid. **Sourced:** the Himbar kit, piece for piece. **Still needed:** retaining walls and
+stairs to hold the terraces. 329 from Barad Gularan.
 
 ### 5. Gorthwail
 
 The hall on the north-west edge, above Fasach-Falroid's fields. Ground **86**, 9 over a building and 26 over a
-district: a hall on a shelf. **Needs:** a hall 30-40 wide with a palisade and a yard - smaller than a fort,
-and not the same piece as Urugarth.
+district: a hall on a shelf. **Sourced:** the hall - `carn_town_hall`, 35 wide, which is the sheet's 30-40.
+**Still needed:** a palisade and a yard.
 
 ### 6. Barad Gularan
 
 The tower, drawn alone in the mountains, and the country agrees: **234 is the highest ground in Angmar**, with
 the mask at 213. The 29 blocks it drops over a district are the shoulder falling away on every side, which is
-what a tower on a crest should have. **Needs:** the piece nothing else can stand in for - 24-32 wide, 60-90
-tall. It is the one build on the sheet read from a kilometre.
+what a tower on a crest should have. **Sourced:** `carn_dum_tower`, 23 by 71 by 23 - the piece nothing else
+could stand in for. It is the one build on the sheet read from a kilometre.
 
 ### 7. Gath Wor
 
 A hold cut into the north-east crags. Ground **184**, mask 155, and **49 over a district against 8 over a
 building**: the mouth is level and the ground falls away from it, which is the shape a gate cut into a slope
-wants. **Needs:** a rock face 30-40 wide with a gate and a yard behind it.
+wants. **Still needed:** a rock face 30-40 wide with a gate and a yard behind it - item 4 below, and the same
+piece again at Dan Gurch.
 
 ### 8. Dan Gurch
 
 The second hold, in the south-east: ground **165**, mask 82, **50 over a district against 8 over a building**
-- the same shape as Gath Wor, and **the same piece twice** is the honest answer to sourcing it.
+- the same shape as Gath Wor, and **the same piece twice** is the honest answer to sourcing it: the hold mouth
+of item 4, which does not exist yet.
 
 ### 9. Aughaire
 
 The village in the south-west, between the fields and the marsh: ground **85**, **1 over a building and 4 over
-a district** - the flattest pin in the country. **Needs:** the small kit, two or three house types 8-12 wide
-and a chief's hall 16-20.
+a district** - the flattest pin in the country. **Sourced:** the farm, the watchtower standing in for a house
+and `carn_town_house_b` for the chief's hall. **Still needed:** a house 8-12 wide, of which the pack has none.
 
 ## The country between them
 
@@ -141,8 +145,9 @@ and a chief's hall 16-20.
 
 **Fasach-Falroid** and **Fasach-Larran** are the sheet's farmland: Falroid on the west rise at **113** (7 over
 a building, 38 over a district), Larran lower and by the water at **107** (2 and 17, with 8% of the district
-drawn as water and the river 68 away). **Needs:** fields as ground - furrows, hedges, drystone boundaries -
-and one farmhouse and barn; `orcs/orc_farm` is the orc version and the wrong scale for these.
+drawn as water and the river 68 away). **Sourced:** one farmhouse - `carn_dum_farmhouse`, with its own field.
+**Still needed:** the fields themselves, furrows, hedges and drystone boundaries, a barn, and the second
+steading; `orcs/orc_farm` is the orc version and the wrong scale for these.
 
 **Malenhad** is the marsh and **Nân Vaithen** the water inside it: Malenhad at **83** with 40% of a district
 square drawn as water, Nân Vaithen at **81** on the one block found here that the drawing marks as a river
@@ -184,7 +189,30 @@ Fasach-Falroid 523, Gorthwail 546, imlad Balchorth 547, Fasach-Larran 754, Barad
 connects them: the roads in `Roads.NETWORK` are elsewhere in the world, and the sheet's roads are its own
 drawing.
 
-## What to source, in the order it is worth having
+## What is sourced, and what is still needed
+
+**In `carndum/` and ready to stand:** the landmark tower; the gate, wall run, wall corner and corner tower for
+Urugarth; five pieces of town; four of village and a barrow; and the farmhouse - sixteen files, every one in
+Carn Dum's own stone and Fangorn oak, drawn on `docs/images/carn-dum-wall-kit.png` and
+`docs/images/carn-dum-town-kit.png`. `tools/carn_wall_kit.py` and `tools/carn_town_kit.py` cut and swap them
+and read each file back. None has been stood in a world.
+
+**Still needed, in the order it is worth having:**
+
+- **The hold mouth** for Gath Wor and Dan Gurch - a rock face 30-40 wide, a gate in it and a yard behind, and
+  the same piece used twice. The largest hole in the list, and nothing in the pack is a gate cut into a slope:
+  `key_structures/shelter_cave` is a hillside shelter with no face and no gate.
+- **A palisade** for Gorthwail and for the stretches of Urugarth's wall the gate piece and its runs do not
+  reach - a line of stakes with a gate of its own, in Fangorn oak. Nothing in the pack is a palisade; the wall
+  run is rubble and crenellation, not timber.
+- **A barn 12 by 20** for the two Fasachs, to stand beside the farmhouse.
+- **Retaining walls and stairs** for imlad Balchorth, where the town drops 40 over a district: the stairs can
+  be courses of the wall, the retaining wall is a piece nobody has.
+- **A house 8-12 wide** for Aughaire. The smallest the pack has is `orcs/orc_tower` at 12, filed as
+  `carn_village_tower`, and it is a watchtower rather than a house.
+- **Fields as ground** for the two Fasachs - furrows, hedges, drystone boundaries - and **a pine tree** for
+  Gorochlad and Maechad; and **the marsh** for Malenhad and Nân Vaithen, the one terrain job no tool has.
+  Ground, not pieces.
 
 1. **The landmark tower** for Barad Gularan: 24-32 wide, 60-90 tall. The only piece read at distance.
    **Sourced:** `carndum/carn_dum_tower.nbt`, 23 by 71 by 23 - a shade under the width the sheet asks for and
@@ -212,22 +240,29 @@ drawing.
    `orcs/orc_hut`; `carn_town_house_b.nbt`, 15 by 14 by 20, from `orcs/orc_hall_2`; `carn_town_hut.nbt`, 13 by
    12 by 14, from `orcs/orc_tent`; `carn_town_hall.nbt`, 35 by 34 by 22, from `orcs/orc_hall`; and
    `carn_town_well.nbt`, 12 by 11 by 14, from `micheldelving/well`. The wall and its gate are the gate piece
-   in item 2, and a line of the run tiles the 8-10 wall this item asks for.
+   in item 2, and a line of the run tiles the 8-10 wall this item asks for. **Still needed:** retaining walls
+   and stairs for imlad Balchorth's terraces, where a district drops 40.
 4. **The hold mouth** for Gath Wor and Dan Gurch: a rock face 30-40 wide with a gate and a yard, twice.
+   **Still needed:** all of it. Nothing in the pack is a gate cut into a slope
+   (`key_structures/shelter_cave` is a hillside shelter with no face and no gate), and this is the largest
+   hole in the list.
 5. **The village kit** for Aughaire - 2-3 houses 8-12 and a chief's hall 16-20 - and the hall for Gorthwail at
    30-40 with a palisade. **Sourced:** `carn_village_farm.nbt`, 16 by 16 by 28, from `orcs/orc_farm`;
    `carn_village_tower.nbt`, 12 by 22 by 13, from `orcs/orc_tower`, which is the closest the pack comes to the
    8-12 house; and for the chief's hall at 16-20, `carn_town_house_b.nbt` from item 3. Gorthwail's hall at
    30-40 is `carn_town_hall.nbt`, the same 35-wide piece, and the barrow the pack already had is
-   `carn_barrow.nbt`, 27 by 20 by 25, cut from `key_structures/tombom`.
+   `carn_barrow.nbt`, 27 by 20 by 25, cut from `key_structures/tombom`. **Still needed:** a palisade and yard
+   for Gorthwail, and a house 8-12 wide for Aughaire.
 6. **The farm steading** for the two Fasachs: farmhouse 12-16, barn 12 by 20, and field ground. **Sourced:**
    `carn_dum_farmhouse.nbt`, 20 by 20 by 27, the owner's own piece, swapped in place - it carries its own
-   field and crop, so the ground comes with it. A barn 12 by 20 is not sourced yet.
+   field and crop, so the ground comes with it. **Still needed:** a barn 12 by 20, and the fields themselves,
+   which are ground rather than a piece.
 
 In the pack already, needing no new art: the castle; `orcs/` for the camps (tent, hut, hall, hall_2, farm,
-butcher, lava pit, ram, tower); `key_structures/shelter_cave` for a hold out of a hillside; `tombom` for the
-barrow; `gundabad_gate_*` if a gate has to be improvised; and the Angmar materials - mountain and iron stone,
-fangornoak, deadwood, pine leaves, brambles, moss patch, living roots.
+butcher, lava pit, ram, tower), of which the tent, hut, halls, farm and tower are the pieces swapped for the
+town and village kits and the rest are still in vanilla stone; `key_structures/shelter_cave` for a hold out of
+a hillside; `gundabad_gate_*` if a gate has to be improvised; and the Angmar materials - mountain and iron
+stone, fangornoak, deadwood, pine leaves, brambles, moss patch, living roots.
 
 The land comes before most of it: the marsh is the only one of these that no existing tool can do, and without
 it the west stays a plain with standing water drawn on a picture.
