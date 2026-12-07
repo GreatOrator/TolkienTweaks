@@ -2437,7 +2437,7 @@ block, cobbled, mossy cobbled, bricks, cracked, mossy and chiseled bricks and sm
 button and pressure plate. **Not seen in a world:** compiled only, and the datagen output was written by hand because
 `runData` still dies in `createMinecraftArtifacts`; the JSON matches what the providers emit.
 
-**Carn Dum's pieces are in `carndum/`, and the country's districts are grown.** Twenty-seven files stand in
+**Carn Dum's pieces are in `carndum/`, and the country's districts are grown.** Twenty-nine files stand in
 Angmar's materials: the castle, the bridge, the tower, the hold mouth that serves Gath Wor and Dan Gurch,
 Urugarth's gate, run, corner and wall tower, five town pieces, two village pieces and the barrow, the
 farmhouse, the great barn at 62 by 32 by 44, the palisade `tools/carn_palisade.py` draws, and the owner's
@@ -2449,5 +2449,6 @@ is sited too, on pad 1 at 4,168, -7,912. The three jobs the sheet called ground 
 which is the base game's own pine and needs no wood of its own - and `malenhad` is a new biome the map answers
 inside the fen, all three kept to their own rectangle by `DistrictModifier`. `docs/carn-dum-region.md` carries
 what is still missing: retaining stairs for imlad Balchorth, the last piece of art the
-country asks for, now specified and drawn in `docs/images/carn-dum-terrace-sketch.png`. **Not seen in a world:** no piece of the twenty-seven has been stood
+country asks for, filed as `carn_terrace_wall` and `carn_terrace_stair` and drawn in
+`docs/images/carn-dum-terrace.png`. **Not seen in a world:** no piece of the twenty-nine has been stood
 anywhere, no camp walked, and none of the districts visited.

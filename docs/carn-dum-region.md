@@ -99,9 +99,8 @@ thing that has to hold a contour, and it drops only 17 across a district, so a s
 
 Terraced houses in the valley under Barad Gularan - *imlad* is a narrow valley with steep sides, and the
 ground is one: **171** with the mask lifting it 134. It drops **40 over a district**, so the town is stairs
-and terraces, not a grid. **Sourced:** the Himbar kit, piece for piece. **Still needed:** retaining walls and
-stairs to hold the terraces, sized in the needs list below and drawn in
-`docs/images/carn-dum-terrace-sketch.png`. 329 from Barad Gularan.
+and terraces, not a grid. **Sourced:** the Himbar kit, piece for piece, and the terrace's own wall and stair -
+`carn_terrace_wall.nbt` and `carn_terrace_stair.nbt`, in "The terrace wall" below. 329 from Barad Gularan.
 
 ### 5. Gorthwail
 
@@ -214,26 +213,19 @@ drawing.
 the gate, wall run, wall corner and corner tower for Urugarth; the palisade's run, corner and gate; five
 pieces of town; the two village pieces and the barrow; the farmhouse; the great barn; and the owner's six
 builds - Aughaire's house, Larran's second farmhouse, Urugarth's barracks and storehouse, the second
-steading's cottage and barn - twenty-seven files,
-every one in Carn Dum's own stone and Fangorn oak, drawn on `docs/images/carn-dum-wall-kit.png`,
-`docs/images/carn-dum-hold-mouth.png`, `docs/images/carn-dum-palisade.png`,
-`docs/images/carn-dum-town-kit.png`, `docs/images/carn-dum-barn.png` and
-`docs/images/carn-dum-additions.png`. `tools/carn_wall_kit.py`, `tools/carn_hold_mouth.py`,
-`tools/carn_palisade.py`, `tools/carn_town_kit.py`, `tools/carn_barn.py` and `tools/carn_dum_builds.py`
-make them and read each file back. None has been stood in a world.
+steading's cottage and barn, and the terrace's wall and stair - twenty-nine files, every one in Carn Dum's own
+stone and Fangorn oak, drawn on `docs/images/carn-dum-wall-kit.png`, `docs/images/carn-dum-hold-mouth.png`,
+`docs/images/carn-dum-palisade.png`, `docs/images/carn-dum-town-kit.png`, `docs/images/carn-dum-barn.png` and
+`docs/images/carn-dum-additions.png` and `docs/images/carn-dum-terrace.png`. `tools/carn_wall_kit.py`,
+`tools/carn_hold_mouth.py`, `tools/carn_palisade.py`, `tools/carn_town_kit.py`, `tools/carn_barn.py`,
+`tools/carn_dum_builds.py` and `tools/carn_terrace.py` make them and read each file back. None has been stood
+in a world.
 
-**Still needed:** one piece, and it is not in the pack:
-
-- **Retaining walls and stairs** for imlad Balchorth: a wall run 18 long and 8 courses high, three of
-  them a plinth buried in the lower terrace, so it stands five to nine proud wherever the step falls - in
-  iron stone brick over cobbled mountain stone, a coping slab flush with the upper ground, and a buttress
-  every 6; and the stair beside it, 5 wide to walk and 9 long, the wall's own courses stepped one to a
-  block with the cheeks standing two courses above the treads. The ground says why it is that size: the
-  valley climbs about one in six - 161 at 4190,-7510 to 176 at 4190,-7400, 147 at 4100,-7458 to 179 at
-  4280,-7458 - and each 20-block house site drops four to eight, so the wall holds a house row's step
-  rather than the district's forty. `docs/images/carn-dum-terrace-sketch.png` draws the face, the flight
-  and the section. **Not in the pack:** `carn_dum_wall_run` is 18 long and 15 high, which is two houses
-  of step, and nothing else is a terrace.
+**Sourced, and this list is now empty of art:** `carndum/carn_terrace_wall.nbt` and
+`carndum/carn_terrace_stair.nbt`, the wall nine courses high so one piece holds any step from four to nine,
+and the stair beside it 5 wide to walk. **The wall run will not serve as one** - it is a curtain wall with a
+gallery through it and a broken top - and the reason is in "The terrace wall" below, with the drawn ground
+that sized the pieces.
 
 The other four asks that stood here - a house 8-12 wide for Aughaire, Fasach-Larran's second farmhouse,
 Urugarth's interior and the second farmstead - are answered by the owner's six builds; see below.
@@ -447,6 +439,36 @@ skulls and a chipped anvil, and the storehouse's ten rails.
 `docs/images/carn-dum-additions.png` draws all six from the files. **Not seen in a world:** none has been
 stood, so how the house's 13 by 15 walls read beside `carn_town_house_b`'s 15, and whether a 16 by 9 cottage
 is enough for the two Fasachs, is what the ground will say.
+
+## The terrace wall
+
+imlad Balchorth's last need was a retaining wall and the stair down from it, and the drawn ground sizes it:
+the valley climbs about one in six - 161 at 4190,-7510 to 176 at 4190,-7400, 147 at 4100,-7458 to 179 at
+4280,-7458 - and each 20-block house site drops four to eight, so the wall holds a house row's step and not
+the district's forty. Two pieces answer it, drawn by `tools/carn_terrace.py` and filed in `carndum/`:
+
+- **`carn_terrace_wall.nbt`**, 18 by 9 by 3 and solid throughout: two courses of `cobbled_mountain_stone`
+  plinth, four of `iron_stone_bricks` with cracked and mossy courses through them, a string course, a last
+  full course and a `slab_iron_stone_bricks` coping whose top is the upper terrace's own level, with
+  `chiseled_iron_stone_bricks` pilasters at either end and every six columns. Nine rows is what makes one
+  piece serve every step: sunk three it shows six courses, sunk five it shows four, left on the ground nine.
+- **`carn_terrace_stair.nbt`**, 7 by 10 by 9: nine treads rising one a block, 5 wide to walk, a cheek each
+  side standing two courses above the treads with a coping slab on it and a `wall_torch_fangornoak` at the
+  third and the sixth. It is the wall's own courses stepped, which is what this list meant by that.
+
+**The wall run will not serve, and the reason is in its section.** `carn_dum_wall_run` is 18 by 15 by 6, but
+only 560 of its 1,620 cells are blocks. It is a curtain wall with a gallery through it rather than a mass: a
+one-wide void runs the middle at y 10 to 12, floored at y 9 and roofed at y 13, and below that the wall is
+hollow again from y 2 to y 8; its top is broken, the skyline running from y 7 at the two faces to 14 on the
+spine. Sink it 7, which an eight-high retaining wall would need, and the faces show one course while the spine
+shows seven: the piece presents a step with a trench behind it rather than a face, the gallery opens as a
+tunnel at the run's ends, and the upper terrace would hang over the void. It has no plinth, no coping and no
+stair, and it is one rubble stone throughout. What it is good for is what it was drawn for - a ruined curtain
+wall, on a terrace's back edge where nobody stands behind it.
+
+`docs/images/carn-dum-terrace.png` draws both pieces from the files. **Not seen in a world:** neither has been
+stood, so how the 18-long runs meet a corner, and whether six exposed courses read as a retaining wall rather
+than as a wall, is the ground's to say.
 
 ## What is not known
 

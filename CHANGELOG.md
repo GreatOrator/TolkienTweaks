@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The terrace pieces are filed, and sinking the wall run will not do instead.** imlad Balchorth's last
+  need was a retaining wall, and `carn_terrace_wall.nbt` (18 by 9 by 3, solid) answers it: two courses of
+  plinth, five of iron stone brick with a string course, and a coping whose top is the terrace's own level,
+  with pilasters every six - nine rows so one piece holds any step from four to nine, sunk as far as the
+  ground asks. `carn_terrace_stair.nbt` (7 by 10 by 9) is the wall's courses stepped: nine treads, 5 wide,
+  cheeks two courses above them and a torch on each. `carn_dum_wall_run` was checked first and cannot serve:
+  560 of its 1,620 cells, a gallery through the middle floored at y 9, and a top broken from y 7 at the faces
+  to 14 on the spine, so sinking it 7 shows one course of face and seven of spine with the gallery open
+  behind. Both files read back cell for cell, and the sketch sheet becomes `tools/carn_terrace_view.py`,
+  drawing the filed pieces rather than the spec. **Not seen in a world.**
+
 - **The terrace wall imlad Balchorth needs is specified and drawn.** The valley climbs about one in six -
   161 at 4190,-7510 to 176 at 4190,-7400, 147 at 4100,-7458 to 179 at 4280,-7458 - and each 20-block house
   site drops four to eight, so the last piece of art the country asks for holds a house row's step, not the
