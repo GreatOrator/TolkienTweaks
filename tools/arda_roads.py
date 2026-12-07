@@ -3,8 +3,9 @@
 Usage, from the mod root:  python tools/arda_roads.py [out.png]
 
 The routes are cell-space waypoints from `docs/arda-roads.md`: `column, row` in the drawing's own grid,
-interpolated for drawing only. A cell's middle is `(column - 10) * 512 + 256`, `(row - 20) * 512 + 256` in
-blocks, which is `ArdaMap.centreOf`. The background is `Reference/ME_Terrain_albedo.png` cropped through
+interpolated for drawing only. A cell's middle is `ArdaMap.centreOf`: the cell's column and row less the
+drawing's origin, times the cell, plus half a cell - every one of those numbers read out of the Java by
+`arda_frame`. The background is `Reference/ME_Terrain_albedo.png` cropped through
 `Reference/work/calibration.json`, the same calibration worldgen uses, so the routes can be seen against the
 ground they would cross.
 
@@ -17,9 +18,12 @@ import sys
 
 from PIL import Image, ImageDraw
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arda_frame  # noqa: E402  (beside this file, not installed)
+
 REFERENCE = "Reference"
-WEST, NORTH, CELL = -5120, -10240, 512
-ORIGIN_COLUMN, ORIGIN_ROW = 10, 20
+WEST, NORTH, CELL = arda_frame.WEST, arda_frame.NORTH, arda_frame.CELL
+ORIGIN_COLUMN, ORIGIN_ROW = arda_frame.ORIGIN_COLUMN, arda_frame.ORIGIN_ROW
 BLOCKS = 24
 
 # name, colour, waypoints as (column, row)
@@ -61,8 +65,8 @@ def main():
     sx, ox, sz, oz = calibration()
     source = Image.open(os.path.join(REFERENCE, "ME_Terrain_albedo.png")).convert("RGB")
     pixels = source.load()
-    width = (19456 - WEST) // BLOCKS
-    height = (8192 - NORTH) // BLOCKS
+    width = (arda_frame.EAST - WEST) // BLOCKS
+    height = (arda_frame.SOUTH - NORTH) // BLOCKS
     frame = Image.new("RGB", (width, height))
     target = frame.load()
     for row in range(height):

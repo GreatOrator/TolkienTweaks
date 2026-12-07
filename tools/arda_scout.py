@@ -35,13 +35,14 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import arda_ground  # noqa: E402  (beside this file, not installed)
+import arda_frame  # noqa: E402  (beside this file, not installed)
+import arda_ground  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REFERENCE = os.path.join(ROOT, "Reference")
 
-WEST, NORTH, EAST, SOUTH = -5120, -10240, 19456, 8192
-CELL = 512
+WEST, NORTH, EAST, SOUTH = arda_frame.WEST, arda_frame.NORTH, arda_frame.EAST, arda_frame.SOUTH
+CELL = arda_frame.CELL
 # The waterline the game holds a land column up to.
 SEA_LEVEL = arda_ground.SEA_LEVEL
 

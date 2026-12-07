@@ -20,18 +20,22 @@ ones ArdaMasks and ArdaMap read. Run it from the mod root:  python tools/arda_ri
 """
 
 import os
+import sys
 from collections import deque
 
 import numpy as np
 from PIL import Image
 from scipy import ndimage
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arda_frame  # noqa: E402  (beside this file, not installed)
+
 Image.MAX_IMAGE_PIXELS = None
 
 ASSET = os.path.join("src", "main", "resources", "assets", "tolkienmobs", "arda", "rivers.png")
 OUT = os.path.join("src", "main", "resources", "assets", "tolkienmobs", "arda", "river-names.png")
-BLOCKS = 8
-WEST, NORTH = -5120, -10240
+BLOCKS = arda_frame.BLOCKS
+WEST, NORTH = arda_frame.WEST, arda_frame.NORTH
 WATER = 77
 
 # id: (name, the middle of the component's own extent, in blocks)

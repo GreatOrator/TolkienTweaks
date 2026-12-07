@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The tools' frame, and the two belts, are read rather than copied.** `tools/arda_frame.py` reads
+  where the masks start and end, their eight blocks to the pixel, the drawing's cell and its origin
+  out of `ArdaMasks` and `ArdaMap`; `arda_ground`, `arda_scout`, `arda_view`, `arda_roads`,
+  `arda_grid_overlay`, `arda_lake_ids`, `arda_river_names` and `arda_masks` take them from it instead
+  of each carrying `-5120, -10240, 512`. `carn_fasach_view` now reads its two belt rectangles through
+  `arda_districts` out of `ArdaDistricts`, and its caption's pad widths off the pads, so the
+  sheet has no second copy of either. Every tool's output is unchanged: the roads, grid and view
+  renders and the pads sheet are byte-identical to the commit before this one, and a probe of the
+  constants and one scout reading is identical too. **Not seen in a world:** these read the drawing.
 - **The clearance figures are the generator's, and one reader owns the pads.** The note's 84.5%,
   63.4%, 85.7%, 91.7% and 86.1% were every rectangle of a pad's chunks weighted alike, not the
   draws: a width, a depth and a corner are each uniform, so the share is the mean over the width

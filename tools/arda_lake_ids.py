@@ -9,18 +9,22 @@ Run it from the mod root:  python tools/arda_lake_ids.py
 """
 
 import os
+import sys
 
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arda_frame  # noqa: E402  (beside this file, not installed)
 
 Image.MAX_IMAGE_PIXELS = None
 
 ASSET = os.path.join("src", "main", "resources", "assets", "tolkienmobs", "arda", "lakes.png")
 IDS = os.path.join("src", "main", "resources", "assets", "tolkienmobs", "arda", "lake-ids.png")
 BOXES = os.path.join("src", "main", "resources", "assets", "tolkienmobs", "arda", "lake-boxes.txt")
-BLOCKS = 8
-WEST, NORTH = -5120, -10240
+BLOCKS = arda_frame.BLOCKS
+WEST, NORTH = arda_frame.WEST, arda_frame.NORTH
 WATER = 0.3
 
 

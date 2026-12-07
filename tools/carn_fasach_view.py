@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw
 HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / 'tools'))
 
+import arda_districts  # noqa: E402
 import arda_ground  # noqa: E402
 import arda_holds  # noqa: E402
 import arda_scout  # noqa: E402
@@ -24,8 +25,16 @@ import carn_wall_kit_view as v  # noqa: E402
 
 OUT = HERE / 'docs/images/carn-dum-fasach-pads.png'
 W, H = 1280, 700
-BELTS = [('Fasach-Falroid', (3700, 3820, -7920, -7800)), ('Fasach-Larran', (3640, 3760, -7560, -7440))]
+# The two belts, read out of `ArdaDistricts` by `arda_districts`: no second copy of their rectangles.
+BELTS = [('-'.join(part.capitalize() for part in name.split('_')), (west, east, north, south))
+         for name, group, west, north, east, south in arda_districts.places() if group == 'fasach']
 PADS = arda_holds.pads()
+
+
+def widths():
+    """The pad widths the caption quotes, as one phrase: they are the pads' own, not a second list."""
+    wide = [str(pad.width) for pad in PADS]
+    return ', '.join(wide[:-1]) + ' and ' + wide[-1]
 
 sx, ox, sz, oz = arda_scout.calibration()
 river = arda_scout.raster('river') > 100
@@ -69,7 +78,7 @@ def main():
     draw.text((30, 22), 'The Fasach belts, and where the five pieces stand', font=v.font(27, True),
               fill=v.INK)
     draw.text((30, 58), 'Each pad is the flattest dry square in its belt that holds the piece: read with '
-                        '`arda_scout` at 20, 18, 16, 26 and 19 wide.',
+                        '`arda_scout` at %s wide.' % widths(),
               font=v.font(13), fill=v.MUTED)
 
     scale = 3.25

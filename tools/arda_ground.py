@@ -24,6 +24,7 @@ arrays, including the wrap of its 64-bit hash.
 """
 
 import os
+import sys
 from collections import namedtuple
 
 import numpy as np
@@ -34,8 +35,11 @@ Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "tolkienmobs", "arda")
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arda_frame  # noqa: E402  (beside this file, not installed)
+
 # The frame the masks are baked over, as ArdaMasks reads them: eight blocks to the pixel.
-WEST, NORTH, BLOCKS = -5120, -10240, 8
+WEST, NORTH, BLOCKS = arda_frame.WEST, arda_frame.NORTH, arda_frame.BLOCKS
 # The drawing's two ends, and the waterline inside it, as ArdaMap reads them.
 BLACK_Y = 0
 WHITE_Y = 318

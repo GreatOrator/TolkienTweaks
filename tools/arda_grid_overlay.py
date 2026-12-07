@@ -14,8 +14,11 @@ import sys
 
 from PIL import Image, ImageDraw
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arda_frame  # noqa: E402  (beside this file, not installed)
+
 REFERENCE = "Reference"
-WEST, NORTH, CELL = -5120, -10240, 512
+WEST, NORTH, CELL = arda_frame.WEST, arda_frame.NORTH, arda_frame.CELL
 BLOCKS = 24
 
 # The countries east of the Misty Mountains, as `ArdaMap.draw()` fills them: columns and rows, inclusive.
@@ -44,8 +47,8 @@ def main():
     sx, ox, sz, oz = calibration()
     source = Image.open(os.path.join(REFERENCE, "ME_Terrain_albedo.png")).convert("RGB")
     pixels = source.load()
-    width = (19456 - WEST) // BLOCKS
-    height = (8192 - NORTH) // BLOCKS
+    width = (arda_frame.EAST - WEST) // BLOCKS
+    height = (arda_frame.SOUTH - NORTH) // BLOCKS
     frame = Image.new("RGB", (width, height))
     target = frame.load()
     for row in range(height):

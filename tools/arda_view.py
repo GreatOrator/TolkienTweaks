@@ -7,9 +7,14 @@ mirrored: this is for asking where water goes, not what the rock does.
     python tools/arda_view.py --x 4250 5150 --z -3900 -3150 --out run/arda_view.png
 """
 import argparse
+import os
+import sys
 
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arda_frame  # noqa: E402  (beside this file, not installed)
 
 SEA, FLOOR, CROWN = 63, 74, 318
 VALLEY_X, VALLEY_Z, VALLEY_HX, VALLEY_HZ = 4628, -3577, 272, 251
@@ -21,7 +26,7 @@ BRUINEN_WATER, BRUINEN_BED = FLOOR + 8, 7
 LEFT, RIGHT, BANK = 5, 7, 1.2
 NARROW, FORD_DEPTH, SHALLOWING, SHALLOW = 0.30, 2.0, 0.55, 0.92
 STEPS, SNAKE, TURNS = 256, 18.0, 1.5
-WEST, NORTH, BLOCKS = -5120, -10240, 8
+WEST, NORTH, BLOCKS = arda_frame.WEST, arda_frame.NORTH, arda_frame.BLOCKS
 FINE_WEST, FINE_NORTH, FINE = 4200, -4100, 3
 WATER = 0.3
 

@@ -20,13 +20,16 @@ import sys
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arda_frame  # noqa: E402  (beside this file, not installed)
+
 Image.MAX_IMAGE_PIXELS = None
 
 REFERENCE = "Reference"
 OUT = os.path.join("src", "main", "resources", "assets", "tolkienmobs", "arda")
-BLOCKS_PER_PIXEL = 8
-WORLD_X0, WORLD_X1 = -5120, 19456
-WORLD_Z0, WORLD_Z1 = -10240, 8192
+BLOCKS_PER_PIXEL = arda_frame.BLOCKS
+WORLD_X0, WORLD_X1 = arda_frame.WEST, arda_frame.EAST
+WORLD_Z0, WORLD_Z1 = arda_frame.NORTH, arda_frame.SOUTH
 
 # Cover a cell needs before the game calls it water, in the 0-255 the mask is written in.
 WATER = 77
