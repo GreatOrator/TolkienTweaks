@@ -107,15 +107,15 @@ hold. Nothing here should reuse that row.
 
 The castle is not to stand alone on the plain. It is to be set into a generated crag shaped like the owner's
 first hand-built Carn Dum in the Arda world (`12264, 39, 2957`, overworld): **two thin rock fins with a narrow
-open slot between them**, the town in the mouth of the slot and a bridge across it. That is what the scan there
-found - fins about 28 to 30 blocks thick, a 12-wide slot open from around y 105 to a 214 summit, and the old
-build's stone-brick bridge across it at 120 (`run/carndum_wall_z2674.png` draws the section). At Carn Dum's own
-scale the slot widens to about 50 and runs back 110, so its floor can take the town's rear third.
+open slot between them**, the town in the mouth of the slot and a bridge across it. That is what the scan
+there found - fins about 28 to 30 blocks thick, a 12-wide slot open from around y 105 to a 214 summit, and the
+old build's stone-brick bridge across it at 120 (`run/carndum_wall_z2674.png` draws the section). At Carn
+Dum's own scale the slot widens to about 50 and runs back 110, so its floor can take the town's rear third.
 
-**The keep does not clash with the peak, now that the template has been read the right way round.** The file is
-**113 tall and 145 deep** - 145 is its depth, not its height - so its highest occupied cell is its top row, y
-112. Over the seat's own landing at 100 the crown stands at **212**, and the west fin clears it by 28 and the
-east by 36.
+**The keep does not clash with the peak, now that the template has been read the right way round.** The file
+is **113 tall and 145 deep** - 145 is its depth, not its height - so its highest occupied cell is its top row,
+y 112. Over the seat's own landing at 100 the crown stands at **212**, and the west fin clears it by 28 and
+the east by 36.
 
 | Level | What stands there | How it was got |
 |---|---|---|
@@ -129,8 +129,8 @@ east by 36.
 
 **Decided:**
 
-- **The base stays at 100**, because the seat fixes it and not the crag: floor 0, cap 4, half the drop under the
-  169 by 145 footprint, sampled from the pin as its north-west corner. Nothing about the crag may move it.
+- **The base stays at 100**, because the seat fixes it and not the crag: floor 0, cap 4, half the drop under
+  the 169 by 145 footprint, sampled from the pin as its north-west corner. Nothing about the crag may move it.
 - **The keep is inside the rock and not through it.** The crown at 212 stands **28 below the west fin and 36
   below the east**, which is the keep in the mouth of the slot; a peak of 240 that it poked through would have
   been a keep wearing a hat.
@@ -139,26 +139,49 @@ east by 36.
 - **The east fin is 8 higher, at 248**, because the old crag's own summit stood east of its slot - 214 at
   `12270, 2674`, with the slot at x 12250 to 12262 - and a pair of level fins reads as a wall rather than a
   split peak. At 248 Carn Dum is 14 above Barad Gularan.
-- **The bridge is at 220**, eight above the crown, 50 long and 16 wide, so the town's two halves join over their
-  own roofs; the fins clear it by 20 and 28.
-- **The slot is 50 wide, 110 long and 148 deep** - floor at 100, open sky to 240 - with the town's rear third in
-  its mouth, and the fins' inner faces full height.
+- **The bridge is at 220**, eight above the crown, 50 long and 16 wide, so the town's two halves join over
+  their own roofs; the fins clear it by 20 and 28.
+- **The slot is 50 wide, 110 long and 148 deep** - floor at 100, open sky to 240 - with the town's rear third
+  in its mouth, and the fins' inner faces full height.
 
 The crown, the bridge and the slot's depth are offsets from the base, so a re-pin keeps them: **crown +112,
 bridge +120, slot 148 deep to the east fin's 248**. The two fins are heights of their own, **240 and 248**,
 because a peak that rises with its hill stops being the highest thing in Angmar; if a pin puts the base much
 above 100 the clearance closes and the two heights have to be looked at again.
 
-**This does not make the crag a plinth.** The castle still lands on its own 27-course skirt at 100 (*What it is*),
-and the crag stands behind and around the town rather than under it. The two meet at the base and along the
-slot's walls, which is the one place the crag's south face has to be drawn against the template's own skirt
-rather than against the plain.
+**This does not make the crag a plinth.** The castle still lands on its own 27-course skirt at 100 (*What it
+is*), and the crag stands behind and around the town rather than under it. The two meet at the base and along
+the slot's walls, which is the one place the crag's south face has to be drawn against the template's own
+skirt rather than against the plain.
 
-**Checked:** the template read back - 240,870 cells, 169 by 113 by 145, its highest occupied cell its top row at
-y 112 - and the levels are that read over the seat's landing, `min(4, (104 - 85) / 2)` on the ground
+**The mass is generated terrain, not a built piece.** No part of the crag is laid as a template. It is a
+`carnDumCrag` hook in `ArdaMap`, chained where `breeHill` is - the last call in the height chain, so it cuts
+what `gundabadPass` leaves instead of being cut by it - and shaped the way `breeHill` is shaped: the fins'
+tops flat, their flanks falling a block for a block, the talus eased to nothing where it meets the drawn
+ground, and the map's own folded noise faded in off the fins so they read as rock rather than as cones. The
+slot is cut rather than raised: its floor is the seat's landing and its walls are the fins' inner faces at
+full height, which is the one place the hook has to leave a vertical face.
+
+**The rock needs a surface rule of its own.** `TolkienSurfaceRules.angmarSurface()` is all `Noises.SURFACE` -
+stone over one threshold, coarse dirt, podzol and grass under the others - and carries no height at all, so a
+crag raised by the hook would come out grassed like the plain it stands over. The crag therefore wants a
+branch in that sequence keyed on height rather than noise, giving bare rock above the ground the fins rise
+from and leaving the talus the coarse dirt it already is.
+
+**Two built pieces, and only two.** The **bridge at 220**, 50 long and 16 wide, crosses the slot; the
+**dressed slot mouth** is cut stone where the town's own skirt meets the rock, because a generated face
+carries no gate. Everything else - the fins, the slot's floor and walls, the talus - is terrain, so the town
+and the crag meet at the base and at the mouth and nowhere else.
+
+**Checked:** the template read back - 240,870 cells, 169 by 113 by 145, its highest occupied cell its top row
+at y 112 - and the levels are that read over the seat's landing, `min(4, (104 - 85) / 2)` on the ground
 `arda_ground` gives under the footprint at `Sites.plane`'s own stride of 7 from the pin. `tools/crag_build.py`
-derives the landing the same way and prints the same 100. **Not seen in a world:** the crag does not exist, no
-cell of it has been written, and the base is the north-west plain's (4,264, -8,000) until the site is pinned.
+derives the landing the same way and prints the same 100. **`arda_ground` no longer answers inside the crag:**
+it mirrors the drawing and knows nothing of `ArdaMap`'s hooks, so once `carnDumCrag` exists its heights there
+are the old plain, and the skirt's 91, 95 and 102 and the fins' extents are the drawing's numbers, to be
+re-read from the hook in a world. The landing itself is measured on the plain under the footprint, and the
+hook is not to raise it, which is what keeps 100 true. **Not seen in a world:** neither the hook nor a cell of
+the crag exists, and the base is the north-west plain's (4,264, -8,000) until the site is pinned.
 
 
 ## What still has to be built

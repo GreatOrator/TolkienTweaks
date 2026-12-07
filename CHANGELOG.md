@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The crag is terrain, not a build, and it says what the generator owes it.** No template is laid for the
+  rock: it is a `carnDumCrag` hook in `ArdaMap`, chained where `breeHill` is - last in the height chain, so
+  the valley pass cuts the country first and the crag cuts what is left - with flat fin tops, flanks falling a
+  block a block, a talus eased into the drawn ground, and the map's own folded noise faded in so the fins read
+  as rock. The slot is cut, not raised: floor at the seat's landing, walls the fins' inner faces.
+  `angmarSurface()` is all `Noises.SURFACE` and no height, so it gets a branch keyed on height for bare rock,
+  or the crag comes out grassed. **Only two built pieces:** the bridge at 220 across the slot and the dressed
+  stone at the slot's mouth where the town's skirt meets the rock. `arda_ground` mirrors the drawing and not
+  `ArdaMap`'s hooks, so inside the crag its heights are the old plain and the skirt's 91, 95 and 102 have to
+  be re-read from the hook. **Not seen in a world:** neither the hook nor a block of the crag exists.
+
 - **The crag has a blockout, and the readback that fixed its height was the wrong one.** `tools/crag_build.py`
   draws the shape before any block is written - two fins 59 thick with the 50-wide slot between them, the slot
   110 long and floored at the base, a talus falling 1.7 blocks per block out that meets the drawing 91 and 95
