@@ -7,35 +7,69 @@ round it and the sourcing list for the rest of the sheet are in `carn-dum-region
 ## The ground
 
 The pin is `3680, -7040`, **82** in `arda_ground` - the region doc's Malenhad pin a little west at `3648,
--7040` is 83, and the two are the same ground. Taking every column at or below 88 and every drawn water column
-connected to the pin gives **at least 103,008 blocks** - about **402 chunks** - spanning `x 3560..3848`, `z
--7320..-6860`. That is a floor and not a ceiling: the walk was cut off by the sample box at both ends. Inside
-it the ground runs **79 to 92, median 84**, and **34.3119% of it is already drawn as water**.
+-7040` is 83, and the two are the same ground. Angmar's cells are 1,572,864 blocks, `x 3584..4607`, `z
+-8192..-6657`, and the marsh is the low ground of their west.
+
+**The cutoff is a choice, so it is named.** The rule measured here is *ground at or below 88, plus every drawn
+water column, connected to the pin*: it is the reading this note began with, and it sits above the marsh's own
+82 to 86 band. It is not a boundary, though. `ArdaMap` draws the sea at 25, so any cutoff of 26 or more joins
+the fen to the ocean, and the walk then runs out along the seaboard as readily as round the fen - on a 1,100
+by 1,400 box at step 8, the 88 walk returned 4,323,456 blocks and was still standing on the sample edge. What
+ended that walk was the box.
+
+So the extent is quoted inside Angmar's cells, with the cutoff shown against its neighbours:
+
+| connected ground | blocks | of Angmar | drawn water in it | stops inside the district |
+|---|---|---|---|---|
+| the drawn water alone | 69,456 | 4% | 100% | no |
+| at or below 82, plus water | 76,816 | 5% | 90% | no |
+| at or below 84, plus water | 106,656 | 7% | 65% | no |
+| at or below 86, plus water | 154,272 | 10% | 45% | no |
+| **at or below 88, plus water** | **175,376** | 11% | 40% | no |
+| at or below 90, plus water | 192,192 | 12% | 36% | no |
+
+Three things in that table matter more than its top row.
+
+- **The water does not move.** Every row from 82 to 90 holds exactly **69,456 blocks** of drawn water: the
+  cutoff only adds the dry ground between the channels, and water falls from 90% of the walk at 82 to 36% at
+  90 as it does. The number measures the low ground round the fen, not the fen.
+- **No row stops inside the district.** Every one reaches `x 3584` and `z -6660`, Angmar's west and north
+  edges, and even the drawn water alone leaves the district to the west, where the channels run on toward the
+  coast. Each figure is a sock cut at the district line, not an edge the drawing has.
+- **The headline is the 88 row**: **175,376 blocks, 11% of Angmar, 40% of it water**, ground 79 to 111, median
+  85, spanning `x 3584..3936`, `z -7640..-6660`. It is a convention and not a feature - the walk grows by
+  about twenty thousand blocks for the two blocks of cutoff either side of it, and nothing in the drawing
+  marks 88. What makes it usable is that it is stated, bounded by the district, and 40% of it is the water
+  that does not change.
+
+The first reading of this - 103,008 blocks - was the same walk inside a 340 by 460 sample box, and on a box of
+1,100 by 1,400 the 88 walk reaches 453,264 before the box ends it. It measured the box.
 
 Two things about that water change what a pass has to do.
 
-- **It is all river, not lakes.** The box holds 572 river samples and 0 lake samples, so the `LAKE_DEPTH = 6`
-  bed never applies here. `ArdaMap.riverDepth` settles the level, and its own javadoc says it: at the channel
-  the answer is nothing, because the water is laid at the ground it is drawn on. The sheet standing in the
-  marsh is therefore **one block deep over ground at its own height**, not a trench.
-- **The water is already there.** The generator floods every drawn water column to its drawn height, so a
-  third of the marsh is standing water today. It is drawn at eight blocks to the pixel, though, so its
+- **It is all river, not lakes.** Sampled across Angmar at the drawing's eight blocks there are 1,117 river
+  samples and 0 lake samples, so the `LAKE_DEPTH = 6` bed never applies here. `ArdaMap.riverDepth` settles the
+  level, and its own javadoc says it: at the channel the answer is nothing, because the water is laid at the
+  ground it is drawn on. The sheet standing in the marsh is therefore **one block deep over ground at its own
+  height**, not a trench.
+- **The water is already there.** The generator floods every drawn water column to its drawn height, so two
+  fifths of the walk is standing water today. It is drawn at eight blocks to the pixel, though, so its
   shorelines are **8-by-8 staircases** and its banks step by whole pixels. What is missing is everything below
   that resolution: the mud, the reeds, the drowned stumps, and the pools in the hollows the drawing left dry.
 
-One water line is the wrong instrument for it, which the numbers say plainly:
+One water line is the wrong instrument for the walk, which the numbers say plainly:
 
 | a single line | columns it floods | two or more under it |
 |---|---|---|
-| 82 | 21.7% | 5.5% |
-| 83 | 36.9% | 12.1% |
-| 84 | 59.2% | 21.7% |
-| 85 | 77.1% | 36.9% |
-| 86 | 85.2% | 59.2% |
+| 82 | 10.6% | 2.4% |
+| 83 | 18.3% | 5.8% |
+| 84 | 33.0% | 10.6% |
+| 85 | 51.0% | 18.3% |
+| 86 | 69.1% | 33.0% |
 
-A line at 84 would flood 59% of the marsh and leave a fifth of it under two or more blocks of water - a sheet
-and not a fen; at 82 it floods a fifth and leaves the rest dry. The marsh the drawing has is a dozen pools at
-a dozen levels, which is exactly what the pack's own pool feature already does.
+A line at 84 would flood a third of it and leave a tenth under two or more blocks of water - a sheet and not a
+fen; at 82 it floods a tenth and leaves nine tenths dry. The marsh the drawing has is a dozen pools at a dozen
+levels, which is exactly what the pack's own pool feature already does.
 
 ## What the pack already has
 
@@ -101,17 +135,17 @@ So this is a world edit, and it will be one whatever else happens to the drawing
 and write a save's region files - and not a command, and not a template:
 
 - **Not a template.** A template is a fixed box, and the marsh has to follow ground that moves thirteen blocks
-  across a hundred thousand columns. Laid flat it floats over the hollows; laid on the deepest column it
-  buries the tussocks.
+  across a hundred and seventy thousand columns. Laid flat it floats over the hollows; laid on the deepest
+  column it buries the tussocks.
 - **Not a command.** `/tmcut` writes what a build asks for - place a template, drape a ring - and the one job
-  that dresses ground, `drape`, fills it flat, which is the opposite of a bog. Four hundred chunks of
+  that dresses ground, `drape`, fills it flat, which is the opposite of a bog. Nearly seven hundred chunks of
   per-column decisions is offline work and not a tick budget, and the command layer has no pool.
 - **A script reads the water the world already laid**, which is the whole trick: the levels do not have to be
   invented, only the ground round them changed.
 
 Its shape:
 
-    python tools/marsh_fill.py --world run/saves/<name> --from 3560,-7320 --to 3848,-6860 [--dry-run]
+    python tools/marsh_fill.py --world run/saves/<name> --from 3584,-7640 --to 3936,-6660 [--dry-run]
 
 Per column, in this order:
 
@@ -125,7 +159,7 @@ Per column, in this order:
 4. **Scattered through the mud and the shallows**, fangornoak stumps in rooted dirt with dead bushes.
 
 It writes only the chunks it changed, prints what it laid (columns of water, pools, mud, reeds, stumps) and
-takes `--dry-run` to print the same counts and write nothing. At 103,008 columns and 402 chunks the write is
+takes `--dry-run` to print the same counts and write nothing. At 175,376 columns and 685 chunks the write is
 the work of seconds.
 
 Two things it must not do:
@@ -167,8 +201,9 @@ than against the numbers.
 
 - **No world has been touched.** The whole note is the drawing read through `arda_ground` and the water masks;
   the script does not exist, and the levels it would use are the generator's, unread.
-- **The marsh's size is a floor.** 103,008 blocks is what the connected walk reached inside a 340 by 460 box;
-  the low ground continues past both ends of it.
+- **Every extent here is a floor, and the district is the only boundary.** All six walks reach Angmar's west
+  and north edges, so 175,376 blocks is where the count was cut rather than where the fen ends, and the fen's
+  channels run on west of the district line.
 - **The reed's reach is 3 and the pool's lip is 3**, so where they meet is geometry rather than a guarantee:
   some pool rims will take reeds and some will not, and which is which is only visible in a world.
 - **Ice is untested here.** The freezing is `angmarGen`'s list and not a measurement: how much of the year a
