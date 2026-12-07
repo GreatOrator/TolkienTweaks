@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Carn Dûm's ground is scouted, and it is what the quest line turns on next.** `carndum` is a `Places` name with
+  no mark and no pin, so it surveys from Angmar's own anchor - 4,864, -7,168, on the Gundabad massif's slope at
+  y 235 - which is where a page asking for it would write its circle today. Three candidates are measured against
+  the drawing in `docs/carn-dum-ground.md`, with the plain under the massif's south face (4,968, -6,344) best on
+  room and level going, the meadow between the two rivers (4,488, -6,350) best for a walled town, and the valley
+  (4,360, -6,648) the most defensible - plus three flat pads nearby for page 33's camps. Nothing is pinned: the
+  owner walks one first. The Witch-king's castle and arena are **not** this build - they stay on hold for the
+  finale's own chapter. **Checked:** the drawing only (`tools/arda_scout.py`); no ground was walked.
+
 - **The final scouting list is in, and the two rows that disagreed with the tables are fixed.** Eleven of the list's
   thirteen rows were already the block the code holds, so the work is the two that were not. **Glóin's camp** moves
   from 224 to the list's 180/181: the drawn ground at the column reads 179, so the camp's seat puts its floor on 180

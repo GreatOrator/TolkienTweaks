@@ -1288,7 +1288,7 @@ chunks generated since it, or one of the two things below.
 
 | # | Item | Status | Where the detail is |
 |---|------|--------|---------------------|
-| 1 | **Carn Dûm's ground** - the camps on its borders and the wight's hall | **next** | nothing has looked at it yet; `carndum` is only a place canon'd to `ANGMAR` |
+| 1 | **Carn Dûm's ground** - the camps on its borders and the wight's hall | **next** - scouted 7 December 2026: three candidates walked-to, the plain under the massif at 4,968, -6,344 first (112, 11 blocks of drop over 224), the meadow at 4,488, -6,350 and the valley at 4,360, -6,648 behind it; a build is still to be found, and `carndum` still has no pin | `docs/carn-dum-ground.md`. **Not this build:** the Witch-king's castle and arena (`Campaign.CASTLE_SEAT`, `Sites.BOSS_CASTLE`/`BOSS_ARENA`) belong to the finale's chapter and stay on hold |
 | 2 | **The roads** - the whole network, rebuilt from two ends per road | **eleven roads in `Roads.NETWORK`**, each as the two ends it was pinned between: Gundabad's road (5578, -6769 to 8583, -3617), the old forest road, the four legs of the vale and the high pass, the wood ruin's nine-block connector, Rivendell to the meeting plaza and the plaza on to Glóin's camp, Rivendell to Elladan's camp, and the short leg at Rivendell's south gate. **Signed off 21 November:** the network laid itself in a fresh world and the crossings did not double back; see *21 November* for the one limit | `RoadPlan`, `/tmroad plan`/`build`/`pin`; see 18 November below |
 | 3 | **Chapter two, pages 33-36** | paused on 1 | `docs/chapter-two-state.md` |
 | 4 | **Chapter three** - eleven pages, prose written | not started | `docs/chapter-three.md` |
