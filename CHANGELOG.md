@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The crag's rock line is now written down as 148, with what it covers.** `docs/carn-dum-look.md` names the
+  height in the crag section and in the build list: `angmarSurface()` puts stone at and above y 148, forty-eight
+  over the base, leaving the talus below it the coarse dirt, podzol and grass it had. It also says plainly that
+  the line is Angmar's and not the crag's - a surface rule can test height and not a box of columns, so Barad
+  Gularan's drawn 234 and the mask-lifted ridges above 148 go to stone with the fins - and that narrowing it to
+  the crag would take a `SurfaceRules.ConditionSource` over the footprint and its skirt, which is not written.
+  **Not seen in a world:** the line has not been generated anywhere.
+
 - **The crag's hook is written out as a call, so it cannot be read as replacing `breeHill`.**
   `docs/carn-dum-look.md` gives it in the crag section and again in the build list, in full:
   `carnDumCrag(blockX, blockZ, breeHill(blockX, blockZ, gundabadPass(blockX, blockZ, height)))` - outermost,

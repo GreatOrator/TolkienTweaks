@@ -168,9 +168,14 @@ full height, which is the one place the hook has to leave a vertical face.
 
 **The rock needs a surface rule of its own.** `TolkienSurfaceRules.angmarSurface()` is all `Noises.SURFACE` -
 stone over one threshold, coarse dirt, podzol and grass under the others - and carries no height at all, so a
-crag raised by the hook would come out grassed like the plain it stands over. The crag therefore wants a
-branch in that sequence keyed on height rather than noise, giving bare rock above the ground the fins rise
-from and leaving the talus the coarse dirt it already is.
+crag raised by the hook would come out grassed like the plain it stands over. The branch added ahead of the
+noise is one line: **stone at and above y 148**, forty-eight over the base, with everything below it left the
+coarse dirt, podzol and grass the biome already lays. **The line is Angmar's, not the crag's:** a surface rule
+can test biome, noise and height but not a box of columns, so every Angmar column at or above 148 goes to bare
+stone - the fins, and with them Barad Gularan's drawn 234 and any mask-lifted ridge that reaches the line.
+That breadth is what a rule with no position in it costs; narrowing it to the crag would take a
+`SurfaceRules.ConditionSource` testing the footprint and its skirt, which is not written. Decide in a world
+whether Angmar wants stone above the line or only the crag does.
 
 **Two built pieces, and only two.** The **bridge at 220**, 50 long and 16 wide, crosses the slot; the
 **dressed slot mouth** is cut stone where the town's own skirt meets the rock, because a generated face
@@ -204,9 +209,13 @@ In the order they block each other.
    around the castle to the ground as it stands: seat the castle first and the ring is graded to a plain the
    hook then buries. `tools/crag_build.py` is the shape to build it from, and the footprint itself must stay
    at the drawing's height, since that is what the seat samples.
-3. **The rock's surface.** A height-keyed branch in `angmarSurface()`, above the ground the fins rise from,
-   so the fins are bare rock and the talus stays the coarse dirt it already is. It ships with the hook and
-   nothing waits on it, but without it the crag comes out grassed like the plain it stands over.
+3. **The rock's surface.** A height-keyed branch in `angmarSurface()`: stone at and above **y 148**,
+   forty-eight over the base, so the fins and the upper flanks are bare rock and the talus below stays the
+   coarse dirt it already is. It ships with the hook and nothing waits on it, but without it the crag comes
+   out grassed like the plain. **It is Angmar-wide, not crag-shaped:** the rule can test height and not a box
+   of columns, so Barad Gularan's drawn 234 and the mask-lifted ridges above 148 go to stone with it.
+   Narrowing it to the crag needs a `SurfaceRules.ConditionSource` over the footprint and its skirt, which is
+   not written.
 4. **The site** - a `carndum` entry with no `DOORWAYS` row, so `Sites` seats the castle on its own footprint
    (`ON_SURFACE`, half the drop capped at 4) and the drape grades the ring to its skirt. Until this exists the
    template is a file and nothing more; by this point the crag stands, so the ring is graded to rock.
