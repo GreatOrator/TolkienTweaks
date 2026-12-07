@@ -5,8 +5,9 @@
 six and each 20-block house site drops four to eight, so the wall holds a house row's step rather than the
 district's forty. `docs/images/carn-dum-terrace.png` is the sheet.
 
-    carndum/carn_terrace_wall.nbt    18 long, 9 high, 3 deep
-    carndum/carn_terrace_stair.nbt   7 wide, 10 high, 9 long
+    carndum/carn_terrace_wall.nbt     18 long, 9 high, 3 deep
+    carndum/carn_terrace_stair.nbt    7 wide, 10 high, 9 long
+    carndum/carn_terrace_corner.nbt   9 by 9, 9 high - the wall's own section turned through a right angle
 
 **The wall** is nine rows so one piece serves every step: two courses of `cobbled_mountain_stone` plinth,
 four of `iron_stone_bricks` with cracked and mossy courses through them, a string course, a last full
@@ -20,13 +21,19 @@ courses above the treads with a coping slab on it, and a `wall_torch_fangornoak`
 and sixth treads. It is the wall's own masonry stepped, which is what the region doc meant when it said
 the stairs could be courses of the wall.
 
+**The corner** is the wall's section, not a new one: two legs of nine - half a run each, the palisade's own
+proportion - meeting at a right angle, with the same plinth, face, string course, last course and coping, the
+same pilasters on both ends and every six, and a quoin in the outer corner where the two faces meet. A terrace
+edge is then a run, a corner, a run, with nothing cut by hand; the leg ends butt the runs' own ends and the
+stair's 9-long flight tiles against them.
+
 Why the wall run is not this: `carn_dum_wall_run` is 18 x 15 x 6 but only 560 cells of a 1,620 box - two
 one-block leaves with a hollow between them, its middle layer air from y 2 to y 8, and a broken top whose
 skyline runs from y 7 at the faces to y 14 on a one-wide spine. Sunk 7 the leaves show 1 course and the
 spine 7, so it presents a step and a trench rather than a face, and the terrace would hang over its void.
 
     python tools/carn_terrace.py            # say what the pieces are, write nothing
-    python tools/carn_terrace.py --write    # write both and read each back
+    python tools/carn_terrace.py --write    # write all three and read each back
 """
 import argparse
 import collections
@@ -42,6 +49,7 @@ import grab_build as gb  # noqa: E402
 OUT = HERE.parent / 'src/main/resources/data/tolkienmobs/structure/carndum'
 WALL = (18, 9, 3)
 STAIR = (7, 10, 9)
+CORNER = (9, 9, 9)
 
 BRICK = 'tolkienmobs:iron_stone_bricks'
 CRACKED = 'tolkienmobs:cracked_iron_stone_bricks'
@@ -96,16 +104,51 @@ def stair():
     return blocks
 
 
+def corner():
+    """The wall's section turned through a right angle: two nine-long legs, the outer corner quoined."""
+    blocks = {}
+    for leg in (0, 1):
+        for step in range(9):
+            for depth in range(3):
+                x, z = (step, depth) if leg == 0 else (depth, step)
+                quoin = depth == 2 and step in (0, 6, 8)
+                if leg == 1 and x < 3 and z < 3:
+                    # the first leg laid the corner square; this leg only adds its end pilaster
+                    if quoin:
+                        for y in range(2, 8):
+                            blocks[(x, y, z)] = (CHISELED, ())
+                    continue
+                for y in (0, 1):
+                    blocks[(x, y, z)] = (MOSSY_COBBLE if (x + z) % 7 == 0 else COBBLE, ())
+                for y in range(2, 6):
+                    name = BRICK
+                    if (x + 3 * z + y) % 11 == 0:
+                        name = CRACKED
+                    elif depth == 2 and y == 2 and step % 5 == 1:
+                        name = MOSSY
+                    blocks[(x, y, z)] = (name, ())
+                blocks[(x, 6, z)] = (BRICK, ())
+                blocks[(x, 7, z)] = (BRICK, ())
+                blocks[(x, 8, z)] = (SLAB, (('type', 'top'),))
+                if quoin:
+                    for y in range(2, 8):
+                        blocks[(x, y, z)] = (CHISELED, ())
+    for y in range(2, 8):
+        blocks[(2, y, 2)] = (CHISELED, ())
+    return blocks
+
+
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--write', action='store_true', help='write both pieces')
+    parser.add_argument('--write', action='store_true', help='write all three pieces')
     args = parser.parse_args(argv[1:])
 
     known = kit.registered()
     written = 0
     for name, blocks, size in (('carn_terrace_wall', wall(), WALL),
-                               ('carn_terrace_stair', stair(), STAIR)):
+                               ('carn_terrace_stair', stair(), STAIR),
+                               ('carn_terrace_corner', corner(), CORNER)):
         used = {state[0] for state in blocks.values()}
         missing = sorted(b for b in used if not b.startswith('tolkienmobs:')
                          or b.split(':', 1)[-1] not in known)
@@ -127,7 +170,7 @@ def main(argv):
             written += 1
 
     if not args.write:
-        print('\nreport only; pass --write to write both pieces')
+        print('\nreport only; pass --write to write all three pieces')
         return 0
     print('\nwrote %d pieces and read each one back cell for cell' % written)
     return 0

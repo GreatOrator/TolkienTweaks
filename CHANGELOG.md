@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The terrace kit turns a corner.** `carn_terrace_corner.nbt` is the wall's own section through a right
+  angle: 9 by 9 and 9 high, two legs of nine, with the same plinth, face, string course, last course and
+  coping, pilasters on both leg ends and six out, and a chiseled quoin where the two faces meet at the outer
+  corner. A terrace edge is now a run, a corner, a run - a run butts either leg end and the stair's nine
+  treads run against the other - so nothing is cut by hand. 405 cells of a 729 box, read back cell for cell;
+  the sheet draws it beside the wall and the stair. **Not seen in a world.**
 - **The terrace pieces are filed, and sinking the wall run will not do instead.** imlad Balchorth's last
   need was a retaining wall, and `carn_terrace_wall.nbt` (18 by 9 by 3, solid) answers it: two courses of
   plinth, five of iron stone brick with a string course, and a coping whose top is the terrace's own level,
