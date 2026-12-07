@@ -155,9 +155,13 @@ the slot's walls, which is the one place the crag's south face has to be drawn a
 skirt rather than against the plain.
 
 **The mass is generated terrain, not a built piece.** No part of the crag is laid as a template. It is a
-`carnDumCrag` hook in `ArdaMap`, chained where `breeHill` is - the last call in the height chain, so it cuts
-what `gundabadPass` leaves instead of being cut by it - and shaped the way `breeHill` is shaped: the fins'
-tops flat, their flanks falling a block for a block, the talus eased to nothing where it meets the drawn
+`carnDumCrag` hook in `ArdaMap`, called outermost in the height chain: it wraps `breeHill` and `gundabadPass`
+rather than taking `breeHill`'s place, so the column comes back as
+
+    carnDumCrag(blockX, blockZ, breeHill(blockX, blockZ, gundabadPass(blockX, blockZ, height)))
+
+and the crag cuts what they leave instead of being cut by them. It is shaped the way `breeHill` is shaped: the
+fins' tops flat, their flanks falling a block for a block, the talus eased to nothing where it meets the drawn
 ground, and the map's own folded noise faded in off the fins so they read as rock rather than as cones. The
 slot is cut rather than raised: its floor is the seat's landing and its walls are the fins' inner faces at
 full height, which is the one place the hook has to leave a vertical face.
@@ -180,9 +184,10 @@ derives the landing the same way and prints the same 100. **`arda_ground` no lon
 it mirrors the drawing and knows nothing of `ArdaMap`'s hooks, so once `carnDumCrag` exists its heights there
 are the old plain, and the skirt's 91, 95 and 102 and the fins' extents are the drawing's numbers, to be
 re-read from the hook in a world. The landing itself is measured on the plain under the footprint, and the
-hook is not to raise it, which is what keeps 100 true. **Not seen in a world:** the hook is written - `ArdaMap.carnDumCrag`, chained outside `breeHill`
-and `gundabadPass` - but no world has generated it and no column of it has been stood on, and the base is
-the north-west plain's (4,264, -8,000) until the site is pinned.
+hook is not to raise it, which is what keeps 100 true.
+**Not seen in a world:** the hook is written - `ArdaMap.carnDumCrag`, outermost over `breeHill` and
+`gundabadPass` - but no world has generated it and no column of it has been stood on, and the base is the
+north-west plain's (4,264, -8,000) until the site is pinned.
 
 
 ## What still has to be built
@@ -192,12 +197,13 @@ In the order they block each other.
 1. **The pin.** Nothing else can be measured until the owner walks one of the three Angmar sites and stands
    on the block the build's north-west corner should be at: `/tmpin place carndum` (`docs/arda-pinning.md`).
    The numbers below are the north-west plain's, 4,264, -8,000; a different site means re-reading them.
-2. **The crag, as terrain.** `carnDumCrag` in `ArdaMap`, chained in the place `breeHill` holds - outermost in
-   the height chain, so it cuts what `breeHill` and `gundabadPass` leave - raising the two fins, the slot and
-   the talus against the drawing, with the map's own folded noise on the flanks. It comes before the site
-   because the drape grades the ring around the castle to the ground as it stands: seat the castle first and
-   the ring is graded to a plain the hook then buries. `tools/crag_build.py` is the shape to build it from,
-   and the footprint itself must stay at the drawing's height, since that is what the seat samples.
+2. **The crag, as terrain.** `carnDumCrag` in `ArdaMap`, called outermost so it wraps both `breeHill` and
+   `gundabadPass` - `carnDumCrag(blockX, blockZ, breeHill(blockX, blockZ, gundabadPass(blockX, blockZ,
+   height)))` - and cuts what they leave, raising the two fins, the slot and the talus against the drawing,
+   with the map's own folded noise on the flanks. It comes before the site because the drape grades the ring
+   around the castle to the ground as it stands: seat the castle first and the ring is graded to a plain the
+   hook then buries. `tools/crag_build.py` is the shape to build it from, and the footprint itself must stay
+   at the drawing's height, since that is what the seat samples.
 3. **The rock's surface.** A height-keyed branch in `angmarSurface()`, above the ground the fins rise from,
    so the fins are bare rock and the talus stays the coarse dirt it already is. It ships with the hook and
    nothing waits on it, but without it the crag comes out grassed like the plain it stands over.

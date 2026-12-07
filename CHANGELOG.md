@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The crag's hook is written out as a call, so it cannot be read as replacing `breeHill`.**
+  `docs/carn-dum-look.md` gives it in the crag section and again in the build list, in full:
+  `carnDumCrag(blockX, blockZ, breeHill(blockX, blockZ, gundabadPass(blockX, blockZ, height)))` - outermost,
+  wrapping both - which is what `ArdaMap` does. "Chained where `breeHill` is" read as a replacement, and a
+  hook in its place would have dropped Bree's hill out of the height chain rather than cutting over it.
+
 - **Carn Dum's crag is in the heightmap, and its rock has a surface of its own.** `ArdaMap.carnDumCrag` is
   chained outside `breeHill`, so it cuts whatever the valley pass and the hill leave: two fins 59 thick at 240
   west and 248 east, the 50-wide slot between them floored at the castle's base of 100, and a talus falling
