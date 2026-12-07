@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The pad refusal has been seen to fire.** The Fasach belts were grown in a throwaway world of this build in
+  `tolkienmobs:arda` (`build/tmp/fieldcheck`, a dev server, commands over RCON), and `FieldFeature`'s pad test
+  refused nine draws - one to three at every one of the five steadings' pads - while ten flat pad-free control
+  chunks of the two belts grew 280 field blocks and none inside a pad. The log was temporary:
+  `build/tmp/field_log.py` added one line at the refusal and came out again with the source byte-identical, and
+  the harness is scratch in `build/tmp/`, so this is an observation of the generator as it stands rather than a
+  change to it. `docs/carn-dum-region.md` ("The fields keep off the pads") and `docs/HANDOFF.md` carry it; the
+  share of either belt left unfurrowed is still arithmetic on the generator's numbers.
 - **The Withywindle is drawn, from the wood's middle to the Brandywine.** `Reference/withywindle.png` puts the
   stream out of the Old Forest's east and into the river south of it; the world's own drawing puts the wood's
   `/tmtp` middle at 1,280, 1,280 and the Brandywine's east bank at x 256 by z 1,230, so the course runs west

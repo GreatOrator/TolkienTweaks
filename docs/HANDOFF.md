@@ -2485,6 +2485,10 @@ the stair through every step - and the four Fasach steadings' pads, read off bot
 `arda_scout`. The five pads are `ArdaHolds` in the code now, and `FieldFeature` refuses
 any field that would reach one: 70% to 95% of the fields each pad's chunks can draw would have
 touched it, and a pad is level to within two, which is what a field allows.
+**Seen in a throwaway world:** the refusal fires - nine logged refusals, one to three at every pad, with ten
+flat pad-free chunks of the belts growing 280 field blocks and none at a pad (7 December 2026). The harness is
+`build/tmp/field_check.py` and `build/tmp/field_log.py`, scratch, and the log line was removed again with the
+source byte-identical; `docs/carn-dum-region.md`, "The fields keep off the pads", has the figures.
 `tools/carn_field_clearance.py` re-derives those shares from both classes, and `tools/arda_holds.py`
 is the one reader the sheet and the count share. Both drawn:
 `docs/images/carn-dum-balchorth.png` and `docs/images/carn-dum-fasach-pads.png`. **Not seen in a

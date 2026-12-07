@@ -244,8 +244,19 @@ starts at the piece's floor, so a furrow under a floor is only buried, and the r
 build only takes what stands over its roofline, which a furrow or a hedge one course high is
 not. A field's rim may still stand at a pad's edge and no closer, and that is the yard's
 hedge: a steading in a field belt is what the sheet draws, not a farm with its fields fenced
-away from it. **Not seen in a world:** no field has been generated against a pad, so the share
-of either belt left unfurrowed round the five is arithmetic on the generator's numbers.
+away from it. **Seen in a world, in a throwaway:** the pads do refuse, and the belts grow round them. A dev
+server was run on a world of its own generated from this build - `build/tmp/fieldcheck`, commands over RCON
+in `tolkienmobs:arda` - and ten pad-free chunks of the two belts, chosen as the flattest over the 14-square a
+field can occupy (`build/tmp/field_flat.py`), carried **280 field blocks between them and none inside a pad**;
+three of the ten grew a field, the other seven being the belts’ own slopes refusing rather than a pad. A
+temporary log at `FieldFeature`'s pad test caught **nine refusals, one to three at every pad** - 1 for the
+1 for the cottage, 3 for Larran's barn and 3 for Falroid's barn - each a draw whose rectangle touched the pad.
+Each pad's own chunks then read zero in the strips beside the pad as well, which is a field refused whole
+rather than one laid beside the piece. The harness is scratch: `build/tmp/field_check.py` starts the server,
+loads the chunks and counts, `build/tmp/field_log.py` adds the one log line at the refusal, and it came out
+again with the source left byte-identical, so nothing in the shipped generator changed for the check.
+**Not seen:** the share of either belt left unfurrowed round the five is still arithmetic on the generator's
+numbers - nine refusals are not 89.7% - and no field has been watched being laid from the ground.
 
 **Malenhad** is the marsh and **Nân Vaithen** the water inside it: Malenhad at **83** with 40% of a district
 square drawn as water, Nân Vaithen at **81** on the one block found here that the drawing marks as a river
