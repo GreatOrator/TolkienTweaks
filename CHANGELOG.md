@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Gorthwail's palisade is drawn out of the mod's own fence, log and wall blocks.** Nothing in the pack is a
+  palisade and no save could give one, so `tools/carn_palisade.py` draws three pieces into `carndum/`: a run
+  of 16 by 6 by 2 that tiles end to end, its corner at 8 by 6 by 8, and a gate of 16 by 6 by 2 with a two-wide
+  opening. `cobbled_mountain_stone` bank, `log_fangornoak` stakes sawn to two heights and capped in
+  `slab_fangornoak`, a `planks_fangornoak` walkway behind them with a `fence_fangornoak` rail,
+  `fence_gate_fangornoak` leaves between posts capped in `wall_mountain_stone` and a `wall_torch_fangornoak`
+  on each. Three runs a side close round Gorthwail's 35-wide hall, and the same pieces cover the stretches of
+  Urugarth's wall the stone does not reach. `docs/images/carn-dum-palisade.png` draws all three. **Not seen in
+  a world.**
+
 - **The great barn is cut and filed for Carn Dum.** The owner built it in a Barn test world on flat ground, 62
   by 32 by 44 at 9,-61,-2, and `tools/carn_barn.py` takes it out as `carndum/carn_barn.nbt` in Angmar's
   materials: oak, spruce and dark oak - bark, stripped wood, planks, stairs, slabs, fences, gates, doors,

@@ -80,9 +80,9 @@ is laid out as a camp.
 A palisaded fort on the pass road below the castle, timber towers on a wall of rubble. The ground is the
 plain's first rise at **107**, and it drops 7 over a building and 27 over a district - a knoll, which is what
 a pass fort wants. **Sourced:** the gatehouse 56 wide with its 6-wide passage, wall runs of 18 that pair end
-to end to the sheet's 24-32, and a 19-wide corner tower - item 2 below. **Still needed:** a timber palisade
-for the stretches the stone wall does not reach, and the fort's interior. At **191** from the castle it and
-Carn Dûm are one approach.
+to end to the sheet's 24-32, a 19-wide corner tower, and the timber palisade for the stretches the stone does
+not reach - the run of 16, its corner and a gate, all in Fangorn oak. **Still needed:** the fort's interior.
+At **191** from the castle it and Carn Dum are one approach.
 
 ### 3. Himbar
 
@@ -102,8 +102,9 @@ stairs to hold the terraces. 329 from Barad Gularan.
 ### 5. Gorthwail
 
 The hall on the north-west edge, above Fasach-Falroid's fields. Ground **86**, 9 over a building and 26 over a
-district: a hall on a shelf. **Sourced:** the hall - `carn_town_hall`, 35 wide, which is the sheet's 30-40.
-**Still needed:** a palisade and a yard.
+district: a hall on a shelf. **Sourced:** the hall - `carn_town_hall`, 35 wide, which is the sheet's 30-40 -
+and the palisade round it, a run of 16 that tiles with its corner and a gate, three runs a side. **Still
+needed:** nothing but the yard, and that is ground.
 
 ### 6. Barad Gularan
 
@@ -193,20 +194,18 @@ drawing.
 ## What is sourced, and what is still needed
 
 **In `carndum/` and ready to stand:** the landmark tower; the gate, wall run, wall corner and corner tower for
-Urugarth; five pieces of town; four of village and a barrow; the farmhouse; and the **great barn** - seventeen
-files, every one in Carn Dum's own stone and Fangorn oak, drawn on `docs/images/carn-dum-wall-kit.png`,
-`docs/images/carn-dum-town-kit.png` and `docs/images/carn-dum-barn.png`. `tools/carn_wall_kit.py`,
-`tools/carn_town_kit.py` and `tools/carn_barn.py` cut and swap them and read each file back. None has been
-stood in a world.
+Urugarth; the palisade's run, corner and gate; five pieces of town; the two village pieces and the barrow; the
+farmhouse; and the **great barn** - twenty files, every one in Carn Dum's own stone and Fangorn oak, drawn on
+`docs/images/carn-dum-wall-kit.png`, `docs/images/carn-dum-palisade.png`, `docs/images/carn-dum-town-kit.png`
+and `docs/images/carn-dum-barn.png`. `tools/carn_wall_kit.py`, `tools/carn_palisade.py`,
+`tools/carn_town_kit.py` and `tools/carn_barn.py` make them and read each file back. None has been stood in a
+world.
 
 **Still needed, in the order it is worth having:**
 
 - **The hold mouth** for Gath Wor and Dan Gurch - a rock face 30-40 wide, a gate in it and a yard behind, and
   the same piece used twice. The largest hole in the list, and nothing in the pack is a gate cut into a slope:
   `key_structures/shelter_cave` is a hillside shelter with no face and no gate.
-- **A palisade** for Gorthwail and for the stretches of Urugarth's wall the gate piece and its runs do not
-  reach - a line of stakes with a gate of its own, in Fangorn oak. Nothing in the pack is a palisade; the wall
-  run is rubble and crenellation, not timber.
 - **Retaining walls and stairs** for imlad Balchorth, where the town drops 40 over a district: the stairs can
   be courses of the wall, the retaining wall is a piece nobody has.
 - **A house 8-12 wide** for Aughaire. The smallest the pack has is `orcs/orc_tower` at 12, filed as
@@ -269,6 +268,28 @@ are the test world's ground; the **326 carpets**, by the kits' own rule; and the
 **Nine lamps** stood on fence posts, which the game will not hold up, so their posts are Fangorn logs now and
 the light stays. `docs/images/carn-dum-barn.png` draws the result. **Not seen in a world:** nothing placed, so
 how a 62-wide barn sits in the Fasach fields is still unmeasured.
+
+## The palisade
+
+Nothing in the pack is a palisade, so `tools/carn_palisade.py` draws one out of the mod's own fence, log and
+wall blocks rather than cutting it out of a save. Three pieces, sized so that a line of them closes round
+Gorthwail's 35-wide hall in three runs a side:
+
+- `carn_palisade_run.nbt`, 16 by 6 by 2 - a bank of `cobbled_mountain_stone`, two courses of `log_fangornoak`
+  stakes on the outer face with the top sawn to two heights and capped in `slab_fangornoak`, a
+  `planks_fangornoak` walkway behind them and a `fence_fangornoak` rail on it.
+- `carn_palisade_corner.nbt`, 8 by 6 by 8 - the first half of the run turned through a right angle and joined
+  to itself, the way the stone wall's corner was cut.
+- `carn_palisade_gate.nbt`, 16 by 6 by 2 - the run with a two-wide opening, `fence_gate_fangornoak` leaves,
+  stakes either side capped in `wall_mountain_stone`, a plank lintel over the gap and a
+  `wall_torch_fangornoak` on each post facing into the yard.
+
+The run's two ends are drawn as if the wall goes on - the stakes keep their serration, the rail keeps its arms
+- so a line of them reads as one wall rather than a row of panels, and the gate piece is the run with its
+middle taken out, so it joins a run at either side. Every block name is checked against `TolkienBlocks` before
+anything is written, and each file is read back cell for cell. `docs/images/carn-dum-palisade.png` draws all
+three. **Not seen in a world:** the pieces have not been stood, so how the corners close at a yard's real
+angle is unmeasured.
 
 ## What is not known
 

@@ -2437,13 +2437,12 @@ block, cobbled, mossy cobbled, bricks, cracked, mossy and chiseled bricks and sm
 button and pressure plate. **Not seen in a world:** compiled only, and the datagen output was written by hand because
 `runData` still dies in `createMinecraftArtifacts`; the JSON matches what the providers emit.
 
-**Carn Dum's pieces are in `carndum/`, and the barn came in from a test world.** Seventeen files stand in
-Angmar's materials: the castle, the bridge, the tower, Urugarth's gate, run, corner and wall tower, five town
-pieces, four village pieces and the barrow, the farmhouse, and now `carn_barn.nbt`, 62 by 32 by 44, cut by
-`tools/carn_barn.py` from the owner's Barn world at 9,-61,-2 with the ammolite markers round it and swapped
-like the rest - Fangorn oak for oak, spruce and dark oak, mountain and iron stone for the vanilla stone, with
-33 barriers, 326 carpets, the yard grass and the marker stripped and nine lamps given log posts. The barn is a
-great barn rather than the sheet's 12 by 20, so the Fasach steading is answered with a granary.
-`docs/carn-dum-region.md` carries what is sourced and what is still missing - the hold mouth, a palisade,
-retaining stairs, a small house, the fields, a pine and the marsh. **Not seen in a world:** no piece of the
-seventeen has been stood anywhere.
+**Carn Dum's pieces are in `carndum/`, the palisade among them.** Twenty files stand in Angmar's materials:
+the castle, the bridge, the tower, Urugarth's gate, run, corner and wall tower, five town pieces, two village
+pieces and the barrow, the farmhouse, the great barn at 62 by 32 by 44, and the palisade - which no save could
+give, since the pack has none: `tools/carn_palisade.py` draws a run of 16, its corner and a gate out of
+`log_fangornoak` stakes capped in `slab_fangornoak` on a `cobbled_mountain_stone` bank, with a
+`planks_fangornoak` walkway, a `fence_fangornoak` rail and `fence_gate_fangornoak` leaves.
+`docs/carn-dum-region.md` carries what is sourced and what is still missing - the hold mouth, retaining
+stairs, a small house, the fields, a pine and the marsh. **Not seen in a world:** no piece of the twenty has
+been stood anywhere.
