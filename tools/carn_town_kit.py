@@ -26,9 +26,15 @@ wall torches to the mod's own. Every target is read out of `TolkienBlocks` befor
 pack does not have is dropped from the map and printed rather than written into a piece.
 
 What is left as it stands is the ground and the crops - dirt, grass, podzol, farmland, wheat, grass, water,
-sand and gravel - and the dressing of the pieces: wool, chests, barrels, crafting tables, furnaces, torches
-and glass. Red wool is the orcs' own colour and reads as a banner in Angmar as well as it did where it came
-from, so it is not repainted.
+sand and gravel - and the dressing an orc would keep: wool, chests, barrels, crafting tables, furnaces,
+torches, glass, bone and skulls. Red wool is the orcs' own colour and reads as a banner in Angmar as well as
+it did where it came from, so it is not repainted.  **What is not kept is the hobbit dressing the pieces'
+authors left in them.** A bookshelf, a hopper, a piston and a trapped chest fill a whole cell of a wall or
+floor, so they are reshaped rather than removed - a barrel where a bookshelf was, planks where the piston was
+- and the stone stays where it is. The things that stand in open air go, cell and all, leaving the stone
+behind them: garden flowers and potted plants, the signs, a cake, the beds, the lily pads, redstone dust and
+its levers, the loom and the carpets. Sign block entities go with the signs, so no piece carries text from the
+world it came out of.
 
     python tools/carn_town_kit.py            # say what each piece is and what would change, write nothing
     python tools/carn_town_kit.py --write    # write the nine files
@@ -95,6 +101,43 @@ STONE = {
     'minecraft:oak_leaves': 'tolkienmobs:hardened_leaves_fangornoak',
     'minecraft:spruce_leaves': 'tolkienmobs:hardened_leaves_fangornoak',
 }
+
+# Same shape, so the state goes with the name: an iron trapdoor for a Fangorn one, a torch for a pitch one.
+STONE.update({
+    'minecraft:iron_trapdoor': 'tolkienmobs:trapdoor_fangornoak',
+    'minecraft:redstone_wall_torch': 'tolkienmobs:wall_torch_fangornoak',
+    'minecraft:player_head': 'minecraft:skeleton_skull',
+})
+
+# A different shape: the state cannot go with it, so the cell is filled and the game lays it as it stands.
+RESHAPE = {
+    'minecraft:bookshelf': 'tolkienmobs:barrel_fangornoak',
+    'minecraft:hopper': 'tolkienmobs:barrel_fangornoak',
+    'minecraft:piston': 'tolkienmobs:planks_fangornoak',
+    'minecraft:trapped_chest': 'minecraft:chest',
+}
+
+# Hobbit dressing that has no place in an orc town and stands in open air: the cell goes, the stone does not.
+STRIP = {
+    'minecraft:sunflower': 'a hobbit garden flower',
+    'minecraft:lilac': 'a hobbit garden flower',
+    'minecraft:flower_pot': 'a potted flower',
+    'minecraft:potted_dandelion': 'a potted flower',
+    'minecraft:oak_sign': 'a hobbit sign',
+    'minecraft:oak_wall_sign': 'a hobbit sign',
+    'minecraft:spruce_wall_sign': 'a hobbit sign',
+    'minecraft:cake': 'a cake',
+    'minecraft:red_bed': 'a hobbit bed',
+    'minecraft:lily_pad': 'a pond lily',
+    'minecraft:redstone_wire': 'redstone dust',
+    'minecraft:lever': 'a lever',
+    'minecraft:piston_head': 'an extended piston',
+    'minecraft:loom': 'a loom',
+    'minecraft:white_carpet': 'a carpet',
+    'minecraft:brown_carpet': 'a carpet',
+    'minecraft:gray_carpet': 'a carpet',
+    'minecraft:green_carpet': 'a carpet',
+}
 WOOD = {}
 for wood in ('oak', 'spruce', 'dark_oak'):
     WOOD['minecraft:%s_log' % wood] = 'tolkienmobs:log_fangornoak'
@@ -126,13 +169,8 @@ KEEP = {
     'minecraft:iron_block', 'minecraft:anvil', 'minecraft:cauldron', 'minecraft:hopper',
     'minecraft:lantern', 'minecraft:campfire', 'minecraft:lava', 'minecraft:bone_block',
     'minecraft:cobweb', 'minecraft:spawner', 'minecraft:fire',
-    'minecraft:red_bed', 'minecraft:white_carpet', 'minecraft:brown_carpet', 'minecraft:gray_carpet',
-    'minecraft:green_carpet', 'minecraft:bookshelf', 'minecraft:flower_pot', 'minecraft:potted_dandelion',
-    'minecraft:skeleton_skull', 'minecraft:player_head', 'minecraft:loom', 'minecraft:hay_block',
-    'minecraft:piston', 'minecraft:piston_head', 'minecraft:lever', 'minecraft:redstone_wire',
-    'minecraft:redstone_wall_torch', 'minecraft:blast_furnace', 'minecraft:iron_chain', 'minecraft:cake',
-    'minecraft:lily_pad', 'minecraft:sunflower', 'minecraft:lilac', 'minecraft:iron_trapdoor',
-    'minecraft:oak_sign', 'minecraft:oak_wall_sign', 'minecraft:spruce_wall_sign', 'minecraft:glowstone',
+    'minecraft:skeleton_skull', 'minecraft:hay_block', 'minecraft:blast_furnace', 'minecraft:iron_chain',
+    'minecraft:glowstone',
 }
 
 
@@ -148,7 +186,10 @@ def mapping():
     wanted.update(STONE)
     wanted.update(WOOD)
     wanted.update(METAL)
-    dropped = {old: new for old, new in wanted.items() if new.split(':', 1)[-1] not in known}
+    wanted.update(RESHAPE)
+    # A vanilla target needs no check; a mod one is only used if the mod registers it.
+    dropped = {old: new for old, new in wanted.items()
+               if new.startswith('tolkienmobs:') and new.split(':', 1)[-1] not in known}
     return {old: new for old, new in wanted.items() if old not in dropped}, dropped
 
 
@@ -158,13 +199,19 @@ def read(path):
 
 def swap(blocks, table):
     out = {}
+    stripped = 0
     for pos, state in blocks.items():
         name, props = state[0], state[1] if len(state) > 1 else ()
-        if name in table:
+        if name in STRIP:
+            stripped += 1
+            continue
+        if name in RESHAPE:
+            out[pos] = (RESHAPE[name], ())
+        elif name in table:
             out[pos] = (table[name], props)
         else:
             out[pos] = state
-    return out
+    return out, stripped
 
 
 def main(argv):
@@ -185,12 +232,12 @@ def main(argv):
     written = 0
     for source, path, rel in jobs:
         blocks, size = read(source)
-        swapped = swap(blocks, table)
+        swapped, stripped = swap(blocks, table)
         c = collections.Counter(state[0] for state in swapped.values())
         left = collections.Counter(name for name in c
                                    if name.startswith('minecraft:') and name not in KEEP)
-        print('%-30s from %-26s %3d x %3d x %3d  %5d cells' % (path.stem, rel, size[0], size[1], size[2],
-                                                               len(swapped)))
+        print('%-30s from %-26s %3d x %3d x %3d  %5d cells, %d stripped'
+              % (path.stem, rel, size[0], size[1], size[2], len(swapped), stripped))
         print('   %s' % ', '.join('%s(%d)' % (name.split(':', 1)[-1], n) for name, n in c.most_common(5)))
         if left:
             print('   left vanilla: %s' % dict(left))

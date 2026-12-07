@@ -241,10 +241,15 @@ to dark stone brick, smooth sandstone and quartz to smooth mountain stone, andes
 every oak and spruce piece - logs, planks, stairs, slabs, fences, gates, doors, trapdoors, buttons, plates,
 ladders - to Fangorn oak, with iron bars to morguliron and wall torches to the mod's own. Every target name is
 read out of `TolkienBlocks` first, so a block the pack does not have is dropped rather than written. What is
-left alone is the ground and the crops, and the pieces' own dressing: wool, beds, carpets, chests, barrels,
-furnaces, signs, torches and glass. Red wool is the orcs' colour and reads as a banner in Angmar as well as it
-did where it came from. `docs/images/carn-dum-town-kit.png` draws all nine of them. **Not seen in a world:**
-none of the nine has been stood on ground.
+left alone is the ground and the crops, and the dressing an orc would keep: wool, chests, barrels, crafting
+tables, furnaces, torches, glass, bone and skulls - red wool reads as a banner in Angmar as well as it did
+where it came from. The pieces' authors left hobbit dressing in them, though, and none of it has crossed over.
+Bookshelves, hoppers, a piston and a trapped chest fill a whole cell, so they became barrels, planks and a
+plain chest rather than holes in a wall; the garden flowers, potted plants, signs, cake, beds, lily pads,
+redstone and its levers, the loom and the carpets stood in open air and are gone, leaving the stone behind
+them; and the thirteen player heads in the farmhouse are skulls now. No piece carries text from the world it
+came out of. `docs/images/carn-dum-town-kit.png` draws all nine of them. **Not seen in a world:** none of the
+nine has been stood on ground.
 
 ## What is not known
 

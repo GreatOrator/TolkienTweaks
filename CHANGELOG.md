@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The town and village kits are stripped of the hobbit dressing their authors left in them.** The well's
+  sunflowers, lilac, potted flower and sign, the barrow's cake and fourteen beds, the house's potted flower,
+  sign and redstone, the farm's lily pad and signs, the farmhouse's lily pads, loom, levers, carpets and signs
+  are gone, cell and all; the sixteen bookshelves in the barrow, the hoppers, the piston and the trapped chest
+  fill whole cells, so they are barrels, planks and a plain chest instead of holes; the tower's redstone
+  torches are Angmar's wall torches, the iron trapdoors are Fangorn, and the farmhouse's thirteen player heads
+  are skulls. Sign block entities went with the signs, so no piece carries text from the world it came out of.
+  Stone, wood and layout are untouched. **Not seen in a world.**
+
 - **The town and village kits are in Angmar's materials, in `carndum/`.** Nine pieces the pack already had:
   `carn_town_house_a` (20 x 19 x 19, from `orcs/orc_hut`), `carn_town_house_b` (15 x 14 x 20, from
   `orcs/orc_hall_2`), `carn_town_hut` (13 x 12 x 14, from `orcs/orc_tent`), `carn_town_hall` (35 x 34 x 22,
