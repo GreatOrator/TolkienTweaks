@@ -146,6 +146,8 @@ public class TolkienSurfaceRules {
 	 */
 	private static SurfaceRules.RuleSource angmarSurface() {
 		return SurfaceRules.sequence(
+				// Carn Dum's crag is bare rock above the line the fins rise past; the talus below keeps the biome's own ground.
+				SurfaceRules.ifTrue(SurfaceRules.yStartCheck(VerticalAnchor.absolute(ArdaMap.CARN_ROCK), 0), STONE),
 				SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.25D, 1.0D), STONE),
 				SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, -0.15D, 0.25D), COARSE_DIRT),
 				SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, -0.5D, -0.15D), PODZOL),

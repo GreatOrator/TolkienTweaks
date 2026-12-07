@@ -180,8 +180,9 @@ derives the landing the same way and prints the same 100. **`arda_ground` no lon
 it mirrors the drawing and knows nothing of `ArdaMap`'s hooks, so once `carnDumCrag` exists its heights there
 are the old plain, and the skirt's 91, 95 and 102 and the fins' extents are the drawing's numbers, to be
 re-read from the hook in a world. The landing itself is measured on the plain under the footprint, and the
-hook is not to raise it, which is what keeps 100 true. **Not seen in a world:** neither the hook nor a cell of
-the crag exists, and the base is the north-west plain's (4,264, -8,000) until the site is pinned.
+hook is not to raise it, which is what keeps 100 true. **Not seen in a world:** the hook is written - `ArdaMap.carnDumCrag`, chained outside `breeHill`
+and `gundabadPass` - but no world has generated it and no column of it has been stood on, and the base is
+the north-west plain's (4,264, -8,000) until the site is pinned.
 
 
 ## What still has to be built

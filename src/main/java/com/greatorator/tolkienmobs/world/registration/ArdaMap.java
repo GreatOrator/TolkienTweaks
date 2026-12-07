@@ -825,6 +825,111 @@ public final class ArdaMap {
     }
 
     /**
+     * Carn Dum's pin, which is the castle's north-west corner and the column the seat lays from.
+     * <p>
+     * The north-west plain's own block until the site is walked, 4,264, -8,000: ground 85 to 104 under the footprint
+     * at the seat's stride of seven, which is the landing 100 the crag's levels are read over.
+     */
+    public static final int CARN_X = 4264;
+    public static final int CARN_Z = -8000;
+    /** The town's footprint: 169 wide by 145 deep, the template's own plan. The crag never stands on it. */
+    public static final int CARN_WIDE = 169;
+    public static final int CARN_DEEP = 145;
+    /**
+     * The castle's base, which is the seat's own landing and not the crag's to move.
+     * <p>
+     * Half the drop under the footprint, capped at {@code SEAT_SINK} four: the ground reads 85 to 104 at the stride
+     * {@code Sites.plane} samples at, so the landing is 104 less 4. The slot's floor is this same level.
+     */
+    private static final int CARN_BASE = 100;
+    /** The slot between the fins: 50 wide, 110 long, its floor the base and its walls the fins' inner faces. */
+    private static final int CARN_SLOT = 50;
+    private static final int CARN_SLOT_DEEP = 110;
+    /**
+     * The two fins, in absolute height: 240 west and 248 east.
+     * <p>
+     * 240 is the owner's peak and six over Barad Gularan's drawn 234; the east fin is eight higher because the first
+     * crag's summit stood east of its slot, and a pair of level fins reads as a wall rather than a split peak. They
+     * are absolute rather than offsets from the base, so that a re-pin does not carry Angmar's highest point with it.
+     */
+    private static final int CARN_FIN_WEST = 240;
+    private static final int CARN_FIN_EAST = 248;
+    /** Blocks of height the talus loses for a block of run out from a fin: the rate {@code crag_build.py} draws. */
+    private static final double CARN_FALL = 1.7D;
+    /** The furthest the talus can run before it is under the lowest drawn ground in the box: 248 less 60, over 1.7. */
+    private static final int CARN_REACH = 120;
+    /**
+     * The line Angmar's surface gives bare rock above: 148, forty-eight over the base.
+     * <p>
+     * The fins and the upper flanks are stone, and the talus below stays the coarse dirt, podzol and grass the biome
+     * already lays - so the line is set where the skirt has become rock and not at the foot, or the whole crag would
+     * be bare and the country around it would read as a quarry.
+     */
+    public static final int CARN_ROCK = 148;
+    /** How far the flanks' folded noise moves them, in blocks. The fins' own tops are left flat. */
+    private static final int CARN_BITE = 6;
+
+    /**
+     * Carn Dum's crag: two rock fins with a slot between them, raised by the heightmap rather than laid as a build.
+     * <p>
+     * The castle is set into it - the town in the mouth of the slot, a bridge over it - so the mass cannot be a
+     * template: it has to be ground, or the seat, the drape and everything that reads the ground would meet a plain
+     * with a building standing on it. This is the second massif read off a build, and it follows {@link #breeHill}'s
+     * rule rather than a crown's: the fins' own tops are flat, their flanks fall at the talus' rate, and the map's
+     * folded noise is faded in off the fin so the flanks read as rock rather than as cones.
+     * <p>
+     * The south face stands one block north of the footprint, so not one column of the town's own ground is touched:
+     * the seat samples the footprint and the drape grades the ring to its skirt, and both have to read the drawing
+     * they were measured on. Everything the crag adds is north of that face and west, east and north of the fins.
+     * <p>
+     * The slot is cut rather than raised: its floor is the seat's landing and its walls are the fins' inner faces at
+     * full height, which is the one place the shape is deliberately vertical. Levels, the slot and the talus are the
+     * ones {@code tools/crag_build.py} reads and {@code docs/carn-dum-look.md} decides - base 100, west fin 240, east
+     * fin 248, slot 50 wide by 110 long - and the heights are absolute rather than offsets, because a peak that rose
+     * with its hill would stop being the highest thing in Angmar.
+     */
+    private static int carnDumCrag(int blockX, int blockZ, int height) {
+        // The footprint and everything south of it is the drawing's own ground, untouched.
+        if (blockZ >= CARN_Z) return height;
+        int front = CARN_Z - 1;
+        int back = front - CARN_SLOT_DEEP + 1;
+        int fin = (CARN_WIDE - CARN_SLOT) / 2;
+        int westFrom = CARN_X;
+        int westTo = CARN_X + fin - 1;
+        int slotFrom = westTo + 1;
+        int slotTo = slotFrom + CARN_SLOT - 1;
+        int eastFrom = slotTo + 1;
+        int eastTo = CARN_X + CARN_WIDE - 1;
+        // Past the talus' reach the crag cannot stand over the drawing, so the column is left as it was drawn.
+        if (blockX < westFrom - CARN_REACH || blockX > eastTo + CARN_REACH) return height;
+        if (blockZ < back - CARN_REACH) return height;
+        // Nought on the rock itself: a column inside a fin is no distance out, not a negative one.
+        int dz = Math.max(0, Math.max(back - blockZ, blockZ - front));
+        double westOut = carnRun(Math.max(0, Math.max(westFrom - blockX, blockX - westTo)), dz);
+        double eastOut = carnRun(Math.max(0, Math.max(eastFrom - blockX, blockX - eastTo)), dz);
+        // The slot is one level: the seat's landing, cut into whatever stands between the fins.
+        if (blockX >= slotFrom && blockX <= slotTo && blockZ >= back && blockZ <= front) {
+            return Math.max(height, CARN_BASE);
+        }
+        double shaped = Math.max(CARN_FIN_WEST - CARN_FALL * westOut, CARN_FIN_EAST - CARN_FALL * eastOut);
+        if (shaped <= height) return height;
+        // Broken by the map's own folded noise, faded in off the fins so the join is the fin's own edge.
+        double out = Math.min(westOut, eastOut);
+        double bite = smooth(Mth.clamp((out - 2.0D) / 12.0D, 0.0D, 1.0D));
+        if (bite > 0.0D) {
+            double grain = 1.0D - Math.abs(fractal(blockX, blockZ, 48, 71));
+            grain += 0.5D * (1.0D - Math.abs(fractal(blockX, blockZ, 16, 73)));
+            shaped += (grain / 1.5D - 0.5D) * 2.0D * CARN_BITE * bite;
+        }
+        return (int) Math.round(Math.max(height, shaped));
+    }
+
+    /** How far a column stands from a fin's rectangle, corner and all: nought on the rock face itself. */
+    private static double carnRun(int across, int along) {
+        return Math.hypot(across, along);
+    }
+
+    /**
      * A drawn channel whose level is a placed build's rather than the drawing's.
      * <p>
      * A drawn river normally stands at the height of the ground it is drawn on, and needs nothing: its water is the
@@ -3348,8 +3453,9 @@ public final class ArdaMap {
             height = Math.min(SEA_LEVEL - 1, ragged(blockX, blockZ,
                     ArdaMasks.raise(blockX, blockZ, bed, MASK_GAIN)));
         }
-        // Gundabad last, so the valley cuts the drawn rock, its crags and its lean-to all at once.
-        return breeHill(blockX, blockZ, gundabadPass(blockX, blockZ, height));
+        // Gundabad last of the drawn country, so the valley cuts the drawn rock, its crags and its lean-to at once,
+        // and Carn Dum's crag after it: the one mass the drawing has no say in, cutting whatever the valley left.
+        return carnDumCrag(blockX, blockZ, breeHill(blockX, blockZ, gundabadPass(blockX, blockZ, height)));
     }
 
     /**

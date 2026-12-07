@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Carn Dum's crag is in the heightmap, and its rock has a surface of its own.** `ArdaMap.carnDumCrag` is
+  chained outside `breeHill`, so it cuts whatever the valley pass and the hill leave: two fins 59 thick at 240
+  west and 248 east, the 50-wide slot between them floored at the castle's base of 100, and a talus falling
+  1.7 blocks for a block of run until it is under the drawn ground, its flanks broken by the map's folded
+  noise and its fin tops left flat. The south face stands one block north of the footprint, so not a column of
+  the town's own ground moves and the seat still reads 100. `angmarSurface()` gains a height rule: bare stone
+  above 148, the talus below keeping the coarse dirt, podzol and grass it already had. **Not seen in a
+  world:** the hook has never been generated, no chunk of the crag has been stood in, and Angmar's own snow
+  still falls on whatever the rule puts down.
+
 - **The crag's four jobs are on the list of what still blocks it.** `docs/carn-dum-look.md` now carries them
   in the order they block: the pin; the `carnDumCrag` hook in `ArdaMap`, before the site because the drape
   grades the ring to the ground as it stands; the height-keyed branch in `angmarSurface()`; the site; and the
