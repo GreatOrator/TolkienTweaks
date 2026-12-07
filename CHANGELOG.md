@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The landmark tower and Urugarth's wall kit are in Carn Dum's own stone.** `carndum/carn_dum_tower.nbt` is
+  swapped in place - 23 by 71 by 23, cobbled mountain stone, iron stone brick, `dark_stone_bricks` where it
+  was nether brick, `morguliron_bars` for its spires - with its black wool core, beacons and glowstone left as
+  they stand. The owner's `carn_dum_wall.nbt` yields the gatehouse `carn_dum_wall_gate.nbt` (56 by 15 by 19, a
+  6-wide passage, iron bars over it, a walkway inside the wall), the run `carn_dum_wall_run.nbt` (18 by 15 by
+  6, its crenellation turning over every six columns) and the corner `carn_dum_wall_corner.nbt` (18 by 15 by
+  18, the run turned through a right angle and joined to itself); the Medieval wall save gives
+  `urugarth_wall_tower.nbt` (19 by 61 by 19, the stepped tower cut at 19,38,14 to 37,98,32).
+  `tools/carn_wall_kit.py` cuts and swaps all of them and reads each file back, and
+  `docs/images/carn-dum-wall-kit.png` draws all five. **Not seen in a world:** no piece of the kit is placed.
+
 - **The bridge has a drawing: a side cut and the soffit from below.** `docs/images/carn-dum-bridge.png`
   is drawn from `carndum/carn_dum_bridge.nbt` itself by `tools/carn_bridge_view.py`, so it cannot drift from
   the file: the side is a cut at z 2 with the kerb half a course in front of the parapet, the deck above it,

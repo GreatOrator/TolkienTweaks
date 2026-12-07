@@ -187,8 +187,26 @@ drawing.
 ## What to source, in the order it is worth having
 
 1. **The landmark tower** for Barad Gularan: 24-32 wide, 60-90 tall. The only piece read at distance.
+   **Sourced:** `carndum/carn_dum_tower.nbt`, 23 by 71 by 23 - a shade under the width the sheet asks for and
+   well inside its height. It is swapped in place into Carn Dum's materials: cobbled mountain stone for its
+   cobblestone, iron stone brick with the cracked and chiseled courses for its stone brick,
+   `dark_stone_bricks` where it was nether brick, `morguliron_bars` for its fence spires, Fangorn-oak logs for
+   its spruce. Its black wool core, beacons, glowstone, glass and bedrock are left as they stand: the wool
+   reads as the tower's dark interior and the rest are light and footing, and none of them has an Angmar block
+   that would do the job.
 2. **The gate and wall runs** for Urugarth: gatehouse 40-60 wide, passage 5-7, wall runs 24-32, corner tower
-   16-20.
+   16-20. **Sourced, in `carndum/`:** the gatehouse is `carn_dum_wall_gate.nbt`, 56 by 15 by 19, cut whole
+   from the owner's own `carn_dum_wall.nbt` - a 6-wide passage through it, iron bars over the passage, and a
+   walkway inside the hollow wall - which is the sheet's width and passage to the block. Its two returns are
+   cut out as `carn_dum_wall_run.nbt`, 18 by 15 by 6, whose crenellation turns over every six columns so a
+   line of them tiles, and as `carn_dum_wall_corner.nbt`, 18 by 15 by 18, which is that run turned through a
+   right angle and joined to itself - short of the sheet's 24-32, so a run is two pieces end to end. The
+   corner tower is `urugarth_wall_tower.nbt`, 19 by 61 by 19: the stepped tower cut from the Medieval wall
+   save at 19,38,14 to 37,98,32, the one piece of that set that reads as a tower rather than a three-course
+   fence, swapped to Fangorn oak and cobbled mountain stone. Every piece of the kit is in Carn Dum's own
+   stone; `tools/carn_wall_kit.py` cuts and swaps them and reads each file back, and
+   `docs/images/carn-dum-wall-kit.png` draws all five of them. **Not seen in a world:** no piece of the kit
+   has been stood anywhere.
 3. **The town kit** for Himbar and imlad Balchorth: wall 8-10 with a gate, 3-4 houses 12-20, plaza or well,
    hall, retaining walls and stairs.
 4. **The hold mouth** for Gath Wor and Dan Gurch: a rock face 30-40 wide with a gate and a yard, twice.
