@@ -2440,12 +2440,12 @@ button and pressure plate. **Not seen in a world:** compiled only, and the datag
 **Carn Dum's pieces are in `carndum/`, and the country's districts are grown.** Twenty-one files stand in
 Angmar's materials: the castle, the bridge, the tower, the hold mouth that serves Gath Wor and Dan Gurch,
 Urugarth's gate, run, corner and wall tower, five town pieces, two village pieces and the barrow, the
-farmhouse, the great barn at 62 by 32 by 44, and the palisade `tools/carn_palisade.py` draws. The three jobs
-the sheet called ground are not files at all: `ArdaDistricts` holds the five rectangles over the pins,
-`FieldFeature` lays the two Fasachs' fields, `angmar_pines` plants Gorochlad's and Maechad's belts - on
-vanilla spruce trunks under the mod's pine needles, which is the base game's own pine and needs no wood of its
-own - and `malenhad` is a new biome the map answers inside the fen, all three kept to their own rectangle by
-`DistrictModifier`. `docs/carn-dum-region.md` carries what is still missing: retaining stairs for imlad
-Balchorth, a house of 8-12 for Aughaire, the second Fasach farmhouse, Urugarth's interior and the camp at Carn
-Dum. **Not seen in a world:** no piece of the twenty-one has been stood anywhere, and none of the districts
-walked.
+farmhouse, the great barn at 62 by 32 by 44, and the palisade `tools/carn_palisade.py` draws. Page 33's camp
+is sited too, on pad 1 at 4,168, -7,912. The three jobs the sheet called ground are not files at all:
+`ArdaDistricts` holds the five rectangles over the pins, `FieldFeature` lays the two Fasachs' fields,
+`angmar_pines` plants Gorochlad's and Maechad's belts - on vanilla spruce trunks under the mod's pine needles,
+which is the base game's own pine and needs no wood of its own - and `malenhad` is a new biome the map answers
+inside the fen, all three kept to their own rectangle by `DistrictModifier`. `docs/carn-dum-region.md` carries
+what is still missing: retaining stairs for imlad Balchorth, a house of 8-12 for Aughaire, the second Fasach
+farmhouse and Urugarth's interior. **Not seen in a world:** no piece of the twenty-one has been stood
+anywhere, no camp walked, and none of the districts visited.

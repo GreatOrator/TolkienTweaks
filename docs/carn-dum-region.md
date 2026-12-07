@@ -71,9 +71,10 @@ A rough plan, 32 blocks to a column and 64 to a row, the glyphs in the table abo
 
 The crag and the castle on it, round towers at the corners. The build is in - `carn_dum_castle.nbt`, 169 by
 113 by 145 - and `carndum` is planned as `ON_SURFACE` with the base buried 4; see `carn-dum-look.md`. The
-ground is the plain at **88**. **Sourced:** the castle itself, and the barrow is `carn_barrow`. **Still
-needed:** the camps of pages 33-36 - the pack's tent, hut and halls are swapped for the town kit, but nothing
-is laid out as a camp.
+ground is the plain at **88**. **Sourced:** the castle itself, the barrow is `carn_barrow`, and the camp of
+pages 33-36 has its ground - **pad 1, 4,168, -7,912**, 130 from the pin, dry, five blocks over a 48-square, 97
+from Urugarth, with `orcs/orc_hut` and `orcs/orc_tower` in a palisade yard. See "The camp" below. **Still
+needed:** nothing but the walk.
 
 ### 2. Urugarth
 
@@ -225,8 +226,6 @@ them and read each file back. None has been stood in a world.
 - **Urugarth's interior.** The fort has its gate, its wall, its corner tower and its palisade, and nothing
   inside them: the sheet draws barracks and storehouses behind the wall, and the pack has no piece of either
   at this scale.
-- **The camp** for Carn Dum's pages 33-36. The tent, hut and halls are swapped and in hand, so what is missing
-  is the layout - where a camp of them stands round the castle - rather than any new art.
 
 6. **The farm steading** for the two Fasachs: farmhouse 12-16, barn 12 by 20, and field ground. **Sourced:**
    `carn_dum_farmhouse.nbt`, 20 by 20 by 27, the owner's own piece, swapped in place - it carries its own
@@ -364,6 +363,40 @@ and the wall tops are broken by a fixed hash rather than by chance: the same fil
 `docs/images/carn-dum-hold-mouth.png` draws it front on and in the round. **Not seen in a world:** the face
 has not been set into a slope, so how much of the 19 blocks of it stands clear of the hill - and whether the
 yard wants its own floor raised - is what the pins' crags will say.
+
+## The camp
+
+Page 33 is a `LOCATION` page at `carndum` and puts its camps on the border of the name rather than at it. The
+ground for them was read before anything else here - five 48-block pads on the north-west plain, every one dry
+with the mountain mask at 0, two to six blocks of drop (`docs/carn-dum-ground.md`) - and the camp stands on
+pad 1:
+
+| Pad | Block | Ground | Drop 48 | Piece | Standing |
+|---|---|---|---|---|---|
+| **1** | **4,168, -7,912** | 96 | 5 | `orc_hut`, `orc_tower` | **the camp** |
+| 5 | 4,200, -8,120 | 80 | 4 | `orc_tent`, `orc_farm` | the tent and its farm |
+| 4 | 4,392, -8,072 | 81 | 4 | `orc_butcher`, `orc_lava_pit` | the butcher's |
+| 3 | 4,040, -8,072 | 79 | 6 | `orc_hall` | the hall and its yard |
+| 2 | 4,328, -7,976 | 89 | 5 | - | **struck: it stands inside the castle** |
+
+- **Why pad 1.** It is the nearest pad that clears the castle, and the one on the side the approach comes
+  from: 130 from the pin, 97 from Urugarth on the knoll below, on the plain the road crosses west of the crag,
+  and level enough - five blocks over 48 - for a yard of huts. A camp the walk goes past on the way up is what
+  page 33 wants it for; the pads behind the crag are the border camps to walk to later.
+- **Pad 2 is struck, and the tent moves to pad 5.** `Sites` lays a template from its pin as its north-west
+  corner, so the castle's 169 by 145 footprint covers x 4,264 to 4,432 by z -8,000 to -7,855: pad 2's middle
+  at 4,328, -7,976 is 68 from the pin and inside that, and its whole 48-square with it, which would have stood
+  the tent and farm in the castle's own ground. Pad 5 takes them - ground 80, four over 48, 96 west and 120
+  north of the corner.
+- **Two pads are behind the crag, and that is the crag's business.** Pads 4 and 5 stand north of the
+  footprint, where the two fins and their talus are still to be generated. Flat ground at 80 to 81 is ground
+  to stand on, but how much of the 48 squares the talus eats is not known until the crag is drawn; if it eats
+  pad 5, the tent goes to pad 3's plain and the hall to pad 5's.
+- **No new art, and a yard the palisade already fits.** The tent, hut, hall, farm and tower are `orcs/` pieces
+  swapped into the town kit's materials; `orc_butcher` and `orc_lava_pit` are still in vanilla stone. The
+  palisade's run is 16 long, so a pad's 48 square is three runs and a corner a side, with the gate on the side
+  the track arrives. **Not seen in a world:** no yard has been walked, so how the gate lines up with the
+  approach is arithmetic rather than a fit, and no camp has been stood on any pad.
 
 ## What is not known
 

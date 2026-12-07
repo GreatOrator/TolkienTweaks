@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The camp at Carn Dum has its ground.** Page 33's camps wanted a place rather than art - the tent, hut,
+  hall, farm and tower are already swapped into the town kit - so the five surveyed pads on the north-west
+  plain were checked against the castle as `Sites` actually lays it: from the pin as the north-west corner, so
+  its 169 by 145 footprint covers x 4,264 to 4,432 by z -8,000 to -7,855. That strikes pad 2 at 4,328, -7,976,
+  which stands inside it, and moves its tent and farm to pad 5; the camp itself goes on **pad 1, 4,168,
+  -7,912** - 130 from the pin, 97 from Urugarth, ground 96 and five blocks over its 48-square - with `orc_hut`
+  and `orc_tower` in a yard of three palisade runs and a corner a side. Pads 4 and 5 are behind the crag, so
+  how much of them the talus takes is the crag's to settle. **Not seen in a world.**
+
 - **The hold mouth is drawn, and serves both holds.** Gath Wor and Dan Gurch needed one piece - a rock face
   30-40 wide with a gate in it and a yard behind - and nothing in the pack is a gate cut into a slope, so
   `tools/carn_hold_mouth.py` draws it the way the palisade was drawn: `carn_hold_mouth.nbt`, 34 by 19 by 30,

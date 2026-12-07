@@ -244,19 +244,20 @@ In the order they block each other.
    the mouth cannot be dressed until the crag is there to meet.
 6. **The camps on its borders (page 33).** Page 2-8 is a `LOCATION` page at `carndum`, and the notes put the
    camps on the border of the name rather than at it. Five 48-block pads are already inside 240 blocks of the
-   north-west plain, all dry and flat (`docs/carn-dum-ground.md`); three of them take the mod's own orc
+   north-west plain, all dry and flat (`docs/carn-dum-ground.md`); four of them take the mod's own orc
    pieces, which need no new art:
 
    | Pad | Block | Ground | Piece | Size |
    |---|---|---|---|---|
-   | 2 | 4,328, -7,976 | 89 | `orcs/orc_tent` with `orcs/orc_farm` | 13 x 12 x 14, 16 x 16 x 28 |
+   | 5 | 4,200, -8,120 | 80 | `orcs/orc_tent` with `orcs/orc_farm` | 13 x 12 x 14, 16 x 16 x 28 |
    | 1 | 4,168, -7,912 | 96 | `orcs/orc_hut` and `orcs/orc_tower` | 20 x 19 x 19, 12 x 22 x 13 |
    | 4 | 4,392, -8,072 | 81 | `orcs/orc_butcher` and `orcs/orc_lava_pit` | 20 x 19 x 19, 22 x 15 x 22 |
 
-   `orcs/orc_hall` (35 x 34 x 22) is the one piece that wants a pad of its own - pad 3 at 4,040, -8,072 - and
-   pad 5 at 4,200, -8,120 is the spare. The pieces are `ON_THE_PIN` and `FRONT_CORNER` already: they are
-   pinned by hand against a wall or the back of a yard and sit one course below the pin, so they want a walk,
-   not a plan.
+   `orcs/orc_hall` (35 x 34 x 22) is the one piece that wants a pad of its own - pad 3 at 4,040, -8,072. **Pad
+   2 at 4,328, -7,976 is struck:** the castle is laid from its pin as its north-west corner, so its 169 by 145
+   footprint covers x 4,264 to 4,432 by z -8,000 to -7,855, and pad 2 stands inside that. The tent and farm
+   are pad 5's instead. The pieces are `ON_THE_PIN` and `FRONT_CORNER` already: they are pinned by hand
+   against a wall or the back of a yard and sit one course below the pin, so they want a walk, not a plan.
 7. **The approach.** The apron south of the castle is the cut the ground section names - 102 to 110, two to
    ten over the base - so the first stage is that cut and a track from the skirt's foot out to the camp line.
    After that the drawn road's end is at 5,578, -6,769, **1,647 away**: the road to Carn Dum is its own build
