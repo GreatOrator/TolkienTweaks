@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Draws both Fasach field belts with the pads the four steadings were given.
+
+    python tools/carn_fasach_view.py
+
+writes ``docs/images/carn-dum-fasach-pads.png``: each belt as the drawn ground, its wet corners, and the four
+footprints on the ground `arda_scout` reported level.
+"""
+import pathlib
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE / 'tools'))
+
+import arda_ground  # noqa: E402
+import arda_scout  # noqa: E402
+import carn_wall_kit_view as v  # noqa: E402
+
+OUT = HERE / 'docs/images/carn-dum-fasach-pads.png'
+W, H = 1280, 680
+BELTS = [('Fasach-Falroid', (3700, 3820, -7920, -7800)), ('Fasach-Larran', (3640, 3760, -7560, -7440))]
+PADS = [('1', 3738, -7870, 20, 20, 'carn_dum_farmhouse'),
+        ('2', 3689, -7519, 18, 19, 'carn_dum_farmhouse_2'),
+        ('3', 3652, -7462, 16, 9, 'carn_dum_farmhouse_3'),
+        ('4', 3678, -7458, 26, 15, 'carn_dum_barn_2')]
+
+sx, ox, sz, oz = arda_scout.calibration()
+river = arda_scout.raster('river') > 100
+lake = arda_scout.raster('lake') > 100
+
+
+def wet(x, z):
+    column = int(np.clip((x - ox) / sx, 0, river.shape[1] - 1))
+    row = int(np.clip((z - oz) / sz, 0, river.shape[0] - 1))
+    return bool(river[row, column] or lake[row, column])
+
+
+def shade(height, low, high):
+    t = (height - low) / max(1.0, high - low)
+    t = round(t * 5) / 5  # in bands, so the relief reads as steps rather than a wash
+    return (int(150 + 84 * t), int(176 + 48 * t), int(138 + 40 * t))
+
+
+def belt(paint, name, box, left, top, scale):
+    x0, x1, z0, z1 = box
+    heights = [[arda_ground.heights(x, z) for z in range(z0, z1 + 1, 4)] for x in range(x0, x1 + 1, 4)]
+    flat = np.array(heights, dtype=float)
+    low, high = float(flat.min()), float(flat.max())
+    for i, x in enumerate(range(x0, x1 + 1, 4)):
+        for j, z in enumerate(range(z0, z1 + 1, 4)):
+            px = left + (x - x0) * scale
+            py = top + (z - z0) * scale
+            colour = (128, 150, 176) if wet(x, z) else shade(float(heights[i][j]), low, high)
+            paint.rectangle([px, py, px + 4 * scale, py + 4 * scale], fill=colour)
+    paint.rectangle([left, top, left + (x1 - x0) * scale, top + (z1 - z0) * scale],
+                    outline=(120, 112, 92), width=2)
+    paint.text((left + 4, top - 18), 'ground %d to %d' % (low, high), font=v.font(10), fill=v.MUTED)
+    paint.text((left + 4, top + 4), 'N', font=v.font(10, True), fill=(60, 58, 54))
+    paint.line([left + 8, top + 22, left + 8, top + 38], fill=(60, 58, 54), width=2)
+    return left, top
+
+
+def main():
+    img = Image.new('RGB', (W, H), v.PAGE)
+    draw = ImageDraw.Draw(img)
+    draw.text((30, 22), 'The Fasach belts, and where the four steadings stand', font=v.font(27, True),
+              fill=v.INK)
+    draw.text((30, 58), 'Each pad is the flattest dry square in its belt that holds the piece: read with '
+                        '`arda_scout` at 20, 18, 16 and 26 wide.',
+              font=v.font(13), fill=v.MUTED)
+
+    scale = 3.25
+    for index, (name, box) in enumerate(BELTS):
+        card = (30, 86, 630, 566) if index == 0 else (650, 86, 1250, 566)
+        draw.rounded_rectangle(card, radius=10, fill=v.CARD, outline=v.BORDER, width=1)
+        draw.text((card[0] + 14, 96), name, font=v.font(15, True), fill=v.INK)
+        draw.text((card[0] + 14, 117), 'x %d..%d  z %d..%d' % box, font=v.font(10), fill=v.MUTED)
+        paint = ImageDraw.Draw(img)
+        left, top = belt(paint, name, box, card[0] + 40, 150, scale)
+        for tag, x, z, bw, bd, _ in PADS:
+            if not (box[0] <= x <= box[1] and box[2] <= z <= box[3]):
+                continue
+            px = left + (x - bw / 2 - box[0]) * scale
+            py = top + (z - bd / 2 - box[2]) * scale
+            paint.rectangle([px, py, px + bw * scale, py + bd * scale], outline=(40, 38, 34), width=2)
+            mx = px + bw * scale / 2
+            my = py + bd * scale / 2
+            paint.rectangle([mx - 4, my - 4, mx + 4, my + 4], fill=(196, 78, 64))
+            paint.text((px + 8, py + bd * scale + 3), tag, font=v.font(13, True), fill=(40, 38, 34))
+
+    draw.rounded_rectangle((30, 578, 1250, 646), radius=10, fill=v.CARD, outline=v.BORDER, width=1)
+    for i, (tag, x, z, bw, bd, piece) in enumerate(PADS):
+        column = i // 2
+        row = i % 2
+        draw.text((44 + column * 606, 588 + row * 24), '%s  %-22s %d by %d  at %d, %d'
+                  % (tag, piece, bw, bd, x, z), font=v.font(11), fill=v.INK)
+    draw.text((30, 658), 'Heights from `arda_ground`, wet squares from the drawing\'s river and lake layers; '
+                         'blue is water. Nothing is placed in a world.', font=v.font(11), fill=v.MUTED)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    img.save(OUT, 'PNG', optimize=True)
+    print('wrote', OUT.relative_to(HERE))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

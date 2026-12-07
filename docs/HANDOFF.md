@@ -2449,5 +2449,6 @@ is sited too, on pad 1 at 4,168, -7,912. The three jobs the sheet called ground 
 which is the base game's own pine and needs no wood of its own - and `malenhad` is a new biome the map answers
 inside the fen, all three kept to their own rectangle by `DistrictModifier`. `docs/carn-dum-region.md` carries the piece list, which is now complete, and how imlad
 Balchorth stands: five terraces at 144, 150, 156, 162 and 168 under the pin, six apart, 52 by 27,
-the stair through every step - drawn in `docs/images/carn-dum-balchorth.png`. **Not seen in a world:** no piece of the thirty has been stood
+the stair through every step - and the four Fasach steadings' pads, read off both field belts with
+`arda_scout`. Both drawn: `docs/images/carn-dum-balchorth.png` and `docs/images/carn-dum-fasach-pads.png`. **Not seen in a world:** no piece of the thirty has been stood
 anywhere, no camp walked, and none of the districts visited.

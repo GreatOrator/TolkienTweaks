@@ -200,7 +200,28 @@ drawn as water and the river 68 away). **Sourced:** one farmhouse - `carn_dum_fa
 and the barn for them, `carn_barn.nbt`, big enough to serve both. **Grown:** the fields themselves, at
 generation - `angmar_fields` lays worked fields of 9 to 14 blocks inside both belts, one to a chunk, furrowed
 and bounded in hedge and drystone, standing on filled ground where the ground steps, and refused where the
-ground moves more than two blocks across the whole field. **Still needed:** the second steading.
+ground moves more than two blocks across the whole field.
+
+**Sited:** the four Fasach pieces have pads, read off both belts with `arda_scout` - the flattest dry square
+in the belt that holds each piece's footprint. Falroid rolls 96 to 122, so its steading sits on the knoll's
+north-west shoulder, where the best 20-square is level within 1; Larran is flat from end to end at 99 to 109,
+so its two yards sit 61 apart on the plain:
+
+| steading | piece | block | ground |
+|---|---|---|---|
+| Falroid, the first | `carn_dum_farmhouse`, 20 by 20 | `3738, -7870` | 115 to 116, drop 1 |
+| Larran, its second farmhouse | `carn_dum_farmhouse_2`, 18 by 19 | `3689, -7519` | 106 to 107, drop 1 |
+| Larran, the second steading | `carn_dum_farmhouse_3`, 16 by 9 | `3652, -7462` | 102 to 104, drop 2 |
+| the same yard | `carn_dum_barn_2`, 26 by 15 | `3678, -7458` | 104 to 105, drop 1 |
+
+None of the four is wet, the river runs 232 from Falroid's and 64 from the second farmhouse, and none is
+nearer than 60 to another holding: the cottage and the small barn stand 26 apart in one yard whose ground
+steps 2 between them, and the second farmhouse is 61 south of that yard.
+`docs/images/carn-dum-fasach-pads.png` draws both belts with the four footprints on them.
+
+**The granary still has no pad.** `carn_barn` is 62 by 44, and the flattest 62-square in either belt is
+Larran's at three blocks over - the ground `carn_dum_farmhouse_2` now stands on - while Falroid's best drops
+six. It takes that ground and moves the house, or it is cut a shelf; that is a decision, not a pick.
 
 **Malenhad** is the marsh and **Nân Vaithen** the water inside it: Malenhad at **83** with 40% of a district
 square drawn as water, Nân Vaithen at **81** on the one block found here that the drawing marks as a river

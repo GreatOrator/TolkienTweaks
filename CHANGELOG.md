@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The four Fasach pieces have pads.** Read with `arda_scout` over both field belts: `carn_dum_farmhouse`
+  at `3738,-7870` on Falroid's north-west shoulder, level within 1 at 115 to 116; `carn_dum_farmhouse_2` at
+  `3689,-7519`, 106 to 107; and the second steading's `carn_dum_farmhouse_3` and `carn_dum_barn_2` at
+  `3652,-7462` and `3678,-7458`, 26 apart in one yard. None is wet, none is nearer than 60 to another
+  holding, and the granary still has no shelf - the flattest 62-square in either belt is the ground the second
+  farmhouse now stands on. Drawn in `docs/images/carn-dum-fasach-pads.png`. **Not seen in a world.**
 - **imlad Balchorth stands as five terraces, and the site says where they go.** Measured from
   `arda_ground` over `x 4170..4222`, `z -7604..-7469`: the flank climbs 140 to 172, and five terraces six
   apart carry it - 144, 150, 156, 162, 168, each 52 by 27, with a mean gap of 1.9 between the ground and the
