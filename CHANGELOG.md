@@ -3,11 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The clearance figures are the generator's, and one reader owns the pads.** The note's 84.5%,
+  63.4%, 85.7%, 91.7% and 86.1% were every rectangle of a pad's chunks weighted alike, not the
+  draws: a width, a depth and a corner are each uniform, so the share is the mean over the width
+  and depth pairs, which is 89.7%, 69.9%, 90.4%, 94.8% and 90.9%, matching a simulation of the
+  generator's own sequence to a quarter of a point. `tools/arda_holds.py` now reads the pads for
+  both the sheet and the count, and the sheet draws each pad from the Java's rounded-down corner -
+  the three odd-width pads sat half a block off the ground the refusal covers. `ArdaHolds.Pad`
+  loses the accessors nothing read, and the tool loses its second weighting and its copy of the
+  reader. **Not seen in a world:** still arithmetic on the generator's numbers.
 - **The pads' field clearance has a tool.** `tools/carn_field_clearance.py` reads the five pads out
   of `ArdaHolds` and the field's sizes, chunk and margin out of `FieldFeature`, and re-derives the
-  shares `docs/carn-dum-region.md` quotes - 84.5%, 63.4%, 85.7%, 91.7% and 86.1% - weighting a
-  draw the way the generator makes one: a width, a depth, then a corner. It also says whether a
-  belt holds each pad, because a pad outside both rectangles is never asked for a field. **Not
+  shares `docs/carn-dum-region.md` quotes, weighting a draw the way the generator makes one: a width,
+  a depth, then a corner. It also says whether a belt holds each pad, because a pad outside both
+  rectangles is never asked for a field. **Not
   seen in a world:** arithmetic on the generator's numbers, as the region note says.
 - **A field can land on every one of the five Fasach pads, so the generator refuses them.** A field
   is one chunk's work - 9 to 14 by 7 to 14 inside the chunk's own 14-square interior - and a pad is

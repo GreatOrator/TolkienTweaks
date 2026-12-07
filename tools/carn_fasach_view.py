@@ -4,11 +4,11 @@
     python tools/carn_fasach_view.py
 
 writes ``docs/images/carn-dum-fasach-pads.png``: each belt as the drawn ground, its wet corners, and the five
-footprints on the ground `arda_scout` reported level. The pads are read out of `ArdaHolds`, so
-the sheet and the ground the fields are refused follow one table.
+footprints on the ground `arda_scout` reported level. The pads come through `arda_holds` out of
+`ArdaHolds`, so the sheet and the ground the fields are refused follow one table, and a rectangle
+is the one the refusal covers - rounded down at the middle, not half a block either side of it.
 """
 import pathlib
-import re
 import sys
 
 import numpy as np
@@ -18,25 +18,14 @@ HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / 'tools'))
 
 import arda_ground  # noqa: E402
+import arda_holds  # noqa: E402
 import arda_scout  # noqa: E402
 import carn_wall_kit_view as v  # noqa: E402
 
 OUT = HERE / 'docs/images/carn-dum-fasach-pads.png'
 W, H = 1280, 700
 BELTS = [('Fasach-Falroid', (3700, 3820, -7920, -7800)), ('Fasach-Larran', (3640, 3760, -7560, -7440))]
-HOLDS = HERE / 'src/main/java/com/greatorator/tolkienmobs/world/registration/ArdaHolds.java'
-PAD = re.compile(r'^\s*[A-Z_]+\(\s*"([a-z0-9_]+)",\s*(-?\d+),\s*(-?\d+),\s*(\d+),\s*(\d+)\)',
-                 re.MULTILINE)
-
-
-def pads():
-    """The five pads, read out of `ArdaHolds`: one line there moves a piece's ground here too."""
-    return [(str(index), int(x), int(z), int(wide), int(deep), piece)
-            for index, (piece, x, z, wide, deep)
-            in enumerate(PAD.findall(HOLDS.read_text(encoding='utf-8')), 1)]
-
-
-PADS = pads()
+PADS = arda_holds.pads()
 
 sx, ox, sz, oz = arda_scout.calibration()
 river = arda_scout.raster('river') > 100
@@ -91,23 +80,26 @@ def main():
         draw.text((card[0] + 14, 117), 'x %d..%d  z %d..%d' % box, font=v.font(10), fill=v.MUTED)
         paint = ImageDraw.Draw(img)
         left, top = belt(paint, name, box, card[0] + 40, 150, scale)
-        for tag, x, z, bw, bd, _ in PADS:
-            if not (box[0] <= x <= box[1] and box[2] <= z <= box[3]):
+        for tag, pad in enumerate(PADS, 1):
+            if not (box[0] <= pad.centre_x <= box[1] and box[2] <= pad.centre_z <= box[3]):
                 continue
-            px = left + (x - bw / 2 - box[0]) * scale
-            py = top + (z - bd / 2 - box[2]) * scale
-            paint.rectangle([px, py, px + bw * scale, py + bd * scale], outline=(40, 38, 34), width=2)
-            mx = px + bw * scale / 2
-            my = py + bd * scale / 2
+            px = left + (pad.west - box[0]) * scale
+            py = top + (pad.north - box[2]) * scale
+            paint.rectangle([px, py, px + pad.width * scale, py + pad.depth * scale],
+                            outline=(40, 38, 34), width=2)
+            mx = px + pad.width * scale / 2
+            my = py + pad.depth * scale / 2
             paint.rectangle([mx - 4, my - 4, mx + 4, my + 4], fill=(196, 78, 64))
-            paint.text((px + 8, py + bd * scale + 3), tag, font=v.font(13, True), fill=(40, 38, 34))
+            paint.text((px + 8, py + pad.depth * scale + 3), str(tag), font=v.font(13, True),
+                       fill=(40, 38, 34))
 
     draw.rounded_rectangle((30, 572, 1250, 660), radius=10, fill=v.CARD, outline=v.BORDER, width=1)
-    for i, (tag, x, z, bw, bd, piece) in enumerate(PADS):
-        column = i % 2
-        row = i // 2
-        draw.text((44 + column * 606, 584 + row * 22), '%s  %-22s %d by %d  at %d, %d'
-                  % (tag, piece, bw, bd, x, z), font=v.font(11), fill=v.INK)
+    for i, pad in enumerate(PADS, 1):
+        column = (i - 1) % 2
+        row = (i - 1) // 2
+        draw.text((44 + column * 606, 584 + row * 22), '%d  %-22s %d by %d  at %d, %d'
+                  % (i, pad.piece, pad.width, pad.depth, pad.centre_x, pad.centre_z),
+                  font=v.font(11), fill=v.INK)
     draw.text((30, 670), 'Heights from `arda_ground`, wet squares from the drawing\'s river and lake layers; '
                          'blue is water. Nothing is placed in a world.', font=v.font(11), fill=v.MUTED)
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -15,16 +15,17 @@ package com.greatorator.tolkienmobs.world.registration;
  * footprint starts at the build's floor, so a furrow under a floor is only buried, and the ring round a
  * build only takes what stands over its roofline, which a furrow or a hedge one course high is not.
  *
- * <p>The pads live here rather than in a tool so that one line moves a piece and the next run of
- * {@code tools/carn_fasach_view.py} draws the ground that moved with it, the way {@code ArdaDistricts} is
- * read by {@code tools/arda_districts.py}.
+ * <p>The pads live here rather than in a tool so that one line moves a piece and the next run of the tools
+ * that read this draws the ground that moved with it, as {@code ArdaDistricts} is read by
+ * {@code tools/arda_districts.py}. {@code tools/arda_holds.py} reads the table; {@code carn_fasach_view}
+ * draws it and {@code carn_field_clearance} counts the fields that would reach it.
  */
 public final class ArdaHolds {
     private ArdaHolds() {
     }
 
     /** One piece's pad: the piece, the block at the pad's middle, and the pad's size. */
-    public enum Yard {
+    public enum Pad {
         FALROID_FARMHOUSE("carn_dum_farmhouse", 3738, -7870, 20, 20),
         LARRAN_FARMHOUSE("carn_dum_farmhouse_2", 3689, -7519, 18, 19),
         LARRAN_COTTAGE("carn_dum_farmhouse_3", 3652, -7462, 16, 9),
@@ -37,24 +38,12 @@ public final class ArdaHolds {
         private final int width;
         private final int depth;
 
-        Yard(String piece, int centreX, int centreZ, int width, int depth) {
+        Pad(String piece, int centreX, int centreZ, int width, int depth) {
             this.piece = piece;
             this.centreX = centreX;
             this.centreZ = centreZ;
             this.width = width;
             this.depth = depth;
-        }
-
-        public String piece() {
-            return this.piece;
-        }
-
-        public int width() {
-            return this.width;
-        }
-
-        public int depth() {
-            return this.depth;
         }
 
         /** The pad's first column: the middle less half its width, rounded down. */
@@ -84,8 +73,8 @@ public final class ArdaHolds {
 
     /** Whether a rectangle of ground touches any holding's pad. */
     public static boolean touches(int west, int north, int east, int south) {
-        for (Yard yard : Yard.values()) {
-            if (yard.touches(west, north, east, south)) {
+        for (Pad pad : Pad.values()) {
+            if (pad.touches(west, north, east, south)) {
                 return true;
             }
         }

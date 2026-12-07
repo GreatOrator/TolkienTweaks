@@ -2451,9 +2451,10 @@ inside the fen, all three kept to their own rectangle by `DistrictModifier`. `do
 Balchorth stands: five terraces at 144, 150, 156, 162 and 168 under the pin, six apart, 52 by 27,
 the stair through every step - and the four Fasach steadings' pads, read off both field belts with
 `arda_scout`. The five pads are `ArdaHolds` in the code now, and `FieldFeature` refuses
-any field that would reach one: 63% to 92% of the fields each pad's chunks can draw would have
+any field that would reach one: 70% to 95% of the fields each pad's chunks can draw would have
 touched it, and a pad is level to within two, which is what a field allows.
-`tools/carn_field_clearance.py` re-derives those shares from both classes. Both drawn:
+`tools/carn_field_clearance.py` re-derives those shares from both classes, and `tools/arda_holds.py`
+is the one reader the sheet and the count share. Both drawn:
 `docs/images/carn-dum-balchorth.png` and `docs/images/carn-dum-fasach-pads.png`. **Not seen in a
 world:** no piece of the thirty has been stood
 anywhere, no camp walked, and none of the districts visited.
