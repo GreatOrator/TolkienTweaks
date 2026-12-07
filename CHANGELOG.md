@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Every teleport row is read off the map again, because the anchors had drifted far past Angmar.** The
+  table in `docs/arda-teleports.md` was hand-computed before `/tmtp` existed, and the map has moved under it:
+  Angmar's own row stood at 4,864, -7,168, which is Misty Mountains ground, while `ArdaMap.anchor(ANGMAR)` is
+  **4,352, -7,424** (y 186). All 48 rows now carry the map's own point and the ground it actually gives - for
+  example the Shire 256, 74, 256 where the table read 0, 116, 256, and Gondor 4,864, 211, 4,864 where it read
+  6,912, 204, 4,608. Eleven points no longer read as their own country at all: Lindon, Barrow Downs, Iron
+  Hills, Gladden, Gondor, Marshes, Ash Mountains, Eryn Vorn, Cardolan and Enedwaith now take the middle of a
+  cell of their own (marked †) because the map's middle lands on a neighbour's ground or on the sea, and
+  Minhiriath (‡) takes the nearest dry ground, which reads Cardolan - its patch draws no column that samples
+  as Minhiriath. `/tmtp` still asks for the middle, so the † rows and the command do not agree; that is the
+  command's to fix, not the table's. `docs/arda-map-gaps.md` carries the same Angmar anchor, corrected, and
+  now records what the fills hold today against its older drawn column. **Checked:** `ArdaMap.anchor`,
+  `ArdaMap.sample` and the cell grid, off-game; no point was jumped to.
+
 - **Carn Dûm's three candidates are Ettenmoors ground, not Angmar, and the map's own country is what says so.** The candidates were read off `tools/arda_scout.py`, which answers the drawing's heights and nothing about which country the drawing puts over a column; `ArdaMap.sample` - the answer the generator's biome source and surface rules start from - puts **ETTENMOORS** on all three of 4,968, -6,344, 4,488, -6,350 and 4,360, -6,648. Angmar's cells over that end of the map are columns 17-18 by rows 4-6, x 3,584..4,607 by z -8,192..-6,657; the Ettenmoors take row 7 (z -6,656..-6,145) across it, and the Misty Mountains begin at x 4,608. A Carn Dûm built on the old three would be dressed, surfaced and spawned by the Ettenmoors' biome while `carndum` stays canon'd `ANGMAR` in `Places`. The fourth point the doc offered, 4,792, -8,184, is **HITHAEGLIR** - real mountain ground - and is struck. Three Angmar sites replace them, all dry and all on Angmar cells: 4,264, -8,000 (88, 3 / 14 / 21 blocks of drop at 32 / 160 / 224), 4,416, -7,936 (92, 6 / 20 / 29) and 4,096, -8,128 (77, 4 / 16 / 21), with five 48-block pads beside them for page 33's camps. The doc also repeated 4,864, -7,168 as Angmar's anchor; `ArdaMap.anchor(ANGMAR)` is **4,352, -7,424** today - the six cells' middle, at y 186 - and 4,864, -7,168 is the hand-written teleport sheet's figure, which is Misty Mountains ground and no anchor at all. **Checked:** the map's own `sample` and the drawing, off-game; no ground was walked.
 
 - **Carn Dûm's ground is scouted, and it is what the quest line turns on next.** `carndum` is a `Places` name with

@@ -58,6 +58,17 @@ three rows in the same way. There are two shape errors as well as the shifts: th
 24-cell wall where the map draws a 10-cell one, and Ered Luin runs the length of Eriador's coast instead
 of stopping at the Gulf of Lune.
 
+**What the fills hold today, checked 7 December 2026.** The drawn column above was measured some time ago,
+and the map has moved under it. Read off `ArdaMap.cellCountry` - the grid `draw()` fills, cell by cell, not
+the reference - the countries now hold: Mirkwood columns 27-33 by rows 7-18 (the table says rows 5-18), Rohan
+21-29 by 20-26 (23-29 by 20-24), Nurn 36-43 by 27-30 (37-43 by 27-29), the White Mountains 11-29 by 24-28
+(11-34 by 25-26), the Blue Mountains 3-6 by 9-21 (3-5 by 4-21), the Iron Hills 35-39 by 6-12 (35-41 by 6-7
+and 35-36 by 11-12), and Mordor 37-44 by 24-26, which matches. The Sea of Rhûn, the Iron Hills' two pieces
+and Harad's eastern strip are drawn inside those countries rather than as countries of their own, so their
+rows here are left as they were and cannot be checked this way. None of the reference columns has been
+re-measured, so the "off by" column is now measured against a drawing it no longer describes: it wants
+re-cutting against `Reference/` before anyone moves a fill on the strength of it.
+
 The eastern Harad strip is the one place the drawing invented land: `fill(map, Country.HARAD, 44, 4, 47,
 35)` paints four columns down the whole eastern edge, so the far east of the world is Haradwaith from
 Forodwaith to the southern sea. It is there because Rhûn's own fill stops at column 43, and something has
@@ -117,7 +128,7 @@ world:** the drawing and the reference layers only.
 ## What fixing one of these has to carry
 
 Nothing is pinned in any of these countries yet — every hard location the campaign has is in the
-Trollshaws, and Angmar's anchor (4352, -6912) is unaffected by any of the above — so a country can be
+Trollshaws, and Angmar's anchor (4,352, -7,424) is unaffected by any of the above — so a country can be
 moved today without moving a single build. A move still has to carry four things:
 
 1. **The fills themselves.** Most of these are one `fill(...)` in `draw()`; the White Mountains' width and
