@@ -225,6 +225,26 @@ steps 2 between them, and the second farmhouse is 61 south of that yard.
 with room to spare. A barn is not a holding, so it keeps the steading's yard where the four holdings
 keep 60 from each other.
 
+**The fields keep off the pads.** A field is one chunk's work - 9 to 14 by 7 to 14 inside the
+chunk's own 14-square interior - and a pad is 16 to 26 across, so the generator can lay one
+over every one of the five. Measured over the rectangles each pad's chunks can draw: 84.5% of
+those over Falroid's farmhouse would touch its 20 square, 336 of them lying wholly on it;
+63.4% of the second farmhouse's; 85.7% of the cottage's, 99 of its 144 columns at worst;
+91.7% of Larran's barn's; and 86.1% of Falroid's barn's. Nothing in the generator refused
+them: a pad is level to within two blocks, which is the whole of the relief a field allows,
+its grass is bare ground, and both belts hold them.
+
+**So the field is what refuses.** `ArdaHolds` carries the five pads as the rectangles the pads
+sheet draws them, and `FieldFeature` returns before it reads any ground if the rectangle it
+has drawn touches one: a pad is refused the way a slope is, and the belt loses the field of
+the chunk the pad reaches. The raise cannot do the job instead - the cut inside a footprint
+starts at the piece's floor, so a furrow under a floor is only buried, and the ring round a
+build only takes what stands over its roofline, which a furrow or a hedge one course high is
+not. A field's rim may still stand at a pad's edge and no closer, and that is the yard's
+hedge: a steading in a field belt is what the sheet draws, not a farm with its fields fenced
+away from it. **Not seen in a world:** no field has been generated against a pad, so the share
+of either belt left unfurrowed round the five is arithmetic on the generator's numbers.
+
 **Malenhad** is the marsh and **Nân Vaithen** the water inside it: Malenhad at **83** with 40% of a district
 square drawn as water, Nân Vaithen at **81** on the one block found here that the drawing marks as a river
 column (46% of its district). Both are one fen, and it is the country's own ground now: `ArdaDistricts` draws
@@ -386,7 +406,9 @@ answers the ground under each from the masks, so the numbers in this section and
   three-wide gap for the gate. Where the ground steps a block or two under it the step is filled with dirt, so
   no furrow is laid over air. It is refused on ground that moves more than two blocks, so a rolling belt comes
   out as fields on the flats with the slopes between them left to the broom, which is what the two Fasachs
-  are: Larran is flat from end to end at 99 to 109, and Falroid rolls 96 to 122.
+  are: Larran is flat from end to end at 99 to 109, and Falroid rolls 96 to 122. It is refused
+  the five steadings' pads too - `ArdaHolds` - so no field is laid across a piece's ground
+  ("The fields keep off the pads" above).
 - **The pine belts** are the mod's own pine, placed as `angmar_pines` six to a chunk inside Gorochlad's and
   Maechad's rectangles, on the slopes the sheet draws them on.
 - **The marsh** is a biome rather than a feature: the map answers `malenhad` inside the fen rectangle and the

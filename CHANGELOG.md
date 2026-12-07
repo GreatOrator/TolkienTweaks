@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A field can land on every one of the five Fasach pads, so the generator refuses them.** A field
+  is one chunk's work - 9 to 14 by 7 to 14 inside the chunk's own 14-square interior - and a pad is
+  16 to 26 across, so measured over the rectangles each pad's chunks can draw, 63% to 92% of them
+  would touch the pad, up to 154 of Falroid's farmhouse's 400 columns among them. A pad is level to
+  within two blocks, which is exactly the relief a field allows, so nothing in the generator refused
+  one. `ArdaHolds` carries the five pads now, and `FieldFeature` returns before it reads its ground
+  when the rectangle it has drawn touches one. The raise could not do it instead: its cut inside a
+  footprint starts at the piece's floor, so a furrow under a floor is only buried, and its ring only
+  takes what stands over the roofline. `tools/carn_fasach_view.py` reads the pads out of the Java, and
+  `docs/carn-dum-region.md` says why a field's rim may stand at a pad's edge and no closer. **Not
+  seen in a world:** no field has been generated against a pad.
 - **The barn is the small one now, trimmed and swapped, with a pad in Falroid's yard.** The owner replaced
   the 62-wide granary with a smaller barn, uploaded in the same file. It is 19 by 17 across and 18 high - a
   cobbled plinth, a ground floor open between its posts for carts and stock, an aisle roof either side of

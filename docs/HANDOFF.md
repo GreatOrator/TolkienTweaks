@@ -2450,5 +2450,9 @@ which is the base game's own pine and needs no wood of its own - and `malenhad` 
 inside the fen, all three kept to their own rectangle by `DistrictModifier`. `docs/carn-dum-region.md` carries the piece list, which is now complete, and how imlad
 Balchorth stands: five terraces at 144, 150, 156, 162 and 168 under the pin, six apart, 52 by 27,
 the stair through every step - and the four Fasach steadings' pads, read off both field belts with
-`arda_scout`. Both drawn: `docs/images/carn-dum-balchorth.png` and `docs/images/carn-dum-fasach-pads.png`. **Not seen in a world:** no piece of the thirty has been stood
+`arda_scout`. The five pads are `ArdaHolds` in the code now, and `FieldFeature` refuses
+any field that would reach one: 63% to 92% of the fields each pad's chunks can draw would have
+touched it, and a pad is level to within two, which is what a field allows. Both drawn:
+`docs/images/carn-dum-balchorth.png` and `docs/images/carn-dum-fasach-pads.png`. **Not seen in a
+world:** no piece of the thirty has been stood
 anywhere, no camp walked, and none of the districts visited.

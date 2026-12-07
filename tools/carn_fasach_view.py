@@ -4,9 +4,11 @@
     python tools/carn_fasach_view.py
 
 writes ``docs/images/carn-dum-fasach-pads.png``: each belt as the drawn ground, its wet corners, and the five
-footprints on the ground `arda_scout` reported level.
+footprints on the ground `arda_scout` reported level. The pads are read out of `ArdaHolds`, so
+the sheet and the ground the fields are refused follow one table.
 """
 import pathlib
+import re
 import sys
 
 import numpy as np
@@ -22,11 +24,19 @@ import carn_wall_kit_view as v  # noqa: E402
 OUT = HERE / 'docs/images/carn-dum-fasach-pads.png'
 W, H = 1280, 700
 BELTS = [('Fasach-Falroid', (3700, 3820, -7920, -7800)), ('Fasach-Larran', (3640, 3760, -7560, -7440))]
-PADS = [('1', 3738, -7870, 20, 20, 'carn_dum_farmhouse'),
-        ('2', 3689, -7519, 18, 19, 'carn_dum_farmhouse_2'),
-        ('3', 3652, -7462, 16, 9, 'carn_dum_farmhouse_3'),
-        ('4', 3678, -7458, 26, 15, 'carn_dum_barn_2'),
-        ('5', 3761, -7837, 19, 17, 'carn_barn')]
+HOLDS = HERE / 'src/main/java/com/greatorator/tolkienmobs/world/registration/ArdaHolds.java'
+PAD = re.compile(r'^\s*[A-Z_]+\(\s*"([a-z0-9_]+)",\s*(-?\d+),\s*(-?\d+),\s*(\d+),\s*(\d+)\)',
+                 re.MULTILINE)
+
+
+def pads():
+    """The five pads, read out of `ArdaHolds`: one line there moves a piece's ground here too."""
+    return [(str(index), int(x), int(z), int(wide), int(deep), piece)
+            for index, (piece, x, z, wide, deep)
+            in enumerate(PAD.findall(HOLDS.read_text(encoding='utf-8')), 1)]
+
+
+PADS = pads()
 
 sx, ox, sz, oz = arda_scout.calibration()
 river = arda_scout.raster('river') > 100

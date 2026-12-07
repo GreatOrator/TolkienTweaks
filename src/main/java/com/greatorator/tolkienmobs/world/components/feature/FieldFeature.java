@@ -1,6 +1,7 @@
 package com.greatorator.tolkienmobs.world.components.feature;
 
 import com.greatorator.tolkienmobs.init.TolkienBlocks;
+import com.greatorator.tolkienmobs.world.registration.ArdaHolds;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -90,6 +91,16 @@ public class FieldFeature extends Feature<NoneFeatureConfiguration> {
         int chunkNorth = origin.getZ() - (origin.getZ() & 15);
         int west = chunkWest + MARGIN + random.nextInt(span - width + 1);
         int north = chunkNorth + MARGIN + random.nextInt(span - depth + 1);
+
+        // A holding is stood on its pad from the clock rather than out of the chunk, so the ground
+        // under a piece is grown before there is a piece to see: a field laid there is one the
+        // steading has to stand in. The raise cannot clear it instead - the cut inside a footprint
+        // starts at the build's floor, so a furrow under a floor is only buried, and the ring round
+        // a build only takes what stands over its roofline, which a hedge one course high is not.
+        // So a field refuses a holding's ground, the way it refuses a slope, before laying a block.
+        if (ArdaHolds.touches(west, north, west + width - 1, north + depth - 1)) {
+            return false;
+        }
 
         // The ground the field will stand on, read across the whole of it: a field laid from its origin is a
         // field laid at the height of one column, and a lattice loose enough to miss a step leaves a hole in
