@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Angmar's districts are pinned, so the sheet can be sourced against.** `docs/carn-dum-region.md` puts every
+  named place on the Angmar reference sheet on a block of Angmar's own cells, with the ground under it: **the nine
+  the sheet builds** - Carn Dûm `4264,-8000` (88), Urugarth `4200,-7820` (107), Himbar `4470,-7980` (89), imlad
+  Balchorth `4190,-7458` (171), Gorthwail `3720,-8050` (86), Barad Gularan `4416,-7200` (234), Gath Wor
+  `4480,-7560` (184), Dan Gurch `4400,-6900` (165), Aughaire `3650,-6900` (85) - and **the seven stretches of
+  country** round them: Fasach-Falroid, Fasach-Larran, Malenhad, Nân Vaithen, Ram Duach, Gorochlad and Maechad.
+  The picks come out of a pass every 32 blocks over the country, which reads as the sheet draws it: the north a
+  plain 77 to 100, the east the massif to 239, the west the river's lowlands at 81 to 90, the south flat at 83 to
+  96, and 4.6% of it water. **Three pins are not where the sheet draws them,** because the ground is not there:
+  the marsh is about 370 west of its label (the country's water is the western lowlands, not the drawn centre),
+  Ram Duach lands on the escarpment above the marsh because the drawn south-west corner is flat - 13 blocks of
+  relief over 160 - and the pines have no pine to stand on. Every pin carries its drop over a building, a
+  district and the castle's footprint, so a piece can be sized against it before it is sourced. **Checked:** the
+  numbers in both tables are read from `arda_ground` and `arda_scout` as the doc is written and the doc contains
+  no unreplaced token. **Not seen in a world:** no ground walked, nothing built, and none of these has a site, a
+  seat or a teleport.
+
 - **Carn Dum's doors are whole and its shulker boxes are barrels.** The template came out of the save with its
   doors half broken: **41 of 41 pairs** had an upper half carrying the same `east`/`left` default instead of its own
   door's facing and hinge, so every door in the town would have stood with its top turned a quarter from its
