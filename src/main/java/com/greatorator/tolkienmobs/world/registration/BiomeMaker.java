@@ -941,6 +941,32 @@ public class BiomeMaker extends BiomeHelper{
                 .build();
     }
 
+    /**
+     * Malenhad: the marsh at Angmar's south-west, where the drawing goes flat at 82 and the sheet puts
+     * the country's fen. Angmar's cold and Angmar's fog, with a fen's own water and the reeds and pools
+     * that make a drawn flat read as water standing in it - the same ground as the Wetwang, without its
+     * trees, because under this sky a fen is reeds and standing water rather than a drowned wood.
+     */
+    public static Biome makeBiomeMalenhad(HolderGetter<PlacedFeature> placedFeatureGetter,
+                                          HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
+        return foggedBiome(24.0F, 128.0F)
+                .hasPrecipitation(true)
+                .temperature(0.1F)
+                .downfall(0.7F)
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.opaque(0x8C9792))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.opaque(0xA7B0AA))
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.opaque(0x2C3A32))
+                .setAttribute(EnvironmentAttributes.AMBIENT_SOUNDS, ambientLoop(SoundEvents.AMBIENT_CAVE))
+                .specialEffects((new BiomeSpecialEffects.Builder())
+                        .waterColor(0x2F3F33)
+                        .foliageColorOverride(0x5A6647)
+                        .grassColorOverride(0x5F6B4E)
+                        .build())
+                .mobSpawnSettings(angmarSpawning().build())
+                .generationSettings(malenhadGen(placedFeatureGetter, carverGetter).build())
+                .build();
+    }
+
     public static Biome makeBiomeForochel(HolderGetter<PlacedFeature> placedFeatureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
         forochelGen(placedFeatureGetter, carverGetter);
         forochelSpawning();

@@ -1139,6 +1139,35 @@ public abstract class BiomeHelper {
 	}
 
 	/**
+	 * Malenhad's ground: a cold fen - reeds and marsh grass at the water, dead bush and mud on the bank,
+	 * pools dug into the one flat the drawing gives Angmar, and stumps where the fen's windfall went. No
+	 * swamp trees and no pumpkins: the Wetwang's list is right for a drowned southern wood, and this is a
+	 * fen under Angmar's sky.
+	 */
+	public static BiomeGenerationSettings.Builder malenhadGen(HolderGetter<PlacedFeature> featureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
+		BiomeGenerationSettings.Builder biome = new TolkienBiomeGenerationSettings(featureGetter, carverGetter);
+
+		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_MARSH_GRASS);
+		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_MARSH_FLOWERS);
+		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_DEAD_BUSH);
+		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_MUD_SPLATTER);
+		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_SHORE_REEDS);
+		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_WATERLILY);
+		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_STUMPS);
+		biome.addFeature(GenerationStep.Decoration.LAKES, TolkienPlacedFeatures.PLACED_MARSH_POOLS);
+		biome.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscOverworldPlacements.DISK_CLAY);
+
+		BiomeDefaultFeatures.addDefaultOres(biome);
+		BiomeDefaultFeatures.addDefaultMonsterRoom(biome);
+		BiomeDefaultFeatures.addDefaultUndergroundVariety(biome);
+		BiomeDefaultFeatures.addDefaultCarversAndLakes(biome);
+		BiomeDefaultFeatures.addDefaultSprings(biome);
+		BiomeDefaultFeatures.addSurfaceFreezing(biome);
+
+		return biome;
+	}
+
+	/**
 	 * The water's own furnish: the bed it is laid on, what grows in it, and what stands at its edge.
 	 * <p>
 	 * One list serves all ten water biomes, because the differences the eye expects are decided in the water
@@ -1235,6 +1264,11 @@ public abstract class BiomeHelper {
 		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_STUMPS);
 		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_DEADWOOD_FALLEN_LOG);
 		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.FLOWER_BRAMBLES_PLACED_KEY);
+		// The two Fasachs' fields, laid at the surface before the vegetation comes over them, and the pine
+		// belts above: both are kept to their own district by the placement, so Angmar's upland - which is
+		// most of this biome - never sees either.
+		biome.addFeature(GenerationStep.Decoration.SURFACE_STRUCTURES, TolkienPlacedFeatures.PLACED_ANGMAR_FIELDS);
+		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_ANGMAR_PINES);
 
 		BiomeDefaultFeatures.addMountainTrees(biome);
 		BiomeDefaultFeatures.addDefaultOres(biome);

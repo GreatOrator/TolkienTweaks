@@ -101,6 +101,7 @@ public class TolkienConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MUD_SPLATTER = registerKey("mud_splatter");
     public static final ResourceKey<ConfiguredFeature<?, ?>> DEAD_BODIES_KEY = registerKey("dead_bodies");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MARSH_POOL_KEY = registerKey("marsh_pool");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ANGMAR_FIELD_KEY = registerKey("angmar_field");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> REEDS_KEY = registerKey("plants/reeds");
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWER_IRIS_KEY = registerKey("plants/flower_iris");
@@ -483,6 +484,9 @@ public class TolkienConfiguredFeatures {
         context.register(NURN_LAKE, new ConfiguredFeature<>(TolkienFeatures.NURN_LAKE.get(), FeatureConfiguration.NONE));
         context.register(DEAD_BODIES_KEY, new ConfiguredFeature<>(TolkienFeatures.DEAD_BODIES.get(), NoneFeatureConfiguration.INSTANCE));
         context.register(MARSH_POOL_KEY, new ConfiguredFeature<>(TolkienFeatures.MARSH_POOL.get(), NoneFeatureConfiguration.INSTANCE));
+        // A worked field for the two Fasachs. Which district it may stand in is the placement's business,
+        // not the configuration's: the same field is what the second steading gets too.
+        context.register(ANGMAR_FIELD_KEY, new ConfiguredFeature<>(TolkienFeatures.FIELD.get(), NoneFeatureConfiguration.INSTANCE));
     }
 
     /** A pipe-weed plant as the Shire grows it: already ripe, so a walker can pick it straight off the bank. */

@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Fasachs' fields, the pine belts over them and Malenhad's fen are grown at generation.** The last three
+  jobs the region sheet called ground were not pieces any save could give, so they are drawn: `ArdaDistricts`
+  holds five rectangles over the pins the sheet was read at, `DistrictModifier` - a new placement modifier -
+  keeps a feature inside its own district, and each of the three is then its own thing. `FieldFeature`, placed
+  as `angmar_fields`, lays a worked field 24 to 40 across inside the two Fasachs: furrows with the ridge the
+  plough turned up every third column, wheat and beetroot in the rows between, a fangorn oak hedge and a
+  cobbled mountain stone drystone boundary in runs of six, a gate in the north side, and a refusal on any
+  ground that moves more than two blocks across the whole field. `angmar_pines` plants the mod's own pine six
+  to a chunk in Gorochlad's and Maechad's belts, on the slopes the sheet draws them on. And the fen is a
+  biome: `malenhad` - swamp, wet, cold and hostile, with Angmar's spawning and a fen's fog and water - which
+  the map answers inside the 181 by 161 rectangle over Malenhad's and Nan Vaithen's pins, so the pools, reeds,
+  mud and stumps the marsh already had grow on the flat 79 to 85 the drawing gives it.
+  `tools/arda_districts.py` reads the rectangles out of the Java and answers the ground under each, so the
+  sheet and the code cannot drift. Compiled; **not seen in a world.**
+
 - **Gorthwail's palisade is drawn out of the mod's own fence, log and wall blocks.** Nothing in the pack is a
   palisade and no save could give one, so `tools/carn_palisade.py` draws three pieces into `carndum/`: a run
   of 16 by 6 by 2 that tiles end to end, its corner at 8 by 6 by 8, and a gate of 16 by 6 by 2 with a two-wide

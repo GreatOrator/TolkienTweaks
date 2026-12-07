@@ -146,16 +146,21 @@ and `carn_town_house_b` for the chief's hall. **Still needed:** a house 8-12 wid
 
 **Fasach-Falroid** and **Fasach-Larran** are the sheet's farmland: Falroid on the west rise at **113** (7 over
 a building, 38 over a district), Larran lower and by the water at **107** (2 and 17, with 8% of the district
-drawn as water and the river 68 away). **Sourced:** one farmhouse - `carn_dum_farmhouse`, with its own field.
-**Still needed:** the fields themselves, furrows, hedges and drystone boundaries, a barn, and the second
-steading; `orcs/orc_farm` is the orc version and the wrong scale for these. The barn for them is
-`carn_barn.nbt`, big enough to serve both farms.
+drawn as water and the river 68 away). **Sourced:** one farmhouse - `carn_dum_farmhouse`, with its own field -
+and the barn for them, `carn_barn.nbt`, big enough to serve both. **Grown:** the fields themselves, at
+generation - `angmar_fields` lays worked fields of 24 to 40 blocks inside both belts, furrowed, bounded in
+hedge and drystone, and refuses any ground that moves more than two blocks across the whole field. **Still
+needed:** the second steading.
 
 **Malenhad** is the marsh and **Nân Vaithen** the water inside it: Malenhad at **83** with 40% of a district
 square drawn as water, Nân Vaithen at **81** on the one block found here that the drawing marks as a river
-column (46% of its district). Both are the same job, and no tool has it: `CutCommands` clears and drapes a
-ring round a build, `Sites` seats one, and nothing writes standing water, reeds and drowned stumps across open
-ground. This is the country's largest terrain debt.
+column (46% of its district). Both are one fen, and it is the country's own ground now: `ArdaDistricts` draws
+a single 181 by 161 rectangle over the two pins - the drawing is flat there, 79 to 85 across all of it -
+`ArdaBiomeSource` answers the `malenhad` biome inside that rectangle, and that biome is the fen: marsh pools
+dug two to a chunk into the flat, reeds and marsh grass at the water, mud and dead bush on the bank, stumps
+and clay in the bed, under Angmar's fog and Angmar's spawning. **Not seen in a world:** the pools are dug at
+generation rather than drawn, so how much of the district comes out under water is unmeasured - the sheet says
+40%, the pools decide.
 
 **Ram Duach** lands on the escarpment above the marsh at **94**, with 34 blocks of relief over a district -
 the nearest thing the country has to the sheet's long ridge. The sheet draws that ridge across the south-west,
@@ -164,9 +169,10 @@ the south-east massif at `4256,-6972`, which is already the tower's and Dan Gurc
 this escarpment as the ridge, or a crest drawn into the masks.
 
 **Gorochlad** and **Maechad** are pine belts on the slopes: **124** with mask 40 and **130** with mask 31,
-dropping 60 and 44 over a district. **Needs:** a pine tree. Angmar grows vanilla spruce through
-`addMountainTrees` and scatters stumps, deadwood and brambles, but there is no pine stand; `leaves_pine`
-exists and there is no pine log to stand it on, so a belt is planted or hand-built over fangornoak.
+dropping 60 and 44 over a district. **Grown:** both, at generation - `angmar_pines` places the mod's own pine
+six to a chunk inside a 121-block rectangle over each pin and nowhere else in Angmar. The two belts read 105
+to 149 and 116 to 147 of ground, which is the slope they are drawn on; the tree is `tree/pine`, a spruce trunk
+under `leaves_pine`, so the belt is needles rather than spruce boughs.
 
 ## Where the sheet and the country disagree
 
@@ -177,7 +183,9 @@ heights, and each can be overruled:
   370 west of the drawn label (the label, read off the sheet by proportion, is roughly `4014,-7178`), and Nân
   Vaithen with it. Drowning the drawn spot instead would mean the new marsh job working on dry ground at 140.
 - **Ram Duach's corner** is flat, as above: the ridge is on the escarpment, or it is drawn.
-- **The pines** have no pine; the belts can be spruce, or fangornoak under `leaves_pine`.
+- The **pines** stand on a vanilla spruce trunk under the mod's `leaves_pine` - `tree/pine` - which is what a
+  pine is in the base game: needles on spruce. No pine log is being added for them, by the owner's call and
+  for good reason, since spruce is the trunk vanilla's own pine is built on.
 
 Two more labels are read off the sheet and not pinned: **Rhudaur**, running north-south between Carn Dûm and
 Himbar - a country's name on Angmar's own ground, so it is more likely the pass than a place - and **Angmar**
@@ -210,15 +218,21 @@ world.
   be courses of the wall, the retaining wall is a piece nobody has.
 - **A house 8-12 wide** for Aughaire. The smallest the pack has is `orcs/orc_tower` at 12, filed as
   `carn_village_tower`, and it is a watchtower rather than a house.
-- **Fields as ground** for the two Fasachs - furrows, hedges, drystone boundaries - and **a pine tree** for
-  Gorochlad and Maechad; and **the marsh** for Malenhad and Nân Vaithen, the one terrain job no tool has.
-  Ground, not pieces.
+- **The second farmhouse** for Fasach-Larran. The sheet asks for two steadings and one is sourced -
+  `carn_dum_farmhouse`, 20 by 20 by 27, at Fasach-Falroid - with the barn and the fields to serve both, so
+  Larran has its belt of fields and nothing yet to farm them from.
+- **Urugarth's interior.** The fort has its gate, its wall, its corner tower and its palisade, and nothing
+  inside them: the sheet draws barracks and storehouses behind the wall, and the pack has no piece of either
+  at this scale.
+- **The camp** for Carn Dum's pages 33-36. The tent, hut and halls are swapped and in hand, so what is missing
+  is the layout - where a camp of them stands round the castle - rather than any new art.
 
 6. **The farm steading** for the two Fasachs: farmhouse 12-16, barn 12 by 20, and field ground. **Sourced:**
    `carn_dum_farmhouse.nbt`, 20 by 20 by 27, the owner's own piece, swapped in place - it carries its own
    field and crop, so the ground comes with it - and the barn is `carn_barn.nbt`, 62 by 32 by 44: a great
    barn, three times the sheet's 12 by 20, so the steading is answered with a fortress granary rather than a
-   cottage barn. **Still needed:** the fields themselves, which are ground rather than a piece.
+   cottage barn. **Grown:** the field ground, as fields - see "Fields, pines and the marsh" below. **Still
+   needed:** the second steading.
 
 In the pack already, needing no new art: the castle; `orcs/` for the camps (tent, hut, hall, hall_2, farm,
 butcher, lava pit, ram, tower), of which the tent, hut, halls, farm and tower are the pieces swapped for the
@@ -290,6 +304,38 @@ middle taken out, so it joins a run at either side. Every block name is checked 
 anything is written, and each file is read back cell for cell. `docs/images/carn-dum-palisade.png` draws all
 three. **Not seen in a world:** the pieces have not been stood, so how the corners close at a yard's real
 angle is unmeasured.
+
+## Fields, pines and the marsh
+
+The three jobs the sheet calls ground - the two Fasachs' fields, the pine belts above them and the marsh at
+Malenhad - are grown rather than cut, because none of them is a piece that could be taken out of a save.
+Angmar is one country, half a kilometre to a cell, and none of the three is that big, so each is a rectangle
+over the drawing first: `ArdaDistricts` holds five, two field belts, two pine belts and the one fen, round the
+pins this sheet was read at. `tools/arda_districts.py` reads those rectangles straight out of the Java and
+answers the ground under each from the masks, so the numbers in this section and the code cannot drift apart.
+
+- **The fields** are `FieldFeature`, placed as `angmar_fields`: a rectangle of 24 to 40 by 16 to 30, its top
+  turned to furrows - every third column the ridge the plough turned up, the rows between them wheat or
+  beetroot, the pair the farmhouse already carries - its rim planted in runs of six, a fangorn oak hedge and
+  then a drystone wall of cobbled mountain stone, with a three-wide gap for the gate. It is refused on ground
+  that moves more than two blocks, so a rolling belt comes out as fields on the flats with the slopes between
+  them left to the broom, which is what the two Fasachs are: Larran is flat from end to end at 99 to 109, and
+  Falroid rolls 96 to 122.
+- **The pine belts** are the mod's own pine, placed as `angmar_pines` six to a chunk inside Gorochlad's and
+  Maechad's rectangles, on the slopes the sheet draws them on.
+- **The marsh** is a biome rather than a feature: the map answers `malenhad` inside the fen rectangle and the
+  fen grows itself - pools, reeds, mud and stumps - so the ground is wet where the ground is, and the upland
+  either side of the rectangle stays Angmar.
+
+All three are kept to their own rectangle by `DistrictModifier`, a placement modifier that asks
+`ArdaDistricts` whether the column a feature landed on is in its district and drops the feature everywhere
+else. The pine belt uses it on a vanilla tree placement, which is why it is a placement and not a feature: the
+trees do not need to know where they are, and the fields - which do - are a feature that refuses its own
+ground. The new biome is `malenhad`, tagged swamp, wet, cold and hostile, with Angmar's spawning and the fen's
+own fog, water and ground: it is in the biome source's own list and in the swamp beds of the surface rules, so
+the fen has mud under it rather than the upland's grass. **Not seen in a world:** every one of the three is
+compiled on the drawing's own numbers and has not been walked, so field size against the two steadings - and
+whether the fen reads as 40% water or as a flat with ponds in it - is what to look at first.
 
 ## What is not known
 

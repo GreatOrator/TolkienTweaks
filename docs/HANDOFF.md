@@ -2437,12 +2437,14 @@ block, cobbled, mossy cobbled, bricks, cracked, mossy and chiseled bricks and sm
 button and pressure plate. **Not seen in a world:** compiled only, and the datagen output was written by hand because
 `runData` still dies in `createMinecraftArtifacts`; the JSON matches what the providers emit.
 
-**Carn Dum's pieces are in `carndum/`, the palisade among them.** Twenty files stand in Angmar's materials:
-the castle, the bridge, the tower, Urugarth's gate, run, corner and wall tower, five town pieces, two village
-pieces and the barrow, the farmhouse, the great barn at 62 by 32 by 44, and the palisade - which no save could
-give, since the pack has none: `tools/carn_palisade.py` draws a run of 16, its corner and a gate out of
-`log_fangornoak` stakes capped in `slab_fangornoak` on a `cobbled_mountain_stone` bank, with a
-`planks_fangornoak` walkway, a `fence_fangornoak` rail and `fence_gate_fangornoak` leaves.
-`docs/carn-dum-region.md` carries what is sourced and what is still missing - the hold mouth, retaining
-stairs, a small house, the fields, a pine and the marsh. **Not seen in a world:** no piece of the twenty has
-been stood anywhere.
+**Carn Dum's pieces are in `carndum/`, and the country's districts are grown.** Twenty files stand in Angmar's
+materials: the castle, the bridge, the tower, Urugarth's gate, run, corner and wall tower, five town pieces,
+two village pieces and the barrow, the farmhouse, the great barn at 62 by 32 by 44, and the palisade
+`tools/carn_palisade.py` draws. The three jobs the sheet called ground are not files at all: `ArdaDistricts`
+holds the five rectangles over the pins, `FieldFeature` lays the two Fasachs' fields, `angmar_pines` plants
+Gorochlad's and Maechad's belts - on vanilla spruce trunks under the mod's pine needles, which is the base
+game's own pine and needs no wood of its own - and `malenhad` is a new biome the map answers inside the fen,
+all three kept to their own rectangle by `DistrictModifier`. `docs/carn-dum-region.md` carries what is still
+missing: the hold mouth for the two holds, retaining stairs for imlad Balchorth, a house of 8-12 for Aughaire,
+the second Fasach farmhouse, Urugarth's interior and the camp at Carn Dum. **Not seen in a world:** no piece
+of the twenty has been stood anywhere, and none of the districts walked.

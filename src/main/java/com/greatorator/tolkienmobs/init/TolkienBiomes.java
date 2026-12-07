@@ -136,6 +136,12 @@ public class TolkienBiomes {
      * enemy's ground, as the books describe the land under Carn Dum.
      */
     public static final ResourceKey<Biome> ANGMAR = createBiome("angmar", BiomeMaker::makeBiomeAngmar, TolkienTags.Biomes.WASTELAND, TolkienTags.Biomes.HOSTILE, TolkienTags.Biomes.WINDSWEPT, TolkienTags.Biomes.SPARSE);
+    /**
+     * Malenhad: the marsh inside Angmar, where the drawing goes flat at 82 and the sheet puts the
+     * country's fen. It is its own biome rather than the Wetwang's because a fen is not a country's
+     * weather: this one is cold and reeded, with Angmar's fog and spawning, and no swamp trees in it.
+     */
+    public static final ResourceKey<Biome> MALENHAD = createBiome("malenhad", BiomeMaker::makeBiomeMalenhad, TolkienTags.Biomes.SWAMP, TolkienTags.Biomes.WET, TolkienTags.Biomes.COLD, TolkienTags.Biomes.HOSTILE);
 
     /**
      * Imladris, the hidden valley: a cool, semi-continental broadleaf hollow held inside an alpine gorge

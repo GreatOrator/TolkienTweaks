@@ -8,6 +8,7 @@ import com.greatorator.tolkienmobs.world.components.feature.tree.placers.GroundC
 import com.greatorator.tolkienmobs.world.components.feature.tree.placers.TreeRootsDecorator;
 import com.greatorator.tolkienmobs.world.components.feature.tree.placers.TrunkSideDecorator;
 import com.greatorator.tolkienmobs.world.components.placements.AvoidLandmarkModifier;
+import com.greatorator.tolkienmobs.world.components.placements.DistrictModifier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecoratorType;
@@ -38,6 +39,7 @@ public class TolkienFeatureModifiers {
     public static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<OpenGrownTrunkPlacer>> TRUNK_OPEN_GROWN = TRUNK_PLACERS.register("open_grown_trunk_placer", () -> new TrunkPlacerType<>(OpenGrownTrunkPlacer.CODEC));
 
     public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<AvoidLandmarkModifier>> NO_STRUCTURE = registerPlacer("no_structure", () -> () -> AvoidLandmarkModifier.CODEC);
+    public static final DeferredHolder<PlacementModifierType<?>, PlacementModifierType<DistrictModifier>> DISTRICT = registerPlacer("district", () -> () -> DistrictModifier.CODEC);
 
     private static <P extends PlacementModifier> DeferredHolder<PlacementModifierType<?>, PlacementModifierType<P>> registerPlacer(String name, Supplier<PlacementModifierType<P>> factory) {
         return PLACEMENT_MODIFIERS.register(name, factory);

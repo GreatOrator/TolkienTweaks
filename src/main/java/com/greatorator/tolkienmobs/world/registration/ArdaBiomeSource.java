@@ -47,7 +47,7 @@ public class ArdaBiomeSource extends BiomeSource {
             TolkienBiomes.RIVER, TolkienBiomes.LAKE, TolkienBiomes.LAKE_EVENDIM, TolkienBiomes.SEA_OF_RHUN,
             TolkienBiomes.SEA_OF_NURNEN, TolkienBiomes.LONG_LAKE, TolkienBiomes.RIVER_ANDUIN,
             TolkienBiomes.RIVER_CELDUIN, TolkienBiomes.RIVER_GWATHLO, TolkienBiomes.RIVER_LUNE,
-            TolkienBiomes.RIVER_BRANDYWINE);
+            TolkienBiomes.RIVER_BRANDYWINE, TolkienBiomes.MALENHAD);
 
     /**
      * The biome list is serialized as a plain list of biome ids, one per entry of {@link #keys()},
@@ -175,7 +175,12 @@ public class ArdaBiomeSource extends BiomeSource {
         // a column above it keeps its country's biome.
         boolean halls = QuartPos.toBlock(quartY) < ArdaMap.moriaRoof()
                 && ArdaMap.underMoria(blockX, blockZ);
-        Holder<Biome> biome = this.byKey.get(halls ? TolkienBiomes.MORIA : water(sample, blockX, blockZ));
+        // Malenhad is a district rather than a country: the drawing lays all of Angmar at one height, and the
+        // fen is a rectangle over the sheet inside it, so it is answered here - after the halls, before the
+        // drawn water - rather than read out of the poster.
+        Holder<Biome> biome = this.byKey.get(halls ? TolkienBiomes.MORIA
+                : ArdaDistricts.inMarsh(blockX, blockZ) ? TolkienBiomes.MALENHAD
+                : water(sample, blockX, blockZ));
         if (biome == null) {
             throw new IllegalStateException("Arda's map named " + sample.biome().identifier()
                     + ", which is not in its biome list; add it to ArdaMap and the source together");
