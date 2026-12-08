@@ -389,6 +389,21 @@ then the nine out along the road's bearing for forty-eight blocks, then lines tw
 twenty-five said to their backs, then Elrond and Bilbo in, then the alley empty and the page handed
 over once the tail has run out.
 
+## The plaza moves with the city - 8 December 2026
+
+Rivendell was re-sited to 6,587, 142, -3,736 and the staging plaza to 6,513, -3,712, so the fifteen pins that held the
+old courtyard are out of `Pins.SOURCE`: the gathering mark, the eleven body marks and the ten walk marks the plaza was
+marked with at 5,117, 77, -3,407 and south of it on 10 November 2026. Nothing in the scene hard-codes that ground. The
+cast is read from `rivendell.scene.<slug>`, the walk from `rivendell.scene.walk.<n>`, and the way out from the bearing
+the ring's own marks give. With the source pins gone the Company gathers on `Plaza`'s disc, which follows the city, and
+Elrond's own stand is the answer only where no disc is drawn.
+
+To move the scene: lay the eleven marker blocks on the new plaza, one per body and mithril for Elrond; stand on
+Elrond's and run `/tmscene marks`; lay ammolite along the new walk out and run `/tmscene route`; then `/tmscene play` to
+look at it. The marks are written into the world, so they outrank the source and can be laid again after another move.
+A shorter route than the old ten now leaves nothing behind: there is no source route for it to stop short of, and a
+route reads only as far as the world's own keys go.
+
 ## The route out - 10 November 2026
 
 Ten ammolite marks, read out of the save with

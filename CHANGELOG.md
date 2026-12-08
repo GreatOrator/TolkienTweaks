@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The departure scene is off the old plaza: it gathers on the staging disc that moved with Rivendell.** The city
+  was re-sited to 6,587, 142, -3,736 and the plaza to 6,513, -3,712, but `Pins.SOURCE` still held the whole of the old
+  courtyard - the gathering mark, the eleven body marks and the ten walk marks from 5,117, 77, -3,407 to 5,095, 95,
+  -3,464, read off the marker blocks on 10 November 2026. Every world without its own marks stood the Company there,
+  and a new route of fewer than ten marks would have walked the nine on to the old city at the eleventh pin. The
+  fifteen are out. `Plaza.centre()` is new and `Departure.gathering` reads it between the owner's mark and Elrond's own
+  stand, so the scene now gathers on the disc the city was re-sited with; a rehearsal (`/tmscene play`) stands on it
+  too rather than at the caller's feet. The cast, the walk out and the way out were already read from pins and from the
+  ring's own bearing, so nothing else had to move. **To put the marks down:**
+  eleven blocks on the new plaza, one per body and mithril for Elrond, then `/tmscene marks`; ammolite along the walk,
+  then `/tmscene route`; `/tmscene play` to rehearse. **Checked:** every use of the old plaza's numbers read across the
+  source - `Pins` was the only one - `Plaza`'s disc at 6,513, -3,712 and `Sites.BELOW_PIN` read back; `compileJava`
+  exit 0. **Not seen in a world:** the scene was not run and no mark was laid, so the disc's own gathering is
+  arithmetic.
+
 - **Tom's house and Old Man Willow stand under their pins, not on the seat's measurement.** The owner judged both
   copies by eye on 8 December 2026 and asked for three blocks off Tom's house and seven off Old Man Willow, because
   the seat takes the highest column under a footprint and the wood's ground is grown over - a bank, a root, a

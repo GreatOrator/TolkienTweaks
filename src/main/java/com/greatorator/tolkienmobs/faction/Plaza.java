@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 
+import javax.annotation.Nullable;
 import java.util.function.IntBinaryOperator;
 
 /**
@@ -63,6 +64,19 @@ public final class Plaza {
     private static final int INNER = 6;
 
     private Plaza() {
+    }
+
+    /**
+     * The middle of the disc, as a column, or null while the disc is not drawn.
+     * <p>
+     * The height is the caller's to read: this is a block position with nothing in its y, so the ground under the
+     * middle answers a heightmap. The departure's gathering point asks exactly that, which is how the scene follows
+     * the plaza when the city is re-sited rather than carrying the old courtyard's numbers.
+     */
+    @Nullable
+    public static BlockPos centre() {
+        if (!ArdaMap.planted() || !PLACED) return null;
+        return new BlockPos(CENTRE_X, 0, CENTRE_Z);
     }
 
     /** Whether the disc reaches a column, which is the test every other part of this asks first. */

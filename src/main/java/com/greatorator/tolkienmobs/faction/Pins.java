@@ -287,39 +287,15 @@ public final class Pins extends SavedData {
             // The camp's own name, written at the middle of the footprint the pin above lays: a page that names
             // Glóin's camp asks for ground by the name, and the middle is where the fire and the man at it stand.
             Map.entry("gloin", new BlockPos(8229, 181, -3663)),
-            // The departure's own courtyard, read off eleven marker blocks laid on the staging plaza at
-            // 5117, -3409 on 10 November 2026 - one block per body, the mithril one Elrond's. The blocks were
-            // a survey and are not wanted again: they stand in the world they were laid in and in no other, so
-            // the ground they gave is written here and every world stands the Company on it. Elrond's own is
-            // also the gathering mark - where the note's scene begins and where a rehearsal is held - and the
-            // walk out's first waypoint is derived from the ring rather than pinned.
-            Map.entry(Departure.GATHER_PIN, new BlockPos(5117, 77, -3407)),
-            Map.entry(Departure.bodyPin("elrond"), new BlockPos(5117, 77, -3407)),
-            Map.entry(Departure.bodyPin("gandalf"), new BlockPos(5117, 77, -3412)),
-            Map.entry(Departure.bodyPin("aragorn"), new BlockPos(5115, 77, -3413)),
-            Map.entry(Departure.bodyPin("gimli"), new BlockPos(5113, 77, -3411)),
-            Map.entry(Departure.bodyPin("legolas"), new BlockPos(5121, 77, -3411)),
-            Map.entry(Departure.bodyPin("boromir"), new BlockPos(5119, 77, -3413)),
-            Map.entry(Departure.bodyPin("bilbo"), new BlockPos(5115, 77, -3407)),
-            Map.entry(Departure.bodyPin("frodo"), new BlockPos(5116, 77, -3410)),
-            Map.entry(Departure.bodyPin("samwise"), new BlockPos(5118, 77, -3410)),
-            Map.entry(Departure.bodyPin("pippin"), new BlockPos(5114, 77, -3410)),
-            Map.entry(Departure.bodyPin("merry"), new BlockPos(5120, 77, -3410)),
-            // The walk out's route, read off the ten ammolite marks laid on the road north of the courtyard
-            // on 10 November 2026, the nearest to the plaza first: the Company lines up on the first and
-            // walks the rest, which carry them out of sight round the shoulder of the hill. The y is the
-            // surface a mark was laid on; the ground is read again on every step, so this is a line of
-            // places rather than a set of step heights.
-            Map.entry(Departure.walkPin(1), new BlockPos(5117, 77, -3420)),
-            Map.entry(Departure.walkPin(2), new BlockPos(5116, 80, -3425)),
-            Map.entry(Departure.walkPin(3), new BlockPos(5113, 81, -3428)),
-            Map.entry(Departure.walkPin(4), new BlockPos(5110, 82, -3431)),
-            Map.entry(Departure.walkPin(5), new BlockPos(5108, 83, -3434)),
-            Map.entry(Departure.walkPin(6), new BlockPos(5103, 85, -3438)),
-            Map.entry(Departure.walkPin(7), new BlockPos(5101, 91, -3446)),
-            Map.entry(Departure.walkPin(8), new BlockPos(5100, 94, -3451)),
-            Map.entry(Departure.walkPin(9), new BlockPos(5096, 95, -3455)),
-            Map.entry(Departure.walkPin(10), new BlockPos(5095, 95, -3464)),
+            // The departure's courtyard is not written here any more. The city and its staging plaza moved on
+            // 4 December 2026 - Rivendell to 6587, 142, -3736 and the disc to 6513, -3712 - so the fifteen pins that
+            // held the old courtyard were taken out on the 8th: the gathering mark, the eleven body marks and the ten
+            // walk marks the plaza was marked with at 5117, 77, -3407 on 10 November 2026. A stale source pin is not a
+            // wrong height but wrong ground, and it would have sent the Company, and the walk out after them, to a
+            // place the city has left. The scene reads `Plaza`'s disc until `/tmscene marks` and `/tmscene route` write
+            // the new courtyard into this world, which is where a plaza belongs: the body marks are the layout of the
+            // eleven and the walk marks are the road, and both are the world's own. A shorter route than the old ten
+            // leaves nothing behind now, because there is no source route for it to stop short of.
             // The wood's two, on the owner's own word of 8 December 2026: the ground he stood on beside the river he
             // wants them by, and pinned so a world raises them without anybody standing them first. A pin is the
             // corner a template is laid from - its north-west one - so Tom's house runs 1,799..1,825 by -3,106..-3,082

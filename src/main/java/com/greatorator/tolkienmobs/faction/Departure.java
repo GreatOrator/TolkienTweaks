@@ -322,11 +322,20 @@ public final class Departure {
         player.connection.send(new ClientboundSetTitleTextPacket(title));
     }
 
-    /** Where the company is waiting: the owner's mark if there is one, and Elrond's own stand if not. */
+    /**
+     * Where the company is waiting: the owner's mark if there is one, the staging plaza's own disc if it is sited, and
+     * Elrond's own stand if neither.
+     * <p>
+     * The disc comes before Elrond because the courtyard is what the departure happens on rather than the library it
+     * is asked for at: with the city re-sited the scene would otherwise gather wherever the keeper happens to keep his
+     * post. A mark still wins, since the owner's own layout is the eleven bodies' ground.
+     */
     @Nullable
     private static BlockPos gathering(ServerPlayer player, ServerLevel level) {
         BlockPos pinned = Pins.at(level, GATHER_PIN);
         if (pinned != null) return pinned;
+        BlockPos plaza = Plaza.centre();
+        if (plaza != null) return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, plaza);
         return Campaign.standOf(player, "Elrond");
     }
 
@@ -344,10 +353,14 @@ public final class Departure {
     public static void play(ServerPlayer player) {
         if (!(player.level() instanceof ServerLevel level)) return;
         stop(player);
-        // A marked plaza is what there is to look at, so a rehearsal shows it; ground nobody has
-        // marked still rehearses at the caller's feet.
+        // A marked plaza is what there is to look at, and a plaza the city was sited with is the next best
+        // thing; only ground with neither rehearses at the caller's feet.
         BlockPos at = Pins.at(level, GATHER_PIN);
-        if (at == null) at = player.blockPosition();
+        if (at == null) {
+            BlockPos plaza = Plaza.centre();
+            at = plaza == null ? player.blockPosition()
+                    : level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, plaza);
+        }
         Show show = new Show(at, level.dimension().identifier().toString(), level.getGameTime(), true);
         stand(level, show, at);
         SHOWS.put(player.getUUID(), show);
