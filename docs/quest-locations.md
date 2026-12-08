@@ -17,7 +17,7 @@ Where a caller arrives on a different block, the door or the mark, that one is g
 | the wood ruin | `build ruin` | `4782, 121, -3058` - the arrival is `4787, 121, -3059`, the steed `4787, 121, -3052` |
 | Barachen's fire | `place barachen` | `4812, 120, -2885` - the arrival is the camp's door at `4819, 120, -2887` |
 | Barachen's camp | `build tolkienmobs:key_structures/barachans_camp` | `4812, 120, -2885` - the door's road block is `4820, 120, -2886` |
-| the ford | `place ford` | `6258, 146, -3408` |
+| the ford | `place ford` | `6261, 145, -3407` |
 | Bandrith's cave | `build cave` | `4460, 112, -2477` - the mouth and road end are `4476, 115, -2443` |
 | Hoklond's cave | `build cave2` | `4568, 116, -2511` - the mouth is `4584, 117, -2477` |
 | Sholdroth's cave | `build cave3` | `4508, 115, -2429` - the mouth is `4524, 117, -2395` |

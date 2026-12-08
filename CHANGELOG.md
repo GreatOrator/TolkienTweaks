@@ -14,8 +14,9 @@ All notable changes to this project will be documented in this file.
   old mark, a `tolkienmobs:milestone_block` at 212 at the new one; `compileJava` exit 0. **Not seen in a world.**
 - **The ford moved with the city.** The place `ford` - the crossing page 1-5 carries the beryl to - was pinned at
   the old valley's water, 5,061, 118, -3,136, so a chapter walked from the new Rivendell sent the player a country west
-  for it. The owner walked the new ford on 8 December 2026 at 6,258, -3,408; the save there holds water at 145, so the
-  pin is 6,258, 146, -3,408 - the block a traveller stands in over the shoal. A world that has already named its own
+  for it. The owner stood on the middle of the new ford on 8 December 2026 at 6,261, 145, -3,407, and that is the pin:
+  the save holds gravel shoal at 144 and water at 145, so his own feet on the shoal are in the water block itself - the
+  shoal the beryl is raised over. A world that has already named its own
   ford keeps it, because a named place wins over the pin: `Chapter 2` holds the old centre in `places.dat`, so that
   world wants `/tmplace add ford` at the new crossing. **Checked:** the water read out of `Chapter 2` by column;
   `compileJava` exit 0. **Not seen in a world:** the page was not walked.
