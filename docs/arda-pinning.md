@@ -121,7 +121,7 @@ page is handed over in keeps the stone at its giver.
 One stone stands on ground that has no build of ours under it: the valley's. `Sites` keeps a small table of them
 (`STANDING`), each pinned under its own key, and stands the stone the first time a player comes near the spot - so
 Rivendell's milestone lives at the city rather than wherever a page's giver happens to be standing. Its key is
-`rivendell.stone`, and it is pinned at **5499, 150, -3080**, marked inside the city once it was standing; the
+`rivendell.stone`, and it is pinned at **6881, 212, -3512**, marked inside the city once it was standing; the
 page-time hall stone is retired in favour of it.
 
 The doorway table is also where a build's facing comes from. Each entry records the column on the footprint's
@@ -168,8 +168,10 @@ from the corner, for every piece - and places each one there with no ground read
 adaptation, because the floor a cut was taken against is the build's and not the world's. The table is not
 transcribed: the data generator reads the cut's own `.parts` file out of the jar, the same file `CityCommands`
 lays bands from, so a piece goes on the same block whether a world generated it or an operator asked for it.
-Rivendell is the first - 584 pieces from **5200, 75, -3370**, tagged for Imladris and the Trollshaws - and its
-shoulder is the drape's business, run after the city is standing.
+Rivendell was the first - 330 pieces from **6587, 142, -3736**, tagged for Imladris and the Trollshaws - and its
+shoulder is the drape's business, run after the city is standing. It does not generate as an assembly now
+(`TolkienStructureProvider.ASSEMBLIES` is empty): the cut is raised at the pin by `CityCommands.rouse` when a
+player comes near, which is why the pin below is what places it.
 
 ## Keeping a pin for every world
 
@@ -189,7 +191,7 @@ written into the build.
 
 | pages | location | pin as | what to look for |
 | --- | --- | --- | --- |
-| 1, 2, 5, 6, 7, 8, 12, 13, 14, 15 | Rivendell, where the Elves stand | `place rivendell` | pinned at **5200, 75, -3370** - the cut's own low corner of its 554 by 512 footprint, which is the block `/tmcity` plants the corner on, covering x 5200..5753 by z -3370..-2859 - on ground the map now lays for it - its floor at 74 and its massif at the crown 318 from the footprint's edge outward (`PLANTED = true`); **unblocks every page whose giver or turn-in is Elrond, Glorfindel or Legolas**, and chapter two's 2-1, 2-10 and 2-11 come back to the same city |
+| 1, 2, 5, 6, 7, 8, 12, 13, 14, 15 | Rivendell, where the Elves stand | `place rivendell` | pinned at **6587, 142, -3736** - the cut's own low corner of its 544 by 384 footprint, which is the block `/tmcity` plants the corner on, covering x 6587..7130 by z -3736..-3353 - on ground the map now lays for it - its floor at 142 and its massif at the crown 318 from the footprint's edge outward (`PLANTED = true`); **unblocks every page whose giver or turn-in is Elrond, Glorfindel or Legolas**, and chapter two's 2-1, 2-10 and 2-11 come back to the same city |
 | 2, 3, 4, 5, 8, 9, 10, 11, 12 | Thorenhad, Elladan's camp | `place thorenhad` | level ground a walk east of the valley, off the road |
 | 2, 4, 8 | Elladan's camp itself | `build camp` | 16 by 8 by 16; about 16 by 16 of level ground |
 | 3 | the wood ruin the black horse lies in | `build ruin` | a standing wall in the channels south of the road; about fourteen blocks across |

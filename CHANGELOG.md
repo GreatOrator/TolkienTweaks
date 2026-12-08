@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The state pages carry the shipped cut's numbers, not the 584-piece one's.** `docs/rivendell-state.md`
+  described the city as 584 pieces of 554 x 512 raised from 5200, 75, -3370 to a crown of 318, the drape as
+  reading 584 templates over 554 by 512 columns, and its water as 763 blocks across 306 pieces; it now reads 330
+  pieces, 544 by 384 at 6587, 142, -3736, four bands from 142 to the same crown, the drape's 330 templates over
+  544 by 384 columns, and 263,668 water blocks across 103 pieces. `docs/arda-pinning.md`'s whole-cut paragraph,
+  its pin row and its milestone pin are that site too, and `docs/HANDOFF.md`'s needle line aims at the stone at 6881, 212, -3512
+  rather than 5499, 150, -3080. The dated entries and the old site's measurement sections are left as history.
+  **Checked:** the counts are the jar's own templates (330 pieces, 263,668 water blocks in 103 of them);
+  `compileJava` exit 0, docs only.
 - **The `/tmcity` walkthrough is the 330-piece cut's.** `docs/commands.md` still walked a reader through the
   584-piece city: 554 x 244 x 512 with its corner at 5200, 75, -3370 and no floor under it, and a worldgen
   assembly that is no longer registered. It now gives the shipped cut - 330 pieces, 544 by 384 by 177 - the

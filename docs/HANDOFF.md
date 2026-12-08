@@ -463,8 +463,8 @@ ruin read as a mound. The sweep now reads the template's own top *and* bottom pe
 (`Sites.lines`), cuts the inside down to the build's floor, skips any block the template itself stands, and leaves
 fluids alone; the ring outside still eases from the roofline to the country. The place needle now asks
 `Sites.stoneGround(level, place)`, which resolves a place's `<place>.stone` pin to the milestone standing on it (or the
-ground it will stand on), so Rivendell's arrow goes to the stone at 5499, 150, -3080 rather than the city pin at 5200,
-75, -3370.
+ground it will stand on), so Rivendell's arrow goes to the stone at 6881, 212, -3512 rather than the city pin at 6587,
+142, -3736.
 
 Bandrith's and Hoklond's crags stood above the ground, and the seat was written down instead of measured:
 `SUNK_CRAG` was `Seat(15, 16, ...)` and `plane()` clamps its sink between those two numbers, so every crag went down
