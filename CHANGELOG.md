@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bucklebury's old cut is off, so the ribbon has its ground alone.** The cut's town and the ribbon's site overlap by
+  198 by 279 blocks (the cut at x 1,380..1,857 by z -3,432..-3,154, the ribbon's site at x 1,300..1,577 by
+  z -3,620..-3,143), so a world raising both laid the ribbon's pieces, lanes and hedge through the cut's streets. A
+  constant, `RAISE` in `Bucklebury`, is now off: `autospawn` returns before it reads the cut, and `/bucklebury raise`
+  refuses and says where the ground went - `/buckleburyplots raise` lays the ribbon. `/bucklebury drape` still dresses
+  the ring round a town a world already holds, and a save that already holds the cut's town keeps it: the trimming of
+  that footprint's chunks is still to come, as step 5 of `docs/next-up.md` says. **Verified:** `compileJava` exits 0;
+  nothing else calls the cut's pass - `TownHalls` reads `Bucklebury.complete`, which is a world's own note, so a fresh
+  world raises neither the cut's town nor its halls. **Not seen in a world:** the switch is compiled only, and no world
+  has been opened with it.
+
 - **Bucklebury's drawing loses the lanes it no longer draws.** `tools/bucklebury_plan.py` carried the old `LANES`
   table and the `lane()` helper that drew them with a Catmull-Rom stroke; the drawing has read the plan's own road rows
   since the lanes became rows, so both were dead, and so was `BRIDGE`, whose only reader was the table. Removed, with

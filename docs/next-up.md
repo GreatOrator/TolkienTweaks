@@ -95,13 +95,17 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    plan rows of the pack's own tiles, so nothing is routed at raise time at all; `RoadPlan` stays for the country's
    roads, which run thousands of blocks and cross rivers;
 4. Brandy Hall lifted: `HALL_AT` and `Bucklebury.drape` against the new box and floor, the ring lane graded to it;
-5. **only then** stop the old town - `Bucklebury.autospawn` off for the old cut, and the old footprint's chunks
-   trimmed out of the saves the way the Old Forest was (backup folder first, `tools/chunk_trim.py`, and the town's
-   and the mustering hall's notes taken with it);
+5. **stop the old town:** its pass is off now - `RAISE` in `Bucklebury`, so nothing autospawns the cut in a world
+   that does not hold it, and `/bucklebury raise` refuses with the reason, while `/bucklebury drape` still dresses the
+   ring round a town a world already holds. Off because the two footprints overlap by 198 by 279 blocks (the cut's
+   x 1,380..1,857 by z -3,432..-3,154 against the ribbon's site), so a world raising both lays the ribbon through the
+   cut's streets. **Still to come:** the old footprint's chunks trimmed out of the saves the way the Old Forest was
+   (backup folder first, `tools/chunk_trim.py`, and the town's and the mustering hall's notes taken with it) - which is
+   why a save that already holds the cut's town keeps it for now;
 6. the first generation, then the owner's look, then tweaks.
-**What is built:** the plan at version 3, the assembly pass (`/buckleburyplots raise`) with its two lanes, and the
+**What is built:** the plan, the assembly pass (`/buckleburyplots raise`) with its lanes, hedge and Hay, and the
 drawing. **What is not:** no piece is placed in a world, the hall is not lifted, not one lane, hedge or Hay tile is
-laid, the old town still raises where it was and no chunk is cleared. **Seen:** the site's numbers off the sample and the
+laid, the old cut no longer raises but its chunks are still in the saves, and no chunk is cleared. **Seen:** the site's numbers off the sample and the
 drawing. **Not seen:** any of it in a world.
 
 **The Shire's countries stand where the reference has them, and the Withywindle runs from the new wood.**
