@@ -31,8 +31,21 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
 `tools/structure_view.py` at `docs/images/silver-tournament-pavilion.png`; its plot in the ribbon plan is 43 by 49 at
 1,306, -3,292.
 **The order of work, and it is this order:**
-1. the plot table (`bucklebury.plots`) off the drawing - a corner, a turn and a ground course per plot, with
-   the pieces' real footprints read from their files and the ground read under each plot from the sample;
+1. **The plot table first, as two scripts and a copy - the same first move Michel Delving made** (`michel_survey.py`
+   -> `michel_grounds.json` -> `michel_plots.py --write`), because the lane spacing, the hall's knoll and the hedge
+   line are all measured off the plots and nothing downstream can be written until they are settled:
+   a. **sizes from the files.** Every plot in `tools/bucklebury_plan.py` carries a placeholder footprint (26 by 20,
+      30 by 26, the tent's 43 by 49 is real); each chosen piece's own `size` sets its rectangle and the course its
+      door stands at is the block it stands on, so a hole deeper than it is wide moves the lane it opens onto.
+   b. **ground from the sample**, one block to the pixel over the ribbon, the way `michel_survey.py` reads
+      `ArdaMap`'s raster: the site reads 84..103 across its 478 length and 19 of drop, so plots will want three to
+      five different courses, and the two High Hay runs (north at z -3,610, south at z -3,150) want their own
+      ground read because they follow the wood's contour rather than a line.
+   c. **`bucklebury.plots` out of both** - `piece x y z turn` rows with `y` = ground less the piece's stand offset -
+      plus a `PLAN_VERSION`, so a town laid by an earlier pass is laid again.
+   **Prerequisite, one copy:** the pieces live in `structure/micheldelving/` and a town's pass reads its own folder,
+   so they are copied into `structure/bucklebury/` (the pavilion is already there, so that folder is where the
+   tent's plot line gets its name);
 2. the assembly pass, modelled on `MichelDelving`'s: await ground, lay the lanes and the plots, then the hedge ring,
    then the High Hay's two runs, then the knoll and the hall on it;
 3. the lanes as `RoadPlan` routes between pins wherever they wander off a grid, which is what "wandering rather than

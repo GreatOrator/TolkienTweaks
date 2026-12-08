@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The ribbon's first assembly step is written down as the two scripts and the copy it is made of.** `next-up.md`
+  now says what "the plot table first" means: sizes read from each piece's own file (the plan's footprints are
+  placeholders except the tent's 43 by 49), ground read off the sample at one block to the pixel the way
+  `michel_survey.py` does it, `bucklebury.plots` written from both with `PLAN_VERSION`, and the chosen pieces copied
+  out of `structure/micheldelving/` into `structure/bucklebury/` first, since a town's pass reads its own folder.
+  Nothing is written yet; this is the note the next session starts from. **Verified:** the note read back.
+  **Not seen:** nothing new in a world.
+
 - **The pavilion is in the repo as a template, and the drawing of it is a tool's output.** The owner's
   `creativemode.structure` export of the tournament pavilion is converted and committed at
   `src/main/resources/data/tolkienmobs/structure/bucklebury/silver_tournament_pavilion.nbt` - 43 by 27 by 49, 5,007
