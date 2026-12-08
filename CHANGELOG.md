@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bucklebury's site is scouted and drawn, and it wants the bank strip rather than the wood's middle.** The
+  reference sheet is a ribbon - the Brandywine down its west side with the bridge at the north end, lanes wandering
+  south along the bank, the wood crowding the east, and the town's hill with Brandy Hall on it at the south - while
+  the cut's own site stands 135 blocks off the water in the middle of the wood. A box-by-box read of the sample puts
+  three candidates on the ground: the bank strip at x 1,290..1,767 by z -3,420..-3,143 (0.2% wet, 38 blocks of drop,
+  45 from the bank, 232 blocks of wood inside it), the same a shade north at x 1,296..1,773 by z -3,460..-3,183
+  (0.0% wet, drop 36), and the reference's own ribbon at x 1,300..1,577 by z -3,620..-3,143 - 0.0% wet, 19 blocks
+  of drop, only 42 blocks of wood and 55 off the bank. The present site reads 0.0% wet and a drop of 34, but 322
+  blocks of wood and no water in sight. `docs/images/buckland-plan.png` draws the strip's plan on the drawn ground -
+  the lanes wandering in from the bridge's north gate and down the bank, the ring round the hall's hill, the hedge
+  bound with its gates, the burrows and the copses, and Brandy Hall's own box on a raised hill - with the ribbon
+  outlined beside it for comparison. **Verified:** the sample read box by box, and the drawing looked at. **Not
+  seen:** any of this ground walked; nothing cut, pinned or raised, and no hill made.
+
 - **The Withywindle rises in the north of the wood, past Tom's house and Old Man Willow, and the wood's two
   key-structures raise themselves.** The course used to start at the block `/tmtp oldforest` lands on - the middle
   of the wood - so the jump put a player in nine blocks of water and the river's source stood at the forest's
