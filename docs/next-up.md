@@ -12,8 +12,9 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 east of it - after `docs/images/arda-cells-reference.png` showed the reference has no Shire at rows 19-21, where
 the cells stood. The ground they left is Eriador's, not open sea, so the coast has no hole in it. The wood's
 `/tmtp` point follows the fill, so `ArdaMap.anchor(OLD_FOREST)` is 1,792, -3,072 and the Withywindle is rebaked
-from there. `docs/images/arda-map.png` is the whole map on the new cells with every country named,
-`docs/images/arda-map-places.png` the same with its pins, and `docs/images/arda-withywindle.png` the new course.
+from there. `docs/images/arda-map.png` is the whole map on the new cells with every country named and the Withywindle
+marked on it in `arda_biomes.py`'s own colour, `docs/images/arda-map-places.png` the same with its pins, and
+`docs/images/arda-withywindle.png` the new course.
 **Seen:** the sample - Hobbiton, Michel Delving and Bucklebury read `SHIRE`, Bree `ERIADOR`, the wood's middle
 `OLD_FOREST` and the old cells `ERIADOR`. **Not seen:** any chunk generated, and any world already made keeps the
 biomes it has until its chunks are made again.

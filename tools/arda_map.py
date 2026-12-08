@@ -6,11 +6,21 @@ drawn where `sample` changes country. A build or a pin is nowhere in it, so a sp
 chosen against the land alone.
 
     python tools/arda_map.py raster.bin out.png [--grid 2048] [--places places.json] [--countries]
-                               [--title "..."]
+                               [--withy] [--palette 256] [--title "..."]
 
 `--countries` names each country over the middle of its own cells, which is as close as a map at this scale
 comes to marking where a biome is: a country is the biome's home, and the ones drawn as a strip - the Shire,
 the Old Forest, the Downs - are the ones a reader has to be told apart.
+
+`--withy` marks the river this sample cannot show. The Withywindle is nine blocks across and the map
+is eight blocks to the pixel, so its channel is under two pixels and the wood's own answer swallows
+it; drawn along the bake's course as one line with its head and its mouth marked, in the colour
+`arda_biomes.py --withy` gives it, it reads at this scale.
+
+`--palette` cuts the map to that many colours, which is what keeps a whole-Arda sheet under four
+megabytes; the Withywindle is given the last entry of that palette, because the cut otherwise
+reads its few hundred pixels as a pale tan and the one mark meant to be found is the one colour
+left out.
 
 The raster comes from the probe:
 
@@ -47,6 +57,8 @@ LAND_STOPS = (
 SHALLOW = np.array((132, 194, 198), dtype=np.float64)
 DEEP = np.array((26, 58, 112), dtype=np.float64)
 RIVER = np.array((112, 172, 224), dtype=np.float64)
+#: The Withywindle's line, the same colour `arda_biomes.py --withy` marks it with.
+WITHY = np.array((232, 142, 34), dtype=np.float64)
 
 
 def load(path):
@@ -150,7 +162,7 @@ def main(argv):
         raise SystemExit(__doc__)
     source = argv[1]
     out = argv[2] if len(argv) > 2 else source.rsplit(".", 1)[0] + ".png"
-    grid, places, title, countries = 0, [], "", False
+    grid, places, title, countries, withy, palette = 0, [], "", False, False, 0
     index = 3
     while index < len(argv):
         if argv[index] == "--grid":
@@ -165,6 +177,12 @@ def main(argv):
         elif argv[index] == "--countries":
             countries = True
             index += 1
+        elif argv[index] == "--withy":
+            withy = True
+            index += 1
+        elif argv[index] == "--palette":
+            palette = int(argv[index + 1])
+            index += 2
         else:
             raise SystemExit("unknown argument " + argv[index])
 
@@ -198,6 +216,31 @@ def main(argv):
             draw.line([(MARGIN, top), (MARGIN + width, top)], fill=(0, 0, 0, 40), width=1)
             label(draw, 4, int(top) + 1, str(block_z), 15)
 
+    def mark_withy(target, colour, casing=None):
+        """The Withywindle's course, its head and its mouth marked.
+
+        Drawn on the map in its own colour, and again on the indexed copy of the map when one is
+        cut, with the entry that copy keeps for it - so `colour` is a colour for the first and a
+        palette index for the second.
+        """
+        import arda_masks
+        course = [(across(x), along(z)) for x, z in arda_masks._course(arda_masks.WITHY_POINTS)]
+        if casing is not None:
+            target.line(course, fill=casing, width=5, joint="curve")
+        target.line(course, fill=colour, width=3, joint="curve")
+        for spot in (arda_masks.WITHY_POINTS[0], arda_masks.WITHY_POINTS[-1]):
+            left, top = across(spot[0]), along(spot[1])
+            if casing is not None:
+                target.ellipse([left - 4, top - 4, left + 4, top + 4], fill=casing)
+            target.ellipse([left - 2, top - 2, left + 2, top + 2], fill=colour)
+
+    withy_colour = tuple(int(v) for v in WITHY)
+    if withy:
+        # Nine blocks across against eight blocks to the pixel is under two pixels of map, so the course
+        # is drawn rather than read: the bake's own points through its spline, a pale casing to lift it
+        # off the wood, and both ends marked.
+        mark_withy(draw, withy_colour, (255, 255, 255))
+
     if countries:
         # The enum's order is the sample's own numbering, and `arda_biomes` already reads both it and
         # the guard that keeps two names off each other; only the names are wanted here.
@@ -227,8 +270,25 @@ def main(argv):
         draw.line([(left, top), (left + 6, top - 4)], fill=(220, 40, 40), width=2)
 
     label(draw, MARGIN, MARGIN + height + 16, caption, 17)
-    canvas.save(out)
-    print("%s  %dx%d  step %d" % (out, canvas.width, canvas.height, step))
+    if palette:
+        # Cut to `palette` colours, one of them the Withywindle's own. Median cut gives a line of a few
+        # hundred pixels no box of its own and reads the orange as a pale tan, and a mark that is there to
+        # be seen cannot be the colour the map leaves out: the cut keeps its last entry spare, and the
+        # line is drawn on it again with the same geometry.
+        indexed = canvas.quantize(colors=palette - 1, method=Image.Quantize.MEDIANCUT,
+                                  dither=Image.Dither.NONE)
+        if withy:
+            spare = palette - 1
+            board = indexed.getpalette() or []
+            board = (board + [0] * (768 - len(board)))[:768]
+            board[spare * 3:spare * 3 + 3] = list(withy_colour)
+            indexed.putpalette(board)
+            mark_withy(ImageDraw.Draw(indexed), spare)
+        indexed.save(out, optimize=True)
+    else:
+        canvas.save(out)
+    print("%s  %dx%d  step %d%s" % (out, canvas.width, canvas.height, step,
+                                    "  %d colours" % palette if palette else ""))
 
 
 if __name__ == "__main__":

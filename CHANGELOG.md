@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Withywindle is marked on the whole map, because at eight blocks to the pixel it was not there.**
+  Nine blocks across is under two pixels of `docs/images/arda-map.png`, so the river read as nothing unless a
+  reader knew to look. `tools/arda_map.py` takes `--withy`, which draws the bake's own course through its spline
+  as one line with its head and its mouth marked, in the colour `arda_biomes.py --withy` already gives it - and
+  takes `--palette`, which cuts the sheet to that many colours and keeps the last entry for the river: median cut
+  gives a few hundred pixels no box of their own and read the orange as a pale tan, so the first cut of the map
+  had the line in beige. Both whole maps are drawn with both flags. **Verified:** `--palette 256` read back at
+  four points along the course on each sheet, (232, 142, 34) at every one, and the wood's crop looked at.
+  **Not seen:** the line at 1:1 on a screen, and no world was opened.
 - **The Withywindle flows south, not north-west into the hills.** The first course ran from the `/tmtp oldforest`
   point, 1,792, -3,072, west and north to the Brandywine's east bank at 1,278, -3,246, over ground that does not
   fall one way: 19,942 raw at the wood's middle, 17,136 at that bank and 19,757 again at 1,510, -3,154 on the
