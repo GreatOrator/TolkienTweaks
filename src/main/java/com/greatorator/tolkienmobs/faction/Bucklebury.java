@@ -60,10 +60,11 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * by {@code TownHalls} at the same points this class raises Brandy Hall, after the pass and never before it. What is
  * not here is the village's own folk: Bucklebury has no faces of its own cut yet.
  * <p>
- * Nothing has to be asked for. A world made after this ships holds the town as soon as a player walks within
+ * Nothing has to be asked for while {@link #RAISE} is on: a world then holds the town as soon as a player walks within
  * {@link #REACH} of its ground, which is the rule the village keeps when its config has the start-of-world pass off;
  * {@code /bucklebury raise} asks for it at any time, and {@code /bucklebury drape} dresses the ground round a town that
- * already stands without laying a block of the town again.
+ * already stands without laying a block of the town again. The pass is off now, the ribbon having taken that ground:
+ * nothing here raises the cut, and {@code drape} still dresses a town a world already holds.
  */
 @EventBusSubscriber(modid = MODID)
 public final class Bucklebury {
@@ -71,6 +72,20 @@ public final class Bucklebury {
 
     /** The cut's name: its folder in the jar's {@code structure/} and, for a re-cut, in the save's {@code cuts/}. */
     private static final String CUT = "bucklebury";
+    /**
+     * Whether this pass raises the cut's town, in a world that does not already hold it.
+     * <p>
+     * Off while the ribbon takes the same ground. The cut's footprint is x 1,380..1,857 by z -3,432..-3,154 and the
+     * ribbon's site is x 1,300..1,577 by z -3,620..-3,143, so the two overlap by 198 by 279 blocks: a world raising both
+     * lays the ribbon's pieces, lanes and hedge through the cut's streets, and neither town can be read on its own
+     * ground. The ribbon is raised by {@code /buckleburyplots raise} and is the town this ground is for now.
+     * <p>
+     * Turning this back on raises the cut again in every world that does not note it, over whatever stands there, and
+     * the ribbon with it. What is left of the old town's retirement is its own work - trimming the cut's chunks out of
+     * the saves the way the Old Forest was, and taking its notes with them - so a world that already holds the cut's
+     * town keeps it, and {@code /bucklebury drape} still dresses the ring round a town a world holds.
+     */
+    private static final boolean RAISE = false;
     /** How much wall clock the pass may take from a tick, in milliseconds: the village's and the town's own quarter. */
     private static final double BUDGET_MS = 5.0D;
     /**
@@ -150,6 +165,7 @@ public final class Bucklebury {
     @Nullable
     private static Standing autospawn(MinecraftServer server) {
         if (standing != null) return standing;
+        if (!RAISE) return null;
         ServerLevel level = server.getLevel(TolkienDimensions.ARDA);
         if (level == null) return null;
         BlockPos corner = ArdaMap.buckleburyPlan();
@@ -338,6 +354,11 @@ public final class Bucklebury {
     /** Lays, clears and dresses the town now, wherever the players are, at the same budget a tick. */
     private static int raiseNow(CommandContext<CommandSourceStack> context) {
         CommandSourceStack source = context.getSource();
+        if (!RAISE) {
+            source.sendFailure(Component.literal("Bucklebury's cut is not raised any more: the ribbon on the east bank"
+                    + " takes that ground, and /buckleburyplots raise lays it."));
+            return 0;
+        }
         Standing work = autospawn(source.getServer());
         if (work == null) {
             source.sendFailure(Component.literal("Bucklebury already stands here, or there is no Bucklebury cut"
