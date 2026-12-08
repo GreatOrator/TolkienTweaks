@@ -33,6 +33,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -531,9 +532,16 @@ public final class Sites extends SavedData {
      * rooflines - and cutting it down inside their footprints - is the pass undoing the placing. They also bring no
      * keeper, no steed and no travel stone, since they are pieces being tried rather than places the campaign sends
      * anyone to; if a piece ever becomes one, it comes off this list and gets its own dressing.
+     * <p>
+     * Old Man Willow is the third, on the owner's word of 8 December 2026: it is a tree on the Withywindle's bank, and
+     * the wood is meant to surround it. There is no ground to grade round a tree - the drape's ring followed its own
+     * outline and laid a shoulder where the wood should be - and no plinth to fill under it either, the trunk's own
+     * skirt being the ground it was cut with. What it keeps is its file's air passed over ({@link #laying}), so the
+     * wood stands through it instead of being cleared out of it.
      */
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD,
-            ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2, ORC_LAVA_PIT);
+            ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2, ORC_LAVA_PIT,
+            OLD_MAN_WILLOW);
 
     /**
      * What the stone standing at a building's door is called, by template: the name a player reads in the travel
@@ -1476,6 +1484,23 @@ public final class Sites extends SavedData {
         return corner.offset(size.getX() / 2, 0, size.getZ() / 2);
     }
 
+    /**
+     * How a template is laid: plainly, or with the file's own air passed over.
+     * <p>
+     * A template's air is placed like any other block, which is what a build wants - a doorway has to be clear, and
+     * a courtyard has to be one. Old Man Willow is the build that does not: it is a tree on the Withywindle's own
+     * bank, cut with the air between its branches, and the wood round it is meant to crowd it. Laid plainly, that air
+     * took the wood off the trunk and left the tree standing in a hole of its own making. With
+     * {@link BlockIgnoreProcessor#STRUCTURE_AND_AIR} the file's air and structure blocks are passed over, so the
+     * crowns and trunks the country has grown between its branches stay exactly where they are, and only the tree
+     * itself goes down. It is left at that - {@link #SELF_DRESSED} keeps the plinth, the ring and the stone off it.
+     */
+    private static StructurePlaceSettings laying(String structure) {
+        StructurePlaceSettings settings = new StructurePlaceSettings();
+        if (OLD_MAN_WILLOW.equals(structure)) settings.addProcessor(BlockIgnoreProcessor.STRUCTURE_AND_AIR);
+        return settings;
+    }
+
     /** A template's own size, or null when there is no such template to build. */
     @Nullable
     private static Vec3i footprint(ServerLevel level, String structure) {
@@ -1591,7 +1616,7 @@ public final class Sites extends SavedData {
                 underpin(level, corner, size.getX(), size.getZ(),
                         Math.min(UNDERPIN_MAX, Math.max(UNDERPIN_DEPTH, found.relief() + 2)));
             }
-            template.placeInWorld(level, corner, corner, new StructurePlaceSettings(), level.getRandom(), 2);
+            template.placeInWorld(level, corner, corner, laying(site.structure()), level.getRandom(), 2);
             // The ground it was laid into is carried to its own roofline, the way the valley's is dressed to the cut's:
             // without this a build seated in a bank kept the bank standing over it, which is a camp nobody can find.
             if (selfDressed) {

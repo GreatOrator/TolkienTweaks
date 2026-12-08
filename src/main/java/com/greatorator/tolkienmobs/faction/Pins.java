@@ -316,7 +316,18 @@ public final class Pins extends SavedData {
             Map.entry(Departure.walkPin(7), new BlockPos(5101, 91, -3446)),
             Map.entry(Departure.walkPin(8), new BlockPos(5100, 94, -3451)),
             Map.entry(Departure.walkPin(9), new BlockPos(5096, 95, -3455)),
-            Map.entry(Departure.walkPin(10), new BlockPos(5095, 95, -3464))
+            Map.entry(Departure.walkPin(10), new BlockPos(5095, 95, -3464)),
+            // The wood's two, on the owner's own word of 8 December 2026: the ground he stood on beside the river he
+            // wants them by, and pinned so a world raises them without anybody standing them first. A pin is the
+            // corner a template is laid from - its north-west one - so Tom's house runs 1,799..1,825 by -3,105..-3,081
+            // and Old Man Willow 1,764..1,786 by -3,046..-3,024. The Withywindle was drawn to their banks: the house's
+            // south-east corner comes 1.1 blocks off the water and the willow's 1.9, and the /tmtp oldforest jump 21.5
+            // blocks off it. Tom's pin is four west and two south of the block he stood on, 1,802, 98, -3,103, because
+            // his own box would otherwise stand two and a half blocks into the stream; the willow's is his own block
+            // exactly, the cut growing east and south from his feet at 1,764, 93, -3,046. The y is the grass under
+            // them - a seat measures the ground under the footprint, so it is a target rather than a measurement.
+            Map.entry(Sites.TOMBOM, new BlockPos(1799, 98, -3105)),
+            Map.entry(Sites.OLD_MAN_WILLOW, new BlockPos(1764, 93, -3046))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

@@ -127,7 +127,7 @@ def main():
     text((14, 8), "The Withywindle", title, INK, (250, 250, 245))
     text((14, 42), "Arda, x and z in blocks; drawn from rivers.png, withywindle.png and height.png",
          small, (70, 76, 84))
-    text((14, 60), "the wood's middle south to the Brandywine, 9 blocks wide", small, (70, 76, 84))
+    text((14, 60), "a spring in the wood's north, past Tom's house and the willow, to the Brandywine, 9 blocks wide", small, (70, 76, 84))
 
     legend_x = 14
     draw.rectangle([legend_x, 84, legend_x + 22, 98], fill=RIVER)

@@ -43,14 +43,17 @@ BRUINEN_BLOCKS = 3
 WITHY_X0, WITHY_X1 = 1152, 2016
 WITHY_Z0, WITHY_Z1 = -3288, -2688
 WITHY_BLOCKS = 3
-# The Withywindle, from the point `/tmtp oldforest` lands on - the middle of the wood - south out of it and into
-# the Brandywine. Reference/withywindle.png has the last reach bending south to the water, and the ground falls
-# that way: the wood's middle stands at 19,942 raw in the topography against about 16,800 on the bank below it,
-# while the first course, which ran 1,792, -3,072 to 1,278, -3,246, crossed country that climbs north-west.
-# So the course below is that fall - south from the anchor with one bend west, out of the wood and into the
-# Brandywine's eastern channel where it loops east of the drawn river - and no reach of it runs north.
-WITHY_POINTS = ((1792, -3072), (1806, -3020), (1790, -2974), (1756, -2936),
-                (1718, -2906), (1690, -2886), (1678, -2864))
+# The Withywindle, from a spring in the wood's north-east down past Tom Bombadil's house and Old Man Willow and
+# out into the Brandywine. It used to start at the point `/tmtp oldforest` lands on - the middle of the wood - which
+# put that jump in the water and the river's source at the wood's centre. The head is 68 blocks north of the anchor
+# and 1,434 raw higher (21,376 in the topography against 19,942), so every reach of the course falls, and the anchor
+# now reads 21.5 blocks from the water. The two key-structures stand on its banks: `tombom` is pinned at 1,799,
+# -3,105 and its 27 by 25 box comes 1.1 blocks off the stream, `old_man_willow` at 1,764, -3,046 and its 23 by 23
+# box 1.9 - both on the owner's own ground of 8 December 2026, give or take the few blocks the water needed.
+# Reference/withywindle.png puts the water leaving Tom's house, which is where its head is.
+WITHY_POINTS = ((1848, -3140), (1843, -3112), (1836, -3090), (1818, -3060),
+                (1794, -3035), (1790, -2974), (1756, -2936), (1718, -2906),
+                (1690, -2886), (1678, -2864))
 WITHY_WIDTH = 9.0
 
 

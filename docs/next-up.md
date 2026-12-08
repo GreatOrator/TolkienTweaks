@@ -19,17 +19,20 @@ marked on it in `arda_biomes.py`'s own colour, `docs/images/arda-map-places.png`
 `OLD_FOREST` and the old cells `ERIADOR`. **Not seen:** any chunk generated, and any world already made keeps the
 biomes it has until its chunks are made again.
 
-**The Withywindle runs through the Old Forest, and the wood's two buildings can be pinned.** The stream is a
-bake of its own at three blocks to the pixel - `withywindle.png`, 288 by 200 cells in a window of x 1,152..2,016
-by z -3,288..-2,688 - read inside that window ahead of the coarse river mask in `river()`, `waterCell()` and
-`riverCell()`. It starts on the `/tmtp oldforest` point at 1,792, -3,072, the middle of the moved wood, runs south
-out of it and joins the Brandywine's eastern channel at 1,678, -2,864, nine blocks across - drawn in
-`docs/images/arda-withywindle.png` by `tools/arda_withywindle.py`, which reads the masks and the fill rather than
-a world. `/tmpin build tombom` (or `bombadil`) and `/tmpin build willow` (or `oldmanwillow`) pin Tom Bombadil's
-house and Old Man Willow where the command is run, and nothing stands either until the pins are walked onto the
-ground. **Seen in a throwaway world:** water and the river biome at every point probed along the course as it ran
-before the wood moved. **Not seen:** this course probed, either building pinned or stood, and the wood's extent is
-the fill's two cells rather than a walked boundary.
+**The Withywindle runs from the wood's north, past Tom's house and Old Man Willow, and the wood's two build
+themselves.** The stream is a bake of its own at three blocks to the pixel - `withywindle.png`, 288 by 200 cells in
+a window of x 1,152..2,016 by z -3,288..-2,688 - read inside that window ahead of the coarse river mask in
+`river()`, `waterCell()` and `riverCell()`. It rises at 1,848, -3,140 in the wood's north-east and runs 341 blocks
+south past the two builds to join the Brandywine's eastern channel at 1,678, -2,864, nine blocks across, falling
+the whole way from 21,376 raw to 16,815; the `/tmtp oldforest` anchor at 1,792, -3,072 is 21.5 blocks off the
+water now, where it used to be the source itself. `Pins.SOURCE` carries both builds - Tom's house at 1,799, 98,
+-3,105 and Old Man Willow at 1,764, 93, -3,046 - so every world raises them without a pin being walked, the house
+with the dome clear and the twelve-block ring and the willow with neither: its file's air is passed over and the
+wood crowds it. `/tmpin build tombom` and `/tmpin build willow` still move either one. Drawn in
+`docs/images/arda-withywindle.png` by `tools/arda_withywindle.py`, which reads the masks and the fill rather than a
+world. **Seen:** the fine sheet block by block along the course, the 8-block sample at the head, the bend, the
+mouth, the anchor and both pins, and the drawing. **Not seen:** a chunk generated at either build, the willow laid,
+or the wood's extent - which is the fill's two cells rather than a walked boundary.
 
 **The chapter-one list is on the code, the four crags are marked at their mouths, and the bodies each build should
 stand are tabled.** The owner's finalised list of 6 December 2026 - every build in the chapter, Gundabad the one row he

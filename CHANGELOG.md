@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Withywindle rises in the north of the wood, past Tom's house and Old Man Willow, and the wood's two
+  key-structures raise themselves.** The course used to start at the block `/tmtp oldforest` lands on - the middle
+  of the wood - so the jump put a player in nine blocks of water and the river's source stood at the forest's
+  centre. It rises at 1,848, -3,140 now, 68 blocks north of the anchor and 1,434 raw higher in the topography
+  (21,376 against 19,942), and runs south past Tom's house and the willow to the same mouth at 1,678, -2,864: 341
+  blocks of course, every reach of it falling to the bank at 16,815, and the anchor reads 21.5 blocks from the
+  water. `Pins.SOURCE` now carries the wood's two, so a world raises them without anybody standing them first:
+  Tom's house at 1,799, 98, -3,105 and Old Man Willow at 1,764, 93, -3,046 - the owner's own blocks of 8 December
+  2026, give or take the four and two the water needed. A pin is the north-west corner a template is laid from, so
+  the house runs 1,799..1,825 by -3,105..-3,081 with its south-east corner 1.1 blocks off the stream, and the
+  willow 1,764..1,786 by -3,046..-3,024 at 1.9; Tom's pin is four west and two south of the block he stood on,
+  his own box otherwise standing two and a half blocks into the water. The house keeps the dome - `Sites.sweep`'s
+  own clear and its twelve-block ring. The willow comes off that pass entirely: no plinth, no ring, no stone, and
+  its file's air passed over (`BlockIgnoreProcessor#STRUCTURE_AND_AIR`), so the wood stands through it instead of
+  being cleared out of it. `withywindle.png` is rebaked in the same window and the three drawn images redrawn.
+  **Verified:** `compileJava`; the fine sheet read block by block - 341 blocks of course and no dry cell under the
+  centreline; the 8-block sample reads river at the head, at the mid-course bend and at the mouth, and land at the
+  anchor and at both pins; `docs/images/arda-withywindle.png` looked at. **Not seen:** a world opened, a chunk
+  generated at either build, or the willow laid.
+
 - **The Withywindle is marked on the whole map, because at eight blocks to the pixel it was not there.**
   Nine blocks across is under two pixels of `docs/images/arda-map.png`, so the river read as nothing unless a
   reader knew to look. `tools/arda_map.py` takes `--withy`, which draws the bake's own course through its spline
