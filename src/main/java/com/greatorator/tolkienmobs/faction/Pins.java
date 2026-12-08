@@ -214,7 +214,11 @@ public final class Pins extends SavedData {
             // marked at 4820, 76, -2885, that block being the middle of the template's south face, so the corner
             // is eight west of it and the build is seated level with the ground the road arrives on.
             Map.entry(Sites.BARACHENS_CAMP, new BlockPos(4812, 120, -2885)),
-            Map.entry("ford", new BlockPos(5061, 118, -3136)),
+            // The ford the beryl is raised over, moved with the city on 8 December 2026. The crossing that stood
+            // below the old valley at 5,061, 118, -3,136 is a country's walk from the new one, so a chapter walked
+            // from the new Rivendell was sent west for it. The owner walked the new ford at 6,258, -3,408; the save
+            // holds water at 145 in that column, so 146 is the block a traveller stands in over the shoal.
+            Map.entry("ford", new BlockPos(6258, 146, -3408)),
             // Elladan's camp, read back out of the scouted save rather than written down from the drawing: the world
             // raised it at 4640, 92, -3313, six east and one north of the pin that asked for it, with its floor four
             // blocks above the ground outside its door. Its seat drops it by that four, so the pin is written where

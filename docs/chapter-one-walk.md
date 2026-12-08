@@ -43,7 +43,7 @@ not the shortest path - a turn-around is written **back**.
 | 3 | **the wood ruin** | `4787, 121, -3059` | 10 The Missing Rider I | Elladan | the ruin, the fallen steed at `4787, 121, -3052` |
 | 4 | **back to Thorenhad** | `4647, 117, -3315` | 11 The Missing Rider II | - | Elladan takes the bridle |
 | 5 | **Rivendell**, above the water | `6591, 198, -3465` | 12 Wisdom of Lord Glorfindel I | Elladan; answered by Glorfindel | Glorfindel |
-| 6 | **the ford** | `5061, 118, -3136` | 1-5 the beryl held aloft | Glorfindel | the water and the shoal the beryl is raised at |
+| 6 | **the ford** | `6258, 146, -3408` | 1-5 the beryl held aloft | Glorfindel | the water and the shoal the beryl is raised at |
 | 7 | **back to Rivendell** | `6591, 198, -3465` | 1-6 | - | Glorfindel takes the news of the stone |
 | 8 | **back to Thorenhad** | `4647, 117, -3315` | 19 Regaining the Trail | Glorfindel; answered by Elladan | Elladan sends the stone to the caves |
 | 9 | **Bandrith's crag** | `4476, 115, -2443` | 1-8a Hiding in the Dark | Elladan | the crag, the way in, and a cave troll on its deepest floor |
@@ -106,7 +106,7 @@ and the horse lies seven blocks north of it.
 
 | what | where |
 | --- | --- |
-| the name's pin | `5061, 118, -3136` |
+| the name's pin | `6258, 146, -3408` |
 | the road's marker beside it | `4971, 118, -3075` |
 
 There is no build here and no body. What must be there is water and the walkable shoal the beryl is raised over - a

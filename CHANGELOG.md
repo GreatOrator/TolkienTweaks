@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The ford moved with the city.** The place `ford` - the crossing page 1-5 carries the beryl to - was pinned at
+  the old valley's water, 5,061, 118, -3,136, so a chapter walked from the new Rivendell sent the player a country west
+  for it. The owner walked the new ford on 8 December 2026 at 6,258, -3,408; the save there holds water at 145, so the
+  pin is 6,258, 146, -3,408 - the block a traveller stands in over the shoal. A world that has already named its own
+  ford keeps it, because a named place wins over the pin: `Chapter 2` holds the old centre in `places.dat`, so that
+  world wants `/tmplace add ford` at the new crossing. **Checked:** the water read out of `Chapter 2` by column;
+  `compileJava` exit 0. **Not seen in a world:** the page was not walked.
 - **The city's Elves come back to their marks, and the world's surplus is sent on.** After `/tmcity folk` the quest
   Elves were not in Rivendell. Elrond is stood at the valley's middle by the page pass that keeps him while only the
   valley is pinned, and the city's own mark was read as answered by that body, so the library stayed empty while its
