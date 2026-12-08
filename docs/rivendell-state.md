@@ -417,6 +417,43 @@ what is still open, so the next session does not have to rebuild that from the c
   cut: the mountain at a deck's back is the city's back wall.
 ## The water
 
+**What ships now is the drawn arm, carried at the build's own level.**
+
+- **The cut's water.** The 330 pieces carry **263,668** water blocks in **103** of them, and the front lake's
+  surface stands at **144**, two over the **142** floor, under a crown of 318 (`ArdaMap.PLANTED_FLOOR`).
+- **The mouth is on the west face, at 6586, -3497.** `CITY_WEST` is 6587, so the water leaves the build one
+  block outside its own wall.
+- **The arm is one entry in `ArdaMap.CHANNELS`:** `Channel.of(150, 31, 32, {6408, 6586}, {-3556, -3497})` -
+  its head standing in the drawn Bruinen's own water at **6408, -3556**, where that water is **150**, a block of
+  fall every **31** of run, and **144** at the mouth 188 blocks later; the reach is 32 for the corridor
+  beside it. The arm is drawn in `rivers.png`, so nothing cuts it: what the code carries is its level, before the
+  planting as well as after it.
+- **The corridor is graded against the arm's water, not the hillside.** The drawn bank at the mouth has climbed
+  to **176**, so a level taken from the drawing would run the branch uphill into the city; the ground beside the
+  arm is graded to the channel instead, which is what opens the gorge the river comes in by.
+- **`BRANCH` is off, and the old course is inert.** The switch's course is the old city's - it leaves the west
+  wall at local z 303 and runs 1,500 blocks west to 5054, -3086, twelve wide with five left and seven right of
+  the middle - so left on it would cut a canal across Eriador to a river this city is nowhere near.
+- **The road's crossing is the raised ford.** `ford_6260_-3407` stands between banks at 6244 and 6276 on
+  z -3407: thirty-one columns of water with the surface at **145** and a bed of 134 to 141, the shoal's walk a
+  course under that surface at 144. `/tmroad build` stands the shipped pieces over it and draws the pillars to
+  the bed; the approach is searched from 6586, -3465, one block off the west face.
+- **The rules that do not move with the site.** A pool out in the ring is ground: a wet column that is not the
+  channel is read down to the ground under it, and the cut begins at the water's surface. A drawn river
+  answers before the massif and before the floor, so the branch meets the drawn water in open water rather
+  than running into a wall of massif. Water at the build's edge standing more than `OUTLET_LIFT` **24** over
+  the floor is a spring, and the ground outside it is banked to the water (`Sites.WATER_HANG` 12,
+  `WATER_REACH` 160); the mouth's own water is **two** over the floor, so it reads as outflow and is left
+  alone. The climb from drawn water to the crown is `mouthRise` over `MOUTH_RUN` **320**.
+
+### Superseded: the old planting's water
+
+Everything below this line was measured with the city at **5200, 75, -3370**, whose floor was **74** and whose
+drawn Bruinen came nearest at **5054, -3086**. The rules in these bullets still ship - a pool is ground, a drawn
+river answers first, a spring is banked - but every height, coordinate and distance is that planting's, and every bullet
+that describes the branch's own cut, the ford at 5055 and 5006 on z -3075, or the vale's 74 is superseded
+outright.
+
 - **A pool out in the ring is ground.** The drape left every wet column alone, on the reading that water at
   the rim is the city's channel - but the channel is answered before that test, so every pool and spring basin
   out in the ring was skipped while the columns round it were cut and filled, leaving a pillar of ground
@@ -503,44 +540,38 @@ what is still open, so the next session does not have to rebuild that from the c
   and its walls follow the same level, because `mouthRise` and the bed are both read from it.
 ## How to look at it
 
-- **The ring is thirty-two blocks deep.** `DRAPE_REACH` was doubled to sixty-four and is back to
-  thirty-two: the pass settles the ground that far out before easing it to the drawn country, and at
-  sixty-four the ring reached past the branch the river leaves the city by, so the pass overwrote the water
-  and the river left the build. Thirty-two is the distance at which the settled ring still meets the drawn
-  country at the outflow without touching it; the join at the wall is unchanged either way - the first block
-  out is cut or filled to the build's own outline.
+- **The ring is sixty blocks deep.** `CityCommands.DRAPE_REACH` is **60**: the pass settles the ground that far
+  out to the build's own outline before easing it to the drawn country, so the first block out is cut or filled
+  to the wall and the ring meets the drawn country at its edge. The javadoc above the constant still argues
+  thirty-two, which was the old branch's number - at sixty-four the ring reached past the river leaving the old
+  west wall and the pass overwrote the water, thirty-two was where it stopped touching it - and the value is
+  what ships.
 
 - **The rock holds its line at the city's back.** `giveWay` walks a hundred blocks in eight directions looking
   for drawn water and brings the ground down to whatever it finds, which is what opens the massif into a valley
-  round a river. The drawn Bruinen runs past the valley's east side as well, and giving way to it there brought
-  the whole eastern flank down to the river at 74 - a valley the city has no mouth into, cut into the back of
-  the rock. Only water on the branch's own side of the valley now opens the massif, measured against the
-  floor's middle: the valley drains west, so that is the one side the rock gives way to drawn water from, and
-  the east stands at the crown until `VALLEY_FALL` hands it back to the drawn country.
+  round a river. Only water on the mouth's own side of the valley opens the massif, measured against the floor's
+  middle: this city drains through its west face, and a river running past the other flank is no mouth of the
+  city's, so that side stands at the crown until `VALLEY_FALL` hands it back to the drawn country.
+
     ./gradlew runClient
-    /execute in tolkienmobs:arda run tp @s 5477 120 -3114     the city's middle
-    /tp @s 5200 92 -3067                                     the branch's mouth
-    /tp @s 4995 92 -3311                                     where it meets the Bruinen
+    /execute in tolkienmobs:arda run tp @s 6859 146 -3544   the city's middle, two over its deck
+    /tp @s 6586 154 -3497                                   the mouth, over water at 144
+    /tp @s 6408 160 -3556                                   the arm's head in the Bruinen, water at 150
+    /tp @s 6260 155 -3407                                   the ford the road crosses, water at 145
     /tmcity origin        in creative, standing on the floor: plants the city
     /tmcity band 8        repeat; /tmcity summon does all of it in one word
     /tmcity goto
 
-- **The mountain across the Bruinen is a bank, not a wall.** The ground beside drawn water climbs on
-  `mouthRise` over `MOUTH_RUN` blocks, and that run was ninety-six: from the Bruinen at 74 the massif's west
-  flank stood at 319 within a hundred blocks of the water, which reads across the river as a wall rather than
-  as the valley's own side. `MOUTH_RUN` is a hundred and sixty now, and `WATER_REACH` a hundred and
-  seventy-six so the walk still passes the climb: the bank leaves the water at 74 and keeps climbing, standing
-  about 180 sixty-five blocks out where it used to stand near 270, and reaching the crown only well beyond the
-  river.
-- **The far bank was measured against a pin, and left standing.** The user's pins put a knoll at
-  4963, 128, -3145 under its spruce canopy, the drawn Bruinen at 74 running x 5013..5063 fifty blocks west
-  of it, and the opposite bank at 5061, 75, -3136. Between them the ground climbs 74 to 135 over those fifty
-  blocks and 80 to 155 over the sixty-four east of the water. `mouthRise` over `MOUTH_RUN` 160 allows 131 at
-  the knoll's run, so the knoll stands three blocks *under* the curve the bank is drawn on rather than above
-  it: it is the shape the curve asks for, made by the drawn country, and `giveWay` has nothing to cut.
-  Shortening the run would raise that ceiling rather than lower it, and lengthening it to where it would
-  reach the knoll - four hundred - drops the massif's own west skirt to about 117 by x 5120, leaving the
-  drape to fill a two-hundred-block cliff thirty-two blocks from the wall. The far bank is left as it is.
+- **The mountain across the river is a bank, not a wall.** The ground beside drawn water climbs on `mouthRise`
+  over `MOUTH_RUN` **320**, so no part of the climb is steeper than a block and a fifth, and `WATER_REACH` **340**
+  is long enough that the walk for drawn water still passes the climb. Ninety-six, then a hundred and sixty, put
+  the massif's flank at 319 within a hundred blocks of the water and took more than two blocks of height per
+  block of run through the middle of the curve - the striped face the save showed closing the ford; the wider
+  run is what spreads it into a bank.
+- **The far bank was measured at the old site, and is superseded.** The knoll at 4963, 128, -3145 under its
+  spruce, the drawn Bruinen at 74 running x 5013..5063 and the opposite bank at 5061, 75, -3136 belong to the
+  planting at 5200, 75, -3370: the curve was measured against that ground, and none of it is a figure for this
+  city.
 
 ## Commits behind this note (on main, none pushed)
 

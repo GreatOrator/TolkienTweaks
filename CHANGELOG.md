@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The state page's water is the drawn arm's, and the old planting's is marked.** `docs/rivendell-state.md`
+  still gave the city the 5054 branch, the ford at 5055 and 5006 on z -3075, and teleports at 5477, 5200 and
+  4995, all over a floor at 74. The water section now gives what ships: 263,668 water blocks in 103 of the
+  330 pieces, the front lake at 144 over the 142 floor, the mouth at 6586, -3497, `BRANCH` off, and
+  `ArdaMap.CHANNELS`' single arm - 150 where it stands in the Bruinen at 6408, -3556, one block of fall per
+  31 of run, 144 at the mouth 188 blocks later - with the road's crossing at the raised ford (surface 145,
+  bed 134 to 141). "How to look at it" now gives `DRAPE_REACH` 60, `MOUTH_RUN` 320 and `WATER_REACH` 340,
+  and teleports at the city's middle 6859, -3544, the mouth, the arm's head and the ford; the old
+  planting's bullets are kept under a "Superseded" heading. **Checked:** the figures are read from
+  `PLANTED_FLOOR`, `CHANNELS`, `BRANCH`, `CityCommands.DRAPE_REACH`, `MOUTH_RUN`/`WATER_REACH`, `Ford.SITES`
+  and the jar's water count; `compileJava` exit 0, docs only.
 - **The search's javadoc names the road's own ends.** `RoadCommands.walk`'s comment still described the A* as
   running "from the path's last block" down the mountain and making the road run "away from the path and
   along the face" - the old valley's road - where the search starts at the block the road stops on, 6586,
