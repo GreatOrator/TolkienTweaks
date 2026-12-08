@@ -25,8 +25,8 @@ page's needle, and it never moves a build), a **pin** is the block a build is pl
 | Hobbiton | milestone | 1099 81 -2524 | `ArdaMap.hobbitonMilestone` (laid by `MilestoneHandler`) |
 | Bucklebury | town | 1383 98 -3184 | `Marks.VISITED` `bucklebury` |
 | Bucklebury | milestone | 1483 93 -3225 | `Pins` `bucklebury.stone` + `Sites.STANDING` |
-| Bree | town | 2276 131 -3322 | `Marks.VISITED` `bree` |
-| Bree | milestone | 2031 124 -3374 | `Pins` `bree.stone` + `Sites.STANDING` |
+| Bree | town | 2276 107 -3322 | `Marks.VISITED` `bree` |
+| Bree | milestone | 2031 100 -3374 | `Pins` `bree.stone` + `Sites.STANDING` |
 | Michel Delving | town | 143 100 -2746 | `Marks.VISITED` `micheldelving` |
 | Michel Delving | milestone | -34 104 -2746 | `Pins` `micheldelving.stone` + `Sites.STANDING` |
 | the Forsaken Inn | town | 3411 153 -2740 | `Marks.VISITED` `forsakeninn` |

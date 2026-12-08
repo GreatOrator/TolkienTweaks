@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The last two Bree figures that still said 124 say 100, and the page lists what every pointer reads now.**
+  `docs/builds.md` still gave the town at 2,276, 131, -3,322 and the milestone at 2,031, 124, -3,374, and `Marks`'
+  comment on the town's mark did not say the town had come down. Both rows are 24 lower - 2,276, 107, -3,322 and
+  2,031, 100, -3,374 - and the comment says the mark and Barliman came down with the town. The rest of the pointing was
+  read one by one and needs nothing: `/tmtp bree` lands on `Marks`' 2,276, 107, -3,322 before it asks a pin or a place,
+  so the jump is on the town's own ground; `bree`, `bree.stone`, `hall:bree` and `bree.barliman` are 101, 100, 101 and
+  107 in `Pins`; the stone is set at its pin, the hall at its pin and Barliman at his. `Chapter 2` holds no `pins.dat`
+  and no places file, so nothing in the save can overrule them. **Checked:** every Bree coordinate in the source and the
+  pages read against `BREE_Y` 95 and the marks; `compileJava` exit 0, two figures and a comment. **Not seen in a
+  world:** no jump was made, so where each one lands is arithmetic.
 - **Bree comes down 24 blocks, and the `Chapter 2` save's Bree chunks are taken out so the world makes the town
   again.** The owner reported that the Old Forest's move changed the ground under Bree by 24 blocks. `ArdaMap.BREE_Y`
   goes 119 to 95, which puts the town's own grass line - five over the cut's marker course - on 100 instead of the 124

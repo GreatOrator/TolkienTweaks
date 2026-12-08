@@ -50,7 +50,7 @@ public final class Marks {
             // only other writing is the ground its pin holds (1,380, 95, -3,432, the east bank below the Brandywine
             // crossing), so this mark is the whole of where a caller arrives - and it is 246 north of that, which is
             // one thing to look at in a world. Bree's pin is the block its cut was laid from; this is the town's own
-            // ground, ten west and seven north of Barliman.
+            // ground, ten west and seven north of Barliman, and both came down 24 with the town on 8 December 2026.
             Map.entry("bucklebury", new BlockPos(1383, 98, -3184)),
             Map.entry("bree", new BlockPos(2276, 107, -3322)),
             // The inn on the East Road, at the ground he stood on inside the village the world raises there.
