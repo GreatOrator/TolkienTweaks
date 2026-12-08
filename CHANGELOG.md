@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The ribbon's pieces are set where the owner saw them in game, and its three gates are its own.** The byre is four
+  courses lower and the tournament tent two, the burrow at 1,462, -3,395 three, all by hand in `tools/bucklebury_plots.py`
+  - a piece standing proud of its ground is not something a height sample can answer. The boxy `smial` at the town's
+  south end is a `hole_c` from the pack's own village now, the owner's swap for one of its other holes. **The north
+  gate** he pointed at is in the High Hay's north run at 1,312, -3,616: the west lane began ninety-six blocks inside the
+  town, so the wall had no way through it, and thirty-five `road_rural` rows now walk its head out to the gate on the
+  lanes' own lattice. **The south-east corner** of the ring stood open - the tooth the owner photographed at 1,518..1,529,
+  -3,152 - so a tile one bay in closes the pocket, the corner tile closes the way to the wood's run, and his gate is cut
+  into it. The plan and `docs/bucklebury-ribbon-plots.md` are rewritten; 15 plots still check out, dry and clear.
+- **A gate is opened through the wall it was laid in, a plan row stands on a foot, and a cut terrace seals its caves.**
+  The owner's south gate read filled for a file reason: the hedge tile goes down first and the gate over it, and a
+  template's air is never placed, so the tile's hedge was still standing in the gate's own arch. `BuckleburyPlots` now
+  reads the gate's file, takes every column whose lowest gate block stands over the row's course, and clears the wall
+  under it - a column with no gate block at all is opened to seven courses and the wall's lintel is left standing - and
+  does it only inside the wall tile's footprint, so a gate beside another run cannot notch it. Two more faults of the
+  same kind: a row laid over air (the lane at Brandy Hall's side, which read as a bridge with a cave under it) now gets
+  a foot, the first ground under it carried up through up to twelve courses of air; and `Drape.column` seals the courses
+  a cut has opened under its own cap, so a terrace face with a cave behind it is a bank and not a hole. **Not seen in a
+  world:** the plan and the pass are arithmetic and a compile; the owner's next raise is the first look.
 - **A lane is a fourth road type, `road_rural`, and it is dirt path only.** The pack's `road_3` and `road_5` are
   gravel either side of three stone; beside hedges, smials and a hay wall the stonework read as out of place, the
   owner's first item after the first raise on 8 December 2026. `structure/bucklebury/road_rural.nbt` is one cell of the

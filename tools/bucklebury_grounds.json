@@ -101,8 +101,8 @@
    "sit": "bottom",
    "doorless": false,
    "bottom": 0,
-   "y": 88,
-   "dy": -2,
+   "y": 84,
+   "dy": -6,
    "ground": 88,
    "box_ground": {
     "n": 2050,
@@ -223,8 +223,8 @@
    "sit": "bottom",
    "doorless": false,
    "bottom": 0,
-   "y": 97,
-   "dy": 7,
+   "y": 94,
+   "dy": 4,
    "ground": 97,
    "box_ground": {
     "n": 832,
@@ -464,8 +464,8 @@
    "sit": "door",
    "doorless": true,
    "bottom": 0,
-   "y": 89,
-   "dy": -1,
+   "y": 87,
+   "dy": -3,
    "ground": 89,
    "box_ground": {
     "n": 2107,
@@ -731,8 +731,8 @@
    },
    "onto": []
   },
-  "smial@1371,-3227": {
-   "piece": "smial",
+  "hole_c@1371,-3227": {
+   "piece": "hole_c",
    "corner": [
     1371,
     -3227
@@ -740,15 +740,15 @@
    "turn": 270,
    "front": "east",
    "size": [
-    19,
-    11,
+    15,
+    10,
     16
    ],
    "box": [
     1371,
     -3227,
     16,
-    19
+    15
    ],
    "drawn": [
     1370,
@@ -767,27 +767,26 @@
    "dy": 3,
    "ground": 93,
    "box_ground": {
-    "n": 304,
-    "low": 90,
+    "n": 240,
+    "low": 91,
     "high": 93,
     "middle": 92,
-    "mean": 91.9
+    "mean": 92.0
    },
    "frontage": {
-    "n": 19,
+    "n": 15,
     "low": 92,
     "high": 93,
     "middle": 93,
-    "mean": 92.6
+    "mean": 92.7
    },
    "doors": {
-    "count": 2,
+    "count": 1,
     "courses": [
      1
     ],
-    "on_front": 2,
+    "on_front": 1,
     "step": [
-     1,
      1
     ]
    },
@@ -2674,16 +2673,6 @@
     1396,
     -3221
    ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_rural",
-   "lane": "west",
-   "corner": [
-    1396,
-    -3218
-   ],
    "turn": 0,
    "dy": 9
   },
@@ -2692,7 +2681,7 @@
    "lane": "west",
    "corner": [
     1393,
-    -3218
+    -3221
    ],
    "turn": 0,
    "dy": 6
@@ -2702,10 +2691,20 @@
    "lane": "west",
    "corner": [
     1390,
-    -3218
+    -3221
    ],
    "turn": 0,
    "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3221
+   ],
+   "turn": 90,
+   "dy": 3
   },
   {
    "name": "road_rural",
@@ -2734,26 +2733,6 @@
     1387,
     -3212
    ],
-   "turn": 90,
-   "dy": 2
-  },
-  {
-   "name": "road_rural",
-   "lane": "west",
-   "corner": [
-    1387,
-    -3209
-   ],
-   "turn": 90,
-   "dy": 2
-  },
-  {
-   "name": "road_rural",
-   "lane": "west",
-   "corner": [
-    1387,
-    -3206
-   ],
    "turn": 0,
    "dy": 2
   },
@@ -2762,7 +2741,7 @@
    "lane": "west",
    "corner": [
     1384,
-    -3206
+    -3212
    ],
    "turn": 0,
    "dy": 3
@@ -2772,27 +2751,27 @@
    "lane": "west",
    "corner": [
     1381,
-    -3206
+    -3212
    ],
    "turn": 0,
-   "dy": 2
+   "dy": 3
   },
   {
    "name": "road_rural",
    "lane": "west",
    "corner": [
     1378,
-    -3206
+    -3212
    ],
    "turn": 0,
-   "dy": 2
+   "dy": 3
   },
   {
    "name": "road_rural",
    "lane": "west",
    "corner": [
     1375,
-    -3206
+    -3212
    ],
    "turn": 0,
    "dy": 2
@@ -2802,7 +2781,7 @@
    "lane": "west",
    "corner": [
     1372,
-    -3206
+    -3212
    ],
    "turn": 0,
    "dy": 2
@@ -2812,7 +2791,7 @@
    "lane": "west",
    "corner": [
     1369,
-    -3206
+    -3212
    ],
    "turn": 0,
    "dy": 2
@@ -2822,17 +2801,17 @@
    "lane": "west",
    "corner": [
     1366,
-    -3206
+    -3212
    ],
    "turn": 0,
-   "dy": 1
+   "dy": 2
   },
   {
    "name": "road_rural",
    "lane": "west",
    "corner": [
     1363,
-    -3206
+    -3212
    ],
    "turn": 0,
    "dy": 1
@@ -2842,10 +2821,30 @@
    "lane": "west",
    "corner": [
     1360,
-    -3206
+    -3212
    ],
    "turn": 0,
    "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3212
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3209
+   ],
+   "turn": 90,
+   "dy": 0
   },
   {
    "name": "road_rural",
@@ -5639,6 +5638,356 @@
   },
   {
    "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3617
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3614
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3611
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3608
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3605
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3602
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3599
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3596
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3593
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3590
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3587
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3584
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3581
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3578
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3575
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3572
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3569
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3566
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3563
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3560
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3557
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3554
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3551
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3548
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3545
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3542
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3539
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3536
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3533
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3530
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3527
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3524
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1309,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1312,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "the north gate",
+   "corner": [
+    1315,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
    "lane": "granary",
    "corner": [
     1378,
@@ -5969,60 +6318,30 @@
   },
   {
    "name": "road_rural",
-   "lane": "smial",
+   "lane": "hole_c",
    "corner": [
     1387,
-    -3218
+    -3221
    ],
    "turn": 0,
    "dy": 3
   },
   {
    "name": "road_rural",
-   "lane": "smial",
+   "lane": "hole_c",
    "corner": [
     1390,
-    -3218
+    -3221
    ],
    "turn": 0,
    "dy": 4
   },
   {
    "name": "road_rural",
-   "lane": "smial",
+   "lane": "hole_c",
    "corner": [
     1393,
-    -3218
-   ],
-   "turn": 0,
-   "dy": 6
-  },
-  {
-   "name": "road_rural",
-   "lane": "smial",
-   "corner": [
-    1387,
-    -3218
-   ],
-   "turn": 0,
-   "dy": 3
-  },
-  {
-   "name": "road_rural",
-   "lane": "smial",
-   "corner": [
-    1390,
-    -3218
-   ],
-   "turn": 0,
-   "dy": 4
-  },
-  {
-   "name": "road_rural",
-   "lane": "smial",
-   "corner": [
-    1393,
-    -3218
+    -3221
    ],
    "turn": 0,
    "dy": 6
@@ -6124,6 +6443,16 @@
    "run": "the High Hay, north",
    "corner": [
     1301,
+    -3620
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "hedge_gate",
+   "run": "the High Hay, north",
+   "corner": [
+    1303,
     -3620
    ],
    "turn": 0,
@@ -6938,6 +7267,46 @@
    ],
    "turn": 90,
    "dy": 9
+  },
+  {
+   "name": "hedge_wall",
+   "run": "the corner of the ring",
+   "corner": [
+    1509,
+    -3151
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "hedge_gate",
+   "run": "the corner of the ring",
+   "corner": [
+    1511,
+    -3151
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "hedge_wall_3",
+   "run": "the corner of the ring",
+   "corner": [
+    1525,
+    -3151
+   ],
+   "turn": 0,
+   "dy": 7
+  },
+  {
+   "name": "hedge_wall_2",
+   "run": "the corner of the ring",
+   "corner": [
+    1531,
+    -3154
+   ],
+   "turn": 90,
+   "dy": 8
   }
  ]
 }

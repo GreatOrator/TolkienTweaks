@@ -60,18 +60,18 @@ WOOD = PLANMOD.WOOD                       # the Old Forest's west edge: the town
 #: should open onto - the lane a hobbit walks up to it by. The corner is the intent, not the answer.
 PLOTS = [
     ("bucklebury_farm", 1306, -3466, 0, "east"),
-    ("byre", 1306, -3390, 270, "east"),
+    ("byre", 1306, -3390, 270, "east", -4),
     ("granary", 1362, -3386, 270, "east"),
-    ("burrow", 1462, -3395, 90, "west"),
+    ("burrow", 1462, -3395, 90, "west", -3),
     ("hole_a", 1396, -3358, 90, "east"),
     ("hole_b", 1460, -3366, 90, "west"),
     ("hole_c", 1502, -3340, 90, "west"),
-    ("silver_tournament_pavilion", 1306, -3292, 0, "east"),
+    ("silver_tournament_pavilion", 1306, -3292, 0, "east", -2),
     ("burrow", 1360, -3304, 270, "east"),
     ("ttmhouse_hobbit", 1452, -3304, 0, "west"),
     ("smial", 1391, -3275, 270, "east"),
     ("hole_a", 1352, -3240, 90, "east"),
-    ("smial", 1370, -3226, 270, "east"),
+    ("hole_c", 1370, -3226, 270, "east"),
     ("hole_b", 1330, -3190, 270, "east"),
     ("hole_c", 1348, -3172, 270, "east"),
 ]
@@ -202,7 +202,7 @@ def main(argv):
     pin_ground = ground.at(*PIN)["height"]
     pin_y = pin_ground + 1
 
-    for piece, x, z, turn, front in PLOTS:
+    for piece, x, z, turn, front, *lift in PLOTS:
         size, cells = sizes[piece], reads[piece]
         bottoms = sorted({d["lower"][1] for d in door_read(cells, size)})
         lowest = min(pos[1] for pos in cells)
@@ -255,6 +255,9 @@ def main(argv):
             problems.append("%s at %d, %d finds no corner it fits in within 140 blocks" % (piece, x, z))
             continue
         corner, box, move = best
+        if lift and lift[0]:
+            notes.append("%s is set %+d course(s) by hand, off the ground its doors gave it"
+                         % (piece, lift[0]))
         if move != (0, 0):
             notes.append("%s moves %+d, %+d from the drawing's %d, %d, to %d, %d: its own box is %d by %d"
                          % (piece, move[0], move[1], x, z, corner[0], corner[1], box[2], box[3]))
@@ -278,6 +281,11 @@ def main(argv):
         frontage = stats([ground.at(cx, cz)["height"] for cx, cz in inside]) if inside else None
         datum = frontage["middle"] if frontage else box_read["middle"]
         y = datum - stand
+        # The owner's own look at the town: a piece that stands a course or two proud of its ground is named here
+        # and set down by that many courses, which the survey cannot know from a height sample.
+        down = lift[0] if lift else 0
+        if down:
+            y += down
 
         wet = sum(1 for cx, cz in cells_of(box)
                   if ground.at(cx, cz)["flags"] & (RIVER | SHORE | SEA))
@@ -312,7 +320,10 @@ def main(argv):
     STEP = 3                            # the lattice a lane is walked on: one tile's width, so rows abut
     SPUR = 9                            # a door's spur runs nine blocks out, three cells
     CELLS = ROAD["road_rural"][0] // STEP    # lattice cells a tile reaches: one, so a row cannot reach a plot
-    GATES = ((16, 100), (88, 462))                    # from the pin: the bridge's north gate, the south gate
+    # The lane's two ends, from the pin: the west lane's head at 1,316, -3,520 and the south gate at 1,388,
+    # -3,158. The north gate the owner pointed at on 8 December 2026 is a third: it is walked out to below,
+    # because a lane that starts at the town's own head leaves the High Hay with no way through it.
+    GATES = ((16, 100), (88, 462))
 
     for name, (length, across) in ROAD.items():
         tile, _ = template(name)
@@ -490,6 +501,35 @@ def main(argv):
             spur_rows.append(dict(piece="road_rural", corner=list(corner), turn=turn, dy=dy,
                                   lane=front["piece"], box=box, drop=drop, front=front))
 
+    # --- the north gate's approach ---------------------------------------------------------------
+    # The owner's north gate is in the High Hay's north run at 1,312, -3,616, and the west lane's head is 96
+    # blocks south of it: the lane began inside the town, so the wall had no opening. This walks the first three
+    # rows of it out to the wall on the lanes' own lattice. The cell is the one whose three blocks stand inside
+    # the gate's own arch - the gate is cut into the middle of its 16-long tile, six wide - and the last two cells
+    # step across to the lane's head so the two runs abut.
+    NORTH_GATE = (9, 4)          # blocks from the pin: the lane cell under the gate's arch, 1,309, -3,616
+    north_gate = cell_of(lowx + NORTH_GATE[0], lowz + NORTH_GATE[1])
+    lane_head = cell_of(lowx + GATES[0][0], lowz + GATES[0][1])
+    approach = []
+    at = (north_gate[0], north_gate[1])
+    while at[1] <= lane_head[1]:
+        approach.append(at)
+        at = (at[0], at[1] + 1)
+    for i in range(north_gate[0] + 1, lane_head[0] + 1):
+        approach.append((i, lane_head[1]))
+    for i, j in approach:
+        corner = (lowx + i * STEP, lowz + j * STEP)
+        box = rect(corner, (ROAD["road_rural"][0], 1, ROAD["road_rural"][1]), 0)
+        dy, drop = road_dy(box)
+        if dy is None:
+            problems.append("the north gate's approach at %d, %d runs out of the survey window"
+                            % (corner[0], corner[1]))
+            continue
+        lane_rows.append(dict(piece="road_rural", corner=list(corner), turn=0, dy=dy, lane="the north gate",
+                              box=box, drop=drop))
+    notes.append("the north gate's approach is %d road_rural rows from z %d to the lane's head at %d, -3,520"
+                 % (len(approach), lowz + north_gate[1] * STEP, lowx + lane_head[0] * STEP))
+
     lanes = lane_rows + spur_rows
     paved = set()
     for row in lane_rows:
@@ -645,6 +685,44 @@ def main(argv):
     hay_rows += hedge_run(PLANMOD.HAY_SOUTH, "x", SITE[1] + SITE[3] - 1, -1, "the High Hay, south")
     hay_rows += hedge_run(EAST_HAY, "z", PLANMOD.WOOD - HEDGE_DEEP, -1, "the ring, the wood's side")
 
+    # --- the ring's south-east corner: filled, and gated -----------------------------------------
+    # The south run's last tile stops at x 1,524 and the wood's run at z -3,151, so the corner stood open with a
+    # pocket in it - the hole in the High Hay the owner photographed on 8 December 2026, its mouth at 1,518..1,529,
+    # -3,152. A tile one bay in from the line closes the pocket, the corner tile closes the way to the wood's run,
+    # and the owner asked for a gate in it as well: the tile goes down first and its gate over it, the way a lane's
+    # crossing is laid, so the pass opens the gate through the wall.
+    CORNER = SITE[1] + SITE[3] - 9                  # the south line one bay in: z -3,151
+    CORNER_TILES = [
+        ("hedge_wall", (1525 - HEDGE_LONG, CORNER), 0, True),        # 1,509, -3,151, under the gate
+        ("hedge_wall_3", (1525, CORNER), 0, False),                  # 1,525, -3,151, the corner itself
+        ("hedge_wall_2", (PLANMOD.WOOD - HEDGE_DEEP, CORNER - 3), 90, False),   # 1,531, -3,154, the wood's line
+    ]
+    for name, corner, turn, gated in CORNER_TILES:
+        size, _ = template(name)
+        box = rect(corner, size, turn)
+        dy, drop = road_dy(box)
+        if dy is None:
+            problems.append("%s at %d, %d runs out of the survey window" % (name, corner[0], corner[1]))
+            continue
+        hay_rows.append(dict(piece=name, corner=list(corner), turn=turn, dy=dy, hedge="the corner of the ring",
+                             box=box, drop=drop, gate=True))
+        if not gated:
+            continue
+        gate_size, _ = template("hedge_gate")
+        gate = (corner[0] + (HEDGE_LONG - gate_size[0]) // 2, corner[1])
+        hay_rows.append(dict(piece="hedge_gate", corner=list(gate), turn=0, dy=dy,
+                             hedge="the corner of the ring", box=rect(gate, gate_size, 0), drop=drop))
+        notes.append("the ring's south-east corner is closed at %d, %d, at %d, %d and at %d, %d, with the owner's"
+                     " gate at %d, %d cut into the south line's tile"
+                     % (CORNER_TILES[0][1][0], CORNER_TILES[0][1][1], CORNER_TILES[1][1][0],
+                        CORNER_TILES[1][1][1], CORNER_TILES[2][1][0], CORNER_TILES[2][1][1], gate[0], gate[1]))
+    for name in ("the High Hay, north", "the High Hay, south", "the ring, the wood's side",
+                 "the corner of the ring"):
+        mine = [row for row in hay_rows if row["hedge"] == name]
+        notes.append("%s is %d rows: %d of the ring's hedge tiles and %d piers"
+                     % (name, len(mine), sum(1 for row in mine if row["piece"] != PIER),
+                        sum(1 for row in mine if row["piece"] == PIER)))
+
     for row in hay_rows:
         # A hedge stands on one course as a lane does, so a tile whose own line falls more than a course cannot be
         # set flat: report it where the road tiles are reported, with the length it falls across.
@@ -673,11 +751,6 @@ def main(argv):
         if wet:
             problems.append("%s at %d, %d stands over %d wet column(s)"
                             % (row["piece"], row["corner"][0], row["corner"][1], wet))
-    for name in ("the High Hay, north", "the High Hay, south", "the ring, the wood's side"):
-        mine = [row for row in hay_rows if row["hedge"] == name]
-        notes.append("%s is %d rows: %d of the ring's hedge tiles and %d piers"
-                     % (name, len(mine), sum(1 for row in mine if row["piece"] != PIER),
-                        sum(1 for row in mine if row["piece"] == PIER)))
 
     # --- the ferry: the town's landing on the Brandywine, twice over ------------------------------
     # The owner marked two blocks on the bank - 1,291, -3,211 and 1,206, -3,163 - and asked for one `buckleburyferry` at

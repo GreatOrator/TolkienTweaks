@@ -10,6 +10,8 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
@@ -118,6 +120,18 @@ public final class BuckleburyPlots {
     private static final int CLEAR_BAND = 8;
     /** How far over a column's top the site clear looks for the country's growth, in blocks. */
     private static final int CLEAR_REACH = 28;
+    /**
+     * How tall a gate's opening is where its own file has no ceiling over that column, in courses.
+     * <p>
+     * A gate is a wooden frame in a hedge, and the hedge tile it is laid over is nine courses; its own arch is
+     * empty to the sky in the middle of it, so the tile's hedge has to come out to this height or the gate reads as
+     * filled. The courses above it are left standing, which is the hedge's own lintel over the opening.
+     */
+    private static final int GATE_HEIGHT = 7;
+    /** How far under a row the pass will carry the ground up to it, in courses. */
+    private static final int FOOT_REACH = 12;
+    /** The gate of a hedge run: a plan row that opens the wall tile laid just before it. */
+    private static final String GATE = "hedge_gate";
     /** One piece of the plan: its template, its corner from the pin, and its turn. */
     private record Piece(String name, int dx, int dy, int dz, Rotation turn) {
     }
@@ -345,6 +359,162 @@ public final class BuckleburyPlots {
         template.placeInWorld(level, origin, origin, settings, level.getRandom(), 2 | 16);
     }
 
+    /** A row's footprint in the world, as x, z, far x, far z, read from its template and its turn. */
+    @Nullable
+    private static int[] footprint(ServerLevel level, Piece piece) {
+        Vec3i size = size(level, piece.name());
+        if (size == null) return null;
+        boolean turned = piece.turn() == Rotation.CLOCKWISE_90 || piece.turn() == Rotation.COUNTERCLOCKWISE_90;
+        int wide = turned ? size.getZ() : size.getX();
+        int deep = turned ? size.getX() : size.getZ();
+        BlockPos at = PIN.offset(piece.dx(), piece.dy(), piece.dz());
+        return new int[]{at.getX(), at.getZ(), at.getX() + wide - 1, at.getZ() + deep - 1};
+    }
+
+    /** A template column turned the way the row is laid, relative to the row's corner: the pass' x of it. */
+    private static int turnedX(Rotation turn, int sizeX, int sizeZ, int x, int z) {
+        return switch (turn) {
+            case CLOCKWISE_90 -> sizeZ - 1 - z;
+            case CLOCKWISE_180 -> sizeX - 1 - x;
+            case COUNTERCLOCKWISE_90 -> z;
+            default -> x;
+        };
+    }
+
+    /** A template column turned the way the row is laid, relative to the row's corner: the pass' z of it. */
+    private static int turnedZ(Rotation turn, int sizeX, int sizeZ, int x, int z) {
+        return switch (turn) {
+            case CLOCKWISE_90 -> x;
+            case CLOCKWISE_180 -> sizeZ - 1 - z;
+            case COUNTERCLOCKWISE_90 -> sizeX - 1 - x;
+            default -> z;
+        };
+    }
+
+    /**
+     * Opens a gate through the hedge tile it was laid over.
+     * <p>
+     * The tile goes down first and the gate over it, because the gate is five across and a tile sixteen: a gate in the
+     * tile's place leaves eleven blocks of hole in the wall. But a template's air is not placed - {@code
+     * StructureTemplate} writes the blocks and leaves the air as it finds it - so the tile's hedge is still standing in
+     * the gate's own arch, and the gate reads as filled, which is what the owner photographed in the south run on
+     * 8 December 2026.
+     * <p>
+     * So the arch is cut back out, from the gate's own file rather than from a number: every column of the gate is read
+     * for the lowest block it has, and a column whose lowest block stands over the row's own course is opened from that
+     * course up to just under it. A column the gate has no block in at all is opened to {@link #GATE_HEIGHT}, and the
+     * courses above that are left standing as the wall's lintel. Only columns inside the wall tile's own footprint are
+     * touched, so a gate beside another run cannot take a notch out of it.
+     *
+     * @return how many blocks of the wall were taken out of the opening
+     */
+    private static int openArch(ServerLevel level, Piece piece, int[] wall) throws IOException {
+        Identifier file = Identifier.fromNamespaceAndPath(MODID, "structure/" + TEMPLATES + piece.name() + ".nbt");
+        CompoundTag tag;
+        try (InputStream stream = level.getServer().getResourceManager().getResourceOrThrow(file).open()) {
+            tag = NbtIo.readCompressed(stream, NbtAccounter.unlimitedHeap());
+        } catch (IOException | RuntimeException unreadable) {
+            LOGGER.warn("Bucklebury's ribbon: {} cannot be read, so its arch is not opened: {}", file,
+                    unreadable.getMessage());
+            return 0;
+        }
+        ListTag palette = tag.getList("palette").orElseGet(ListTag::new);
+        String[] names = new String[palette.size()];
+        for (int index = 0; index < palette.size(); index++) {
+            names[index] = palette.getCompoundOrEmpty(index).getStringOr("Name", "");
+        }
+        ListTag cells = tag.getList("blocks").orElseGet(ListTag::new);
+        Map<Long, Integer> lowest = new HashMap<>();
+        for (int index = 0; index < cells.size(); index++) {
+            CompoundTag cell = cells.getCompoundOrEmpty(index);
+            int state = cell.getIntOr("state", -1);
+            if (state < 0 || state >= names.length) continue;
+            String name = names[state];
+            if (name.endsWith(":air") || name.endsWith("cave_air") || name.endsWith("void_air")) continue;
+            ListTag pos = cell.getList("pos").orElseGet(ListTag::new);
+            if (pos.size() < 3) continue;
+            int x = pos.getIntOr(0, 0);
+            int y = pos.getIntOr(1, 0);
+            int z = pos.getIntOr(2, 0);
+            long key = ((long) x << 32) | (z & 0xFFFFFFFFL);
+            Integer was = lowest.get(key);
+            if (was == null || y < was) lowest.put(key, y);
+        }
+        Vec3i shape = size(level, piece.name());
+        if (shape == null) return 0;
+        int sizeX = shape.getX();
+        int sizeZ = shape.getZ();
+        BlockPos at = PIN.offset(piece.dx(), piece.dy(), piece.dz());
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int opened = 0;
+        for (int x = 0; x < sizeX; x++) {
+            for (int z = 0; z < sizeZ; z++) {
+                Integer bottom = lowest.get(((long) x << 32) | (z & 0xFFFFFFFFL));
+                int height = bottom == null ? GATE_HEIGHT : bottom;
+                if (height <= 0) continue;
+                int worldX = at.getX() + turnedX(piece.turn(), sizeX, sizeZ, x, z);
+                int worldZ = at.getZ() + turnedZ(piece.turn(), sizeX, sizeZ, x, z);
+                if (worldX < wall[0] || worldX > wall[2] || worldZ < wall[1] || worldZ > wall[3]) continue;
+                for (int y = at.getY(); y < at.getY() + Math.min(height, GATE_HEIGHT); y++) {
+                    if (y >= level.getMaxY() || !level.hasChunkAt(cursor.set(worldX, y, worldZ))) continue;
+                    if (level.getBlockState(cursor).isAir()) continue;
+                    level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2 | 16);
+                    opened++;
+                }
+            }
+        }
+        return opened;
+    }
+
+    /**
+     * Carries the ground up under a row that was laid over air.
+     * <p>
+     * A lane graded to a knoll's skirt is laid at one course across its whole three blocks, and the ground under it can
+     * stand a course or two lower - or be open to a cave the cut has met - so the row reads as a bridge with a void
+     * beneath it, which is what the owner photographed at Brandy Hall's side. A foot is the other half of the knoll's
+     * bed: every column of the row is read down through air, and the air is filled with the first ground found below it,
+     * so the row stands on the country rather than over it. Nothing solid is replaced, water stops the walk, and a
+     * column whose ground is deeper than {@link #FOOT_REACH} is left alone.
+     *
+     * @return how many blocks of ground were carried up
+     */
+    private static int footRows(ServerLevel level, Piece piece) {
+        Vec3i size = size(level, piece.name());
+        if (size == null) return 0;
+        boolean turned = piece.turn() == Rotation.CLOCKWISE_90 || piece.turn() == Rotation.COUNTERCLOCKWISE_90;
+        int wide = turned ? size.getZ() : size.getX();
+        int deep = turned ? size.getX() : size.getZ();
+        BlockPos at = PIN.offset(piece.dx(), piece.dy(), piece.dz());
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int[] air = new int[FOOT_REACH];
+        int laid = 0;
+        for (int dx = 0; dx < wide; dx++) {
+            for (int dz = 0; dz < deep; dz++) {
+                int x = at.getX() + dx;
+                int z = at.getZ() + dz;
+                if (!level.hasChunkAt(cursor.set(x, at.getY() - 1, z))) continue;
+                int count = 0;
+                BlockState body = null;
+                for (int y = at.getY() - 1; y >= at.getY() - FOOT_REACH && y > level.getMinY(); y--) {
+                    BlockState state = level.getBlockState(cursor.set(x, y, z));
+                    if (state.isAir() || (!state.isSolid() && state.getFluidState().isEmpty())) {
+                        if (count == FOOT_REACH) break;
+                        air[count++] = y;
+                        continue;
+                    }
+                    if (state.isSolid() && state.getFluidState().isEmpty()) body = state;
+                    break;
+                }
+                if (body == null) continue;
+                for (int index = 0; index < count; index++) {
+                    level.setBlock(cursor.set(x, air[index], z), body, 2 | 16);
+                    laid++;
+                }
+            }
+        }
+        return laid;
+    }
+
     /** Whether this world's ribbon has been laid to the end of its pass. */
     public static boolean complete(ServerLevel level) {
         return stands(level);
@@ -450,9 +620,10 @@ public final class BuckleburyPlots {
                 standing = null;
                 work.release(level);
                 note(level);
-                LOGGER.info("Bucklebury's ribbon stands at {} in {} ticks ({} s): {} rows of the plan",
+                LOGGER.info("Bucklebury's ribbon stands at {} in {} ticks ({} s): {} rows of the plan, and {} block(s)"
+                                + " of ground carried up under them",
                         PIN.toShortString(), work.ticks, String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D),
-                        work.read().pieces().size());
+                        work.read().pieces().size(), work.footed);
             }
         } catch (IOException unreadable) {
             LOGGER.warn("Bucklebury's ribbon could not be laid: {}", unreadable.getMessage());
@@ -498,6 +669,10 @@ public final class BuckleburyPlots {
         private final int chunkDeep;
         private int piece;
         private int askedUpto;
+        /** The footprint of the hedge tile laid last, x, z, far x, far z, for the gate row that follows it. */
+        private int[] lastHedge;
+        /** How many blocks of ground the pass carried up under the plan's rows. */
+        private int footed;
         /** 0 asking for ground, 1 clearing the site's growth, 2 building the hall's knoll, 3 laying the rows. */
         private int stage;
         /** How far along the site the clear has walked, in bands of its depth, and how much growth came off. */
@@ -682,6 +857,24 @@ public final class BuckleburyPlots {
                 int laid = foot(level, piece);
                 LOGGER.info("Bucklebury's ribbon: the ferry at {} is footed - {} block(s) of log carried down to the"
                         + " river's bed", PIN.offset(piece.dx(), piece.dy(), piece.dz()).toShortString(), laid);
+            }
+            // A gate is laid over its own wall tile, and its arch is air in its file: the tile's hedge is still
+            // standing in the opening, so the gate has to be opened through the wall it was laid in.
+            if (piece.name().startsWith("hedge_wall")) {
+                this.lastHedge = footprint(level, piece);
+            } else if (piece.name().equals(GATE) && this.lastHedge != null) {
+                int opened = openArch(level, piece, this.lastHedge);
+                if (opened > 0) {
+                    LOGGER.info("Bucklebury's ribbon: the gate at {} is opened - {} block(s) of the wall taken out of"
+                                    + " its arch", PIN.offset(piece.dx(), piece.dy(), piece.dz()).toShortString(),
+                            opened);
+                }
+                this.lastHedge = null;
+            } else {
+                this.lastHedge = null;
+            }
+            if (!piece.name().equals(HALL)) {
+                this.footed += footRows(level, piece);
             }
             return ++this.piece >= this.read.pieces().size();
         }

@@ -280,6 +280,16 @@ public final class Drape {
     private static final int COLUMN_DEPTH = 40;
 
     /**
+     * How far under a cap a cut fills back in, in courses.
+     * <p>
+     * A cut takes the country's skin off a terrace, and a cave under that skin is then open to the sky at the face:
+     * the owner's look at Brandy Hall's skirt on 8 December 2026 found the steps of the knoll with holes in them. The
+     * ground found under the cap is carried back up the courses just taken, and no further, so a terrace face is a
+     * bank rather than a cave mouth.
+     */
+    private static final int SEAL_DEPTH = 8;
+
+    /**
      * How far the clear over a small build reaches past its own footprint, in blocks, and how many courses over the
      * build's own top it reaches.
      * <p>
@@ -695,6 +705,7 @@ public final class Drape {
         }
         if (keep) {
             level.setBlock(cursor.set(x, cap, z), skin, Block.UPDATE_CLIENTS);
+            seal(level, cursor, x, z, cap);
             return taken;
         }
         cursor.set(x, cap - 1, z);
@@ -704,7 +715,37 @@ public final class Drape {
                 || below.is(Blocks.MYCELIUM) || below.is(Blocks.COARSE_DIRT);
         level.setBlock(cursor.set(x, cap, z),
                 grassy ? Blocks.GRASS_BLOCK.defaultBlockState() : below, Block.UPDATE_CLIENTS);
+        seal(level, cursor, x, z, cap);
         return taken;
+    }
+
+    /**
+     * Fills the courses a cut has opened under its own cap.
+     * <p>
+     * A column is cut from its surface down to the cap, and the cap is laid with the country's skin - but a cave the
+     * column crossed is air, and air under the new cap is a hole in the terrace face. This reads from the course under
+     * the cap downward while it finds air, stops at the first solid block, and fills the air it passed with that block.
+     * Water stops it, so a spring is never filled, and a column whose ground is deeper than {@link #SEAL_DEPTH} is left
+     * as it stands - a shaft is not a terrace.
+     *
+     * @return how many courses were filled
+     */
+    private static int seal(ServerLevel level, BlockPos.MutableBlockPos cursor, int x, int z, int cap) {
+        int[] air = new int[SEAL_DEPTH];
+        int count = 0;
+        for (int y = cap - 1; y > cap - 1 - SEAL_DEPTH && y > level.getMinY(); y--) {
+            BlockState state = level.getBlockState(cursor.set(x, y, z));
+            if (state.isAir()) {
+                air[count++] = y;
+                continue;
+            }
+            if (!state.isSolid() || !state.getFluidState().isEmpty()) return 0;
+            for (int index = 0; index < count; index++) {
+                level.setBlock(cursor.set(x, air[index], z), state, Block.UPDATE_CLIENTS);
+            }
+            return count;
+        }
+        return 0;
     }
 
     /**
