@@ -45,16 +45,20 @@ A piece's floor is the lowest course its doors stand at. y is the ground less th
 | hole_b | 1460, -3366 | 1460, -3366 | kept | 16 by 15 | west | 98 | 98..99 | 98 | 8 |
 | hole_c | 1502, -3340 | 1502, -3340 | kept | 16 by 15 | west | 101 | 100..101 | 101 | 11 |
 | silver_tournament_pavilion | 1306, -3292 | 1306, -3292 | kept | 43 by 49 | east | 89 | 88..89 | 89 | -1 |
-| burrow | 1352, -3304 | 1352, -3304 | kept | 32 by 26 | east | 93 | 92..93 | 93 | 3 |
+| burrow | 1360, -3304 | 1360, -3304 | kept | 32 by 26 | east | 94 | 93..94 | 94 | 4 |
 | ttmhouse_hobbit | 1452, -3304 | 1452, -3304 | kept | 28 by 29 | west | 99 | 99..99 | 99 | 9 |
 | smial | 1391, -3275 | 1391, -3275 | kept | 16 by 19 | east | 95 | 94..95 | 95 | 5 |
 | hole_a | 1352, -3240 | 1352, -3240 | kept | 16 by 15 | east | 91 | 91..91 | 91 | 1 |
-| smial | 1380, -3226 | 1380, -3226 | kept | 16 by 19 | east | 93 | 93..94 | 93 | 3 |
+| smial | 1370, -3226 | 1371, -3227 | +1, -1 | 16 by 19 | east | 93 | 92..93 | 93 | 3 |
 | hole_b | 1330, -3190 | 1330, -3190 | kept | 16 by 15 | east | 88 | 88..88 | 88 | -2 |
 | hole_c | 1348, -3172 | 1348, -3172 | kept | 16 by 15 | east | 89 | 89..90 | 89 | -1 |
 
+**What the pieces and the ground moved:**
+
+- smial moves +1, -1 from the drawing's 1370, -3226, to 1371, -3227: its own box is 16 by 19.
+
 ## The plan
 
-`structure/bucklebury/bucklebury.plots`, plan version 2: the site line, then one line a piece with its corner as blocks from the pin at 1300, -3620, its dy - the world y of the piece's course 0, less the pin's own block at 90 - and its quarter turns. No footprint is written: the width and the depth are the piece's own, which is what `tools/bucklebury_plan.py` reads when it draws, so the drawing and this table cannot disagree about a piece's size or its corner. A pass that reads a different version lays the town again; the version is bumped whenever a corner, a turn or a stand changes here.
+`structure/bucklebury/bucklebury.plots`, plan version 3: the site line, then one line a piece with its corner as blocks from the pin at 1300, -3620, its dy - the world y of the piece's course 0, less the pin's own block at 90 - and its quarter turns. No footprint is written: the width and the depth are the piece's own, which is what `tools/bucklebury_plan.py` reads when it draws, so the drawing and this table cannot disagree about a piece's size or its corner. A pass that reads a different version lays the town again; the version is bumped whenever a corner, a turn or a stand changes here.
 
 **Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts from but with no warp and no dress. No chunk of the site has been generated, nothing has been placed, and no block of the town has been walked.

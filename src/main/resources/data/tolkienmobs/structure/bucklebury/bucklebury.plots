@@ -6,7 +6,7 @@
 # one under the course its doors stand at, or the piece's own lowest course where it carries its bank.
 # No footprint is written - it is the piece's own, which is what the drawing reads. Written by
 # tools/bucklebury_plots.py --write; do not edit it by hand.
-version 2
+version 3
 site 0 0 278 478
 carn_village_farm 6 -4 154 0
 byre 6 -2 230 270
@@ -16,10 +16,10 @@ hole_a 96 6 262 90
 hole_b 160 8 254 90
 hole_c 202 11 280 90
 silver_tournament_pavilion 6 -1 328 0
-burrow 52 3 316 270
+burrow 60 4 316 270
 ttmhouse_hobbit 152 9 316 0
 smial 91 5 345 270
 hole_a 52 1 380 90
-smial 80 3 394 270
+smial 71 3 393 270
 hole_b 30 -2 430 270
 hole_c 48 -1 448 270

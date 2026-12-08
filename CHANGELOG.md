@@ -3,6 +3,27 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Bucklebury assembly pass exists, and its lanes are drawn from the doors rather than from the drawing.** New
+  `faction/BuckleburyPlots.java` reads `structure/bucklebury/bucklebury.plots` at plan version 3, which it pins: a file
+  at any other number is refused by name rather than guessed at. It awaits the ground a chunk a tick, stands each of
+  the 15 pieces on its own lowest course - nothing buried, so the byre's door ends up 13 courses above the lane and
+  the burrows' 6 - then cuts and paves two lanes. A lane is drawn to each door's *frontage*, the column just outside
+  its own piece's wall level with the door, because a piece carries its yard inside its footprint and the byre's door
+  sits 19 blocks inside its box. One route keeps to each half of the town, whatever way the doors it serves face, so
+  no leg has to cross the middle; each runs from the north gate at 16, 100 from the pin to the south gate at 96, 460
+  and visits its doors in order of z, as A* over the site's 278 by 478 grid with every plot's box and Brandy Hall's as
+  walls, eight ways, no corner cutting, eight a course of climb, collinear runs straightened - then five wide, gravel
+  through the middle, stone bricks at the kerb, stone under anything floating, two of air cleared over it, water and
+  unloaded ground passed over - with a three-wide spur from each frontage to the lane. Its command is
+  `/buckleburyplots raise` and its marker `_plots.txt`, both temporary until step 5 retires the old cut pass. Two
+  corners moved in `tools/bucklebury_plots.py` because the replay found lanes with nowhere to run: the smial at 1,380,
+  -3,226 stood four blocks off Brandy Hall's wall and the burrow at 1,352, -3,304 three off the tent's, so the plan
+  went to version 3. **Verified:** `./gradlew compileJava -x createMinecraftArtifacts` exits 0, and
+  `build/tmp/lane_check.py` - the pass's own rules replayed off-game over the survey raster - gives 5,426 lane
+  columns, 2,107 kerbs, 0 columns inside any piece or the hall, 0 refused legs and 15 of 15 doorways with paving at
+  their stop. **Not seen:** any of it in a world; the pass cannot run headless.
+
+
 - **The ribbon's plan drawing reads `bucklebury.plots` instead of keeping its own table of plots.** The placeholder
   `PLOTS` list in `tools/bucklebury_plan.py` is gone: the drawing now reads the file the assembly will lay, one row a
   piece, and takes each width and depth from the piece's own template - the plan writes no footprint at all - so the

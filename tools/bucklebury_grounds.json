@@ -11,7 +11,7 @@
  ],
  "pin_ground": 89,
  "pin_y": 90,
- "version": 2,
+ "version": 3,
  "plots": {
   "carn_village_farm@1306,-3466": {
    "piece": "carn_village_farm",
@@ -490,10 +490,10 @@
    },
    "onto": []
   },
-  "burrow@1352,-3304": {
+  "burrow@1360,-3304": {
    "piece": "burrow",
    "corner": [
-    1352,
+    1360,
     -3304
    ],
    "turn": 270,
@@ -504,13 +504,13 @@
     32
    ],
    "box": [
-    1352,
+    1360,
     -3304,
     32,
     26
    ],
    "drawn": [
-    1352,
+    1360,
     -3304
    ],
    "moved": [
@@ -522,22 +522,22 @@
    "sit": "bottom",
    "doorless": false,
    "bottom": 0,
-   "y": 93,
-   "dy": 3,
-   "ground": 93,
+   "y": 94,
+   "dy": 4,
+   "ground": 94,
    "box_ground": {
     "n": 832,
-    "low": 89,
-    "high": 93,
-    "middle": 91,
-    "mean": 91.1
+    "low": 90,
+    "high": 94,
+    "middle": 92,
+    "mean": 92.0
    },
    "frontage": {
     "n": 26,
-    "low": 92,
-    "high": 93,
-    "middle": 93,
-    "mean": 93.0
+    "low": 93,
+    "high": 94,
+    "middle": 94,
+    "mean": 93.8
    },
    "doors": {
     "count": 2,
@@ -732,11 +732,11 @@
    },
    "onto": []
   },
-  "smial@1380,-3226": {
+  "smial@1371,-3227": {
    "piece": "smial",
    "corner": [
-    1380,
-    -3226
+    1371,
+    -3227
    ],
    "turn": 270,
    "front": "east",
@@ -746,18 +746,18 @@
     16
    ],
    "box": [
-    1380,
-    -3226,
+    1371,
+    -3227,
     16,
     19
    ],
    "drawn": [
-    1380,
+    1370,
     -3226
    ],
    "moved": [
-    0,
-    0
+    1,
+    -1
    ],
    "floor": 1,
    "stand": 0,
@@ -769,17 +769,17 @@
    "ground": 93,
    "box_ground": {
     "n": 304,
-    "low": 91,
-    "high": 94,
+    "low": 90,
+    "high": 93,
     "middle": 92,
-    "mean": 92.5
+    "mean": 91.9
    },
    "frontage": {
     "n": 19,
-    "low": 93,
-    "high": 94,
+    "low": 92,
+    "high": 93,
     "middle": 93,
-    "mean": 93.2
+    "mean": 92.6
    },
    "doors": {
     "count": 2,

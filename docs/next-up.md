@@ -31,7 +31,8 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
 `tools/structure_view.py` at `docs/images/silver-tournament-pavilion.png`; its plot in the ribbon plan is 43 by 49 at
 1,306, -3,292.
 **The order of work, and it is this order:**
-1. **The plot table is written** - 8 December 2026 - at plan version 2,
+1. **The plot table is written** - 8 December 2026 - at plan version 3 (version 2 was the corners as blocks from
+   the pin; version 3 moved two of them, see step 2),
    `structure/bucklebury/bucklebury.plots`. `tools/bucklebury_plots.py` is the pass that wrote it: it reads each
    chosen piece's own size, its doors and their courses out of `structure/bucklebury/` (the ten pieces copied there
    from `micheldelving/`, the farm from `carndum/`), sets every one on the ground `ArdaMap.sample` puts under its
@@ -50,18 +51,40 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    buried; three kinds of piece then have their doors above the lane - the byre's 13 courses, the burrows' 6, the
    granary's 3 - and the lane has to meet them.
 
-2. the assembly pass, modelled on `MichelDelving`'s: await ground, lay the lanes and the plots, then the hedge ring,
-   then the High Hay's two runs, then the knoll and the hall on it;
-3. the lanes as `RoadPlan` routes between pins wherever they wander off a grid, which is what "wandering rather than
-   polygonal" already has machinery for - and they are needed: the drawn routes cross the byre's box and Brandy
-   Hall's, so the lanes are re-drawn from the placed plots, each one reaching the door fronts the table records;
+2. **The assembly pass exists** - 8 December 2026 - as `faction/BuckleburyPlots.java`, modelled on `MichelDelving`'s:
+   it reads `bucklebury.plots` at plan version 3 and refuses any other number by name, awaits the ground a chunk a
+   tick, stands every piece on its own lowest course (nothing buried; the byre's door is then 13 courses above the
+   lane, the burrows' 6, the granary's 3), cuts the two lanes, then paves. Its command is `/buckleburyplots raise`,
+   temporary until the old cut pass is retired in step 5, and its marker is `_plots.txt` beside the plan.
+   **A lane is drawn from a door's frontage, not from the doorway:** the column just outside its own piece's wall,
+   level with the door, clamped inside that wall, because a piece carries its yard inside its footprint - the byre's
+   door stands 19 blocks inside its box, so a lane drawn to the doorway would run through the byre. A lane keeps to
+   its own half of the town whatever way the doors it serves face, so no leg ever has to cross the middle: two routes
+   from the bridge's north gate at 16, 100 from the pin to the south gate at 96, 460, each visiting its doors in
+   order of z, A* over the site's 278 by 478 grid with every plot's box and Brandy Hall's as walls, eight ways, no
+   corner cutting, eight a course of climb, collinear runs straightened; then five wide - gravel through the middle,
+   stone bricks at the kerb, stone under anything floating, two of air cleared over it, water and unloaded ground
+   passed over - and a three-wide spur from each frontage out to the lane.
+   **What the replay changed:** the first routes refused five legs at the south end - the smial at 1,380, -3,226
+   stood four blocks off Brandy Hall's wall, and the burrow at 1,352, -3,304 three off the tent's, and a five-wide
+   lane needs more than that. Both corners moved in `tools/bucklebury_plots.py` (the fitter took them to 1,371,
+   -3,227 and 1,360, -3,304) and the plan went to version 3. `docs/images/bucklebury-ribbon-plan.png` is redrawn.
+   **Seen:** `./gradlew compileJava -x createMinecraftArtifacts` exits 0; `build/tmp/lane_check.py`, which replays
+   the pass's own rules off-game over the survey raster, reads 5,426 lane columns with 2,107 kerbs, 0 columns inside
+   any piece or Brandy Hall's box, 0 refused legs, 15 of 15 doorways with paving at their stop, lanes spanning x
+   1,314..1,522 by z -3,522..-3,153. **Not seen:** a block of it in a world - the pass cannot run headless.
+   **Still to come in the pass:** the hedge ring, the High Hay's two runs, and the knoll and the hall on it;
+3. the lanes as `RoadPlan` routes between pins wherever they wander off a grid - **folded into step 2** for the town's
+   own two lanes, which are A* over the site's grid because every plot's box is already a wall there; `RoadPlan`
+   pins are only wanted if a route has to leave that grid;
 4. Brandy Hall lifted: `HALL_AT` and `Bucklebury.drape` against the new box and floor, the ring lane graded to it;
 5. **only then** stop the old town - `Bucklebury.autospawn` off for the old cut, and the old footprint's chunks
    trimmed out of the saves the way the Old Forest was (backup folder first, `tools/chunk_trim.py`, and the town's
    and the mustering hall's notes taken with it);
 6. the first generation, then the owner's look, then tweaks.
-**Nothing of this is built:** the old town still raises where it was, no piece is placed, the hall is not lifted, the
-hedge and the lanes are not laid and no chunk is cleared. **Seen:** the site's numbers off the sample and the
+**What is built:** the plan at version 3, the assembly pass (`/buckleburyplots raise`) with its two lanes, and the
+drawing. **What is not:** no piece is placed in a world, the hall is not lifted, the hedge and the High Hay are not
+laid, the old town still raises where it was and no chunk is cleared. **Seen:** the site's numbers off the sample and the
 drawing. **Not seen:** any of it in a world.
 
 **The Shire's countries stand where the reference has them, and the Withywindle runs from the new wood.**

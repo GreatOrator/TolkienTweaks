@@ -49,7 +49,7 @@ HAY = [PLANMOD.HAY_NORTH, PLANMOD.HAY_SOUTH]
 
 MAGIC = 0x41524441
 LAND, RIVER, SHORE, SEA = 1, 2, 4, 8
-PLAN_VERSION = 2      # bumped when the corners became blocks from the pin, as the header says
+PLAN_VERSION = 3      # three: a corner moved, and the plan's corners are blocks from the pin
 GAP = 3                                   # clear blocks between two plots
 HAY_CLEAR = 5                             # clear blocks from either High Hay run
 HALL_CLEAR = 4                            # clear blocks from Brandy Hall's box
@@ -67,11 +67,11 @@ PLOTS = [
     ("hole_b", 1460, -3366, 90, "west"),
     ("hole_c", 1502, -3340, 90, "west"),
     ("silver_tournament_pavilion", 1306, -3292, 0, "east"),
-    ("burrow", 1352, -3304, 270, "east"),
+    ("burrow", 1360, -3304, 270, "east"),
     ("ttmhouse_hobbit", 1452, -3304, 0, "west"),
     ("smial", 1391, -3275, 270, "east"),
     ("hole_a", 1352, -3240, 90, "east"),
-    ("smial", 1380, -3226, 270, "east"),
+    ("smial", 1370, -3226, 270, "east"),
     ("hole_b", 1330, -3190, 270, "east"),
     ("hole_c", 1348, -3172, 270, "east"),
 ]
