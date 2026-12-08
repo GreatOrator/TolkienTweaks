@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The search's javadoc names the road's own ends.** `RoadCommands.walk`'s comment still described the A* as
+  running "from the path's last block" down the mountain and making the road run "away from the path and
+  along the face" - the old valley's road - where the search starts at the block the road stops on, 6586,
+  -3465, and runs to its far end. The sentence now says the ends, not the path's face. **Checked:**
+  prose only; `compileJava` exit 0.
 - **The grade is illustrated with the new road's ends, and the old pass's wall is labelled as history.**
   `docs/commands.md` and `RoadCommands`' javadoc argued for grading with the old valley's figures - 134 at the
   path's last block, 109 six blocks out, the river at 74, sixty blocks to lose over 145 - and called the road

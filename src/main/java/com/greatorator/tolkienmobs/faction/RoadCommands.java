@@ -1853,11 +1853,12 @@ public final class RoadCommands {
     }
 
     /**
-     * Finds the way down the mountain: an A* walk from the path's last block to the run-in onto the bridge,
-     * over the live heightmap, that prefers level ground and pays for every block of rise or fall.
+     * Finds the way: an A* walk from the road's first block to its far end - or, where it crosses water, to the
+     * run-in onto the bridge - over the live heightmap, preferring level ground and paying for every block of
+     * rise or fall.
      * <p>
-     * That is what makes the road run away from the path and along the face instead of dropping off it. The
-     * cost of a step is its length, plus twelve times the square of any grade steeper than {@link #TARGET_GRADE},
+     * That is what keeps the road running along the contours instead of dropping off the face. The cost of a
+     * step is its length, plus twelve times the square of any grade steeper than {@link #TARGET_GRADE},
      * plus a little for every change of direction. A wall face is therefore not something the walk will fall
      * down: it runs along the contours, turns where the fall line is too steep to take, and comes back lower - a
      * switchback, which is the road alternative to a hole in the grade or an embankment forty blocks tall. Water is refused
