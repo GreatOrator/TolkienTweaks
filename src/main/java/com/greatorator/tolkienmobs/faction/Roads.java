@@ -827,13 +827,13 @@ public final class Roads {
      * stops a margin past the ring, in country the town leaves as it found it, and the arrival is laid when it stands.
      * <p>
      * The distance is measured from the block the road meets the town on, and the table names a gate or a hall front on
-     * the footprint's own edge rather than a block inside the town, so forty back from there stood outside a ring of
-     * thirty-two: eight blocks of margin. The ring went to sixty with the mountain on 26 November 2026 and this number
-     * did not follow it, so the last twenty blocks of the ring are graded ahead of a town that is still going up and
-     * that town's own dressing can take them out - the hold is short of its own margin until it is raised past sixty.
+     * the footprint's own edge rather than a block inside the town, so sixty-eight back from there clears the ring by
+     * eight. That eight is all the number has ever been: it was forty while the ring was thirty-two, and forty stayed
+     * where it was when the ring went to sixty with the mountain on 26 November 2026, which left the last twenty blocks
+     * of the ring graded ahead of a town that was still going up and that town's own dressing free to take them out.
      * A road that ended deep inside a town would have to have its hold measured from the footprint instead.
      */
-    static final int SHORT_OF_TOWN = 40;
+    static final int SHORT_OF_TOWN = 68;
 
     /**
      * The towns a road runs between, and the ground each of them is met on, by the road it is a section of.

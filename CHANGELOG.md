@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The road's hold clears the ring again: `SHORT_OF_TOWN` goes 40 to 68, eight past `DRAPE_REACH`'s sixty.**
+  Forty was that same eight-block margin when the ring was thirty-two, and it stayed forty when the ring went to sixty
+  with the mountain on 26 November, so the last twenty blocks of the ring were graded ahead of a town that was still
+  going up and that town's own dressing could take them out - the very stretch the hold exists to keep a road off. The
+  constant is 68 now and its javadoc says what the number is rather than what it is short of: sixty-eight back from
+  the block the road meets the town on, measured there because the table names a gate or a hall front on the
+  footprint's own edge rather than a block inside the town. **Checked:** `CityCommands.DRAPE_REACH` 60 and
+  `Roads.SHORT_OF_TOWN` 68, read from the source; `compileJava` exit 0, one constant and one comment. Nothing was
+  planned or laid in a world, so the wider stop is unread.
+
 - **The reach's comments say sixty now, and the road's hold says what that ring does to it.**
   `CityCommands.DRAPE_REACH` is 60 while its javadoc still argued for thirty-two - the number it was before
   26 November, when the ring was cut back because at sixty-four it settled the ground over the branch the river left
