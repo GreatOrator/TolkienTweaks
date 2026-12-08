@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bucklebury's hedge ring and the High Hay are plan rows.** The survey tool lays the pack's hedge tiles - 16 long
+  and 5 deep with a nine-course hedge, a 5 by 5 pier wherever a run steps in or out - as three runs: the High Hay along
+  the site's north and south, wavy in bays read off the drawn line, and one down the wood's side to close the ring, the
+  river's own bank being the fourth side the owner asked to keep open. Everything is checked before the plan is
+  written: no hedge tile inside a plot or Brandy Hall's box (the drawn south Hay ran through the hall's last rows, so
+  its bays are clamped to stay clear), none over water (each run starts where the bank does and leaves its first tile
+  off), and where a lane ends on the hedge the pack's `hedge_gate` takes the wall tile's place - a gate at 1,383,
+  -3,157 for the south lane. 83 rows in all: 28 north, 21 south, 34 down the wood's side, of which 23 are piers.
+  **Verified:** `tools/bucklebury_plots.py --write` reports every check passing - all 15 plots dry and clear, 0 road
+  tiles in a box, 0 wet, 15 spurs ending on their lanes and the ring clear of both - and `tools/bucklebury_plan.py`
+  redraws the sheet from the plan's own rows, the drawn Hay lines replaced by the tiles that will be laid.
+  **Not seen:** a block of it in a world.
+
 - **Bucklebury's lanes are plan rows, not a router.** The survey tool now measures the pack's road tiles first
   (`road_5` is ten long, one course thick and five across; `road_3` ten by three, both long in x), copies the two it
   uses into `structure/bucklebury/` so the plan resolves beside the pieces, walks two lanes on a five-block lattice

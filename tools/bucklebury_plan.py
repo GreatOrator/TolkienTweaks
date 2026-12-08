@@ -142,9 +142,6 @@ def main():
     draw.line([at(right, top), at(right, bottom)], fill=(36, 78, 40, 235), width=7)
     draw.line([at(left, bottom), at(right, bottom)], fill=(36, 78, 40, 235), width=7)
 
-    for run in (HAY_NORTH, HAY_SOUTH):
-        lane(run, (28, 64, 30, 255), 9)
-        lane(run, (48, 104, 48, 255), 5)
     for grow, colour in ((66, (116, 164, 92, 60)), (42, (104, 152, 84, 85)), (16, (92, 140, 76, 110))):
         draw.ellipse([at(HALL[0] - grow, HALL[1] - grow + 30), at(HALL[0] + HALL[2] + grow,
                                                                   HALL[1] + HALL[3] + grow - 30)], fill=colour)
@@ -162,6 +159,10 @@ def main():
     for piece, x, z, wide_, deep_, _turn, _dy in plots:
         if piece.startswith("road_"):
             draw.rectangle([at(x, z), at(x + wide_, z + deep_)], fill=(250, 220, 128, 120))
+    for piece, x, z, wide_, deep_, _turn, _dy in plots:
+        if piece.startswith("hedge_"):
+            colour = (48, 104, 48, 235) if piece == "hedge_gate" else (28, 64, 30, 235)
+            draw.rectangle([at(x, z), at(x + wide_, z + deep_)], fill=colour)
     for x, z, r in ((1508, -3490, 22), (1478, -3418, 16), (1332, -3130, 20)):
         draw.ellipse([at(x - r, z - r), at(x + r, z + r)], fill=(40, 104, 52, 120), outline=(24, 76, 40, 220))
 
@@ -180,7 +181,7 @@ def main():
     label(draw, *at(HALL[0] + 128, HALL[1] + 18), "118 by 103, lifted %d on its knoll" % HALL_LIFT, 14)
     label(draw, *at(HALL[0] + 128, HALL[1] + 42), "x %d..%d by z %d..%d"
           % (HALL[0], HALL[0] + HALL[2], HALL[1], HALL[1] + HALL[3]), 14)
-    legend = [((255, 255, 255, 255), "the site"), ((28, 64, 30, 255), "the High Hay, river to wood"),
+    legend = [((255, 255, 255, 255), "the site"), ((28, 64, 30, 255), "the hedge ring and the High Hay"),
               ((250, 220, 128, 255), "the lanes, as road tiles"), ((198, 152, 94, 255), "hobbit holes"),
               ((150, 148, 96, 255), "farms"), ((176, 118, 86, 255), "the tent"), ((40, 104, 52, 200), "copses")]
     for index, (colour, text) in enumerate(legend):

@@ -71,7 +71,12 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    plots inside the site, dry and clear of each other, of the hall and of both High Hay runs, 0 road tiles in a box,
    0 over water, and all 15 spurs ending on their lane; `tools/bucklebury_plan.py` redraws the plan with the lanes
    on it. **Not seen:** a block of it in a world - the pass cannot run headless.
-   **Still to come in the pass:** the hedge ring, the High Hay's two runs, and the knoll and the hall on it;
+   **The hedge ring is rows too:** the pack's hedge tiles, 16 long and 5 deep with a nine-course hedge, and a 5 by 5
+   pier wherever a run steps in or out - the High Hay along the site's north and south, wavy in bays read off the drawn
+   line, and a third run down the wood's side to close the ring. The west is the Brandywine's own bank and stays open,
+   so the ring is three runs and the water is the fourth; the run begins where the bank does (the tiles over the river
+   are left off), and a lane that ends on the hedge gets the pack's gate in the wall tile's place. 83 rows: 28 north,
+   21 south, 34 the wood's side. **Still to come in the pass:** the knoll and the hall on it;
 3. ~~the lanes as `RoadPlan` routes between pins~~ - **settled in step 2, and not with `RoadPlan`:** the lanes are
    plan rows of the pack's own tiles, so nothing is routed at raise time at all; `RoadPlan` stays for the country's
    roads, which run thousands of blocks and cross rivers;

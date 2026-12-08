@@ -58,6 +58,12 @@ A piece's floor is the lowest course its doors stand at. y is the ground less th
 - smial moves +1, -1 from the drawing's 1370, -3226, to 1371, -3227: its own box is 16 by 19.
 - the west lane is 88 road_5 rows from z -3520 to -3160, serving 10 doorways.
 - the east lane is 92 road_5 rows from z -3520 to -3160, serving 5 doorways.
+- the High Hay, north begins where the bank does: 1 tile(s) at its west end left in the water.
+- the High Hay, south opens for the lane at 1383, -3157.
+- the High Hay, south begins where the bank does: 1 tile(s) at its west end left in the water.
+- the High Hay, north is 28 rows: 16 of the ring's hedge tiles and 12 piers.
+- the High Hay, south is 21 rows: 16 of the ring's hedge tiles and 5 piers.
+- the ring, the wood's side is 34 rows: 28 of the ring's hedge tiles and 6 piers.
 
 ## The plan
 
@@ -74,5 +80,15 @@ Two lanes, walked on a five-block lattice with every plot's own box and Brandy H
 | the door spurs | 15 | - | - |
 
 Every doorway gets its own spur, and each spur's far end is covered by the lane: all 15 check out.
+
+## The hedge ring
+
+The pack's hedge tiles, 16 long and 5 deep with a nine-course hedge, and a 5 by 5 pier wherever a run steps in or out: the High Hay along the site's north and south, wavy where the drawn line is wavy, and a third run down the wood's side to close the ring. The west is the Brandywine's own bank and stays open, so the ring is three runs and the water is the fourth.
+
+| run | rows | hedge tiles | piers |
+| --- | --- | --- | --- |
+| the High Hay, north | 28 | 16 | 12 |
+| the High Hay, south | 21 | 16 | 5 |
+| the ring, the wood's side | 34 | 28 | 6 |
 
 **Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts from but with no warp and no dress. No chunk of the site has been generated, nothing has been placed, and no block of the town has been walked.

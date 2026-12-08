@@ -504,6 +504,143 @@ def main(argv):
     for note in lane_notes:
         notes.append(note)
 
+    # --- the hedge ring: the two High Hay runs and the wood's side of the town -------------------
+    # The pack's hedge tiles: 16 long and 5 deep with a nine-course hedge, and a 5 by 5 pier that turns one band into
+    # the next. The High Hay runs from the bank to the wood along the site's north and south, wavy where the drawn line
+    # is wavy; the third run closes the ring down the wood's side. The west is the river's own bank and stays open - the
+    # owner's rule, no hay down the river side - so the ring is three runs and the water's edge is the fourth.
+    HEDGE = ("hedge_wall", "hedge_wall_2", "hedge_wall_3")
+    PIER = "hedge_wall_5"
+    HEDGE_LONG, HEDGE_DEEP, BAY = 16, 5, 5
+    EAST_HAY = [(PLANMOD.WOOD - 5, -3606), (PLANMOD.WOOD - 13, -3520), (PLANMOD.WOOD - 5, -3440),
+                (PLANMOD.WOOD - 13, -3360), (PLANMOD.WOOD - 5, -3280), (PLANMOD.WOOD - 13, -3200),
+                (PLANMOD.WOOD - 5, -3150)]
+
+    for name in HEDGE + (PIER,):
+        tile, _ = template(name)
+        wanted = (HEDGE_LONG, HEDGE_DEEP) if name != PIER else (HEDGE_DEEP, HEDGE_DEEP)
+        if (tile[0], tile[2]) != wanted:
+            problems.append("%s is %d by %d across, and this ring is laid from %d by %d tiles"
+                            % (name, tile[0], tile[2], wanted[0], wanted[1]))
+
+    def hedge_band(along, bay, axis, line, inward):
+        """A tile's corner: `along` on the run, set back from the line by its bay, five deep."""
+        across = line + inward * bay if inward > 0 else line - (HEDGE_DEEP - 1) - bay
+        return (along, across) if axis == "x" else (across, along)
+
+    def hedge_run(points, axis, line, inward, name):
+        """One run of the ring: a 16-long tile every sixteen blocks, its bay read off the drawn line."""
+        curve = np.array(PLANMOD.smoothed(points), dtype=np.float64)
+        along, across = (0, 1) if axis == "x" else (1, 0)
+        low = min(point[along] for point in points)
+        high = max(point[along] for point in points)
+        place, at = [], low
+        while at + HEDGE_LONG <= high:
+            middle = at + HEDGE_LONG / 2.0
+            near = curve[int(np.argmin(np.abs(curve[:, along] - middle)))]
+            bay = int(round((near[across] - inward * (HEDGE_DEEP - 1) / 2.0 - line) * inward / BAY)) * BAY
+            place.append((at, max(0, min(bay, 20))))
+            at += HEDGE_LONG
+        def clear(tile_name, along_at, bay):
+            """The deepest bay this tile can keep without running into a plot or Brandy Hall."""
+            size, _ = template(tile_name)
+            while bay > 0:
+                box = rect(hedge_band(along_at, bay, axis, line, inward), size, 0 if axis == "x" else 90)
+                hit = any(cx >= wx and cx < wx + ww and cz >= wz and cz < wz + wd
+                          for wx, wz, ww, wd in walls for cx, cz in cells_of(box))
+                if not hit:
+                    break
+                bay -= BAY
+            return bay
+
+        place = [(along_at, clear(HEDGE[index % len(HEDGE)], along_at, bay))
+                 for index, (along_at, bay) in enumerate(place)]
+        def crosses(box, other):
+            return (box[0] < other[0] + other[2] and other[0] < box[0] + box[2]
+                    and box[1] < other[1] + other[3] and other[1] < box[1] + box[3])
+
+        made, wet_tiles = [], 0
+        for index, (along_at, bay) in enumerate(place):
+            tile_name = HEDGE[index % len(HEDGE)]
+            corner = hedge_band(along_at, bay, axis, line, inward)
+            size, _ = template(tile_name)
+            box = rect(corner, size, 0 if axis == "x" else 90)
+            # The run starts out on the bank, so its first tile can be over the water: the hedge begins where the
+            # ground does, and the tiles beyond it are left off rather than standing in the Brandywine.
+            if any(ground.at(cx, cz)["flags"] & (RIVER | SHORE | SEA) for cx, cz in cells_of(box)):
+                wet_tiles += 1
+                continue
+            # A lane that ends on the run opens the hedge: the pack's gate takes the place of the wall tile there.
+            crossing = next((other for other in lane_rows + spur_rows if crosses(box, other["box"])), None)
+            if crossing is not None:
+                gate_size, _ = template("hedge_gate")
+                gate = ((corner[0] + (HEDGE_LONG - gate_size[0]) // 2, corner[1]) if axis == "x"
+                        else (corner[0], corner[1] + (HEDGE_LONG - gate_size[2]) // 2))
+                gate_box = rect(gate, gate_size, 0 if axis == "x" else 90)
+                gate_dy, gate_drop = road_dy(gate_box)
+                if gate_dy is not None:
+                    made.append(dict(piece="hedge_gate", corner=list(gate), turn=0 if axis == "x" else 90,
+                                     dy=gate_dy, hedge=name, box=gate_box, drop=gate_drop))
+                    notes.append("%s opens for the lane at %d, %d" % (name, gate[0], gate[1]))
+                continue
+            dy, drop = road_dy(box)
+            if dy is None:
+                problems.append("%s at %d, %d runs out of the survey window" % (name, corner[0], corner[1]))
+                continue
+            made.append(dict(piece=tile_name, corner=list(corner), turn=0 if axis == "x" else 90, dy=dy,
+                             hedge=name, box=box, drop=drop))
+            if index:
+                step = bay - place[index - 1][1]
+                for k in range(1, abs(step) // BAY + 1):
+                    pier_bay = place[index - 1][1] + (BAY * k if step > 0 else -BAY * k)
+                    pier_at = along_at - (HEDGE_DEEP - 1) // 2
+                    pier = hedge_band(pier_at, pier_bay, axis, line, inward)
+                    size, _ = template(PIER)
+                    pier_box = rect(pier, size, 0 if axis == "x" else 90)
+                    pier_dy, pier_drop = road_dy(pier_box)
+                    if pier_dy is None:
+                        continue
+                    made.append(dict(piece=PIER, corner=list(pier), turn=0 if axis == "x" else 90, dy=pier_dy,
+                                     hedge=name, box=pier_box, drop=pier_drop))
+        if wet_tiles:
+            notes.append("%s begins where the bank does: %d tile(s) at its west end left in the water"
+                         % (name, wet_tiles))
+        if not made:
+            problems.append("%s has no tile in it: the drawn line is shorter than one hedge tile" % name)
+        return made
+
+    hay_rows = []
+    hay_rows += hedge_run(PLANMOD.HAY_NORTH, "x", SITE[1], 1, "the High Hay, north")
+    hay_rows += hedge_run(PLANMOD.HAY_SOUTH, "x", SITE[1] + SITE[3] - 1, -1, "the High Hay, south")
+    hay_rows += hedge_run(EAST_HAY, "z", PLANMOD.WOOD - HEDGE_DEEP, -1, "the ring, the wood's side")
+
+    for row in hay_rows:
+        if row["piece"] == "hedge_gate":
+            continue          # a gate is where the lane ends, so the two meet by design
+        for other in lane_rows + spur_rows:
+            if (row["box"][0] < other["box"][0] + other["box"][2]
+                    and other["box"][0] < row["box"][0] + row["box"][2]
+                    and row["box"][1] < other["box"][1] + other["box"][3]
+                    and other["box"][1] < row["box"][1] + row["box"][3]):
+                problems.append("%s at %d, %d runs into %s at %d, %d"
+                                % (row["piece"], row["corner"][0], row["corner"][1], other["piece"],
+                                   other["corner"][0], other["corner"][1]))
+                break
+        for name, (wx, wz, ww, wd) in [(r["piece"], r["box"]) for r in placed] + [("Brandy Hall", HALL)]:
+            if any(wx <= cx < wx + ww and wz <= cz < wz + wd for cx, cz in cells_of(row["box"])):
+                problems.append("%s at %d, %d runs into %s" % (row["piece"], row["corner"][0], row["corner"][1], name))
+                break
+        wet = sum(1 for cx, cz in cells_of(row["box"])
+                  if ground.at(cx, cz)["flags"] & (RIVER | SHORE | SEA))
+        if wet:
+            problems.append("%s at %d, %d stands over %d wet column(s)"
+                            % (row["piece"], row["corner"][0], row["corner"][1], wet))
+    for name in ("the High Hay, north", "the High Hay, south", "the ring, the wood's side"):
+        mine = [row for row in hay_rows if row["hedge"] == name]
+        notes.append("%s is %d rows: %d of the ring's hedge tiles and %d piers"
+                     % (name, len(mine), sum(1 for row in mine if row["piece"] != PIER),
+                        sum(1 for row in mine if row["piece"] == PIER)))
+
     # --- the plan the assembly lays ------------------------------------------------------------
     def plan_text():
         header = [
@@ -518,7 +655,7 @@ def main(argv):
             "# tools/bucklebury_plots.py --write; do not edit it by hand.",
             "site %d %d %d %d" % (0, 0, SITE[2], SITE[3]),
         ]
-        for row in placed + lanes:
+        for row in placed + lanes + hay_rows:
             header.append("%s %d %d %d %d" % (row["piece"], row["corner"][0] - PIN[0], row["dy"],
                                               row["corner"][1] - PIN[1], row["turn"]))
         return "\r\n".join(header) + "\r\n"
@@ -613,6 +750,20 @@ def main(argv):
     add("Every doorway gets its own spur, and each spur's far end is covered by the lane: %s."
         % ("all %d check out" % len(spur_rows) if not any("spur ends" in p for p in problems) else "some do not"))
     add()
+    add("## The hedge ring")
+    add()
+    add("The pack's hedge tiles, 16 long and 5 deep with a nine-course hedge, and a 5 by 5 pier wherever a run steps "
+        "in or out: the High Hay along the site's north and south, wavy where the drawn line is wavy, and a third run "
+        "down the wood's side to close the ring. The west is the Brandywine's own bank and stays open, so the ring is "
+        "three runs and the water is the fourth.")
+    add()
+    add("| run | rows | hedge tiles | piers |")
+    add("| --- | --- | --- | --- |")
+    for name in ("the High Hay, north", "the High Hay, south", "the ring, the wood's side"):
+        mine = [row for row in hay_rows if row["hedge"] == name]
+        add("| %s | %d | %d | %d |" % (name, len(mine), sum(1 for row in mine if row["piece"] != PIER),
+                                       sum(1 for row in mine if row["piece"] == PIER)))
+    add()
     add("**Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts "
         "from but with no warp and no dress. No chunk of the site has been generated, nothing has been placed, and "
         "no block of the town has been walked.")
@@ -645,6 +796,12 @@ def main(argv):
                                                              min(row["corner"][1] for row in mine_rows),
                                                              max(row["corner"][1] for row in mine_rows) + 5))
     print("  the %d door spurs: road_3, ten long, each ending on its lane" % len(spur_rows))
+    print("\n=== THE HEDGE RING")
+    for name in ("the High Hay, north", "the High Hay, south", "the ring, the wood's side"):
+        mine = [row for row in hay_rows if row["hedge"] == name]
+        print("  %-26s %3d rows (%d hedge tiles, %d piers)" % (name, len(mine),
+                                                               sum(1 for row in mine if row["piece"] != PIER),
+                                                               sum(1 for row in mine if row["piece"] == PIER)))
     print("\n=== CHECKS")
     if problems:
         print("  FAILING:")
@@ -662,7 +819,9 @@ def main(argv):
                                         plots={"%s@%d,%d" % (r["piece"], r["corner"][0], r["corner"][1]): r
                                                for r in placed},
                                         lanes=[dict(name=r["piece"], lane=r["lane"], corner=list(r["corner"]),
-                                                    turn=r["turn"], dy=r["dy"]) for r in lanes]),
+                                                    turn=r["turn"], dy=r["dy"]) for r in lanes],
+                                        hedge=[dict(name=r["piece"], run=r["hedge"], corner=list(r["corner"]),
+                                                    turn=r["turn"], dy=r["dy"]) for r in hay_rows]),
                                       indent=1) + "\n",
                         encoding="utf-8", newline="\n")
         DOC.write_text(text, encoding="utf-8", newline="\r\n")
