@@ -287,15 +287,26 @@ public final class Pins extends SavedData {
             // The camp's own name, written at the middle of the footprint the pin above lays: a page that names
             // Glóin's camp asks for ground by the name, and the middle is where the fire and the man at it stand.
             Map.entry("gloin", new BlockPos(8229, 181, -3663)),
-            // The departure's courtyard is not written here any more. The city and its staging plaza moved on
-            // 4 December 2026 - Rivendell to 6587, 142, -3736 and the disc to 6513, -3712 - so the fifteen pins that
-            // held the old courtyard were taken out on the 8th: the gathering mark, the eleven body marks and the ten
-            // walk marks the plaza was marked with at 5117, 77, -3407 on 10 November 2026. A stale source pin is not a
-            // wrong height but wrong ground, and it would have sent the Company, and the walk out after them, to a
-            // place the city has left. The scene reads `Plaza`'s disc until `/tmscene marks` and `/tmscene route` write
-            // the new courtyard into this world, which is where a plaza belongs: the body marks are the layout of the
-            // eleven and the walk marks are the road, and both are the world's own. A shorter route than the old ten
-            // leaves nothing behind now, because there is no source route for it to stop short of.
+            // The departure's courtyard, as the owner laid it out on the staging disc at 6513, -3712 and as it was
+            // read out of his save on 8 December 2026. The city and the disc moved on 4 December - Rivendell to 6587,
+            // 142, -3736 - so the fifteen pins that held the old courtyard at 5117, 77, -3407 came out, and these
+            // eleven go in their place: one mithril for Elrond, one gold for Gandalf, and ammolite for the other
+            // nine, in the rows he named. A mark stands in the disc's own floor block at 157, so a body's ground is
+            // the block over it, 158. They are written here rather than left to `/tmscene marks` because nine of the
+            // eleven marks share one block: a body there is told from its neighbour by its row and its place in it,
+            // which is the cut's layout and not a colour the command can read.
+            Map.entry(Departure.GATHER_PIN, new BlockPos(6514, 158, -3710)),
+            Map.entry(Departure.bodyPin("elrond"), new BlockPos(6514, 158, -3710)),
+            Map.entry(Departure.bodyPin("bilbo"), new BlockPos(6512, 158, -3710)),
+            Map.entry(Departure.bodyPin("gandalf"), new BlockPos(6512, 158, -3713)),
+            Map.entry(Departure.bodyPin("frodo"), new BlockPos(6513, 158, -3713)),
+            Map.entry(Departure.bodyPin("samwise"), new BlockPos(6515, 158, -3713)),
+            Map.entry(Departure.bodyPin("merry"), new BlockPos(6511, 158, -3715)),
+            Map.entry(Departure.bodyPin("pippin"), new BlockPos(6514, 158, -3715)),
+            Map.entry(Departure.bodyPin("aragorn"), new BlockPos(6509, 158, -3716)),
+            Map.entry(Departure.bodyPin("boromir"), new BlockPos(6516, 158, -3716)),
+            Map.entry(Departure.bodyPin("legolas"), new BlockPos(6511, 158, -3717)),
+            Map.entry(Departure.bodyPin("gimli"), new BlockPos(6514, 158, -3717)),
             // The wood's two, on the owner's own word of 8 December 2026: the ground he stood on beside the river he
             // wants them by, and pinned so a world raises them without anybody standing them first. A pin is the
             // corner a template is laid from - its north-west one - so Tom's house runs 1,799..1,825 by -3,106..-3,082

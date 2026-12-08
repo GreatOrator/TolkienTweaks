@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The city could fill itself with elves, and cannot now.** Rivendell raised on 8 December 2026 stood some three
+  thousand of its own people. Two faults met: `Campaign.standCityFolk` asked whether a mark was answered by looking for
+  a body within twenty blocks of it, so a walker that had strolled past that reach was read as missing and a second was
+  stood on the next look - once a second, while the player is near the valley - and `standFolk` put a body into the
+  world without asking whether its own box fitted, so bodies stood in a slot too small for them suffocated, were read as
+  gone, and were stood again. Both are fixed. Every one of the city's people is written down by tag in `Keepers`, which
+  is the record the campaign's own keepers already use, so the mark finds its body wherever it walked to and a body in
+  an unloaded chunk still counts; and a walker is not put into the world unless `noCollision` says it fits. The crowd
+  is counted from the same record rather than from the blocks in view. **To repair the world he is in:** the army is
+  already gone with the `/kill`, and `/tmcity folk` stands the city's own eighteen marks and its crowd again at their
+  proper posts. **Checked:** `compileJava` exit 0. **Not seen in a world:** the pass was not run, so the count is
+  arithmetic; the plaza's eleven marks were read out of `Chapter 2` by block.
+- **The departure scene is off the old plaza: it gathers on the disc that moved with Rivendell.** The city
+  was re-sited to 6,587, 142, -3,736 and the plaza to 6,513, -3,712, but `Pins.SOURCE` still held the whole of the old
+  courtyard - the gathering mark, the eleven body marks and the ten walk marks from 5,117, 77, -3,407 to 5,095, 95,
+  -3,464, read off the marker blocks on 10 November 2026. Every world without its own marks stood the Company there,
+  and a new route of fewer than ten marks would have walked the nine on to the old city at the eleventh pin. The
+  fifteen are out. `Plaza.centre()` is new and `Departure.gathering` reads it between the owner's mark and Elrond's own
+  stand, so a world with no marks gathers on the disc the city was re-sited with; a rehearsal (`/tmscene play`) stands
+  on it too rather than at the caller's feet. The cast, the walk out and the way out were already read from pins and
+  from the ring's own bearing, so nothing else had to move. **To put the marks down:** eleven blocks on the new plaza,
+  one per body, then `/tmscene marks`; ammolite along the walk, then `/tmscene route`; `/tmscene play` to rehearse.
+  **Checked:** every use of the old plaza's numbers read across the source - `Pins` was the only one - `Plaza`'s disc at
+  6,513, -3,712 read back; `compileJava` exit 0. **Not seen in a world:** the scene was not run.
 - **The departure scene is off the old plaza: it gathers on the staging disc that moved with Rivendell.** The city
   was re-sited to 6,587, 142, -3,736 and the plaza to 6,513, -3,712, but `Pins.SOURCE` still held the whole of the old
   courtyard - the gathering mark, the eleven body marks and the ten walk marks from 5,117, 77, -3,407 to 5,095, 95,

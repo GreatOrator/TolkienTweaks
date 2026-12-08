@@ -395,14 +395,28 @@ Rivendell was re-sited to 6,587, 142, -3,736 and the staging plaza to 6,513, -3,
 old courtyard are out of `Pins.SOURCE`: the gathering mark, the eleven body marks and the ten walk marks the plaza was
 marked with at 5,117, 77, -3,407 and south of it on 10 November 2026. Nothing in the scene hard-codes that ground. The
 cast is read from `rivendell.scene.<slug>`, the walk from `rivendell.scene.walk.<n>`, and the way out from the bearing
-the ring's own marks give. With the source pins gone the Company gathers on `Plaza`'s disc, which follows the city, and
-Elrond's own stand is the answer only where no disc is drawn.
+the ring's own marks give.
 
-To move the scene: lay the eleven marker blocks on the new plaza, one per body and mithril for Elrond; stand on
-Elrond's and run `/tmscene marks`; lay ammolite along the new walk out and run `/tmscene route`; then `/tmscene play` to
-look at it. The marks are written into the world, so they outrank the source and can be laid again after another move.
-A shorter route than the old ten now leaves nothing behind: there is no source route for it to stop short of, and a
-route reads only as far as the world's own keys go.
+The new court is written in their place. He laid it out on the disc on 8 December 2026 - one mithril mark for Elrond,
+one gold for Gandalf, ammolite for the other nine - and the eleven were read out of the save by standing block: all of
+them in the disc's floor at 157, so each body's ground is 158. Written as source pins rather than left to
+`/tmscene marks`, because nine of the eleven marks share one block and a body there is told from its neighbour by its
+row and its place in it, which a colour cannot say:
+
+| body | x | z | body | x | z |
+| --- | --- | --- | --- | --- | --- |
+| Elrond (gather) | 6,514 | -3,710 | Bilbo | 6,512 | -3,710 |
+| Gandalf | 6,512 | -3,713 | Frodo | 6,513 | -3,713 |
+| Samwise | 6,515 | -3,713 | Merry | 6,511 | -3,715 |
+| Pippin | 6,514 | -3,715 | Aragorn | 6,509 | -3,716 |
+| Boromir | 6,516 | -3,716 | Legolas | 6,511 | -3,717 |
+| Gimli | 6,514 | -3,717 | | | |
+
+To move the court again: lay the eleven marks and read the new columns here, one row per body - unless each body gets
+its own kind of block, in which case `/tmscene marks` reads them itself. The walk out is the other way round: lay
+ammolite along it and run
+`/tmscene route`, which numbers it into the world, and a route shorter than ten now leaves nothing behind, because
+there is no source route for it to stop short of. `/tmscene play` stands the cast on Elrond's mark to rehearse it.
 
 ## The route out - 10 November 2026
 

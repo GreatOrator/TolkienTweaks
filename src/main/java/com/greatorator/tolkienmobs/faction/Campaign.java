@@ -2504,18 +2504,20 @@ public final class Campaign extends SavedData {
         int marked = VALLEY_FOLK_SPOTS.length;
         int spare = Math.max(0, VALLEY_FOLK - marked);
         boolean[] filled = new boolean[marked];
-        int loose = 0;
         for (Entity elf : level.getEntities((Entity) null, new AABB(valley.centre()).inflate(VALLEY_CITY),
                 found -> found.entityTags().contains(VALLEY_FOLK_TAG))) {
             int slot = valleyFolkSlot(elf);
-            if (slot < 0) {
-                loose++;
-            } else if (filled[slot]) {
-                elf.discard();
-            } else {
+            if (slot >= 0) {
+                if (filled[slot]) elf.discard();
                 filled[slot] = true;
             }
         }
+        // A slot answered by a body outside the box this pass read is still answered: the record knows where
+        // every walker was left, and that is what keeps a second one from being stood beside the first.
+        for (int i = 0; i < marked; i++) {
+            if (Keepers.count(level, valleyFolkTag(i)) > 0) filled[i] = true;
+        }
+        int loose = Keepers.count(level, VALLEY_FOLK_TAG);
         for (int i = 0; i < marked; i++) {
             if (filled[i]) continue;
             BlockPos stand = floorOf(level, VALLEY_ORIGIN.offset(
@@ -2554,17 +2556,18 @@ public final class Campaign extends SavedData {
             String tag = tagOfName(body.name());
             boolean named = tag != null;
             if (!named) tag = valleyFolkTag(i);
-            if (!nearby(level, spot, tag).isEmpty()) {
+            // Asked of the world's own record rather than of the blocks round the mark. A walker that has
+            // strolled past the mark's reach is still the body that mark owns, and reading the blocks round it
+            // stood a second one on every look that caught it away - a valley of twenty-four bodies became three
+            // thousand that way, one look a second.
+            if (Keepers.count(level, tag) > 0) {
                 // A mark that is already answered is one of the number, not one owed to it.
                 kept++;
                 continue;
             }
-            if (named) {
-                stoodNamed(level, spot, capitalised(body.name()), tag);
-            } else {
-                standFolk(level, spot, tag);
-            }
-            stood++;
+            boolean placed = named ? stoodNamed(level, spot, capitalised(body.name()), tag)
+                    : standFolk(level, spot, tag);
+            if (placed) stood++;
         }
         return stood + crowd(level, origin, kept + stood);
     }
@@ -2592,7 +2595,9 @@ public final class Campaign extends SavedData {
      */
     private static int crowd(ServerLevel level, BlockPos origin, int standing) {
         BlockPos middle = origin.offset(277, 60, 256);
-        int loose = looseFolk(level, middle);
+        // The bare tag is worn by the loose walkers only - a mark's body wears its own slot - so this is the
+        // crowd's own number, and it is read from the record rather than from the blocks in view.
+        int loose = Keepers.count(level, VALLEY_FOLK_TAG);
         int stood = 0;
         for (int i = standing + loose; i < VALLEY_FOLK; i++) {
             for (int attempt = 0; attempt < 16; attempt++) {
@@ -2600,22 +2605,11 @@ public final class Campaign extends SavedData {
                         level.getRandom().nextInt(-VALLEY_CITY, VALLEY_CITY + 1), 0,
                         level.getRandom().nextInt(-VALLEY_CITY, VALLEY_CITY + 1)));
                 if (spot == null) continue;
-                standFolk(level, spot, VALLEY_FOLK_TAG);
-                stood++;
+                if (standFolk(level, spot, VALLEY_FOLK_TAG)) stood++;
                 break;
             }
         }
         return stood;
-    }
-
-    /** The city's loose walkers already out there: the tag, and no mark's slot of their own. */
-    private static int looseFolk(ServerLevel level, BlockPos middle) {
-        int loose = 0;
-        for (Entity found : level.getEntities((Entity) null, new AABB(middle).inflate(VALLEY_CITY),
-                body -> body.entityTags().contains(VALLEY_FOLK_TAG))) {
-            if (valleyFolkSlot(found) < 0) loose++;
-        }
-        return loose;
     }
 
     /** The tag the line knows a body by, or null when the build names somebody the campaign does not. */
@@ -2633,26 +2627,25 @@ public final class Campaign extends SavedData {
                 : name.substring(0, 1).toUpperCase() + name.substring(1).toLowerCase();
     }
 
-    /**
-     * Bodies carrying a tag within the distance that body is allowed to wander, so the same mark is never stood
-     * twice. The reach is the home radius rather than a few paces: a walker that has strolled to the far end of its
-     * own home is still the body its mark owns, and reading only the paces around the mark made one body into two.
-     */
-    private static List<Entity> nearby(ServerLevel level, BlockPos spot, String tag) {
-        return level.getEntities((Entity) null, new AABB(spot).inflate(VALLEY_FOLK_HOME),
-                found -> found.entityTags().contains(tag));
-    }
-
     /** One of the city's people, standing where it was put and homed to it. */
-    private static void standFolk(ServerLevel level, BlockPos stand, String tag) {
+    private static boolean standFolk(ServerLevel level, BlockPos stand, String tag) {
         Entity entity = TolkienEntities.ENTITY_TTM_ELVES.get().create(level, EntitySpawnReason.EVENT);
-        if (!(entity instanceof Mob elf)) return;
+        if (!(entity instanceof Mob elf)) return false;
         elf.snapTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D,
                 level.getRandom().nextFloat() * 360.0F, 0.0F);
+        // The body's own box has to fit before it is put into the world. A step of two air blocks over solid
+        // can still be a slot a walker does not fit - a stair, a lip, the inside of a wall's course - and a body
+        // stood in one suffocates, is read as gone, and is stood again on the next look. That is the other half
+        // of how one city filled with elves.
+        if (!level.noCollision(elf)) return false;
         elf.setPersistenceRequired();
         elf.addTag(tag);
         elf.setHomeTo(stand, VALLEY_FOLK_HOME);
-        level.addFreshEntity(elf);
+        // Written down against its tag, so the mark finds this body again wherever it has walked to, and a body
+        // in a chunk nobody has loaded is still a body the city has.
+        if (!level.addFreshEntity(elf)) return false;
+        Keepers.remember(level, tag, elf);
+        return true;
     }
 
     /** Somewhere in the city with ground under it, or nothing when the throws all came up empty. */
@@ -2721,11 +2714,12 @@ public final class Campaign extends SavedData {
     }
 
     /** One of the Elves of the line: standing where it was put, named, and able to hand a page over. */
-    private static void stoodNamed(ServerLevel level, BlockPos stand, String name, String tag) {
+    private static boolean stoodNamed(ServerLevel level, BlockPos stand, String name, String tag) {
         Entity entity = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
-        if (!(entity instanceof Mob elf)) return;
+        if (!(entity instanceof Mob elf)) return false;
         elf.snapTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D,
                 level.getRandom().nextFloat() * 360.0F, 0.0F);
+        if (!level.noCollision(elf)) return false;
         elf.setPersistenceRequired();
         elf.addTag(QuestGivers.GIVER_TAG);
         elf.addTag(QuestGivers.CAMPAIGN_TAG);
@@ -2734,8 +2728,9 @@ public final class Campaign extends SavedData {
         elf.addTag(tag);
         elf.setCustomName(Component.literal(name).withStyle(ChatFormatting.GOLD));
         elf.setCustomNameVisible(true);
-        level.addFreshEntity(elf);
+        if (!level.addFreshEntity(elf)) return false;
         Keepers.remember(level, tag, elf);
+        return true;
     }
 
     /**
