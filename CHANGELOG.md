@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Shire's countries are drawn where the reference has them.** `ArdaMap.draw()` fills `SHIRE` at columns
+  8-12 by rows 12-15, `OLD_FOREST` at 13 by 13-14 and `BARROW_DOWNS` at 14 by 14-15, read off the grid overlay of
+  `Reference/ME_Terrain_albedo.png` in the previous entry: x -1,024..1,536 by z -4,096..-2,048, the Shire's
+  farmland west of the Brandywine with Hobbiton, Michel Delving and Bucklebury in it, the wood over the river from
+  Bucklebury, the barrows east of the wood and south of Bree. The ground the old cells left - the Brandywine's mouth
+  and the coast south of Eryn Vorn - is `ERIADOR`'s, so the coast has no hole where a fill used to be, and the Downs'
+  fill stays after Dunland's although the two no longer share a cell. `ArdaMap.anchor(OLD_FOREST)` follows the fill
+  to 1,792, -3,072. **Verified:** `compileJava`; the sample reads Hobbiton, Michel Delving and Bucklebury as `SHIRE`,
+  Bree as `ERIADOR`, the wood's middle as `OLD_FOREST`, the barrows as `BARROW_DOWNS` and the old cells as `ERIADOR`.
+  **Not seen:** no chunk generated, and a world already made keeps its biomes until its chunks are made again.
+- **The Withywindle is redrawn from the moved wood.** With the wood at column 13 by rows 13-14 the stream starts at
+  the `/tmtp` anchor, 1,792, -3,072, runs west across Buckland and joins the Brandywine's east bank at 1,278, -3,246,
+  nine blocks wide - the same shape the reference gives it, out of the wood's north side and south-southwest to the
+  water. Its fine sheet is rebaked at three blocks to the pixel for the new corner, 288 by 200 cells in a window of
+  x 1,152..2,016 by z -3,288..-2,688, in both `tools/arda_masks.py` and `ArdaMasks.java`, and
+  `docs/images/arda-withywindle.png` draws it with the wood's cells dashed under it. **Verified:** `compileJava`; the
+  sheet was read back - 553 water cells, and the drawing finds the course in it the whole way to the bank. **Not
+  seen:** the new course in a world; the old one was the one probed in a throwaway world.
+- **The whole map is drawn again on the moved cells, and named.** `tools/arda_map.py` takes `--countries`, which
+  writes each country's name over the middle of its own cells with `arda_biomes`' overlap guard, so the plain
+  `docs/images/arda-map.png` says where every biome's home is - Shire, Old Forest and Barrow Downs now beside
+  Bucklebury and Bree - and `docs/images/arda-map-places.png` is the same map with its pins. Both are
+  `ArdaMap.sample()` at eight blocks to the pixel over x -5,120..19,456 by z -10,240..8,192, nothing built and
+  nothing walked. **Seen:** the two pictures, and the sample's own answers at the pins. **Not seen:** a world.
 - **The Shire's cells are drawn where the reference has no Shire, and the pins are where it does.** `tools/arda_cells.py`
   draws `ArdaMap.draw()`'s fills and the pins of `Pins.SOURCE` over `Reference/ME_Terrain_albedo.png` through the
   bake's own calibration, the way `arda_grid_overlay.py` measures its boxes, with the 512-block cell grid numbered so a

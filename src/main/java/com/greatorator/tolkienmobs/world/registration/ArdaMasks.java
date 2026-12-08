@@ -50,10 +50,10 @@ final class ArdaMasks {
      * wood and the water west of it, and inside it the fine sheet answers instead of the coarse one.
      */
     private static final int WITHY_BLOCKS = 3;
-    private static final int WITHY_WEST = 64;
-    private static final int WITHY_NORTH = 1024;
-    private static final int WITHY_WIDE = (1408 - WITHY_WEST) / WITHY_BLOCKS;
-    private static final int WITHY_DEEP = (1474 - WITHY_NORTH) / WITHY_BLOCKS;
+    private static final int WITHY_WEST = 1152;
+    private static final int WITHY_NORTH = -3288;
+    private static final int WITHY_WIDE = (2016 - WITHY_WEST) / WITHY_BLOCKS;
+    private static final int WITHY_DEEP = (-2688 - WITHY_NORTH) / WITHY_BLOCKS;
     private static final boolean[] WITHY = fine("withywindle.png", WITHY_WIDE, WITHY_DEEP);
     private static final byte[] LAKES = coverage("lakes.png");
     /**

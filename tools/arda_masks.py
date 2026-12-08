@@ -40,16 +40,14 @@ WATER = 77
 BRUINEN_X0, BRUINEN_X1 = 4200, 5400
 BRUINEN_Z0, BRUINEN_Z1 = -4100, -2900
 BRUINEN_BLOCKS = 3
-WITHY_X0, WITHY_X1 = 64, 1408
-WITHY_Z0, WITHY_Z1 = 1024, 1474
+WITHY_X0, WITHY_X1 = 1152, 2016
+WITHY_Z0, WITHY_Z1 = -3288, -2688
 WITHY_BLOCKS = 3
 # The Withywindle, from the point `/tmtp oldforest` lands on - the middle of the wood - west through it and into
-# the Brandywine south of the forest. Read off Reference/withywindle.png: it leaves the house at the wood's east
-# edge, runs west along its north side, and bends south-southwest to the water.
-WITHY_POINTS = ((1280, 1280), (1240, 1222), (1192, 1166), (1132, 1116), (1064, 1086),
-                (996, 1072), (928, 1086), (864, 1122), (804, 1166), (742, 1182),
-                (684, 1152), (624, 1112), (562, 1092), (502, 1112), (450, 1160),
-                (400, 1200), (348, 1216), (300, 1210), (262, 1230))
+# the Brandywine south of the forest. Read off Reference/withywindle.png: it leaves the house, runs west along the
+# wood's north side, and bends south-southwest across Buckland to the water, joining the Brandywine's east bank.
+WITHY_POINTS = ((1792, -3072), (1718, -3096), (1648, -3118), (1578, -3132), (1510, -3154),
+                (1450, -3182), (1396, -3214), (1278, -3246))
 WITHY_WIDTH = 9.0
 
 

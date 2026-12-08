@@ -19,20 +19,21 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import arda_frame  # noqa: E402  (beside this file, not installed)
+import arda_cells  # noqa: E402  (beside this file, not installed)
+import arda_frame  # noqa: E402
 import arda_masks  # noqa: E402
 
 ASSETS = "src/main/resources/assets/tolkienmobs/arda/"
 WEST, NORTH, BLOCKS = arda_frame.WEST, arda_frame.NORTH, arda_frame.BLOCKS
 WATER = arda_masks.WATER / 255.0
-ANCHOR = (1280, 1280)                    # /tmtp oldforest: ArdaMap.anchor(Country.OLD_FOREST)
+ANCHOR = (1792, -3072)                   # /tmtp oldforest: ArdaMap.anchor(Country.OLD_FOREST)
 MOUTH = arda_masks.WITHY_POINTS[-1]
 LAND_LOW, LAND_HIGH = (96, 128, 84), (172, 156, 124)
 RIVER = (58, 118, 186)
 WITHY = (26, 74, 154)
 WITHY_EDGE = (14, 40, 92)
 INK = (24, 30, 38)
-HEADER = 56
+HEADER = 108
 
 
 def load(name):
@@ -58,8 +59,8 @@ def channel():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--x", nargs=2, type=int, default=[-100, 1560])
-    parser.add_argument("--z", nargs=2, type=int, default=[850, 1650])
+    parser.add_argument("--x", nargs=2, type=int, default=[1050, 2150])
+    parser.add_argument("--z", nargs=2, type=int, default=[-3650, -2520])
     parser.add_argument("--step", type=int, default=1)
     parser.add_argument("--out", default="run/arda-withywindle.png")
     args = parser.parse_args()
@@ -123,42 +124,57 @@ def main():
         draw.ellipse([px - radius, pz - radius, px + radius, pz + radius], fill=(250, 250, 245))
         draw.ellipse([px - radius + 1, pz - radius + 1, px + radius - 1, pz + radius - 1], fill=fill)
 
-    text((14, 6), "The Withywindle", title, INK, (250, 250, 245))
-    text((250, 14), "Arda, x and z in blocks; drawn from rivers.png, withywindle.png and height.png",
+    text((14, 8), "The Withywindle", title, INK, (250, 250, 245))
+    text((14, 42), "Arda, x and z in blocks; drawn from rivers.png, withywindle.png and height.png",
          small, (70, 76, 84))
-    text((14, 34), "the wood's middle to the Brandywine, 9 blocks wide", small, (70, 76, 84))
+    text((14, 60), "the wood's middle to the Brandywine, 9 blocks wide", small, (70, 76, 84))
 
-    legend_x = width - 560
-    draw.rectangle([legend_x, 18, legend_x + 22, 32], fill=RIVER)
-    text((legend_x + 30, 15), "drawn water", small, (40, 46, 52))
-    draw.rectangle([legend_x + 150, 18, legend_x + 172, 32], fill=WITHY)
-    text((legend_x + 180, 15), "the Withywindle", small, (40, 46, 52))
-    draw.ellipse([legend_x + 330, 17, legend_x + 344, 31], fill=(190, 40, 40))
-    text((legend_x + 352, 15), "/tmtp oldforest", small, (40, 46, 52))
+    legend_x = 14
+    draw.rectangle([legend_x, 84, legend_x + 22, 98], fill=RIVER)
+    text((legend_x + 30, 81), "drawn water", small, (40, 46, 52))
+    draw.rectangle([legend_x + 150, 84, legend_x + 172, 98], fill=WITHY)
+    text((legend_x + 180, 81), "the Withywindle", small, (40, 46, 52))
+    draw.ellipse([legend_x + 330, 83, legend_x + 344, 97], fill=(190, 40, 40))
+    text((legend_x + 352, 81), "/tmtp oldforest", small, (40, 46, 52))
 
-    text(at(792, 1012), "WITHYWINDLE", font, (16, 44, 96))
-    text(at(-84, 1080), "BRANDYWINE", font, (16, 44, 96))
-    text(at(1226, 1600), "GWATHLO", small, (16, 44, 96))
-    text(at(300, 1352), "the mouth, %d, %d" % MOUTH, small, INK)
-    text(at(1006, 1352), "the /tmtp point, %d, %d" % ANCHOR, small, (150, 30, 30))
+    # The wood the stream runs through, as `ArdaMap.draw()` fills it, so the course can be read against
+    # the country it is meant to be in rather than against bare ground.
+    for c0, r0, c1, r1 in arda_cells.fills({"OLD_FOREST"}).get("OLD_FOREST", []):
+        west, north = arda_cells.cell_box(c0, r0)[0], arda_cells.cell_box(c0, r0)[1]
+        east, south = arda_cells.cell_box(c1, r1)[2], arda_cells.cell_box(c1, r1)[3]
+        corner = [at(west, north), at(east, north), at(east, south), at(west, south)]
+        for start, end in zip(corner, corner[1:] + corner[:1]):
+            length = max(1.0, ((end[0] - start[0]) ** 2 + (end[1] - start[1]) ** 2) ** 0.5)
+            for step in range(0, int(length), 18):
+                share, tail = step / length, min(1.0, (step + 10) / length)
+                draw.line([(start[0] + (end[0] - start[0]) * share, start[1] + (end[1] - start[1]) * share),
+                           (start[0] + (end[0] - start[0]) * tail, start[1] + (end[1] - start[1]) * tail)],
+                          fill=(70, 96, 48), width=3)
+        text(at(west + 12, south - 34), "OLD FOREST  columns %d-%d  rows %d-%d" % (c0, c1, r0, r1),
+             small, (52, 72, 36))
+
+    text(at(1520, -3216), "WITHYWINDLE", font, (16, 44, 96))
+    text(at(1180, -3390), "BRANDYWINE", font, (16, 44, 96))
+    text(at(MOUTH[0] - 40, MOUTH[1] + 30), "the mouth, %d, %d" % MOUTH, small, INK)
+    text(at(ANCHOR[0] + 24, ANCHOR[1] + 24), "the /tmtp point, %d, %d" % ANCHOR, small, (150, 30, 30))
     dot(*ANCHOR)
     dot(MOUTH[0], MOUTH[1], 4, (210, 120, 30))
 
-    for block_x in range(0, x1, 500):
+    for block_x in range(1200, x1, 200):
         px, _ = at(block_x, z0)
         draw.line([px, HEADER, px, HEADER + 8], fill=INK, width=1)
         text((px + 4, HEADER + 10), "%d" % block_x, small, (40, 46, 52))
-    for block_z in range(900, z1, 300):
+    for block_z in range(z0 + 100, z1, 100):
         _, pz = at(x0, block_z)
         draw.line([0, pz, 8, pz], fill=INK, width=1)
         text((12, pz - 8), "%d" % block_z, small, (40, 46, 52))
 
     bar = 500 / float(args.step)
     base = depth + HEADER - 26
-    draw.line([20, base, 20 + bar, base], fill=INK, width=3)
-    draw.line([20, base - 5, 20, base + 5], fill=INK, width=3)
-    draw.line([20 + bar, base - 5, 20 + bar, base + 5], fill=INK, width=3)
-    text((24, base - 30), "500 blocks", small, INK)
+    draw.line([130, base, 130 + bar, base], fill=INK, width=3)
+    draw.line([130, base - 5, 130, base + 5], fill=INK, width=3)
+    draw.line([130 + bar, base - 5, 130 + bar, base + 5], fill=INK, width=3)
+    text((134, base - 30), "500 blocks", small, INK)
     arrow = depth + HEADER - 70
     draw.line([width - 34, arrow + 46, width - 34, arrow + 8], fill=INK, width=3)
     draw.polygon([(width - 34, arrow - 2), (width - 42, arrow + 18), (width - 26, arrow + 18)],

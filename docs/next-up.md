@@ -6,37 +6,29 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
-**The Shire's countries are drawn about 3,000 blocks south of the Shire.** `ArdaMap.draw()` fills `SHIRE` at
-columns 8-11 by rows 19-21 and `OLD_FOREST` at 11-12 by 22, which is z -512..1,536; every place the Shire owns is
-2,000 to 4,700 blocks north of that - Hobbiton at 1,103, -2,529 and Michel Delving at -40, -2,740 stand in cells the
-sample calls `ERIADOR`, and Bucklebury at 1,380, -3,432 and Bree at 2,065, -3,376 stand beside the drawn Brandywine
-and the bridge at 1,230, -3,490. The Old Forest's `/tmtp` point, 1,280, 1,280, is the middle of that misplaced cell,
-so the Withywindle runs from it to the Brandywine's lower course at 262, 1,230 instead of past Bucklebury: the river
-is where the anchor is, not where the wood should be. `docs/images/arda-biomes.png` is the whole map - made by
-`tools/arda_biomes.py`, which paints `ArdaMap.sample()` with its biomes, rivers and pins - and
-`docs/images/arda-biomes-shire.png` is the close-up. **The fills are what is wrong, not the pins:**
-`tools/arda_cells.py` draws the fills and the pins of `Pins.SOURCE` over `Reference/ME_Terrain_albedo.png` through
-the bake's calibration, and on `docs/images/arda-cells-reference.png` the Shire's pins stand on the reference's
-farmland west of the Brandywine while the drawn cells stand on the river's mouth and the sand; Bucklebury's pin is
-108 blocks east of the drawn bridge, and the reference's wood is over the river from it, at Buckland. Read off that
-grid, `docs/images/arda-cells-corrected.png` proposes `SHIRE` at columns 8-12 by rows 12-15, `OLD_FOREST` at 13 by
-13-14 and `BARROW_DOWNS` at 14 by 14-15 - Bucklebury's cell, 12 by 13, falls in `SHIRE` because the grid is 512 blocks
-to the cell, and the wood is one cell wide so that Bree's cell, 14 by 13, stays Eriador's. **Not fixed:** no fill and
-no course was changed; moving `SHIRE`, `OLD_FOREST` and `BARROW_DOWNS` north and redrawing the Withywindle from the
-new anchor is the owner's call.
+**The Shire's countries stand where the reference has them, and the Withywindle runs from the new wood.**
+`ArdaMap.draw()` fills `SHIRE` at columns 8-12 by rows 12-15, `OLD_FOREST` at 13 by 13-14 and `BARROW_DOWNS` at
+14 by 14-15 - x -1,024..1,536 by z -4,096..-2,048, the wood over the Brandywine from Bucklebury and the barrows
+east of it - after `docs/images/arda-cells-reference.png` showed the reference has no Shire at rows 19-21, where
+the cells stood. The ground they left is Eriador's, not open sea, so the coast has no hole in it. The wood's
+`/tmtp` point follows the fill, so `ArdaMap.anchor(OLD_FOREST)` is 1,792, -3,072 and the Withywindle is rebaked
+from there. `docs/images/arda-map.png` is the whole map on the new cells with every country named,
+`docs/images/arda-map-places.png` the same with its pins, and `docs/images/arda-withywindle.png` the new course.
+**Seen:** the sample - Hobbiton, Michel Delving and Bucklebury read `SHIRE`, Bree `ERIADOR`, the wood's middle
+`OLD_FOREST` and the old cells `ERIADOR`. **Not seen:** any chunk generated, and any world already made keeps the
+biomes it has until its chunks are made again.
 
 **The Withywindle runs through the Old Forest, and the wood's two buildings can be pinned.** The stream is a
-bake of its own at three blocks to the pixel - `withywindle.png`, 448 by 150 cells - read inside its window
-ahead of the coarse river mask in `river()`, `waterCell()` and `riverCell()`. It starts on the `/tmtp
-oldforest` point at 1,280, 1,280, snakes west through the wood and joins the Brandywine's east bank at 262,
-1,230, nine blocks across - drawn in `docs/images/arda-withywindle.png` by `tools/arda_withywindle.py`,
-which reads the masks rather than a world. `/tmpin build tombom` (or `bombadil`) and `/tmpin build willow`
-(or `oldmanwillow`) pin Tom Bombadil's house and Old Man Willow, and nothing stands either until the pins
-are walked onto the ground. **Seen in a throwaway world:** water and the river biome at every point probed
-along the course.
-**Not seen:** either building pinned or stood; and the wood's extent is one probe's answer - `locate` puts
-old-forest ground 32 blocks from the anchor - so the upper reach is placed against the country's cell, not
-against a walked boundary.
+bake of its own at three blocks to the pixel - `withywindle.png`, 288 by 200 cells in a window of x 1,152..2,016
+by z -3,288..-2,688 - read inside that window ahead of the coarse river mask in `river()`, `waterCell()` and
+`riverCell()`. It starts on the `/tmtp oldforest` point at 1,792, -3,072, the middle of the moved wood, runs west
+across Buckland and joins the Brandywine's east bank at 1,278, -3,246, nine blocks across - drawn in
+`docs/images/arda-withywindle.png` by `tools/arda_withywindle.py`, which reads the masks and the fill rather than
+a world. `/tmpin build tombom` (or `bombadil`) and `/tmpin build willow` (or `oldmanwillow`) pin Tom Bombadil's
+house and Old Man Willow where the command is run, and nothing stands either until the pins are walked onto the
+ground. **Seen in a throwaway world:** water and the river biome at every point probed along the course as it ran
+before the wood moved. **Not seen:** this course probed, either building pinned or stood, and the wood's extent is
+the fill's two cells rather than a walked boundary.
 
 **The chapter-one list is on the code, the four crags are marked at their mouths, and the bodies each build should
 stand are tabled.** The owner's finalised list of 6 December 2026 - every build in the chapter, Gundabad the one row he

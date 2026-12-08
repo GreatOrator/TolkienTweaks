@@ -5,7 +5,12 @@ own countries, hillshaded from the same heights the world stands at, with the co
 drawn where `sample` changes country. A build or a pin is nowhere in it, so a spot chosen on this map is
 chosen against the land alone.
 
-    python tools/arda_map.py raster.bin out.png [--grid 2048] [--places places.json] [--title "..."]
+    python tools/arda_map.py raster.bin out.png [--grid 2048] [--places places.json] [--countries]
+                               [--title "..."]
+
+`--countries` names each country over the middle of its own cells, which is as close as a map at this scale
+comes to marking where a biome is: a country is the biome's home, and the ones drawn as a strip - the Shire,
+the Old Forest, the Downs - are the ones a reader has to be told apart.
 
 The raster comes from the probe:
 
@@ -145,7 +150,7 @@ def main(argv):
         raise SystemExit(__doc__)
     source = argv[1]
     out = argv[2] if len(argv) > 2 else source.rsplit(".", 1)[0] + ".png"
-    grid, places, title = 0, [], ""
+    grid, places, title, countries = 0, [], "", False
     index = 3
     while index < len(argv):
         if argv[index] == "--grid":
@@ -157,6 +162,9 @@ def main(argv):
         elif argv[index] == "--title":
             title = argv[index + 1]
             index += 2
+        elif argv[index] == "--countries":
+            countries = True
+            index += 1
         else:
             raise SystemExit("unknown argument " + argv[index])
 
@@ -189,6 +197,26 @@ def main(argv):
             top = along(block_z)
             draw.line([(MARGIN, top), (MARGIN + width, top)], fill=(0, 0, 0, 40), width=1)
             label(draw, 4, int(top) + 1, str(block_z), 15)
+
+    if countries:
+        # The enum's order is the sample's own numbering, and `arda_biomes` already reads both it and
+        # the guard that keeps two names off each other; only the names are wanted here.
+        import arda_biomes
+        names, _ = arda_biomes.countries()
+        arda_biomes.label.placed = []
+        counts = {}
+        for ordinal, name in enumerate(names):
+            total = int((fields["c"] == ordinal).sum())
+            if total:
+                counts[name] = total
+        for name in sorted(counts, key=counts.get, reverse=True):
+            if counts[name] < 1500:
+                continue
+            rows, columns = np.nonzero(fields["c"] == names.index(name))
+            left = MARGIN + int(np.median(columns)) - int(len(name) * 3.0)
+            top = MARGIN + int(np.median(rows)) - 8
+            arda_biomes.label(draw, (left, top), name.replace("_", " ").title(),
+                              17 if counts[name] > 3000 else 13, (24, 24, 28))
 
     for name, block_x, block_z in places:
         left, top = across(block_x), along(block_z)

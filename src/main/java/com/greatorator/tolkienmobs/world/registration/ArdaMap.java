@@ -3680,17 +3680,26 @@ public final class ArdaMap {
         fill(map, Country.RHUDAUR, 15, 8, 19, 12);
 
         // The Shire, the Old Forest and the Barrow Downs, with Bree-land east of them, and the
-        // wild hills - Cardolan, Minhiriath, Enedwaith and Dunland - south of that.
-        fill(map, Country.SHIRE, 8, 19, 11, 21);
+        // wild hills - Cardolan, Minhiriath, Enedwaith and Dunland - south of that. Their cells are the
+        // reference's, read off a grid drawn over it: the Shire's farmland west of the Brandywine with
+        // Hobbiton and Michel Delving standing in it, the wood over the river from Bucklebury, and the
+        // barrows east of the wood and south of Bree. They were filled 3,000 blocks south of this until
+        // that overlay showed the reference has no Shire there.
+        fill(map, Country.SHIRE, 8, 12, 12, 15);
         fill(map, Country.ERIADOR, 12, 17, 16, 21);
-        fill(map, Country.OLD_FOREST, 11, 22, 12, 22);
+        // The ground the Shire stood on before the reference check - the Brandywine's mouth and the coast south of
+        // Eryn Vorn - is land in the reference, so Eriador keeps it: left unfilled it would read as open sea where a
+        // fill used to be, a hole in the coast the drawing never had.
+        fill(map, Country.ERIADOR, 8, 19, 11, 21);
+        fill(map, Country.OLD_FOREST, 13, 13, 13, 14);
         fill(map, Country.DUNLAND, 12, 23, 20, 26);
         fill(map, Country.DUNLAND, 20, 23, 23, 25);
-        // The Downs are painted after Dunland, not before it: both Dunland fills reach back over the two
-        // cells the Downs stand on, and painted first the barrows had no cells left at all - a country
-        // with a biome, a structure and a name, and nowhere in the world to be. Dunland gives those two
-        // cells up to them.
-        fill(map, Country.BARROW_DOWNS, 12, 23, 13, 23);
+        // The Downs stand east of the wood and south of Bree, on the barrow country's own cells. The
+        // fill stays after Dunland's, as it was when both of Dunland's reached back over the two cells
+        // the Downs stood on and painted first the barrows had no cells left at all - a country with a
+        // biome, a structure and a name, and nowhere in the world to be. Moved north of the hills, the
+        // order costs nothing and a later reach cannot hide them again.
+        fill(map, Country.BARROW_DOWNS, 14, 14, 14, 15);
 
         // The Misty Mountains, the greatest wall of the west, from Mount Gundabad to the Gap of
         // Rohan; Eregion and the Trollshaws on their western side and Lorien, Rivendell and the
@@ -3867,7 +3876,8 @@ public final class ArdaMap {
         fill(map, Country.ERIADOR, 17, 19, 17, 19);
         fill(map, Country.WILD_WOOD, 27, 19, 27, 19);
         fill(map, Country.ROHAN, 21, 21, 22, 21);
-        fill(map, Country.ERIADOR, 13, 22, 15, 22);
+        // The mouth's north bank, where the old wood stood: Eriador runs to the water rather than the sea showing.
+        fill(map, Country.ERIADOR, 11, 22, 15, 22);
         fill(map, Country.DUNLAND, 16, 22, 17, 22);
         fill(map, Country.DUNLAND, 20, 22, 21, 22);
         fill(map, Country.ROHAN, 22, 22, 22, 22);
