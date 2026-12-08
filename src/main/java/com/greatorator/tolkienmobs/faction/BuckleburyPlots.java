@@ -420,6 +420,9 @@ public final class BuckleburyPlots {
         private int knollTo;
         /** The pieces' own boxes, read once: x, z, far x, far z - the ground inside them is theirs, not the knoll's. */
         private int[][] builds;
+        /** Columns a tree stands on, left exactly as they stand; and columns filled up under a crown. */
+        private int knollTrees;
+        private int knollCrown;
         private int knollFilled;
         private int knollCut;
         private int began = -1;
@@ -481,6 +484,14 @@ public final class BuckleburyPlots {
          * The rows inside the ring were graded to this same line in the plan ({@code tools/bucklebury_plots.py}), so a
          * lane or a hedge that runs up to the hall climbs the knoll instead of being buried by it. Both read the same
          * ground: the sample the plan is set on and the world it is laid in are one generator.
+         * <p>
+         * A copse inside the ring is the one thing this cannot dress flat. The height a column is read at ignores
+         * leaves, so a trunk's own column reads the trunk and is left exactly as it stands while its neighbours rise:
+         * that is a pit one column wide at every trunk, as deep as the fill is there - which on this ground is up to
+         * eight courses at the box's edge and nothing at all in the ring's outer two. The columns under the crown are
+         * filled from the ground the crown stands on, and where the fill is deep enough it reaches the leaves, which is
+         * the grass plate in a crown the owner photographed and asked to stop. Both are counted and logged, so how many
+         * of each a world has is known from the raise rather than from a walk.
          */
         private boolean knoll(ServerLevel level) {
             Piece hall = this.read.hall();
@@ -510,7 +521,15 @@ public final class BuckleburyPlots {
                     BlockState skin = level.getBlockState(cursor.set(x, surface, z));
                     if (!skin.getFluidState().isEmpty()) continue;
                     // A tree's column is the tree's: a knoll laid through a crown comes up as grass on the leaves.
-                    if (skin.is(BlockTags.LOGS) || skin.is(BlockTags.LEAVES)) continue;
+                    // The cost is that the column is left at its own height while its neighbours rise, which is a pit
+                    // one column wide at each trunk - so it is counted, and the count goes in the log with the rest.
+                    if (skin.is(BlockTags.LOGS) || skin.is(BlockTags.LEAVES)) {
+                        this.knollTrees++;
+                        continue;
+                    }
+                    // A column with a crown over it is filled from the ground the crown stands on, and a deep enough
+                    // fill reaches the leaves: counted too, because that is the grass plate the owner asked to stop.
+                    if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) > surface + 1) this.knollCrown++;
                     int cap = at.getY();
                     if (out > 0) {
                         double share = out / (double) HALL_RING;
@@ -526,8 +545,10 @@ public final class BuckleburyPlots {
             }
             this.knollTo = to;
             if (this.knollTo < span) return false;
-            LOGGER.info("Bucklebury's ribbon: Brandy Hall's knoll stands at {} - {} columns filled, {} cut - its floor"
-                    + " {} over the ground", at.toShortString(), this.knollFilled, this.knollCut, at.getY());
+            LOGGER.info("Bucklebury's ribbon: Brandy Hall's knoll stands at {} - {} columns filled, {} cut, its floor"
+                            + " {} over the ground; {} column(s) left at a tree, one pit each, and {} filled up under a"
+                            + " crown", at.toShortString(), this.knollFilled, this.knollCut, at.getY(),
+                    this.knollTrees, this.knollCrown);
             this.stage = 2;
             return false;
         }
