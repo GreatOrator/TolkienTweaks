@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -64,6 +65,8 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * the whole ribbon in one tick;</li>
  * <li>the pieces, one a step, each at its plan corner in its plan turn - and no footprint written anywhere, because the
  * template's own size is the footprint;</li>
+ * <li>Brandy Hall's knoll, filled and cut to its own floor before any row is laid, its ring eased back to the
+ * country over twelve blocks - and the hall itself the plan's last row, on the floor that knoll makes;</li>
  * <li>the lanes, which are plan rows like the pieces are: the pack's own {@code road_5} and {@code road_3} tiles,
  * ten long and one course thick, set out by {@code tools/bucklebury_plots.py} - so a lane's shape is in the plan where
  * it can be read and checked, and the pass places it with the same call it places a piece with.</li>
@@ -101,12 +104,38 @@ public final class BuckleburyPlots {
     private static final BlockPos PIN = new BlockPos(1300, 90, -3620);
     /** What this world has made of the ribbon, beside its cut: dimension, pin, plan fingerprint. */
     private static final String MARKER = "_plots.txt";
+    /**
+     * Brandy Hall: the plan's last row, and the name its template goes by in the town's own folder.
+     * <p>
+     * The hall is the one piece of the ribbon that is not a small build - 118 by 103 against the byre's 50 by 41 - and
+     * the owner lifted it eleven courses: the plan sets its floor eleven blocks over the ground the pin stands on,
+     * which is what makes it the hall of a town on a knoll instead of a hall its hill has half swallowed.
+     */
+    private static final String HALL = "brandyhall";
+    /**
+     * How far out of the hall's box its knoll is eased back to the country, in blocks.
+     * <p>
+     * The plan grades the rows that stand inside this ring to the same line the pass builds, so a lane or a hedge that
+     * runs up to the hall climbs the knoll rather than being buried under it. The number is written twice - here and in
+     * {@code tools/bucklebury_plots.py} - because the plan cannot ask a world what its ring is.
+     */
+    private static final int HALL_RING = 12;
+    /** How many bands of the knoll, a band being one block of its depth, a step walks. */
+    private static final int KNOLL_BAND = 8;
     /** One piece of the plan: its template, its corner from the pin, and its turn. */
     private record Piece(String name, int dx, int dy, int dz, Rotation turn) {
     }
 
     /** The plan as the pass lays it: the site's box, its pieces, and the fingerprint of the rows it was read from. */
     private record Plan(int siteX, int siteZ, int wide, int deep, List<Piece> pieces, String fingerprint) {
+        /** Brandy Hall's row, or null in a plan that holds none: the last row, laid after its own knoll is built. */
+        @Nullable
+        private Piece hall() {
+            for (Piece piece : this.pieces) {
+                if (piece.name().equals(HALL)) return piece;
+            }
+            return null;
+        }
     }
 
     /** The plan, read once from the jar: it does not change in a session. */
@@ -173,6 +202,26 @@ public final class BuckleburyPlots {
         Identifier id = Identifier.fromNamespaceAndPath(MODID, TEMPLATES + piece);
         StructureTemplate template = level.getStructureManager().get(id).orElse(null);
         return template == null ? null : template.getSize();
+    }
+
+    /**
+     * The footprints the plan's pieces stand on, the hall's left out: x, z, far x, far z of each, read from the
+     * templates' own sizes and the rows' turns. The knoll leaves these columns alone - what the ground inside a build's
+     * walls is, the build itself settled, which is {@link Drape}'s own rule.
+     */
+    private static int[][] buildBoxes(ServerLevel level, Plan read) {
+        List<int[]> boxes = new ArrayList<>();
+        for (Piece piece : read.pieces()) {
+            if (piece.name().equals(HALL)) continue;
+            Vec3i size = size(level, piece.name());
+            if (size == null || size.getX() <= 0 || size.getZ() <= 0) continue;
+            boolean turned = piece.turn() == Rotation.CLOCKWISE_90 || piece.turn() == Rotation.COUNTERCLOCKWISE_90;
+            int wide = turned ? size.getZ() : size.getX();
+            int deep = turned ? size.getX() : size.getZ();
+            BlockPos corner = PIN.offset(piece.dx(), piece.dy(), piece.dz());
+            boxes.add(new int[]{corner.getX(), corner.getZ(), corner.getX() + wide - 1, corner.getZ() + deep - 1});
+        }
+        return boxes.toArray(new int[0][]);
     }
 
     /**
@@ -365,8 +414,14 @@ public final class BuckleburyPlots {
         private final int chunkDeep;
         private int piece;
         private int askedUpto;
-        /** 0 asking for ground, 1 laying the plan's rows. */
+        /** 0 asking for ground, 1 building the hall's knoll, 2 laying the plan's rows. */
         private int stage;
+        /** How much of the hall's knoll the pass has walked, in bands of its depth. */
+        private int knollTo;
+        /** The pieces' own boxes, read once: x, z, far x, far z - the ground inside them is theirs, not the knoll's. */
+        private int[][] builds;
+        private int knollFilled;
+        private int knollCut;
         private int began = -1;
         private int ticks;
         private boolean found;
@@ -402,6 +457,7 @@ public final class BuckleburyPlots {
 
         private boolean step(ServerLevel level) throws IOException {
             if (this.stage == 0) return awaitGround(level);
+            if (this.stage == 1) return knoll(level);
             return layPiece(level);
         }
 
@@ -414,6 +470,73 @@ public final class BuckleburyPlots {
                 return false;
             }
             this.stage = 1;
+            return false;
+        }
+
+        /**
+         * The ground Brandy Hall stands on, before a row of the plan is laid: the columns under its box to its own floor
+         * course, and the ring outside them eased back to the country - filled where the country is low as well as cut
+         * where it is high, which is what makes a knoll rather than a shelf.
+         * <p>
+         * The rows inside the ring were graded to this same line in the plan ({@code tools/bucklebury_plots.py}), so a
+         * lane or a hedge that runs up to the hall climbs the knoll instead of being buried by it. Both read the same
+         * ground: the sample the plan is set on and the world it is laid in are one generator.
+         */
+        private boolean knoll(ServerLevel level) {
+            Piece hall = this.read.hall();
+            Vec3i size = hall == null ? null : BuckleburyPlots.size(level, hall.name());
+            if (size == null || size.getX() <= 0 || size.getZ() <= 0) {
+                this.stage = 2;
+                return false;
+            }
+            BlockPos at = PIN.offset(hall.dx(), hall.dy(), hall.dz());
+            int wide = size.getX();
+            int deep = size.getZ();
+            if (this.builds == null) this.builds = buildBoxes(level, this.read);
+            int span = deep + 2 * HALL_RING;
+            int to = Math.min(span, this.knollTo + KNOLL_BAND);
+            BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+            for (int band = this.knollTo; band < to; band++) {
+                int dz = band - HALL_RING;
+                for (int dx = -HALL_RING; dx < wide + HALL_RING; dx++) {
+                    int out = Math.max(0, Math.max(Math.max(-dx, dx - wide + 1), Math.max(-dz, dz - deep + 1)));
+                    if (out > HALL_RING) continue;
+                    int x = at.getX() + dx;
+                    int z = at.getZ() + dz;
+                    if (inside(this.builds, x, z)) continue;
+                    if (!level.hasChunkAt(cursor.set(x, at.getY(), z))) continue;
+                    int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+                    if (surface <= level.getMinY()) continue;
+                    BlockState skin = level.getBlockState(cursor.set(x, surface, z));
+                    if (!skin.getFluidState().isEmpty()) continue;
+                    // A tree's column is the tree's: a knoll laid through a crown comes up as grass on the leaves.
+                    if (skin.is(BlockTags.LOGS) || skin.is(BlockTags.LEAVES)) continue;
+                    int cap = at.getY();
+                    if (out > 0) {
+                        double share = out / (double) HALL_RING;
+                        double ease = share * share * (3.0D - 2.0D * share);
+                        cap = (int) Math.round(at.getY() + (surface - at.getY()) * ease);
+                    }
+                    if (surface > cap) {
+                        this.knollCut += Drape.column(level, cursor, x, z, surface, cap);
+                    } else if (surface < cap) {
+                        this.knollFilled += Drape.lift(level, cursor, x, z, surface, cap);
+                    }
+                }
+            }
+            this.knollTo = to;
+            if (this.knollTo < span) return false;
+            LOGGER.info("Bucklebury's ribbon: Brandy Hall's knoll stands at {} - {} columns filled, {} cut - its floor"
+                    + " {} over the ground", at.toShortString(), this.knollFilled, this.knollCut, at.getY());
+            this.stage = 2;
+            return false;
+        }
+
+        /** Whether a column stands inside a piece's own box: a build's ground is the build's, and the knoll leaves it. */
+        private static boolean inside(int[][] boxes, int x, int z) {
+            for (int[] box : boxes) {
+                if (x >= box[0] && x <= box[2] && z >= box[1] && z <= box[3]) return true;
+            }
             return false;
         }
 

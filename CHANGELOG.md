@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bucklebury has its hall on a knoll of its own.** Brandy Hall is no longer the old cut's to stand: the plan holds it
+  as its last row, `brandyhall` at the new box x 1,400..1,517 by z -3,252..-3,149, its floor at 100 - eleven courses
+  over the pin's ground, the lift the owner settled - and the pass builds the knoll under it before a row is laid,
+  filling and cutting the box to that floor and easing the twelve blocks outside it back to the country (15,840 columns
+  filled, 0 cut, the ground under the box reading 92 to 100). A build's own box is left out of the knoll, so the smial
+  west of the hall keeps the stand its doors gave it while the hill rises behind it, and the 50 lane and hedge tiles
+  that stand inside the ring are graded to the same eased line in the plan - up to six courses - so they climb the skirt
+  instead of being buried under it. The template is copied into the town's folder as `brandyhall.nbt` so the plan
+  resolves beside its tiles, `Drape.lift` is shared rather than copied, and the drawing skips the hall's row because the
+  hall is drawn as itself. **Verified:** `tools/bucklebury_plots.py --write` reports the hall's row, the knoll's counts
+  and the graded tiles with every other check still passing, and `compileJava` exits 0. **Not seen in a world:** no
+  block of the knoll, the hall or a graded tile has been raised, and the ring's ease is a smoothstep over grass the
+  owner has not looked at.
+
 - **Bucklebury's old cut is off, so the ribbon has its ground alone.** The cut's town and the ribbon's site overlap by
   198 by 279 blocks (the cut at x 1,380..1,857 by z -3,432..-3,154, the ribbon's site at x 1,300..1,577 by
   z -3,620..-3,143), so a world raising both laid the ribbon's pieces, lanes and hedge through the cut's streets. A

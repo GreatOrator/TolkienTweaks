@@ -137,7 +137,8 @@ def main():
                    outline=(112, 56, 28, 255), width=3)
 
     for piece, x, z, wide_, deep_, _turn, _dy in plots:
-        if piece.startswith("road_"):
+        # The lanes and the hall are drawn as themselves: the hall's box below, the lanes as their own rows.
+        if piece.startswith("road_") or piece == "brandyhall":
             continue
         colour = ((150, 148, 96) if piece.startswith(("farm", "carn"))
                   else (176, 118, 86) if piece.startswith(("the tent", "silver"))

@@ -94,7 +94,17 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
 3. ~~the lanes as `RoadPlan` routes between pins~~ - **settled in step 2, and not with `RoadPlan`:** the lanes are
    plan rows of the pack's own tiles, so nothing is routed at raise time at all; `RoadPlan` stays for the country's
    roads, which run thousands of blocks and cross rivers;
-4. Brandy Hall lifted: `HALL_AT` and `Bucklebury.drape` against the new box and floor, the ring lane graded to it;
+4. **Brandy Hall is a row of the plan, on a knoll the pass builds.** Its floor stands at 100 - eleven courses over the
+   pin's ground, the lift the owner settled - in the new box x 1,400..1,517 by z -3,252..-3,149, and
+   `tools/bucklebury_plots.py` writes it as the plan's last row (`brandyhall 100 10 368 0`), the template copied into
+   the town's own folder beside the tiles. The pass builds its knoll before a row of the plan is laid: the columns
+   under the box filled or cut to the floor, the twelve blocks out of it eased back to the country by a smoothstep -
+   15,840 columns filled, 0 cut, the ground under the box reading 92 to 100. A build's own box is left out of the
+   knoll, so the smial west of the hall keeps the stand its doors gave it and the hill rises behind it, and the plan
+   grades the 50 lane and hedge tiles that stand inside the ring to the same eased line, up to six courses, so they
+   climb the skirt instead of being buried by it. **Not seen in a world:** the knoll, the hall and the graded tiles are
+   planned and compiled only. The old cut's own `HALL_AT` and `Bucklebury.drape` are untouched and go with the cut in
+   step 5;
 5. **stop the old town:** its pass is off now - `RAISE` in `Bucklebury`, so nothing autospawns the cut in a world
    that does not hold it, and `/bucklebury raise` refuses with the reason, while `/bucklebury drape` still dresses the
    ring round a town a world already holds. Off because the two footprints overlap by 198 by 279 blocks (the cut's
@@ -105,7 +115,8 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
 6. the first generation, then the owner's look, then tweaks.
 **What is built:** the plan, the assembly pass (`/buckleburyplots raise`) with its lanes, hedge and Hay, and the
 drawing. **What is not:** no piece is placed in a world, the hall is not lifted, not one lane, hedge or Hay tile is
-laid, the old cut no longer raises but its chunks are still in the saves, and no chunk is cleared. **Seen:** the site's numbers off the sample and the
+laid, the hall is a row of the plan on its knoll and the knoll is the pass's but neither has been raised, the old cut
+no longer raises although its chunks are still in the saves, and no chunk is cleared. **Seen:** the site's numbers off the sample and the
 drawing. **Not seen:** any of it in a world.
 
 **The Shire's countries stand where the reference has them, and the Withywindle runs from the new wood.**

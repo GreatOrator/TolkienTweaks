@@ -648,6 +648,77 @@ def main(argv):
                      % (name, len(mine), sum(1 for row in mine if row["piece"] != PIER),
                         sum(1 for row in mine if row["piece"] == PIER)))
 
+    # --- Brandy Hall: the plan's last row, stood on the knoll its ring builds --------------------
+    # The hall is not one of the pack's small builds - 118 by 103, four times the byre - and the owner lifted it eleven
+    # courses: its floor eleven over the ground the pin stands on, so it reads as the hall of a town on a knoll rather
+    # than a hall its hill has half swallowed. Its ring is the twelve blocks out of its box, eased back to the country
+    # by a smoothstep; the pass fills and cuts that, and every row of the plan that falls inside the ring is set to the
+    # same eased line here, so a lane or a hedge beside the hall climbs its skirt instead of being buried by it. The two
+    # must agree: the pass reads the world's own ground, this reads the sample's, and they are the same generator.
+    HALL_RING = 12
+    hall_name, hall_size = "brandyhall", None
+    hall_size, _ = template(hall_name)
+    if (hall_size[0], hall_size[2]) != (HALL[2], HALL[3]):
+        problems.append("%s is %d by %d across, and this plan holds it at %d by %d"
+                        % (hall_name, hall_size[0], hall_size[2], HALL[2], HALL[3]))
+    hall_floor = pin_ground + PLANMOD.HALL_LIFT
+    hall_box = (HALL[0], HALL[1], HALL[2], HALL[3])
+
+    def out_of(box):
+        """How far a box stands outside the hall's, in blocks: 0 inside it."""
+        x, z, w, d = box
+        return max(0, max(HALL[0] - (x + w - 1), x - (HALL[0] + HALL[2] - 1),
+                          HALL[1] - (z + d - 1), z - (HALL[1] + HALL[3] - 1)))
+
+    def knoll_cap(x, z):
+        """The knoll's own surface over one column: the hall's floor inside its box, eased to the country by the ring."""
+        out = out_of((x, z, 1, 1))
+        surface = ground.at(x, z)["height"]
+        if out == 0:
+            return hall_floor
+        share = min(1.0, out / float(HALL_RING))
+        ease = share * share * (3.0 - 2.0 * share)
+        return int(round(hall_floor + (surface - hall_floor) * ease))
+
+    if any(ground.at(cx, cz)["flags"] & (RIVER | SHORE | SEA) for cx, cz in cells_of(hall_box)):
+        problems.append("Brandy Hall's box holds wet column(s)")
+    hall_ground = [ground.at(cx, cz)["height"] for cx, cz in cells_of(hall_box)]
+    hall_row = dict(piece=hall_name, corner=[HALL[0], HALL[1]], turn=0, dy=hall_floor - pin_y, box=hall_box,
+                    drop=max(hall_ground) - min(hall_ground), hall=True)
+
+    # Every tile inside the ring is set to the knoll's own line, and a tile cannot bend, so its dy is the middle of the
+    # caps under it and its fall is what the knoll makes across it. The pieces are not graded: a build's own ground is
+    # the build's, and the pass leaves a piece's box out of the knoll - the smial west of the hall keeps the stand its
+    # doors gave it and the hill rises behind it, which is what a hole in a bank is.
+    graded, climbed = [], 0
+    ring_box = (HALL[0] - HALL_RING, HALL[1] - HALL_RING, HALL[2] + 2 * HALL_RING, HALL[3] + 2 * HALL_RING)
+    filled = cut = 0
+    for cx, cz in cells_of(ring_box):
+        cap = knoll_cap(cx, cz)
+        if ground.at(cx, cz)["height"] < cap:
+            filled += 1
+        elif ground.at(cx, cz)["height"] > cap:
+            cut += 1
+    for row in lanes + hay_rows:
+        if out_of(row["box"]) > HALL_RING:
+            continue
+        caps = sorted(knoll_cap(cx, cz) for cx, cz in cells_of(row["box"]))
+        was = row["dy"]
+        row["dy"] = caps[len(caps) // 2] - pin_y
+        row["drop"] = caps[-1] - caps[0]
+        graded.append(row)
+        climbed = max(climbed, row["dy"] - was)
+
+    notes.append("Brandy Hall is a row of the plan, its floor %d: %d courses over the pin's ground, on a knoll of %d"
+                 " columns filled and %d cut, the ground under its box reading %d to %d"
+                 % (hall_floor, PLANMOD.HALL_LIFT, filled, cut, min(hall_ground), max(hall_ground)))
+    if graded:
+        kinds = sorted({row["piece"] for row in graded})
+        notes.append("%d row(s) stand inside the hall's %d-block ring and climb its skirt - %s - up to %d course(s)"
+                     % (len(graded), HALL_RING, ", ".join(kinds), climbed))
+    else:
+        notes.append("no row of the plan stands inside the hall's %d-block ring" % HALL_RING)
+
     # --- the plan the assembly lays ------------------------------------------------------------
     def plan_text():
         header = [
@@ -662,7 +733,7 @@ def main(argv):
             "# tools/bucklebury_plots.py --write; do not edit it by hand.",
             "site %d %d %d %d" % (0, 0, SITE[2], SITE[3]),
         ]
-        for row in placed + lanes + hay_rows:
+        for row in placed + lanes + hay_rows + [hall_row]:
             header.append("%s %d %d %d %d" % (row["piece"], row["corner"][0] - PIN[0], row["dy"],
                                               row["corner"][1] - PIN[1], row["turn"]))
         return "\r\n".join(header) + "\r\n"

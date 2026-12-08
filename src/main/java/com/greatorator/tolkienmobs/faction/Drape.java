@@ -611,7 +611,7 @@ public final class Drape {
      * declares nothing of the kind - so it is here for the builds that want a shelf made level as well as a hill taken
      * down, the way the city's own ring does both.
      */
-    private static int lift(ServerLevel level, BlockPos.MutableBlockPos cursor, int x, int z, int surface, int cap) {
+    static int lift(ServerLevel level, BlockPos.MutableBlockPos cursor, int x, int z, int surface, int cap) {
         BlockState skin = level.getBlockState(cursor.set(x, surface, z));
         BlockState body = skin.isSolid() ? skin : Blocks.STONE.defaultBlockState();
         for (int y = surface + 1; y < cap; y++) {
