@@ -39,7 +39,7 @@ HALL_LIFT = 11
 PLOTS = [
     ("farm 1: carn_village_farm", 1306, -3466, 74, 54, 0),
     ("farm 2: byre and granary", 1306, -3390, 62, 46, 0),
-    ("the tent: wild_tent", 1306, -3286, 46, 40, 0),
+    ("the tent: silver_tournament_pavilion", 1306, -3292, 43, 49, 0),
     ("hobbit hole: hole_a", 1330, -3376, 26, 20, 90),
     ("hobbit hole: hole_b", 1396, -3358, 26, 20, 90),
     ("hobbit hole: hole_c", 1460, -3366, 24, 20, 270),

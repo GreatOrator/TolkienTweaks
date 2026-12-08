@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The owner's tournament pavilion is a structure template now, and drawn before it is placed.** The attachment is
+  a `creativemode.structure` export - a palette of 32 names and 5,007 `[x, y, z, state]` rows in a 43 by 27 by 49 box
+  - and `tools/json_structure.py` is the converter: it reads the export, re-packs the rows as vanilla's
+  `palette`/`blocks`, writes `DataVersion` 4790 and lays the box from 0, 0, 0. The export's `anchor` is a pivot and a
+  structure template has none, so it is noted and not written; the build is laid by its own low corner, which is what
+  a town plot wants. The template is `build/tmp/tent/tent.nbt` (regenerate with
+  `py -3 tools/json_structure.py build/tmp/silver_tournament_pavilion.json build/tmp/tent/tent.nbt`).
+  `docs/images/silver-tournament-pavilion.png` is the drawing: the pack's own renderer for the three-quarter view and
+  a highest-block plan for the shape from above - a round pavilion, radial white and grey canvas on spruce poles,
+  gold-trimmed kerb and lamp posts, on a grass ring with dirt and moss patches, a fence line round it and a mast at
+  the middle. Its plot in the ribbon plan is resized to the build's own 43 by 49 at 1,306, -3,292. **Verified:** the
+  export read back at 43 by 27 by 49, 5,007 blocks and 32 palette names; the template re-read by the renderer at the
+  same 5,007 cells and 32 kinds; the drawing looked at. **Not seen:** it in a world - nothing is wired into Bucklebury
+  yet, and the plot waits on the owner's look at the drawing.
+
 - **The Bucklebury ribbon is written down where the next session will find it, and Carn Dum's state is untouched
   beside it.** The plan is a tool now rather than a scratch drawing: `tools/bucklebury_plan.py` reads the sample
   raster, draws the approved site, the High Hay's two runs from the river to the wood, the wandering lanes, the two
