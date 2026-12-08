@@ -337,8 +337,15 @@ public final class Drape {
         return drape == null ? new Counts(0, 0, 0) : dress(level, drape);
     }
 
-    /** What one pass came to, in columns: the ring's ground cut down, its dips filled, and the ground taken inside. */
-    public record Counts(int cut, int filled, int inside) {
+    /**
+     * What one pass came to, in columns: the ring's ground cut down, its dips filled, the ground taken inside, the
+     * columns left at a tree - one pit each where the ring rises round it - and the columns filled under a crown.
+     */
+    public record Counts(int cut, int filled, int inside, int trees, int crowns) {
+        /** The three a shoulder on a bank answers, which is every pass but a knoll. */
+        public Counts(int cut, int filled, int inside) {
+            this(cut, filled, inside, 0, 0);
+        }
     }
 
     /**
@@ -384,6 +391,82 @@ public final class Drape {
      */
     public static Counts shoulder(ServerLevel level, Declaration drape, int ring) {
         return pour(level, drape, ring, false);
+    }
+
+    /**
+     * The height a ring's ground is carried to, {@code out} blocks from a build: the build's own height at its wall,
+     * eased back to what the country already stands at by the ring's far edge.
+     * <p>
+     * One rule, kept here so the passes that dress a build all read it from the same place: the smoothstep is the shape
+     * of every shoulder in the mod, and a knoll's ring is the same shoulder with the build's own height at its floor.
+     */
+    public static int ringCap(int at, int out, int ring, int surface) {
+        if (out <= 0 || ring <= 0) return at;
+        double share = Math.min(1.0D, out / (double) ring);
+        double ease = share * share * (3.0D - 2.0D * share);
+        return (int) Math.round(at + (surface - at) * ease);
+    }
+
+    /**
+     * A build's knoll: the columns under its box carried to its floor course, and the ring outside them filled or cut to
+     * the same line by {@link #ringCap}.
+     * <p>
+     * This is the ring {@link #dress} lays, with one difference: a build's own height at the wall is its floor, not its
+     * roof, and the ring fills where the country is low as well as cutting where it is high. That is what makes a knoll
+     * rather than a shoulder on a bank, and it is what a hall lifted eleven courses on a hillside needs - its floor is
+     * above the ground on most of its own box, and the country has to come up to meet it.
+     * <p>
+     * {@code keep} is a list of x, z, far x, far z boxes the knoll leaves exactly as it finds them, because another
+     * build's ground is that build's - the same rule this class follows inside a wall. A tree's column is left as it
+     * stands too, and counted with the columns filled under a crown: a knoll laid through a crown comes up as grass on
+     * the leaves, and one laid beside a trunk leaves a pit, so both are reported rather than hidden.
+     */
+    public static Counts knoll(ServerLevel level, Declaration drape, int[][] keep) {
+        Box box = drape.box();
+        Outline outline = drape.outline();
+        int wide = outline.wide();
+        int deep = outline.deep();
+        if (wide <= 0 || deep <= 0) return new Counts(0, 0, 0);
+        int ring = drape.reach();
+        int base = box.lowY() + drape.deck();
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int cut = 0;
+        int filled = 0;
+        int trees = 0;
+        int crowns = 0;
+        for (int dx = -ring; dx < wide + ring; dx++) {
+            for (int dz = -ring; dz < deep + ring; dz++) {
+                int out = Math.max(0, Math.max(Math.max(-dx, dx - wide + 1), Math.max(-dz, dz - deep + 1)));
+                if (out > ring) continue;
+                int x = box.lowX() + dx;
+                int z = box.lowZ() + dz;
+                if (kept(keep, x, z)) continue;
+                Footing foot = footing(level, x, z);
+                if (foot.ground() == Integer.MIN_VALUE) continue;
+                int surface = foot.ground();
+                if (wet(level, x, surface + 1, z)) continue;
+                if (foot.tree()) {
+                    trees++;
+                    continue;
+                }
+                if (crown(level, x, z) > surface + 1) crowns++;
+                int cap = ringCap(base, out, ring, surface);
+                if (surface > cap) {
+                    cut += column(level, cursor, x, z, surface, cap);
+                } else if (surface < cap && drape.fill()) {
+                    filled += lift(level, cursor, x, z, surface, cap);
+                }
+            }
+        }
+        return new Counts(cut, filled, 0, trees, crowns);
+    }
+
+    /** Whether a column stands inside one of the boxes a knoll is told to leave alone. */
+    private static boolean kept(int[][] keep, int x, int z) {
+        for (int[] box : keep) {
+            if (x >= box[0] && x <= box[2] && z >= box[1] && z <= box[3]) return true;
+        }
+        return false;
     }
 
     /**
@@ -446,9 +529,7 @@ public final class Drape {
                 // leaves, and one laid under it leaves a pit round the trunk. Anything growing on the ground that is
                 // not a tree - a fern, a tuft - is passed over by the read itself and does not stop the join.
                 if (foot.tree()) continue;
-                double share = Math.min(1.0D, out / (double) ring);
-                double ease = share * share * (3.0D - 2.0D * share);
-                int cap = (int) Math.round(base + roof + (surface - base - roof) * ease);
+                int cap = ringCap(base + roof, out, ring, surface);
                 if (surface > cap) {
                     cut += column(level, cursor, x, z, surface, cap);
                 } else if (surface < cap && drape.fill()) {

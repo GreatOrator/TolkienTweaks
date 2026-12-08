@@ -654,7 +654,13 @@ def main(argv):
     # than a hall its hill has half swallowed. Its ring is the twelve blocks out of its box, eased back to the country
     # by a smoothstep; the pass fills and cuts that, and every row of the plan that falls inside the ring is set to the
     # same eased line here, so a lane or a hedge beside the hall climbs its skirt instead of being buried by it. The two
-    # must agree: the pass reads the world's own ground, this reads the sample's, and they are the same generator.
+    # must agree: the pass reads the world's own ground, this reads the sample's, and they are the same generator. The
+    # ring is written into the plan's header so the pass takes the reach from here rather than holding a second copy.
+    #
+    # The hall is turned 180: as the template stands its entrance faces the High Hay and comes out within a few blocks
+    # of the hedge along it, which is the wrong way for a hall at the head of a town - the owner's read of it in game.
+    # Turned, the entrance faces the river at the town's other end, with the whole ribbon between it and the hay. The
+    # box is 118 by 103 either way, so the turn moves no footprint and the knoll's ground is the same ground.
     HALL_RING = 12
     hall_name, hall_size = "brandyhall", None
     hall_size, _ = template(hall_name)
@@ -671,7 +677,10 @@ def main(argv):
                           HALL[1] - (z + d - 1), z - (HALL[1] + HALL[3] - 1)))
 
     def knoll_cap(x, z):
-        """The knoll's own surface over one column: the hall's floor inside its box, eased to the country by the ring."""
+        """The knoll's own surface over one column: the hall's floor inside its box, eased to the country by the ring.
+
+        This is Drape.ringCap in the pass, course for course: the same smoothstep, read here so the rows can be graded
+        against the line the pass will build before a world is asked for one."""
         out = out_of((x, z, 1, 1))
         surface = ground.at(x, z)["height"]
         if out == 0:
@@ -683,7 +692,7 @@ def main(argv):
     if any(ground.at(cx, cz)["flags"] & (RIVER | SHORE | SEA) for cx, cz in cells_of(hall_box)):
         problems.append("Brandy Hall's box holds wet column(s)")
     hall_ground = [ground.at(cx, cz)["height"] for cx, cz in cells_of(hall_box)]
-    hall_row = dict(piece=hall_name, corner=[HALL[0], HALL[1]], turn=0, dy=hall_floor - pin_y, box=hall_box,
+    hall_row = dict(piece=hall_name, corner=[HALL[0], HALL[1]], turn=180, dy=hall_floor - pin_y, box=hall_box,
                     drop=max(hall_ground) - min(hall_ground), hall=True)
 
     # Every tile inside the ring is set to the knoll's own line, and a tile cannot bend, so its dy is the middle of the
@@ -710,9 +719,10 @@ def main(argv):
         climbed = max(climbed, row["dy"] - was)
 
     notes.append("Brandy Hall is a row of the plan, its floor %d: %d courses over the pin's ground, on a knoll of %d"
-                 " columns filled and %d cut, the ground under its box reading %d to %d, its middle %d"
+                 " columns filled and %d cut, the ground under its box reading %d to %d, its middle %d; it is turned"
+                 " %d, so its entrance faces the river and not the High Hay"
                  % (hall_floor, PLANMOD.HALL_LIFT, filled, cut, min(hall_ground), max(hall_ground),
-                    sorted(hall_ground)[len(hall_ground) // 2]))
+                    sorted(hall_ground)[len(hall_ground) // 2], hall_row["turn"]))
     # The lift and the knoll's own high ground are two readings of one number, and this plan is only right while they
     # agree: eleven courses over the pin's ground is 100, and 100 is the highest ground under the box. A re-survey that
     # moves either the pin or the crest would leave the hall on a filled platform of its own making, or cut into its
@@ -745,6 +755,7 @@ def main(argv):
             "# No footprint is written - it is the piece's own, which is what the drawing reads. Written by",
             "# tools/bucklebury_plots.py --write; do not edit it by hand.",
             "site %d %d %d %d" % (0, 0, SITE[2], SITE[3]),
+            "ring %d" % HALL_RING,
         ]
         for row in placed + lanes + hay_rows + [hall_row]:
             header.append("%s %d %d %d %d" % (row["piece"], row["corner"][0] - PIN[0], row["dy"],

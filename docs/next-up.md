@@ -96,7 +96,7 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    roads, which run thousands of blocks and cross rivers;
 4. **Brandy Hall is a row of the plan, on a knoll the pass builds.** Its floor stands at 100 - eleven courses over the
    pin's ground, the lift the owner settled - in the new box x 1,400..1,517 by z -3,252..-3,149, and
-   `tools/bucklebury_plots.py` writes it as the plan's last row (`brandyhall 100 10 368 0`), the template copied into
+   `tools/bucklebury_plots.py` writes it as the plan's last row (`brandyhall 100 10 368 180`), the template copied into
    the town's own folder beside the tiles. The pass builds its knoll before a row of the plan is laid: the columns
    under the box filled or cut to the floor, the twelve blocks out of it eased back to the country by a smoothstep -
    15,840 columns filled, 0 cut, the ground under the box reading 92 to 100 with its middle at 96. **The lift and the
@@ -113,7 +113,18 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    knoll's own numbers rather than known now. A build's own box is left out of the
    knoll, so the smial west of the hall keeps the stand its doors gave it and the hill rises behind it, and the plan
    grades the 50 lane and hedge tiles that stand inside the ring to the same eased line, up to six courses, so they
-   climb the skirt instead of being buried by it. **Not seen in a world:** the knoll, the hall and the graded tiles are
+   climb the skirt instead of being buried by it. **Turned 180:** as the template stands the hall's entrance faced the
+   High Hay and came out within a few blocks of the hedge along it, the wrong way for the head of a town, so the plan's
+   row carries 180 and the entrance faces the river with the whole ribbon between it and the hay; the box is 118 by 103
+   either way, so no footprint and no knoll ground moved. **The knoll is `Drape`'s, not a fourth copy of the ring rule:**
+   `Drape.knoll` builds it from `Drape.ringCap`, the smoothstep `Drape.dress` already reads, with the build's height at
+   the wall taken as its floor instead of its roof; the reach is the plan's own `ring 12` header line, which is the
+   number the fifty tiles were graded with, and `Drape.Counts` carries the tree and crown columns beside the cut and
+   filled ones. **The country's growth is off the site before any of it:** a new first stage walks the site a band of
+   columns at a time and takes trunks, leaves and plants, leaving the ground, so the knoll should find no copse inside
+   the site and its own counters say whether it did. **The raise reports the tallest step it leaves at a piece's box,** the
+   ring's line one block outside each box against the stand the plan gave the piece, so the cliff at a smial's wall is a
+   number in the log. **Not seen in a world:** the knoll, the hall and the graded tiles are
    planned and compiled only. The old cut's own `HALL_AT` and `Bucklebury.drape` are untouched and go with the cut in
    step 5;
 5. **stop the old town:** its pass is off now - `RAISE` in `Bucklebury`, so nothing autospawns the cut in a world
@@ -127,7 +138,9 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
 **What is built:** the plan, the assembly pass (`/buckleburyplots raise`) with its lanes, hedge and Hay, and the
 drawing. **What is not:** no piece is placed in a world, the hall is not lifted, not one lane, hedge or Hay tile is
 laid, the hall is a row of the plan on its knoll and the knoll is the pass's but neither has been raised, the old cut
-no longer raises although its chunks are still in the saves, and no chunk is cleared. **Seen:** the site's numbers off the sample and the
+no longer raises although its chunks are still in the saves, and the site's growth is not cleared yet - the site's
+chunks themselves are gone from "Almost There" (`tools/chunk_trim.py`, x 1,300..1,577 by z -3,620..-3,143), so the
+ground regenerates on the first load. **Seen:** the site's numbers off the sample and the
 drawing. **Not seen:** any of it in a world.
 
 **The Shire's countries stand where the reference has them, and the Withywindle runs from the new wood.**

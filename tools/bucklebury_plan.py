@@ -59,6 +59,9 @@ def read_plan():
             continue
         if fields[0] == "site":
             site = tuple(int(value) for value in fields[1:5])
+            continue
+        if len(fields) < 5:
+            continue            # a header line the drawing does not read, like the knoll's `ring`
         else:
             name, dx, dy, dz, turn = (fields[0], int(fields[1]), int(fields[2]), int(fields[3]),
                                       int(fields[4]))

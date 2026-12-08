@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The hall's knoll is `Drape`'s own entry, not a fourth copy of the ring rule.** The smoothstep that eases a
+  build's ground back to the country was written in the drape, again in the cut's shoulder and again in the ribbon's
+  knoll; it is now `Drape.ringCap`, read by `Drape.dress` and by the new `Drape.knoll`, which is the same pass with the
+  build's height at the wall taken as its floor rather than its roof - that, and filling where the country is low, is
+  what makes a knoll of a shoulder. The knoll takes the boxes it must leave alone as an argument instead of the pass
+  testing them in its own loop, and `Drape.Counts` now carries the columns left at a tree and the columns filled under a
+  crown with the cut and filled ones, so one record answers for every pass. The ring's reach is no longer held twice:
+  the plan writes `ring 12` in its header and the pass reads it, so the tiles the tool graded and the line the pass
+  builds are one number. The raise also logs the tallest step the knoll leaves at a piece's box - the ring's line one
+  block outside each piece's box against the stand the plan gave that piece - so the cliff at a smial's wall is a number
+  in the log rather than a walk.
+- **The country's own growth comes off the site before the knoll is built.** A new stage of the ribbon's pass walks the
+  site a band of eight columns of its depth at a time and takes out what grows on the ground: trunks, leaves, and the
+  plants that stand over it, leaving the ground itself alone - the plan's stands are set on that ground, so cutting it
+  here would move every piece the plan settled. A block that is solid and not wood stops the walk, so the ground under a
+  crown is not read into the tree above it. This is the pass's own answer to the copse the knoll cannot dress flat: with
+  the trees gone before the knoll runs, its columns should read no tree inside the site, and the tree and crown counts it
+  logs now say whether they do.
+- **Brandy Hall is laid turned 180.** As the template stands the hall's entrance faced the High Hay and came out within
+  a few blocks of the hedge along it, which is the wrong way for the head of a town - the owner's read of it in game. The
+  plan's row is `brandyhall 100 10 368 180`, so the entrance faces the river with the whole ribbon between it and the
+  hay. The box is 118 by 103 either way, so the turn moves no footprint and the knoll's ground is the same ground; every
+  row that was graded to the knoll's line keeps its stand.
 - **The knoll's copse columns are counted, because a trunk leaves a pit.** The knoll reads a column's height with the
   leaves ignored, so a trunk's own column reads the trunk and is left exactly as it stands while its neighbours rise:
   one pit at each trunk, as deep as the fill there. On this ground 88% of the ring's 18,034 columns are filled at least a
