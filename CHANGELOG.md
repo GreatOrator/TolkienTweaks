@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Rivendell's mark is the city's own stone, not the hillside it used to stand on.** `Marks.VISITED` kept the block
+  the owner walked on 4 December 2026, 6,591, 198, -3,465, and the city was re-sited on 8 December 2026: the save now
+  holds bare cobblestone at 197 in that column and no city at all, so every page and every board that named the valley
+  aimed at a hillside. Marks outrank both the place and its stone, which is why the needle did not move with the city.
+  The mark is 6,881, 213, -3,512 - the air over the milestone the city carries, which `Sites.stoneGround` already names
+  as the block a needle should show - so the page, the board and `/tmtp rivendell` all arrive at one block. The world's
+  own place record still circles the old ground; `/tmplace add rivendell 280` at the new middle moves the name and its
+  banner. **Checked:** the column at both points read out of `Chapter 2` - cobblestone at 197 and nothing above at the
+  old mark, a `tolkienmobs:milestone_block` at 212 at the new one; `compileJava` exit 0. **Not seen in a world.**
 - **The ford moved with the city.** The place `ford` - the crossing page 1-5 carries the beryl to - was pinned at
   the old valley's water, 5,061, 118, -3,136, so a chapter walked from the new Rivendell sent the player a country west
   for it. The owner walked the new ford on 8 December 2026 at 6,258, -3,408; the save there holds water at 145, so the

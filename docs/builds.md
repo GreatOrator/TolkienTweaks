@@ -31,7 +31,7 @@ page's needle, and it never moves a build), a **pin** is the block a build is pl
 | Michel Delving | milestone | -34 104 -2746 | `Pins` `micheldelving.stone` + `Sites.STANDING` |
 | the Forsaken Inn | town | 3411 153 -2740 | `Marks.VISITED` `forsakeninn` |
 | the Forsaken Inn | milestone | 3480 153 -2747 | `Pins` `forsakeninn.stone` + `Sites.STANDING` |
-| Rivendell | town | 6591 198 -3465 | `Marks.VISITED` `rivendell` |
+| Rivendell | town | 6881 213 -3512 | `Marks.VISITED` `rivendell` - the air over the city's own stone, since 8 December 2026 |
 | Rivendell | milestone | 6881 212 -3512 | `Pins` `rivendell.stone` + `Sites.STANDING` |
 | Gundabad | town | 5578 190 -6833 | `Marks.VISITED` `gundabad` (already his block) |
 | Gundabad | milestone | *5578 190 -6833* | already stands at 5584 190 -6830 - see below |
@@ -44,8 +44,9 @@ are unchanged.
 ## What moved, and off what
 
 - **Rivendell's jump** was 6,570, 146, -3,497, the shelf outside the water gate that was read off the mask and never
-  walked; the city's own ground at 6,591, 198, -3,465 replaces it. The city's milestone stand was empty while the site
-  was re-scouted and answers again at 6,881, 212, -3,512.
+  walked, and then 6,591, 198, -3,465, the block the owner walked on 4 December 2026 before the city was re-sited. On
+  8 December 2026 the save holds a bare hillside there - cobblestone at 197 - so the mark is the city's milestone again:
+  6,881, 213, -3,512, the air over the stone at 6,881, 212, -3,512.
 - **Hobbiton's jump** was -150, 67, -382, the village the re-base moved away from; the Shire's milestone was that
   village's paving at -503, 47, -314, two thousand blocks from the town it named. Both are on the 26 November cut now.
 - **Bucklebury, Bree, the Forsaken Inn, Michel Delving and Weathertop** had no mark at all: their pins are the block a

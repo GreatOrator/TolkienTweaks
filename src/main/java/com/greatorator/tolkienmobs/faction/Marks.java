@@ -37,10 +37,12 @@ public final class Marks {
      * country's, which did not move.
      */
     private static final Map<String, BlockPos> VISITED = new LinkedHashMap<>(Map.ofEntries(
-            // Inside the city, walked by the owner on 4 December 2026: 6591, 198, -3465, his own block. It replaces
-            // the shelf outside the water gate that the mask put a caller on - 6,570, 146, -3,497, 21 west and 52
-            // lower - which was read off the mask and never walked.
-            Map.entry("rivendell", new BlockPos(6591, 198, -3465)),
+            // The city's own milestone, which is the block a page's needle aims at and a caller arrives on. The mark
+            // walked on 4 December 2026 - 6,591, 198, -3,465 - was inside the valley before the city was re-sited on
+            // 8 December 2026, and the save now holds bare cobblestone at 197 under it, with no city at all: every
+            // page that names the valley pointed at that hillside. The stone at 6,881, 212, -3,512 is the city's, so
+            // the needle, the board and the jump all arrive at one block; the mark is the air over the stone.
+            Map.entry("rivendell", new BlockPos(6881, 213, -3512)),
             // The Shire's village, on the ground inside it rather than at the middle of the footprint its cut was taken
             // in: a board's distance and a jump are both measured from where a player can stand. Walked again on
             // 4 December 2026 at 1056, 85, -2721, in the village the 26 November cut raised by the pond; the old mark

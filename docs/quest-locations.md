@@ -11,7 +11,7 @@ Where a caller arrives on a different block, the door or the mark, that one is g
 
 | location | pin as | pinned at |
 | --- | --- | --- |
-| Rivendell | `place rivendell` | `6587, 142, -3736` - the cut's low corner; a caller lands at `6591, 198, -3465` |
+| Rivendell | `place rivendell` | `6587, 142, -3736` - the cut's low corner; a caller lands at `6881, 213, -3512`, the city's milestone |
 | Thorenhad | `place thorenhad` | `4691, 119, -3273` - the name; `/tmtp` and the arrival are the camp's door at `4647, 117, -3315` |
 | Elladan's camp | `build camp` | `4640, 117, -3313` - the door's block is `4647, 117, -3315`, the road's last `4648, 117, -3314` |
 | the wood ruin | `build ruin` | `4782, 121, -3058` - the arrival is `4787, 121, -3059`, the steed `4787, 121, -3052` |
