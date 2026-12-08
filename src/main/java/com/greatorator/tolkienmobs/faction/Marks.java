@@ -52,7 +52,7 @@ public final class Marks {
             // one thing to look at in a world. Bree's pin is the block its cut was laid from; this is the town's own
             // ground, ten west and seven north of Barliman.
             Map.entry("bucklebury", new BlockPos(1383, 98, -3184)),
-            Map.entry("bree", new BlockPos(2276, 131, -3322)),
+            Map.entry("bree", new BlockPos(2276, 107, -3322)),
             // The inn on the East Road, at the ground he stood on inside the village the world raises there.
             Map.entry("forsakeninn", new BlockPos(3411, 153, -2740)),
             // The hilltop, on the crown the 121-square cut raised rather than at the name pin's 146, which is the

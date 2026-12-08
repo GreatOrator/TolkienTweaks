@@ -85,7 +85,7 @@ public final class Pins extends SavedData {
             // over the ground the hall's markers were set in - the cut's corner 35 east, 6 up and 225 south of it.
             // The town moved onto the drawing's own Bree on 29 November 2026, so this is that block carried with
             // it: 2,065, 125, -3,376.
-            Map.entry("bree", new BlockPos(2065, 125, -3376)),
+            Map.entry("bree", new BlockPos(2065, 101, -3376)),
             // Weathertop, walked and named by the owner on 30 November 2026: /tmplace set the name at 3241, 146, -2813,
             // and that is the block the world's own places.dat holds as its centre (radius unset). The name is pinned
             // there, and the hilltop is raised on the same ground: the cut is 121 by 121 by 40, and Sites lays a pinned
@@ -112,7 +112,7 @@ public final class Pins extends SavedData {
             // nothing of a town's - Hobbiton's stone and Gundabad's are laid by `MilestoneHandler` instead, the first from
             // `ArdaMap.hobbitonMilestone`, the second from the ammolite he set into the gate's facade.
             Map.entry("bucklebury.stone", new BlockPos(1483, 93, -3225)),
-            Map.entry("bree.stone", new BlockPos(2031, 124, -3374)),
+            Map.entry("bree.stone", new BlockPos(2031, 100, -3374)),
             // Michel Delving's, at the west end of the town: six east of the cut's own corner pin and 177 west of the
             // block the jump lands on, which is where his list put it.
             Map.entry("micheldelving.stone", new BlockPos(-34, 104, -2746)),
@@ -149,13 +149,14 @@ public final class Pins extends SavedData {
             // the box runs 2030..2045 by -3373..-3358, its west wall still on the cut's own west edge. A world that
             // already holds the hall takes it up when its pin moves (TownHalls lifts a hall pinned elsewhere), so
             // this is a move and not a second hall; a world that holds the old town at 1024, -256 keeps that town.
-            Map.entry(TownHalls.key("bree"), new BlockPos(2030, 125, -3373)),
-            // Barliman Butterbur, at the ground the owner gave him on 6 December 2026: 2,286, 131, -3,329, the inn's own
+            Map.entry(TownHalls.key("bree"), new BlockPos(2030, 101, -3373)),
+            // Barliman Butterbur, at the ground the owner gave him on 6 December 2026: 2,286, 107, -3,329, the inn's own
             // floor - 256 east and 272 south of the cut's corner, inside the 496 by 672 footprint and 64 south of its
-            // middle. The pin is the block he stands on, so his feet are the course over it, 132, which is the air the
-            // old pin named. Bree.standBarliman reads either: a world whose own save holds the air block stands him on
-            // the floor, and a world that already holds a Barliman keeps him where it put him.
-            Map.entry(Bree.BARLIMAN, new BlockPos(2286, 131, -3329)),
+            // middle. The pin is the block he stands on, so his feet are the course over it, 108, which is the air the
+            // old pin named. It was 131 until the town came down 24 on 8 December 2026. Bree.standBarliman reads either:
+            // a world whose own save holds the air block stands him on the floor, and a world that already holds a
+            // Barliman keeps him where it put him.
+            Map.entry(Bree.BARLIMAN, new BlockPos(2286, 107, -3329)),
             // Bucklebury's mustering hall, moved onto the owner's own block of 8 December 2026: 1,312, 86, -3,550, the
             // grass one block east of the ribbon's north approach, whose lane is laid at x 1,309..1,311 along z. The
             // owner asked for the job board's side to face that lane and for the hall to line up with it, so the box

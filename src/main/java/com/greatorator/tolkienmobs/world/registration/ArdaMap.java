@@ -625,14 +625,17 @@ public final class ArdaMap {
      */
     public static final int BREE_X = 2030;
     /**
-     * The y the cut's marker course is planted at: 119 puts the town's own grass line - five over that course - on
-     * 124, the median the site reads.
+     * The y the cut's marker course is planted at: 95 puts the town's own grass line - five over that course - on
+     * 100, the ground the site reads now.
      * <p>
-     * The site reads 92 to 152 over its footprint, a median of 124, so the grass line stands on the ground the town
-     * is planted into rather than on the hill its own cut carries - the same rule the old corner followed, 71 on a
-     * median of 76. It was 117 while the drawing's floor was 63 and its peaks reached 350.
+     * The site read 92 to 152 over its footprint, a median of 124, when the corner was set on the drawing on
+     * 29 November 2026, so the grass line stands on the ground the town is planted into rather than on the hill its own
+     * cut carries - the same rule the old corner followed, 71 on a median of 76. <b>It came down 24 on 8 December
+     * 2026, on the owner's word that the Old Forest's move changed the ground here:</b> the town he walked reads 24
+     * lower than the drawing the corner was sited on, so 95 puts the grass line on 100 and the hill, the flank and the
+     * ring follow the one corner. It was 117 while the drawing's floor was 63 and its peaks reached 350.
      */
-    public static final int BREE_Y = 119;
+    public static final int BREE_Y = 95;
     public static final int BREE_Z = -3601;
     /** How wide and how deep the town's footprint is, from its four corner markers: 496 by 672. */
     public static final int BREE_WIDE = 496;

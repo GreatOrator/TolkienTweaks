@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bree comes down 24 blocks, and the `Chapter 2` save's Bree chunks are taken out so the world makes the town
+  again.** The owner reported that the Old Forest's move changed the ground under Bree by 24 blocks. `ArdaMap.BREE_Y`
+  goes 119 to 95, which puts the town's own grass line - five over the cut's marker course - on 100 instead of the 124
+  the corner was sited on, and every absolute height that hangs off the corner comes with it: the town's name pin
+  2,065, 101, -3,376, its hall pin 2,030, 101, -3,373 - still the corner's own x, six up and 228 south, so only the y
+  moved - the stone 2,031, 100, -3,374, Barliman's floor 2,286, 107, -3,329 and the arrival mark 2,276, 107, -3,322.
+  The hill's rock, the flank and the drape are read off `BREE_Y`, so they follow the one number. The world's own work
+  is done too: `tools/chunk_trim.py` took 2,831 chunks out of the nine region files of
+  `run/saves/Chapter 2/dimensions/tolkienmobs/arda` over x 1960..2660 by z -3670..-2860 - the 496 by 672 footprint,
+  the drape's 60-block ring and the hill's flank, 44.9 MB of region files down to 30.0 MB - with every rewritten file
+  copied to `run/chunk-trim-backup/20261208-143701`. Nothing had to be deleted to make the pass run again: that save has
+  no `tolkienmobs/cuts/bree/_stands.txt`, so `Bree.autospawn` finds the town unraised and lays it at the new corner on
+  the next start, or on `/bree raise`. **Checked:** the trim's own read-back test (every chunk inside its file, no two
+  in one sector) on all nine files; `compileJava` exit 0. **Not seen in a world:** the town was not raised after the
+  clear, so the ground it now sits in, the rock at the new height and the ring's join are unread. Roads that end inside
+  the cleared box lost the blocks they had laid there; the road store still counts them as laid.
 - **Bucklebury's mustering hall moves onto the ribbon, at 1,315, 87, -3,558, turned a quarter so its job board
   faces the lane.** The owner stood at 1,312, 86, -3,550 on 8 December 2026 - the grass one block east of the ribbon's
   north approach, whose `road_rural` rows are laid at x 1,309..1,311 along z - and asked for the hall there, its board
