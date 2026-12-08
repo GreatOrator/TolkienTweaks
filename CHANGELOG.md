@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The /tmroad waypoints are the new city's, and what is still a walk is said so.** `docs/commands.md` and
+  `RoadCommands`' javadoc still gave the road out of Rivendell the old valley's markers - the path's last block
+  at 5200, 134, -3034 and the banks at 5055 and 5006 on z -3075 - which went with the planting at 5200, 75,
+  -3370. They now give the plan's own legs (Last Bridge 5035, -2829 to 6205, -3407, across to 6290, -3407, and
+  on to 6586, -3465 one block off the city's west face) and the crossing that is already written down:
+  `ford_6260_-3407` raises the bed between banks at 6244 and 6276 on z -3407, thirty-one columns of water with
+  the surface at 145 and a bed of 134 to 141. The two ends' heights are the walk still owed, and the page says
+  so: a plan's end is two blocks and the grade reads the live heightmap. **Checked:** the legs and the ford are
+  read from `Roads.NETWORK` and `Ford.SITES`; `compileJava` exit 0.
 - **The state pages carry the shipped cut's numbers, not the 584-piece one's.** `docs/rivendell-state.md`
   described the city as 584 pieces of 554 x 512 raised from 5200, 75, -3370 to a crown of 318, the drape as
   reading 584 templates over 554 by 512 columns, and its water as 763 blocks across 306 pieces; it now reads 330

@@ -77,8 +77,11 @@ import org.slf4j.LoggerFactory;
  * Their pillars are only six blocks long, so every column that carries one has its log drawn down to the bed
  * it stands on - through the water where the span crosses it. Both ends are met along the span's own line.
  * <p>
- * The waypoints are the ammolite markers walked in the scouted world: the path's last block at 5200, 134,
- * -3034 and the two banks at 5055 and 5006 on -3075.
+ * The waypoints are the markers walked in the scouted world, and the numbers the old valley's road was walked
+ * with - the path's last block at 5200, 134, -3034 and the banks at 5055 and 5006 on -3075 - went with the
+ * planting at 5200, 75, -3370. The road out of the city at 6587, 142, -3736 is planned in legs whose ends
+ * carry no height, the last of them at 6586, -3465, and the crossing it meets on the Bruinen is the ford
+ * between 6244 and 6276 on z -3407.
  * <p>
  * Not every road crosses water. A route with no river on it is a {@link Route.Riverless}: the build's entry point and
  * the block the road ends at, and nothing else - no span to sweep, no pieces to stand, no pillars to draw. The search

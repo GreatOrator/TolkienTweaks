@@ -121,9 +121,16 @@ not hold is refused, with the names it does hold, rather than quietly laid with 
 that crosses no water answers that the bridge stands nowhere. Without a word, a span is still found by
 the water when the table names a block on the crossing the road met.
 
-The waypoints are the ammolite markers walked in the scouted world: the path's last block at 5200, 134,
--3034, and the two banks at 5055 and 5006 on z -3075. Both ends of the bridge are met along the span's
-own line, never diagonally, and the far side leaves along that same line.
+The waypoints are the markers walked in the scouted world, and the ones written here are the old valley's:
+the planting at 5200, 75, -3370 put its path's last block at 5200, 134, -3034 and crossed the Bruinen
+between 5055 and 5006 on z -3075, and the road out of the city at 6587, 142, -3736 has not been walked
+since it moved. What the plan holds is its legs - the Last Bridge at 5035, -2829 to 6205, -3407, then to
+6290, -3407 across the water, and on to 6586, -3465 one block off the city's west face - and where it meets
+the river the bed is already raised: `ford_6260_-3407` stands between banks at **6244** and **6276** on
+z -3407, thirty-one columns of water with the surface at 145 and a bed of 134 to 141, the walk running
+east and west. **Still to walk:** the ground under the road's two ends, since a plan's end is two blocks
+and carries no height, and the grade reads the live heightmap where it is laid. Both ends of a bridge are
+met along the span's own line, never diagonally, and the far side leaves along that same line.
 
 A route with no water on it takes the same pass without the bridge: the search runs from the build's own
 entry point to the far end, the alignment is simplified and rounded the same way, and the grade arrives on the
