@@ -3397,7 +3397,13 @@ public final class Campaign extends SavedData {
             MATUNA_CALLED.remove(player.getUUID());
             return;
         }
-        if (matunaOnTheGround(player)) return;
+        Entity standing = matunaNear(player);
+        if (standing != null) {
+            // A body stood before his lair was cut is the same body the page still owns, so he is put in the dark
+            // rather than left on the hillside waiting for a second hand-over that never comes.
+            recallMatuna(player, standing);
+            return;
+        }
         Call called = MATUNA_CALLED.get(player.getUUID());
         if (called == null) {
             // Owed with no road remembered - a reloaded world - so the clock starts again here.
@@ -3415,22 +3421,34 @@ public final class Campaign extends SavedData {
         }
     }
 
-    /** Puts the one Wood-troll the page is about on the ground ahead, named and tagged. */
+    /**
+     * Puts the one Wood-troll the page is about on the ground: in his lair first, and ahead of the player only when
+     * no lair stands to put him in.
+     * <p>
+     * The page is a walk into the cave, and a troll met on the hillside above its door is a body between the player
+     * and the errand - the trap Barachen's page sets is a thing met in the dark, not on the road to it. His chamber's
+     * floor is read the way the stone's keeper's is, so he stands with rock over his head and a stone raised over him
+     * agrees it is the deepest part of the cave. The old placement is kept for a world whose lair has not been cut
+     * yet, because a page with no body on the ground cannot be finished at all.
+     */
     private static boolean standMatunaUp(ServerPlayer player) {
         if (!(player.level() instanceof ServerLevel level)) return false;
         RandomSource random = level.getRandom();
-        Direction facing = player.getDirection();
-        Direction across = facing.getClockWise();
-        int reach = MATUNA_WAY_AHEAD + random.nextInt(MATUNA_WAY_SPREAD);
-        int side = random.nextInt(9) - 4;
-        int x = player.blockPosition().getX() + facing.getStepX() * reach + across.getStepX() * side;
-        int z = player.blockPosition().getZ() + facing.getStepZ() * reach + across.getStepZ() * side;
-        // A chunk that is not loaded has no ground to stand on yet: the next look will find one.
-        if (!level.hasChunkAt(new BlockPos(x, player.blockPosition().getY(), z))) return false;
-        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+        BlockPos stand = matunaLairStand(player);
+        if (stand == null) {
+            Direction facing = player.getDirection();
+            Direction across = facing.getClockWise();
+            int reach = MATUNA_WAY_AHEAD + random.nextInt(MATUNA_WAY_SPREAD);
+            int side = random.nextInt(9) - 4;
+            int x = player.blockPosition().getX() + facing.getStepX() * reach + across.getStepX() * side;
+            int z = player.blockPosition().getZ() + facing.getStepZ() * reach + across.getStepZ() * side;
+            // A chunk that is not loaded has no ground to stand on yet: the next look will find one.
+            if (!level.hasChunkAt(new BlockPos(x, player.blockPosition().getY(), z))) return false;
+            stand = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+        }
         Entity entity = TolkienEntities.ENTITY_TTM_TROLL.get().create(level, EntitySpawnReason.EVENT);
         if (!(entity instanceof Mob troll)) return false;
-        troll.snapTo(x + 0.5D, y, z + 0.5D, random.nextFloat() * 360.0F, 0.0F);
+        troll.snapTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D, random.nextFloat() * 360.0F, 0.0F);
         troll.setPersistenceRequired();
         troll.setCustomName(Component.translatable(MATUNA_NAME));
         troll.setCustomNameVisible(true);
@@ -3440,10 +3458,45 @@ public final class Campaign extends SavedData {
         return true;
     }
 
-    /** Whether the Wood-troll of this page is already standing near the player. */
-    private static boolean matunaOnTheGround(ServerPlayer player) {
-        return !player.level().getEntities(player, player.getBoundingBox().inflate(MATUNA_SEARCH),
-                found -> found.entityTags().contains(MATUNA_TAG)).isEmpty();
+    /** The Wood-troll of this page near the player, or null while none is standing. */
+    @Nullable
+    private static Entity matunaNear(ServerPlayer player) {
+        for (Entity found : player.level().getEntities(player, player.getBoundingBox().inflate(MATUNA_SEARCH),
+                found -> found.entityTags().contains(MATUNA_TAG))) {
+            return found;
+        }
+        return null;
+    }
+
+    /**
+     * The floor of Matuna's own lair, or null while no lair stands for this page.
+     * <p>
+     * Only the fourth crag is his. A page whose site is one of the stone's three is a page that was already walking
+     * somewhere when it was handed over, and a wood-troll put down in a chamber that page has emptied would be the
+     * wrong ground twice over.
+     */
+    @Nullable
+    private static BlockPos matunaLairStand(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) return null;
+        Sites.Site lair = Sites.siteOf(player);
+        if (lair == null || !Sites.TROLL_CAVE_4.equals(lair.structure()) || !lair.built()) return null;
+        if (!level.dimension().equals(lair.dimension())) return null;
+        return caveFloor(level, lair.centre());
+    }
+
+    /**
+     * Puts a Wood-troll who is standing under open sky into his lair.
+     * <p>
+     * A body that cannot see the sky is already in the chamber and is left where it walks, so this costs a ray and
+     * nothing else on the ticks after the first - which matters, because the page is carried for as long as it takes a
+     * player to walk there.
+     */
+    private static void recallMatuna(ServerPlayer player, Entity troll) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        if (!level.canSeeSky(troll.blockPosition())) return;
+        BlockPos stand = matunaLairStand(player);
+        if (stand == null) return;
+        troll.snapTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D, troll.getYRot(), troll.getXRot());
     }
 
     /** A page of the campaign the player is carrying whose target is this one, or null. */

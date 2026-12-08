@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Matuna waits inside his lair, not on the hillside above it.** The Wood-troll's page is a walk into the cave the
+  chapter cuts for him, and the body was stood 16 to 25 blocks ahead of the player on the open surface, so the meeting
+  happened before the door. He is now stood on the floor of the deepest chamber of `troll_cave_4`, read the way the
+  stone's keepers are, with rock over his head; the open-ground placement stays as the fallback for a world whose lair
+  has not been cut yet, since a hunt page with no body cannot be finished. A troll already standing under sky is moved
+  into the chamber on the next look rather than waiting for a second hand-over. Only the fourth crag counts as his: a
+  page that was already walking to one of the stone's three keeps that ground. **Checked:** `compileJava` exit 0.
+  **Not seen in a world:** the lair was not walked.
 - **Rivendell's mark is the city's own stone, not the hillside it used to stand on.** `Marks.VISITED` kept the block
   the owner walked on 4 December 2026, 6,591, 198, -3,465, and the city was re-sited on 8 December 2026: the save now
   holds bare cobblestone at 197 in that column and no city at all, so every page and every board that named the valley
