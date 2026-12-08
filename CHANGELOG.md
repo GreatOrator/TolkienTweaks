@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The drawing's biomes, rivers and pins are one sheet, and it shows the Shire out of place.** `tools/arda_biomes.py`
+  paints `ArdaMap.sample()` over a window - the country each column reads as, coloured by that country's own biome and
+  named where it stands, with the drawn rivers, lakes and seas under it, the Withywindle drawn on top from its fine
+  sheet, and the pins of `Pins.SOURCE` marked. On `docs/images/arda-biomes.png` the Shire's cells (`SHIRE` at columns
+  8-11 by rows 19-21, `OLD_FOREST` at 11-12 by 22) sit at z -512..1,536 beside Eryn Vorn and the Brandywine's mouth,
+  while Hobbiton, Michel Delving, Bucklebury and Bree stand 2,000 to 4,700 blocks north of them in cells the sample
+  calls `ERIADOR`; the Withywindle follows the misplaced `OLD_FOREST` cell because `/tmtp` does. **Not fixed:** the
+  fills are untouched - `docs/next-up.md` carries the numbers and `docs/images/arda-biomes-shire.png` the close-up.
 - **The Withywindle has a sheet.** `tools/arda_withywindle.py` draws it out of the masks themselves - the coarse
   rivers and lakes, the fine `withywindle.png` read inside its own window, and `height.png` for the ground - with
   the Brandywine and the Gwathlo either side, the `/tmtp oldforest` point and the mouth marked, and a 500-block

@@ -6,6 +6,17 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The Shire's countries are drawn about 3,000 blocks south of the Shire.** `ArdaMap.draw()` fills `SHIRE` at
+columns 8-11 by rows 19-21 and `OLD_FOREST` at 11-12 by 22, which is z -512..1,536; every place the Shire owns is
+2,000 to 4,700 blocks north of that - Hobbiton at 1,103, -2,529 and Michel Delving at -40, -2,740 stand in cells the
+sample calls `ERIADOR`, and Bucklebury at 1,380, -3,432 and Bree at 2,065, -3,376 stand beside the drawn Brandywine
+and the bridge at 1,230, -3,490. The Old Forest's `/tmtp` point, 1,280, 1,280, is the middle of that misplaced cell,
+so the Withywindle runs from it to the Brandywine's lower course at 262, 1,230 instead of past Bucklebury: the river
+is where the anchor is, not where the wood should be. `docs/images/arda-biomes.png` is the whole map - made by
+`tools/arda_biomes.py`, which paints `ArdaMap.sample()` with its biomes, rivers and pins - and
+`docs/images/arda-biomes-shire.png` is the close-up. **Not fixed:** no fill and no course was changed; moving
+`SHIRE`, `OLD_FOREST` and `BARROW_DOWNS` north and redrawing the Withywindle from the new anchor is the owner's call.
+
 **The Withywindle runs through the Old Forest, and the wood's two buildings can be pinned.** The stream is a
 bake of its own at three blocks to the pixel - `withywindle.png`, 448 by 150 cells - read inside its window
 ahead of the coarse river mask in `river()`, `waterCell()` and `riverCell()`. It starts on the `/tmtp
