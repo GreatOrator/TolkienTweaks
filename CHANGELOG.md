@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Bucklebury ribbon is written down where the next session will find it, and Carn Dum's state is untouched
+  beside it.** The plan is a tool now rather than a scratch drawing: `tools/bucklebury_plan.py` reads the sample
+  raster, draws the approved site, the High Hay's two runs from the river to the wood, the wandering lanes, the two
+  farms, the tent, the hobbit holes and Brandy Hall's knoll, and prints the plot table the assembly pass will read
+  (`--table`). `docs/next-up.md` carries the state at the head of its open list - the site's numbers, what the
+  drawing fixes, why a 278 by 478 ribbon cannot come from moving the baked 478 by 278 cut's corner, the piece
+  inventory (ten hole-shaped pieces, the farms, the houses, the hedge and lane tiles, `wild_tent`), and the six steps
+  in the order they must happen, the fifth being the old town's autospawn stopped and its chunks trimmed - and row 12
+  of the list points at it. **Verified:** the tool run both ways and the drawing looked at. **Not seen:** nothing
+  built - the old town still raises where it was, and Carn Dum still waits on its pin.
+
 - **Bucklebury's ribbon is sited and its plan drawn, and the town it replaces turns out to be a baked cut, not a
   plan.** The site the owner approved - x 1,300..1,577 by z -3,620..-3,143, 278 by 478, 0.0% wet, 19 blocks of drop
   and 55 off the Brandywine's bank - is drawn with the High Hay as two wavy runs from the river to the wood at the

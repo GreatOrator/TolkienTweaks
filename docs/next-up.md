@@ -6,6 +6,43 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**Bucklebury is re-sited on its ribbon, and the town wants assembling from pieces rather than laid from its cut.**
+The owner's site of 8 December 2026 is x 1,300..1,577 by z -3,620..-3,143, 278 by 478 - read box by box off the
+sample as 0.0% wet, 19 blocks of drop over the whole footprint, 42 blocks of the Old Forest inside it and 55 off the
+Brandywine's bank, against the old site's 135 blocks off the water and 322 blocks of wood.
+`docs/images/bucklebury-ribbon-plan.png` fixes what is where: **the High Hay** as two wavy runs from the river to the
+wood at the north and the south and none down the river side, **the lanes** wandering in from the bridge's north gate
+and south down the bank with a cross lane to the wood and a ring round the knoll, **two farms** by the water, **the
+hobbit holes** down both lanes, **the tent** north-west of the hall, and **Brandy Hall** at 1,400..1,518 by
+-3,252..-3,149, lifted eleven courses on a three-ring knoll with its ring lane graded up to the new floor. The
+drawing is made by `tools/bucklebury_plan.py`, which reads the sample and no world, and prints the plot table the
+assembly pass will read (`--table`).
+**Why the ribbon is not a corner change:** the town the world raises is one baked cut - eighty 48-cube slabs of a
+478 by 278 by 77 build, laid at grid offsets from `ArdaMap.buckleburyPlan()` at 1,380, 82, -3,432 - so 278 by 478
+cannot be had by moving the pin or transposing the constants: the ribbon wants an assembly pass with a plot table,
+the way `MichelDelving` has one and reads `micheldelving.plots`.
+**The pieces exist:** ten hole-shaped ones (`hole_a`, `hole_b`, `hole_c`, `burrow`, `smial`, `ttmhouse_hobbit`,
+`ttmhouse_hobbit_house_2`..`5`), the farms (`carn_village_farm`, `byre`, `granary`, `dairy`,
+`crop_wheat`/`carrot`/`beetroot`), the houses for them (`house_a`..`c`, `cottage`, `ttmhouse_human_small_house`),
+the hedge tiles (`hedge_wall` 1..5, `hedge_gate`), the lanes (`road_3`, `road_4`, `road_5`), the lamps
+(`lamppost` 1..3), and `wild_tent` for the tent. There is no `hole_1..6` set by that name; the ten above are what
+"hobbit holes" means in this pack. If the seen tent is not `wild_tent`'s shape, the owner is sourcing one and the
+plot's piece name is one line.
+**The order of work, and it is this order:**
+1. the plot table (`bucklebury.plots`) off the drawing - a corner, a turn and a ground course per plot;
+2. the assembly pass, modelled on `MichelDelving`'s: await ground, lay the lanes and the plots, then the hedge ring,
+   then the High Hay's two runs, then the knoll and the hall on it;
+3. the lanes as `RoadPlan` routes between pins wherever they wander off a grid, which is what "wandering rather than
+   polygonal" already has machinery for;
+4. Brandy Hall lifted: `HALL_AT` and `Bucklebury.drape` against the new box and floor, the ring lane graded to it;
+5. **only then** stop the old town - `Bucklebury.autospawn` off for the old cut, and the old footprint's chunks
+   trimmed out of the saves the way the Old Forest was (backup folder first, `tools/chunk_trim.py`, and the town's
+   and the mustering hall's notes taken with it);
+6. the first generation, then the owner's look, then tweaks.
+**Nothing of this is built:** the old town still raises where it was, no piece is placed, the hall is not lifted, the
+hedge and the lanes are not laid and no chunk is cleared. **Seen:** the site's numbers off the sample and the
+drawing. **Not seen:** any of it in a world.
+
 **The Shire's countries stand where the reference has them, and the Withywindle runs from the new wood.**
 `ArdaMap.draw()` fills `SHIRE` at columns 8-12 by rows 12-15, `OLD_FOREST` at 13 by 13-14 and `BARROW_DOWNS` at
 14 by 14-15 - x -1,024..1,536 by z -4,096..-2,048, the wood over the Brandywine from Bucklebury and the barrows
@@ -1316,7 +1353,7 @@ chunks generated since it, or one of the two things below.
 
 | # | Item | Status | Where the detail is |
 |---|------|--------|---------------------|
-| 1 | **Carn Dûm's ground** - the castle, the camps on its borders and the wight's hall | **the build is in** - `tolkienmobs:carndum/carn_dum_castle` (169 by 113 by 145), dressed in Angmar's palette on 7 December 2026 and waiting on a pin: the north-west plain at 4,264, -8,000 (88, 3/14/21 of drop over 32/160/224) still reads best of the three Angmar sites, with five 48-block pads for page 33; its doors and storage are repaired on 7 December 2026 and it wants **no `DOORWAYS` row** - `ON_SURFACE`, the base buried 4 - because it is a hill town with no gate | `docs/carn-dum-look.md`, `docs/carn-dum-ground.md`. **Not this build:** the Witch-king's castle and arena (`Campaign.CASTLE_SEAT`, `Sites.BOSS_CASTLE`/`BOSS_ARENA`) belong to the finale's chapter and stay on hold |
+| 1 | **Carn Dûm's ground** - the castle, the camps on its borders and the wight's hall | **the build is in** - `tolkienmobs:carndum/carn_dum_castle` (169 by 113 by 145), dressed in Angmar's palette on 7 December 2026 and waiting on a pin: the north-west plain at 4,264, -8,000 (88, 3/14/21 of drop over 32/160/224) still reads best of the three Angmar sites, with five 48-block pads for page 33; its doors and storage are repaired on 7 December 2026 and it wants **no `DOORWAYS` row** - `ON_SURFACE`, the base buried 4 - because it is a hill town with no gate. **Next:** decide the pin - 4,264, -8,000 is the best-reading site - and stand the castle; the five 48-block pads are page 33's, and nothing has generated there | `docs/carn-dum-look.md`, `docs/carn-dum-ground.md`. **Not this build:** the Witch-king's castle and arena (`Campaign.CASTLE_SEAT`, `Sites.BOSS_CASTLE`/`BOSS_ARENA`) belong to the finale's chapter and stay on hold |
 | 2 | **The roads** - the whole network, rebuilt from two ends per road | **eleven roads in `Roads.NETWORK`**, each as the two ends it was pinned between: Gundabad's road (5578, -6769 to 8583, -3617), the old forest road, the four legs of the vale and the high pass, the wood ruin's nine-block connector, Rivendell to the meeting plaza and the plaza on to Glóin's camp, Rivendell to Elladan's camp, and the short leg at Rivendell's south gate. **Signed off 21 November:** the network laid itself in a fresh world and the crossings did not double back; see *21 November* for the one limit | `RoadPlan`, `/tmroad plan`/`build`/`pin`; see 18 November below |
 | 3 | **Chapter two, pages 33-36** | paused on 1 | `docs/chapter-two-state.md` |
 | 4 | **Chapter three** - eleven pages, prose written | not started | `docs/chapter-three.md` |
@@ -1327,6 +1364,7 @@ chunks generated since it, or one of the two things below.
 | 9 | **The Shire map** - Hobbiton | placed, cleared, draped; river rerouted; **raised at every world's start since 20 November**, and **seen whole on 21 November** - ready when the owner came through the portal, joins and south edge with it. Nothing is owed | `run/hobbiton_art`, `/tmcut`, `rivers.png`; see below |
 | 10 | **Town halls** - one pinned per town, raised once the town is finished | Hobbiton's stands, was called perfect, and is **turned half round since 21 November** so its board faces the path; the way it was laid is recorded per pin, so one changed block no longer sweeps and re-lays it; its pin is in `Pins.SOURCE`; **Bree is sited at 1024, -256 and raises itself from its cut (22 November)**, and its hall is still to come | `TownHalls`, `PinCommands`, `/tmpin hall`; see 17 November below |
 | 11 | **The Carrock** - the shaped rock in the Anduin | cut, base plate trimmed, pinned at 8307, 187, -4165, **stood by the world on the first start**, bedded into the river with stone, and **seen standing on 21 November** - the owner signed it off | `Carrock`, `Pins.SOURCE`, `data/tolkienmobs/structure/carrock/`; see 17 November below |
+| 12 | **Bucklebury on the ribbon** - the town moved to the bank strip and rebuilt from pieces | **sited and drawn**: x 1,300..1,577 by z -3,620..-3,143 (278 by 478), 0.0% wet, 19 of drop, 55 off the Brandywine, with the High Hay's two runs, the wandering lanes, two farms, the hobbit holes, the tent and Brandy Hall lifted eleven courses on its knoll; **not built** - the town is still the baked 478 by 278 cut laid in eighty 48-cube slabs, which cannot become a ribbon by moving its pin | `docs/images/bucklebury-ribbon-plan.png`, `tools/bucklebury_plan.py`; the inventory and the six-step order are in *Bucklebury is re-sited on its ribbon* above |
 
 ## The fingerposts - built 21 November
 
