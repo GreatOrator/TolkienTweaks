@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The grade is illustrated with the new road's ends, and the old pass's wall is labelled as history.**
+  `docs/commands.md` and `RoadCommands`' javadoc argued for grading with the old valley's figures - 134 at the
+  path's last block, 109 six blocks out, the river at 74, sixty blocks to lose over 145 - and called the road
+  out of Rivendell one that goes "down the wall". The figures are now the old pass's own, and the illustration
+  is the shipped road's: it stops at 6586, -3465, one block off the west face whose floor is 142, and crosses
+  the Bruinen at the ford between 6244 and 6276 on z -3407, water at 145 over a bed of 134 to 141 with the
+  shoal's walk at 144 - three blocks between the two ends, and the country between them unread, which is what
+  the search and the shelf are for. **Checked:** the ends are `Roads.NETWORK`, the floor `ArdaMap.PLANTED_FLOOR`
+  and `CITY_WEST` 6587, the crossing `Ford.SITES` and `FordShape.DEPTH`; `compileJava` exit 0.
 - **The /tmroad waypoints are the new city's, and what is still a walk is said so.** `docs/commands.md` and
   `RoadCommands`' javadoc still gave the road out of Rivendell the old valley's markers - the path's last block
   at 5200, 134, -3034 and the banks at 5055 and 5006 on z -3075 - which went with the planting at 5200, 75,

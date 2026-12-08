@@ -56,13 +56,20 @@ import org.slf4j.LoggerFactory;
 /**
  * The road out of the valley, and the bridge that carries it over the Bruinen.
  * <p>
- * The road is not painted on the ground any more. Painted, it followed whatever the ground did, and the
- * ground under the build's own path is a wall face: a hundred and thirty-four at the path's last block,
- * a hundred and nine six blocks out, and the river at seventy-four. A road that follows that is a stone
- * staircase down a cliff, which is what the first pass laid.
+ * <b>What the old pass laid is history, not this road's argument.</b> Painted, a road follows whatever the
+ * ground does, and the ground under the old valley's path was a wall face: a hundred and thirty-four at the
+ * path's last block, a hundred and nine six blocks out, and the river at seventy-four. A road that follows
+ * that is a stone staircase down a cliff, which is what the first pass laid; those three figures belong to
+ * the planting at 5200, 75, -3370 and say nothing about this road.
  * <p>
- * So the pass grades instead: it finds its own way down the mountain, and then cuts and fills a shelf
- * for itself along that way. Two things follow from grading:
+ * This road's two ends are three blocks apart, where the old pass's were sixty. It stops at 6586, -3465, one
+ * block off the west face whose floor is 142, and its crossing is the ford the Bruinen already carries between
+ * 6244 and 6276 on z -3407: thirty-one columns of water with the surface at 145 and a bed of 134 to 141 under
+ * it, and the shoal's own walk a course lower at 144. What the plan does not have is the ground between them.
+ * A plan's end is two blocks and carries no height, the grade reads the live heightmap where it is laid, and
+ * no walk has yet been made up from the river to the west face - so the pass grades instead: it finds its own
+ * way over the country between the two ends, and then cuts and fills a shelf for itself along that way. Two
+ * things follow from grading:
  * <ul>
  *   <li>The alignment is searched, not drawn. A weighted walk over the live heightmap prefers level ground
  *   and pays for every block of rise or fall, so it runs along the contours and switchbacks where the face
@@ -77,11 +84,9 @@ import org.slf4j.LoggerFactory;
  * Their pillars are only six blocks long, so every column that carries one has its log drawn down to the bed
  * it stands on - through the water where the span crosses it. Both ends are met along the span's own line.
  * <p>
- * The waypoints are the markers walked in the scouted world, and the numbers the old valley's road was walked
- * with - the path's last block at 5200, 134, -3034 and the banks at 5055 and 5006 on -3075 - went with the
- * planting at 5200, 75, -3370. The road out of the city at 6587, 142, -3736 is planned in legs whose ends
- * carry no height, the last of them at 6586, -3465, and the crossing it meets on the Bruinen is the ford
- * between 6244 and 6276 on z -3407.
+ * The waypoints are the markers walked in the scouted world, and the old valley's went with the planting:
+ * its path's last block at 5200, 134, -3034 and its banks at 5055 and 5006 on -3075. What the plan holds now
+ * is legs whose ends carry no height, the last of them at 6586, -3465.
  * <p>
  * Not every road crosses water. A route with no river on it is a {@link Route.Riverless}: the build's entry point and
  * the block the road ends at, and nothing else - no span to sweep, no pieces to stand, no pillars to draw. The search

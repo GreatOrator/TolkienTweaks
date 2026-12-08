@@ -91,17 +91,19 @@ is copied, and the dimension is written down with it because one save holds seve
 
 ## `/tmroad` — the road out of the nearest build
 
-The first road with ground under it, and settled: from the last block of the city's own path, down the
-wall, across the Bruinen, and out the far side. It is a hand rather than a worldgen pass because the
-alignment is a search over the live heightmap, which chunk generation cannot run - but the pass itself
-ships in the jar, beside the bridge pieces, so any world gets the same road by running it on the same
-ground.
+The first road with ground under it, and settled: from 6586, -3465, one block off the city's west face
+whose floor is 142, across the Bruinen at the ford on z -3407, and out the far side toward the Last
+Bridge. It is a hand rather than a worldgen pass because the alignment is a search over the live
+heightmap, which chunk generation cannot run - and because the country between those two ends has not
+been walked: the city's floor is 142 and the ford's water 145, three blocks apart where the old valley's
+two ends were sixty. The pass itself ships in the jar, beside the bridge pieces, so any world gets the
+same road by running it on the same ground.
 
 | hand | what it does |
 |---|---|
 | `build [x z] [kind] [bridge]` | Sweeps any bridge timbers already in the water, stands the bridge from the shipped `bridge_end`
 and `bridge_middle` pieces, and draws every pillar the pieces carry down through air and water to the bed
-under it. Then it searches its own way down the mountain from the path's last block, rounds every corner
+under it. Then it searches its own way over the country between its two ends, rounds every corner
 into a curve - eased up to twenty-four blocks either way for an ordinary bend, ten for a switchback, and
 closed back until the arc stays off the river, out of the city and on ground a corner can answer for -
 widens the surface two blocks either side only at a switchback, grades the road either side of the bridge
@@ -127,10 +129,11 @@ between 5055 and 5006 on z -3075, and the road out of the city at 6587, 142, -37
 since it moved. What the plan holds is its legs - the Last Bridge at 5035, -2829 to 6205, -3407, then to
 6290, -3407 across the water, and on to 6586, -3465 one block off the city's west face - and where it meets
 the river the bed is already raised: `ford_6260_-3407` stands between banks at **6244** and **6276** on
-z -3407, thirty-one columns of water with the surface at 145 and a bed of 134 to 141, the walk running
-east and west. **Still to walk:** the ground under the road's two ends, since a plan's end is two blocks
-and carries no height, and the grade reads the live heightmap where it is laid. Both ends of a bridge are
-met along the span's own line, never diagonally, and the far side leaves along that same line.
+z -3407, thirty-one columns of water with the surface at 145 and a bed of 134 to 141, its shoal's own walk a
+course under that surface at 144, the crossing running east and west. **Still to walk:** the country
+between those two ends, since a plan's end is two blocks and carries no height, and the grade reads the
+live heightmap where it is laid. Both ends of a bridge are met along the span's own line, never diagonally,
+and the far side leaves along that same line.
 
 A route with no water on it takes the same pass without the bridge: the search runs from the build's own
 entry point to the far end, the alignment is simplified and rounded the same way, and the grade arrives on the
