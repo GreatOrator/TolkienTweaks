@@ -323,18 +323,21 @@ public final class Pins extends SavedData {
             // The wood's two, on the owner's own word of 8 December 2026: the ground he stood on beside the river he
             // wants them by, and pinned so a world raises them without anybody standing them first. A pin is the
             // corner a template is laid from - its north-west one - so Tom's house runs 1,799..1,825 by -3,106..-3,082
-            // and Old Man Willow 1,764..1,786 by -3,046..-3,024. The Withywindle was drawn to their banks: the willow's
-            // east edge comes 1.9 blocks off the water, and the /tmtp oldforest jump 21.5 blocks off it. Tom's pin is
-            // three west and three south of the block he stood on, 1,802, 99, -3,103, because his own box would
-            // otherwise stand two and a half blocks into the stream; the willow's is his own block exactly, the cut
-            // growing east and south from his feet at 1,764, 93, -3,046. The y is the block a walker stands in, one over
-            // the podzol the wood grows there at 98 - a seat measures the ground under the footprint, so it is a target
-            // rather than a measurement. The pin was one block south of this until 8 December 2026, when the wood's move
-            // left the box's own south-east corner in the stream: 1,824 and 1,825 on -3,081 are water at 98, and a
-            // footprint with water under it took no house at all. One north, every column is dry and the corner is one
-            // block off the water.
+            // and Old Man Willow 1,764..1,786 by -3,046..-3,024. The Withywindle was drawn to their banks: the house's
+            // own south-east corner is one block off the water and the /tmtp oldforest jump 21.5 blocks off it, while the
+            // stream's west edge is 1,794 at the willow's own latitude - eight blocks east of that box, so the water,
+            // kelp and sea pickles the cut carries lie inland and no column of the box is river. Tom's pin is three west
+            // and three south of the block he stood on, 1,802, 99, -3,103, because his own box would otherwise stand two
+            // and a half blocks into the stream; the willow's is his own block exactly, the cut growing east and south
+            // from his feet at 1,764, 94, -3,046. The y is the block a walker stands in, one over the ground under it -
+            // the podzol at 98 for the house and the podzol at 93 for the willow - and a seat measures the ground under
+            // the footprint, so it is a target rather than a measurement. The house's pin was one block south of this
+            // until 8 December 2026, when the wood's move left the box's own south-east corner in the stream: 1,824 and
+            // 1,825 on -3,081 are water at 98, and a footprint with water under it took no house at all. One north, every
+            // column is dry and the corner is one block off the water. The willow's y was 93, the ground itself, so a
+            // /tmtp old_man_willow put the caller inside that block; it is one over the ground now, like the house.
             Map.entry(Sites.TOMBOM, new BlockPos(1799, 99, -3106)),
-            Map.entry(Sites.OLD_MAN_WILLOW, new BlockPos(1764, 93, -3046))
+            Map.entry(Sites.OLD_MAN_WILLOW, new BlockPos(1764, 94, -3046))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Old Man Willow's pin stands a caller on its ground, and the wood's two jumps are checked against the save.** The
+  willow's box, x 1,764..1,786 by -3,046..-3,024, is dry in the drawing on every one of its 529
+  columns: it puts no river there, its heights are 92..97, and the stream's west edge is 1,794 at that latitude, eight blocks east of the box.
+  So the pin keeps its corner, but its y was 93, which is the podzol the tree's own column is made of - a
+  `/tmtp old_man_willow` at 93 put the caller inside that block. The pin is 1,764, 94, -3,046 now, one over the
+  ground, the way Tom's house reads one over its podzol at 98. The water, kelp and sea pickles in the box are the
+  cut's own, and the wood's move left them inland; moving the tree back onto the bank is a re-pin about 28 east, and
+  is not done. `/tmtp oldforest` needs nothing: the anchor is 1,792, -3,072, the drawing puts 97 there, the save's
+  own column is the same podzol at 97 with no water anywhere above it, and the jump's 8-block clearance lands a caller
+  at 105, one under the leaves at 106. `docs/next-up.md` carries both lines. **Checked:** all 529 columns of the
+  willow's box and the anchor's own column read from the drawing with `tools/sampleprobe.gradle ardaSample`, and the
+  same columns read back from `run/saves/Chapter 2` - podzol at 93 under the willow, podzol at 97 under the anchor,
+  no water in either; `compileJava` exit 0. **Not seen in a world:** no jump was taken, so both landings are the
+  arithmetic above.
+
 - **Tom Bombadil's house stands again, one block north of its old pin and at the height the owner read.** The house
   refused to load, and the log said why: the pin at 1,799, 98, -3,105 would not take
   `tolkienmobs:key_structures/tombom` because 1,824, -3,081 is water at 98. The wood's move took the Withywindle with
