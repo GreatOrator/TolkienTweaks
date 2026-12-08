@@ -127,7 +127,7 @@ def main():
     text((14, 8), "The Withywindle", title, INK, (250, 250, 245))
     text((14, 42), "Arda, x and z in blocks; drawn from rivers.png, withywindle.png and height.png",
          small, (70, 76, 84))
-    text((14, 60), "the wood's middle to the Brandywine, 9 blocks wide", small, (70, 76, 84))
+    text((14, 60), "the wood's middle south to the Brandywine, 9 blocks wide", small, (70, 76, 84))
 
     legend_x = 14
     draw.rectangle([legend_x, 84, legend_x + 22, 98], fill=RIVER)
@@ -153,7 +153,7 @@ def main():
         text(at(west + 12, south - 34), "OLD FOREST  columns %d-%d  rows %d-%d" % (c0, c1, r0, r1),
              small, (52, 72, 36))
 
-    text(at(1520, -3216), "WITHYWINDLE", font, (16, 44, 96))
+    text(at(1580, -3060), "WITHYWINDLE", font, (16, 44, 96))
     text(at(1180, -3390), "BRANDYWINE", font, (16, 44, 96))
     text(at(MOUTH[0] - 40, MOUTH[1] + 30), "the mouth, %d, %d" % MOUTH, small, INK)
     text(at(ANCHOR[0] + 24, ANCHOR[1] + 24), "the /tmtp point, %d, %d" % ANCHOR, small, (150, 30, 30))

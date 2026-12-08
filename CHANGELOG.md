@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Withywindle flows south, not north-west into the hills.** The first course ran from the `/tmtp oldforest`
+  point, 1,792, -3,072, west and north to the Brandywine's east bank at 1,278, -3,246, over ground that does not
+  fall one way: 19,942 raw at the wood's middle, 17,136 at that bank and 19,757 again at 1,510, -3,154 on the
+  way - so the stream read as running up into the hills, against the drawing, whose last reach bends south. It
+  now leaves the anchor south, bends west across the wood and joins the Brandywine's eastern channel at 1,678,
+  -2,864, nine blocks across and 262 blocks of course, over ground that falls the whole way to 16,815.
+  `withywindle.png` is rebaked in the same window, x 1,152..2,016 by z -3,288..-2,688, in the same 288 by 200
+  cells, and `docs/images/arda-withywindle.png`, `docs/images/arda-map.png` and `docs/images/arda-map-places.png`
+  are drawn again on it. **Verified:** `compileJava`; the fine sheet read block by block - 262 blocks of course
+  and no break in the centreline - and the sample raster reads river along the new reach and at the mouth, and
+  reads land where the old course ran. **Not seen:** a chunk generated, or the channel in a world.
 - **The Shire's countries are drawn where the reference has them.** `ArdaMap.draw()` fills `SHIRE` at columns
   8-12 by rows 12-15, `OLD_FOREST` at 13 by 13-14 and `BARROW_DOWNS` at 14 by 14-15, read off the grid overlay of
   `Reference/ME_Terrain_albedo.png` in the previous entry: x -1,024..1,536 by z -4,096..-2,048, the Shire's

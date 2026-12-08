@@ -21,8 +21,8 @@ biomes it has until its chunks are made again.
 **The Withywindle runs through the Old Forest, and the wood's two buildings can be pinned.** The stream is a
 bake of its own at three blocks to the pixel - `withywindle.png`, 288 by 200 cells in a window of x 1,152..2,016
 by z -3,288..-2,688 - read inside that window ahead of the coarse river mask in `river()`, `waterCell()` and
-`riverCell()`. It starts on the `/tmtp oldforest` point at 1,792, -3,072, the middle of the moved wood, runs west
-across Buckland and joins the Brandywine's east bank at 1,278, -3,246, nine blocks across - drawn in
+`riverCell()`. It starts on the `/tmtp oldforest` point at 1,792, -3,072, the middle of the moved wood, runs south
+out of it and joins the Brandywine's eastern channel at 1,678, -2,864, nine blocks across - drawn in
 `docs/images/arda-withywindle.png` by `tools/arda_withywindle.py`, which reads the masks and the fill rather than
 a world. `/tmpin build tombom` (or `bombadil`) and `/tmpin build willow` (or `oldmanwillow`) pin Tom Bombadil's
 house and Old Man Willow where the command is run, and nothing stands either until the pins are walked onto the

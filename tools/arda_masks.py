@@ -43,11 +43,14 @@ BRUINEN_BLOCKS = 3
 WITHY_X0, WITHY_X1 = 1152, 2016
 WITHY_Z0, WITHY_Z1 = -3288, -2688
 WITHY_BLOCKS = 3
-# The Withywindle, from the point `/tmtp oldforest` lands on - the middle of the wood - west through it and into
-# the Brandywine south of the forest. Read off Reference/withywindle.png: it leaves the house, runs west along the
-# wood's north side, and bends south-southwest across Buckland to the water, joining the Brandywine's east bank.
-WITHY_POINTS = ((1792, -3072), (1718, -3096), (1648, -3118), (1578, -3132), (1510, -3154),
-                (1450, -3182), (1396, -3214), (1278, -3246))
+# The Withywindle, from the point `/tmtp oldforest` lands on - the middle of the wood - south out of it and into
+# the Brandywine. Reference/withywindle.png has the last reach bending south to the water, and the ground falls
+# that way: the wood's middle stands at 19,942 raw in the topography against about 16,800 on the bank below it,
+# while the first course, which ran 1,792, -3,072 to 1,278, -3,246, crossed country that climbs north-west.
+# So the course below is that fall - south from the anchor with one bend west, out of the wood and into the
+# Brandywine's eastern channel where it loops east of the drawn river - and no reach of it runs north.
+WITHY_POINTS = ((1792, -3072), (1806, -3020), (1790, -2974), (1756, -2936),
+                (1718, -2906), (1690, -2886), (1678, -2864))
 WITHY_WIDTH = 9.0
 
 
