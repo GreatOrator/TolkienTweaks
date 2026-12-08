@@ -81,8 +81,8 @@ import org.slf4j.Logger;
  * hillside a long walk from the build.
  * <p>
  * A world that generated the city needs none of these words, and gets no marker either: the world places the
- * pieces as its chunks are made, and a marker is a file in the game directory rather than in a save, so there
- * is nothing for a generated world to write one with. Every hand here therefore reads a city the world built
+ * pieces as its chunks are made, and a marker is a file the hands write in the save, so there is nothing for a
+ * generated world to write one with. Every hand here therefore reads a city the world built
  * for itself as well as one it planted - the start in the chunk the pin falls in is the proof, and a world that
  * has one is reported as standing with every band down - so {@code status}, {@code goto}, {@code drape},
  * {@code apron} and {@code folk} answer for it, {@code band} finds nothing left to lay, and {@code origin} and
@@ -287,9 +287,9 @@ public final class CityCommands {
      * How far through the city a world is: the corner, the next band, whether the shoulder is done, and
      * the dimension it was planted in.
      * <p>
-     * The marker sits in the game directory rather than in a save, so it survives being taken to another
-     * world. The dimension is written down with it for that reason: a corner planted in one country and
-     * bands laid in another raises the city in a place nobody is looking at.
+     * The marker sits in the save, beside a re-cut, so a world carries its own record of the city wherever it
+     * is copied. The dimension is written down with it because one save holds several countries: a corner
+     * planted in one and bands laid in another raises the city in a place nobody is looking at.
      */
     private record Mark(BlockPos origin, int band, boolean apron, String dimension) {
     }

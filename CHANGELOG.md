@@ -9,7 +9,10 @@ All notable changes to this project will be documented in this file.
   place a piece is looked for is a world's own re-cut in `<save>/tolkienmobs/rivendell`. The javadoc in
   `CityCommands`, `docs/commands.md` and `docs/rivendell-state.md` still said the game directory's
   `run/rivendell_art` was read and that the cut was five hundred and eighty-four pieces, both left over from
-  before the 2 December rebuild, and are corrected here. **Checked:** `compileJava` exit 0; every `.parts` line
+  before the 2 December rebuild, and are corrected here. The marker is the save's in every passage that
+  describes it - the `Mark` record's javadoc, the note under the hands table, the paragraph that closes
+  `/tmcity` and the one about a generated city - and the last place the cut was counted at 584 is 330.
+  **Checked:** `compileJava` exit 0; every `.parts` line
   in the jar's `bree`, `bucklebury`, `carrock`, `dolguldur`, `hobbiton` and `rivendell` resolves to a file in
   the same folder, the `deck` header lines aside.
 - **A gate's arch is cut by the gate's own air, so the gates open.** The cut took only the columns whose lowest block

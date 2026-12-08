@@ -52,7 +52,7 @@ being world state rather than part of the cut: it says where the corner was plan
 laid, and in which dimension.
 
 The hands answer for a city the world generated as well as one they planted. A generated world has no marker,
-because a marker is a file in the game directory and worldgen writes no files there, so the commands read the
+because a marker is a file the hands write in the save and worldgen writes none, so the commands read the
 structure start in the chunk the pin falls in instead: `status` reports such a city as standing with every band
 down, `goto`, `drape`, `apron` and `folk` work on it unchanged, and `band` finds nothing left to lay rather than
 laying the city a second time. `origin` and `summon` refuse to plant while a generated city stands, since in the
@@ -86,8 +86,8 @@ dimension and corner, so a world is dressed once rather than on every start.
 | `goto` | Stands the caller in the middle of the city. |
 | `status` | The city's ground, its middle, which band it is on, and whether the shoulder is blended. Also refuses politely when the corner was planted in another dimension. |
 
-The marker lives in the game directory rather than in a save, so it survives being carried between worlds;
-the dimension is written down with it for the same reason.
+The marker lives in the save rather than beside it, so a world carries its own record of the city wherever it
+is copied, and the dimension is written down with it because one save holds several countries.
 
 ## `/tmroad` — the road out of the nearest build
 
@@ -247,7 +247,7 @@ Arda only: the pin is read by the campaign's own placement, so the caller has to
 
 # Standing Rivendell in a world
 
-What it needs: the mod itself, which carries the cut (584 pieces, `rivendell.parts`, `rivendell.npcs`), a
+What it needs: the mod itself, which carries the cut (330 pieces, `rivendell.parts`, `rivendell.npcs`), a
 world with cheats, and creative or op 2. The city is **554 x 244 x 512**, and its lowest corner is planted at the
 caller's feet, so **the feet must be at y 76 or below**: above that the top bands are left out with a
 message rather than laid.
@@ -279,5 +279,5 @@ message rather than laid.
 **What ships now.** The cut is in the jar and the world generates the city itself: `TolkienStructures.RIVENDELL` is
 one of the assemblies in `TolkienStructureProvider`, at the same pinned anchor (5200, 75, -3370) and in the Imladris
 and Trollshaws biomes, so a fresh world has Rivendell without a command. `/tmcity` remains for looking at a re-cut band
-by band, and the marker file is still the game directory's; a generated city has none, and the hands read the
+by band, and the marker file is the world's own; a generated city has none, and the hands read the
 structure start in the pin's chunk instead.
