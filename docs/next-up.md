@@ -31,25 +31,27 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
 `tools/structure_view.py` at `docs/images/silver-tournament-pavilion.png`; its plot in the ribbon plan is 43 by 49 at
 1,306, -3,292.
 **The order of work, and it is this order:**
-1. **The plot table first, as two scripts and a copy - the same first move Michel Delving made** (`michel_survey.py`
-   -> `michel_grounds.json` -> `michel_plots.py --write`), because the lane spacing, the hall's knoll and the hedge
-   line are all measured off the plots and nothing downstream can be written until they are settled:
-   a. **sizes from the files.** Every plot in `tools/bucklebury_plan.py` carries a placeholder footprint (26 by 20,
-      30 by 26, the tent's 43 by 49 is real); each chosen piece's own `size` sets its rectangle and the course its
-      door stands at is the block it stands on, so a hole deeper than it is wide moves the lane it opens onto.
-   b. **ground from the sample**, one block to the pixel over the ribbon, the way `michel_survey.py` reads
-      `ArdaMap`'s raster: the site reads 84..103 across its 478 length and 19 of drop, so plots will want three to
-      five different courses, and the two High Hay runs (north at z -3,610, south at z -3,150) want their own
-      ground read because they follow the wood's contour rather than a line.
-   c. **`bucklebury.plots` out of both** - `piece x y z turn` rows with `y` = ground less the piece's stand offset -
-      plus a `PLAN_VERSION`, so a town laid by an earlier pass is laid again.
-   **Prerequisite, one copy:** the pieces live in `structure/micheldelving/` and a town's pass reads its own folder,
-   so they are copied into `structure/bucklebury/` (the pavilion is already there, so that folder is where the
-   tent's plot line gets its name);
+1. **The plot table is written** - 8 December 2026 - at plan version 1,
+   `structure/bucklebury/bucklebury.plots`. `tools/bucklebury_plots.py` is the pass that wrote it: it reads each
+   chosen piece's own size, its doors and their courses out of `structure/bucklebury/` (the ten pieces copied there
+   from `micheldelving/`, the farm from `carndum/`), sets every one on the ground `ArdaMap.sample` puts under its
+   plot at one block to the pixel (`map 1240 -3680 1600 -3100 1 build/tmp/bucklebury-survey.bin`), and checks the
+   result: 15 plots, all inside the site, all dry (0 wet columns of 132,884), clear of each other, of Brandy Hall's
+   box and of both High Hay runs, and every piece with a door has one on its front. The site reads 84..104 and the
+   pin's column stands at 89, so the pin's own block is 90 and every dy is against that.
+   `docs/bucklebury-ribbon-plots.md` is the sheet; `tools/bucklebury_grounds.json` is the same read, and
+   `tools/bucklebury_plan.py` now draws the pieces' own boxes from it.
+   **What the pieces changed:** the drawing's rectangles were placeholders - the byre is 50 by 41, not 62 by 46, and
+   a hole is 16 by 15, not 26 by 20 - and the drawn south end had two plots inside Brandy Hall's box, so those were
+   re-laid by hand round it rather than by the fitter. Every piece stands on its own lowest course, so nothing is
+   buried; three kinds of piece then have their doors above the lane - the byre's 13 courses, the burrows' 6, the
+   granary's 3 - and the lane has to meet them.
+
 2. the assembly pass, modelled on `MichelDelving`'s: await ground, lay the lanes and the plots, then the hedge ring,
    then the High Hay's two runs, then the knoll and the hall on it;
 3. the lanes as `RoadPlan` routes between pins wherever they wander off a grid, which is what "wandering rather than
-   polygonal" already has machinery for;
+   polygonal" already has machinery for - and they are needed: the drawn routes cross the byre's box and Brandy
+   Hall's, so the lanes are re-drawn from the placed plots, each one reaching the door fronts the table records;
 4. Brandy Hall lifted: `HALL_AT` and `Bucklebury.drape` against the new box and floor, the ring lane graded to it;
 5. **only then** stop the old town - `Bucklebury.autospawn` off for the old cut, and the old footprint's chunks
    trimmed out of the saves the way the Old Forest was (backup folder first, `tools/chunk_trim.py`, and the town's

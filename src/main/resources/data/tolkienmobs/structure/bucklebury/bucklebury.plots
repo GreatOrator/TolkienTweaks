@@ -1,0 +1,22 @@
+# Bucklebury, as the ribbon's assembly lays it on the surveyed ground.
+# One line a piece: name, then dx dy dz from the pin's own block at 1300, 90, -3620, then quarter
+# turns clockwise seen from above. y is the surveyed ground less the course of the block the piece
+# stands on: one under the course its doors stand at, or the piece's own lowest course where it
+# carries its bank. Written by tools/bucklebury_plots.py --write; do not edit it by hand.
+version 1
+site 1300 -3620 278 478
+carn_village_farm 1306 -4 -3466 0
+byre 1306 -2 -3390 270
+granary 1362 1 -3386 270
+burrow 1462 7 -3395 90
+hole_a 1396 6 -3358 90
+hole_b 1460 8 -3366 90
+hole_c 1502 11 -3340 90
+silver_tournament_pavilion 1306 -1 -3292 0
+burrow 1352 3 -3304 270
+ttmhouse_hobbit 1452 9 -3304 0
+smial 1391 5 -3275 270
+hole_a 1352 1 -3240 90
+smial 1380 3 -3226 270
+hole_b 1330 -2 -3190 270
+hole_c 1348 -1 -3172 270

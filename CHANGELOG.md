@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bucklebury's ribbon has its plot table: fifteen pieces read from their own files and set on surveyed ground.**
+  `tools/bucklebury_plots.py` is the pass, and `structure/bucklebury/bucklebury.plots` is what it writes at plan
+  version 1. The pieces were copied into the town's own folder first - `hole_a`, `hole_b`, `hole_c`, `burrow`,
+  `smial`, `byre` and `granary` from `micheldelving/`, `carn_village_farm` from `carndum/`, `ttmhouse_hobbit` from
+  the structure root, the pavilion already there - so the ribbon's assembly reads one folder. Every footprint is the
+  piece's own: the drawn rectangles had been placeholders for the whole of the plan (the byre is 50 by 41, not 62
+  by 46; a hole is 16 by 15, not 26 by 20), which is what put two of the drawn southern plots inside Brandy Hall's
+  box; those were re-laid round it. Every door is read from its own file too, and every piece stands on its own
+  lowest course rather than sunk to its doors, so nothing is buried and three kinds of building show their doors above
+  their lane - the byre's 13 courses, the burrows' 6, the granary's 3. The ground is `ArdaMap.sample` at one block to
+  the pixel over x 1,240..1,600 by z -3,680..-3,100: 84..104 across the site with 0 wet columns of 132,884, the pin's
+  column at 89, so every dy is against the pin's block at 90. `docs/bucklebury-ribbon-plots.md` is the sheet,
+  `tools/bucklebury_grounds.json` the same read, and `tools/bucklebury_plan.py` now draws each piece's own box from
+  it. **Verified:** the pass run twice with identical output, all fifteen plots inside the site, dry, clear of each
+  other, of the hall's box and of both High Hay runs, every piece with a door carrying one on the front it was set
+  to, and the redrawn plan looked at. No Java changed, so nothing was compiled. **Not seen:** anything in a world -
+  no chunk of the site exists, nothing is placed, and the drawn lanes still cross the byre's box and the hall's,
+  which is the next step's job.
+
 - **The ribbon's first assembly step is written down as the two scripts and the copy it is made of.** `next-up.md`
   now says what "the plot table first" means: sizes read from each piece's own file (the plan's footprints are
   placeholders except the tent's 43 by 49), ground read off the sample at one block to the pixel the way

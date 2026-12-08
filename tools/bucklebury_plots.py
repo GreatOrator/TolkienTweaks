@@ -1,0 +1,427 @@
+"""Bucklebury's ribbon, surveyed: each piece's own footprint, the ground under its plot, and the plan.
+
+The drawing in `tools/bucklebury_plan.py` gave every plot a placeholder rectangle - 26 by 20 for a hole, 74 by 54
+for a farm - because the pieces were not read yet. This reads them: every chosen template's own size, its doors and
+the course those doors stand at, out of the `.nbt` in `structure/bucklebury/`, and then sets each piece down on the
+ground the sample puts under its plot. The table it writes is what the ribbon's assembly will lay.
+
+    ./gradlew -I tools/sampleprobe.gradle ardaSample -x createMinecraftArtifacts --offline -q \\
+        -PprobeArgs="map 1240 -3680 1600 -3100 1 build/tmp/bucklebury-survey.bin"
+    python tools/bucklebury_plots.py             print the survey and check it
+    python tools/bucklebury_plots.py --write     write the plan, the grounds and the doc
+
+Three things are read rather than assumed. **The footprints**, because a hole is not 26 by 20: the plan's rectangle
+is the intent, and a piece that is deeper than it is wide takes its lane with it. **The door courses**, because y is
+the ground less the course the piece stands on - the block under its doors, or its own lowest course where the piece
+carries its bank - so a piece whose door is five courses up needs a step where the lane meets it. And **the ground**,
+from `ArdaMap.sample` at one block to the pixel, without a world: no chunk of this site is generated, so the sample is
+the only answer there is, and it is the one the generator's own surface rules start from.
+
+Placement: a piece keeps its drawn corner when its real box lands there, inside the site, clear of the pieces already
+set, clear of Brandy Hall's box and of both High Hay runs; when it does not, it takes the nearest corner where it
+does, and the report says how far it moved and why. Nothing here reads a world's chunks and nothing here places a
+block - the plan is the first artifact of the assembly, not the assembly.
+"""
+import argparse
+import json
+import pathlib
+import struct
+import sys
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE / "tools"))
+
+import doors as D  # noqa: E402
+import bucklebury_plan as PLANMOD  # noqa: E402  the approved site, the plots' intent, the High Hay
+
+FOLDER = HERE / "src/main/resources/data/tolkienmobs/structure/bucklebury"
+RASTER = HERE / "build/tmp/bucklebury-survey.bin"
+PLAN = FOLDER / "bucklebury.plots"
+JSON = HERE / "tools/bucklebury_grounds.json"
+DOC = HERE / "docs/bucklebury-ribbon-plots.md"
+
+SITE = PLANMOD.SITE                      # 1300, -3620, 278, 478
+PIN = (SITE[0], SITE[1])                 # the north-west corner, which is where the pin stands
+HALL = PLANMOD.HALL
+HAY = [PLANMOD.HAY_NORTH, PLANMOD.HAY_SOUTH]
+
+MAGIC = 0x41524441
+LAND, RIVER, SHORE, SEA = 1, 2, 4, 8
+PLAN_VERSION = 1
+GAP = 3                                   # clear blocks between two plots
+HAY_CLEAR = 5                             # clear blocks from either High Hay run
+HALL_CLEAR = 4                            # clear blocks from Brandy Hall's box
+EDGE = 2                                  # clear blocks from the site's own edge
+WOOD = PLANMOD.WOOD                       # the Old Forest's west edge: the town's east bound
+
+#: The pieces and where the drawing puts them: piece, corner (x, z) as drawn, quarter turns, and the side its doors
+#: should open onto - the lane a hobbit walks up to it by. The corner is the intent, not the answer.
+PLOTS = [
+    ("carn_village_farm", 1306, -3466, 0, "east"),
+    ("byre", 1306, -3390, 270, "east"),
+    ("granary", 1362, -3386, 270, "east"),
+    ("burrow", 1462, -3395, 90, "west"),
+    ("hole_a", 1396, -3358, 90, "east"),
+    ("hole_b", 1460, -3366, 90, "west"),
+    ("hole_c", 1502, -3340, 90, "west"),
+    ("silver_tournament_pavilion", 1306, -3292, 0, "east"),
+    ("burrow", 1352, -3304, 270, "east"),
+    ("ttmhouse_hobbit", 1452, -3304, 0, "west"),
+    ("smial", 1391, -3275, 270, "east"),
+    ("hole_a", 1352, -3240, 90, "east"),
+    ("smial", 1380, -3226, 270, "east"),
+    ("hole_b", 1330, -3190, 270, "east"),
+    ("hole_c", 1348, -3172, 270, "east"),
+]
+
+DIRS = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
+FACING_OF = {(0, -1): "north", (1, 0): "east", (0, 1): "south", (-1, 0): "west"}
+
+
+class Raster:
+    """The sample over the site, as `SampleProbe map` writes it: height, water, flags, country."""
+
+    def __init__(self, path):
+        if not path.exists():
+            raise SystemExit("no survey raster at %s - run the probe command in this file's docstring"
+                             % path.relative_to(HERE).as_posix())
+        data = path.read_bytes()
+        magic, self.wide, self.deep, self.step, self.x0, self.z0 = struct.unpack(">6i", data[:24])
+        if magic != MAGIC:
+            raise SystemExit("%s is not a survey raster" % path.name)
+        self.body = data[24:]
+        if len(self.body) != self.wide * self.deep * 6:
+            raise SystemExit("%s does not hold its own window" % path.name)
+
+    def index(self, x, z):
+        column = x - self.x0
+        row = z - self.z0
+        if not (0 <= column < self.wide and 0 <= row < self.deep):
+            raise SystemExit("%d, %d is outside the survey window %d..%d by %d..%d"
+                             % (x, z, self.x0, self.x0 + self.wide - 1, self.z0, self.z0 + self.deep - 1))
+        return (row * self.wide + column) * 6
+
+    def at(self, x, z):
+        at = self.index(x, z)
+        high = self.body[at]
+        if high > 127:
+            high -= 256
+        return dict(height=(high << 8) | self.body[at + 1],
+                    water=(self.body[at + 2] << 8) | self.body[at + 3],
+                    flags=self.body[at + 4], country=self.body[at + 5])
+
+    def covers(self, box):
+        x, z, wide, deep = box
+        return (self.x0 <= x and x + wide - 1 < self.x0 + self.wide
+                and self.z0 <= z and z + deep - 1 < self.z0 + self.deep)
+
+
+def stats(values):
+    ordered = sorted(values)
+    return dict(n=len(ordered), low=ordered[0], high=ordered[-1],
+                middle=ordered[len(ordered) // 2], mean=round(sum(ordered) / float(len(ordered)), 1))
+
+
+def template(name):
+    size, cells = D.load(FOLDER / (name + ".nbt"))
+    return size, cells
+
+
+def rect(corner, size, turn):
+    x, z = corner
+    sx, sz = size[0], size[2]
+    if turn in (90, 270):
+        sx, sz = sz, sx
+    return (x, z, sx, sz)
+
+
+def _inside(box, x, z):
+    return box[0] <= x < box[0] + box[2] and box[1] <= z < box[1] + box[3]
+
+
+def cells_of(box):
+    x, z, wide, deep = box
+    return [(cx, cz) for cx in range(x, x + wide) for cz in range(z, z + deep)]
+
+
+def rotate_dir(turn, facing):
+    """A template's facing turned by the piece's quarter turns, the way vanilla turns it."""
+    order = ["north", "east", "south", "west"]
+    return order[(order.index(facing) + turn // 90) % 4]
+
+
+def door_read(cells, size):
+    """Every doorway a hobbit walks through: its lower course, the way it faces, and how open that way is."""
+    out = []
+    for lower, upper, _, _ in D.doors(cells):
+        if upper is None:
+            continue
+        facing, lengths, _ = D.decide(cells, size, lower)
+        out.append(dict(lower=list(lower), facing=facing, open=max(lengths.values())))
+    return out
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--write", action="store_true", help="write the plan, the grounds and the doc")
+    args = parser.parse_args(argv[1:])
+
+    ground = Raster(RASTER)
+    if ground.step != 1:
+        raise SystemExit("the raster is %d blocks to the sample, and the survey needs one" % ground.step)
+
+    hay_lines = {name: np.array(PLANMOD.smoothed(points), dtype=np.float64)
+                 for name, points in zip(("north", "south"), HAY)}
+
+    def hay_distance(x, z):
+        return min(float(np.min(np.hypot(line[:, 0] - x, line[:, 1] - z))) for line in hay_lines.values())
+
+    sizes, reads = {}, {}
+    for piece, *_ in PLOTS:
+        if piece in sizes:
+            continue
+        size, cells = template(piece)
+        sizes[piece] = size
+        reads[piece] = cells
+
+    placed, notes, problems = [], [], []
+    pin_ground = ground.at(*PIN)["height"]
+    pin_y = pin_ground + 1
+
+    for piece, x, z, turn, front in PLOTS:
+        size, cells = sizes[piece], reads[piece]
+        bottoms = sorted({d["lower"][1] for d in door_read(cells, size)})
+        lowest = min(pos[1] for pos in cells)
+        # The piece's floor course is the lowest course its doors stand at; a piece with none to read stands on
+        # its own bottom course.
+        floor = bottoms[0] if bottoms else lowest
+        # A piece that carries its own bank or garden under its doors is laid whole, by its own lowest course, so
+        # no part of the earth it was built into is buried by the ground it is set on.
+        sit = "bottom" if lowest < floor - 1 else "door"
+        stand = lowest if sit == "bottom" else (floor - 1 if bottoms else lowest)
+
+        def valid(box, taken):
+            bx, bz, bw, bd = box
+            if (bx < SITE[0] + EDGE or bz < SITE[1] + EDGE
+                    or bx + bw > SITE[0] + SITE[2] - EDGE or bz + bd > SITE[1] + SITE[3] - EDGE):
+                return "the site's edge"
+            if bx + bw > WOOD:
+                return "the wood"
+            for other in taken:
+                ox, oz, ow, od = other
+                if (bx < ox + ow + GAP and ox < bx + bw + GAP
+                        and bz < oz + od + GAP and oz < bz + bd + GAP):
+                    return "another plot"
+            hx, hz, hw, hd = HALL
+            if (bx < hx + hw + HALL_CLEAR and hx < bx + bw + HALL_CLEAR
+                    and bz < hz + hd + HALL_CLEAR and hz < bz + bd + HALL_CLEAR):
+                return "Brandy Hall"
+            for cx, cz in ((bx, bz), (bx + bw - 1, bz), (bx, bz + bd - 1), (bx + bw - 1, bz + bd - 1),
+                           (bx + bw // 2, bz + bd // 2)):
+                if hay_distance(cx, cz) < HAY_CLEAR:
+                    return "the High Hay"
+            return None
+
+        taken = [row["box"] for row in placed]
+        best = None
+        for radius in range(0, 141):
+            for dx in range(-radius, radius + 1):
+                for dz in range(-radius, radius + 1):
+                    if max(abs(dx), abs(dz)) != radius:
+                        continue
+                    box = rect((x + dx, z + dz), size, turn)
+                    if valid(box, taken) is None:
+                        best = ((x + dx, z + dz), box, (dx, dz))
+                        break
+                if best:
+                    break
+            if best:
+                break
+        if best is None:
+            problems.append("%s at %d, %d finds no corner it fits in within 140 blocks" % (piece, x, z))
+            continue
+        corner, box, move = best
+        if move != (0, 0):
+            notes.append("%s moves %+d, %+d from the drawing's %d, %d, to %d, %d: its own box is %d by %d"
+                         % (piece, move[0], move[1], x, z, corner[0], corner[1], box[2], box[3]))
+
+        if not ground.covers(box):
+            problems.append("%s at %d, %d runs out of the survey window" % (piece, corner[0], corner[1]))
+            continue
+
+        box_read = stats([ground.at(cx, cz)["height"] for cx, cz in cells_of(box)])
+        # The ground is the middle of the row the piece opens onto, which is the row a lane paves.
+        dx, dz = DIRS[front]
+        if front == "east":
+            line = [(box[0] + box[2], cz) for cz in range(box[1], box[1] + box[3])]
+        elif front == "west":
+            line = [(box[0] - 1, cz) for cz in range(box[1], box[1] + box[3])]
+        elif front == "north":
+            line = [(cx, box[1] - 1) for cx in range(box[0], box[0] + box[2])]
+        else:
+            line = [(cx, box[1] + box[3]) for cx in range(box[0], box[0] + box[2])]
+        inside = [c for c in line if ground.covers((c[0], c[1], 1, 1))]
+        frontage = stats([ground.at(cx, cz)["height"] for cx, cz in inside]) if inside else None
+        datum = frontage["middle"] if frontage else box_read["middle"]
+        y = datum - stand
+
+        wet = sum(1 for cx, cz in cells_of(box)
+                  if ground.at(cx, cz)["flags"] & (RIVER | SHORE | SEA))
+        if wet:
+            problems.append("%s at %d, %d stands over %d wet column(s)" % (piece, corner[0], corner[1], wet))
+        if box_read["high"] - box_read["low"] > 6:
+            notes.append("%s's box falls %d blocks (%d..%d), so its own ground has to be dressed"
+                         % (piece, box_read["high"] - box_read["low"], box_read["low"], box_read["high"]))
+
+        doors = door_read(cells, size)
+        facing_ok = [d for d in doors if rotate_dir(turn, d["facing"]) == front]
+        blocked = [r["piece"] for r in placed if r is not None and any(
+            _inside(r["box"], cx, cz) for cx, cz in line)]
+        placed.append(dict(piece=piece, corner=list(corner), turn=turn, front=front, size=list(size),
+                           box=list(box), drawn=list((x, z)), moved=list(move), floor=floor, stand=stand,
+                           sit=sit, doorless=not bottoms, bottom=lowest, y=y, dy=y - pin_y, ground=datum,
+                           box_ground=box_read, frontage=frontage,
+                           doors=dict(count=len(doors), courses=bottoms, on_front=len(facing_ok),
+                                      step=[d["lower"][1] - stand for d in doors]),
+                           onto=blocked))
+        if blocked:
+            notes.append("%s's %s front runs onto %s, so its door has a wall in front of it, not a lane"
+                         % (piece, front, " and ".join(blocked)))
+
+    # --- the plan the assembly lays ------------------------------------------------------------
+    def plan_text():
+        out = ["# Bucklebury, as the ribbon's assembly lays it on the surveyed ground.",
+               "# One line a piece: name, then dx dy dz from the pin's own block at %d, %d, %d, then quarter"
+               % (PIN[0], pin_y, PIN[1]),
+               "# turns clockwise seen from above. y is the surveyed ground less the course of the block the piece",
+               "# stands on: one under the course its doors stand at, or the piece's own lowest course where it",
+               "# carries its bank. Written by tools/bucklebury_plots.py --write; do not edit it by hand.",
+               "version %d" % PLAN_VERSION,
+               "site %d %d %d %d" % SITE]
+        for row in placed:
+            out.append("%s %d %d %d %d" % (row["piece"], row["corner"][0], row["dy"], row["corner"][1],
+                                           row["turn"]))
+        return "\r\n".join(out) + "\r\n"
+
+    # --- the doc ------------------------------------------------------------------------------
+    out = []
+
+    def add(line=""):
+        out.append(line + "\n")
+
+    site_read = stats([ground.at(cx, cz)["height"] for cx, cz in cells_of(SITE)])
+    wet = sum(1 for cx, cz in cells_of(SITE) if ground.at(cx, cz)["flags"] & (RIVER | SHORE | SEA))
+    add("# The plots of Bucklebury on its ribbon")
+    add()
+    add("Every piece read from its own file, every plot set on the ground the sample puts under it, and the plan "
+        "the ribbon's assembly will lay. The raster is `ArdaMap.sample` one block to the pixel over x %d..%d by "
+        "z %d..%d - `map %d %d %d %d 1 build/tmp/bucklebury-survey.bin` - read by `tools/bucklebury_plots.py`. "
+        "The site is x %d..%d by z %d..%d." % (ground.x0, ground.x0 + ground.wide - 1, ground.z0,
+                                               ground.z0 + ground.deep - 1, ground.x0, ground.z0,
+                                               ground.x0 + ground.wide - 1, ground.z0 + ground.deep - 1,
+                                               SITE[0], SITE[0] + SITE[2] - 1, SITE[1], SITE[1] + SITE[3] - 1))
+    add()
+    add("## The site")
+    add()
+    add("| | blocks |")
+    add("| --- | --- |")
+    add("| ground | %d at the lowest, %d at the highest, %d at the middle, %.1f on average |"
+        % (site_read["low"], site_read["high"], site_read["middle"], site_read["mean"]))
+    add("| fall | %d blocks over the 478 |" % (site_read["high"] - site_read["low"]))
+    add("| wet columns | %d of %d |" % (wet, SITE[2] * SITE[3]))
+    add("| the pin's column | %d, %d stands at %d |" % (PIN[0], PIN[1], pin_ground))
+    add()
+    add("## The pieces, read from their files")
+    add()
+    add("| piece | size | lowest course | door courses | doors | cap | stands on | sit |")
+    add("| --- | --- | --- | --- | --- | --- | --- | --- |")
+    for row in placed:
+        add("| %s | %d by %d by %d | %d | %s | %d | %d | %d | %s |"
+            % (row["piece"], row["size"][0], row["size"][1], row["size"][2], row["bottom"],
+               ", ".join(str(c) for c in row["doors"]["courses"]) or ("none" if row["doorless"] else "-"),
+               row["doors"]["count"], row["doors"]["count"] and max(row["doors"]["step"]) or 0, row["stand"],
+               "its own bottom" if row["sit"] == "bottom" else "under its doors"))
+    add()
+    add("A piece's floor is the lowest course its doors stand at. y is the ground less the course the piece stands "
+        "on - the block under those doors, or the piece's own lowest course where it carries its bank - so a piece "
+        "laid on its bottom shows its doors `cap` courses above the lane, which is what the lane's ramp meets.")
+    add()
+    add("## The plots, placed")
+    add()
+    add("| piece | drawn at | placed at | moved | box | fronts | ground | frontage | y | dy |")
+    add("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    for row in placed:
+        add("| %s | %d, %d | %d, %d | %s | %d by %d | %s | %d | %s | %d | %d |"
+            % (row["piece"], row["drawn"][0], row["drawn"][1], row["corner"][0], row["corner"][1],
+               ("%+d, %+d" % (row["moved"][0], row["moved"][1])) if row["moved"] != [0, 0] else "kept",
+               row["box"][2], row["box"][3], row["front"], row["ground"],
+               ("%d..%d" % (row["frontage"]["low"], row["frontage"]["high"])) if row["frontage"] else "-",
+               row["y"], row["dy"]))
+    add()
+    if notes:
+        add("**What the pieces and the ground moved:**")
+        add()
+        for note in notes:
+            add("- %s." % note)
+        add()
+    add("## The plan")
+    add()
+    add("`structure/bucklebury/bucklebury.plots`, plan version %d: the site line, then one line a piece with its "
+        "corner from the pin, its dy - the world y of the piece's course 0, less the pin's own block at %d - and its "
+        "quarter turns. A pass that reads a different version lays the town again; the version is bumped whenever a "
+        "corner, a turn or a stand changes here." % (PLAN_VERSION, pin_y))
+    add()
+    add("**Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts "
+        "from but with no warp and no dress. No chunk of the site has been generated, nothing has been placed, and "
+        "no block of the town has been walked.")
+    text = "".join(out)
+
+    # --- stdout -------------------------------------------------------------------------------
+    print("=== THE SITE: ground %d..%d, middle %d; %d wet column(s) of %d; pin at %d, %d on %d"
+          % (site_read["low"], site_read["high"], site_read["middle"], wet, SITE[2] * SITE[3],
+             PIN[0], PIN[1], pin_ground))
+    print("\n=== THE PIECES (size, doors, stand, sit, box)")
+    for row in placed:
+        print("  %-28s %3d x %3d x %3d  bottom %2d  doors %-10s (%d)  stand %2d %-18s box %d by %d"
+              % (row["piece"], row["size"][0], row["size"][1], row["size"][2], row["bottom"],
+                 ",".join(str(c) for c in row["doors"]["courses"]) or "-", row["doors"]["count"],
+                 row["stand"], "own bottom" if row["sit"] == "bottom" else "under the doors",
+                 row["box"][2], row["box"][3]))
+    print("\n=== THE PLOTS (corner, ground, y, dy from the pin)")
+    for row in placed:
+        print("  %-28s drawn %5d,%-6d placed %5d,%-6d %-10s front %-5s ground %3d y %3d dy %3d%s%s"
+              % (row["piece"], row["drawn"][0], row["drawn"][1], row["corner"][0], row["corner"][1],
+                 ("%+d,%+d" % (row["moved"][0], row["moved"][1])) if row["moved"] != [0, 0] else "kept",
+                 row["front"], row["ground"], row["y"], row["dy"],
+                 ("  door %d up" % max(row["doors"]["step"])) if row["sit"] == "bottom" else "",
+                 ("  front %d/%d" % (row["doors"]["on_front"], row["doors"]["count"]))
+                 if row["doors"]["count"] else "  no door block"))
+    print("\n=== CHECKS")
+    if problems:
+        print("  FAILING:")
+        for problem in problems:
+            print("   - " + problem)
+    else:
+        print("  all %d plots inside the site, dry, clear of each other, of the hall and of the hay" % len(placed))
+    for note in notes:
+        print("  note: " + note)
+
+    if args.write:
+        PLAN.parent.mkdir(parents=True, exist_ok=True)
+        PLAN.write_text(plan_text(), encoding="utf-8", newline="")
+        JSON.write_text(json.dumps(dict(site=list(SITE), pin=list(PIN), pin_ground=pin_ground, pin_y=pin_y,
+                                        version=PLAN_VERSION,
+                                        plots={"%s@%d,%d" % (r["piece"], r["corner"][0], r["corner"][1]): r
+                                               for r in placed}), indent=1) + "\n",
+                        encoding="utf-8", newline="\n")
+        DOC.write_text(text, encoding="utf-8", newline="\r\n")
+        print("\nwrote %s, %s and %s" % (PLAN.relative_to(HERE).as_posix(), JSON.relative_to(HERE).as_posix(),
+                                         DOC.relative_to(HERE).as_posix()))
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

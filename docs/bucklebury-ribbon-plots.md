@@ -1,0 +1,60 @@
+# The plots of Bucklebury on its ribbon
+
+Every piece read from its own file, every plot set on the ground the sample puts under it, and the plan the ribbon's assembly will lay. The raster is `ArdaMap.sample` one block to the pixel over x 1240..1600 by z -3680..-3100 - `map 1240 -3680 1600 -3100 1 build/tmp/bucklebury-survey.bin` - read by `tools/bucklebury_plots.py`. The site is x 1300..1577 by z -3620..-3143.
+
+## The site
+
+| | blocks |
+| --- | --- |
+| ground | 84 at the lowest, 104 at the highest, 92 at the middle, 92.9 on average |
+| fall | 20 blocks over the 478 |
+| wet columns | 0 of 132884 |
+| the pin's column | 1300, -3620 stands at 89 |
+
+## The pieces, read from their files
+
+| piece | size | lowest course | door courses | doors | cap | stands on | sit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| carn_village_farm | 16 by 16 by 28 | 0 | none | 0 | 0 | 0 | under its doors |
+| byre | 50 by 32 by 41 | 0 | 13 | 1 | 13 | 0 | its own bottom |
+| granary | 13 by 13 by 15 | 0 | 3 | 1 | 3 | 0 | its own bottom |
+| burrow | 26 by 16 by 32 | 0 | 6 | 2 | 6 | 0 | its own bottom |
+| hole_a | 15 by 10 by 16 | 0 | none | 0 | 0 | 0 | under its doors |
+| hole_b | 15 by 10 by 16 | 0 | 1 | 1 | 1 | 0 | under its doors |
+| hole_c | 15 by 10 by 16 | 0 | 1 | 1 | 1 | 0 | under its doors |
+| silver_tournament_pavilion | 43 by 27 by 49 | 0 | none | 0 | 0 | 0 | under its doors |
+| burrow | 26 by 16 by 32 | 0 | 6 | 2 | 6 | 0 | its own bottom |
+| ttmhouse_hobbit | 28 by 10 by 29 | 0 | 1 | 1 | 1 | 0 | under its doors |
+| smial | 19 by 11 by 16 | 0 | 1 | 2 | 1 | 0 | under its doors |
+| hole_a | 15 by 10 by 16 | 0 | none | 0 | 0 | 0 | under its doors |
+| smial | 19 by 11 by 16 | 0 | 1 | 2 | 1 | 0 | under its doors |
+| hole_b | 15 by 10 by 16 | 0 | 1 | 1 | 1 | 0 | under its doors |
+| hole_c | 15 by 10 by 16 | 0 | 1 | 1 | 1 | 0 | under its doors |
+
+A piece's floor is the lowest course its doors stand at. y is the ground less the course the piece stands on - the block under those doors, or the piece's own lowest course where it carries its bank - so a piece laid on its bottom shows its doors `cap` courses above the lane, which is what the lane's ramp meets.
+
+## The plots, placed
+
+| piece | drawn at | placed at | moved | box | fronts | ground | frontage | y | dy |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| carn_village_farm | 1306, -3466 | 1306, -3466 | kept | 16 by 28 | east | 86 | 86..86 | 86 | -4 |
+| byre | 1306, -3390 | 1306, -3390 | kept | 41 by 50 | east | 88 | 88..89 | 88 | -2 |
+| granary | 1362, -3386 | 1362, -3386 | kept | 15 by 13 | east | 91 | 91..92 | 91 | 1 |
+| burrow | 1462, -3395 | 1462, -3395 | kept | 32 by 26 | west | 97 | 97..98 | 97 | 7 |
+| hole_a | 1396, -3358 | 1396, -3358 | kept | 16 by 15 | east | 96 | 95..96 | 96 | 6 |
+| hole_b | 1460, -3366 | 1460, -3366 | kept | 16 by 15 | west | 98 | 98..99 | 98 | 8 |
+| hole_c | 1502, -3340 | 1502, -3340 | kept | 16 by 15 | west | 101 | 100..101 | 101 | 11 |
+| silver_tournament_pavilion | 1306, -3292 | 1306, -3292 | kept | 43 by 49 | east | 89 | 88..89 | 89 | -1 |
+| burrow | 1352, -3304 | 1352, -3304 | kept | 32 by 26 | east | 93 | 92..93 | 93 | 3 |
+| ttmhouse_hobbit | 1452, -3304 | 1452, -3304 | kept | 28 by 29 | west | 99 | 99..99 | 99 | 9 |
+| smial | 1391, -3275 | 1391, -3275 | kept | 16 by 19 | east | 95 | 94..95 | 95 | 5 |
+| hole_a | 1352, -3240 | 1352, -3240 | kept | 16 by 15 | east | 91 | 91..91 | 91 | 1 |
+| smial | 1380, -3226 | 1380, -3226 | kept | 16 by 19 | east | 93 | 93..94 | 93 | 3 |
+| hole_b | 1330, -3190 | 1330, -3190 | kept | 16 by 15 | east | 88 | 88..88 | 88 | -2 |
+| hole_c | 1348, -3172 | 1348, -3172 | kept | 16 by 15 | east | 89 | 89..90 | 89 | -1 |
+
+## The plan
+
+`structure/bucklebury/bucklebury.plots`, plan version 1: the site line, then one line a piece with its corner from the pin, its dy - the world y of the piece's course 0, less the pin's own block at 90 - and its quarter turns. A pass that reads a different version lays the town again; the version is bumped whenever a corner, a turn or a stand changes here.
+
+**Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts from but with no warp and no dress. No chunk of the site has been generated, nothing has been placed, and no block of the town has been walked.

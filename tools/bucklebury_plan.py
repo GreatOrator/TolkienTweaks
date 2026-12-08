@@ -13,6 +13,8 @@ The raster is `build/tmp/arda-map.bin`, which `tools/sampleprobe.gradle ardaSamp
 window x 1,180..1,740 by z -3,700..-3,080. Nothing here reads a world, and nothing here builds.
 """
 import argparse
+import json
+import pathlib
 import sys
 
 import numpy as np
@@ -22,6 +24,7 @@ sys.path.insert(0, "tools")
 import arda_map  # noqa: E402
 
 OUT = "docs/images/bucklebury-ribbon-plan.png"
+SURVEYED = "tools/bucklebury_grounds.json"   # what tools/bucklebury_plots.py reads and places
 X0, X1 = 1180, 1740
 Z0, Z1 = -3700, -3080
 SCALE = 2
@@ -90,9 +93,18 @@ def main():
     parser.add_argument("--table", action="store_true", help="print the plot table as `piece x z w d turn` rows")
     args = parser.parse_args()
 
+    placed = pathlib.Path(SURVEYED)
+    read = json.loads(placed.read_text(encoding="utf-8")) if placed.is_file() else None
+
     if args.table:
-        for piece, x, z, wide, deep, turn in PLOTS:
-            print("%-30s %5d %6d %3d %3d %3d" % (piece, x, z, wide, deep, turn))
+        if read:
+            for row in sorted(read["plots"].values(), key=lambda r: (r["corner"][1], r["corner"][0])):
+                print("%-30s %5d %6d %3d %3d %3d  y %d" % (row["piece"], row["corner"][0],
+                                                           row["corner"][1], row["box"][2], row["box"][3],
+                                                           row["turn"], row["y"]))
+        else:
+            for piece, x, z, wide, deep, turn in PLOTS:
+                print("%-30s %5d %6d %3d %3d %3d" % (piece, x, z, wide, deep, turn))
         print("%-30s %5d %6d %3d %3d" % ("brandy hall", HALL[0], HALL[1], HALL[2], HALL[3]))
         return
 
@@ -129,9 +141,13 @@ def main():
     draw.rectangle([at(HALL[0], HALL[1]), at(HALL[0] + HALL[2], HALL[1] + HALL[3])],
                    outline=(112, 56, 28, 255), width=3)
 
-    for piece, x, z, wide_, deep_, turn in PLOTS:
-        colour = ((150, 148, 96) if piece.startswith("farm") else
-                  (176, 118, 86) if piece.startswith("the tent") else (198, 152, 94))
+    boxes = ([(row["piece"], row["box"][0], row["box"][1], row["box"][2], row["box"][3])
+              for row in sorted(read["plots"].values(), key=lambda r: (r["corner"][1], r["corner"][0]))]
+             if read else PLOTS)
+    for piece, x, z, wide_, deep_ in boxes:
+        colour = ((150, 148, 96) if piece.startswith(("farm", "carn"))
+                  else (176, 118, 86) if piece.startswith(("the tent", "silver"))
+                  else (198, 152, 94))
         draw.rectangle([at(x, z), at(x + wide_, z + deep_)], fill=colour + (70,), outline=colour, width=2)
     for x, z, r in ((1508, -3490, 22), (1478, -3418, 16), (1332, -3130, 20)):
         draw.ellipse([at(x - r, z - r), at(x + r, z + r)], fill=(40, 104, 52, 120), outline=(24, 76, 40, 220))
@@ -139,6 +155,9 @@ def main():
     label = arda_map.label
     label(draw, 16, 12, "Bucklebury on the ribbon: the site approved, and what stands where", 24)
     label(draw, 18, 46, "x 1,300..1,577 by z -3,620..-3,143 (278 by 478), two blocks to the pixel", 15)
+    if read:
+        label(draw, 18, 68, "the plots are the pieces' own boxes, set on the surveyed ground at plan version %d"
+              % read["version"], 15)
     label(draw, *at(1196, -3390), "BRANDYWINE", 20)
     label(draw, *at(1560, -3520), "OLD FOREST", 20)
     label(draw, *at(1206, -3478), "the bridge", 15)
@@ -166,4 +185,5 @@ def main():
           % (HALL[0], HALL[0] + HALL[2], HALL[1], HALL[1] + HALL[3], HALL_LIFT))
 
 
-main()
+if __name__ == "__main__":
+    main()
