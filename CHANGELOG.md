@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Bree page's ring is sixty, and its symptom table stops offering the old reach.** `docs/bree.md` still gave
+  `CityCommands.DRAPE_REACH` as 32 in both of its symptom rows and in its constants table, and suggested 32 to 48 for
+  a shelf where the ring meets the country. The reach has been 60 since 26 November - the mountain's own
+  `Dressing.HEM_REACH` - so the shelf row reads 60 out and offers 60 to 76, the same sixteen-block step its 32 to 48
+  was, and the row for stone standing in the stream reads 60 and offers 60 to 52, the same eight-block cut its 32 to
+  24 was; both say the constant is shared with the city, Hobbiton and Bucklebury, since all three dress at it. The
+  constants table gives 60. **Checked:** `CityCommands.DRAPE_REACH` 60 and `Dressing.HEM_REACH` 60 read from the
+  source; `compileJava` exit 0, docs only. The page's other thirty-twos are the old site's - x 992 to 1551, the walk
+  round the ring before the re-base - and are left as history.
+
 - **The road's hold clears the ring again: `SHORT_OF_TOWN` goes 40 to 68, eight past `DRAPE_REACH`'s sixty.**
   Forty was that same eight-block margin when the ring was thirty-two, and it stayed forty when the ring went to sixty
   with the mountain on 26 November, so the last twenty blocks of the ring were graded ahead of a town that was still
