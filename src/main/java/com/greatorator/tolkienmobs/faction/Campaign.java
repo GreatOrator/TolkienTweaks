@@ -52,6 +52,7 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -210,6 +211,14 @@ public final class Campaign extends SavedData {
     private static final int VALLEY_FOLK_HOME = 20;
     /** How far from the middle of the city a resident is put when it is not on a mark, in blocks. */
     private static final int VALLEY_CITY = 400;
+    /**
+     * Where the middle of the city's own cut is, from the block the cut's low corner goes on. It is the point
+     * the crowd is spread round, and the point a visit is measured from: the city is four hundred blocks across,
+     * and the valley's own name stands at the end of its approach road, a few hundred from the library.
+     */
+    private static final int CITY_MIDDLE_X = 277;
+    private static final int CITY_MIDDLE_Y = 60;
+    private static final int CITY_MIDDLE_Z = 256;
     /**
      * The corner of the cut the city was built from, once it is planted. Zero until it is: the marked spots
      * are positions in that cut, so they mean nothing until the frame they were taken in is somewhere. The
@@ -2367,10 +2376,15 @@ public final class Campaign extends SavedData {
         if (!(player.level() instanceof ServerLevel level)) return;
         Places.Place valley = Places.place(level, SUMMON_PLACE);
         if (valley == null || !valley.dimension().equals(level.dimension())) return;
-        if (valley.centre().distToCenterSqr(player.position()) > VALLEY_REACH * VALLEY_REACH) return;
         BlockPos city = CityCommands.plantedCorner(level);
+        // What a visit counts as near: the city's own middle once it stands. Measured from the valley's name,
+        // every Elf in a city four hundred blocks across stood outside the reach, so the city was kept by hand
+        // and by nothing else - and the name is a field at the end of the approach road, not the library.
+        BlockPos middle = city == null ? valley.centre()
+                : city.offset(CITY_MIDDLE_X, CITY_MIDDLE_Y, CITY_MIDDLE_Z);
+        if (middle.distToCenterSqr(player.position()) > VALLEY_REACH * VALLEY_REACH) return;
         if (city != null) {
-            standCityFolk(level, city, CityCommands.plantedFolk(level));
+            standCityFolk(level, city, CityCommands.plantedFolk(level), false);
             standArwen(level, valley);
             return;
         }
@@ -2545,43 +2559,122 @@ public final class Campaign extends SavedData {
      * The rest of the number walks the city rather than standing on its marks. Answers how many were stood.
      */
     public static int standCityFolk(ServerLevel level, BlockPos origin, List<FolkSpot> spots) {
+        return standCityFolk(level, origin, spots, false);
+    }
+
+    /**
+     * The same pass, with the world's surplus sent on when a hand asks for it.
+     * <p>
+     * A mark that is already answered is not left wherever its body happens to be standing: the body is walked
+     * back onto the mark. Elrond is stood at the valley's middle by the page that keeps him there while only the
+     * valley is pinned, and the city's mark was read as answered by that body, so the library stayed empty while
+     * its owner stood a few hundred blocks away from it.
+     * <p>
+     * The copies are the other half. Every look that stood a mark before {@link Keepers} existed added one more
+     * body and nothing has ever sent the surplus on: this world held twenty-one Glorfindels, six Legolases and a
+     * few hundred of the city's own folk. A hand tidies them, keeping the one nearest each mark, because reading
+     * a few thousand bodies a second is the fault this whole pass is mending.
+     */
+    static int standCityFolk(ServerLevel level, BlockPos origin, List<FolkSpot> spots, boolean tidy) {
         if (origin == null) return 0;
         VALLEY_ORIGIN = origin;
-        int stood = 0;
-        int kept = 0;
+        Map<String, BlockPos> marks = new LinkedHashMap<>();
+        Map<String, String> names = new HashMap<>();
         for (int i = 0; i < spots.size(); i++) {
             FolkSpot body = spots.get(i);
-            BlockPos spot = floorOf(level, origin.offset(body.dx(), body.dy(), body.dz()));
+            String name = body.name() == null ? "" : body.name();
+            // The ring widens a mark whose own column is a wall or a doorframe, so a body the build names is
+            // stood beside its room rather than left out of the city for want of the one block it was written on.
+            BlockPos spot = floorNear(level, origin.offset(body.dx(), body.dy(), body.dz()));
             if (spot == null) continue;
-            String tag = tagOfName(body.name());
-            boolean named = tag != null;
-            if (!named) tag = valleyFolkTag(i);
+            String tag = tagOfName(name);
+            if (tag == null) tag = valleyFolkTag(i);
+            marks.put(tag, spot);
+            names.put(tag, name);
+        }
+        if (tidy) tidy(level, origin, marks);
+        int stood = 0;
+        int kept = 0;
+        for (Map.Entry<String, BlockPos> mark : marks.entrySet()) {
+            String tag = mark.getKey();
+            BlockPos spot = mark.getValue();
             // Asked of the world's own record rather than of the blocks round the mark. A walker that has
             // strolled past the mark's reach is still the body that mark owns, and reading the blocks round it
             // stood a second one on every look that caught it away - a valley of twenty-four bodies became three
             // thousand that way, one look a second.
-            if (Keepers.count(level, tag) > 0) {
-                // A mark that is already answered is one of the number, not one owed to it.
+            Entity holding = cityKeeper(level, origin, tag);
+            if (holding != null) {
+                recallKeeper(level, holding, spot, KEEPER_SEARCH, tag);
                 kept++;
                 continue;
             }
-            boolean placed = named ? stoodNamed(level, spot, capitalised(body.name()), tag)
+            String name = names.get(tag);
+            boolean placed = tagOfName(name) != null ? stoodNamed(level, spot, capitalised(name), tag)
                     : standFolk(level, spot, tag);
             if (placed) stood++;
         }
         return stood + crowd(level, origin, kept + stood);
     }
 
+    /** The body a mark owns: the one the record knows, or one wearing the tag inside the city's own ground. */
+    @Nullable
+    private static Entity cityKeeper(ServerLevel level, BlockPos origin, String tag) {
+        Entity known = Keepers.keeper(level, tag);
+        if (known != null) return known;
+        for (Entity seen : level.getEntities((Entity) null, new AABB(origin).inflate(VALLEY_CITY),
+                found -> found.entityTags().contains(tag))) {
+            // A body stood before the line wrote bodies down is written down now, so the next look finds it by
+            // its note rather than standing a second one beside it.
+            Keepers.remember(level, tag, seen);
+            return seen;
+        }
+        return null;
+    }
+
+    /**
+     * Sends on the copies of the city's bodies, keeping the one nearest each mark.
+     * <p>
+     * The names are the ones the city's table gives, so a body is a copy of a mark's and not of a page's: the
+     * symbol of a row of Elves all called Legolas is one mark answered many times by looks that could not see
+     * the body they had already stood. The body kept is the nearest its mark, so a pile resolves to the one
+     * that is already standing in the right place.
+     */
+    private static void tidy(ServerLevel level, BlockPos origin, Map<String, BlockPos> marks) {
+        Map<String, List<Entity>> found = new HashMap<>();
+        for (Entity body : level.getEntities((Entity) null, new AABB(origin).inflate(VALLEY_CITY),
+                seen -> seen.entityTags().stream().anyMatch(marks::containsKey))) {
+            for (String tag : body.entityTags()) {
+                if (marks.containsKey(tag)) found.computeIfAbsent(tag, ignored -> new ArrayList<>()).add(body);
+            }
+        }
+        for (Map.Entry<String, List<Entity>> pair : found.entrySet()) {
+            BlockPos spot = marks.get(pair.getKey());
+            Entity keep = pair.getValue().get(0);
+            double nearest = Double.MAX_VALUE;
+            for (Entity body : pair.getValue()) {
+                double away = body.blockPosition()
+                        .distToCenterSqr(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D);
+                if (away < nearest) {
+                    nearest = away;
+                    keep = body;
+                }
+            }
+            for (Entity body : pair.getValue()) {
+                if (body != keep) body.discard();
+            }
+        }
+    }
+
     /**
      * Stands the city's people for a cut with no table beside it, from the spots written down here: the
      * fifteen walkers only, since a named body needs the build's own word for where it stands.
      */
-    public static int standCityFolk(ServerLevel level, BlockPos origin) {
+    public static int standCityFolk(ServerLevel level, BlockPos origin, boolean tidy) {
         List<FolkSpot> spots = new ArrayList<>();
         for (int[] at : VALLEY_FOLK_SPOTS) {
             spots.add(new FolkSpot("", at[0], at[1], at[2]));
         }
-        return standCityFolk(level, origin, spots);
+        return standCityFolk(level, origin, spots, tidy);
     }
 
     /**
@@ -2594,7 +2687,7 @@ public final class Campaign extends SavedData {
      * the city's ground it has wandered to.
      */
     private static int crowd(ServerLevel level, BlockPos origin, int standing) {
-        BlockPos middle = origin.offset(277, 60, 256);
+        BlockPos middle = origin.offset(CITY_MIDDLE_X, CITY_MIDDLE_Y, CITY_MIDDLE_Z);
         // The bare tag is worn by the loose walkers only - a mark's body wears its own slot - so this is the
         // crowd's own number, and it is read from the record rather than from the blocks in view.
         int loose = Keepers.count(level, VALLEY_FOLK_TAG);
@@ -2697,6 +2790,10 @@ public final class Campaign extends SavedData {
         // to: the word Legolas sends back to Elrond arrives at a library that would otherwise be empty,
         // because the step it belongs to is several pages past the one that stood him there.
         if (!carriesWordFor(player, name) && !holdsOrTakes(player, name)) return;
+        // A city that stands keeps its Elves on its own marks, and keepValleyStanding has just put them there.
+        // The valley's middle is a field at the end of the approach road, and an Elf stood in it is the body the
+        // city's own mark is then read as answered by - which is how the library came to have nobody in it.
+        if (CityCommands.plantedCorner(level) != null) return;
         Places.Place valley = Places.ensure(player, SUMMON_PLACE, CAMP_RADIUS);
         if (valley == null || !valley.dimension().equals(level.dimension())) return;
         if (valley.centre().distToCenterSqr(player.position()) > VALLEY_REACH * VALLEY_REACH) return;

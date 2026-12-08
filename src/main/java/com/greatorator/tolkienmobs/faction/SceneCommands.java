@@ -81,9 +81,11 @@ public final class SceneCommands {
                         .then(Commands.argument("radius", IntegerArgumentType.integer(2, 64))
                                 .executes(context -> marks(context,
                                         IntegerArgumentType.getInteger(context, "radius")))))
+                // The walk out of the city is longer than the courtyard's was: the owner's marks on 8 December
+                // 2026 ran 124 blocks from the plaza, so a sixty-four block scan would have dropped the far ones.
                 .then(Commands.literal("route")
-                        .executes(context -> route(context, 64))
-                        .then(Commands.argument("radius", IntegerArgumentType.integer(2, 128))
+                        .executes(context -> route(context, 160))
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(2, 192))
                                 .executes(context -> route(context,
                                         IntegerArgumentType.getInteger(context, "radius"))))));
     }

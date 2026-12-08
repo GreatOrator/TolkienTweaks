@@ -345,8 +345,8 @@ public final class CityCommands {
                 return 0;
             }
             List<Campaign.FolkSpot> spots = folkSpots(folder);
-            int stood = spots.isEmpty() ? Campaign.standCityFolk(level, mark.origin())
-                    : Campaign.standCityFolk(level, mark.origin(), spots);
+            int stood = spots.isEmpty() ? Campaign.standCityFolk(level, mark.origin(), true)
+                    : Campaign.standCityFolk(level, mark.origin(), spots, true);
             source.sendSuccess(() -> Component.literal("Stood " + stood + " of the city's folk"
                     + (stood == 0 ? " - every mark already has its body." : ".")), true);
             return stood;

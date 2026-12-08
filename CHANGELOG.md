@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The city's Elves come back to their marks, and the world's surplus is sent on.** After `/tmcity folk` the quest
+  Elves were not in Rivendell. Elrond is stood at the valley's middle by the page pass that keeps him while only the
+  valley is pinned, and the city's own mark was read as answered by that body, so the library stayed empty while its
+  owner stood a few hundred blocks west of it. The pass's reach was measured from the valley's name as well, which is a
+  field at the end of the approach road, so a player inside a city four hundred blocks across was outside it and
+  nothing but a command kept the city lived in. And every look that stood a mark before `Keepers` existed left its
+  body behind: `Chapter 2` holds twenty-one Glorfindels, six Legolases, two Elronds and two hundred and fifty-five
+  copies of the city's folk. A mark whose body exists now has that body walked back onto it, the reach is the city's
+  own middle once it stands, a page's Elf is not stood at the field while the city stands, and a named mark whose own
+  column is a wall is searched for ground beside it. `/tmcity folk` also sends on every copy but the one nearest each
+  mark; the tick does not, because reading a few thousand bodies a second is the fault this pass is mending.
+  **Checked:** `compileJava` exit 0. **Not seen in a world:** the pass was not run; the record and the bodies were read
+  out of `Chapter 2` by file.
+- **The walk out's scan reaches the road the owner marked.** `/tmscene route` read ammolite within sixty-four blocks
+  of the caller, and the marks laid on 8 December 2026 run 124 blocks out from the plaza, so the far ones would have
+  been left unread. The default radius is now 160 and the argument takes up to 192. The save holds eleven ammolite
+  blocks near the plaza, numbered nearest first: 6,514, 157, -3,725; 6,523, 158, -3,738; 6,525, 160, -3,748; 6,526,
+  161, -3,763; 6,537, 162, -3,774; 6,475, 161, -3,774; 6,485, 162, -3,789; 6,506, 163, -3,810; 6,522, 163, -3,818;
+  6,538, 164, -3,821; 6,551, 166, -3,830. **Checked:** `compileJava` exit 0; the eleven read out of `Chapter 2` with
+  `tools/ammolite_markers.py`. **Not seen in a world:** `/tmscene route` was not run.
 - **The city could fill itself with elves, and cannot now.** Rivendell raised on 8 December 2026 stood some three
   thousand of its own people. Two faults met: `Campaign.standCityFolk` asked whether a mark was answered by looking for
   a body within twenty blocks of it, so a walker that had strolled past that reach was read as missing and a second was

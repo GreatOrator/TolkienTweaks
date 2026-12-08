@@ -369,7 +369,7 @@ note and the having-seen, so a re-walk of the seam gets the banner again.
 
 ## Reading the route - 10 November 2026
 
-`/tmscene route [radius]` reads ammolite laid along the walk out - sixty-four blocks unless told
+`/tmscene route [radius]` reads ammolite laid along the walk out - one hundred and sixty blocks unless told
 otherwise - and numbers it outwards from the gathering mark, pinning each mark as
 `rivendell.scene.walk.<n>` at the ground above it. The plaza's own cast marks are matched by column and
 skipped, since one of them is ammolite as well: the numbers that come back are the road's.
@@ -532,3 +532,27 @@ A line is being said from the tick it lands until the script's clock reaches the
 for the last line). With the right test a speaker's run of lines holds one continuous pose, and the
 window closes a line's worth after the last one - which is when the arm comes down and the scroll rolls
 up.
+
+## The new road out - 8 December 2026
+
+The owner laid ammolite along the walk from the replanted plaza, and the eleven blocks were read out of `Chapter 2`
+with `tools/ammolite_markers.py --world "run/saves/Chapter 2" --dim tolkienmobs:arda`, the nearest to the plaza
+first. A body stands on the ground over its block, not on the block, so each surface is one over the ammolite.
+
+| n | column | surface |
+| --- | --- | --- |
+| 1 | 6,514, -3,725 | 158 |
+| 2 | 6,523, -3,738 | 159 |
+| 3 | 6,525, -3,748 | 161 |
+| 4 | 6,526, -3,763 | 162 |
+| 5 | 6,537, -3,774 | 163 |
+| 6 | 6,475, -3,774 | 162 |
+| 7 | 6,485, -3,789 | 163 |
+| 8 | 6,506, -3,810 | 164 |
+| 9 | 6,522, -3,818 | 164 |
+| 10 | 6,538, -3,821 | 165 |
+| 11 | 6,551, -3,830 | 167 |
+
+`/tmscene route 192` reads them all and numbers them into the world. Five and six stand 62 blocks apart at the same
+z, so the numbering has the road turning back west there; if the road does not, the printed coordinates are the
+thing to check before the walk is rehearsed.
