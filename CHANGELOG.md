@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The reach's comments say sixty now, and the road's hold says what that ring does to it.**
+  `CityCommands.DRAPE_REACH` is 60 while its javadoc still argued for thirty-two - the number it was before
+  26 November, when the ring was cut back because at sixty-four it settled the ground over the branch the river left
+  the city by - and `Roads.SHORT_OF_TOWN`'s comment still gave the ring as thirty-two and its forty blocks as
+  "outside the ring". The constant carries one javadoc now, since the two that were stacked made only the second the
+  doc comment: sixty is the mountain's own reach, `Dressing.HEM_REACH`, and a ring shorter than that ended the hill in
+  mid-slope on a straight line; the branch argument went with the branch, `ArdaMap.BRANCH` false and the water carried
+  east of the city by `ArdaMap.CHANNELS`, and a drawn water column is left as it stands whatever the reach. The road's
+  comment gives the real ring and records that forty now stands twenty inside it, so the hold is short of the margin
+  it was set for. **Checked:** the numbers read from `CityCommands`, `Dressing`, `ArdaMap` and `Roads`; `compileJava`
+  exit 0, comments only.
+
 - **The state page's water is the drawn arm's, and the old planting's is marked.** `docs/rivendell-state.md`
   still gave the city the 5054 branch, the ford at 5055 and 5006 on z -3075, and teleports at 5477, 5200 and
   4995, all over a floor at 74. The water section now gives what ships: 263,668 water blocks in 103 of the

@@ -820,15 +820,18 @@ public final class Roads {
      * How far short of a town a road stops while that town is still being raised, in blocks.
      * <p>
      * The ground from there in is the town's: it is laid out of the cut and dressed by the ring round it, and that ring
-     * reaches {@link CityCommands#DRAPE_REACH} - thirty-two blocks - past the footprint. A road graded over it while
-     * the town is going up is graded against ground that is about to change under it, and the arrival is then taken out
+     * reaches {@link CityCommands#DRAPE_REACH} - sixty blocks - past the footprint. A road graded over it while the
+     * town is going up is graded against ground that is about to change under it, and the arrival is then taken out
      * with the ring; the pass believes the road is down and never grades that stretch again. Waiting for the town to
      * finish holds the whole road instead, hundreds of blocks of open country the town will never touch. So the road
      * stops a margin past the ring, in country the town leaves as it found it, and the arrival is laid when it stands.
      * <p>
      * The distance is measured from the block the road meets the town on, and the table names a gate or a hall front on
-     * the footprint's own edge rather than a block inside the town, which is what makes forty blocks back outside the
-     * ring. A road that ended deep inside a town would have to have its hold measured from the footprint instead.
+     * the footprint's own edge rather than a block inside the town, so forty back from there stood outside a ring of
+     * thirty-two: eight blocks of margin. The ring went to sixty with the mountain on 26 November 2026 and this number
+     * did not follow it, so the last twenty blocks of the ring are graded ahead of a town that is still going up and
+     * that town's own dressing can take them out - the hold is short of its own margin until it is raised past sixty.
+     * A road that ended deep inside a town would have to have its hold measured from the footprint instead.
      */
     static final int SHORT_OF_TOWN = 40;
 

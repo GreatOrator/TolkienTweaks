@@ -124,20 +124,23 @@ public final class CityCommands {
     /** How deep under the lowest band the ground is filled, in blocks. */
     private static final int UNDERPIN = 24;
     /**
-     * How far out from the city's own footprint the ground is dressed to it, in blocks.
+     * How far out from the city's own footprint the ground is dressed to it, in blocks: sixty, the mountain's own
+     * reach.
      * <p>
-     * The massif is drawn by a height function that has never heard of the build, so where it meets the
-     * city it is whatever the rules happened to make: rock above the roofline at one wall, a channel cut
-     * through the mountain at another, and a seam where a river's bank stopped applying four blocks from
-     * a wall. This pass makes the ground answer to the build instead - cut down to the city's own outline
-     * and filled up to it - and fades back into the drawn country over this distance, so neither end of
-     * it is a step.
-     */
-    /**
-     * Thirty-two, not sixty-four. At sixty-four the ring reached past the branch the river leaves the city
-     * by, and a pass that settles the ground over that much of the outflow overwrites the water: the river
-     * left the build. Thirty-two is where the settled ring still meets the drawn country without touching
-     * the branch.
+     * The massif is drawn by a height function that has never heard of the build, so where it meets the city it is
+     * whatever the rules happened to make: rock above the roofline at one wall, a channel cut through the mountain at
+     * another, and a seam where a river's bank stopped applying four blocks from a wall. This pass makes the ground
+     * answer to the build instead - cut down to the city's own outline and filled up to it - and fades back into the
+     * drawn country over this distance, so neither end of it is a step.
+     * <p>
+     * The reach is the hill's as well: the mountain planted over the build's high points is eased out over
+     * {@link Dressing}'s {@code HEM_REACH} 60, and a ring shorter than that ended the hill in mid-slope on a straight
+     * line, its last few blocks still standing over the country beside them. It was thirty-two for a reason that has
+     * since gone: at sixty-four the ring reached past the branch the river left the build by, and a pass that settled
+     * the ground over that much of the outflow overwrote the water, so the ring was cut back to where the settled
+     * ground still met the drawn country without touching it. That branch is off now - {@code ArdaMap.BRANCH} is
+     * false and the water runs east of the city in {@code ArdaMap.CHANNELS} - and a column the drawing has water on
+     * is left exactly as it stands whatever the reach, so nothing holds the ring at thirty-two any more.
      */
     static final int DRAPE_REACH = 60;
     /**
