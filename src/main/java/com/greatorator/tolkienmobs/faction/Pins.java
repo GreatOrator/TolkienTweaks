@@ -156,16 +156,18 @@ public final class Pins extends SavedData {
             // old pin named. Bree.standBarliman reads either: a world whose own save holds the air block stands him on
             // the floor, and a world that already holds a Barliman keeps him where it put him.
             Map.entry(Bree.BARLIMAN, new BlockPos(2286, 131, -3329)),
-            // Bucklebury's mustering hall, sited on the owner's own block of 28 November 2026: 1481, 93, -3213, the grass
-            // he stood on between the two arms of the town's lake, 92 under his feet. A 16 by 16 box hung east and south
-            // of that block takes the water - the scan of `Road Construction - 2` puts 81 of its 256 columns in the lake -
-            // so the box is centred on him instead: 1473..1488 by -3221..-3206, dry in every column and the widest part
-            // of the spit, its ground 92 to 94. The pin is that box's own low corner, the convention Bree's follows, and
-            // its y is the block he stood in, 93, so the hall's ground course goes into the grass at 92 and its floor is
-            // level with the green round it. Laid turned half round like every hall, the notice board (template z 15, its
-            // south face) lands on the box's low-z face at 1477, 93, -3221, with the north door at 1480 to 1481, -3220
-            // beside it: the job board entrance faces north, the way the owner asked.
-            Map.entry(TownHalls.key("bucklebury"), new BlockPos(1473, 93, -3221)),
+            // Bucklebury's mustering hall, moved onto the owner's own block of 8 December 2026: 1,312, 86, -3,550, the
+            // grass one block east of the ribbon's north approach, whose lane is laid at x 1,309..1,311 along z. The
+            // owner asked for the job board's side to face that lane and for the hall to line up with it, so the box
+            // stands east of the lane - x 1,315..1,330 by z -3,558..-3,543, three blocks of verge between the lane and
+            // its west wall, which is where the muster markers go - and `TownHalls.turn` gives this town a quarter turn,
+            // which puts the notice board on the west wall and the box square to the lane. The pin is that box's own low
+            // corner, the convention Bree's follows, and its y is the block he stood in, 87, so the hall's ground course
+            // goes into the grass at 86 and its floor is level with the green round it. Laid that quarter turn, the
+            // notice board (template z 15, its south face) lands at 1,315, 87, -3,547 and looks west at the lane. The
+            // hall waits for the ribbon now rather than for the cut: `BuckleburyPlots` is the pass that clears this
+            // ground. The old pin, 1,473, 93, -3,221, was on the cut town's spit between the lake's arms.
+            Map.entry(TownHalls.key("bucklebury"), new BlockPos(1315, 87, -3558)),
             // The Carrock, pinned where the owner stood it: the cut's own low north-west corner at 8307, 187, -4165, the
             // block /tmcut place carrock is given so the box lands where the owner already had it. The rock is cut rather
             // than templated, so Carrock.autospawn reads this pin on the first start of a world and lays the cut from it:

@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bucklebury's mustering hall moves onto the ribbon, at 1,315, 87, -3,558, turned a quarter so its job board
+  faces the lane.** The owner stood at 1,312, 86, -3,550 on 8 December 2026 - the grass one block east of the ribbon's
+  north approach, whose `road_rural` rows are laid at x 1,309..1,311 along z - and asked for the hall there, its board
+  side to the road and the structure lined up with it. Half a turn, which puts the board north, is the wrong face for a
+  lane that runs along z, so `TownHalls.QUARTER` turns this one town a quarter clockwise instead: the build's south
+  face - the board and its door, template `[11, 1, 15]` - lands on the box's west wall at 1,315, 87, -3,547, and the
+  box, 16 by 16, stands x 1,315..1,330 by z -3,558..-3,543 with three blocks of verge between its wall and the lane,
+  which is where the muster markers go. The pin is that box's low corner and its y is the block he stood in, 87, so the
+  ground course goes into the grass at 86 and the floor is level with the green round it. The block a hall is placed
+  from is now read from its turn rather than written as the half-turn corner, so a quarter-turned hall lands in its own
+  box. The hall also waits for `BuckleburyPlots` and not for the retired cut: the ribbon is the town on that ground, so
+  `TownHalls.waits` reads its note, the ribbon raises the hall when its own pass finishes, and a start that finds the
+  ribbon standing raises it then. **Checked:** the lane's x and its course, and the ground under the pin, from
+  `bucklebury.plots` and the screenshot's target block; the template's 16 by 15 by 16 size and its board at
+  `[11, 1, 15]` read from `faction_hall_west.nbt`; `compileJava` exit 0. **Not seen in a world:** nothing was raised -
+  the board's west face, the three-block verge and the ground under the box are the first raise's to say.
+
 - **The Bree page's ring is sixty, and its symptom table stops offering the old reach.** `docs/bree.md` still gave
   `CityCommands.DRAPE_REACH` as 32 in both of its symptom rows and in its constants table, and suggested 32 to 48 for
   a shelf where the ring meets the country. The reach has been 60 since 26 November - the mountain's own

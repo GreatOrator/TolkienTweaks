@@ -382,7 +382,8 @@ public final class Bucklebury {
         if (arda != null && complete(arda)) {
             hall(arda);
             // The mustering hall is the alliance's own, pinned like Hobbiton's and Bree's, so TownHalls raises it: it
-            // answers nothing while the note says the town is unfinished, and leaves a hall already standing alone.
+            // answers nothing while the ribbon's note says the town is unfinished - the ribbon is the town on this ground
+            // now - and leaves a hall already standing alone.
             TownHalls.raise(arda, "bucklebury");
         }
     }

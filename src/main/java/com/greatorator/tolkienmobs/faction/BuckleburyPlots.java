@@ -594,6 +594,11 @@ public final class BuckleburyPlots {
     public static void onServerStarted(ServerStartedEvent event) {
         standing = null;
         autospawn(event.getServer());
+        // The town's mustering hall is the alliance's own, pinned like Hobbiton's and Bree's, and it waits for the
+        // ribbon: this pass clears the site's growth and builds the knoll, so a hall stood there first would be laid
+        // over. A world that already holds the ribbon gets it here, and a hall already standing is left alone.
+        ServerLevel arda = event.getServer().getLevel(TolkienDimensions.ARDA);
+        if (arda != null && complete(arda)) TownHalls.raise(arda, "bucklebury");
     }
 
     @SubscribeEvent
@@ -621,6 +626,9 @@ public final class BuckleburyPlots {
                 standing = null;
                 work.release(level);
                 note(level);
+                // The mustering hall goes up with the town and after it, for the reason it waited: the ground it stands
+                // in is this pass's to settle, and the note above is what tells the hall the town is finished.
+                TownHalls.raise(level, "bucklebury");
                 LOGGER.info("Bucklebury's ribbon stands at {} in {} ticks ({} s): {} rows of the plan, and {} block(s)"
                                 + " of ground carried up under them",
                         PIN.toShortString(), work.ticks, String.format(Locale.ROOT, "%.1f", work.ticks / 20.0D),

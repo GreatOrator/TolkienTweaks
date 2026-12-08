@@ -66,6 +66,17 @@ public final class TownHalls extends SavedData {
     private static final Rotation TURNED = Rotation.CLOCKWISE_180;
 
     /**
+     * The towns whose hall is turned by a quarter rather than half round, because the lane they stand beside runs
+     * along z.
+     * <p>
+     * A hall has one front and the notice board is on its south face, so half a turn puts the board north - the answer
+     * for a town whose path runs east and west, which is Hobbiton's and Bree's. Bucklebury's ribbon has its north
+     * approach along z, and the owner asked for the board's side to look at that lane with the hall lined up with it,
+     * so a quarter turn clockwise puts the south face west. The box is square, so only the front moves.
+     */
+    private static final Map<String, Rotation> QUARTER = Map.of("bucklebury", Rotation.CLOCKWISE_90);
+
+    /**
      * Which way each town's hall was laid in this world, by town: the pin it was laid at, and the rotation it was laid
      * with, as the rotation's own name.
      * <p>
@@ -136,7 +147,9 @@ public final class TownHalls extends SavedData {
     public static boolean waits(ServerLevel level, String town) {
         if ("hobbiton".equals(town)) return !Hobbiton.complete(level);
         if ("bree".equals(town)) return !Bree.complete(level);
-        if ("bucklebury".equals(town)) return !Bucklebury.complete(level);
+        // Bucklebury's hall waits for the ribbon and not for the old cut: the ribbon is the town on that ground now,
+        // and it is the ribbon's pass - not the retired cut's - that clears the site the hall stands in.
+        if ("bucklebury".equals(town)) return !BuckleburyPlots.complete(level);
         if ("rivendell".equals(town)) return !CityCommands.complete(level);
         return false;
     }
@@ -146,8 +159,8 @@ public final class TownHalls extends SavedData {
      * <p>
      * The pin is the block the builder stood in, so the hall's own ground course is laid in the block they stood on:
      * the floor comes up into that block rather than sitting a course above it, and the builder keeps their footing on
-     * the hall's floor. It is laid turned half round ({@link #TURNED}), and a hall this world is already recorded as
-     * having laid that way is left alone.
+     * the hall's floor. It is laid turned by its town's own turn ({@link #TURNED}, or {@link #QUARTER} where the lane
+     * runs along z), and a hall this world is already recorded as having laid that way is left alone.
      *
      * @return how many blocks the template holds, or nil when there is no pin, no town, the town is not finished yet or
      *         the hall already stands the right way round
@@ -159,10 +172,10 @@ public final class TownHalls extends SavedData {
     }
 
     /**
-     * Lays the town's hall turned half round on the pin, unless this world already has it that way round.
+     * Lays the town's hall turned on its pin, unless this world already has it that way round.
      * <p>
-     * A half turn about the box's own middle keeps the pin, the floor and the footprint where they are, so the box is
-     * placed from its far corner and the template is read back turned to match. Which way this world's hall was laid is
+     * A turn about the box's own middle keeps the pin, the floor and the footprint where they are - the box is square,
+     * so a quarter turn keeps them too - and the template is read back turned to match. Which way this world's hall was laid is
      * written down ({@link #LAID}) and asked first: a hall recorded turned is returned from without a block being
      * touched, so a player who has moved something inside the hall, or taken a wall out of it, is not answered by
      * having it swept and laid again over their work.
@@ -187,34 +200,35 @@ public final class TownHalls extends SavedData {
         if (build == null) return 0;
         Vec3i size = build.getSize();
         if (size.getX() <= 0 || size.getY() <= 0 || size.getZ() <= 0) return 0;
+        Rotation turn = turn(town);
         BlockPos corner = pin.below();
         load(level, corner, size.getX(), size.getZ());
-        BlockPos far = corner.offset(size.getX() - 1, 0, size.getZ() - 1);
+        BlockPos far = origin(corner, size, turn);
         TownHalls store = instance(level);
         Laid laid = LAID.get(town);
-        if (laid != null && laid.at().equals(pin) && TURNED.name().equals(laid.rotation())) return 0;
+        if (laid != null && laid.at().equals(pin) && turn.name().equals(laid.rotation())) return 0;
         // A pin written somewhere other than where this world laid its hall is that hall moved: it comes up first, so
         // the new ground is laid on its own and not with the old hall's walls standing through it.
         if (laid != null && !laid.at().equals(pin)) {
-            int lifted = lift(level, template, laid.at().below(), size);
+            int lifted = lift(level, template, laid.at().below(), size, recorded(turn, laid.rotation()));
             LOGGER.info("{}'s hall came up from {} - {} blocks of it, its base course left in the ground - and is laid"
                     + " again at {}", town, laid.at().toShortString(), lifted, pin.toShortString());
         }
         // No record at this pin, so the way the hall already stands is read off its own blocks: a world made before the
         // record existed, or a hall pinned somewhere new. One standing turned is noted and left, rather than laid over.
         boolean recorded = laid != null && laid.at().equals(pin);
-        if (!recorded && orientation(level, template, corner, far) == TURNED) {
-            note(store, town, pin, TURNED);
-            LOGGER.info("{}'s hall already stands at {} turned half round on the pin; noted, and left as it is",
-                    town, corner.toShortString());
+        if (!recorded && orientation(level, template, corner, far, turn) == turn) {
+            note(store, town, pin, turn);
+            LOGGER.info("{}'s hall already stands at {} turned {} on the pin; noted, and left as it is",
+                    town, corner.toShortString(), turn.name());
             return 0;
         }
         sweep(level, corner, size);
         build.placeInWorld(level, far, far,
-                new StructurePlaceSettings().setRotation(TURNED), level.getRandom(), 2);
-        note(store, town, pin, TURNED);
-        LOGGER.info("{}'s hall stands at {} - {} blocks of {}, turned half round on the pin",
-                town, corner.toShortString(), size.getX() * size.getY() * size.getZ(), template);
+                new StructurePlaceSettings().setRotation(turn), level.getRandom(), 2);
+        note(store, town, pin, turn);
+        LOGGER.info("{}'s hall stands at {} - {} blocks of {}, turned {} on the pin",
+                town, corner.toShortString(), size.getX() * size.getY() * size.getZ(), template, turn.name());
         return size.getX() * size.getY() * size.getZ();
     }
 
@@ -232,10 +246,9 @@ public final class TownHalls extends SavedData {
      *
      * @return how many blocks came up
      */
-    private static int lift(ServerLevel level, String template, BlockPos low, Vec3i size) {
+    private static int lift(ServerLevel level, String template, BlockPos low, Vec3i size, Rotation turn) {
         load(level, low, size.getX(), size.getZ());
-        BlockPos far = low.offset(size.getX() - 1, 0, size.getZ() - 1);
-        return Sites.takeOut(level, template, far, TURNED, low.getY() + 1);
+        return Sites.takeOut(level, template, origin(low, size, turn), turn, low.getY() + 1);
     }
 
     /**
@@ -248,10 +261,43 @@ public final class TownHalls extends SavedData {
      * orientation.
      */
     @Nullable
-    private static Rotation orientation(ServerLevel level, String template, BlockPos low, BlockPos far) {
-        if (Sites.standsAt(level, template, far, TURNED)) return TURNED;
-        if (Sites.standsAt(level, template, low)) return Rotation.NONE;
+    private static Rotation orientation(ServerLevel level, String template, BlockPos corner, BlockPos origin,
+                                        Rotation turn) {
+        if (Sites.standsAt(level, template, origin, turn)) return turn;
+        if (Sites.standsAt(level, template, corner)) return Rotation.NONE;
         return null;
+    }
+
+    /**
+     * The turn a town's hall is laid with: half round, or a quarter for a town in {@link #QUARTER}.
+     */
+    private static Rotation turn(String town) {
+        return QUARTER.getOrDefault(town, TURNED);
+    }
+
+    /**
+     * The block a hall has to be placed from for its own box's low corner to be the corner the pin gives.
+     * <p>
+     * Vanilla turns a template about the block it is placed at and carries it back from there - a piece laid half round
+     * reaches fifteen blocks west and north of that block, one laid a quarter turn clockwise fifteen west - so the
+     * reach its turn carries across has to be put back before the placing. It is the box's size less one on the axes
+     * the turn carries across, which is the same reading {@link Sites#turnedSample} makes of a piece.
+     */
+    private static BlockPos origin(BlockPos corner, Vec3i size, Rotation turn) {
+        return switch (turn) {
+            case CLOCKWISE_90 -> corner.offset(size.getZ() - 1, 0, 0);
+            case CLOCKWISE_180 -> corner.offset(size.getX() - 1, 0, size.getZ() - 1);
+            case COUNTERCLOCKWISE_90 -> corner.offset(0, 0, size.getX() - 1);
+            default -> corner;
+        };
+    }
+
+    /** The turn a record's own name gives, or the town's when a file holds a name no turn answers to. */
+    private static Rotation recorded(Rotation fallback, String name) {
+        for (Rotation turn : Rotation.values()) {
+            if (turn.name().equals(name)) return turn;
+        }
+        return fallback;
     }
 
     /** Writes down which way this world's hall was laid at its pin, and marks the file so it is kept. */

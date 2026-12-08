@@ -160,7 +160,7 @@ of what is confirmed, and because a town with no folk or no stone is worth knowi
 | --- | --- | --- | --- | --- |
 | Hobbiton | `1056, 85, -2721` | `1103, 81, -2529` (name), hall `1037, 84, -2479` | `1099, 81, -2524` | the world: the village's own named villagers, raised with the cut |
 | Michel Delving | `143, 100, -2746` | `-40, 104, -2740` | `-34, 104, -2746` | no folk of its own yet |
-| Bucklebury | `1383, 98, -3184` | `1380, 95, -3432` (name), hall `1473, 93, -3221` | `1483, 93, -3225` | no folk of its own yet |
+| Bucklebury | `1383, 98, -3184` | `1380, 95, -3432` (name), hall `1315, 87, -3558` | `1483, 93, -3225` | no folk of its own yet |
 | Bree | `2276, 131, -3322` | `2065, 125, -3376` (name), hall `2030, 125, -3373` | `2031, 124, -3374` | the world: twenty (`Bree.FOLK`, tag `tolkienmobs:bree_folk`) and **Barliman**, who comes up with the raise from the `Bree.BARLIMAN` pin at `2286, 132, -3329` |
 | the Forsaken Inn | `3411, 153, -2740` | the medieval village `3391, 136, -2807`, its name `3462, 136, -2756` | `3480, 153, -2747` | no folk of its own yet |
 | Weathertop | `3243, 182, -2812` | the name `3241, 146, -2813`, the hill's pin `3181, 146, -2873` | none | no body |
