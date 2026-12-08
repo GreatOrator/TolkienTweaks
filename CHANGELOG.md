@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The city's cut is wholly in the jar, and nothing of it is read from beside the game directory.** Every
+  line of `rivendell.parts` names a piece the jar holds - three hundred and thirty of them, 81 MB under
+  `data/tolkienmobs/structure/rivendell` - so a player gets the city from the pack alone, and the only other
+  place a piece is looked for is a world's own re-cut in `<save>/tolkienmobs/rivendell`. The javadoc in
+  `CityCommands`, `docs/commands.md` and `docs/rivendell-state.md` still said the game directory's
+  `run/rivendell_art` was read and that the cut was five hundred and eighty-four pieces, both left over from
+  before the 2 December rebuild, and are corrected here. **Checked:** `compileJava` exit 0; every `.parts` line
+  in the jar's `bree`, `bucklebury`, `carrock`, `dolguldur`, `hobbiton` and `rivendell` resolves to a file in
+  the same folder, the `deck` header lines aside.
 - **A gate's arch is cut by the gate's own air, so the gates open.** The cut took only the columns whose lowest block
   stood over the row's course, and the pack's gate stands its own floor at that course across the doorway - so every
   column of the opening was skipped and the tile's hedge stood in the arch, which is what the owner photographed as

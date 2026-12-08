@@ -43,12 +43,13 @@ The orc buildings are in it: `ram` (or `orcram`), `orctent`, `tower`, `hut`, `fa
 ## `/tmcity` — the hand-built city
 
 The build's own hand, for standing the city up band by band when it has to be looked at while it goes. The
-cut ships in the mod - five hundred and eighty-four pieces and the two tables that place them, under
-`data/tolkienmobs/structure/rivendell` - so a world gets the city with nothing beside it. A file the jar does
-not carry is still read from `run/rivendell_art` beside the game directory, so a re-cut is picked up by
-dropping it there; the jar is asked first, so a shipped world is the cut the pack was tested with. The
-marker `_laid.txt` is always the game directory's, being world state rather than part of the cut: it says
-where the corner was planted, how far the city has been laid, and in which dimension.
+cut ships in the mod - three hundred and thirty pieces and the two tables that place them, under
+`data/tolkienmobs/structure/rivendell` - so a world gets the city with nothing beside it, and nothing of it is
+read from beside the game directory. A file the jar does not carry is read from the world's own folder,
+`<save>/tolkienmobs/rivendell`, so a re-cut is picked up by dropping it in the save; the jar is asked first, so
+a shipped world is the cut the pack was tested with. The marker `_laid.txt` is the world's, beside the re-cut,
+being world state rather than part of the cut: it says where the corner was planted, how far the city has been
+laid, and in which dimension.
 
 The hands answer for a city the world generated as well as one they planted. A generated world has no marker,
 because a marker is a file in the game directory and worldgen writes no files there, so the commands read the

@@ -58,10 +58,10 @@ import org.slf4j.Logger;
  * <p>
  * The city ships with the mod: three hundred and thirty templates, eighty megabytes of them, under
  * {@code data/tolkienmobs/structure/rivendell} in the jar, beside the two tables that say where each piece stands.
- * A world therefore gets the city with nothing beside it. The folder the cut is worked out in - {@code
- * run/rivendell_art}, beside the game directory - is still read, but only for a file the jar does not carry: a re-cut
- * dropped there is picked up without rebuilding the pack, and the jar is asked first, so a shipped world is the cut
- * the pack was tested with.
+ * A world therefore gets the city with nothing beside it, and nothing of the cut is read from beside the game
+ * directory: a re-cut is the world's own, in {@code <save>/tolkienmobs/rivendell}, and only a file the jar does not
+ * carry is asked of it, so a re-cut dropped in the save is picked up without rebuilding the pack. The jar is asked
+ * first, so a shipped world is the cut the pack was tested with.
  * <p>
  * It exists for the two things that need a city in a world before the pack has one: looking at the
  * terrain, and walking the campaign's pages through a valley of the right size. One root,
@@ -1503,10 +1503,10 @@ public final class CityCommands {
      * One file of the cut, from the jar first and a re-cut's folder second.
      * <p>
      * The city ships in the mod, so a world gets it with nothing beside it: the pieces and their tables are
-     * inside the jar. The folder is still asked, but only for a file the jar does not carry, because a re-cut
-     * is worked out in {@code run/rivendell_art} long before it is packed and dropping one there should not
-     * mean rebuilding the pack to look at it. The jar goes first so that a folder left over from an old cut
-     * cannot quietly win: a shipped world is the cut the pack was tested with.
+     * inside the jar. The world's own folder is still asked, but only for a file the jar does not carry, because a
+     * re-cut is worked out in the save long before it is packed and dropping one there should not mean rebuilding
+     * the pack to look at it. The jar goes first so that a folder left over from an old cut cannot quietly win: a
+     * shipped world is the cut the pack was tested with.
      */
     private static InputStream cut(Path folder, String name) throws IOException {
         InputStream packed = CityCommands.class.getResourceAsStream(JAR_CUT + name);
