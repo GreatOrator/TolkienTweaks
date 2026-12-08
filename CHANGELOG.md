@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The two burrows' cut faces are met by a bank, and the lane is never buried by one.** A burrow's file is a column
+  of the hillside it was cut from, so its box ends in cut faces standing a course or two over the ground the lanes
+  run on; the mound carved into the file only shapes what is inside the box. `Drape.skirt` is the apron for that: the
+  ground outside each box is carried up to the height the piece's own wall stands at - read from the world at the
+  nearest column of the box itself, so it holds wherever the piece was laid and whichever way it was turned - and
+  eased back to the country by the ring's far edge through `ringCap`. It never touches a column inside the box, skips
+  the other pieces' boxes, and holds every plan row's columns to their own course, so the lane is the ceiling of the
+  fill: a bank meets the road and never covers it. `BuckleburyPlots` runs it once for each `burrow` row, after the
+  last row of the plan, because the wall has to be laid before its height can be read, out to the knoll's own twelve
+  blocks. **Not seen in a world:** a compile.
 - **The burrow's square top is a mound, and a template can now be edited by its own blocks.** `burrow.nbt` came in as a
   box - a plateau at course 11 with three cut faces standing square where the cut left them - so its top is carved down:
   1,566 blocks off 13,312 (11,746 left), the crest kept at its own 11 and the north, west and east edges carried to 3

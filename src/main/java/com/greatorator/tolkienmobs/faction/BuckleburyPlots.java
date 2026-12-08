@@ -114,6 +114,10 @@ public final class BuckleburyPlots {
      * which is what makes it the hall of a town on a knoll instead of a hall its hill has half swallowed.
      */
     private static final String HALL = "brandyhall";
+    /** The pieces whose cut faces the lane has to meet: the two burrows, each a column of the hill. */
+    private static final String BURROW = "burrow";
+    /** How far out the ground round a burrow is carried to it, in blocks: the knoll's own ring. */
+    private static final int BURROW_RING = 12;
     /** The ring's reach when a plan does not name one: the number the tool writes into the plan's header. */
     private static final int HALL_RING = 12;
     /** How many bands of the site one step clears, a band being one block of its depth. */
@@ -872,8 +876,39 @@ public final class BuckleburyPlots {
             if (!piece.name().equals(HALL)) {
                 this.footed += footRows(level, piece);
             }
-            return ++this.piece >= this.read.pieces().size();
+            this.piece++;
+            if (this.piece < this.read.pieces().size()) return false;
+            apron(level);
+            return true;
         }
+
+    /**
+     * Meets the lane with the two burrows' cut faces.
+     * <p>
+     * A burrow's file is a column of the hillside it was cut from, so its box ends in cut faces standing a course or two
+     * over the ground the lanes run on. {@link Drape#skirt} carries the ground outside each box up to the piece's own
+     * rim and eases it back to the country over the knoll's ring, with the plan's rows held to their own course - so a
+     * lane is met by a bank and never buried by one. It runs once, after the last row: the wall's height is read from
+     * the world, and until the piece is laid there is no wall to read.
+     */
+    private void apron(ServerLevel level) {
+        int[][] beds = rowBeds(level, this.read);
+        int[][] keep = this.builds == null ? new int[0][] : this.builds;
+        for (Piece piece : this.read.pieces()) {
+            if (!piece.name().equals(BURROW)) continue;
+            Vec3i size = size(level, piece.name());
+            if (size == null) continue;
+            boolean turned = piece.turn() == Rotation.CLOCKWISE_90 || piece.turn() == Rotation.COUNTERCLOCKWISE_90;
+            int wide = turned ? size.getZ() : size.getX();
+            int deep = turned ? size.getX() : size.getZ();
+            BlockPos at = PIN.offset(piece.dx(), piece.dy(), piece.dz());
+            Drape.Box box = new Drape.Box(at.getX(), at.getY(), at.getZ(),
+                    at.getX() + wide - 1, at.getZ() + deep - 1);
+            Drape.Counts counts = Drape.skirt(level, box, BURROW_RING, keep, beds);
+            LOGGER.info("Bucklebury's ribbon: the burrow at {} is met by the lane - {} column(s) cut, {} filled, out"
+                    + " to {} blocks", at.toShortString(), counts.cut(), counts.filled(), BURROW_RING);
+        }
+    }
 
         /** Gives the ground back: the ribbon is up, so nothing needs the chunks held for it. */
         private void release(ServerLevel level) {

@@ -485,6 +485,59 @@ public final class Drape {
         return knoll(level, drape, keep, new int[0][]);
     }
 
+    /**
+     * A build's apron: the ground outside its walls carried to the height its own wall stands at and eased back to the
+     * country by the far edge of the ring, so a piece cut out of a hillside meets the lane beside it as a bank.
+     *
+     * A burrow is not a box the town can trim: its file is a column of the hill, and the cut faces stand where the cut
+     * left them, a course or two over the ground the lane runs on. Nothing outside the box can change that - the face
+     * is the piece's own edge - but the ground around it can come up to it, and that is what this does. The wall's
+     * height is read from the world at the nearest column of the box itself, which is the piece's own rim wherever it
+     * was laid and whichever way it was turned; the apron is {@link #ringCap} out from it.
+     * <p>
+     * Unlike {@link #dress} it never touches a column inside the box: a piece is laid by the time this runs, and what
+     * the ground inside its walls is, the build settled. Like the knoll it reads a list of boxes, because another
+     * build's ground is that build's, and {@code bed} holds the columns of a plan's rows to their own course, so an
+     * apron can never come up over the lane it is blending into.
+     *
+     * @return what came to, in columns: the ring's ground cut down and the dips filled
+     */
+    public static Counts skirt(ServerLevel level, Box box, int ring, int[][] keep, int[][] bed) {
+        int wide = box.wide();
+        int deep = box.deep();
+        if (wide <= 0 || deep <= 0 || ring <= 0) return new Counts(0, 0, 0);
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int cut = 0;
+        int filled = 0;
+        for (int dx = -ring; dx < wide + ring; dx++) {
+            for (int dz = -ring; dz < deep + ring; dz++) {
+                int out = Math.max(0, Math.max(Math.max(-dx, dx - wide + 1), Math.max(-dz, dz - deep + 1)));
+                if (out == 0 || out > ring) continue;
+                int nearX = Math.max(0, Math.min(wide - 1, dx));
+                int nearZ = Math.max(0, Math.min(deep - 1, dz));
+                int wall = footing(level, box.lowX() + nearX, box.lowZ() + nearZ).ground();
+                if (wall == Integer.MIN_VALUE) continue;
+                int x = box.lowX() + dx;
+                int z = box.lowZ() + dz;
+                if (kept(keep, x, z)) continue;
+                Footing foot = footing(level, x, z);
+                if (foot.ground() == Integer.MIN_VALUE) continue;
+                int surface = foot.ground();
+                if (wet(level, x, surface + 1, z)) continue;
+                if (foot.tree()) continue;
+                int cap = ringCap(wall, out, ring, surface);
+                int course = bedAt(bed, x, z);
+                if (course != Integer.MIN_VALUE) cap = Math.min(cap, course);
+                if (surface > cap) {
+                    cut += column(level, cursor, x, z, surface, cap);
+                } else if (surface < cap) {
+                    filled += lift(level, cursor, x, z, surface, cap);
+                }
+            }
+        }
+        return new Counts(cut, filled, 0);
+    }
+
     /** The course a column's bed stands at, from the rows of a plan, or {@link Integer#MIN_VALUE} where none does. */
     private static int bedAt(int[][] bed, int x, int z) {
         for (int[] box : bed) {
