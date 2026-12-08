@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Withywindle has a sheet.** `tools/arda_withywindle.py` draws it out of the masks themselves - the coarse
+  rivers and lakes, the fine `withywindle.png` read inside its own window, and `height.png` for the ground - with
+  the Brandywine and the Gwathlo either side, the `/tmtp oldforest` point and the mouth marked, and a 500-block
+  bar. Only the channel the bake paints is the deep blue: the window's water is the coarse water resampled, so
+  painting it all would have drawn the bake's rectangle as if it were the river. `docs/images/arda-withywindle.png`;
+  `docs/next-up.md` points at it. **Seen:** the image only - it is the drawing read back, not a world.
 - **The pad refusal has been seen to fire.** The Fasach belts were grown in a throwaway world of this build in
   `tolkienmobs:arda` (`build/tmp/fieldcheck`, a dev server, commands over RCON), and `FieldFeature`'s pad test
   refused nine draws - one to three at every one of the five steadings' pads - while ten flat pad-free control
