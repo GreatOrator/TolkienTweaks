@@ -20,7 +20,7 @@ All notable changes to this project will be documented in this file.
   of the caller, and the marks laid on 8 December 2026 run 124 blocks out from the plaza, so the far ones would have
   been left unread. The default radius is now 160 and the argument takes up to 192. The save holds eleven ammolite
   blocks near the plaza, numbered nearest first: 6,514, 157, -3,725; 6,523, 158, -3,738; 6,525, 160, -3,748; 6,526,
-  161, -3,763; 6,537, 162, -3,774; 6,475, 161, -3,774; 6,485, 162, -3,789; 6,506, 163, -3,810; 6,522, 163, -3,818;
+  161, -3,763; 6,530, 160, -3,774; 6,475, 161, -3,774; 6,485, 162, -3,789; 6,506, 163, -3,810; 6,522, 163, -3,818;
   6,538, 164, -3,821; 6,551, 166, -3,830. **Checked:** `compileJava` exit 0; the eleven read out of `Chapter 2` with
   `tools/ammolite_markers.py`. **Not seen in a world:** `/tmscene route` was not run.
 - **The city could fill itself with elves, and cannot now.** Rivendell raised on 8 December 2026 stood some three

@@ -545,7 +545,7 @@ first. A body stands on the ground over its block, not on the block, so each sur
 | 2 | 6,523, -3,738 | 159 |
 | 3 | 6,525, -3,748 | 161 |
 | 4 | 6,526, -3,763 | 162 |
-| 5 | 6,537, -3,774 | 163 |
+| 5 | 6,530, -3,774 | 161 |
 | 6 | 6,475, -3,774 | 162 |
 | 7 | 6,485, -3,789 | 163 |
 | 8 | 6,506, -3,810 | 164 |
@@ -553,6 +553,6 @@ first. A body stands on the ground over its block, not on the block, so each sur
 | 10 | 6,538, -3,821 | 165 |
 | 11 | 6,551, -3,830 | 167 |
 
-`/tmscene route 192` reads them all and numbers them into the world. Five and six stand 62 blocks apart at the same
-z, so the numbering has the road turning back west there; if the road does not, the printed coordinates are the
-thing to check before the walk is rehearsed.
+`/tmscene route 192` reads them all and numbers them into the world. Five and six stand 55 blocks apart at the same
+z because a bridge carries the road over the water between them, so the long step is the span and not a mark gone
+astray. The numbers are the walk: 1 to 5 down the east side, the bridge west, then 6 to 11 down to the far end.
