@@ -12,8 +12,8 @@
  "pin_ground": 89,
  "pin_y": 90,
  "plots": {
-  "carn_village_farm@1306,-3466": {
-   "piece": "carn_village_farm",
+  "bucklebury_farm@1306,-3466": {
+   "piece": "bucklebury_farm",
    "corner": [
     1306,
     -3466
@@ -918,1951 +918,5171 @@
  },
  "lanes": [
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
     1315,
-    -3520
+    -3521
    ],
    "turn": 0,
    "dy": -3
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1325,
-    -3520
+    1318,
+    -3521
    ],
    "turn": 0,
    "dy": -3
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1335,
-    -3520
+    1321,
+    -3521
    ],
    "turn": 0,
    "dy": -3
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1324,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1327,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1330,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1333,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1336,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1339,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1342,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
    "lane": "west",
    "corner": [
     1345,
-    -3520
+    -3521
    ],
    "turn": 0,
    "dy": -3
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1355,
-    -3520
+    1348,
+    -3521
    ],
    "turn": 0,
    "dy": -3
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1365,
-    -3520
+    1351,
+    -3521
    ],
    "turn": 0,
    "dy": -3
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1354,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1360,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1366,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1369,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1372,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
    "lane": "west",
    "corner": [
     1375,
-    -3520
+    -3521
    ],
    "turn": 0,
    "dy": -3
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
-    -3520
+    1378,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1381,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1384,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3521
+   ],
+   "turn": 90,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3518
    ],
    "turn": 90,
    "dy": -2
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
-    -3510
+    1387,
+    -3515
    ],
    "turn": 90,
    "dy": -2
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
+    1387,
+    -3512
+   ],
+   "turn": 90,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3509
+   ],
+   "turn": 90,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3506
+   ],
+   "turn": 90,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3503
+   ],
+   "turn": 90,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
     -3500
    ],
    "turn": 90,
    "dy": -2
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
-    -3490
+    1387,
+    -3497
+   ],
+   "turn": 90,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3494
+   ],
+   "turn": 90,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3491
    ],
    "turn": 90,
    "dy": -1
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
-    -3480
+    1387,
+    -3488
    ],
    "turn": 90,
    "dy": -1
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
+    1387,
+    -3485
+   ],
+   "turn": 90,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3482
+   ],
+   "turn": 90,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3479
+   ],
+   "turn": 90,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3476
+   ],
+   "turn": 90,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3473
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
     -3470
    ],
    "turn": 90,
    "dy": 0
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
-    -3460
+    1387,
+    -3467
    ],
    "turn": 90,
    "dy": 0
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
-    -3450
+    1387,
+    -3464
    ],
    "turn": 90,
    "dy": 0
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
+    1387,
+    -3461
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3458
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3455
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3452
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3449
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3446
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3443
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
     -3440
    ],
    "turn": 90,
    "dy": 1
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
-    -3430
+    1387,
+    -3437
    ],
    "turn": 90,
    "dy": 1
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
-    -3420
+    1387,
+    -3434
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3431
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3428
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3425
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3422
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3419
    ],
    "turn": 90,
    "dy": 2
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
+    1387,
+    -3416
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3413
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
     -3410
    ],
    "turn": 90,
    "dy": 2
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
-    -3400
-   ],
-   "turn": 90,
-   "dy": 3
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1385,
-    -3390
-   ],
-   "turn": 90,
-   "dy": 3
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1380,
-    -3385
-   ],
-   "turn": 0,
-   "dy": 3
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1380,
-    -3385
-   ],
-   "turn": 90,
-   "dy": 3
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1380,
-    -3375
-   ],
-   "turn": 90,
-   "dy": 3
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1375,
-    -3370
-   ],
-   "turn": 0,
-   "dy": 3
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1365,
-    -3370
-   ],
-   "turn": 0,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3370
-   ],
-   "turn": 0,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3370
-   ],
-   "turn": 0,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1365,
-    -3370
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1365,
-    -3360
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1365,
-    -3350
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1365,
-    -3340
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1365,
-    -3330
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1365,
-    -3320
+    1387,
+    -3407
    ],
    "turn": 90,
    "dy": 2
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1365,
-    -3315
-   ],
-   "turn": 0,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1375,
-    -3315
-   ],
-   "turn": 0,
-   "dy": 3
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1385,
-    -3315
-   ],
-   "turn": 0,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1395,
-    -3315
-   ],
-   "turn": 0,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1400,
-    -3315
-   ],
-   "turn": 90,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1400,
-    -3305
-   ],
-   "turn": 90,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1400,
-    -3295
-   ],
-   "turn": 0,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1410,
-    -3295
-   ],
-   "turn": 0,
-   "dy": 7
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1415,
-    -3295
-   ],
-   "turn": 90,
-   "dy": 7
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1415,
-    -3285
-   ],
-   "turn": 90,
-   "dy": 7
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1415,
-    -3275
-   ],
-   "turn": 90,
-   "dy": 7
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1410,
-    -3265
-   ],
-   "turn": 0,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1410,
-    -3270
-   ],
-   "turn": 90,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1410,
-    -3280
-   ],
-   "turn": 90,
-   "dy": 7
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1405,
-    -3280
-   ],
-   "turn": 0,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1395,
-    -3280
-   ],
-   "turn": 0,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1395,
-    -3285
-   ],
-   "turn": 90,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1395,
-    -3295
-   ],
-   "turn": 90,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1395,
-    -3305
-   ],
-   "turn": 90,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1390,
-    -3310
-   ],
-   "turn": 0,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1380,
-    -3310
-   ],
-   "turn": 0,
-   "dy": 4
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1370,
-    -3310
-   ],
-   "turn": 0,
-   "dy": 3
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1360,
-    -3310
-   ],
-   "turn": 0,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3310
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3300
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3290
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3280
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3275
-   ],
-   "turn": 0,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1365,
-    -3275
-   ],
-   "turn": 0,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1375,
-    -3275
-   ],
-   "turn": 0,
-   "dy": 3
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1385,
-    -3275
-   ],
-   "turn": 90,
-   "dy": 4
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1385,
-    -3265
+    1387,
+    -3404
    ],
    "turn": 90,
    "dy": 2
   },
   {
-   "name": "road_5",
+   "name": "road_rural",
    "lane": "west",
    "corner": [
-    1385,
-    -3255
-   ],
-   "turn": 0,
-   "dy": 4
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1395,
-    -3255
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1395,
-    -3245
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1395,
-    -3235
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1395,
-    -3225
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1390,
-    -3220
-   ],
-   "turn": 0,
-   "dy": 7
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1390,
-    -3220
-   ],
-   "turn": 90,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1390,
-    -3210
-   ],
-   "turn": 90,
-   "dy": 4
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1385,
-    -3205
-   ],
-   "turn": 0,
-   "dy": 3
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1375,
-    -3205
-   ],
-   "turn": 0,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1365,
-    -3205
-   ],
-   "turn": 0,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3205
-   ],
-   "turn": 0,
-   "dy": 0
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3205
-   ],
-   "turn": 90,
-   "dy": 0
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3195
-   ],
-   "turn": 90,
-   "dy": 0
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1355,
-    -3185
-   ],
-   "turn": 0,
-   "dy": 0
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1365,
-    -3185
-   ],
-   "turn": 0,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1370,
-    -3185
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1370,
-    -3175
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1370,
-    -3165
-   ],
-   "turn": 0,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1380,
-    -3165
-   ],
-   "turn": 0,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1390,
-    -3165
-   ],
-   "turn": 0,
-   "dy": 7
-  },
-  {
-   "name": "road_5",
-   "lane": "west",
-   "corner": [
-    1395,
-    -3165
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1315,
-    -3520
-   ],
-   "turn": 0,
-   "dy": -3
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1325,
-    -3520
-   ],
-   "turn": 0,
-   "dy": -3
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1335,
-    -3520
-   ],
-   "turn": 0,
-   "dy": -3
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1345,
-    -3520
-   ],
-   "turn": 0,
-   "dy": -3
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1355,
-    -3520
-   ],
-   "turn": 0,
-   "dy": -3
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1365,
-    -3520
-   ],
-   "turn": 0,
-   "dy": -3
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1375,
-    -3520
-   ],
-   "turn": 0,
-   "dy": -3
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1385,
-    -3520
-   ],
-   "turn": 0,
-   "dy": -2
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3520
-   ],
-   "turn": 0,
-   "dy": -2
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1405,
-    -3520
-   ],
-   "turn": 0,
-   "dy": -1
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1415,
-    -3520
-   ],
-   "turn": 0,
-   "dy": 0
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1425,
-    -3520
-   ],
-   "turn": 0,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1435,
-    -3520
-   ],
-   "turn": 0,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1445,
-    -3520
-   ],
-   "turn": 0,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3520
+    1387,
+    -3401
    ],
    "turn": 90,
    "dy": 2
   },
   {
-   "name": "road_5",
-   "lane": "east",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1450,
-    -3510
-   ],
-   "turn": 90,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3500
+    1387,
+    -3398
    ],
    "turn": 90,
    "dy": 3
   },
   {
-   "name": "road_5",
-   "lane": "east",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1450,
-    -3490
+    1387,
+    -3395
    ],
    "turn": 90,
    "dy": 3
   },
   {
-   "name": "road_5",
-   "lane": "east",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1450,
-    -3480
+    1387,
+    -3392
    ],
    "turn": 90,
-   "dy": 4
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3470
-   ],
-   "turn": 90,
-   "dy": 4
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3460
-   ],
-   "turn": 90,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3450
-   ],
-   "turn": 90,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3440
-   ],
-   "turn": 90,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3430
-   ],
-   "turn": 90,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3420
-   ],
-   "turn": 90,
-   "dy": 7
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3410
-   ],
-   "turn": 90,
-   "dy": 7
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3400
-   ],
-   "turn": 90,
-   "dy": 8
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3390
-   ],
-   "turn": 90,
-   "dy": 8
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3385
-   ],
-   "turn": 0,
-   "dy": 8
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1455,
-    -3385
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1455,
-    -3375
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1455,
-    -3365
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1455,
-    -3355
-   ],
-   "turn": 90,
-   "dy": 10
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1455,
-    -3350
-   ],
-   "turn": 0,
-   "dy": 10
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1465,
-    -3350
-   ],
-   "turn": 0,
-   "dy": 10
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1475,
-    -3350
-   ],
-   "turn": 0,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1485,
-    -3355
-   ],
-   "turn": 90,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1480,
-    -3360
-   ],
-   "turn": 0,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1480,
-    -3360
-   ],
-   "turn": 90,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1475,
-    -3350
-   ],
-   "turn": 0,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1465,
-    -3350
-   ],
-   "turn": 0,
-   "dy": 10
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1455,
-    -3350
-   ],
-   "turn": 0,
-   "dy": 10
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3355
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1450,
-    -3360
-   ],
-   "turn": 0,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1455,
-    -3360
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1455,
-    -3350
-   ],
-   "turn": 0,
-   "dy": 10
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1465,
-    -3350
-   ],
-   "turn": 0,
-   "dy": 10
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1475,
-    -3350
-   ],
-   "turn": 0,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1485,
-    -3350
-   ],
-   "turn": 0,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1490,
-    -3350
-   ],
-   "turn": 90,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1490,
-    -3340
-   ],
-   "turn": 90,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1485,
-    -3335
-   ],
-   "turn": 0,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1475,
-    -3335
-   ],
-   "turn": 0,
-   "dy": 11
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1465,
-    -3335
-   ],
-   "turn": 0,
-   "dy": 10
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1455,
-    -3335
-   ],
-   "turn": 0,
-   "dy": 10
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1445,
-    -3335
-   ],
-   "turn": 0,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1440,
-    -3335
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1440,
-    -3325
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1440,
-    -3315
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1440,
-    -3305
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1440,
-    -3295
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1435,
-    -3290
-   ],
-   "turn": 0,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1425,
-    -3290
-   ],
-   "turn": 0,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1415,
-    -3290
-   ],
-   "turn": 0,
-   "dy": 7
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1405,
-    -3290
-   ],
-   "turn": 0,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3290
-   ],
-   "turn": 0,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3295
-   ],
-   "turn": 90,
-   "dy": 6
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3305
-   ],
-   "turn": 90,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1390,
-    -3310
-   ],
-   "turn": 0,
-   "dy": 5
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1380,
-    -3310
-   ],
-   "turn": 0,
-   "dy": 4
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1370,
-    -3310
-   ],
-   "turn": 0,
    "dy": 3
   },
   {
-   "name": "road_5",
-   "lane": "east",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1360,
-    -3310
-   ],
-   "turn": 0,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1355,
-    -3310
+    1387,
+    -3389
    ],
    "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1355,
-    -3300
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1355,
-    -3290
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1355,
-    -3280
-   ],
-   "turn": 90,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1355,
-    -3275
-   ],
-   "turn": 0,
-   "dy": 1
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1365,
-    -3275
-   ],
-   "turn": 0,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1375,
-    -3275
-   ],
-   "turn": 0,
    "dy": 3
   },
   {
-   "name": "road_5",
-   "lane": "east",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1385,
-    -3275
+    1387,
+    -3386
    ],
    "turn": 90,
-   "dy": 4
+   "dy": 3
   },
   {
-   "name": "road_5",
-   "lane": "east",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1385,
-    -3265
-   ],
-   "turn": 90,
-   "dy": 2
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1385,
-    -3255
-   ],
-   "turn": 0,
-   "dy": 4
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3255
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3245
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3235
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3225
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3215
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3205
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3195
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3185
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3175
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_5",
-   "lane": "east",
-   "corner": [
-    1395,
-    -3165
-   ],
-   "turn": 90,
-   "dy": 9
-  },
-  {
-   "name": "road_3",
-   "lane": "granary",
-   "corner": [
-    1377,
+    1387,
     -3383
    ],
    "turn": 0,
    "dy": 3
   },
   {
-   "name": "road_3",
-   "lane": "burrow",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1452,
-    -3382
+    1384,
+    -3383
    ],
    "turn": 0,
-   "dy": 9
+   "dy": 3
   },
   {
-   "name": "road_3",
-   "lane": "burrow",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1487,
-    -3368
-   ],
-   "turn": 90,
-   "dy": 11
-  },
-  {
-   "name": "road_3",
-   "lane": "byre",
-   "corner": [
-    1347,
-    -3369
+    1381,
+    -3383
    ],
    "turn": 0,
-   "dy": 0
+   "dy": 3
   },
   {
-   "name": "road_3",
-   "lane": "hole_b",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1450,
-    -3360
-   ],
-   "turn": 0,
-   "dy": 9
-  },
-  {
-   "name": "road_3",
-   "lane": "hole_c",
-   "corner": [
-    1492,
-    -3334
-   ],
-   "turn": 0,
-   "dy": 12
-  },
-  {
-   "name": "road_3",
-   "lane": "burrow",
-   "corner": [
-    1364,
-    -3314
+    1378,
+    -3383
    ],
    "turn": 90,
    "dy": 2
   },
   {
-   "name": "road_3",
-   "lane": "burrow",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1392,
-    -3294
+    1378,
+    -3380
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1378,
+    -3377
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1378,
+    -3374
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1378,
+    -3371
+   ],
+   "turn": 0,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1375,
+    -3371
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1372,
+    -3371
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1369,
+    -3371
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1366,
+    -3371
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3371
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1360,
+    -3371
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3371
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3368
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1360,
+    -3368
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3368
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3365
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3362
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3359
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3356
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3353
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3350
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3347
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3344
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3341
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3338
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3335
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3332
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3329
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3326
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3323
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3320
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1366,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1369,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1372,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1375,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1378,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1381,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1384,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1390,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1393,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3317
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1399,
+    -3317
    ],
    "turn": 0,
    "dy": 6
   },
   {
-   "name": "road_3",
-   "lane": "ttmhouse_hobbit",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1442,
-    -3291
+    1402,
+    -3317
    ],
-   "turn": 0,
-   "dy": 9
+   "turn": 90,
+   "dy": 6
   },
   {
-   "name": "road_3",
-   "lane": "smial",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1407,
-    -3267
+    1402,
+    -3314
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1402,
+    -3311
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1402,
+    -3308
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1402,
+    -3305
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1402,
+    -3302
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1402,
+    -3299
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1402,
+    -3296
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1402,
+    -3293
    ],
    "turn": 0,
    "dy": 6
   },
   {
-   "name": "road_3",
-   "lane": "smial",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1407,
+    1405,
+    -3293
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1408,
+    -3293
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1411,
+    -3293
+   ],
+   "turn": 0,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1414,
+    -3293
+   ],
+   "turn": 0,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1417,
+    -3293
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1417,
+    -3290
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1417,
+    -3287
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1417,
+    -3284
+   ],
+   "turn": 90,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1417,
+    -3281
+   ],
+   "turn": 90,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1417,
+    -3278
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1417,
+    -3275
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1417,
+    -3272
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1417,
+    -3269
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1417,
+    -3266
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1414,
+    -3266
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1411,
     -3266
    ],
    "turn": 0,
    "dy": 5
   },
   {
-   "name": "road_3",
-   "lane": "smial",
+   "name": "road_rural",
+   "lane": "west",
    "corner": [
-    1387,
-    -3219
+    1408,
+    -3266
+   ],
+   "turn": 90,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1408,
+    -3269
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1408,
+    -3272
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1408,
+    -3275
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1408,
+    -3278
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1405,
+    -3278
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1402,
+    -3278
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1399,
+    -3278
    ],
    "turn": 0,
    "dy": 5
   },
   {
-   "name": "road_3",
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3278
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1393,
+    -3278
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1390,
+    -3278
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3278
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3275
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3272
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3269
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3266
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3263
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3260
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3257
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3254
+   ],
+   "turn": 0,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1390,
+    -3254
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1393,
+    -3254
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3254
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3251
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3248
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3245
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3242
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3239
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3236
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3233
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3230
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3227
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3224
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3221
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1396,
+    -3218
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1393,
+    -3218
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1390,
+    -3218
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3218
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3215
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3212
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3209
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3206
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1384,
+    -3206
+   ],
+   "turn": 0,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1381,
+    -3206
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1378,
+    -3206
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1375,
+    -3206
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1372,
+    -3206
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1369,
+    -3206
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1366,
+    -3206
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3206
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1360,
+    -3206
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3206
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3203
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3200
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3197
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3194
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3191
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3188
+   ],
+   "turn": 90,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1357,
+    -3185
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1360,
+    -3185
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1363,
+    -3185
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1366,
+    -3185
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1369,
+    -3185
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1372,
+    -3185
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1375,
+    -3185
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1375,
+    -3182
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1375,
+    -3179
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1375,
+    -3176
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1375,
+    -3173
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1375,
+    -3170
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1375,
+    -3167
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1378,
+    -3167
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1381,
+    -3167
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1384,
+    -3167
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3167
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3164
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3161
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "west",
+   "corner": [
+    1387,
+    -3158
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1315,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1318,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1321,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1324,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1327,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1330,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1333,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1336,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1339,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1342,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1345,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1348,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1351,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1354,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1357,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1360,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1363,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1366,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1369,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1372,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1375,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1378,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1381,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1384,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1390,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1393,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1396,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1399,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1402,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1405,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1408,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1411,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1414,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1417,
+    -3521
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1420,
+    -3521
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1423,
+    -3521
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1426,
+    -3521
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1429,
+    -3521
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1432,
+    -3521
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1435,
+    -3521
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3521
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1441,
+    -3521
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1444,
+    -3521
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1447,
+    -3521
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3521
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3518
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3515
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3512
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3509
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3506
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3503
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3500
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3497
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3494
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3491
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3488
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3485
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3482
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3479
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3476
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3473
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3470
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3467
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3464
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3461
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3458
+   ],
+   "turn": 90,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3455
+   ],
+   "turn": 90,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3452
+   ],
+   "turn": 90,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3449
+   ],
+   "turn": 90,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3446
+   ],
+   "turn": 90,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3443
+   ],
+   "turn": 90,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3440
+   ],
+   "turn": 90,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3437
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3434
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3431
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3428
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3425
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3422
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3419
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3416
+   ],
+   "turn": 90,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3413
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3410
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3407
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3404
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3401
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3398
+   ],
+   "turn": 90,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3395
+   ],
+   "turn": 90,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3392
+   ],
+   "turn": 90,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3389
+   ],
+   "turn": 90,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3386
+   ],
+   "turn": 90,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3383
+   ],
+   "turn": 0,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1453,
+    -3383
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3383
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3380
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3377
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3374
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3371
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3368
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3365
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3362
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3359
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3356
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3353
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1459,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1462,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1465,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1468,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1471,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1474,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1477,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1480,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1483,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1486,
+    -3350
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1486,
+    -3353
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1486,
+    -3356
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1486,
+    -3359
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1483,
+    -3359
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1480,
+    -3359
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1477,
+    -3359
+   ],
+   "turn": 90,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1477,
+    -3356
+   ],
+   "turn": 90,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1477,
+    -3353
+   ],
+   "turn": 90,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1477,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1474,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1471,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1468,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1465,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1462,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1459,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1453,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1447,
+    -3350
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1447,
+    -3353
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1447,
+    -3356
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1447,
+    -3359
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3359
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1453,
+    -3359
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3359
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3356
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3353
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1459,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1462,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1465,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1468,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1471,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1474,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1477,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1480,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1483,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1486,
+    -3350
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1489,
+    -3350
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1489,
+    -3347
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1489,
+    -3344
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1489,
+    -3341
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1489,
+    -3338
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1489,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1486,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1483,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1480,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1477,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1474,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1471,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1468,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1465,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1462,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1459,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1456,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1453,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1450,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1447,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1444,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1441,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3335
+   ],
+   "turn": 90,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3332
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3329
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3326
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3323
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3320
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3317
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3314
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3311
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3308
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3305
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3302
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3299
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3296
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3293
+   ],
+   "turn": 90,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1438,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1435,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1432,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1429,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1426,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1423,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1420,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1417,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1414,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 7
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1411,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1408,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1405,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1402,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1399,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1396,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1393,
+    -3290
+   ],
+   "turn": 90,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1393,
+    -3287
+   ],
+   "turn": 90,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1393,
+    -3284
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1393,
+    -3281
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1393,
+    -3278
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1390,
+    -3278
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3278
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3275
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3272
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3269
+   ],
+   "turn": 90,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3266
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3263
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3260
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3257
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3254
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3251
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3248
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3245
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3242
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3239
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3236
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3233
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3230
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3227
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3224
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3221
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3218
+   ],
+   "turn": 90,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3215
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3212
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3209
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3206
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3203
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3200
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3197
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3194
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3191
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3188
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3185
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3182
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3179
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3176
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3173
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3170
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3167
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3164
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3161
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "east",
+   "corner": [
+    1387,
+    -3158
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "granary",
+   "corner": [
+    1378,
+    -3383
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "granary",
+   "corner": [
+    1381,
+    -3383
+   ],
+   "turn": 0,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "granary",
+   "corner": [
+    1384,
+    -3383
+   ],
+   "turn": 0,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1459,
+    -3383
+   ],
+   "turn": 0,
+   "dy": 8
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1456,
+    -3383
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1453,
+    -3383
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1486,
+    -3368
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1486,
+    -3365
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1486,
+    -3362
+   ],
+   "turn": 90,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "byre",
+   "corner": [
+    1348,
+    -3368
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "byre",
+   "corner": [
+    1351,
+    -3368
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "byre",
+   "corner": [
+    1354,
+    -3368
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_b",
+   "corner": [
+    1456,
+    -3359
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_b",
+   "corner": [
+    1453,
+    -3359
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_b",
+   "corner": [
+    1450,
+    -3359
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_c",
+   "corner": [
+    1498,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 12
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_c",
+   "corner": [
+    1495,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 12
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_c",
+   "corner": [
+    1492,
+    -3335
+   ],
+   "turn": 0,
+   "dy": 11
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1363,
+    -3308
+   ],
+   "turn": 90,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1363,
+    -3311
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1363,
+    -3314
+   ],
+   "turn": 90,
+   "dy": 2
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1393,
+    -3293
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1396,
+    -3293
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "burrow",
+   "corner": [
+    1399,
+    -3293
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "ttmhouse_hobbit",
+   "corner": [
+    1447,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 10
+  },
+  {
+   "name": "road_rural",
+   "lane": "ttmhouse_hobbit",
+   "corner": [
+    1444,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "ttmhouse_hobbit",
+   "corner": [
+    1441,
+    -3290
+   ],
+   "turn": 0,
+   "dy": 9
+  },
+  {
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1408,
+    -3266
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1411,
+    -3266
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1414,
+    -3266
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1408,
+    -3266
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1411,
+    -3266
+   ],
+   "turn": 0,
+   "dy": 5
+  },
+  {
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1414,
+    -3266
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
    "lane": "smial",
    "corner": [
     1387,
     -3218
    ],
    "turn": 0,
-   "dy": 5
+   "dy": 3
   },
   {
-   "name": "road_3",
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1390,
+    -3218
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1393,
+    -3218
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1387,
+    -3218
+   ],
+   "turn": 0,
+   "dy": 3
+  },
+  {
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1390,
+    -3218
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "smial",
+   "corner": [
+    1393,
+    -3218
+   ],
+   "turn": 0,
+   "dy": 6
+  },
+  {
+   "name": "road_rural",
    "lane": "hole_b",
    "corner": [
-    1346,
-    -3184
+    1348,
+    -3185
    ],
    "turn": 0,
    "dy": -1
   },
   {
-   "name": "road_3",
+   "name": "road_rural",
+   "lane": "hole_b",
+   "corner": [
+    1351,
+    -3185
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_b",
+   "corner": [
+    1354,
+    -3185
+   ],
+   "turn": 0,
+   "dy": 0
+  },
+  {
+   "name": "road_rural",
    "lane": "hole_c",
    "corner": [
-    1364,
-    -3166
+    1366,
+    -3167
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_c",
+   "corner": [
+    1369,
+    -3167
+   ],
+   "turn": 0,
+   "dy": 1
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_c",
+   "corner": [
+    1372,
+    -3167
    ],
    "turn": 0,
    "dy": 1
@@ -3250,10 +6470,30 @@
    "dy": 2
   },
   {
+   "name": "hedge_wall_3",
+   "run": "the High Hay, south",
+   "corner": [
+    1381,
+    -3157
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
    "name": "hedge_gate",
    "run": "the High Hay, south",
    "corner": [
     1383,
+    -3157
+   ],
+   "turn": 0,
+   "dy": 2
+  },
+  {
+   "name": "hedge_wall_5",
+   "run": "the High Hay, south",
+   "corner": [
+    1379,
     -3157
    ],
    "turn": 0,

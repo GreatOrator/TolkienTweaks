@@ -243,6 +243,72 @@ public final class BuckleburyPlots {
     }
 
     /**
+     * The courses the plan's rows stand at, for the knoll to carry the ground under them to: every row but the hall,
+     * its box and the course the plan gave it.
+     * <p>
+     * The hall's knoll leaves a piece's own box alone, so a bed only ever meets a lane, a spur or a hedge - and a lane
+     * cut to the knoll's line under its own course is the cave the owner photographed at Brandy Hall's side. A row's
+     * ground is therefore carried up to its bed and never below it.
+     */
+    private static int[][] rowBeds(ServerLevel level, Plan read) {
+        List<int[]> beds = new ArrayList<>();
+        for (Piece piece : read.pieces()) {
+            if (piece.name().equals(HALL)) continue;
+            Vec3i size = size(level, piece.name());
+            if (size == null || size.getX() <= 0 || size.getZ() <= 0) continue;
+            boolean turned = piece.turn() == Rotation.CLOCKWISE_90 || piece.turn() == Rotation.COUNTERCLOCKWISE_90;
+            int wide = turned ? size.getZ() : size.getX();
+            int deep = turned ? size.getX() : size.getZ();
+            BlockPos corner = PIN.offset(piece.dx(), piece.dy(), piece.dz());
+            beds.add(new int[]{corner.getX(), corner.getZ(), corner.getX() + wide - 1, corner.getZ() + deep - 1,
+                    corner.getY()});
+        }
+        return beds.toArray(new int[0][]);
+    }
+
+    /**
+     * Carries a landing's log pillars down to the bed.
+     * <p>
+     * A ferry is a build of one bank stood half in the river: the four courses of pillar under its deck end in water a
+     * few blocks out and in air over the channel. Every column of the row that carries a log is read for its lowest
+     * one, and that pillar is carried down through air, water and plants to the course over the first solid block, so
+     * the landing stands on the river's own bed rather than floating over it. Nothing solid is replaced, and a column
+     * with no log in it is left alone.
+     *
+     * @return how many blocks of pillar were laid
+     */
+    private static int foot(ServerLevel level, Piece piece) {
+        Vec3i size = size(level, piece.name());
+        if (size == null) return 0;
+        boolean turned = piece.turn() == Rotation.CLOCKWISE_90 || piece.turn() == Rotation.COUNTERCLOCKWISE_90;
+        int wide = turned ? size.getZ() : size.getX();
+        int deep = turned ? size.getX() : size.getZ();
+        BlockPos at = PIN.offset(piece.dx(), piece.dy(), piece.dz());
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int laid = 0;
+        for (int dx = 0; dx < wide; dx++) {
+            for (int dz = 0; dz < deep; dz++) {
+                int x = at.getX() + dx;
+                int z = at.getZ() + dz;
+                if (!level.hasChunkAt(cursor.set(x, at.getY(), z))) continue;
+                int lowest = Integer.MIN_VALUE;
+                for (int y = Math.min(level.getMaxY() - 1, at.getY() + size.getY() - 1); y >= at.getY(); y--) {
+                    if (level.getBlockState(cursor.set(x, y, z)).is(BlockTags.LOGS)) lowest = y;
+                }
+                if (lowest == Integer.MIN_VALUE) continue;
+                BlockState pillar = level.getBlockState(cursor.set(x, lowest, z));
+                for (int y = lowest - 1; y > level.getMinY(); y--) {
+                    BlockState state = level.getBlockState(cursor.set(x, y, z));
+                    if (!state.isAir() && !state.is(Blocks.WATER) && !state.canBeReplaced()) break;
+                    level.setBlock(cursor, pillar, 2 | 16);
+                    laid++;
+                }
+            }
+        }
+        return laid;
+    }
+
+    /**
      * Lays one piece at its plan corner, in its plan turn.
      * <p>
      * The chunks are made first, as a cut's are: a chunk that is not loaded cannot take blocks. Vanilla turns a
@@ -525,7 +591,7 @@ public final class BuckleburyPlots {
                 this.stage = 3;
                 return false;
             }
-            Drape.Counts counts = Drape.knoll(level, drape, this.builds);
+            Drape.Counts counts = Drape.knoll(level, drape, this.builds, rowBeds(level, this.read));
             LOGGER.info("Bucklebury's ribbon: Brandy Hall's knoll stands at {} - {} columns filled, {} cut, its floor"
                             + " {} over the ground, the ring {} out; {} column(s) left at a tree, one pit each, and {}"
                             + " filled up under a crown", at.toShortString(), counts.filled(), counts.cut(), at.getY(),
@@ -610,7 +676,13 @@ public final class BuckleburyPlots {
         }
 
     private boolean layPiece(ServerLevel level) throws IOException {
-            BuckleburyPlots.lay(level, this.read.pieces().get(this.piece));
+            Piece piece = this.read.pieces().get(this.piece);
+            BuckleburyPlots.lay(level, piece);
+            if (piece.name().endsWith("ferry")) {
+                int laid = foot(level, piece);
+                LOGGER.info("Bucklebury's ribbon: the ferry at {} is footed - {} block(s) of log carried down to the"
+                        + " river's bed", PIN.offset(piece.dx(), piece.dy(), piece.dz()).toShortString(), laid);
+            }
             return ++this.piece >= this.read.pieces().size();
         }
 

@@ -3,6 +3,52 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A lane is a fourth road type, `road_rural`, and it is dirt path only.** The pack's `road_3` and `road_5` are
+  gravel either side of three stone; beside hedges, smials and a hay wall the stonework read as out of place, the
+  owner's first item after the first raise on 8 December 2026. `structure/bucklebury/road_rural.nbt` is one cell of the
+  plan's own lattice - 3 by 1 by 3, all nine blocks `minecraft:dirt_path` - and the tool refuses a plan whose tiles are
+  not that. The two lanes, the cross lane and all 15 door spurs are rows of it: 220 west rows, 252 east, 34 along the
+  wood, and a spur three cells as a row of one. **The lattice is three now, not five:** a nine- or ten-long tile that
+  turned a corner reached into the plots beside it and left a one-block gap where the south lane met the High Hay, and a
+  three-wide cell turns inside its own corner, so the walk ends on the hedge it is going through rather than beside it.
+  `road_3` and `road_5` stay in `micheldelving/` and are no longer copied for this town.
+- **The Angmar farm at 1,306, -3,466 is re-paletted for the Shire.** The piece at the town's farm plot was
+  `carn_village_farm` - mountain stone, cobbled mountain stone, red wool and fangorn oak, Angmar's own - which the owner
+  asked to have in Bucklebury's palette. `structure/bucklebury/bucklebury_farm.nbt` is the same 16 by 16 by 28 build and
+  the same 904 blocks: lebethron planks for the mountain stone and the fangorn, cobblestone for the cobbled mountain
+  stone, hay for the red wool, oak leaves for the hardened leaves and a stone button for Angmar's. 47 kinds, nothing
+  left unmapped, and `carn_village_farm` stays where it was for Angmar's villages.
+- **No village grows in the ribbon: a spread with a box it will not start in.** The owner's second picture is a
+  generated hobbit village standing in the middle of the town, where the plan already holds Brandy Hall, a ring of holes
+  and two lanes. Biomes say where a structure may stand and spacing says how often, and neither can say "not there", so
+  `AwayStructurePlacement` is `RandomSpreadStructurePlacement` with one more field: the same spacing, separation, spread
+  type and salt for every chunk, and a chunk overlapping a `clear` box is not a placement chunk. It is registered as
+  `tolkienmobs:away` beside `pinned`, and the villages' set uses it with `clear [1172, -3748, 1705, -3015]` - the site
+  grown 128 blocks, against a village's own 112 - so a start cannot put a piece in the town. A chunk is asked by its
+  whole footprint, and a village whose start already stands in a world keeps it.
+- **The High Hay's gate is cut into the wall tile instead of taking its place, and the south run is closed.** The
+  pack's gate is five across and a hedge tile sixteen, so a gate laid in the tile's place left eleven blocks of wall
+  missing - the gap the owner's third picture shows at 1,387, -3,155. The tile is laid first and the gate over it at the
+  tile's own course, and the run's step piers are laid at a gate as at any other tile, which a gate skipped and left a
+  notch the width of the step beside its opening. The south gate's cell moved from 96, 460 to 88, 462: at 96 the lane's
+  last cell ended two blocks short of the hedge and eight blocks east of the opening the tile's own gate stands in, and
+  the cell sat on the knoll's skirt at 92 against a lane graded to 99. The south run reads 23 rows - 17 tiles and 6
+  piers - where it read 22 with a hole in it.
+- **The hall's knoll carries the ground under a plan row to the row's course.** A row stands at one course, and the
+  knoll's line climbs the skirt it was graded against, so a column under a lane could be cut below the lane and leave it
+  bridging a cave - the void the owner's fourth picture shows under the road at Brandy Hall's side, 1,374, 115, -3,204.
+  `Drape.knoll` takes a bed list of x, z, far x, far z and a course, and raises its cap to that course before it cuts or
+  fills, so a column under a row is carried up to the row and never lower; `BuckleburyPlots.rowBeds` builds the list
+  from the plan, every row but the hall at its own course. The hall's box is still left out of the knoll, so a bed only
+  ever meets a lane, a spur or a hedge, and the three-argument `knoll` is kept for a build with no rows on it.
+- **Two landings stand the ferry, house on the bank and slip in the water, with the pillars carried to the bed.**
+  `structure/bucklebury/buckleburyferry.nbt` - 24 by 14 by 20, the house at local x 15..23 - is placed at both of the
+  owner's blocks by a search over four turns and plus or minus 24 blocks, ranked on the house's 9 by 20 columns staying
+  dry, at least half the slip's 300 columns over water, and the fit nearest the owner's block: 1,279, -3,211 turned 0
+  with the house on 84..85 and 169 of 300 slip columns wet, and 1,191, -3,163 turned 180 with the house on 83..84 and
+  234 wet, both decks at 85. The file's four courses of pillar end in water a few blocks out and in air over the
+  channel, so the raise carries each column's lowest log down through air, water and plants to the course over the first
+  solid block and logs the count: the landing stands on the river's bed instead of over it.
 - **The hall's knoll is `Drape`'s own entry, not a fourth copy of the ring rule.** The smoothstep that eases a
   build's ground back to the country was written in the drape, again in the cut's shoulder and again in the ribbon's
   knoll; it is now `Drape.ringCap`, read by `Drape.dress` and by the new `Drape.knoll`, which is the same pass with the

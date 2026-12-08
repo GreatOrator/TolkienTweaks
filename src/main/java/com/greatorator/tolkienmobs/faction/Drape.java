@@ -420,8 +420,15 @@ public final class Drape {
      * build's ground is that build's - the same rule this class follows inside a wall. A tree's column is left as it
      * stands too, and counted with the columns filled under a crown: a knoll laid through a crown comes up as grass on
      * the leaves, and one laid beside a trunk leaves a pit, so both are reported rather than hidden.
+     * <p>
+     * {@code bed} is the other half of that rule: x, z, far x, far z and a course, for the columns a row of the plan
+     * stands on. A row is laid at one course, and a knoll's line climbs the skirt it was graded against - so a column
+     * under a lane cut to the knoll's own line can come out under the lane's own course, and the lane ends up a bridge
+     * with a cave beneath it. That is what the owner photographed at Brandy Hall's side on 8 December 2026. A column
+     * in a bed is therefore carried to the row's course and never lower, filling where the country is short and cutting
+     * only what stands above it: the lane's bed is solid ground, and its own blocks are laid on it.
      */
-    public static Counts knoll(ServerLevel level, Declaration drape, int[][] keep) {
+    public static Counts knoll(ServerLevel level, Declaration drape, int[][] keep, int[][] bed) {
         Box box = drape.box();
         Outline outline = drape.outline();
         int wide = outline.wide();
@@ -451,6 +458,8 @@ public final class Drape {
                 }
                 if (crown(level, x, z) > surface + 1) crowns++;
                 int cap = ringCap(base, out, ring, surface);
+                int course = bedAt(bed, x, z);
+                if (course != Integer.MIN_VALUE) cap = Math.max(cap, course);
                 if (surface > cap) {
                     cut += column(level, cursor, x, z, surface, cap);
                 } else if (surface < cap && drape.fill()) {
@@ -459,6 +468,19 @@ public final class Drape {
             }
         }
         return new Counts(cut, filled, 0, trees, crowns);
+    }
+
+    /** The same knoll over a build that has no rows of a plan on it. */
+    public static Counts knoll(ServerLevel level, Declaration drape, int[][] keep) {
+        return knoll(level, drape, keep, new int[0][]);
+    }
+
+    /** The course a column's bed stands at, from the rows of a plan, or {@link Integer#MIN_VALUE} where none does. */
+    private static int bedAt(int[][] bed, int x, int z) {
+        for (int[] box : bed) {
+            if (x >= box[0] && x <= box[2] && z >= box[1] && z <= box[3]) return box[4];
+        }
+        return Integer.MIN_VALUE;
     }
 
     /** Whether a column stands inside one of the boxes a knoll is told to leave alone. */

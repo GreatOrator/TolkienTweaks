@@ -1,9 +1,16 @@
 {
   "placement": {
-    "type": "minecraft:random_spread",
-    "salt": 193764836,
+    "type": "tolkienmobs:away",
+    "spacing": 32,
     "separation": 8,
-    "spacing": 32
+    "spread_type": "linear",
+    "salt": 193764836,
+    "clear": [
+      1172,
+      -3748,
+      1705,
+      -3015
+    ]
   },
   "structures": [
     {

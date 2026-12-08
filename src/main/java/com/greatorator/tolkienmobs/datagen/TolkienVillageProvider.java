@@ -26,6 +26,7 @@ import net.minecraft.world.level.levelgen.heightproviders.ConstantHeight;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
+import com.greatorator.tolkienmobs.world.components.structure.placement.AwayStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
@@ -571,11 +572,20 @@ public final class TolkienVillageProvider {
         }
     }
 
+    /**
+     * The ribbon's site, grown by 128 blocks: no village start may stand in it.
+     * <p>
+     * A village grows as far as {@link #MAX_DISTANCE} from its centre, so a start 128 blocks off the town's box is a
+     * village whose pieces cannot reach it. The town was approved on 8 December 2026 as x 1,300..1,577 by
+     * z -3,620..-3,143.
+     */
+    public static final List<Integer> RIBBON_CLEAR = List.of(1300 - 128, -3620 - 128, 1577 + 128, -3143 + 128);
+
     public static void bootstrapSet(BootstrapContext<StructureSet> context) {
         var structures = context.lookup(Registries.STRUCTURE);
         context.register(VILLAGES, new StructureSet(VILLAGES_BY_STYLE.stream()
                 .map(village -> StructureSet.entry(structures.getOrThrow(village.structure()))).toList(),
-                new RandomSpreadStructurePlacement(32, 8, RandomSpreadType.LINEAR, 193764836)));
+                new AwayStructurePlacement(32, 8, RandomSpreadType.LINEAR, 193764836, RIBBON_CLEAR)));
     }
 
     /**

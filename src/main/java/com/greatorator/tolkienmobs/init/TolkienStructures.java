@@ -3,6 +3,7 @@ package com.greatorator.tolkienmobs.init;
 import com.greatorator.tolkienmobs.world.components.structure.PieceLayoutStructure;
 import com.greatorator.tolkienmobs.world.components.structure.PinnedStructure;
 import com.greatorator.tolkienmobs.world.components.structure.SurfaceStructures;
+import com.greatorator.tolkienmobs.world.components.structure.placement.AwayStructurePlacement;
 import com.greatorator.tolkienmobs.world.components.structure.placement.PinnedStructurePlacement;
 import com.greatorator.tolkienmobs.world.components.structure.TemplateLayoutStructure;
 import com.greatorator.tolkienmobs.world.components.structure.VillageStructure;
@@ -67,6 +68,9 @@ public class TolkienStructures {
     /** The placement that answers for one chunk: how a build stands where it was scouted. */
     public static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<PinnedStructurePlacement>> PINNED_PLACEMENT =
             PLACEMENT.register("pinned", () -> () -> PinnedStructurePlacement.CODEC);
+    /** A spread with a stretch of country it will not start in: the ribbon's own, so no village grows in the town. */
+    public static final DeferredHolder<StructurePlacementType<?>, StructurePlacementType<AwayStructurePlacement>> AWAY_PLACEMENT =
+            PLACEMENT.register("away", () -> () -> AwayStructurePlacement.CODEC);
 
     public static final DeferredHolder<StructureType<?>, StructureType<SurfaceStructures>> SURFACE_STRUCTURES = STRUCTURE.register("tolkien_surface_structures", () -> structureCodec(SurfaceStructures.CODEC));
 

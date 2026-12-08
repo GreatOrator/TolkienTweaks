@@ -143,6 +143,52 @@ chunks themselves are gone from "Almost There" (`tools/chunk_trim.py`, x 1,300..
 ground regenerates on the first load. **Seen:** the site's numbers off the sample and the
 drawing. **Not seen:** any of it in a world.
 
+**The owner's look after the first raise, 8 December 2026, and the six things it asked for.** The raise was walked in
+"Almost There" and came back with four faults and two placements, all six settled here without a world to see them in:
+a fourth lane tile, the palette of the Angmar farm, a village grown inside the town, a gap in the south Hay, a cave
+under the hall's road, and the ferry's two landings.
+**The lanes are `road_rural` now:** the pack's `road_3` and `road_5` are gravel either side of stone, out of place
+beside hedges and smials once the town stood there, so the plan uses one cell of its own lattice - 3 by 1 by 3, all
+`minecraft:dirt_path` - and the lanes are 220 west rows, 252 east rows and 34 along the wood, with the 15 door spurs
+three cells (nine blocks) each. **The lattice is three, not five:** a nine-long tile that turned a corner reached into
+the plots beside it and left a one-block gap where the south lane met the Hay; a three-wide cell turns inside its own
+corner and its walk ends on the hedge it is going through.
+**The farm is re-paletted:** `carn_village_farm` is Angmar's piece, and `structure/bucklebury/bucklebury_farm.nbt` is
+the same 904 blocks in the Shire's - lebethron planks for fangorn and mountain stone, cobblestone for the cobbled
+mountain stone, hay for the red wool, oak leaves for the hardened ones, a stone button for the Angmar one; 47 kinds,
+nothing left unmapped, and `carn_village_farm` stays in `carndum/` for Angmar's own villages.
+**No village grows in the ribbon:** the new `AwayStructurePlacement` is vanilla's random spread with one box it will not
+start in - `tolkienmobs:away`, the same spacing 32, separation 8 and salt, and `clear [1172, -3748, 1705, -3015]`, the
+site grown 128 blocks against a village's own 112 - so the generated hamlet the owner photographed inside the town is a
+world that generated before this, not one that can generate after it. A chunk is refused by its whole sixteen-block
+footprint, and a village whose start already stands keeps it, because the pieces are laid by the start.
+**The Hay's gate no longer replaces a tile:** the pack's gate is five across and the run's tile sixteen, so a gate laid
+in the tile's place left eleven blocks of wall missing - the gap the owner photographed at 1,387, -3,155 - and the tile
+is laid first and the gate cut into it at the tile's own course, with the run's step piers laid at a gate as at any
+tile. The south gate's cell moved from 96, 460 to 88, 462: at 96 the lane's last cell ended two blocks short of the
+hedge and eight blocks east of the opening the tile's own gate would stand in, and the cell is on the knoll's skirt
+where the ground is 92 against a lane graded to 99. The south run is 23 rows now - 17 tiles and 6 piers - and the
+gate is one of the 17.
+**No row is cut under its own bed:** a row stands at one course and the knoll's line climbs the skirt it was graded
+against, so a column under a lane was cut to the knoll and left the lane bridging a cave with the ground under it gone
+- the owner's fourth picture, 1,374, 115, -3,204. `Drape.knoll` now takes a bed list (x, z, far x, far z, course) and
+raises its cap to a bed's course, and `BuckleburyPlots.rowBeds` gives every row but the hall its own course, so the
+ground under a lane is its bed and never lower. The hall's own box is still left out of the knoll, so a bed only ever
+meets a lane, a spur or a hedge.
+**Two landings, house dry and slip wet:** the plan searches four turns by plus or minus 24 blocks for the fit that
+keeps the house's 9 by 20 columns on dry ground, puts at least half the slip's 300 columns over water and lands
+nearest the owner's own block. It finds 1,279, -3,211 turned 0 (house on ground 84..85, 169 of 300 slip columns wet)
+and 1,191, -3,163 turned 180 (on 83..84, 234 wet), both decks at 85 and both sets of pillars nine courses under the
+pin. The file's four courses of pillar end in water a few blocks out and in air over the channel, so the raise carries
+every column's lowest log down through air, water and plants to the course over the first solid block and logs how
+many blocks it laid: the landing stands on the river's bed rather than over it.
+**Seen:** `./gradlew compileJava -x createMinecraftArtifacts` exits 0; `tools/bucklebury_plots.py` reports all 15 plots
+inside the site, dry and clear of each other, of the hall and of both Hay runs, the lanes and the wood's run in
+`road_rural`, the south Hay at 23 rows with its gate cut into the wall tile, and both ferries' placements.
+`tools/bucklebury_plan.py` redraws the plan with the rural lanes and the two landings on it. **Not seen:** not one block
+of any of it in a world - the raise cannot run headless, so the gate, the beds and the pillars are arithmetic and a
+compile only, and the keep-out's codec has not been through the game's own structure set loader.
+
 **The Shire's countries stand where the reference has them, and the Withywindle runs from the new wood.**
 `ArdaMap.draw()` fills `SHIRE` at columns 8-12 by rows 12-15, `OLD_FOREST` at 13 by 13-14 and `BARROW_DOWNS` at
 14 by 14-15 - x -1,024..1,536 by z -4,096..-2,048, the wood over the Brandywine from Bucklebury and the barrows
