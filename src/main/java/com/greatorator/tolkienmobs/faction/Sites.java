@@ -505,6 +505,22 @@ public final class Sites extends SavedData {
     private static final int FRONT_DROP = -1;
 
     /**
+     * Buildings whose base course sits a fixed number of blocks below their pin rather than on the ground the seat
+     * measures.
+     * <p>
+     * Tom's house and Old Man Willow are the two. The seat takes the highest column under a footprint and sinks the
+     * build half the drop under it, which is the right answer for a camp on a hillside; it is the wrong one under a
+     * wood. The ground there is grown over and cut about - a bank, a root, a lightning bug hanging in the leaves all
+     * read as the floor to sink from - and the owner judged both copies by eye on 8 December 2026 and asked for the
+     * house three blocks lower and the willow seven. So each of the two stands a
+     * fixed number of blocks below the pin, which is the block a walker stands in, and a pin walked again moves the
+     * build with the walker.
+     */
+    private static final Map<String, Integer> BELOW_PIN = Map.of(
+            TOMBOM, 2,
+            OLD_MAN_WILLOW, 5);
+
+    /**
      * Buildings whose template is the whole of what they are meant to be: laid and left, with nothing filled under
      * them, no ground swept off them, nobody stood at them and no stone put by their door.
      * <p>
@@ -1600,6 +1616,13 @@ public final class Sites extends SavedData {
         }
         UNBUILDABLE.remove(site.player());
         BlockPos corner = found.corner();
+        // The wood's two stand under their pins rather than on the seat's measurement, which read a bank and a hanging
+        // bug as the floor under them: the house's base course is two below the block the owner stood in, the willow's
+        // five. See BELOW_PIN.
+        Integer below = BELOW_PIN.get(site.structure());
+        if (below != null && pinned != null) {
+            corner = new BlockPos(corner.getX(), pinned.getY() - below, corner.getZ());
+        }
         // The record goes down before the laying does. A building is seated on the highest ground under its footprint,
         // and once its walls are standing that ground is its own roof: a site left unwritten because the man, the
         // animal or the stone failed after the walls went down was built again on the next look, and the copy was

@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Tom's house and Old Man Willow stand under their pins, not on the seat's measurement.** The owner judged both
+  copies by eye on 8 December 2026 and asked for three blocks off Tom's house and seven off Old Man Willow, because
+  the seat takes the highest column under a footprint and the wood's ground is grown over - a bank, a root, a
+  lightning bug hanging in the leaves all read as the floor to sink from. `Sites.BELOW_PIN` writes the
+  two down: a base course two blocks under Tom's pin and five under the willow's. Their corners are 1,799, 97, -3,106
+  and 1,764, 89, -3,046 - the house three below the copy he saw at 100 and the willow seven below the one at 96. A
+  pin walked again moves the build with the walker, since the number is read from the pin rather than from the ground.
+  `docs/next-up.md` carries the same two lines. **Checked:** the copies' own corners read block by block against the
+  templates out of `run/saves/Chapter 2` - 3,362 of the house's 3,411 blocks and 4,032 of the willow's 4,096 match at
+  100 and 96 - and the pins read 99 and 94; `compileJava` exit 0. **Not seen in a world:** the two standing copies are
+  still where they were, so the new corners are arithmetic until those are taken out and the world raises the two again.
+
 - **Old Man Willow's pin stands a caller on its ground, and the wood's two jumps are checked against the save.** The
   willow's box, x 1,764..1,786 by -3,046..-3,024, is dry in the drawing on every one of its 529
   columns: it puts no river there, its heights are 92..97, and the stream's west edge is 1,794 at that latitude, eight blocks east of the box.

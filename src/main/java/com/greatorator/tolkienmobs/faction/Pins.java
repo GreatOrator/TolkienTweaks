@@ -335,7 +335,10 @@ public final class Pins extends SavedData {
             // until 8 December 2026, when the wood's move left the box's own south-east corner in the stream: 1,824 and
             // 1,825 on -3,081 are water at 98, and a footprint with water under it took no house at all. One north, every
             // column is dry and the corner is one block off the water. The willow's y was 93, the ground itself, so a
-            // /tmtp old_man_willow put the caller inside that block; it is one over the ground now, like the house.
+            // /tmtp old_man_willow put the caller inside that block; it is one over the ground now, like the house. Both
+            // stand under their pins rather than on the seat's measurement - the house 97, two under its 99, and the
+            // willow 89, five under its 94 - because a wood's ground is grown over and the seat read the banks as the
+            // floor; see Sites.BELOW_PIN.
             Map.entry(Sites.TOMBOM, new BlockPos(1799, 99, -3106)),
             Map.entry(Sites.OLD_MAN_WILLOW, new BlockPos(1764, 94, -3046))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.

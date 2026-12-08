@@ -217,6 +217,10 @@ now, dry on every column and one block off the water, and its y is the block the
 podzol at 98. The willow's pin is one over its ground for the same reason - 1,764, 94, -3,046, the podzol under it
 at 93 - and its box x 1,764..1,786 by -3,046..-3,024 is dry in the drawing on all 529 of its columns: it puts no
 river there, and the stream's west edge is 1,794 at that latitude, eight east. The cut's own water and kelp lie inland now.
+Both stand a fixed number of blocks under their pins rather than on the seat's measurement, on the owner's word of
+8 December 2026 after he judged the two copies by eye: the house's base course is at 97, two under its 99, and the
+willow's at 89, five under its 94. The seat takes the highest column under a footprint and a wood's ground is grown
+over, so it read the banks, the roots and a lightning bug in the leaves as the floor to sink from.
 `/tmtp oldforest` needs nothing: the drawing puts 97 under 1,792, -3,072, the save's ground there is the same podzol
 with no water in the column, and the jump's 8-block clearance lands a caller at 105, under the leaves at 106. `/tmpin
 build tombom` and `/tmpin build willow` still move either one. Drawn in
