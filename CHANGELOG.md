@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The pavilion is in the repo as a template, and the drawing of it is a tool's output.** The owner's
+  `creativemode.structure` export of the tournament pavilion is converted and committed at
+  `src/main/resources/data/tolkienmobs/structure/bucklebury/silver_tournament_pavilion.nbt` - 43 by 27 by 49, 5,007
+  blocks, 32 block names - so the ribbon's assembly has the piece it needs without a conversion first.
+  `tools/structure_view.py` draws one template the way the cut renderer draws a cut: it reads the file through
+  `render_cut`'s own reader and face caster, so a block is coloured from the pack's texture, and it puts the
+  three-quarter view beside a plan of the highest block over every column, labelled every ten blocks.
+  `docs/images/silver-tournament-pavilion.png` is that drawing, regenerated from the committed template rather than
+  from the export, so the picture in the repo can be made again from what the repo holds. **Verified:** the template
+  read back at the box, count and kinds above; the picture regenerated from the committed file identical to the one
+  the owner approved. **Not seen:** it in a world, and it is not wired into any pass yet.
+
 - **The owner's tournament pavilion is a structure template now, and drawn before it is placed.** The attachment is
   a `creativemode.structure` export - a palette of 32 names and 5,007 `[x, y, z, state]` rows in a 43 by 27 by 49 box
   - and `tools/json_structure.py` is the converter: it reads the export, re-packs the rows as vanilla's

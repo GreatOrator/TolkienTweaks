@@ -24,12 +24,15 @@ the way `MichelDelving` has one and reads `micheldelving.plots`.
 **The pieces exist:** ten hole-shaped ones (`hole_a`, `hole_b`, `hole_c`, `burrow`, `smial`, `ttmhouse_hobbit`,
 `ttmhouse_hobbit_house_2`..`5`), the farms (`carn_village_farm`, `byre`, `granary`, `dairy`,
 `crop_wheat`/`carrot`/`beetroot`), the houses for them (`house_a`..`c`, `cottage`, `ttmhouse_human_small_house`),
-the hedge tiles (`hedge_wall` 1..5, `hedge_gate`), the lanes (`road_3`, `road_4`, `road_5`), the lamps
-(`lamppost` 1..3), and `wild_tent` for the tent. There is no `hole_1..6` set by that name; the ten above are what
-"hobbit holes" means in this pack. If the seen tent is not `wild_tent`'s shape, the owner is sourcing one and the
-plot's piece name is one line.
+the hedge tiles (`hedge_wall` 1..5, `hedge_gate`), the lanes (`road_3`, `road_4`, `road_5`) and the lamps
+(`lamppost` 1..3). There is no `hole_1..6` set by that name; the ten above are what "hobbit holes" means in this
+pack. **The tent is settled:** the owner's own build, `structure/bucklebury/silver_tournament_pavilion.nbt`, 43 by 27
+by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `tools/json_structure.py` and drawn by
+`tools/structure_view.py` at `docs/images/silver-tournament-pavilion.png`; its plot in the ribbon plan is 43 by 49 at
+1,306, -3,292.
 **The order of work, and it is this order:**
-1. the plot table (`bucklebury.plots`) off the drawing - a corner, a turn and a ground course per plot;
+1. the plot table (`bucklebury.plots`) off the drawing - a corner, a turn and a ground course per plot, with
+   the pieces' real footprints read from their files and the ground read under each plot from the sample;
 2. the assembly pass, modelled on `MichelDelving`'s: await ground, lay the lanes and the plots, then the hedge ring,
    then the High Hay's two runs, then the knoll and the hall on it;
 3. the lanes as `RoadPlan` routes between pins wherever they wander off a grid, which is what "wandering rather than
