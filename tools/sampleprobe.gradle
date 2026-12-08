@@ -58,6 +58,22 @@ gradle.projectsEvaluated {
         args = ((root.findProperty('probeArgs') ?: '1321 -1762 z 7 1') as String).trim().split('\s+') as List
     }
 
+    // Prints where the game's own rotation puts a turned template's cells, against the box the plan names:
+    //
+    //   ./gradlew -I tools/sampleprobe.gradle ardaRotate -x createMinecraftArtifacts
+    //
+    // The pass lays a row by handing the template an origin computed for its quarter turn; this runs vanilla's own
+    // transform over every cell and compares the footprint with the plan's box.
+    root.tasks.register('ardaRotate', JavaExec) {
+        dependsOn root.tasks.named('compileSampleProbe')
+        classpath = root.files(out, root.sourceSets.main.runtimeClasspath)
+        mainClass.set('com.greatorator.tolkienmobs.faction.RotateProbe')
+        workingDir = root.projectDir
+        systemProperty 'java.awt.headless', 'true'
+        javaLauncher.set(toolchains.launcherFor(java25))
+        args = ((root.findProperty('probeArgs') ?: '') as String).trim().split('\s+').findAll { it } as List
+    }
+
     // Prints Arda's biomes as the drawing paints them, and reads every cell at block level to show the cells a
     // country wanders into, with no world:
     //

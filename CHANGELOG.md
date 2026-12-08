@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bucklebury's turned rows are checked against the game's own rotation.** Every plan row is laid by moving its
+  corner back by the depth its quarter turn carries across and handing that origin to the template as both corner and
+  pivot, and nothing off-game had tested that arithmetic on a 10 by 5 tile. `tools/sampleprobe/.../RotateProbe.java`,
+  run by `./gradlew -I tools/sampleprobe.gradle ardaRotate`, now runs vanilla's `StructureTemplate.transform` over
+  every cell of every row and compares the footprint with the plan's box: **293 rows, 144 of them turned, all 293
+  exactly in their box**, each cell at the `dy` its row names - the 195 lane rows, the 83 hedge rows and all 15 pieces.
+  A `road_5` from one corner reads x 1,300..1,309 by z -3,620..-3,616 unturned and x 1,300..1,304 by z -3,620..-3,611
+  at 90 and 270, which is the box the plan writes for a five-wide tile. **The tiles cannot show a turn:** `road_5` is
+  gravel, three stone, gravel across its whole width and the same at every length of it, so a wrong turn would show
+  only as a footprint - which is what the probe reads, not what a player would see. **Verified:** the probe reports no
+  row out of its box and `compileJava` exits 0. **Not seen:** a block of it in a world; what to look at in a world is
+  in `docs/next-up.md` step 2 - the shoulder gravel lines at the ten-block seams, a seam on a slope, and a bend where
+  a turned row meets an unturned one.
+
 - **Bucklebury's hedge ring and the High Hay are plan rows.** The survey tool lays the pack's hedge tiles - 16 long
   and 5 deep with a nine-course hedge, a 5 by 5 pier wherever a run steps in or out - as three runs: the High Hay along
   the site's north and south, wavy in bays read off the drawn line, and one down the wood's side to close the ring, the

@@ -76,7 +76,18 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    line, and a third run down the wood's side to close the ring. The west is the Brandywine's own bank and stays open,
    so the ring is three runs and the water is the fourth; the run begins where the bank does (the tiles over the river
    are left off), and a lane that ends on the hedge gets the pack's gate in the wall tile's place. 83 rows: 28 north,
-   21 south, 34 the wood's side. **Still to come in the pass:** the knoll and the hall on it;
+   21 south, 34 the wood's side.
+   **The turned rows are checked against vanilla's own rotation, off the game:** every row is laid by handing the
+   template an origin moved back by the depth its turn carries across, and nothing had tested that arithmetic - so
+   `./gradlew -I tools/sampleprobe.gradle ardaRotate` runs the game's own `StructureTemplate.transform` over every cell
+   of every row and compares the footprint with the plan's box: 293 rows, 144 of them turned, every one exactly in its
+   box and every cell at its own `dy`. The tiles carry nothing to read a turn off - `road_5` is gravel either side of
+   three stone across its whole width, and the same at every length of it - so a wrong turn can only show as a
+   footprint, which is the thing this checks. **First look in a world:** the shoulder gravel lines, since a lane is
+   five across and its rows ten long, so a row laid a corner out breaks the shoulder or steps it sideways every ten
+   blocks; then a seam on a slope, each row's `dy` being its own and two rows able to stand a course apart; then a
+   bend where a turned row meets an unturned one, where a stray gravel block in the stone means two rows a block
+   apart. **Still to come in the pass:** the knoll and the hall on it;
 3. ~~the lanes as `RoadPlan` routes between pins~~ - **settled in step 2, and not with `RoadPlan`:** the lanes are
    plan rows of the pack's own tiles, so nothing is routed at raise time at all; `RoadPlan` stays for the country's
    roads, which run thousands of blocks and cross rivers;
@@ -86,7 +97,7 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    and the mustering hall's notes taken with it);
 6. the first generation, then the owner's look, then tweaks.
 **What is built:** the plan at version 3, the assembly pass (`/buckleburyplots raise`) with its two lanes, and the
-drawing. **What is not:** no piece is placed in a world, the hall is not lifted, the hedge and the High Hay are not
+drawing. **What is not:** no piece is placed in a world, the hall is not lifted, not one lane, hedge or Hay tile is
 laid, the old town still raises where it was and no chunk is cleared. **Seen:** the site's numbers off the sample and the
 drawing. **Not seen:** any of it in a world.
 
