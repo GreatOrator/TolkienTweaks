@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bucklebury's ribbon is sited and its plan drawn, and the town it replaces turns out to be a baked cut, not a
+  plan.** The site the owner approved - x 1,300..1,577 by z -3,620..-3,143, 278 by 478, 0.0% wet, 19 blocks of drop
+  and 55 off the Brandywine's bank - is drawn with the High Hay as two wavy runs from the river to the wood at the
+  north and the south and none down the river side, the lanes wandering in from the bridge's north gate and round
+  the hall's knoll, two farms by the water, the hobbit holes down both lanes, and Brandy Hall lifted 11 courses on a
+  three-ring knoll at the south. The draw is `docs/images/bucklebury-ribbon-plan.png`; the piece set that would stand
+  it exists (ten hole-shaped pieces - `hole_a`, `hole_b`, `hole_c`, `burrow`, `smial`, `ttmhouse_hobbit`,
+  `ttmhouse_hobbit_house_2`..`5` - the farms `carn_village_farm`, `byre`, `granary`, `dairy` and the pack's house
+  pieces, the hedge and lane tiles, and `wild_tent` for the big tent north-west of the hall), but the town the world
+  raises now is eighty 48-cube slabs of one 478 by 278 by 77 cut laid at grid offsets, so it cannot be turned into a
+  278 by 478 ribbon by moving a corner: the ribbon wants an assembly pass with a plot table, the way Michel Delving
+  has one, and that is the next piece of work. **Verified:** the site's numbers read box by box off the sample, and
+  the draw looked at. **Not seen:** nothing built, nothing moved, the old town still raising, no chunk cleared.
+
 - **Bucklebury's site is scouted and drawn, and it wants the bank strip rather than the wood's middle.** The
   reference sheet is a ribbon - the Brandywine down its west side with the bridge at the north end, lanes wandering
   south along the bank, the wood crowding the east, and the town's hill with Brandy Hall on it at the south - while
