@@ -145,9 +145,6 @@ def main():
     for run in (HAY_NORTH, HAY_SOUTH):
         lane(run, (28, 64, 30, 255), 9)
         lane(run, (48, 104, 48, 255), 5)
-    for points in LANES:
-        lane(points, (250, 220, 128, 255), 5)
-
     for grow, colour in ((66, (116, 164, 92, 60)), (42, (104, 152, 84, 85)), (16, (92, 140, 76, 110))):
         draw.ellipse([at(HALL[0] - grow, HALL[1] - grow + 30), at(HALL[0] + HALL[2] + grow,
                                                                   HALL[1] + HALL[3] + grow - 30)], fill=colour)
@@ -155,10 +152,16 @@ def main():
                    outline=(112, 56, 28, 255), width=3)
 
     for piece, x, z, wide_, deep_, _turn, _dy in plots:
+        if piece.startswith("road_"):
+            continue
         colour = ((150, 148, 96) if piece.startswith(("farm", "carn"))
                   else (176, 118, 86) if piece.startswith(("the tent", "silver"))
                   else (198, 152, 94))
         draw.rectangle([at(x, z), at(x + wide_, z + deep_)], fill=colour + (70,), outline=colour, width=2)
+    # The lanes are the plan's own road rows, so what is drawn here is what the assembly lays.
+    for piece, x, z, wide_, deep_, _turn, _dy in plots:
+        if piece.startswith("road_"):
+            draw.rectangle([at(x, z), at(x + wide_, z + deep_)], fill=(250, 220, 128, 120))
     for x, z, r in ((1508, -3490, 22), (1478, -3418, 16), (1332, -3130, 20)):
         draw.ellipse([at(x - r, z - r), at(x + r, z + r)], fill=(40, 104, 52, 120), outline=(24, 76, 40, 220))
 
@@ -166,7 +169,7 @@ def main():
     label(draw, 16, 12, "Bucklebury on the ribbon: the site approved, and what stands where", 24)
     label(draw, 18, 46, "x 1,300..1,577 by z -3,620..-3,143 (278 by 478), two blocks to the pixel", 15)
     if plots:
-        label(draw, 18, 68, "the plots are read from bucklebury.plots, each a piece's own box", 15)
+        label(draw, 18, 68, "the plots and the lanes are read from bucklebury.plots, each a piece's own box", 15)
     label(draw, *at(1196, -3390), "BRANDYWINE", 20)
     label(draw, *at(1560, -3520), "OLD FOREST", 20)
     label(draw, *at(1206, -3478), "the bridge", 15)
@@ -178,7 +181,7 @@ def main():
     label(draw, *at(HALL[0] + 128, HALL[1] + 42), "x %d..%d by z %d..%d"
           % (HALL[0], HALL[0] + HALL[2], HALL[1], HALL[1] + HALL[3]), 14)
     legend = [((255, 255, 255, 255), "the site"), ((28, 64, 30, 255), "the High Hay, river to wood"),
-              ((250, 220, 128, 255), "lanes, wandering"), ((198, 152, 94, 255), "hobbit holes"),
+              ((250, 220, 128, 255), "the lanes, as road tiles"), ((198, 152, 94, 255), "hobbit holes"),
               ((150, 148, 96, 255), "farms"), ((176, 118, 86, 255), "the tent"), ((40, 104, 52, 200), "copses")]
     for index, (colour, text) in enumerate(legend):
         row = image.size[1] - 268 + index * 24

@@ -136,6 +136,17 @@ def rect(corner, size, turn):
     return (x, z, sx, sz)
 
 
+def turn_cell(turn, size, x, z):
+    """A cell of a template where the piece's quarter turn puts it, relative to the piece's own corner."""
+    if turn == 90:
+        return (size[2] - 1 - z, x)
+    if turn == 180:
+        return (size[0] - 1 - x, size[2] - 1 - z)
+    if turn == 270:
+        return (z, size[0] - 1 - x)
+    return (x, z)
+
+
 def _inside(box, x, z):
     return box[0] <= x < box[0] + box[2] and box[1] <= z < box[1] + box[3]
 
@@ -290,6 +301,209 @@ def main(argv):
             notes.append("%s's %s front runs onto %s, so its door has a wall in front of it, not a lane"
                          % (piece, front, " and ".join(blocked)))
 
+    # --- the lanes: two through-lanes and a spur from every doorway --------------------------------
+    # The pack's own road tiles: ten long, one course thick, and three or five across. A lane is rows of them -
+    # a corner and a quarter turn each - so it is part of the same plan the pieces are, and the assembly lays it
+    # with the same call it lays a piece with. The two lanes are walked on a five-block lattice with every plot's
+    # box a wall, so they go round the byre and round Brandy Hall rather than through them; each doorway then gets
+    # one road_3 out of its frontage, which meets the lane the doorway's own side was walked to.
+    ROAD = {"road_5": (10, 5), "road_3": (10, 3)}    # the template: how long, how far across
+    STEP = 5                                          # the lattice a lane is walked on: half a tile
+    SPUR = 10                                         # a door's spur is one road_3, ten long
+    GATES = ((16, 100), (96, 460))                    # from the pin: the bridge's north gate, the south gate
+
+    for name, (length, across) in ROAD.items():
+        tile, _ = template(name)
+        if tuple(int(v) for v in tile) != (length, 1, across):
+            problems.append("%s is %s, and a lane tile here is ten long, one course thick and %d across"
+                            % (name, " by ".join(str(v) for v in tile), across))
+
+    fronts = []
+
+    for row in placed:
+        size, cells = sizes[row["piece"]], reads[row["piece"]]
+        for door in door_read(cells, size):
+            facing = rotate_dir(row["turn"], door["facing"])
+            x, z = turn_cell(row["turn"], size, door["lower"][0], door["lower"][2])
+            x += row["corner"][0]
+            z += row["corner"][1]
+            box = row["box"]
+            fx, fz = x, z
+            if facing == "east":
+                fx = box[0] + box[2]
+            elif facing == "west":
+                fx = box[0] - 1
+            elif facing == "north":
+                fz = box[1] - 1
+            else:
+                fz = box[1] + box[3]
+            if facing in ("east", "west"):
+                fz = max(box[1], min(fz, box[1] + box[3] - 1))
+            else:
+                fx = max(box[0], min(fx, box[0] + box[2] - 1))
+            fronts.append(dict(piece=row["piece"], box=box, door=(x, z), facing=facing, front=(fx, fz)))
+    fronts.sort(key=lambda front: (front["front"][1], front["front"][0]))
+
+    walls = [row["box"] for row in placed] + [HALL]
+    lowx, lowz = SITE[0], SITE[1]
+    spanx, spanz = SITE[2] // STEP, SITE[3] // STEP
+
+    def cell(i, j):
+        return (lowx + i * STEP, lowz + j * STEP)
+
+    def clear(i, j):
+        bx, bz = cell(i, j)
+        for wx, wz, ww, wd in walls:
+            if bx < wx + ww and wx < bx + STEP and bz < wz + wd and wz < bz + STEP:
+                return False
+        return True
+
+    def cell_of(x, z):
+        return ((x - lowx) // STEP, (z - lowz) // STEP)
+
+    def walk(start, end):
+        """Four ways over the lattice, a plot's box or the hall's a wall: a lane goes round a building, not through it."""
+        if not clear(*start) or not clear(*end):
+            return None
+        came, queue, head = {start: None}, [start], 0
+        while head < len(queue):
+            at = queue[head]
+            head += 1
+            if at == end:
+                break
+            for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nxt = (at[0] + di, at[1] + dj)
+                if nxt in came or not (0 <= nxt[0] < spanx and 0 <= nxt[1] < spanz):
+                    continue
+                if not clear(*nxt):
+                    continue
+                came[nxt] = at
+                queue.append(nxt)
+        if end not in came:
+            return None
+        path, at = [], end
+        while at is not None:
+            path.append(at)
+            at = came[at]
+        return path[::-1]
+
+    def tiles(path):
+        """The lattice path cut into road tiles, two cells a tile, the odd cell left overlapping its neighbour."""
+        out, at = [], 0
+        while at < len(path) - 1:
+            step = (path[at + 1][0] - path[at][0], path[at + 1][1] - path[at][1])
+            end = at + 1
+            while end + 1 < len(path) and (path[end + 1][0] - path[end][0],
+                                           path[end + 1][1] - path[end][1]) == step:
+                end += 1
+            for k in range(at, end, 2):
+                out.append((path[k], step))
+            at = end
+        return out
+
+    def waypoint(front):
+        """The cell a door's own spur reaches: one road_3 out from the frontage, ten long."""
+        fx, fz = front["front"]
+        if front["facing"] == "east":
+            return cell_of(fx + SPUR - 1, fz)
+        if front["facing"] == "west":
+            return cell_of(fx - SPUR + 1, fz)
+        if front["facing"] == "north":
+            return cell_of(fx, fz - SPUR + 1)
+        return cell_of(fx, fz + SPUR - 1)
+
+    def road_dy(box):
+        heights = [ground.at(cx, cz)["height"] for cx, cz in cells_of(box) if ground.covers((cx, cz, 1, 1))]
+        if not heights:
+            return None, None
+        return stats(heights)["middle"] - pin_ground, max(heights) - min(heights)
+
+    lane_rows, lane_notes = [], []
+    middle = lowx + SITE[2] // 2
+    for half, gates in (("west", (GATES[0], GATES[1])), ("east", (GATES[0], GATES[1]))):
+        mine = [front for front in fronts
+                if (front["front"][0] < middle) == (half == "west")]
+        route = [cell_of(lowx + gates[0][0], lowz + gates[0][1])]
+        for front in mine:
+            leg = walk(route[-1], waypoint(front))
+            if leg is None:
+                problems.append("the %s lane cannot reach %s's doorway at %d, %d"
+                                % (half, front["piece"], front["front"][0], front["front"][1]))
+                continue
+            route.extend(leg[1:])
+        leg = walk(route[-1], cell_of(lowx + gates[1][0], lowz + gates[1][1]))
+        if leg is None:
+            problems.append("the %s lane cannot reach the south gate" % half)
+        else:
+            route.extend(leg[1:])
+        for (i, j), step in tiles(route):
+            if step == (1, 0):
+                corner, turn = (lowx + i * STEP, lowz + j * STEP), 0
+            elif step == (-1, 0):
+                corner, turn = (lowx + (i - 1) * STEP, lowz + j * STEP), 0
+            elif step == (0, 1):
+                corner, turn = (lowx + i * STEP, lowz + j * STEP), 90
+            else:
+                corner, turn = (lowx + i * STEP, lowz + (j - 1) * STEP), 90
+            box = rect(corner, (ROAD["road_5"][0], 1, ROAD["road_5"][1]), turn)
+            dy, drop = road_dy(box)
+            if dy is None:
+                problems.append("the %s lane at %d, %d runs out of the survey window" % (half, corner[0], corner[1]))
+                continue
+            lane_rows.append(dict(piece="road_5", corner=list(corner), turn=turn, dy=dy, lane=half, box=box,
+                                  drop=drop))
+        mine_rows = [row for row in lane_rows if row["lane"] == half]
+        lane_notes.append("the %s lane is %d road_5 rows from z %d to %d, serving %d doorways"
+                          % (half, len(mine_rows), min(row["corner"][1] for row in mine_rows),
+                             max(row["corner"][1] for row in mine_rows) + ROAD["road_5"][1], len(mine)))
+
+    spur_rows = []
+    for front in fronts:
+        fx, fz = front["front"]
+        dx, dz = front["door"]
+        if front["facing"] == "east":
+            corner, turn = (fx, dz - 1), 0
+        elif front["facing"] == "west":
+            corner, turn = (fx - SPUR + 1, dz - 1), 0
+        elif front["facing"] == "north":
+            corner, turn = (dx - 1, fz - SPUR + 1), 90
+        else:
+            corner, turn = (dx - 1, fz + 1), 90
+        box = rect(corner, (ROAD["road_3"][0], 1, ROAD["road_3"][1]), turn)
+        dy, drop = road_dy(box)
+        if dy is None:
+            problems.append("%s's spur at %d, %d runs out of the survey window" % (front["piece"], corner[0], corner[1]))
+            continue
+        spur_rows.append(dict(piece="road_3", corner=list(corner), turn=turn, dy=dy, lane=front["piece"], box=box,
+                              drop=drop, front=front))
+
+    lanes = lane_rows + spur_rows
+    paved = set()
+    for row in lane_rows:
+        paved.update(cells_of(row["box"]))
+    for row in spur_rows:
+        end = row["front"]["front"]
+        face = row["front"]["facing"]
+        far = {"east": (end[0] + SPUR - 1, end[1]), "west": (end[0] - SPUR + 1, end[1]),
+               "north": (end[0], end[1] - SPUR + 1), "south": (end[0], end[1] + SPUR - 1)}[face]
+        if far not in paved:
+            problems.append("%s's spur ends at %d, %d, which no lane covers" % (row["front"]["piece"], far[0], far[1]))
+    for row in lanes:
+        for name, (wx, wz, ww, wd) in [(r["piece"], r["box"]) for r in placed] + [("Brandy Hall", HALL)]:
+            if any(wx <= cx < wx + ww and wz <= cz < wz + wd for cx, cz in cells_of(row["box"])):
+                problems.append("%s at %d, %d runs into %s" % (row["piece"], row["corner"][0], row["corner"][1], name))
+                break
+        wet = sum(1 for cx, cz in cells_of(row["box"])
+                  if ground.at(cx, cz)["flags"] & (RIVER | SHORE | SEA))
+        if wet:
+            problems.append("%s at %d, %d stands over %d wet column(s)"
+                            % (row["piece"], row["corner"][0], row["corner"][1], wet))
+        if row["drop"] > 2:
+            notes.append("%s at %d, %d falls %d blocks across its own ten, so its ends are two courses apart"
+                         % (row["piece"], row["corner"][0], row["corner"][1], row["drop"]))
+    for note in lane_notes:
+        notes.append(note)
+
     # --- the plan the assembly lays ------------------------------------------------------------
     def plan_text():
         header = [
@@ -304,7 +518,7 @@ def main(argv):
             "# tools/bucklebury_plots.py --write; do not edit it by hand.",
             "site %d %d %d %d" % (0, 0, SITE[2], SITE[3]),
         ]
-        for row in placed:
+        for row in placed + lanes:
             header.append("%s %d %d %d %d" % (row["piece"], row["corner"][0] - PIN[0], row["dy"],
                                               row["corner"][1] - PIN[1], row["turn"]))
         return "\r\n".join(header) + "\r\n"
@@ -380,6 +594,25 @@ def main(argv):
         "rows and writes it into the note beside the town, so a world that already has this plan is left alone and a "
         "world that does not lays it." % (PIN[0], PIN[1], pin_y))
     add()
+    add("## The lanes")
+    add()
+    add("Two lanes, walked on a five-block lattice with every plot's own box and Brandy Hall's a wall to them, so "
+        "they go round the byre and round the hall; then one `road_3` out of every doorway's frontage, ten long, "
+        "which meets the lane its own side was walked to. A lane is rows of the pack's own tiles - `road_5` is ten "
+        "long by five across, `road_3` ten by three, each one course thick - so a lane is part of the same plan the "
+        "pieces are, and the assembly lays it with the same call.")
+    add()
+    add("| lane | rows | from z | to z |")
+    add("| --- | --- | --- | --- |")
+    for half in ("west", "east"):
+        mine_rows = [row for row in lane_rows if row["lane"] == half]
+        add("| the %s lane | %d | %d | %d |" % (half, len(mine_rows), min(row["corner"][1] for row in mine_rows),
+                                                max(row["corner"][1] for row in mine_rows) + ROAD["road_5"][1]))
+    add("| the door spurs | %d | - | - |" % len(spur_rows))
+    add()
+    add("Every doorway gets its own spur, and each spur's far end is covered by the lane: %s."
+        % ("all %d check out" % len(spur_rows) if not any("spur ends" in p for p in problems) else "some do not"))
+    add()
     add("**Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts "
         "from but with no warp and no dress. No chunk of the site has been generated, nothing has been placed, and "
         "no block of the town has been walked.")
@@ -405,6 +638,13 @@ def main(argv):
                  ("  door %d up" % max(row["doors"]["step"])) if row["sit"] == "bottom" else "",
                  ("  front %d/%d" % (row["doors"]["on_front"], row["doors"]["count"]))
                  if row["doors"]["count"] else "  no door block"))
+    print("\n=== THE LANES (rows, from z, to z)")
+    for half in ("west", "east"):
+        mine_rows = [row for row in lane_rows if row["lane"] == half]
+        print("  the %-5s lane %3d road_5 rows, z %d..%d" % (half, len(mine_rows),
+                                                             min(row["corner"][1] for row in mine_rows),
+                                                             max(row["corner"][1] for row in mine_rows) + 5))
+    print("  the %d door spurs: road_3, ten long, each ending on its lane" % len(spur_rows))
     print("\n=== CHECKS")
     if problems:
         print("  FAILING:")
@@ -420,7 +660,10 @@ def main(argv):
         PLAN.write_text(plan_text(), encoding="utf-8", newline="")
         JSON.write_text(json.dumps(dict(site=list(SITE), pin=list(PIN), pin_ground=pin_ground, pin_y=pin_y,
                                         plots={"%s@%d,%d" % (r["piece"], r["corner"][0], r["corner"][1]): r
-                                               for r in placed}), indent=1) + "\n",
+                                               for r in placed},
+                                        lanes=[dict(name=r["piece"], lane=r["lane"], corner=list(r["corner"]),
+                                                    turn=r["turn"], dy=r["dy"]) for r in lanes]),
+                                      indent=1) + "\n",
                         encoding="utf-8", newline="\n")
         DOC.write_text(text, encoding="utf-8", newline="\r\n")
         print("\nwrote %s, %s and %s" % (PLAN.relative_to(HERE).as_posix(), JSON.relative_to(HERE).as_posix(),

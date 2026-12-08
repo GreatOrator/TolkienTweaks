@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bucklebury's lanes are plan rows, not a router.** The survey tool now measures the pack's road tiles first
+  (`road_5` is ten long, one course thick and five across; `road_3` ten by three, both long in x), copies the two it
+  uses into `structure/bucklebury/` so the plan resolves beside the pieces, walks two lanes on a five-block lattice
+  with every plot's box and Brandy Hall's a wall, cuts each walk into `road_5` rows, and gives each of the 15
+  doorways a `road_3` spur ten blocks long that ends on its lane. `BuckleburyPlots` lost the A* and everything it
+  needed - `walk`, `heuristic`, `straighten`, the blocked grid, the walls, `Front`, `fronts`, `stop`, `frontage`,
+  the gates, the hall's box as an obstacle - and the paving with it (`pave`, `paveSegment`, the kerb merge, `Cell`,
+  the lane columns): 924 lines to 449, and a lane is now laid by `lay()`, the same call that lays a piece, so what
+  `docs/images/bucklebury-ribbon-plan.png` shows is what the world gets. The town's 15 doorways face all four ways,
+  which is why the lanes weave rather than run straight. **Verified:** `./gradlew compileJava -x
+  createMinecraftArtifacts` exits 0; `tools/bucklebury_plots.py` reports 88 west and 92 east lane rows with all 15
+  plots dry and clear, 0 road tiles inside a plot or the hall, 0 over water, all 15 spurs ending on their lane, and
+  `tools/bucklebury_plan.py` draws the lanes from those rows. **Not seen:** a block of it in a world - the pass
+  cannot run headless.
+
 - **The Bucklebury plan carries no version number.** `bucklebury.plots` is the site line and its rows and nothing
   else, and `BuckleburyPlots`, `tools/bucklebury_plots.py` and `tools/bucklebury_plan.py` lost the number with it -
   the pass no longer has `PLAN_VERSION` to compare against, and the drawing's caption no longer names one. A version

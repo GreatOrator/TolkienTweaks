@@ -56,9 +56,23 @@ A piece's floor is the lowest course its doors stand at. y is the ground less th
 **What the pieces and the ground moved:**
 
 - smial moves +1, -1 from the drawing's 1370, -3226, to 1371, -3227: its own box is 16 by 19.
+- the west lane is 88 road_5 rows from z -3520 to -3160, serving 10 doorways.
+- the east lane is 92 road_5 rows from z -3520 to -3160, serving 5 doorways.
 
 ## The plan
 
 `structure/bucklebury/bucklebury.plots`: the site line, then one line a piece with its corner as blocks from the pin at 1300, -3620, its dy - the world y of the piece's course 0, less the pin's own block at 90 - and its quarter turns. No footprint is written: the width and the depth are the piece's own, which is what `tools/bucklebury_plan.py` reads when it draws, so the drawing and this table cannot disagree about a piece's size or its corner. **There is no version number:** the pass takes a fingerprint of these rows and writes it into the note beside the town, so a world that already has this plan is left alone and a world that does not lays it.
+
+## The lanes
+
+Two lanes, walked on a five-block lattice with every plot's own box and Brandy Hall's a wall to them, so they go round the byre and round the hall; then one `road_3` out of every doorway's frontage, ten long, which meets the lane its own side was walked to. A lane is rows of the pack's own tiles - `road_5` is ten long by five across, `road_3` ten by three, each one course thick - so a lane is part of the same plan the pieces are, and the assembly lays it with the same call.
+
+| lane | rows | from z | to z |
+| --- | --- | --- | --- |
+| the west lane | 88 | -3520 | -3160 |
+| the east lane | 92 | -3520 | -3160 |
+| the door spurs | 15 | - | - |
+
+Every doorway gets its own spur, and each spur's far end is covered by the lane: all 15 check out.
 
 **Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts from but with no warp and no dress. No chunk of the site has been generated, nothing has been placed, and no block of the town has been walked.
