@@ -16,8 +16,9 @@ All notable changes to this project will be documented in this file.
   The owner's south gate read filled for a file reason: the hedge tile goes down first and the gate over it, and a
   template's air is never placed, so the tile's hedge was still standing in the gate's own arch. `BuckleburyPlots` now
   reads the gate's file, takes every column whose lowest gate block stands over the row's course, and clears the wall
-  under it - a column with no gate block at all is opened to seven courses and the wall's lintel is left standing - and
-  does it only inside the wall tile's footprint, so a gate beside another run cannot notch it. Two more faults of the
+  under it - a column the gate has no block in at all is left alone, or the gate would take a twelve-wide
+  notch out of the hedge beside itself - and does it only inside the wall tile's footprint, so a gate
+  beside another run cannot notch it. Two more faults of the
   same kind: a row laid over air (the lane at Brandy Hall's side, which read as a bridge with a cave under it) now gets
   a foot, the first ground under it carried up through up to twelve courses of air; and `Drape.column` seals the courses
   a cut has opened under its own cap, so a terrace face with a cave behind it is a bank and not a hole. **Not seen in a

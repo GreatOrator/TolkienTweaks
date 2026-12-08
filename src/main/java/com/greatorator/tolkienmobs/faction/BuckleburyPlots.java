@@ -120,14 +120,6 @@ public final class BuckleburyPlots {
     private static final int CLEAR_BAND = 8;
     /** How far over a column's top the site clear looks for the country's growth, in blocks. */
     private static final int CLEAR_REACH = 28;
-    /**
-     * How tall a gate's opening is where its own file has no ceiling over that column, in courses.
-     * <p>
-     * A gate is a wooden frame in a hedge, and the hedge tile it is laid over is nine courses; its own arch is
-     * empty to the sky in the middle of it, so the tile's hedge has to come out to this height or the gate reads as
-     * filled. The courses above it are left standing, which is the hedge's own lintel over the opening.
-     */
-    private static final int GATE_HEIGHT = 7;
     /** How far under a row the pass will carry the ground up to it, in courses. */
     private static final int FOOT_REACH = 12;
     /** The gate of a hedge run: a plan row that opens the wall tile laid just before it. */
@@ -402,9 +394,10 @@ public final class BuckleburyPlots {
      * <p>
      * So the arch is cut back out, from the gate's own file rather than from a number: every column of the gate is read
      * for the lowest block it has, and a column whose lowest block stands over the row's own course is opened from that
-     * course up to just under it. A column the gate has no block in at all is opened to {@link #GATE_HEIGHT}, and the
-     * courses above that are left standing as the wall's lintel. Only columns inside the wall tile's own footprint are
-     * touched, so a gate beside another run cannot take a notch out of it.
+     * course up to just under it. A column the gate has no block in at all is not part of its frame, so
+     * the wall is left standing there: opened, the gate would take a twelve-wide notch out of the hedge.
+     * Only columns inside the wall tile's own footprint are touched, so a gate beside another run cannot
+     * notch it either.
      *
      * @return how many blocks of the wall were taken out of the opening
      */
@@ -450,12 +443,15 @@ public final class BuckleburyPlots {
         for (int x = 0; x < sizeX; x++) {
             for (int z = 0; z < sizeZ; z++) {
                 Integer bottom = lowest.get(((long) x << 32) | (z & 0xFFFFFFFFL));
-                int height = bottom == null ? GATE_HEIGHT : bottom;
-                if (height <= 0) continue;
+                // A column the gate has no block in is outside its own frame: the hedge stays, or the gate
+                // would cut a twelve-wide notch beside itself. The arch is the columns whose lowest
+                // block stands over the row's course.
+                if (bottom == null || bottom <= 0) continue;
+                int height = bottom;
                 int worldX = at.getX() + turnedX(piece.turn(), sizeX, sizeZ, x, z);
                 int worldZ = at.getZ() + turnedZ(piece.turn(), sizeX, sizeZ, x, z);
                 if (worldX < wall[0] || worldX > wall[2] || worldZ < wall[1] || worldZ > wall[3]) continue;
-                for (int y = at.getY(); y < at.getY() + Math.min(height, GATE_HEIGHT); y++) {
+                for (int y = at.getY(); y < at.getY() + height; y++) {
                     if (y >= level.getMaxY() || !level.hasChunkAt(cursor.set(worldX, y, worldZ))) continue;
                     if (level.getBlockState(cursor).isAir()) continue;
                     level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2 | 16);
