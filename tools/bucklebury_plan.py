@@ -3,17 +3,19 @@
 The owner approved the bank strip on 8 December 2026 - x 1,300..1,577 by z -3,620..-3,143, 278 by 478 - so the town
 moves off the Old Forest's middle onto the Brandywine's east bank, which is where `Reference/Buckland_Map.jpg` puts
 it: the river down the west side, the bridge at the north end, lanes wandering south, the wood crowding the east, and
-Brandy Hall on its knoll at the south. This draws that on the sample raster, and prints the plot table the assembly
-pass will read, so the plan can be argued about without a world.
+Brandy Hall on its knoll at the south. This draws that on the sample raster, and the plots it draws are the ones the
+assembly will lay: they are read out of `structure/bucklebury/bucklebury.plots` itself, the file
+`tools/bucklebury_plots.py --write` writes, with each footprint taken from the piece's own template. Nothing here has
+a table of its own to go stale against the survey's.
 
     python tools/bucklebury_plan.py                     draw docs/images/bucklebury-ribbon-plan.png
+    python tools/bucklebury_plan.py --table             print the plan's own rows
     python tools/bucklebury_plan.py --raster other.bin  draw from another sample
 
 The raster is `build/tmp/arda-map.bin`, which `tools/sampleprobe.gradle ardaSample` writes; two blocks to the pixel,
 window x 1,180..1,740 by z -3,700..-3,080. Nothing here reads a world, and nothing here builds.
 """
 import argparse
-import json
 import pathlib
 import sys
 
@@ -22,9 +24,11 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, "tools")
 import arda_map  # noqa: E402
+import doors  # noqa: E402
 
 OUT = "docs/images/bucklebury-ribbon-plan.png"
-SURVEYED = "tools/bucklebury_grounds.json"   # what tools/bucklebury_plots.py reads and places
+FOLDER = pathlib.Path("src/main/resources/data/tolkienmobs/structure/bucklebury")
+PLAN = FOLDER / "bucklebury.plots"     # the file the ribbon's assembly reads: the plots are drawn from it
 X0, X1 = 1180, 1740
 Z0, Z1 = -3700, -3080
 SCALE = 2
@@ -37,24 +41,38 @@ BANK = 1245      # the Brandywine's east bank about here
 HALL = (1400, -3252, 118, 103)
 HALL_LIFT = 11
 
-#: The plots: piece, corner (x, z), width, depth, turn (0, 90, 180, 270). The assembly pass reads this shape; the
-#: widths and depths are the placeholders the pieces fill, and each piece's own size is read from its file then.
-PLOTS = [
-    ("farm 1: carn_village_farm", 1306, -3466, 74, 54, 0),
-    ("farm 2: byre and granary", 1306, -3390, 62, 46, 0),
-    ("the tent: silver_tournament_pavilion", 1306, -3292, 43, 49, 0),
-    ("hobbit hole: hole_a", 1330, -3376, 26, 20, 90),
-    ("hobbit hole: hole_b", 1396, -3358, 26, 20, 90),
-    ("hobbit hole: hole_c", 1460, -3366, 24, 20, 270),
-    ("hobbit hole: burrow", 1502, -3340, 30, 26, 270),
-    ("hobbit hole: smial", 1352, -3304, 28, 24, 90),
-    ("hobbit hole: ttmhouse_hobbit", 1394, -3272, 22, 20, 90),
-    ("hobbit hole: hole_a", 1452, -3304, 26, 20, 270),
-    ("hobbit hole: hole_b", 1352, -3240, 26, 20, 90),
-    ("hobbit hole: smial", 1398, -3208, 28, 24, 90),
-    ("hobbit hole: burrow", 1470, -3182, 30, 26, 270),
-    ("hobbit hole: hole_c", 1330, -3190, 24, 20, 90),
-]
+PIN = (SITE[0], SITE[1])                 # the pin stands on the site's north-west corner
+
+
+def read_plan():
+    """The plots the assembly will lay, read out of the plan itself.
+
+    The plan writes a corner, a stand and a turn, never a footprint: the width and the depth are the piece's own,
+    read here from its template, so the drawing cannot disagree with the piece about either. The corner is written
+    as blocks from the pin, which is how a town moves with its pin; this adds it back.
+    """
+    if not PLAN.is_file():
+        return [], None, None
+    version, site, rows = None, None, []
+    for line in PLAN.read_text(encoding="utf-8").splitlines():
+        fields = line.split("#", 1)[0].split()
+        if not fields:
+            continue
+        if fields[0] == "version":
+            version = int(fields[1])
+        elif fields[0] == "site":
+            site = tuple(int(value) for value in fields[1:5])
+        else:
+            name, dx, dy, dz, turn = (fields[0], int(fields[1]), int(fields[2]), int(fields[3]),
+                                      int(fields[4]))
+            size, _ = doors.load(FOLDER / (name + ".nbt"))
+            wide, deep = size[0], size[2]
+            if turn in (90, 270):
+                wide, deep = deep, wide
+            rows.append((name, PIN[0] + dx, PIN[1] + dz, wide, deep, turn, dy))
+    return rows, version, site
+
+
 #: The two High Hay runs: from the river to the wood, wavy along the wood's own line, none down the river side.
 HAY_NORTH = [(BANK + 8, -3608), (1320, -3616), (1364, -3604), (1408, -3614), (1448, -3602), (1486, -3610),
              (1516, -3598), (WOOD + 2, -3606)]
@@ -90,21 +108,18 @@ def main():
     parser = argparse.ArgumentParser(description="Draw Bucklebury's ribbon plan on the sample raster.")
     parser.add_argument("--raster", default="build/tmp/arda-map.bin", help="the sample raster to draw on")
     parser.add_argument("--out", default=OUT, help="where the png goes")
-    parser.add_argument("--table", action="store_true", help="print the plot table as `piece x z w d turn` rows")
+    parser.add_argument("--table", action="store_true", help="print the plan's own rows, with each footprint read from its piece")
     args = parser.parse_args()
 
-    placed = pathlib.Path(SURVEYED)
-    read = json.loads(placed.read_text(encoding="utf-8")) if placed.is_file() else None
+    plots, version, site = read_plan()
+    if site and tuple(site[2:4]) != tuple(SITE[2:4]):
+        print("the plan's site is %d by %d and this drawing's is %d by %d" % (site[2], site[3], SITE[2], SITE[3]))
 
     if args.table:
-        if read:
-            for row in sorted(read["plots"].values(), key=lambda r: (r["corner"][1], r["corner"][0])):
-                print("%-30s %5d %6d %3d %3d %3d  y %d" % (row["piece"], row["corner"][0],
-                                                           row["corner"][1], row["box"][2], row["box"][3],
-                                                           row["turn"], row["y"]))
-        else:
-            for piece, x, z, wide, deep, turn in PLOTS:
-                print("%-30s %5d %6d %3d %3d %3d" % (piece, x, z, wide, deep, turn))
+        if not plots:
+            print("no plan at %s - write it with tools/bucklebury_plots.py --write" % PLAN.as_posix())
+        for name, x, z, wide, deep, turn, dy in plots:
+            print("%-30s %5d %6d %3d %3d %3d  dy %d" % (name, x, z, wide, deep, turn, dy))
         print("%-30s %5d %6d %3d %3d" % ("brandy hall", HALL[0], HALL[1], HALL[2], HALL[3]))
         return
 
@@ -141,10 +156,7 @@ def main():
     draw.rectangle([at(HALL[0], HALL[1]), at(HALL[0] + HALL[2], HALL[1] + HALL[3])],
                    outline=(112, 56, 28, 255), width=3)
 
-    boxes = ([(row["piece"], row["box"][0], row["box"][1], row["box"][2], row["box"][3])
-              for row in sorted(read["plots"].values(), key=lambda r: (r["corner"][1], r["corner"][0]))]
-             if read else PLOTS)
-    for piece, x, z, wide_, deep_ in boxes:
+    for piece, x, z, wide_, deep_, _turn, _dy in plots:
         colour = ((150, 148, 96) if piece.startswith(("farm", "carn"))
                   else (176, 118, 86) if piece.startswith(("the tent", "silver"))
                   else (198, 152, 94))
@@ -155,9 +167,9 @@ def main():
     label = arda_map.label
     label(draw, 16, 12, "Bucklebury on the ribbon: the site approved, and what stands where", 24)
     label(draw, 18, 46, "x 1,300..1,577 by z -3,620..-3,143 (278 by 478), two blocks to the pixel", 15)
-    if read:
-        label(draw, 18, 68, "the plots are the pieces' own boxes, set on the surveyed ground at plan version %d"
-              % read["version"], 15)
+    if plots:
+        label(draw, 18, 68, "the plots are read from bucklebury.plots at plan version %s, each a piece's own box"
+              % version, 15)
     label(draw, *at(1196, -3390), "BRANDYWINE", 20)
     label(draw, *at(1560, -3520), "OLD FOREST", 20)
     label(draw, *at(1206, -3478), "the bridge", 15)

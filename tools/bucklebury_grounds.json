@@ -11,7 +11,7 @@
  ],
  "pin_ground": 89,
  "pin_y": 90,
- "version": 1,
+ "version": 2,
  "plots": {
   "carn_village_farm@1306,-3466": {
    "piece": "carn_village_farm",

@@ -31,7 +31,7 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
 `tools/structure_view.py` at `docs/images/silver-tournament-pavilion.png`; its plot in the ribbon plan is 43 by 49 at
 1,306, -3,292.
 **The order of work, and it is this order:**
-1. **The plot table is written** - 8 December 2026 - at plan version 1,
+1. **The plot table is written** - 8 December 2026 - at plan version 2,
    `structure/bucklebury/bucklebury.plots`. `tools/bucklebury_plots.py` is the pass that wrote it: it reads each
    chosen piece's own size, its doors and their courses out of `structure/bucklebury/` (the ten pieces copied there
    from `micheldelving/`, the farm from `carndum/`), sets every one on the ground `ArdaMap.sample` puts under its
@@ -39,8 +39,11 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    result: 15 plots, all inside the site, all dry (0 wet columns of 132,884), clear of each other, of Brandy Hall's
    box and of both High Hay runs, and every piece with a door has one on its front. The site reads 84..104 and the
    pin's column stands at 89, so the pin's own block is 90 and every dy is against that.
-   `docs/bucklebury-ribbon-plots.md` is the sheet; `tools/bucklebury_grounds.json` is the same read, and
-   `tools/bucklebury_plan.py` now draws the pieces' own boxes from it.
+   `docs/bucklebury-ribbon-plots.md` is the sheet and `tools/bucklebury_grounds.json` is the same read.
+   **The drawing has no table of its own:** `tools/bucklebury_plan.py` reads `bucklebury.plots` itself and takes each
+   footprint from the piece's own `.nbt`, so a corner or a size cannot be right in one place and stale in the other -
+   and the plan writes its corners as blocks from the pin (`site 0 0 278 478`), which is how the assembly will read
+   them.
    **What the pieces changed:** the drawing's rectangles were placeholders - the byre is 50 by 41, not 62 by 46, and
    a hole is 16 by 15, not 26 by 20 - and the drawn south end had two plots inside Brandy Hall's box, so those were
    re-laid by hand round it rather than by the fitter. Every piece stands on its own lowest course, so nothing is

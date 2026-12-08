@@ -55,6 +55,6 @@ A piece's floor is the lowest course its doors stand at. y is the ground less th
 
 ## The plan
 
-`structure/bucklebury/bucklebury.plots`, plan version 1: the site line, then one line a piece with its corner from the pin, its dy - the world y of the piece's course 0, less the pin's own block at 90 - and its quarter turns. A pass that reads a different version lays the town again; the version is bumped whenever a corner, a turn or a stand changes here.
+`structure/bucklebury/bucklebury.plots`, plan version 2: the site line, then one line a piece with its corner as blocks from the pin at 1300, -3620, its dy - the world y of the piece's course 0, less the pin's own block at 90 - and its quarter turns. No footprint is written: the width and the depth are the piece's own, which is what `tools/bucklebury_plan.py` reads when it draws, so the drawing and this table cannot disagree about a piece's size or its corner. A pass that reads a different version lays the town again; the version is bumped whenever a corner, a turn or a stand changes here.
 
 **Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts from but with no warp and no dress. No chunk of the site has been generated, nothing has been placed, and no block of the town has been walked.

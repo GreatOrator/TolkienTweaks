@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The ribbon's plan drawing reads `bucklebury.plots` instead of keeping its own table of plots.** The placeholder
+  `PLOTS` list in `tools/bucklebury_plan.py` is gone: the drawing now reads the file the assembly will lay, one row a
+  piece, and takes each width and depth from the piece's own template - the plan writes no footprint at all - so the
+  drawing and the survey cannot disagree about a corner or a size, and a piece that is re-templated cannot leave the
+  drawing lying about its box. `--table` prints the plan's own rows for the same reason. The plan's corners are now
+  written as blocks from the pin, which is what its own header claimed and what a pin-relative reader will add back,
+  so the site line reads `site 0 0 278 478` and plan version goes to 2; nothing has read version 1, and no world has
+  laid a block from either. `tools/bucklebury_plots.py` also writes the doc's plan paragraph from the same header.
+  **Verified:** the drawing's fifteen rows reconstructed against `tools/bucklebury_grounds.json` with no disagreement
+  in footprint, corner, turn or stand; the plan redrawn and looked at; both passes run twice with identical output.
+  No Java changed, so nothing was compiled. **Not seen:** anything in a world.
+
 - **Bucklebury's ribbon has its plot table: fifteen pieces read from their own files and set on surveyed ground.**
   `tools/bucklebury_plots.py` is the pass, and `structure/bucklebury/bucklebury.plots` is what it writes at plan
   version 1. The pieces were copied into the town's own folder first - `hole_a`, `hole_b`, `hole_c`, `burrow`,

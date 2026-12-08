@@ -34,7 +34,7 @@ HERE = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE / "tools"))
 
 import doors as D  # noqa: E402
-import bucklebury_plan as PLANMOD  # noqa: E402  the approved site, the plots' intent, the High Hay
+import bucklebury_plan as PLANMOD  # noqa: E402  the approved site, the High Hay, the wood's edge
 
 FOLDER = HERE / "src/main/resources/data/tolkienmobs/structure/bucklebury"
 RASTER = HERE / "build/tmp/bucklebury-survey.bin"
@@ -49,7 +49,7 @@ HAY = [PLANMOD.HAY_NORTH, PLANMOD.HAY_SOUTH]
 
 MAGIC = 0x41524441
 LAND, RIVER, SHORE, SEA = 1, 2, 4, 8
-PLAN_VERSION = 1
+PLAN_VERSION = 2      # bumped when the corners became blocks from the pin, as the header says
 GAP = 3                                   # clear blocks between two plots
 HAY_CLEAR = 5                             # clear blocks from either High Hay run
 HALL_CLEAR = 4                            # clear blocks from Brandy Hall's box
@@ -293,18 +293,23 @@ def main(argv):
 
     # --- the plan the assembly lays ------------------------------------------------------------
     def plan_text():
-        out = ["# Bucklebury, as the ribbon's assembly lays it on the surveyed ground.",
-               "# One line a piece: name, then dx dy dz from the pin's own block at %d, %d, %d, then quarter"
-               % (PIN[0], pin_y, PIN[1]),
-               "# turns clockwise seen from above. y is the surveyed ground less the course of the block the piece",
-               "# stands on: one under the course its doors stand at, or the piece's own lowest course where it",
-               "# carries its bank. Written by tools/bucklebury_plots.py --write; do not edit it by hand.",
-               "version %d" % PLAN_VERSION,
-               "site %d %d %d %d" % SITE]
+        header = [
+            "# Bucklebury, as the ribbon's assembly lays it on the surveyed ground.",
+            "# One line a piece: name, then dx dy dz from the pin's own block at %d, %d, %d, then quarter"
+            % (PIN[0], pin_y, PIN[1]),
+            "# turns clockwise seen from above. x and z are blocks from the pin at the site's north-west corner, so a",
+            "# world that pins the town on its own ground moves every piece with it; dy is the world y of the piece's",
+            "# course 0, less the pin's own block. That y is the surveyed ground less the course the piece stands on:",
+            "# one under the course its doors stand at, or the piece's own lowest course where it carries its bank.",
+            "# No footprint is written - it is the piece's own, which is what the drawing reads. Written by",
+            "# tools/bucklebury_plots.py --write; do not edit it by hand.",
+            "version %d" % PLAN_VERSION,
+            "site %d %d %d %d" % (0, 0, SITE[2], SITE[3]),
+        ]
         for row in placed:
-            out.append("%s %d %d %d %d" % (row["piece"], row["corner"][0], row["dy"], row["corner"][1],
-                                           row["turn"]))
-        return "\r\n".join(out) + "\r\n"
+            header.append("%s %d %d %d %d" % (row["piece"], row["corner"][0] - PIN[0], row["dy"],
+                                              row["corner"][1] - PIN[1], row["turn"]))
+        return "\r\n".join(header) + "\r\n"
 
     # --- the doc ------------------------------------------------------------------------------
     out = []
@@ -370,9 +375,11 @@ def main(argv):
     add("## The plan")
     add()
     add("`structure/bucklebury/bucklebury.plots`, plan version %d: the site line, then one line a piece with its "
-        "corner from the pin, its dy - the world y of the piece's course 0, less the pin's own block at %d - and its "
-        "quarter turns. A pass that reads a different version lays the town again; the version is bumped whenever a "
-        "corner, a turn or a stand changes here." % (PLAN_VERSION, pin_y))
+        "corner as blocks from the pin at %d, %d, its dy - the world y of the piece's course 0, less the pin's own "
+        "block at %d - and its quarter turns. No footprint is written: the width and the depth are the piece's own, "
+        "which is what `tools/bucklebury_plan.py` reads when it draws, so the drawing and this table cannot disagree "
+        "about a piece's size or its corner. A pass that reads a different version lays the town again; the version "
+        "is bumped whenever a corner, a turn or a stand changes here." % (PLAN_VERSION, PIN[0], PIN[1], pin_y))
     add()
     add("**Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts "
         "from but with no warp and no dress. No chunk of the site has been generated, nothing has been placed, and "
