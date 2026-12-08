@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Shire's cells are drawn where the reference has no Shire, and the pins are where it does.** `tools/arda_cells.py`
+  draws `ArdaMap.draw()`'s fills and the pins of `Pins.SOURCE` over `Reference/ME_Terrain_albedo.png` through the
+  bake's own calibration, the way `arda_grid_overlay.py` measures its boxes, with the 512-block cell grid numbered so a
+  fill is read off the terrain. On `docs/images/arda-cells-reference.png` the drawn `SHIRE` (columns 8-11 by rows 19-21)
+  and `OLD_FOREST` (11-12 by 22) stand on the green and sand of the Brandywine's mouth, while Bucklebury, Bree,
+  Hobbiton and Michel Delving stand 2,000 to 4,700 blocks north on the reference's farmland west of the river, beside
+  the drawn mountains and the drawn bridge. The pins match the reference where the fills do not - Bucklebury's pin is
+  108 blocks east of the drawn Brandywine, as the books have the town on the river's east bank - so the fills are the
+  thing that is wrong. `Reference/withywindle.png` agrees in its own hand, with Buckland and the wood east of the river
+  at Bucklebury's latitude and the Barrow Downs beyond the wood; it is another map rather than a render of this world -
+  fitted to the drawn river with Brandy Hall on Bucklebury, its scale of 1.94 blocks to the pixel puts Bree's pin in the
+  middle of its wood - so it fixes the layout but not the blocks. Corrected cells, read off the reference in
+  `docs/images/arda-cells-corrected.png`: `SHIRE` 8-12 by 12-15, `OLD_FOREST` 13 by 13-14 and `BARROW_DOWNS` 14 by 14-15.
+  Bucklebury's cell, 12 by 13, falls in `SHIRE` because the grid is 512 blocks to the cell and Buckland is a strip
+  narrower than that; the wood is one cell wide so that Bree's cell, 14 by 13, stays Eriador's. **Not fixed:** no fill
+  and no course was changed - `docs/next-up.md` carries the numbers and the owner's call. **Seen:** the reference crops
+  and the pins on them; nothing sampled, nothing walked.
 - **The drawing's biomes, rivers and pins are one sheet, and it shows the Shire out of place.** `tools/arda_biomes.py`
   paints `ArdaMap.sample()` over a window - the country each column reads as, coloured by that country's own biome and
   named where it stands, with the drawn rivers, lakes and seas under it, the Withywindle drawn on top from its fine

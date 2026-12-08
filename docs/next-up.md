@@ -14,8 +14,16 @@ and the bridge at 1,230, -3,490. The Old Forest's `/tmtp` point, 1,280, 1,280, i
 so the Withywindle runs from it to the Brandywine's lower course at 262, 1,230 instead of past Bucklebury: the river
 is where the anchor is, not where the wood should be. `docs/images/arda-biomes.png` is the whole map - made by
 `tools/arda_biomes.py`, which paints `ArdaMap.sample()` with its biomes, rivers and pins - and
-`docs/images/arda-biomes-shire.png` is the close-up. **Not fixed:** no fill and no course was changed; moving
-`SHIRE`, `OLD_FOREST` and `BARROW_DOWNS` north and redrawing the Withywindle from the new anchor is the owner's call.
+`docs/images/arda-biomes-shire.png` is the close-up. **The fills are what is wrong, not the pins:**
+`tools/arda_cells.py` draws the fills and the pins of `Pins.SOURCE` over `Reference/ME_Terrain_albedo.png` through
+the bake's calibration, and on `docs/images/arda-cells-reference.png` the Shire's pins stand on the reference's
+farmland west of the Brandywine while the drawn cells stand on the river's mouth and the sand; Bucklebury's pin is
+108 blocks east of the drawn bridge, and the reference's wood is over the river from it, at Buckland. Read off that
+grid, `docs/images/arda-cells-corrected.png` proposes `SHIRE` at columns 8-12 by rows 12-15, `OLD_FOREST` at 13 by
+13-14 and `BARROW_DOWNS` at 14 by 14-15 - Bucklebury's cell, 12 by 13, falls in `SHIRE` because the grid is 512 blocks
+to the cell, and the wood is one cell wide so that Bree's cell, 14 by 13, stays Eriador's. **Not fixed:** no fill and
+no course was changed; moving `SHIRE`, `OLD_FOREST` and `BARROW_DOWNS` north and redrawing the Withywindle from the
+new anchor is the owner's call.
 
 **The Withywindle runs through the Old Forest, and the wood's two buildings can be pinned.** The stream is a
 bake of its own at three blocks to the pixel - `withywindle.png`, 448 by 150 cells - read inside its window
