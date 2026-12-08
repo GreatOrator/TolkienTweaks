@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Bucklebury plan carries no version number.** `bucklebury.plots` is the site line and its rows and nothing
+  else, and `BuckleburyPlots`, `tools/bucklebury_plots.py` and `tools/bucklebury_plan.py` lost the number with it -
+  the pass no longer has `PLAN_VERSION` to compare against, and the drawing's caption no longer names one. A version
+  was a second answer to a question the pass already answers exactly: `_plots.txt` holds a fingerprint of the plan's
+  rows beside the dimension and the pin, and `stands()` lays the town again when that fingerprint differs and leaves
+  it alone when it does not, so a moved corner, a changed turn or a different stand is a different plan and nothing
+  has to be bumped by hand to say so. It went 2 to 3 in a day for two corners no world had ever laid.
+  **Verified:** `./gradlew compileJava -x createMinecraftArtifacts` exits 0; `tools/bucklebury_plots.py --write` and
+  `tools/bucklebury_plan.py` both run and write the plan, the grounds file and the sheet without the line.
+  **Not seen:** a world reading it - the pass cannot run headless.
+
+
 - **The Bucklebury assembly pass exists, and its lanes are drawn from the doors rather than from the drawing.** New
   `faction/BuckleburyPlots.java` reads `structure/bucklebury/bucklebury.plots` at plan version 3, which it pins: a file
   at any other number is refused by name rather than guessed at. It awaits the ground a chunk a tick, stands each of

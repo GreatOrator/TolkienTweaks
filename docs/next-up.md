@@ -31,8 +31,8 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
 `tools/structure_view.py` at `docs/images/silver-tournament-pavilion.png`; its plot in the ribbon plan is 43 by 49 at
 1,306, -3,292.
 **The order of work, and it is this order:**
-1. **The plot table is written** - 8 December 2026 - at plan version 3 (version 2 was the corners as blocks from
-   the pin; version 3 moved two of them, see step 2),
+1. **The plot table is written** - 8 December 2026 - with its corners as blocks from the pin and no version beside
+   them (see step 2),
    `structure/bucklebury/bucklebury.plots`. `tools/bucklebury_plots.py` is the pass that wrote it: it reads each
    chosen piece's own size, its doors and their courses out of `structure/bucklebury/` (the ten pieces copied there
    from `micheldelving/`, the farm from `carndum/`), sets every one on the ground `ArdaMap.sample` puts under its
@@ -52,8 +52,8 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    granary's 3 - and the lane has to meet them.
 
 2. **The assembly pass exists** - 8 December 2026 - as `faction/BuckleburyPlots.java`, modelled on `MichelDelving`'s:
-   it reads `bucklebury.plots` at plan version 3 and refuses any other number by name, awaits the ground a chunk a
-   tick, stands every piece on its own lowest course (nothing buried; the byre's door is then 13 courses above the
+   it reads `bucklebury.plots`, which carries no version - the fingerprint of its rows, written into `_plots.txt`
+   beside the town, says whether a world already has this plan - awaits the ground a chunk a tick, stands every piece on its own lowest course (nothing buried; the byre's door is then 13 courses above the
    lane, the burrows' 6, the granary's 3), cuts the two lanes, then paves. Its command is `/buckleburyplots raise`,
    temporary until the old cut pass is retired in step 5, and its marker is `_plots.txt` beside the plan.
    **A lane is drawn from a door's frontage, not from the doorway:** the column just outside its own piece's wall,
@@ -68,7 +68,7 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    **What the replay changed:** the first routes refused five legs at the south end - the smial at 1,380, -3,226
    stood four blocks off Brandy Hall's wall, and the burrow at 1,352, -3,304 three off the tent's, and a five-wide
    lane needs more than that. Both corners moved in `tools/bucklebury_plots.py` (the fitter took them to 1,371,
-   -3,227 and 1,360, -3,304) and the plan went to version 3. `docs/images/bucklebury-ribbon-plan.png` is redrawn.
+   -3,227 and 1,360, -3,304). `docs/images/bucklebury-ribbon-plan.png` is redrawn.
    **Seen:** `./gradlew compileJava -x createMinecraftArtifacts` exits 0; `build/tmp/lane_check.py`, which replays
    the pass's own rules off-game over the survey raster, reads 5,426 lane columns with 2,107 kerbs, 0 columns inside
    any piece or Brandy Hall's box, 0 refused legs, 15 of 15 doorways with paving at their stop, lanes spanning x

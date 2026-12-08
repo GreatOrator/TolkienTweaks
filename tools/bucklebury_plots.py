@@ -49,7 +49,6 @@ HAY = [PLANMOD.HAY_NORTH, PLANMOD.HAY_SOUTH]
 
 MAGIC = 0x41524441
 LAND, RIVER, SHORE, SEA = 1, 2, 4, 8
-PLAN_VERSION = 3      # three: a corner moved, and the plan's corners are blocks from the pin
 GAP = 3                                   # clear blocks between two plots
 HAY_CLEAR = 5                             # clear blocks from either High Hay run
 HALL_CLEAR = 4                            # clear blocks from Brandy Hall's box
@@ -303,7 +302,6 @@ def main(argv):
             "# one under the course its doors stand at, or the piece's own lowest course where it carries its bank.",
             "# No footprint is written - it is the piece's own, which is what the drawing reads. Written by",
             "# tools/bucklebury_plots.py --write; do not edit it by hand.",
-            "version %d" % PLAN_VERSION,
             "site %d %d %d %d" % (0, 0, SITE[2], SITE[3]),
         ]
         for row in placed:
@@ -374,12 +372,13 @@ def main(argv):
         add()
     add("## The plan")
     add()
-    add("`structure/bucklebury/bucklebury.plots`, plan version %d: the site line, then one line a piece with its "
+    add("`structure/bucklebury/bucklebury.plots`: the site line, then one line a piece with its "
         "corner as blocks from the pin at %d, %d, its dy - the world y of the piece's course 0, less the pin's own "
         "block at %d - and its quarter turns. No footprint is written: the width and the depth are the piece's own, "
         "which is what `tools/bucklebury_plan.py` reads when it draws, so the drawing and this table cannot disagree "
-        "about a piece's size or its corner. A pass that reads a different version lays the town again; the version "
-        "is bumped whenever a corner, a turn or a stand changes here." % (PLAN_VERSION, PIN[0], PIN[1], pin_y))
+        "about a piece's size or its corner. **There is no version number:** the pass takes a fingerprint of these "
+        "rows and writes it into the note beside the town, so a world that already has this plan is left alone and a "
+        "world that does not lays it." % (PIN[0], PIN[1], pin_y))
     add()
     add("**Not seen in a world:** this is the drawing read off-game, through the same `ArdaMap` the generator starts "
         "from but with no warp and no dress. No chunk of the site has been generated, nothing has been placed, and "
@@ -420,7 +419,6 @@ def main(argv):
         PLAN.parent.mkdir(parents=True, exist_ok=True)
         PLAN.write_text(plan_text(), encoding="utf-8", newline="")
         JSON.write_text(json.dumps(dict(site=list(SITE), pin=list(PIN), pin_ground=pin_ground, pin_y=pin_y,
-                                        version=PLAN_VERSION,
                                         plots={"%s@%d,%d" % (r["piece"], r["corner"][0], r["corner"][1]): r
                                                for r in placed}), indent=1) + "\n",
                         encoding="utf-8", newline="\n")

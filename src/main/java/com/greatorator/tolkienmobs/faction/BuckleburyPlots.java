@@ -56,7 +56,7 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * <p>
  * The town on the east bank is a plan before it is a build. {@code tools/bucklebury_plots.py} reads every piece's own
  * file, sets it on the ground the sample puts under its plot, and writes
- * {@code data/tolkienmobs/structure/bucklebury/bucklebury.plots}: a version, the site, and one line a piece - its name,
+ * {@code data/tolkienmobs/structure/bucklebury/bucklebury.plots}: the site, and one line a piece - its name,
  * its corner and its stand as blocks from the pin at the site's north-west corner, and its quarter turns. This is the
  * pass that reads that file and puts it in a world, modelled on {@link MichelDelving}'s:
  * <ul>
@@ -89,16 +89,6 @@ public final class BuckleburyPlots {
     private static final String NAME = "bucklebury";
     private static final String PLAN = "/data/tolkienmobs/structure/" + NAME + "/bucklebury.plots";
     private static final String TEMPLATES = NAME + "/";
-    /**
-     * The plan version this pass lays.
-     * <p>
-     * Two is the first written with its corners as blocks from the pin, which is the reading below; one was absolute
-     * world coordinates under a header that said otherwise, and no world ever laid a block from it. Three moves a
-     * corner - the southern smial had four blocks between it and Brandy Hall's wall, and a five-wide lane needs more
-     * than four. A plan at another version is refused rather than guessed at, because a town laid from a corner read the
-     * wrong way is a town in the wrong place, which is worse than a town that waits.
-     */
-    private static final int PLAN_VERSION = 3;
     /** How much wall clock a tick of the pass may take, in milliseconds: the town's own quarter. */
     private static final double BUDGET_MS = 5.0D;
     /** How near a player has to be to the site for the world's own pass to raise it, in blocks. */
@@ -131,9 +121,8 @@ public final class BuckleburyPlots {
     private record Piece(String name, int dx, int dy, int dz, Rotation turn) {
     }
 
-    /** The plan as the pass lays it: the site's box, the version it was written at, and its fingerprint. */
-    private record Plan(int siteX, int siteZ, int wide, int deep, int version, List<Piece> pieces,
-                        String fingerprint) {
+    /** The plan as the pass lays it: the site's box, its pieces, and the fingerprint of the rows it was read from. */
+    private record Plan(int siteX, int siteZ, int wide, int deep, List<Piece> pieces, String fingerprint) {
     }
 
     /**
@@ -164,8 +153,10 @@ public final class BuckleburyPlots {
     /**
      * Reads the plan, once.
      * <p>
-     * Comments and blank lines are the file's own, so it stays a plan a hand can read. The version is checked against
-     * {@link #PLAN_VERSION} and a mismatch is an error with both numbers in it.
+     * Comments and blank lines are the file's own, so it stays a plan a hand can read. There is no version number: the
+     * rows are the answer, and the fingerprint taken of them as they are read is what {@link #stands} holds against the
+     * note a world keeps, so a plan whose corners, turns or stands changed is laid again and one that did not is left
+     * alone.
      */
     private static Plan plan() throws IOException {
         if (plan != null) return plan;
@@ -174,7 +165,6 @@ public final class BuckleburyPlots {
             List<String> lines = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))
                     .lines().toList();
             int[] site = null;
-            Integer version = null;
             List<Piece> pieces = new ArrayList<>();
             CRC32 crc = new CRC32();
             for (String line : lines) {
@@ -182,10 +172,6 @@ public final class BuckleburyPlots {
                 if (trimmed.isEmpty() || trimmed.startsWith("#")) continue;
                 crc.update(trimmed.getBytes(StandardCharsets.UTF_8));
                 String[] fields = trimmed.split("\\s+");
-                if ("version".equals(fields[0]) && fields.length >= 2) {
-                    version = Integer.parseInt(fields[1]);
-                    continue;
-                }
                 if ("site".equals(fields[0]) && fields.length >= 5) {
                     site = new int[]{Integer.parseInt(fields[1]), Integer.parseInt(fields[2]),
                             Integer.parseInt(fields[3]), Integer.parseInt(fields[4])};
@@ -195,14 +181,9 @@ public final class BuckleburyPlots {
                 pieces.add(new Piece(fields[0], Integer.parseInt(fields[1]), Integer.parseInt(fields[2]),
                         Integer.parseInt(fields[3]), turn(Integer.parseInt(fields[4]))));
             }
-            if (version == null) throw new IOException("the plan has no version line");
-            if (version != PLAN_VERSION) {
-                throw new IOException("the plan is version " + version + " and this pass lays " + PLAN_VERSION
-                        + "; write it again with tools/bucklebury_plots.py --write");
-            }
             if (site == null) throw new IOException("the plan has no site line");
             if (pieces.isEmpty()) throw new IOException("the plan has no pieces");
-            plan = new Plan(site[0], site[1], site[2], site[3], version, List.copyOf(pieces),
+            plan = new Plan(site[0], site[1], site[2], site[3], List.copyOf(pieces),
                     pieces.size() + "-" + Long.toHexString(crc.getValue()));
             return plan;
         }
@@ -391,8 +372,9 @@ public final class BuckleburyPlots {
             return null;
         }
         standing = new Standing(read);
-        LOGGER.info("Bucklebury's ribbon: {} pieces at plan version {} are to be laid at {}, then the lanes - when"
-                + " somebody is within {} blocks", read.pieces().size(), read.version(), PIN.toShortString(), REACH);
+        LOGGER.info("Bucklebury's ribbon: {} pieces from plan {} are to be laid at {}, then the lanes - when"
+                + " somebody is within {} blocks", read.pieces().size(), read.fingerprint(), PIN.toShortString(),
+                REACH);
         return standing;
     }
 

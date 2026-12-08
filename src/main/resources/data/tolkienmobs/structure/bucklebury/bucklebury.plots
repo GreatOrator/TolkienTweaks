@@ -6,7 +6,6 @@
 # one under the course its doors stand at, or the piece's own lowest course where it carries its bank.
 # No footprint is written - it is the piece's own, which is what the drawing reads. Written by
 # tools/bucklebury_plots.py --write; do not edit it by hand.
-version 3
 site 0 0 278 478
 carn_village_farm 6 -4 154 0
 byre 6 -2 230 270

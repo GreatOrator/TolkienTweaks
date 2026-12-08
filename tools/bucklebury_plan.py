@@ -52,15 +52,13 @@ def read_plan():
     as blocks from the pin, which is how a town moves with its pin; this adds it back.
     """
     if not PLAN.is_file():
-        return [], None, None
-    version, site, rows = None, None, []
+        return [], None
+    site, rows = None, []
     for line in PLAN.read_text(encoding="utf-8").splitlines():
         fields = line.split("#", 1)[0].split()
         if not fields:
             continue
-        if fields[0] == "version":
-            version = int(fields[1])
-        elif fields[0] == "site":
+        if fields[0] == "site":
             site = tuple(int(value) for value in fields[1:5])
         else:
             name, dx, dy, dz, turn = (fields[0], int(fields[1]), int(fields[2]), int(fields[3]),
@@ -70,7 +68,7 @@ def read_plan():
             if turn in (90, 270):
                 wide, deep = deep, wide
             rows.append((name, PIN[0] + dx, PIN[1] + dz, wide, deep, turn, dy))
-    return rows, version, site
+    return rows, site
 
 
 #: The two High Hay runs: from the river to the wood, wavy along the wood's own line, none down the river side.
@@ -111,7 +109,7 @@ def main():
     parser.add_argument("--table", action="store_true", help="print the plan's own rows, with each footprint read from its piece")
     args = parser.parse_args()
 
-    plots, version, site = read_plan()
+    plots, site = read_plan()
     if site and tuple(site[2:4]) != tuple(SITE[2:4]):
         print("the plan's site is %d by %d and this drawing's is %d by %d" % (site[2], site[3], SITE[2], SITE[3]))
 
@@ -168,8 +166,7 @@ def main():
     label(draw, 16, 12, "Bucklebury on the ribbon: the site approved, and what stands where", 24)
     label(draw, 18, 46, "x 1,300..1,577 by z -3,620..-3,143 (278 by 478), two blocks to the pixel", 15)
     if plots:
-        label(draw, 18, 68, "the plots are read from bucklebury.plots at plan version %s, each a piece's own box"
-              % version, 15)
+        label(draw, 18, 68, "the plots are read from bucklebury.plots, each a piece's own box", 15)
     label(draw, *at(1196, -3390), "BRANDYWINE", 20)
     label(draw, *at(1560, -3520), "OLD FOREST", 20)
     label(draw, *at(1206, -3478), "the bridge", 15)
