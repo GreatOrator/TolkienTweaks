@@ -69,11 +69,16 @@ PLOTS = [
     ("silver_tournament_pavilion", 1306, -3292, 0, "east", -2),
     ("burrow", 1360, -3304, 270, "east"),
     ("ttmhouse_hobbit", 1452, -3304, 0, "west"),
-    ("smial", 1391, -3275, 270, "east"),
+    ("smial", 1391, -3275, 270, "east", -4),
     ("hole_a", 1352, -3240, 90, "east"),
     ("hole_c", 1370, -3226, 270, "east"),
     ("hole_b", 1330, -3190, 270, "east"),
     ("hole_c", 1348, -3172, 270, "east"),
+    # The owner's note of 8 December 2026: a lot of road and little standing against it. Three more holes on the
+    # long empty frontages, one on the west lane and two on the east, each opening onto the lane it stands beside.
+    ("hole_b", 1362, -3478, 270, "east"),
+    ("hole_c", 1462, -3478, 90, "west"),
+    ("hole_a", 1462, -3530, 90, "west"),
 ]
 
 DIRS = {"north": (0, -1), "east": (1, 0), "south": (0, 1), "west": (-1, 0)}
@@ -692,10 +697,18 @@ def main(argv):
     # and the owner asked for a gate in it as well: the tile goes down first and its gate over it, the way a lane's
     # crossing is laid, so the pass opens the gate through the wall.
     CORNER = SITE[1] + SITE[3] - 9                  # the south line one bay in: z -3,151
+    # The wood's line's own band at the corner: a tile set four blocks west of where it stood, on the band the run
+    # below it was laid on, so the two meet flush. It was the owner's own read of the corner - "the right-hand piece
+    # of high hay is shifted ... if it were to move left 5-6 blocks, the gap would close" - and the gap was the
+    # triangle the shifted tile left between its west face, the corner tile's south face and the run's north end.
+    WOOD_BAND = hedge_band(CORNER - HEDGE_LONG + 1, 0, "z", PLANMOD.WOOD - HEDGE_DEEP, -1)   # 1,527, -3,166
+    # The gate is not the south line's any more: the owner stood on the wood's run at 1,527, -3,161 and at
+    # 1,531, -3,154 and asked for the gate nearest those blocks to be there. So the wood's tile is the one gated, and
+    # its gate takes the tile's own corner, so its twelve-block span runs from the corner down the run it joins.
     CORNER_TILES = [
-        ("hedge_wall", (1525 - HEDGE_LONG, CORNER), 0, True),        # 1,509, -3,151, under the gate
+        ("hedge_wall", (1525 - HEDGE_LONG, CORNER), 0, False),       # 1,509, -3,151, the south line's last tile
         ("hedge_wall_3", (1525, CORNER), 0, False),                  # 1,525, -3,151, the corner itself
-        ("hedge_wall_2", (PLANMOD.WOOD - HEDGE_DEEP, CORNER - 3), 90, False),   # 1,531, -3,154, the wood's line
+        ("hedge_wall_2", WOOD_BAND, 90, True),                       # 1,527, -3,151, the wood's line, gated
     ]
     for name, corner, turn, gated in CORNER_TILES:
         size, _ = template(name)
@@ -709,11 +722,14 @@ def main(argv):
         if not gated:
             continue
         gate_size, _ = template("hedge_gate")
-        gate = (corner[0] + (HEDGE_LONG - gate_size[0]) // 2, corner[1])
-        hay_rows.append(dict(piece="hedge_gate", corner=list(gate), turn=0, dy=dy,
-                             hedge="the corner of the ring", box=rect(gate, gate_size, 0), drop=drop))
+        # Centred along a south-line tile's sixteen; a turned tile's gate takes its corner instead, so the span runs
+        # from the corner down the run the tile joins.
+        gate = ((corner[0], corner[1] + HEDGE_LONG - gate_size[0]) if turn
+                else (corner[0] + (HEDGE_LONG - gate_size[0]) // 2, corner[1]))
+        hay_rows.append(dict(piece="hedge_gate", corner=list(gate), turn=turn, dy=dy,
+                             hedge="the corner of the ring", box=rect(gate, gate_size, turn), drop=drop))
         notes.append("the ring's south-east corner is closed at %d, %d, at %d, %d and at %d, %d, with the owner's"
-                     " gate at %d, %d cut into the south line's tile"
+                     " gate at %d, %d cut into the wood's line's tile"
                      % (CORNER_TILES[0][1][0], CORNER_TILES[0][1][1], CORNER_TILES[1][1][0],
                         CORNER_TILES[1][1][1], CORNER_TILES[2][1][0], CORNER_TILES[2][1][1], gate[0], gate[1]))
     for name in ("the High Hay, north", "the High Hay, south", "the ring, the wood's side",

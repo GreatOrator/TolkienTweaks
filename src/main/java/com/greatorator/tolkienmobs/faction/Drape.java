@@ -499,15 +499,20 @@ public final class Drape {
      * the ground inside its walls is, the build settled. Like the knoll it reads a list of boxes, because another
      * build's ground is that build's, and {@code bed} holds the columns of a plan's rows to their own course, so an
      * apron can never come up over the lane it is blending into.
+     * <p>
+     * {@code cut} says whether the apron may take ground down as well as carry it up. A burrow's file is the hill
+     * itself, so its ground is the ground and the apron both fills and cuts; a hobbit hole's file is a bank carried
+     * into a box, and a hole that stands a course or two proud wants its ground brought up to it, never a pit dug
+     * round it - so a hole's apron only fills.
      *
      * @return what came to, in columns: the ring's ground cut down and the dips filled
      */
-    public static Counts skirt(ServerLevel level, Box box, int ring, int[][] keep, int[][] bed) {
+    public static Counts skirt(ServerLevel level, Box box, int ring, int[][] keep, int[][] bed, boolean cut) {
         int wide = box.wide();
         int deep = box.deep();
         if (wide <= 0 || deep <= 0 || ring <= 0) return new Counts(0, 0, 0);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        int cut = 0;
+        int taken = 0;
         int filled = 0;
         for (int dx = -ring; dx < wide + ring; dx++) {
             for (int dz = -ring; dz < deep + ring; dz++) {
@@ -529,13 +534,13 @@ public final class Drape {
                 int course = bedAt(bed, x, z);
                 if (course != Integer.MIN_VALUE) cap = Math.min(cap, course);
                 if (surface > cap) {
-                    cut += column(level, cursor, x, z, surface, cap);
+                    if (cut) taken += column(level, cursor, x, z, surface, cap);
                 } else if (surface < cap) {
                     filled += lift(level, cursor, x, z, surface, cap);
                 }
             }
         }
-        return new Counts(cut, filled, 0);
+        return new Counts(taken, filled, 0);
     }
 
     /** The course a column's bed stands at, from the rows of a plan, or {@link Integer#MIN_VALUE} where none does. */

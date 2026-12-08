@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A gate's arch is cut by the gate's own air, so the gates open.** The cut took only the columns whose lowest block
+  stood over the row's course, and the pack's gate stands its own floor at that course across the doorway - so every
+  column of the opening was skipped and the tile's hedge stood in the arch, which is what the owner photographed as
+  the two south gates still full on 8 December 2026. `openArch` now reads the gate's cells and takes the hedge out
+  wherever the gate's own file is air, inside the wall tile's footprint and no further, so the door opens through the
+  wall it was laid in and the tile beside it keeps its hedge.
+- **The ring's south-east gate is in the wood's line, and the corner it opens is closed.** The gate stood at 1,509,
+  -3,151, sixteen blocks west of the blocks the owner stood on; it is now cut into the wood's line's tile at 1,527,
+  -3,151 and spans 1,527..1,533 by -3,162..-3,151, which holds both 1,527, -3,161 and 1,531, -3,154. The tile itself
+  had stood four east and three south of the run's own band, leaving the corner open between its west face and the
+  run's north end - the gap the owner read as the right-hand piece shifted and asked to move left five or six. It is
+  set on the run's band now and its sixteen runs south to the corner tile's face, so the two meet and the gate's
+  twelve-block span sits in the join.
+- **The hobbit holes are met by their ground, and the smial stands four lower.** `Drape.skirt` gains a fill-only mode,
+  and every `hole_*` and `smial` row gets the twelve-block apron the burrows got: the ground outside a hole's box is
+  carried up to the hole's own rim and eased back to the country, so a hole that stands a course or two proud is met
+  by a bank instead of standing on a plinth - the two the owner photographed on 8 December 2026. A hole's apron only
+  fills and never cuts, because a hole's file is a bank carried into a box and a hole set too low wants no pit dug
+  round it. The smial is set four courses down by hand: it stood four over its own ground.
+- **Three more hobbit holes stand against the lanes.** The owner's read of the town is a lot of road with little
+  against it, so the plan holds eighteen plots: `hole_b` at 1,362, -3,478 on the west lane, `hole_c` at 1,462,
+  -3,478 and `hole_a` at 1,462, -3,530 on the east one. Each is set so a door's nine-block spur reaches the lane's
+  own cell, so the plan's 549 road rows are unchanged and only six spur rows are added. **Not seen in a world:** a
+  compile, and the survey's own checks over all eighteen plots.
 - **The two burrows' cut faces are met by a bank, and the lane is never buried by one.** A burrow's file is a column
   of the hillside it was cut from, so its box ends in cut faces standing a course or two over the ground the lanes
   run on; the mound carved into the file only shapes what is inside the box. `Drape.skirt` is the apron for that: the

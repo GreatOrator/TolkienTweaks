@@ -30,6 +30,9 @@ Every piece read from its own file, every plot set on the ground the sample puts
 | hole_c | 15 by 10 by 16 | 0 | 1 | 1 | 1 | 0 | under its doors |
 | hole_b | 15 by 10 by 16 | 0 | 1 | 1 | 1 | 0 | under its doors |
 | hole_c | 15 by 10 by 16 | 0 | 1 | 1 | 1 | 0 | under its doors |
+| hole_b | 15 by 10 by 16 | 0 | 1 | 1 | 1 | 0 | under its doors |
+| hole_c | 15 by 10 by 16 | 0 | 1 | 1 | 1 | 0 | under its doors |
+| hole_a | 15 by 10 by 16 | 0 | none | 0 | 0 | 0 | under its doors |
 
 A piece's floor is the lowest course its doors stand at. y is the ground less the course the piece stands on - the block under those doors, or the piece's own lowest course where it carries its bank - so a piece laid on its bottom shows its doors `cap` courses above the lane, which is what the lane's ramp meets.
 
@@ -47,26 +50,30 @@ A piece's floor is the lowest course its doors stand at. y is the ground less th
 | silver_tournament_pavilion | 1306, -3292 | 1306, -3292 | kept | 43 by 49 | east | 89 | 88..89 | 87 | -3 |
 | burrow | 1360, -3304 | 1360, -3304 | kept | 32 by 26 | east | 94 | 93..94 | 94 | 4 |
 | ttmhouse_hobbit | 1452, -3304 | 1452, -3304 | kept | 28 by 29 | west | 99 | 99..99 | 99 | 9 |
-| smial | 1391, -3275 | 1391, -3275 | kept | 16 by 19 | east | 95 | 94..95 | 95 | 5 |
+| smial | 1391, -3275 | 1391, -3275 | kept | 16 by 19 | east | 95 | 94..95 | 91 | 1 |
 | hole_a | 1352, -3240 | 1352, -3240 | kept | 16 by 15 | east | 91 | 91..91 | 91 | 1 |
 | hole_c | 1370, -3226 | 1371, -3227 | +1, -1 | 16 by 15 | east | 93 | 92..93 | 93 | 3 |
 | hole_b | 1330, -3190 | 1330, -3190 | kept | 16 by 15 | east | 88 | 88..88 | 88 | -2 |
 | hole_c | 1348, -3172 | 1348, -3172 | kept | 16 by 15 | east | 89 | 89..90 | 89 | -1 |
+| hole_b | 1362, -3478 | 1362, -3478 | kept | 16 by 15 | east | 88 | 88..88 | 88 | -2 |
+| hole_c | 1462, -3478 | 1462, -3478 | kept | 16 by 15 | west | 93 | 93..93 | 93 | 3 |
+| hole_a | 1462, -3530 | 1462, -3530 | kept | 16 by 15 | west | 91 | 90..91 | 91 | 1 |
 
 **What the pieces and the ground moved:**
 
 - byre is set -4 course(s) by hand, off the ground its doors gave it.
 - burrow is set -3 course(s) by hand, off the ground its doors gave it.
 - silver_tournament_pavilion is set -2 course(s) by hand, off the ground its doors gave it.
+- smial is set -4 course(s) by hand, off the ground its doors gave it.
 - hole_c moves +1, -1 from the drawing's 1370, -3226, to 1371, -3227: its own box is 16 by 15.
 - the north gate's approach is 35 road_rural rows from z -3617 to the lane's head at 1315, -3,520.
-- the west lane is 220 road_rural rows from z -3521 to -3155, serving 9 doorways.
-- the east lane is 252 road_rural rows from z -3521 to -3155, serving 5 doorways.
+- the west lane is 220 road_rural rows from z -3521 to -3155, serving 10 doorways.
+- the east lane is 252 road_rural rows from z -3521 to -3155, serving 6 doorways.
 - the High Hay, north opens for the lane at 1303, -3620, its gate cut into the wall tile and not in its place.
 - the High Hay, north begins where the bank does: 1 tile(s) at its west end left in the water.
 - the High Hay, south opens for the lane at 1383, -3157, its gate cut into the wall tile and not in its place.
 - the High Hay, south begins where the bank does: 1 tile(s) at its west end left in the water.
-- the ring's south-east corner is closed at 1509, -3151, at 1525, -3151 and at 1531, -3154, with the owner's gate at 1511, -3151 cut into the south line's tile.
+- the ring's south-east corner is closed at 1509, -3151, at 1525, -3151 and at 1527, -3166, with the owner's gate at 1527, -3162 cut into the wood's line's tile.
 - the High Hay, north is 29 rows: 17 of the ring's hedge tiles and 12 piers.
 - the High Hay, south is 23 rows: 17 of the ring's hedge tiles and 6 piers.
 - the ring, the wood's side is 34 rows: 28 of the ring's hedge tiles and 6 piers.
@@ -76,7 +83,7 @@ A piece's floor is the lowest course its doors stand at. y is the ground less th
 - the ferry at 1206, -3163 stands at 1191, -3163 turned 180: its house, 9 by 20, on ground 83..84, and 234 of the slip's 300 column(s) in the water; its deck 85, dy -9.
 - Brandy Hall is a row of the plan, its floor 100: 11 courses over the pin's ground, on a knoll of 15840 columns filled and 0 cut, the ground under its box reading 92 to 100, its middle 96; it is turned 180, so its entrance faces the river and not the High Hay.
 - the hall's floor is the knoll's own crest as well as the lift: 100 is 11 over the pin's ground and the highest ground under the box, so the two readings agree.
-- 103 row(s) stand inside the hall's 12-block ring and climb its skirt - hedge_gate, hedge_wall, hedge_wall_2, hedge_wall_3, hedge_wall_5, road_rural - up to 6 course(s).
+- 104 row(s) stand inside the hall's 12-block ring and climb its skirt - hedge_gate, hedge_wall, hedge_wall_2, hedge_wall_3, hedge_wall_5, road_rural - up to 6 course(s).
 
 ## The plan
 
@@ -90,9 +97,9 @@ Two lanes, walked on a three-block lattice with every plot's own box and Brandy 
 | --- | --- | --- | --- |
 | the west lane | 220 | -3521 | -3155 |
 | the east lane | 252 | -3521 | -3155 |
-| the door spurs | 42 | - | - |
+| the door spurs | 48 | - | - |
 
-Every doorway gets its own spur, and each spur's far end is covered by the lane: all 42 check out.
+Every doorway gets its own spur, and each spur's far end is covered by the lane: all 48 check out.
 
 ## The hedge ring
 

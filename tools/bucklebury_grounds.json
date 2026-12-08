@@ -644,8 +644,8 @@
    "sit": "door",
    "doorless": false,
    "bottom": 0,
-   "y": 95,
-   "dy": 5,
+   "y": 91,
+   "dy": 1,
    "ground": 95,
    "box_ground": {
     "n": 304,
@@ -911,6 +911,185 @@
     "step": [
      1
     ]
+   },
+   "onto": []
+  },
+  "hole_b@1362,-3478": {
+   "piece": "hole_b",
+   "corner": [
+    1362,
+    -3478
+   ],
+   "turn": 270,
+   "front": "east",
+   "size": [
+    15,
+    10,
+    16
+   ],
+   "box": [
+    1362,
+    -3478,
+    16,
+    15
+   ],
+   "drawn": [
+    1362,
+    -3478
+   ],
+   "moved": [
+    0,
+    0
+   ],
+   "floor": 1,
+   "stand": 0,
+   "sit": "door",
+   "doorless": false,
+   "bottom": 0,
+   "y": 88,
+   "dy": -2,
+   "ground": 88,
+   "box_ground": {
+    "n": 240,
+    "low": 87,
+    "high": 88,
+    "middle": 88,
+    "mean": 87.6
+   },
+   "frontage": {
+    "n": 15,
+    "low": 88,
+    "high": 88,
+    "middle": 88,
+    "mean": 88.0
+   },
+   "doors": {
+    "count": 1,
+    "courses": [
+     1
+    ],
+    "on_front": 1,
+    "step": [
+     1
+    ]
+   },
+   "onto": []
+  },
+  "hole_c@1462,-3478": {
+   "piece": "hole_c",
+   "corner": [
+    1462,
+    -3478
+   ],
+   "turn": 90,
+   "front": "west",
+   "size": [
+    15,
+    10,
+    16
+   ],
+   "box": [
+    1462,
+    -3478,
+    16,
+    15
+   ],
+   "drawn": [
+    1462,
+    -3478
+   ],
+   "moved": [
+    0,
+    0
+   ],
+   "floor": 1,
+   "stand": 0,
+   "sit": "door",
+   "doorless": false,
+   "bottom": 0,
+   "y": 93,
+   "dy": 3,
+   "ground": 93,
+   "box_ground": {
+    "n": 240,
+    "low": 93,
+    "high": 95,
+    "middle": 94,
+    "mean": 93.6
+   },
+   "frontage": {
+    "n": 15,
+    "low": 93,
+    "high": 93,
+    "middle": 93,
+    "mean": 93.0
+   },
+   "doors": {
+    "count": 1,
+    "courses": [
+     1
+    ],
+    "on_front": 1,
+    "step": [
+     1
+    ]
+   },
+   "onto": []
+  },
+  "hole_a@1462,-3530": {
+   "piece": "hole_a",
+   "corner": [
+    1462,
+    -3530
+   ],
+   "turn": 90,
+   "front": "west",
+   "size": [
+    15,
+    10,
+    16
+   ],
+   "box": [
+    1462,
+    -3530,
+    16,
+    15
+   ],
+   "drawn": [
+    1462,
+    -3530
+   ],
+   "moved": [
+    0,
+    0
+   ],
+   "floor": 0,
+   "stand": 0,
+   "sit": "door",
+   "doorless": true,
+   "bottom": 0,
+   "y": 91,
+   "dy": 1,
+   "ground": 91,
+   "box_ground": {
+    "n": 240,
+    "low": 90,
+    "high": 91,
+    "middle": 91,
+    "mean": 91.0
+   },
+   "frontage": {
+    "n": 15,
+    "low": 90,
+    "high": 91,
+    "middle": 91,
+    "mean": 90.8
+   },
+   "doors": {
+    "count": 0,
+    "courses": [],
+    "on_front": 0,
+    "step": []
    },
    "onto": []
   }
@@ -5988,6 +6167,66 @@
   },
   {
    "name": "road_rural",
+   "lane": "hole_b",
+   "corner": [
+    1378,
+    -3473
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_b",
+   "corner": [
+    1381,
+    -3473
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_b",
+   "corner": [
+    1384,
+    -3473
+   ],
+   "turn": 0,
+   "dy": -1
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_c",
+   "corner": [
+    1459,
+    -3473
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_c",
+   "corner": [
+    1456,
+    -3473
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
+   "lane": "hole_c",
+   "corner": [
+    1453,
+    -3473
+   ],
+   "turn": 0,
+   "dy": 4
+  },
+  {
+   "name": "road_rural",
    "lane": "granary",
    "corner": [
     1378,
@@ -7279,16 +7518,6 @@
    "dy": 10
   },
   {
-   "name": "hedge_gate",
-   "run": "the corner of the ring",
-   "corner": [
-    1511,
-    -3151
-   ],
-   "turn": 0,
-   "dy": 10
-  },
-  {
    "name": "hedge_wall_3",
    "run": "the corner of the ring",
    "corner": [
@@ -7302,8 +7531,18 @@
    "name": "hedge_wall_2",
    "run": "the corner of the ring",
    "corner": [
-    1531,
-    -3154
+    1527,
+    -3166
+   ],
+   "turn": 90,
+   "dy": 8
+  },
+  {
+   "name": "hedge_gate",
+   "run": "the corner of the ring",
+   "corner": [
+    1527,
+    -3162
    ],
    "turn": 90,
    "dy": 8

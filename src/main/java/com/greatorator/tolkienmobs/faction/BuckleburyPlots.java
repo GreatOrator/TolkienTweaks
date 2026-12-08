@@ -46,7 +46,9 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Locale;
 import java.util.Map;
 import java.util.PriorityQueue;
@@ -116,8 +118,10 @@ public final class BuckleburyPlots {
     private static final String HALL = "brandyhall";
     /** The pieces whose cut faces the lane has to meet: the two burrows, each a column of the hill. */
     private static final String BURROW = "burrow";
-    /** How far out the ground round a burrow is carried to it, in blocks: the knoll's own ring. */
-    private static final int BURROW_RING = 12;
+    /** The hobbit holes, whose own bank stands a course or two proud of the ground a hole is set on. */
+    private static final java.util.Set<String> HOLES = java.util.Set.of("hole_a", "hole_b", "hole_c", "smial");
+    /** How far out the ground round a burrow or a hole is carried to it, in blocks: the knoll's own ring. */
+    private static final int APRON_RING = 12;
     /** The ring's reach when a plan does not name one: the number the tool writes into the plan's header. */
     private static final int HALL_RING = 12;
     /** How many bands of the site one step clears, a band being one block of its depth. */
@@ -421,7 +425,7 @@ public final class BuckleburyPlots {
             names[index] = palette.getCompoundOrEmpty(index).getStringOr("Name", "");
         }
         ListTag cells = tag.getList("blocks").orElseGet(ListTag::new);
-        Map<Long, Integer> lowest = new HashMap<>();
+        Set<Long> solid = new HashSet<>();
         for (int index = 0; index < cells.size(); index++) {
             CompoundTag cell = cells.getCompoundOrEmpty(index);
             int state = cell.getIntOr("state", -1);
@@ -430,33 +434,25 @@ public final class BuckleburyPlots {
             if (name.endsWith(":air") || name.endsWith("cave_air") || name.endsWith("void_air")) continue;
             ListTag pos = cell.getList("pos").orElseGet(ListTag::new);
             if (pos.size() < 3) continue;
-            int x = pos.getIntOr(0, 0);
-            int y = pos.getIntOr(1, 0);
-            int z = pos.getIntOr(2, 0);
-            long key = ((long) x << 32) | (z & 0xFFFFFFFFL);
-            Integer was = lowest.get(key);
-            if (was == null || y < was) lowest.put(key, y);
+            solid.add(cellKey(pos.getIntOr(0, 0), pos.getIntOr(2, 0), pos.getIntOr(1, 0)));
         }
         Vec3i shape = size(level, piece.name());
         if (shape == null) return 0;
         int sizeX = shape.getX();
+        int sizeY = shape.getY();
         int sizeZ = shape.getZ();
         BlockPos at = PIN.offset(piece.dx(), piece.dy(), piece.dz());
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int opened = 0;
         for (int x = 0; x < sizeX; x++) {
             for (int z = 0; z < sizeZ; z++) {
-                Integer bottom = lowest.get(((long) x << 32) | (z & 0xFFFFFFFFL));
-                // A column the gate has no block in is outside its own frame: the hedge stays, or the gate
-                // would cut a twelve-wide notch beside itself. The arch is the columns whose lowest
-                // block stands over the row's course.
-                if (bottom == null || bottom <= 0) continue;
-                int height = bottom;
                 int worldX = at.getX() + turnedX(piece.turn(), sizeX, sizeZ, x, z);
                 int worldZ = at.getZ() + turnedZ(piece.turn(), sizeX, sizeZ, x, z);
                 if (worldX < wall[0] || worldX > wall[2] || worldZ < wall[1] || worldZ > wall[3]) continue;
-                for (int y = at.getY(); y < at.getY() + height; y++) {
-                    if (y >= level.getMaxY() || !level.hasChunkAt(cursor.set(worldX, y, worldZ))) continue;
+                for (int y = 0; y < sizeY; y++) {
+                    if (solid.contains(cellKey(x, z, y))) continue;
+                    int course = at.getY() + y;
+                    if (course >= level.getMaxY() || !level.hasChunkAt(cursor.set(worldX, course, worldZ))) continue;
                     if (level.getBlockState(cursor).isAir()) continue;
                     level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2 | 16);
                     opened++;
@@ -464,6 +460,11 @@ public final class BuckleburyPlots {
             }
         }
         return opened;
+    }
+
+    /** One cell of a template, packed into a long: x, then z, then y, so a set of them is cheap to ask. */
+    private static long cellKey(int x, int z, int y) {
+        return ((long) x << 42) | ((long) z << 21) | (y & 0x1FFFFF);
     }
 
     /**
@@ -895,7 +896,7 @@ public final class BuckleburyPlots {
         int[][] beds = rowBeds(level, this.read);
         int[][] keep = this.builds == null ? new int[0][] : this.builds;
         for (Piece piece : this.read.pieces()) {
-            if (!piece.name().equals(BURROW)) continue;
+            if (!piece.name().equals(BURROW) && !HOLES.contains(piece.name())) continue;
             Vec3i size = size(level, piece.name());
             if (size == null) continue;
             boolean turned = piece.turn() == Rotation.CLOCKWISE_90 || piece.turn() == Rotation.COUNTERCLOCKWISE_90;
@@ -904,9 +905,11 @@ public final class BuckleburyPlots {
             BlockPos at = PIN.offset(piece.dx(), piece.dy(), piece.dz());
             Drape.Box box = new Drape.Box(at.getX(), at.getY(), at.getZ(),
                     at.getX() + wide - 1, at.getZ() + deep - 1);
-            Drape.Counts counts = Drape.skirt(level, box, BURROW_RING, keep, beds);
-            LOGGER.info("Bucklebury's ribbon: the burrow at {} is met by the lane - {} column(s) cut, {} filled, out"
-                    + " to {} blocks", at.toShortString(), counts.cut(), counts.filled(), BURROW_RING);
+            boolean burrow = piece.name().equals(BURROW);
+            Drape.Counts counts = Drape.skirt(level, box, APRON_RING, keep, beds, burrow);
+            LOGGER.info("Bucklebury's ribbon: the {} at {} is met by the lane - {} column(s) cut, {} filled, out to"
+                            + " {} blocks", piece.name(), at.toShortString(), counts.cut(), counts.filled(),
+                    APRON_RING);
         }
     }
 
