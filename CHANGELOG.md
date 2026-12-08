@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Bucklebury's drawing loses the lanes it no longer draws.** `tools/bucklebury_plan.py` carried the old `LANES`
+  table and the `lane()` helper that drew them with a Catmull-Rom stroke; the drawing has read the plan's own road rows
+  since the lanes became rows, so both were dead, and so was `BRIDGE`, whose only reader was the table. Removed, with
+  no change to the sheet - the png comes out byte for byte the same. `smoothed` stays: `tools/bucklebury_plots.py`
+  reads the drawn High Hay lines through it to set the hedge's bays. **Verified:** both tools compile and
+  `tools/bucklebury_plan.py` rewrites the sheet unchanged.
+
+- **Bucklebury's hedge tiles are reported where they fall across a slope.** A hedge tile stands on one course as a
+  lane tile does, and a lane tile that falls more than two blocks along its own length is already noted; the ring is now
+  read the same way, one note per hedge tile, gate or pier that falls more than two blocks across its own length.
+  **One tile trips it:** `hedge_wall_2` at 1,527, -3,446 falls three blocks over its sixteen, so its ends stand two
+  courses apart - the rest of the ring falls two or less. **Verified:** `tools/bucklebury_plots.py --write` prints that
+  note and every other check still passes.
+
 - **Bucklebury's turned rows are checked against the game's own rotation.** Every plan row is laid by moving its
   corner back by the depth its quarter turn carries across and handing that origin to the template as both corner and
   pivot, and nothing off-game had tested that arithmetic on a 10 by 5 tile. `tools/sampleprobe/.../RotateProbe.java`,

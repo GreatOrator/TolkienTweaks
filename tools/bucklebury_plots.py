@@ -615,6 +615,13 @@ def main(argv):
     hay_rows += hedge_run(EAST_HAY, "z", PLANMOD.WOOD - HEDGE_DEEP, -1, "the ring, the wood's side")
 
     for row in hay_rows:
+        # A hedge stands on one course as a lane does, so a tile whose own line falls more than a course cannot be
+        # set flat: report it where the road tiles are reported, with the length it falls across.
+        length = HEDGE_DEEP if row["piece"] == PIER else HEDGE_LONG
+        if row["drop"] is not None and row["drop"] > 2:
+            notes.append("%s at %d, %d falls %d blocks across its own %s, so its ends are two courses apart"
+                         % (row["piece"], row["corner"][0], row["corner"][1], row["drop"],
+                            {5: "five", 12: "twelve", 16: "sixteen"}.get(length, str(length))))
         if row["piece"] == "hedge_gate":
             continue          # a gate is where the lane ends, so the two meet by design
         for other in lane_rows + spur_rows:

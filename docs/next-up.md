@@ -76,7 +76,10 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    line, and a third run down the wood's side to close the ring. The west is the Brandywine's own bank and stays open,
    so the ring is three runs and the water is the fourth; the run begins where the bank does (the tiles over the river
    are left off), and a lane that ends on the hedge gets the pack's gate in the wall tile's place. 83 rows: 28 north,
-   21 south, 34 the wood's side.
+   21 south, 34 the wood's side. A hedge tile stands on one course as a lane tile does, and its own sixteen blocks
+   can fall across a slope: the ring is reported where the roads are, one note a tile that falls more than two blocks
+   along its own length, and today one does - `hedge_wall_2` at 1,527, -3,446 falls three over its sixteen, so its
+   ends are two courses apart.
    **The turned rows are checked against vanilla's own rotation, off the game:** every row is laid by handing the
    template an origin moved back by the depth its turn carries across, and nothing had tested that arithmetic - so
    `./gradlew -I tools/sampleprobe.gradle ardaRotate` runs the game's own `StructureTemplate.transform` over every cell

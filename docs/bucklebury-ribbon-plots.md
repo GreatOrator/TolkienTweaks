@@ -61,6 +61,7 @@ A piece's floor is the lowest course its doors stand at. y is the ground less th
 - the High Hay, north begins where the bank does: 1 tile(s) at its west end left in the water.
 - the High Hay, south opens for the lane at 1383, -3157.
 - the High Hay, south begins where the bank does: 1 tile(s) at its west end left in the water.
+- hedge_wall_2 at 1527, -3446 falls 3 blocks across its own sixteen, so its ends are two courses apart.
 - the High Hay, north is 28 rows: 16 of the ring's hedge tiles and 12 piers.
 - the High Hay, south is 21 rows: 16 of the ring's hedge tiles and 5 piers.
 - the ring, the wood's side is 34 rows: 28 of the ring's hedge tiles and 6 piers.

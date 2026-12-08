@@ -34,7 +34,6 @@ Z0, Z1 = -3700, -3080
 SCALE = 2
 #: The approved site: 278 wide by 478 deep.
 SITE = (1300, -3620, 278, 478)
-BRIDGE = (1230, -3490)
 WOOD = 1536      # the Old Forest's west edge, a cell boundary
 BANK = 1245      # the Brandywine's east bank about here
 #: Brandy Hall, 118 by 103, on its knoll at the ribbon's south end, lifted eleven courses.
@@ -76,14 +75,6 @@ HAY_NORTH = [(BANK + 8, -3608), (1320, -3616), (1364, -3604), (1408, -3614), (14
              (1516, -3598), (WOOD + 2, -3606)]
 HAY_SOUTH = [(BANK + 8, -3152), (1318, -3160), (1360, -3148), (1404, -3158), (1446, -3146), (1488, -3154),
              (1518, -3142), (WOOD + 2, -3150)]
-#: The lanes: the bridge road, the bank lane, the cross lane east, and the ring that climbs the hall's knoll.
-LANES = [
-    [(BRIDGE[0] + 10, BRIDGE[1] + 8), (1268, -3470), (1296, -3436), (1320, -3406)],
-    [(1320, -3406), (1352, -3360), (1326, -3306), (1360, -3252), (1338, -3198), (1372, -3164)],
-    [(1352, -3360), (1410, -3336), (1470, -3348), (1520, -3320)],
-    [(1372, -3164), (1420, -3190), (1470, -3252), (1440, -3310), (1390, -3330), (1352, -3290), (1360, -3230),
-     (1372, -3164)],
-]
 LAKE = "blue"
 
 
@@ -131,9 +122,6 @@ def main():
 
     def at(x, z):
         return ((x - X0) * SCALE, (z - Z0) * SCALE)
-
-    def lane(points, colour, width):
-        draw.line([at(x, z) for x, z in smoothed(points)], fill=colour, width=width, joint="curve")
 
     left, top, wide, deep = SITE
     right, bottom = left + wide, top + deep
