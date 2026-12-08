@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Brandy Hall's lift is the knoll's own crest, and the plan now proves it.** The floor was set at 100 as eleven courses
+  over the pin's ground (89 + 11); the ground under the hall's box reaches exactly 100, so the two readings of "lifted
+  eleven courses" - eleven over the pin, or the knoll's own high ground - are the same number and nothing had to move.
+  What the survey adds is that 64 of the box's 12,154 columns are at that crest, the box's middle is 96 and its low
+  corner 92, so the hall stands on the crest of a broad skirt rather than on a four-course platform: the fill is 0 to 8
+  courses across the box, its middle 4 under the floor. `tools/bucklebury_plots.py` now prints both readings together
+  and says outright when they stop agreeing, so a re-survey that moves the pin or the crest shows up before a block is
+  laid. **Verified:** the plan's rows are unchanged - same hall row, same 294 rows - and the sheet gains the two notes.
+
 - **Bucklebury has its hall on a knoll of its own.** Brandy Hall is no longer the old cut's to stand: the plan holds it
   as its last row, `brandyhall` at the new box x 1,400..1,517 by z -3,252..-3,149, its floor at 100 - eleven courses
   over the pin's ground, the lift the owner settled - and the pass builds the knoll under it before a row is laid,

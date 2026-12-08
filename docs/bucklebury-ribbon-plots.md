@@ -65,7 +65,8 @@ A piece's floor is the lowest course its doors stand at. y is the ground less th
 - the High Hay, north is 28 rows: 16 of the ring's hedge tiles and 12 piers.
 - the High Hay, south is 21 rows: 16 of the ring's hedge tiles and 5 piers.
 - the ring, the wood's side is 34 rows: 28 of the ring's hedge tiles and 6 piers.
-- Brandy Hall is a row of the plan, its floor 100: 11 courses over the pin's ground, on a knoll of 15840 columns filled and 0 cut, the ground under its box reading 92 to 100.
+- Brandy Hall is a row of the plan, its floor 100: 11 courses over the pin's ground, on a knoll of 15840 columns filled and 0 cut, the ground under its box reading 92 to 100, its middle 96.
+- the hall's floor is the knoll's own crest as well as the lift: 100 is 11 over the pin's ground and the highest ground under the box, so the two readings agree.
 - 50 row(s) stand inside the hall's 12-block ring and climb its skirt - hedge_gate, hedge_wall, hedge_wall_2, hedge_wall_3, hedge_wall_5, road_3, road_5 - up to 6 course(s).
 
 ## The plan

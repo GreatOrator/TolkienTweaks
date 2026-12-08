@@ -710,8 +710,21 @@ def main(argv):
         climbed = max(climbed, row["dy"] - was)
 
     notes.append("Brandy Hall is a row of the plan, its floor %d: %d courses over the pin's ground, on a knoll of %d"
-                 " columns filled and %d cut, the ground under its box reading %d to %d"
-                 % (hall_floor, PLANMOD.HALL_LIFT, filled, cut, min(hall_ground), max(hall_ground)))
+                 " columns filled and %d cut, the ground under its box reading %d to %d, its middle %d"
+                 % (hall_floor, PLANMOD.HALL_LIFT, filled, cut, min(hall_ground), max(hall_ground),
+                    sorted(hall_ground)[len(hall_ground) // 2]))
+    # The lift and the knoll's own high ground are two readings of one number, and this plan is only right while they
+    # agree: eleven courses over the pin's ground is 100, and 100 is the highest ground under the box. A re-survey that
+    # moves either the pin or the crest would leave the hall on a filled platform of its own making, or cut into its
+    # crest, and this says so before a block is laid.
+    crest = max(hall_ground)
+    if hall_floor == crest:
+        notes.append("the hall's floor is the knoll's own crest as well as the lift: %d is %d over the pin's ground and"
+                     " the highest ground under the box, so the two readings agree" % (hall_floor, PLANMOD.HALL_LIFT))
+    else:
+        notes.append("the hall's floor %d is %d course(s) over the ground's own crest under its box (%d): the lift and"
+                     " the knoll's high ground no longer agree, so the hall stands on built ground"
+                     % (hall_floor, hall_floor - crest, crest))
     if graded:
         kinds = sorted({row["piece"] for row in graded})
         notes.append("%d row(s) stand inside the hall's %d-block ring and climb its skirt - %s - up to %d course(s)"

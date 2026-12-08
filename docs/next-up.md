@@ -99,7 +99,11 @@ by 49 and 5,007 blocks, converted from his `creativemode.structure` export by `t
    `tools/bucklebury_plots.py` writes it as the plan's last row (`brandyhall 100 10 368 0`), the template copied into
    the town's own folder beside the tiles. The pass builds its knoll before a row of the plan is laid: the columns
    under the box filled or cut to the floor, the twelve blocks out of it eased back to the country by a smoothstep -
-   15,840 columns filled, 0 cut, the ground under the box reading 92 to 100. A build's own box is left out of the
+   15,840 columns filled, 0 cut, the ground under the box reading 92 to 100 with its middle at 96. **The lift and the
+   knoll are one number:** 100 is eleven over the pin's ground *and* the highest ground under the box, so the hall sits
+   on the knoll's own crest rather than on a platform of its own making - 64 of the box's 12,154 columns reach it, the
+   rest of the box filled up to 4 courses short of it, and `tools/bucklebury_plots.py` says so every run and would say
+   the opposite if a re-survey moved either the pin or the crest. A build's own box is left out of the
    knoll, so the smial west of the hall keeps the stand its doors gave it and the hill rises behind it, and the plan
    grades the 50 lane and hedge tiles that stand inside the ring to the same eased line, up to six courses, so they
    climb the skirt instead of being buried by it. **Not seen in a world:** the knoll, the hall and the graded tiles are
