@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Tom Bombadil's house stands again, one block north of its old pin and at the height the owner read.** The house
+  refused to load, and the log said why: the pin at 1,799, 98, -3,105 would not take
+  `tolkienmobs:key_structures/tombom` because 1,824, -3,081 is water at 98. The wood's move took the Withywindle with
+  it and put the box's own south-east corner in the stream - 1,824 and 1,825 on -3,081 are the two wet columns of the
+  27 by 25 footprint - so the pin moves one north to 1,799, 99, -3,106. The box now runs x 1,799..1,825 by
+  z -3,106..-3,082, no column of it is water, and its corner is one block off the stream. The y is the block the
+  owner stood in, 99, one over the podzol at 98 that the wood grows there; the seat still measures the ground under
+  the footprint, so the pin's y is a target and not a measurement. `docs/next-up.md` carries the new numbers.
+  **Checked:** both wet columns and the ground under the box read out of `run/saves/Chapter 2` with the mod's own
+  `tools/world_height.py` - podzol at 98, short grass at 99, water at 98 across the box's corner; `compileJava`
+  exit 0. **Not seen in a world:** nothing was raised, so the house standing on the new pin is the next look's to say.
+
 - **The last two Bree figures that still said 124 say 100, and the page lists what every pointer reads now.**
   `docs/builds.md` still gave the town at 2,276, 131, -3,322 and the milestone at 2,031, 124, -3,374, and `Marks`'
   comment on the town's mark did not say the town had come down. Both rows are 24 lower - 2,276, 107, -3,322 and

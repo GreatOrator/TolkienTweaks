@@ -322,14 +322,18 @@ public final class Pins extends SavedData {
             Map.entry(Departure.walkPin(10), new BlockPos(5095, 95, -3464)),
             // The wood's two, on the owner's own word of 8 December 2026: the ground he stood on beside the river he
             // wants them by, and pinned so a world raises them without anybody standing them first. A pin is the
-            // corner a template is laid from - its north-west one - so Tom's house runs 1,799..1,825 by -3,105..-3,081
-            // and Old Man Willow 1,764..1,786 by -3,046..-3,024. The Withywindle was drawn to their banks: the house's
-            // south-east corner comes 1.1 blocks off the water and the willow's 1.9, and the /tmtp oldforest jump 21.5
-            // blocks off it. Tom's pin is four west and two south of the block he stood on, 1,802, 98, -3,103, because
-            // his own box would otherwise stand two and a half blocks into the stream; the willow's is his own block
-            // exactly, the cut growing east and south from his feet at 1,764, 93, -3,046. The y is the grass under
-            // them - a seat measures the ground under the footprint, so it is a target rather than a measurement.
-            Map.entry(Sites.TOMBOM, new BlockPos(1799, 98, -3105)),
+            // corner a template is laid from - its north-west one - so Tom's house runs 1,799..1,825 by -3,106..-3,082
+            // and Old Man Willow 1,764..1,786 by -3,046..-3,024. The Withywindle was drawn to their banks: the willow's
+            // east edge comes 1.9 blocks off the water, and the /tmtp oldforest jump 21.5 blocks off it. Tom's pin is
+            // three west and three south of the block he stood on, 1,802, 99, -3,103, because his own box would
+            // otherwise stand two and a half blocks into the stream; the willow's is his own block exactly, the cut
+            // growing east and south from his feet at 1,764, 93, -3,046. The y is the block a walker stands in, one over
+            // the podzol the wood grows there at 98 - a seat measures the ground under the footprint, so it is a target
+            // rather than a measurement. The pin was one block south of this until 8 December 2026, when the wood's move
+            // left the box's own south-east corner in the stream: 1,824 and 1,825 on -3,081 are water at 98, and a
+            // footprint with water under it took no house at all. One north, every column is dry and the corner is one
+            // block off the water.
+            Map.entry(Sites.TOMBOM, new BlockPos(1799, 99, -3106)),
             Map.entry(Sites.OLD_MAN_WILLOW, new BlockPos(1764, 93, -3046))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));

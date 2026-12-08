@@ -208,10 +208,13 @@ a window of x 1,152..2,016 by z -3,288..-2,688 - read inside that window ahead o
 `river()`, `waterCell()` and `riverCell()`. It rises at 1,848, -3,140 in the wood's north-east and runs 341 blocks
 south past the two builds to join the Brandywine's eastern channel at 1,678, -2,864, nine blocks across, falling
 the whole way from 21,376 raw to 16,815; the `/tmtp oldforest` anchor at 1,792, -3,072 is 21.5 blocks off the
-water now, where it used to be the source itself. `Pins.SOURCE` carries both builds - Tom's house at 1,799, 98,
--3,105 and Old Man Willow at 1,764, 93, -3,046 - so every world raises them without a pin being walked, the house
+water now, where it used to be the source itself. `Pins.SOURCE` carries both builds - Tom's house at 1,799, 99,
+-3,106 and Old Man Willow at 1,764, 93, -3,046 - so every world raises them without a pin being walked, the house
 with the dome clear and the twelve-block ring and the willow with neither: its file's air is passed over and the
-wood crowds it. `/tmpin build tombom` and `/tmpin build willow` still move either one. Drawn in
+wood crowds it. The house's pin moved one north on 8 December 2026: the wood's move had put the box's own
+south-east corner in the stream at 1,824 and 1,825 on -3,081, so the pin's box is x 1,799..1,825 by -3,106..-3,082
+now, dry on every column and one block off the water, and its y is the block the owner stood in, one over the
+podzol at 98. `/tmpin build tombom` and `/tmpin build willow` still move either one. Drawn in
 `docs/images/arda-withywindle.png` by `tools/arda_withywindle.py`, which reads the masks and the fill rather than a
 world. **Seen:** the fine sheet block by block along the course, the 8-block sample at the head, the bend, the
 mouth, the anchor and both pins, and the drawing. **Not seen:** a chunk generated at either build, the willow laid,
