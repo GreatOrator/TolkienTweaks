@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The burrow's square top is a mound, and a template can now be edited by its own blocks.** `burrow.nbt` came in as a
+  box - a plateau at course 11 with three cut faces standing square where the cut left them - so its top is carved down:
+  1,566 blocks off 13,312 (11,746 left), the crest kept at its own 11 and the north, west and east edges carried to 3
+  over eight blocks with the corners rounded, the south left alone because the piece already falls that way and its
+  garden and door are there. What came off: 412 grass, 335 dirt, 320 stone, 195 cobblestone, 112 andesite, 106 mossy
+  cobblestone, 43 smooth sandstone, 19 plants, 7 stone bricks, 9 steps and slabs, and 5 of gravel and sand. 100
+  columns were left whole at what the build stands - 53 of leaves, 19 barrels, 12 planks, 9 slabs, 4 stairs, 2 moss
+  carpet - so no tree or prop is left in the air, and no column was cut nearer than a course to its own rooms, so the
+  burrow stays sealed. The edit is `tools/template_edit.py`, a writer beside `doors.py`'s reader: it edits a template's
+  blocks through `grab_build`'s NBT, writes it, and reads the file back - its size, one block a column, every state on
+  the palette - before the write is trusted, and a second run takes nothing. **Not seen in a world:** the file and the
+  check.
 - **The ribbon's pieces are set where the owner saw them in game, and its three gates are its own.** The byre is four
   courses lower and the tournament tent two, the burrow at 1,462, -3,395 three, all by hand in `tools/bucklebury_plots.py`
   - a piece standing proud of its ground is not something a height sample can answer. The boxy `smial` at the town's
