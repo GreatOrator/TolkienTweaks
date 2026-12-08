@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The knoll's copse columns are counted, because a trunk leaves a pit.** The knoll reads a column's height with the
+  leaves ignored, so a trunk's own column reads the trunk and is left exactly as it stands while its neighbours rise:
+  one pit at each trunk, as deep as the fill there. On this ground 88% of the ring's 18,034 columns are filled at least a
+  course - up to nine at the hall's own wall, nothing in the ring's outer two - so a copse at the hall's edge would be a
+  well and one at the ring's rim would not. The columns under a crown are filled from the ground the crown stands on,
+  and where the fill is deep enough it reaches the leaves, which is the grass plate in a crown the owner photographed and
+  asked to stop. The survey carries no trees (its flags are land, river, shore and sea), so neither the pits nor the
+  plates can be counted off the drawing: the raise now counts both - columns left at a tree, and columns filled under a
+  crown - and logs them beside the knoll's own numbers. Nothing about where a block goes changed.
+  **Verified:** `compileJava` exits 0. **Not seen in a world:** the counts are compiled only, and no copse has been
+  dressed yet, so how many pits a world has is still an open number.
+
 - **Brandy Hall's lift is the knoll's own crest, and the plan now proves it.** The floor was set at 100 as eleven courses
   over the pin's ground (89 + 11); the ground under the hall's box reaches exactly 100, so the two readings of "lifted
   eleven courses" - eleven over the pin, or the knoll's own high ground - are the same number and nothing had to move.
