@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The `/tmcity` walkthrough is the 330-piece cut's.** `docs/commands.md` still walked a reader through the
+  584-piece city: 554 x 244 x 512 with its corner at 5200, 75, -3370 and no floor under it, and a worldgen
+  assembly that is no longer registered. It now gives the shipped cut - 330 pieces, 544 by 384 by 177 - the
+  owner's site at 6587, 142, -3736 with the generator's floor laid under it, the crown at 318, feet at 143 or
+  below, four bands rather than six, and the raise `CityCommands.rouse` makes within 160 blocks of the box.
+  **Checked:** the figures are read off `rivendell.parts` (12 by 8 tiles, four bands) and `Pins.SOURCE`;
+  `compileJava` exit 0.
 - **The city's cut is wholly in the jar, and nothing of it is read from beside the game directory.** Every
   line of `rivendell.parts` names a piece the jar holds - three hundred and thirty of them, 81 MB under
   `data/tolkienmobs/structure/rivendell` - so a player gets the city from the pack alone, and the only other

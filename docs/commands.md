@@ -248,22 +248,22 @@ Arda only: the pin is read by the campaign's own placement, so the caller has to
 # Standing Rivendell in a world
 
 What it needs: the mod itself, which carries the cut (330 pieces, `rivendell.parts`, `rivendell.npcs`), a
-world with cheats, and creative or op 2. The city is **554 x 244 x 512**, and its lowest corner is planted at the
-caller's feet, so **the feet must be at y 76 or below**: above that the top bands are left out with a
+world with cheats, and creative or op 2. The city is **544 x 177 x 384**, and its lowest corner is planted at the
+caller's feet, so **the feet must be at y 143 or below**: above that the top bands are left out with a
 message rather than laid.
 
-1. **Pick the ground.** In Arda, Rivendell is pinned at `5200, 75, -3370` (`Pins.SOURCE`): the low corner of
-   the 554 by 512 footprint, on ground the city was scouted against. No floor is cut for it any more
-   (`PLANTED = false` in `ArdaMap`), so the drawn ground is what it stands on. To look at it, `/execute in
-   tolkienmobs:arda run tp @s 5477 100 -3114` and let yourself fall. You do not have to stand on the corner:
-   in Arda the pin decides where the city goes, so `/tmcity origin` puts the cut's low corner on
-   5200, 75, -3370 from whatever block you are on: the 554 by 512 footprint covers x 5200..5753 by
-   z -3370..-2859, the crown at 318, one block under the ceiling. In any other world, pick flat ground with 554 x 512 clear and
-   feet at or below 76.
+1. **Pick the ground.** In Arda, Rivendell is pinned at `6587, 142, -3736` (`Pins.SOURCE`): the low corner of
+   the 544 by 384 footprint, at the site the owner chose on 3 December 2026. Its own valley floor is laid there
+   (`PLANTED = true` in `ArdaMap`), so the city stands on the generator's floor at 142 rather than on the drawn
+   ground. To look at it, `/execute in tolkienmobs:arda run tp @s 6587 160 -3736`. You do not have to stand on
+   the corner: in Arda the pin decides where the city goes, so `/tmcity origin` puts the cut's low corner on
+   6587, 142, -3736 from whatever block you are on: the 544 by 384 footprint covers x 6587..7130 by
+   z -3736..-3353, the crown at 318, one block under the ceiling. In any other world, pick flat ground with
+   544 x 384 clear and feet at or below 143.
 
 2. **Plant it.** `/tmcity origin`. Whatever ground was there stays around it; the city replaces its own box
    and underpins the bottom band with dirt.
-3. **Raise it.** `/tmcity summon` for the whole city in one word (long stall), or `/tmcity band 1` six times
+3. **Raise it.** `/tmcity summon` for the whole city in one word (long stall), or `/tmcity band 1` four times
    to watch it come up band by band from the bottom.
 4. **Stand its people.** `summon` does this already; otherwise `/tmcity folk`.
 5. **Blend the shoulder and open the water.** `/tmcity apron` re-runs the shoulder and reports the counts —
@@ -276,8 +276,9 @@ message rather than laid.
 6. **Walk it.** `/tmcity goto`, then `/tmcity status` for which band it is on and whether the shoulder is done.
 7. **After a re-cut.** Replace the folder, `/tmcity relay`, `/tmcity band 8`, and `/tmcity apron` again.
 
-**What ships now.** The cut is in the jar and the world generates the city itself: `TolkienStructures.RIVENDELL` is
-one of the assemblies in `TolkienStructureProvider`, at the same pinned anchor (5200, 75, -3370) and in the Imladris
-and Trollshaws biomes, so a fresh world has Rivendell without a command. `/tmcity` remains for looking at a re-cut band
-by band, and the marker file is the world's own; a generated city has none, and the hands read the
-structure start in the pin's chunk instead.
+**What ships now.** The cut is in the jar and a world raises the city without a command: `CityCommands.rouse`
+watches the pin at `6587, 142, -3736` and, once a player comes within 160 blocks of the city's box, lays the cut a
+piece every four ticks over the floor the generator puts there (`ArdaMap.PLANTED`, on since 3 December 2026). No
+structure generates it - `TolkienStructureProvider.ASSEMBLIES` is empty - so `/tmcity` remains the hand for a
+re-cut band by band, and the marker file is the world's own; a city raised from the pin has none, and the hands
+take the corner from `Pins.SOURCE` when the world holds no marker.
