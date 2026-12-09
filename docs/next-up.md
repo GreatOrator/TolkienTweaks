@@ -6,6 +6,43 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The Shirriff's hat is worn, and the six stand at Bucklebury's three gates.** 9 December 2026, and the owner's
+first look found the hat broken and two gates empty; both are fixed and neither has been seen standing yet.
+**The hat** is `tolkienmobs:shirriff_hat`, a registered item whose model is the owner's own file, drawn on the head bone
+by the held-item layer `HumanRender.holdItem` - the badge's layer, with the badge's lift and scale still applied to the
+badge alone (the hat's entry is `ItemDisplayContext.HEAD` and skips both). Whose head is read from a synched int 0-6 on
+`HobbitEntity` (`SHIRRIFFS`, `shirriff()`, `setShirriff()`), which is also what `HobbitRender.textureFor` reads the
+skin from, so the hat goes with the person rather than with the clothes: `hobbit_shirriff_1..6` are the only heads that
+wear it. **Its first look failed:** three of the brim's UVs sat off the left edge of the 128 by 128 sheet, the bake threw
+"Cannot compute translucency out of bounds" and every shirriff drew the purple missing-model square - `dbf341bf` slides
+those three rectangles onto the sheet at the width they had. **Still owed: the look.** The model is authored in the
+head's own space (brim at y 31-32 over a head top of 32) and drawn with no shift, so its height and size on the head are
+unverified; and the sheet is opaque all over, its brim UVs on one flat area, so the brim reads as a single colour - that
+wants a repaint or a moved UV if it is not the hat he meant.
+**The watch** is `faction/Shirriffs`: six `HobbitEntity` with no brain, posed by `TableIdle` like the halls' staff,
+posted two at each of the three hedge gates once `BuckleburyPlots.complete` is true, each pair speaking one of ten
+Shire lines to a player who comes within reach, once a visit. **Its first look found two gates empty:** the pass read
+its ground only from chunks already loaded and the gates are 460 blocks apart, so the north gate (1,303, 90, -3,620) and
+the south-east gate (1,527, 98, -3,162) read as bare ground and said so every ten seconds, while the south gate, where
+the owner stood, was posted; and the pair was looked for a fixed two blocks either side of the plan's corner, which for
+the south-east gate is the wood's own hedge. `c8797b59` asks for a column's chunk, sweeps along the wall up to eight
+blocks each way taking the pair nearest the doorway, and reads eight courses under the plan's course for a gate set on
+a bank. **The gates are `Shirriffs.Gate` rows** carrying the line each opening runs along - east to west for both High
+Hay gates, north to south for the owner's gate in the wood's line - so a re-plan that moves a wall wants those numbers
+read again.
+**How the gate ground was checked with no world:** a throwaway Python reader over
+`run/saves/Chapter 2/dimensions/tolkienmobs/arda/region` (anvil and NBT by hand, `build/tmp/watch_ground*.py`) runs the
+same search and finds a pair at all three - 1,307/1,309, 90, -3,618 on grass; 1,382/1,384, 92, -3,159 on grass; and
+1,525, 99 at -3,163 and -3,161 on podzol. That reader is also the cheapest way to check any other placement against
+that save.
+**What the next session should look at:** load `Chapter 2`, walk to 1,303, 90, -3,620 and to 1,527, 98, -3,162 and see
+two shirriffs at each. The log should carry three `Bucklebury: shirriff N stands inside the gate at ...` lines and no
+`no ground for the watch` line. Then the hat's height on the head, the pair's facing, and the greeting as a player comes
+up. The pair already standing at the south gate in that save is left where it was posted - the held radius is 24 - so
+only the two empty gates take a new pair.
+**Housekeeping for the next session:** `Roads.java` is still modified in the tree (the owner's Bucklebury re-route, not
+to be committed), `beorn.png` is staged but uncommitted, and the Argonath schematic is untracked.
+
 **Bucklebury is re-sited on its ribbon, and the town wants assembling from pieces rather than laid from its cut.**
 The owner's site of 8 December 2026 is x 1,300..1,577 by z -3,620..-3,143, 278 by 478 - read box by box off the
 sample as 0.0% wet, 19 blocks of drop over the whole footprint, 42 blocks of the Old Forest inside it and 55 off the
