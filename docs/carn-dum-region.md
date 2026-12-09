@@ -231,10 +231,10 @@ meets the slope, so the gate is the height that matters.
 
 The gate is at x 14..19 of the face, so in the world it is **4,494..4,499 by -7,560..-7,558**, and the yard runs
 south to -7,531. The piece is seated by its gate, not by its highest column: `DOORWAYS` gets
-`new Seat(0, SEAT_SINK, 16, 0, 0, NORTH)`, so the sill is laid level with the ground a player walks up to it on and
-the piece sinks at most the seat's 4. Here the whole footprint rises 6 over the yard's 27, and the seat asks for
-exactly 4, so the base course lands at **186** - the gate's own surface block - with the rock face standing proud of
-the level ground in front of it.
+`new Seat(0, 8, 16, 0, 0, NORTH)`, so the sill is laid level with the ground a player walks up to it on and the
+piece sinks by what the rise asks for, up to that cap of 8. The footprint reads 184 to 194 and the gate's column 187,
+so the sink is 8, so the base course lands at **186** - the gate's own surface block - with the rock face standing
+proud of the level ground in front of it.
 
 It is in `SELF_DRESSED`, because the hill above the mouth is the drawing's and not the build's: nothing is swept off
 it, no stone is stood at the gate and nobody is put in the yard. **Not seen in a world:** nothing raised. The blocks
@@ -255,13 +255,15 @@ west - 165 at 24 blocks either side - so there is one way to face, and it is sou
 the yard then digs north into the rise.
 
 Because Gath Wor's pin already holds this key, Dan Gurch is a spot in `Pins.EXTRA` and not a second pin - one key
-holds one pin. A turned piece cannot go through the pin path anyway: `build` places a pinned template unturned, so a
-south-facing mouth has to be laid by the curtain. The corner is **4,384, 164, -6,929**: 30 deep from the corner to
-the gate, and 34 wide with the gate at x 14..19 of the face. The gate lands at **4,398..4,403 by -6,900..-6,902**,
-the named block inside it, and the base course at **164** is the ground under the gate at 4,400 less one, which is
-the sill rule the seat would have applied at Gath Wor.
+holds one pin. A turned piece cannot go through the pin path either, so the curtain seats it: a spot whose build knows
+its own door is laid by that door, with the seat's column turned with the piece. Under the half turn the gate's column
+at x 16, z 0 becomes x 17, z 29 of the box, so the sill is measured at **4,401, -6,900** - the named block - where
+the ground is 165.
 
-The curtain does not sweep a build in `SELF_DRESSED`, so the hill over the mouth stays the drawing's here too.
+The corner is **4,384, -6,929**: 34 wide with the gate at x 14..19 of the face, and 30 deep from the corner to the
+gate. The gate lands at **4,398..4,403 by -6,900..-6,902**. The footprint reads 164 to 172, so the seat asks for 8,
+takes its cap of 8, and the base course lands at **164** - level with the shelf the gate opens onto. The curtain does
+not sweep a build in `SELF_DRESSED`, so the hill over the mouth stays the drawing's here too.
 **Not seen in a world:** nothing raised. The blocks to judge it from are 4,400, 162, -6,880 (20 south, head on),
 4,400, 158, -6,865 (35 south, from below the fall), 4,360, 161, -6,880 (south-west, three quarters) and 4,400, 175,
 -6,935 (on the hill above, looking down into the yard).

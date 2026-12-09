@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Dan Gurch is now seated by its gate, the same seat as Gath Wor turned with the piece.** `plane` takes the
+          turn and moves the seat's door column with it - under a half turn x 16, z 0 becomes x 17, z 29 - and the
+          curtain uses that plane when a spot's build knows its own door, so a turned hold mouth measures the ground
+          at its gate instead of standing at a height written into the table. The hold mouth's cap goes from the
+          default 4 to 8, because its box digs deeper into a rise than 4: Gath Wor still lands at 186 (the footprint
+          reads 184 to 194 and the gate 187) and Dan Gurch at 164 (164 to 172, gate 165 at 4,401, -6,900, the
+          named block). Curtain pieces with no door keep the height the table gives them.
+          **Not seen in a world:** nothing raised. Judge Dan Gurch from 4,400, 162, -6,880; 4,400, 158, -6,865;
+          4,360, 161, -6,880 and 4,400, 175, -6,935.
 - **Aughaire's village is stood, and it is the ninth and last of the nine places.** The drawn ground is 85
           across 65 blocks of the pin and 84 only at the south-west corner, a relief of 1, so nothing needed a pad.
           A village is not one piece, so it is seven plots and no pin, in `Sites.PLOTS` with Himbar's: the farm,

@@ -663,7 +663,7 @@ public final class Sites extends SavedData {
             // The hold mouth is the same shape: a face cut into a slope with its floor on the file's bottom course. The
             // gate is at x 14..19 of the face, its threshold on the file's north edge, so the sill is laid level with the
             // ground a player walks up to the gate on and the yard is dug back into the rise behind it.
-            GATH_WOR_HOLD, new Seat(0, SEAT_SINK, 16, 0, 0, Direction.NORTH));
+            GATH_WOR_HOLD, new Seat(0, 8, 16, 0, 0, Direction.NORTH));
 
     /**
      * Buildings that stand exactly where their pin is, with the ground under them taken as it is found: no sampling
@@ -1872,6 +1872,19 @@ public final class Sites extends SavedData {
         stoneAt(level, corner, size, seat, site.structure(), player);
     }
 
+    /**
+     * One column of a template, moved by the way the piece is turned: a quarter turn clockwise sends (x, z) to
+     * (deep - 1 - z, x), and the other two follow from that.
+     */
+    private static int[] turnedOffset(int x, int z, int wide, int deep, Rotation turn) {
+        return switch (turn) {
+            case CLOCKWISE_90 -> new int[]{deep - 1 - z, x};
+            case CLOCKWISE_180 -> new int[]{wide - 1 - x, deep - 1 - z};
+            case COUNTERCLOCKWISE_90 -> new int[]{z, wide - 1 - x};
+            default -> new int[]{x, z};
+        };
+    }
+
     /** A piece's footprint after a turn: a quarter turn swaps its x and its z. */
     private static Vec3i turned(Vec3i size, Rotation turn) {
         return turn == Rotation.CLOCKWISE_90 || turn == Rotation.COUNTERCLOCKWISE_90
@@ -1895,9 +1908,19 @@ public final class Sites extends SavedData {
                 if (!within(player, corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)) continue;
                 Piece piece = measure(level, structure, spot.turn());
                 if (piece == null) continue;
+                // A build that knows which of its gaps is the way in is seated by that door, the way the pinned path
+                // seats it, so a hold mouth's gate lands on the ground outside it whichever way it is turned. A run has
+                // no door, so a curtain piece keeps the height the table gives it.
+                Seat seat = seatFor(level, structure, piece.size());
+                BlockPos at = corner;
+                if (seat.doorway()) {
+                    Plane seated = plane(level, corner, piece.size().getX(), piece.size().getZ(), seat, spot.turn());
+                    if (seated == null) continue;
+                    at = seated.corner();
+                }
                 // A build that brought its own dressing is not swept, here or on the pinned path: the hill over a hold
                 // mouth is the drawing's, and scraping it off the face would cut a shelf where the slope should be.
-                lay(level, structure, piece, corner, spot.turn(), UNDERPIN_DEPTH, !SELF_DRESSED.contains(structure));
+                lay(level, structure, piece, at, spot.turn(), UNDERPIN_DEPTH, !SELF_DRESSED.contains(structure));
             }
         }
     }
@@ -2155,6 +2178,15 @@ public final class Sites extends SavedData {
      */
     @Nullable
     private static Plane plane(ServerLevel level, BlockPos spot, int wide, int deep, Seat seat) {
+        return plane(level, spot, wide, deep, seat, Rotation.NONE);
+    }
+
+    /**
+     * The same plane for a piece laid turned: a seat's door is written in the template's own blocks, so its column has
+     * to turn with the piece before it is looked for in the world. Everything else about the plane - the ground under
+     * the footprint and the sink - is the same, because the footprint is the same rectangle either way.
+     */
+    private static Plane plane(ServerLevel level, BlockPos spot, int wide, int deep, Seat seat, Rotation turn) {
         int stride = Math.max(1, Math.max(wide, deep) / 24);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int low = Integer.MAX_VALUE;
@@ -2172,7 +2204,9 @@ public final class Sites extends SavedData {
             // The doorway's own column is measured, and the template's sill laid level with what it opens
             // onto. ground() answers with the first air over a column, so that column's surface is one below
             // its answer, and the sill block sits on top of it.
-            int sill = ground(level, spot.getX() + seat.doorX(), spot.getZ() + seat.doorZ(), cursor);
+            int doorX = turnedOffset(seat.doorX(), seat.doorZ(), wide, deep, turn)[0];
+            int doorZ = turnedOffset(seat.doorX(), seat.doorZ(), wide, deep, turn)[1];
+            int sill = ground(level, spot.getX() + doorX, spot.getZ() + doorZ, cursor);
             if (sill == Integer.MIN_VALUE) return null;
             sink = Math.min(seat.cap(), Math.max(0, high - (sill - 1 - seat.doorY())));
         } else {
