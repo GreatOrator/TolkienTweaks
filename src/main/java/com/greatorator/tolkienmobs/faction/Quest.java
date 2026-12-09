@@ -287,7 +287,9 @@ public record Quest(Kind kind, String target, int goal, int progress, String emp
 
     /** Who the work goes back to, or an empty component when any giver will take it. */
     public Component takenTo() {
-        return turnIn.isEmpty()
+        // A page the ground settles is not carried anywhere: its turn-in name is the body who handed it over,
+        // and printing it told a player walking to the hold to take the page back to Gloin instead.
+        return turnIn.isEmpty() || walks()
                 ? Component.empty()
                 : Component.translatable("quest.tolkienmobs.turn_in", Component.literal(turnIn));
     }

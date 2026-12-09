@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The walk to Gundabad settles at its gate, and the page no longer says to carry it back to Gloin.** Page 2-3 is a
+          page the ground finishes, but the hold is raised by the world at its own plan rather than by a page's build
+          pass, so the campaign held no record of it as standing: `Sites.reached` answered no for ever, a player at the
+          gate was told nothing, and Gloin said the page was already in hand. `GundabadKeep` now writes the hold down
+          with `Sites.laid`, a page's own site is seated on a building the world already has standing, and the arrival
+          reach is measured to the farthest corner of the footprint rather than half its longest side - a hold 122 by
+          183 puts its gate 110 blocks from its middle. A page the ground settles is also no longer printed with a
+          turn-in name, so 2-3 reads "reach Gundabad" and not "take it to Gloin" underneath.
 - **Gimli stands in the cave for every page the mountain opens for.** The mouth answers the walk to the hold (2-3), the
           vault (2-5) and the captain (2-7) as well as Gimli's own page, so a player sent to Gundabad on 2-3 walked into an
           empty room: he is the hold's keeper and the prose already has him in the cave, but the body was only stood while

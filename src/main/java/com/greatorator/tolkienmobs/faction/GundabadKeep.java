@@ -102,6 +102,7 @@ public final class GundabadKeep {
             // A hold already standing still has its mouth dressed: the ground in front of a doorway is not part of
             // the build, and a doorway the chamber's floor stands a course across is a slot rather than a way out.
             clearMouth(level, plan);
+            record(level, plan);
             return 0;
         }
         // A world that already holds a hold keeps the one it has, wherever the plan stood when it was laid. The x moved
@@ -113,12 +114,16 @@ public final class GundabadKeep {
             load(level, older, ArdaMap.KEEP_WIDE, ArdaMap.KEEP_DEEP);
             if (!Sites.standsAt(level, Sites.GUNDABAD, older)) continue;
             clearMouth(level, older);
+            record(level, older);
             LOGGER.info("The keep already stands at the older plan {}; this world keeps the hold it has - the shift"
                     + " east is for a world made after it", older.toShortString());
             return 0;
         }
         int laid = place(level, plan);
-        if (laid > 0) clearMouth(level, plan);
+        if (laid > 0) {
+            clearMouth(level, plan);
+            record(level, plan);
+        }
         return laid;
     }
 
@@ -185,6 +190,19 @@ public final class GundabadKeep {
                 level.getChunk(cx, cz);
             }
         }
+    }
+
+    /**
+     * Writes the hold down as standing ground, whoever laid it.
+     * <p>
+     * The keep goes up on every start rather than on a page's build pass, so without this the campaign holds no
+     * record of it as a building: page 2-3's walk asks whether the player has reached its site, and a site nothing
+     * ever marked built answers no for ever - a player at the gate was told nothing while the giver said the page
+     * was already in hand. Written where the hold is found standing, and where it is laid, so both are the same
+     * ground to every page after it.
+     */
+    private static void record(ServerLevel level, BlockPos plan) {
+        Sites.laid(level, Sites.GUNDABAD, plan, false);
     }
 
     private GundabadKeep() {

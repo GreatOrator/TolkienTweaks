@@ -345,7 +345,9 @@ every world. `Sites.ON_THE_PIN` holds it, which is the rule that the pin's own h
 cannot be seated by measuring the ground under it, because the ground under it is the massif. And it is
 `SELF_DRESSED`: the mountain is the hold's roof, so the sweep that carries a camp's ground to its roofline would open
 the massif over it. What that costs is the travel stone, which the pack puts at every named building; the hold is
-reached by the campaign's own page and by `/tmgate keep` instead.
+reached by the campaign's own page and by `/tmgate keep` instead. It is written down as standing ground
+(`Sites.laid`) wherever it is found standing, so page 2-3's walk has a record to settle against: a hold the world
+raised is not a page's to build, and without the record the walk waited on a site nothing ever marked built.
 
 **Who stands here.** Gimli, and only Gimli - though his post is the cave's dais now, not the well (see *The keeper*
 below). He was first stood beside the well at the head of the spiral stair, at the middle of the hold plus (38, 61)

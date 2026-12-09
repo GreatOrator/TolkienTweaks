@@ -1408,6 +1408,19 @@ public final class Sites extends SavedData {
                 instance(level).setDirty();
             }
         }
+        if (!site.built()) {
+            // A building another hand laid is the ground the page means. The hold is raised by the world at its
+            // own plan rather than by a page's build pass, so the walk waited on a footprint no approach ever
+            // loads: a player standing at Gundabad's gate was told nothing. Seated on the world's own record,
+            // the page's walk settles at the door the player walks up to.
+            Site standing = standing(level, site.structure());
+            if (standing != null) {
+                site = new Site(site.player(), site.dimension(), standing.centre(), site.structure(),
+                        site.keeper(), true, site.found(), site.country(), site.road());
+                SITES.put(player.getUUID(), site);
+                instance(level).setDirty();
+            }
+        }
         double away = away(player, site);
         if (!site.built()) {
             if (away <= BUILD_REACH) build(level, site, player);
@@ -2429,7 +2442,13 @@ public final class Sites extends SavedData {
         double half = 0.0D;
         if (level instanceof ServerLevel server) {
             Vec3i size = footprint(server, site.structure());
-            if (size != null) half = Math.max(size.getX(), size.getZ()) / 2.0D;
+            // The farthest point of a footprint from its middle is a corner, not the middle of its longer side:
+            // a hold 122 by 183 puts its own gate 110 blocks from the middle, past the 95 half of its depth
+            // would give, so a player standing at its door was outside the place the page named.
+            if (size != null) {
+                half = Math.sqrt((double) size.getX() * size.getX()
+                        + (double) size.getZ() * size.getZ()) / 2.0D;
+            }
         }
         return Math.max(12.0D, half + 4.0D);
     }
