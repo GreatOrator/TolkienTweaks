@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A town is seated on one street level, not each house on its own ground.** `Sites.street` reads the lowest
+          ground under every plot of a town whose chunks are loaded and takes the middle of those heights, so the
+          dips are filled and the rises are left as they are. Each plot seats on that level where its bed can reach
+          - no more than a third of its height over its own lowest ground - and a plot whose ground is above the
+          street keeps its ground, because a house is not sunk into a hill. The level is chosen once a session
+          (`Sites.STREETS`), so a plot laid on a later look stands on the street the first look chose. Himbar and
+          Aughaire are separate towns (`TOWN_SPREAD`, 512 blocks). **Not seen in a world:** compiled only
+          (`compileJava` exit 0).
 - **A plinth is made of ground, never of what grows on it.** `Sites.fillColumn` takes the block it fills with
           from the first solid block under the build, but a trunk, a canopy, a flower or a tuft is not ground: those
           columns are filled with dirt instead (`Sites.grown`), which is what the fill was before it learned the
