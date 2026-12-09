@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A plinth is made of ground, never of what grows on it.** `Sites.fillColumn` takes the block it fills with
+          from the first solid block under the build, but a trunk, a canopy, a flower or a tuft is not ground: those
+          columns are filled with dirt instead (`Sites.grown`), which is what the fill was before it learned the
+          ground's kind. The test is the same one `Sites.ground` walks down past - wood, leaves, or no collision
+          shape at all - so the fill and the seat cannot disagree about what counts as earth. **Not seen in a
+          world:** compiled only (`compileJava` exit 0).
 - **A wall side steps two courses a run at the most, and the bed fills what the step lifts.** `Pins.stepped`
           splits each key's spots into the sides they run along, pairs only runs that are beside each other, and raises
           the runs before a rise, so no run stands

@@ -2712,6 +2712,10 @@ public final class Sites extends SavedData {
      * solid block met is the column's top, and its state is the block every course above it gets. A column that meets
      * no solid block within {@code reach} courses is left alone - the ground there is a cliff or a pool with no floor,
      * and a fill that does not touch the ground is a hanging plinth, not a fix.
+     * <p>
+     * A plinth is ground, and what grows on the ground is not: a trunk, a canopy, a flower or a tuft can be the first
+     * solid block under a build, and filling with it would build the plinth out of leaves or stand a column of wood
+     * under a wall. Those columns take dirt instead, which is what the fill was before it learned the ground's kind.
      */
     private static void fillColumn(ServerLevel level, BlockPos.MutableBlockPos cursor, BlockPos corner,
                                    int dx, int dz, int top, int reach) {
@@ -2729,9 +2733,20 @@ public final class Sites extends SavedData {
             break;
         }
         if (skin == null) return;
+        BlockState fill = grown(level, cursor, skin) ? Blocks.DIRT.defaultBlockState() : skin;
         for (int y = top; y > ground; y--) {
-            level.setBlock(cursor.set(x, y, z), skin, Block.UPDATE_CLIENTS);
+            level.setBlock(cursor.set(x, y, z), fill, Block.UPDATE_CLIENTS);
         }
+    }
+
+    /**
+     * Whether a block is something growing on the ground rather than the ground: wood, leaves, or anything with no
+     * collision at all, which is what a flower, a tuft and a sapling are. It is the same reading {@link #ground} walks
+     * down past, so a plinth and a seat cannot disagree about what counts as earth.
+     */
+    private static boolean grown(ServerLevel level, BlockPos pos, BlockState state) {
+        return state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)
+                || state.getCollisionShape(level, pos).isEmpty();
     }
 
     /**
