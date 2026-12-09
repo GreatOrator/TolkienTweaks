@@ -38,6 +38,9 @@ public final class Waypoint {
     @Nullable
     private static Mark client;
 
+    /** The courtyard's name on the HUD while Elrond's note is unanswered. */
+    private static final String COURT_MARK = "campaign.tolkienmobs.scene.court";
+
     private Waypoint() {
     }
 
@@ -268,7 +271,7 @@ public final class Waypoint {
         Quest carried = carriedPage(row);
         // A page plants nothing: the ground it sends a player to carries the stone its building laid, and the
         // valley carries one on its own pin, so taking a page a second time cannot put another stone out there.
-        Mark mark = carried != null ? ground(player, carried) : onward(player);
+        Mark mark = needle(player, row);
         SENT.put(player.getUUID(), keyOf(mark));
         if (carried != null) sayBearing(player, carried);
         sendMark(player, mark);
@@ -287,11 +290,29 @@ public final class Waypoint {
     public static void keepCurrent(ServerPlayer player) {
         List<Quest> row = QuestLedger.active(player);
         Quest carried = carriedPage(row);
-        Mark mark = carried != null ? ground(player, carried) : onward(player);
+        Mark mark = needle(player, row);
         if (keyOf(mark).equals(SENT.get(player.getUUID()))) return;
         SENT.put(player.getUUID(), keyOf(mark));
         if (carried != null) sayBearing(player, carried);
         sendMark(player, mark);
+    }
+
+    /**
+     * The arrow the HUD draws: Elrond's courtyard while his note is unanswered, and the page's own ground otherwise.
+     * <p>
+     * The note sends a player to the courtyard, which is the staging disc outside the city's gate, and a player who
+     * reads it standing in a city with a milestone in it has every reason to think the stone is the place the note
+     * means. The note's own ground is the answer, and it is asked for first because the page that follows is shut
+     * until the courtyard has been walked to - there is nothing else the needle could be pointing at.
+     */
+    @Nullable
+    private static Mark needle(ServerPlayer player, List<Quest> row) {
+        if (Departure.awaiting(player) && !Departure.showing(player)) {
+            BlockPos court = Departure.gathering(player);
+            if (court != null) return new Mark(COURT_MARK, court, player.level().dimension());
+        }
+        Quest carried = carriedPage(row);
+        return carried != null ? ground(player, carried) : onward(player);
     }
 
     /** The first page in the book that belongs to the campaign, which is the only kind with a road. */

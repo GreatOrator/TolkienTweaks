@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Elrond's note has an arrow to the courtyard.** The note ends chapter one by sending the player to the courtyard, and
+  a player reading it in the city sees a milestone and takes that block for the place the note means: the courtyard is
+  the staging disc outside the gate, a few hundred blocks from the stone the last page named. The HUD needle points at
+  the gathering ground - the owner's mark, else the plaza's disc, else Elrond's stand - from the moment the note is in
+  hand until the scene starts, under its own name, `campaign.tolkienmobs.scene.court` ("the Courtyard"). While the note
+  is unanswered the needle does not look at the next page, which is shut until the courtyard has been walked to.
+  **Checked:** `compileJava` exit 0. **Not seen in a world:** the note was not carried.
 - **Matuna waits inside his lair, not on the hillside above it.** The Wood-troll's page is a walk into the cave the
   chapter cuts for him, and the body was stood 16 to 25 blocks ahead of the player on the open surface, so the meeting
   happened before the door. He is now stood on the floor of the deepest chamber of `troll_cave_4`, read the way the

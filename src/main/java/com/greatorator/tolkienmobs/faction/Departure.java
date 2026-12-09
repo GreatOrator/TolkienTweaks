@@ -330,6 +330,12 @@ public final class Departure {
      * is asked for at: with the city re-sited the scene would otherwise gather wherever the keeper happens to keep his
      * post. A mark still wins, since the owner's own layout is the eleven bodies' ground.
      */
+    /** Where the company is waiting, for the needle: the note's own ground while it is unanswered. */
+    @Nullable
+    public static BlockPos gathering(ServerPlayer player) {
+        return player.level() instanceof ServerLevel level ? gathering(player, level) : null;
+    }
+
     @Nullable
     private static BlockPos gathering(ServerPlayer player, ServerLevel level) {
         BlockPos pinned = Pins.at(level, GATHER_PIN);

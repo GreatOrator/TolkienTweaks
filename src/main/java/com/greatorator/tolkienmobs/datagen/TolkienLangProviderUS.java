@@ -1122,6 +1122,7 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
             this.add("command.tolkienmobs.scene.marks.exit", "The road out begins at %s.");
             this.add("campaign.tolkienmobs.scene.plaza", "Meeting of The Fellowship");
             this.add("campaign.tolkienmobs.scene.plaza.line", "The Gathering");
+            this.add("campaign.tolkienmobs.scene.court", "the Courtyard");
             this.add("command.tolkienmobs.scene.route", "The walk out, %s marks:");
             this.add("command.tolkienmobs.scene.route.set", "walk %s at %s");
             this.add("command.tolkienmobs.scene.route.none", "No ammolite marks within %s blocks of you.");
