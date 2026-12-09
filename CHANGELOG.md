@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Two scanners read a save back for ground that stands in stacks, and find Himbar's plots laid one on another.**
+          `tools/world_anomaly_scan.py` reads every chunk of a dimension and reports each 64-block cell holding columns of
+          six or more separate bodies above y 120 - a building laid again on its own roof leaves exactly that - and
+          `tools/carn_anomaly_scan.py` reads one box with its top heights, a height grid and a vertical section, so the
+          blocks behind a screenshot can be named. On `Chapter 2` the whole of Arda holds one such place: Himbar's town,
+          x 4,456..4,586 by z -7,994..-7,873, where a plot of `carn_town_house_*` stands again every 12 blocks on a
+          three-course dirt plinth, up to 21 bodies in one column and a top of 206 on ground that reads 95. The overworld
+          holds none. Nothing in the mod is changed. **Not seen in a world:** the tools read the save; no fix is tried.
 - **Urugarth is drawn, `docs/images/carn-dum-urugarth.png`, and the sheet shows a wall line out of place.**
           `tools/carn_urugarth_view.py` reads every box out of the tables - the nine pins from `Pins.SOURCE`, the 52
           runs and 2 corners from `Pins.EXTRA`, each footprint out of its own `.nbt` - and draws them at 3 pixels to
