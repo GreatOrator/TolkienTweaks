@@ -625,40 +625,29 @@ public final class Sites extends SavedData {
     private static final int BURY_MAX = 32;
 
     /**
-     * The Angmar builds whose own ground they may be bedded into is limited by hand, because they have no
-     * {@code DOORWAYS} row and nothing in the seat knows where their way in is.
+     * The builds that have a way in at their own base but no door block to name it, so a low seat could set the walls
+     * in over the way in. Their bed is kept to a door course - {@link #OPENING_BED} - and no deeper.
      * <p>
-     * A door seat is the better answer and the barracks, the storehouse and the tower each carry door blocks, but
-     * more than one of them and none on a face the kit calls a front: choosing one by hand would put the wrong face
-     * on the ground. A bed of one or two blocks keeps every opening at the ground it was cut for and still lifts the
-     * build off the highest column, which is what the low seat was for. Read off the templates on 9 December 2026:
-     * the wall pieces and the palisade are 6 to 15 tall and have no door blocks, the wall tower and Barad Gularan's
-     * tower have none either, and the town's houses, hut and hall have open doorways rather than doors.
+     * Read off the templates on 9 December 2026: the wall gate, the wall tower and Barad Gularan's tower carry no door
+     * blocks, and the town's houses, hut and hall have open doorways rather than doors. A build with door blocks does
+     * not need this list: its own lowest door is read out of its file and its sill is kept on the ground - see
+     * {@link #ownDoor}. The wall runs and corners and the palisade are not here either - they have no way in, and a
+     * wall segment bedded into a slope is a wall, not a buried door.
      */
-    private static final Map<String, Integer> BED_CAP = Map.ofEntries(
-            Map.entry(URUGARTH_RUN, 1),
-            Map.entry(URUGARTH_CORNER, 1),
-            Map.entry(URUGARTH_GATE, 1),
-            Map.entry(URUGARTH_TOWER, 2),
-            Map.entry(URUGARTH_BARRACKS, 2),
-            Map.entry(URUGARTH_STOREHOUSE, 2),
-            Map.entry(URUGARTH_PALISADE_RUN, 1),
-            Map.entry(URUGARTH_PALISADE_GATE, 1),
-            Map.entry(URUGARTH_PALISADE_CORNER, 1),
-            Map.entry(CARN_TOWER, 2),
-            Map.entry("tolkienmobs:carndum/carn_town_house_a", 1),
-            Map.entry("tolkienmobs:carndum/carn_town_house_b", 1),
-            Map.entry("tolkienmobs:carndum/carn_town_hut", 1),
-            Map.entry("tolkienmobs:carndum/carn_town_hall", 1));
+    private static final Set<String> BASE_OPENING = Set.of(
+            URUGARTH_GATE, URUGARTH_TOWER, CARN_TOWER,
+            "tolkienmobs:carndum/carn_town_house_a",
+            "tolkienmobs:carndum/carn_town_house_b",
+            "tolkienmobs:carndum/carn_town_hut",
+            "tolkienmobs:carndum/carn_town_hall");
 
-    /**
-     * How far a build may be bedded into its ground: a third of its own height, never more than {@link #BURY_MAX},
-     * and for a build on {@link #BED_CAP} never more than its own number.
-     */
+    /** How deep a build on {@link #BASE_OPENING} may be bedded: one door course, so the way in stays above ground. */
+    private static final int OPENING_BED = 2;
+
+    /** How far a build may be bedded into its ground: a third of its own height, never more than {@link #BURY_MAX}. */
     private static int bedFor(String structure, int tall) {
         int bed = Math.min(BURY_MAX, Math.max(0, tall / 3));
-        Integer cap = BED_CAP.get(structure);
-        return cap == null ? bed : Math.min(bed, cap);
+        return BASE_OPENING.contains(structure) ? Math.min(bed, OPENING_BED) : bed;
     }
     /**
      * Where each crag's way in is, in its own template's blocks: the column on the footprint's edge, the layer of the
@@ -1355,6 +1344,46 @@ public final class Sites extends SavedData {
     /** One of a template's own blocks in full: where it sits from the corner, and the block the file says is there. */
     public record Cell(int x, int y, int z, String block) {}
 
+    /** A build's own lowest door: the column it is in, and the course its sill sits on. */
+    private record Door(int x, int z, int y) {}
+
+    /** The doors already read out of files, by template, with a null for a file that draws none. */
+    private static final Map<String, Door> OWN_DOORS = new HashMap<>();
+
+    /**
+     * The lowest door a build's own file draws, or null when it draws none.
+     * <p>
+     * A build with no {@code DOORWAYS} row has nothing that tells the seat where its way in is, so the low seat could
+     * set its walls into the ground and bury the door. The template already says where it is. The lowest door course
+     * is taken, and of those the one nearest the footprint's edge, so the ground measured under it is the ground
+     * outside the wall rather than a floor inside it. Only the column and the course are read: nothing about the way
+     * the build faces is inferred from a door, because a facing guessed wrong would put a stone through a wall.
+     */
+    @Nullable
+    private static Door ownDoor(ServerLevel level, String structure) {
+        if (structure == null || structure.isEmpty()) return null;
+        if (OWN_DOORS.containsKey(structure)) return OWN_DOORS.get(structure);
+        Identifier id = Identifier.tryParse(structure);
+        StructureTemplate template = id == null ? null : level.getStructureManager().get(id).orElse(null);
+        Door found = null;
+        if (template != null) {
+            Vec3i size = template.getSize();
+            int best = Integer.MAX_VALUE;
+            for (Cell cell : cellsOf(level, id)) {
+                if (!cell.block().contains("door") || cell.block().contains("trapdoor")) continue;
+                int edge = Math.min(Math.min(cell.x(), size.getX() - 1 - cell.x()),
+                        Math.min(cell.z(), size.getZ() - 1 - cell.z()));
+                int rank = cell.y() * 1_000 + edge;
+                if (rank < best) {
+                    best = rank;
+                    found = new Door(cell.x(), cell.z(), cell.y());
+                }
+            }
+        }
+        OWN_DOORS.put(structure, found);
+        return found;
+    }
+
     /** The full block lists read out of template files, by template, so a file is read once and not once a block. */
     private static final Map<String, List<Cell>> CELLS = new HashMap<>();
 
@@ -1889,7 +1918,8 @@ public final class Sites extends SavedData {
             // under it: the corner is the pin, the height is the pin's own, and the hill is whatever the hill is.
             found = ON_THE_PIN.contains(site.structure())
                     ? new Plane(spot, 0)
-                    : plane(level, spot, size.getX(), size.getZ(), bedFor(site.structure(), size.getY()), seat);
+                    : plane(level, spot, size.getX(), size.getZ(), bedFor(site.structure(), size.getY()), seat,
+                            ownDoor(level, site.structure()));
             if (found == null) {
                 if (UNBUILDABLE.add(site.player())) {
                     LOGGER.info("The pin at {} will not take {} - re-pin it rather than move the build ({})",
@@ -1900,7 +1930,7 @@ public final class Sites extends SavedData {
             }
         } else {
             found = locate(level, site.centre(), size.getX(), size.getZ(),
-                    bedFor(site.structure(), size.getY()), seat);
+                    bedFor(site.structure(), size.getY()), seat, ownDoor(level, site.structure()));
         }
         if (found == null) {
             // Ground the drawing would take and the world would not: worth saying, because the
@@ -2021,7 +2051,7 @@ public final class Sites extends SavedData {
                 BlockPos at = corner;
                 if (seat.doorway()) {
                     Plane seated = plane(level, corner, piece.size().getX(), piece.size().getZ(),
-                            bedFor(structure, piece.size().getY()), seat, spot.turn());
+                            bedFor(structure, piece.size().getY()), seat, spot.turn(), ownDoor(level, structure));
                     if (seated == null) continue;
                     at = seated.corner();
                 }
@@ -2273,7 +2303,8 @@ public final class Sites extends SavedData {
      * so a castle is not searched for at tent-sized intervals.
      */
     @Nullable
-    private static Plane locate(ServerLevel level, BlockPos written, int wide, int deep, int bed, Seat seat) {
+    private static Plane locate(ServerLevel level, BlockPos written, int wide, int deep, int bed, Seat seat,
+                                @Nullable Door own) {
         int step = Math.max(8, Math.max(wide, deep) / 4);
         int reach = Math.max(SEARCH_REACH, Math.max(wide, deep));
         int drop = ArdaSurvey.dropAllowed(wide, deep);
@@ -2287,7 +2318,7 @@ public final class Sites extends SavedData {
                     // hundred blocks from the spot the page named, and a block written into an
                     // unloaded chunk is dropped without a word - half a hilltop is worse than none.
                     if (!level.hasChunkAt(spot) || !level.hasChunkAt(spot.offset(wide, 0, deep))) continue;
-                    Plane plane = plane(level, spot, wide, deep, bed, seat);
+                    Plane plane = plane(level, spot, wide, deep, bed, seat, own);
                     if (plane == null) continue;
                     if (plane.relief() <= drop) return plane;
                     // Ground that is only mostly level is still ground. A refuse here left a page
@@ -2384,15 +2415,16 @@ public final class Sites extends SavedData {
      * <p>
      * Every column has to reach solid, dry ground, and the height it is built at is read from the highest and the
      * lowest of them: the build is set into the ground by its own bed, which is a third of its height at the most, so
-     * that the ground comes up round its foot without burying a small hall - see {@link #BURY_MAX} and
-     * {@link #BED_CAP}.
+     * that the ground comes up round its foot without burying a small hall - see {@link #BURY_MAX},
+     * {@link #BASE_OPENING} and {@link #ownDoor}.
      * <p>
      * Large buildings are sampled on a stride, since a castle is thousands of columns and the ground under
      * one is not going to change between two adjacent ones in any way that matters.
      */
     @Nullable
-    private static Plane plane(ServerLevel level, BlockPos spot, int wide, int deep, int bed, Seat seat) {
-        return plane(level, spot, wide, deep, bed, seat, Rotation.NONE);
+    private static Plane plane(ServerLevel level, BlockPos spot, int wide, int deep, int bed, Seat seat,
+                               @Nullable Door own) {
+        return plane(level, spot, wide, deep, bed, seat, Rotation.NONE, own);
     }
 
     /**
@@ -2401,7 +2433,7 @@ public final class Sites extends SavedData {
      * the footprint and the sink - is the same, because the footprint is the same rectangle either way.
      */
     private static Plane plane(ServerLevel level, BlockPos spot, int wide, int deep, int bed, Seat seat,
-                               Rotation turn) {
+                               Rotation turn, @Nullable Door own) {
         int stride = Math.max(1, Math.max(wide, deep) / 24);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int low = Integer.MAX_VALUE;
@@ -2429,11 +2461,22 @@ public final class Sites extends SavedData {
             // ground rises around its base. Bounded, because a castle on a hillside still has to keep its
             // door above the ground it opens onto, and flat ground has nothing to sink into at all.
             // The lowest ground under the footprint, not the highest - but only as deep as the build can take being
-            // buried, which is a third of its own height and, for the builds whose way in nobody has written down,
-            // {@link #BED_CAP}'s own number. Seated on the high column a build stands on a plinth of fill the height of
-            // the fall under it, the square base the owner saw on 9 December 2026; bedded the whole fall, a small hall
-            // on a bank went in up to its roof.
-            sink = Math.min(bed, Math.max(seat.floor(), high - low));
+            // buried: a third of its own height, a door course for a piece whose way in is not a door, and never deeper
+            // than keeps its own door's sill on the ground. Seated on the high column a build stands on a plinth of fill
+            // the height of the fall under it, the square base the owner saw on 9 December 2026; bedded the whole fall,
+            // a small hall on a bank went in up to its roof.
+            int allowed = bed;
+            if (own != null) {
+                // A build whose way in nobody wrote into DOORWAYS still has its doors in its own file: the lowest of
+                // them is a course that must stay above the ground it opens onto, so the bed is only as deep as that
+                // allows. This seats the barracks and the storehouse by their own door instead of by a number somebody
+                // chose, and it costs nothing for a build with no door - that one takes the full bed.
+                int[] at = turnedOffset(own.x(), own.z(), wide, deep, turn);
+                int sill = ground(level, spot.getX() + at[0], spot.getZ() + at[1], cursor);
+                if (sill == Integer.MIN_VALUE) return null;
+                allowed = Math.min(allowed, Math.max(0, high - (sill - 1 - own.y())));
+            }
+            sink = Math.min(allowed, Math.max(seat.floor(), high - low));
         }
         return new Plane(new BlockPos(spot.getX(), high - sink, spot.getZ()), high - low);
     }

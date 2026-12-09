@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The seating rule is one rule again: a build's own door sets its seat, and only a piece with an opening but no
+          door is capped by hand.** The fourteen-entry `BED_CAP` table is gone. A build with no `DOORWAYS` row now has
+          the lowest door in its own file read out (`Sites.ownDoor`), and its bed is limited so that sill stays on the
+          ground it opens onto - which seats Urugarth's barracks and storehouse by their own doors instead of by a
+          number somebody chose. Only the pieces that have a way in at their base and no door block to name it are
+          still capped, at two blocks (`BASE_OPENING`): the wall gate, the wall tower, Barad Gularan's tower and the
+          town's houses, hut and hall. The wall runs and corners and the three palisade pieces need no cap, because
+          they have no way in: a wall segment bedded into a slope is a wall. **Not seen in a world:** compiled only
+          (`compileJava` exit 0).
 - **The Angmar builds with no doorway row are bedded by hand, so a low seat cannot bury their way in.**
           `Sites.BED_CAP` limits the bed of the eleven pieces that have no `DOORWAYS` row: Urugarth's wall run, corner
           and gate, its wall tower, barracks, storehouse and three palisade pieces, Barad Gularan's tower, and the
