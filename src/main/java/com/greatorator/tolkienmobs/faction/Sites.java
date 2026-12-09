@@ -1480,6 +1480,12 @@ public final class Sites extends SavedData {
             Site standing = standing(level, structure);
             if (standing != null) {
                 if (away(player, standing) > BUILD_REACH) continue;
+                // A record is not judged from ground the game has not loaded: the answer would read as "still standing"
+                // for a build whose far corner is still in the fog, and the once-a-session check would be spent on that
+                // non-answer. View distance is raised a tick or two after a login, so this is the look that used to be
+                // lost - a player who logged in over Carn Dum's castle stood in a footprint whose far corner was not
+                // loaded yet, and nothing was raised for the rest of the session.
+                if (!footprintLoaded(level, standing)) continue;
                 // The record is not the ground. A world whose chunks were regenerated or rolled back - a save copied
                 // without its region files is how this was found - keeps a site saying the camp stands and loses the
                 // camp. The template's own blocks are compared against the ground once a session, and a building that
@@ -1936,9 +1942,9 @@ public final class Sites extends SavedData {
             String structure = row.getKey();
             for (Pins.Spot spot : row.getValue()) {
                 BlockPos corner = spot.pos();
-                if (!within(player, corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)) continue;
                 Piece piece = measure(level, structure, spot.turn());
                 if (piece == null) continue;
+                if (!within(player, corner, piece.size())) continue;
                 // A build that knows which of its gaps is the way in is seated by that door, the way the pinned path
                 // seats it, so a hold mouth's gate lands on the ground outside it whichever way it is turned. A run has
                 // no door, so a curtain piece keeps the height the table gives it.
@@ -1972,10 +1978,9 @@ public final class Sites extends SavedData {
             int south = Math.max(plot.north(), plot.south());
             int wide = east - west + 1;
             int deep = south - north + 1;
-            int middleX = (west + east) / 2;
-            int middleZ = (north + south) / 2;
-            int middle = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, middleX, middleZ);
-            if (!within(player, middleX + 0.5D, middle, middleZ + 0.5D)) continue;
+            // The reach is measured across the ground, not through the air: a player on the hill over a town is
+            // standing over the town, and its chunks are loaded for them as they are for a player in the street.
+            if (!within(player, west, north, east, south)) continue;
             Piece piece = measure(level, plot.structure(), plot.turn());
             if (piece == null) continue;
             Vec3i size = piece.size();
@@ -2042,9 +2047,26 @@ public final class Sites extends SavedData {
         return size.getX() <= 0 || size.getZ() <= 0 ? null : new Piece(template, size);
     }
 
-    /** Whether a pass may lay anything at a point: a piece further off than {@link #BUILD_REACH} waits for a look. */
-    private static boolean within(ServerPlayer player, double x, double y, double z) {
-        return player.distanceToSqr(x, y, z) <= (double) BUILD_REACH * BUILD_REACH;
+    /**
+     * Whether a pass may lay anything at a piece: a piece further off than {@link #BUILD_REACH} waits for a look.
+     * <p>
+     * The reach is measured across the ground and not through the air, because chunks load in columns. A player who
+     * stands on the hill a town is cut into is standing over the town, and the ground it occupies is loaded for them
+     * exactly as it is for a player in its street. Measured as a sphere about the player, the same look was out of
+     * reach: on 9 December 2026 the owner logged in fifty blocks above Himbar, over ground that had just been made
+     * again, and neither its wall nor one house was raised, because every spot in the town was further off than
+     * {@link #BUILD_REACH} in height alone. The box's own edge is the measure, as it is for a site's ground.
+     */
+    private static boolean within(ServerPlayer player, int west, int north, int east, int south) {
+        double dx = Math.max(0.0D, Math.max(west - player.getX(), player.getX() - (east + 1.0D)));
+        double dz = Math.max(0.0D, Math.max(north - player.getZ(), player.getZ() - (south + 1.0D)));
+        return dx * dx + dz * dz <= (double) BUILD_REACH * BUILD_REACH;
+    }
+
+    /** The same question asked of a piece's low corner and the footprint it takes there. */
+    private static boolean within(ServerPlayer player, BlockPos corner, Vec3i size) {
+        return within(player, corner.getX(), corner.getZ(),
+                corner.getX() + size.getX() - 1, corner.getZ() + size.getZ() - 1);
     }
 
     /**
@@ -2103,10 +2125,10 @@ public final class Sites extends SavedData {
     private static void terraces(ServerLevel level, ServerPlayer player) {
         for (Terrace terrace : TERRACES) {
             BlockPos corner = terrace.corner();
-            if (!within(player, corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)) continue;
             // A terrace line is built ground, so its pieces stand at fixed heights and are never turned.
             Piece piece = measure(level, terrace.structure(), Rotation.NONE);
             if (piece == null) continue;
+            if (!within(player, corner, piece.size())) continue;
             lay(level, terrace.structure(), piece, corner, Rotation.NONE,
                     terrace.building() ? UNDERPIN_MAX : 0, terrace.building());
         }
@@ -2421,6 +2443,21 @@ public final class Sites extends SavedData {
         int halfD = size.getZ() / 2 + 1;
         return level.hasChunkAt(centre.offset(-halfW, 0, -halfD))
                 && level.hasChunkAt(centre.offset(halfW, 0, halfD));
+    }
+
+    /**
+     * Whether every chunk under a recorded build is loaded, so that a look at its blocks is an answer.
+     * <p>
+     * {@link #standingBlocks} has to answer "still standing" when it cannot see, which is right for a record nobody
+     * can check yet and wrong as a once-a-session verdict: the record would then be trusted for the rest of the
+     * session. Ask this before the record is spent, and a footprint still half in the fog waits for a look that can
+     * see all of it.
+     */
+    private static boolean footprintLoaded(ServerLevel level, Site site) {
+        Vec3i size = footprint(level, site.structure());
+        if (size == null) return true;
+        BlockPos corner = site.centre().offset(-size.getX() / 2, 0, -size.getZ() / 2);
+        return chunksLoaded(level, corner, size.getX(), size.getZ());
     }
 
     /**

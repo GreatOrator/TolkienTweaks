@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A build is looked for where it stands, and a town is raised by a player who stands over it.**
+          A standing record is no longer spent on ground the game has not loaded: `Sites.footprintLoaded` asks that every
+          chunk under the build is there before the once-a-session look at its blocks, so a login at a view distance too
+          short to hold a castle's far corner waits for a look that can see it instead of trusting the record for the
+          rest of the session. The reach that a town's plots, a curtain's runs and a terrace's pieces are laid from is now
+          measured across the ground rather than through the air - a player fifty blocks above Himbar is standing over
+          Himbar - so its wall and its houses raise for the player who logs in on the hill above them. **Not seen in a
+          world:** compiled only (`compileJava` exit 0); no build was raised and no look was taken.
 - **A plot records the corner it was laid from, a turned piece is looked for where it stands, and Angmar is cleared so its ground and its crag are made again.**
           `Sites.plots` writes `{structure, corner, turn}` into `sites.dat`, so the next look compares the piece with the corner it stands on rather than the roof of the copy below it; `Sites.ground` steps down through a plot's own block names and never through the country's earth; the fill under a plot stops at the lowest ground that plot measured; and `lay` remembers each corner for the session. A turned piece is now placed from the block its own box's corner needs, and the guard samples from that same block, so a quarter-turned run lands on the table's corner instead of one whole width away. On `Chapter 2`, 3,935 chunks in 16 region files over x 3,500..4,700 by z -8,200..-6,700 - the nine places and the split crag - are taken out, so the current generator makes them again; the files are backed up under `run/chunk-trim-backup/20261209-074140`. **Not seen in a world:** nothing was raised, so the rebuild was not watched.
 - **Two scanners read a save back for ground that stands in stacks, and find Himbar's plots laid one on another.**
