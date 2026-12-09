@@ -617,6 +617,10 @@ public final class Sites extends SavedData {
      * fill the height of the fall, which is the square base the owner saw under Urugarth's wall tower on 9 December
      * 2026. Set on the lowest column of its own footprint instead, the high side of the hill comes up round its foot
      * and the build reads as cut into the ground; this is the most it may be bedded, so a butte is still a butte.
+     * <p>
+     * The whole fall is too much for a small build: a hall sixteen tall on a bank would go in up to its roof. The bed
+     * is therefore the lesser of this, the fall and a third of the build's own height, and a build that knows its
+     * doorway keeps the door's own seat instead, which is the one number that must not sink.
      */
     private static final int BURY_MAX = 32;
     /**
@@ -1848,7 +1852,7 @@ public final class Sites extends SavedData {
             // under it: the corner is the pin, the height is the pin's own, and the hill is whatever the hill is.
             found = ON_THE_PIN.contains(site.structure())
                     ? new Plane(spot, 0)
-                    : plane(level, spot, size.getX(), size.getZ(), seat);
+                    : plane(level, spot, size.getX(), size.getZ(), size.getY(), seat);
             if (found == null) {
                 if (UNBUILDABLE.add(site.player())) {
                     LOGGER.info("The pin at {} will not take {} - re-pin it rather than move the build ({})",
@@ -1858,7 +1862,7 @@ public final class Sites extends SavedData {
                 return;
             }
         } else {
-            found = locate(level, site.centre(), size.getX(), size.getZ(), seat);
+            found = locate(level, site.centre(), size.getX(), size.getZ(), size.getY(), seat);
         }
         if (found == null) {
             // Ground the drawing would take and the world would not: worth saying, because the
@@ -1978,7 +1982,8 @@ public final class Sites extends SavedData {
                 Seat seat = seatFor(level, structure, piece.size());
                 BlockPos at = corner;
                 if (seat.doorway()) {
-                    Plane seated = plane(level, corner, piece.size().getX(), piece.size().getZ(), seat, spot.turn());
+                    Plane seated = plane(level, corner, piece.size().getX(), piece.size().getZ(),
+                            piece.size().getY(), seat, spot.turn());
                     if (seated == null) continue;
                     at = seated.corner();
                 }
@@ -2014,7 +2019,7 @@ public final class Sites extends SavedData {
 
     /**
      * Lays a town's plots in one pass: every rectangle that is within reach and whole, each piece centred in its
-     * ground and set on the highest earth under its own footprint.
+     * ground and bedded into the lowest earth under its own footprint, by no more than a third of its height.
      * <p>
      * A plot that cannot be laid - a piece wider than its ground, a footprint over a river - is passed over rather
      * than moved, because the list is a drawing: a thing in the wrong place is a thing to correct on the drawing.
@@ -2056,19 +2061,23 @@ public final class Sites extends SavedData {
             int z = north + (deep - size.getZ()) / 2;
             // The ground is read past the piece's own blocks, so a copy laid on a copy is not mistaken for the hill.
             Set<String> own = ownBlocks(level, plot.structure());
+            int top = Integer.MIN_VALUE;
             int low = Integer.MAX_VALUE;
             for (int dx = 0; dx < size.getX(); dx += 2) {
                 for (int dz = 0; dz < size.getZ(); dz += 2) {
                     int ground = ground(level, x + dx, z + dz, cursor, own);
                     if (ground == Integer.MIN_VALUE) continue;
+                    top = Math.max(top, ground - 1);
                     low = Math.min(low, ground - 1);
                 }
             }
             if (low == Integer.MAX_VALUE) continue;
             // The plot is bedded at its lowest ground, so the house sits in its plot rather than on the high side of
             // it: seated high, every house stood on a square of its own base above the street, which is the stair of
-            // platforms the owner saw in Himbar on 9 December 2026.
-            BlockPos corner = new BlockPos(x, low, z);
+            // platforms the owner saw in Himbar on 9 December 2026. The bed is a third of the house at the most, so a
+            // hut on a bank is set into its plot rather than buried up to its roof.
+            int bed = Math.min(BURY_MAX, Math.max(0, piece.template().getSize().getY() / 3));
+            BlockPos corner = new BlockPos(x, Math.max(low, top - bed), z);
             // The plot's ground is not dressed, on the owner's look of 9 December 2026: a plot's ring of twelve
             // reaches over the plots beside it, so every house graded the ground up to its own base and the town came
             // out as a stair of wide platforms with the earth banked against every wall. The plot is the piece and the
@@ -2226,7 +2235,7 @@ public final class Sites extends SavedData {
      * so a castle is not searched for at tent-sized intervals.
      */
     @Nullable
-    private static Plane locate(ServerLevel level, BlockPos written, int wide, int deep, Seat seat) {
+    private static Plane locate(ServerLevel level, BlockPos written, int wide, int deep, int tall, Seat seat) {
         int step = Math.max(8, Math.max(wide, deep) / 4);
         int reach = Math.max(SEARCH_REACH, Math.max(wide, deep));
         int drop = ArdaSurvey.dropAllowed(wide, deep);
@@ -2240,7 +2249,7 @@ public final class Sites extends SavedData {
                     // hundred blocks from the spot the page named, and a block written into an
                     // unloaded chunk is dropped without a word - half a hilltop is worse than none.
                     if (!level.hasChunkAt(spot) || !level.hasChunkAt(spot.offset(wide, 0, deep))) continue;
-                    Plane plane = plane(level, spot, wide, deep, seat);
+                    Plane plane = plane(level, spot, wide, deep, tall, seat);
                     if (plane == null) continue;
                     if (plane.relief() <= drop) return plane;
                     // Ground that is only mostly level is still ground. A refuse here left a page
@@ -2335,19 +2344,16 @@ public final class Sites extends SavedData {
     /**
      * The ground a building of this size would stand on, or null when the footprint is not ground at all.
      * <p>
-     * Three things are asked of it. Every column has to reach solid, dry ground - and the height it is
-     * built at is the <em>highest</em> column under it rather than an average, because a building placed
-     * at the lowest point has a hillside through the middle of it, and a hillside is harder to excuse in a
-     * castle than a gap under one wall. It is then set a little below that column - half the drop under the
-     * footprint within that building's own seat - so that what would have been left standing in the air is ground
-     * the building has been sunk into instead.
+     * Every column has to reach solid, dry ground, and the height it is built at is read from the highest and the
+     * lowest of them: the build is set into the ground by its own bed, which is a third of its height at the most, so
+     * that the ground comes up round its foot without burying a small hall - see {@link #BURY_MAX}.
      * <p>
      * Large buildings are sampled on a stride, since a castle is thousands of columns and the ground under
      * one is not going to change between two adjacent ones in any way that matters.
      */
     @Nullable
-    private static Plane plane(ServerLevel level, BlockPos spot, int wide, int deep, Seat seat) {
-        return plane(level, spot, wide, deep, seat, Rotation.NONE);
+    private static Plane plane(ServerLevel level, BlockPos spot, int wide, int deep, int tall, Seat seat) {
+        return plane(level, spot, wide, deep, tall, seat, Rotation.NONE);
     }
 
     /**
@@ -2355,7 +2361,8 @@ public final class Sites extends SavedData {
      * to turn with the piece before it is looked for in the world. Everything else about the plane - the ground under
      * the footprint and the sink - is the same, because the footprint is the same rectangle either way.
      */
-    private static Plane plane(ServerLevel level, BlockPos spot, int wide, int deep, Seat seat, Rotation turn) {
+    private static Plane plane(ServerLevel level, BlockPos spot, int wide, int deep, int tall, Seat seat,
+                               Rotation turn) {
         int stride = Math.max(1, Math.max(wide, deep) / 24);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int low = Integer.MAX_VALUE;
@@ -2382,10 +2389,12 @@ public final class Sites extends SavedData {
             // Half the drop under the footprint, so the plinth it would have stood on is halved and the
             // ground rises around its base. Bounded, because a castle on a hillside still has to keep its
             // door above the ground it opens onto, and flat ground has nothing to sink into at all.
-            // The lowest ground under the footprint, not the highest. A build seated on the high column stands on a
-            // plinth of fill the height of the fall under it - the square base in the owner's screenshots of 9
-            // December 2026 - while one bedded to its lowest column has the hill against its foot and no skirt at all.
-            sink = Math.min(BURY_MAX, Math.max(seat.floor(), high - low));
+            // The lowest ground under the footprint, not the highest - but only as deep as the build can take being
+            // buried, which is a third of its own height. Seated on the high column a build stands on a plinth of fill
+            // the height of the fall under it, the square base the owner saw on 9 December 2026; bedded the whole fall,
+            // a small hall on a bank went in up to its roof.
+            int bed = Math.min(BURY_MAX, Math.max(0, tall / 3));
+            sink = Math.min(bed, Math.max(seat.floor(), high - low));
         }
         return new Plane(new BlockPos(spot.getX(), high - sink, spot.getZ()), high - low);
     }

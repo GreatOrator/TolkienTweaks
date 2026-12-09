@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A build beds into the ground by a third of its own height at the most, so a small hall is not buried.**
+          `Sites.plane` bedded a build to the whole fall under its footprint, which put a sixteen-high hall on a bank
+          in up to its roof. The bed is now the lesser of `Sites.BURY_MAX` 32, the fall, and a third of the template's
+          height; `plane` and `locate` take the height to ask it. A build with a doorway keeps the door's own seat, so
+          its sill stays on the ground it opens onto, and `Sites.plots` beds a house by a third of its height the same
+          way. **Not seen in a world:** compiled only (`compileJava` exit 0).
 - **A build with no door is bedded at the lowest ground under its footprint, so it stops standing on a skirt.**
           `Sites.plane` took the highest column of the footprint and could sink a build no more than four blocks, so
           a hall, a tower or the castle on a slope stood on a square of fill the height of the fall under it; it now
