@@ -338,14 +338,15 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
     /**
      * Where the hat goes on the head, in blocks. An item's model is drawn around the block's own centre, eight units
      * in from its corner, while the hat's file was authored around the head - its brim at 31 units and its cap and
-     * feather either side of nought - so the file's own middle lands half a block to the side and nine sixteenths to
-     * the back of where it should be. The brim stands 23 units over the head's top course on the bone, and the head's
-     * own top course is four units over the bone's origin, so 19 of those 23 come off and the rest of the hat rides on
-     * the head. The owner's second look: the brim was over the eyes and the hat off its head's middle.
+     * feather either side of nought - so the file's own middle lands half a block to the side and eleven sixteenths
+     * along the head's depth, which the two numbers take back. The brim stands 23 units over the head's top course on
+     * the bone, and the head's own top course is four units over the bone's origin, so 17 of those 23 come off and the
+     * rest of the hat rides on the head. The owner's second look: the brim was over the eyes and the hat off its
+     * head's middle. The third, in a world: two more units back and two up.
      */
-    private static final double HAT_DROP = 19.0D / 16.0D;
+    private static final double HAT_DROP = 17.0D / 16.0D;
     private static final double HAT_SIDE = 8.0D / 16.0D;
-    private static final double HAT_BACK = 9.0D / 16.0D;
+    private static final double HAT_BACK = 11.0D / 16.0D;
 
     static <E extends TolkienVillagerEntity> void holdItem(GeoEntityRenderer<E, TolkienGeoRenderState> renderer,
                                                           EntityRendererProvider.Context context) {
