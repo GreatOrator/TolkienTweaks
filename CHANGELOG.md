@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A wall's foot is stepped once round the whole wall, not once round every run.** `Sites.toe` lays
+          `TOE_REACH` rings around the box a wall's pieces cover, each ring a course lower than the piece beside
+          it and no deeper than `TOE_DEPTH`, so the foot is one line of steps instead of a lip at each run's two
+          ends with the country showing between them. `Pins.Line` now names the wall it belongs to - `urugarth`,
+          `himbar`, `dan-gurch` - so `Sites.spots` hands back each wall's pieces apart and a side of one wall is
+          never smoothed into the other's. A piece of those walls is filled with no toe of its own
+          (`Sites.underpin(..., toe < false)`), and the one toe is laid once a session (`Sites.TOED`). Every other
+          build keeps the toe that comes with its fill. **Not seen in a world:** compiled only (`compileJava` exit
+          0).
 - **A walked wall spot is measured once a session.** `Sites.WALKED` holds each run's plan corner, turn and measured
           ground height, keyed the way `Sites.LAID` keys what it has laid, so a wall that already stands costs a
           lookup instead of a scan of every column under every run on every pass. The highest and the lowest ground

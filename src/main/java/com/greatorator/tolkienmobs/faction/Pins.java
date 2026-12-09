@@ -464,17 +464,19 @@ public final class Pins extends SavedData {
      * <p>
      * A side runs from one corner of the wall to the next. A run stands every {@link #step} blocks along it and the
      * last is planted on the far end, so a side stops on its corner and the next side begins there - the corners are
-     * not counted off by hand and cannot drift from the lines they belong to. A line with no length is one piece at
+     * not counted off by hand and cannot drift from the lines they belong to. The wall is the first field: a wall's
+     * foot is stepped as one ring, and a side of one wall is never smoothed into a side of the other. A line with no
+     * length is one piece at
      * one spot, a gate or a bastion or a hold mouth, and is walked as the single spot it is.
      * <p>
      * The y is not here. The ground says it: {@code Sites.curtain} reads the highest ground under each run's own
      * turned footprint, which is what the hand table used to carry, so a run stands on the ground it crosses and no
      * number can go stale when the country is made again.
      */
-    public record Line(int fromX, int fromZ, int toX, int toZ, int step, Rotation turn) {
+    public record Line(String wall, int fromX, int fromZ, int toX, int toZ, int step, Rotation turn) {
         /** One piece standing at one spot, turned there. */
-        static Line at(int x, int z, Rotation turn) {
-            return new Line(x, z, x, z, 1, turn);
+        static Line at(String wall, int x, int z, Rotation turn) {
+            return new Line(wall, x, z, x, z, 1, turn);
         }
 
         /** The corners this line plants, from its start to its far end. The y is filled in from the world. */
@@ -512,36 +514,36 @@ public final class Pins extends SavedData {
                     // other - a quarter turn one way faces east, the same quarter the other way faces west - so the
                     // long face that looks out of one side looks out of the other. The sixth run of each side stands
                     // on the line's far end without a stride to spare.
-                    new Line(4114, -8001, 4114, -7768, 12, Rotation.COUNTERCLOCKWISE_90),
-                    new Line(4225, -8001, 4225, -7768, 12, Rotation.CLOCKWISE_90),
-                    new Line(4114, -7750, 4213, -7750, 12, Rotation.NONE),
+                    new Line("urugarth", 4114, -8001, 4114, -7768, 12, Rotation.COUNTERCLOCKWISE_90),
+                    new Line("urugarth", 4225, -8001, 4225, -7768, 12, Rotation.CLOCKWISE_90),
+                    new Line("urugarth", 4114, -7750, 4213, -7750, 12, Rotation.NONE),
                     // Himbar's box: the north side either side of its gate, the south side in one line, and the two
                     // returns. Opposite sides are turned half about from each other, so both show a face outward.
-                    new Line(4446, -8002, 4468, -8002, 18, Rotation.NONE),
-                    new Line(4542, -8002, 4577, -8002, 18, Rotation.NONE),
-                    new Line(4446, -7894, 4577, -7894, 18, Rotation.CLOCKWISE_180),
-                    new Line(4446, -7996, 4446, -7911, 18, Rotation.COUNTERCLOCKWISE_90),
-                    new Line(4589, -7996, 4589, -7911, 18, Rotation.CLOCKWISE_90)),
+                    new Line("himbar", 4446, -8002, 4468, -8002, 18, Rotation.NONE),
+                    new Line("himbar", 4542, -8002, 4577, -8002, 18, Rotation.NONE),
+                    new Line("himbar", 4446, -7894, 4577, -7894, 18, Rotation.CLOCKWISE_180),
+                    new Line("himbar", 4446, -7996, 4446, -7911, 18, Rotation.COUNTERCLOCKWISE_90),
+                    new Line("himbar", 4589, -7996, 4589, -7911, 18, Rotation.CLOCKWISE_90)),
             "tolkienmobs:carndum/carn_dum_wall_corner", List.of(
                     // The corners of both boxes: Urugarth's two south ones, its two north ones where the returns meet
                     // the crag, and Himbar's four. A bastion is 18 by 18 and swallows the first run of each side it
                     // joins, so the runs need no moving.
-                    Line.at(4114, -7750, Rotation.NONE),
-                    Line.at(4213, -7750, Rotation.NONE),
-                    Line.at(4114, -8001, Rotation.NONE),
-                    Line.at(4213, -8001, Rotation.NONE),
-                    Line.at(4446, -8002, Rotation.NONE),
-                    Line.at(4577, -8002, Rotation.NONE),
-                    Line.at(4446, -7905, Rotation.NONE),
-                    Line.at(4577, -7905, Rotation.NONE)),
+                    Line.at("urugarth", 4114, -7750, Rotation.NONE),
+                    Line.at("urugarth", 4213, -7750, Rotation.NONE),
+                    Line.at("urugarth", 4114, -8001, Rotation.NONE),
+                    Line.at("urugarth", 4213, -8001, Rotation.NONE),
+                    Line.at("himbar", 4446, -8002, Rotation.NONE),
+                    Line.at("himbar", 4577, -8002, Rotation.NONE),
+                    Line.at("himbar", 4446, -7905, Rotation.NONE),
+                    Line.at("himbar", 4577, -7905, Rotation.NONE)),
             "tolkienmobs:carndum/carn_dum_wall_gate", List.of(
                     // Himbar's gate, in the gap the north side leaves for it.
-                    Line.at(4486, -8002, Rotation.NONE)),
+                    Line.at("himbar", 4486, -8002, Rotation.NONE)),
             "tolkienmobs:carndum/carn_hold_mouth", List.of(
                     // Dan Gurch's hold mouth, the second place for a template whose key already holds Gath Wor's: the
                     // face points south, so the gate is at the far end of the box from this corner, and the seat reads
                     // the ground at the doorway rather than here.
-                    Line.at(4384, -6929, Rotation.CLOCKWISE_180)));
+                    Line.at("dan-gurch", 4384, -6929, Rotation.CLOCKWISE_180)));
 
     /** Every line a key stands along, by key. A key that stands once has one line of no length. */
     public static Map<String, List<Line>> lines() {

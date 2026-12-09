@@ -1986,7 +1986,7 @@ public final class Sites extends SavedData {
             // it was lifted off actually fell away, up to a limit that keeps a butte from a plinth.
             if (!selfDressed) {
                 underpin(level, corner, size.getX(), size.getZ(),
-                        Math.min(UNDERPIN_MAX, Math.max(UNDERPIN_DEPTH, found.relief() + 2)));
+                        Math.min(UNDERPIN_MAX, Math.max(UNDERPIN_DEPTH, found.relief() + 2)), true);
             }
             template.placeInWorld(level, corner, corner, laying(site.structure()), level.getRandom(), 2);
             // The ground it was laid into is carried to its own roofline, the way the valley's is dressed to the cut's:
@@ -2064,46 +2064,61 @@ public final class Sites extends SavedData {
      */
     private static void curtain(ServerLevel level, ServerPlayer player) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        // Each wall's pieces, kept for the one toe laid round the whole of it once every piece is standing.
+        Map<String, List<Foot>> feet = new HashMap<>();
         for (Map.Entry<String, List<Pins.Line>> row : cornerLast()) {
             String structure = row.getKey();
-            for (Pins.Spot spot : Pins.stepped(spots(level, row, cursor))) {
-                BlockPos corner = spot.pos();
-                Piece piece = measure(level, structure, spot.turn());
-                if (piece == null) continue;
-                if (!within(player, corner, piece.size())) continue;
-                // A build that knows which of its gaps is the way in is seated by that door, the way the pinned path
-                // seats it, so a hold mouth's gate lands on the ground outside it whichever way it is turned. A run has
-                // no door, so a curtain piece keeps the height the table gives it.
-                Seat seat = seatFor(level, structure, piece.size());
-                BlockPos at = corner;
-                if (seat.doorway()) {
-                    Plane seated = plane(level, corner, piece.size().getX(), piece.size().getZ(),
-                            bedFor(structure, piece.size().getY()), seat, spot.turn(), ownDoor(level, structure));
-                    if (seated == null) continue;
-                    at = seated.corner();
+            for (Map.Entry<String, List<Pins.Spot>> wall : spots(level, row, cursor).entrySet()) {
+                for (Pins.Spot spot : Pins.stepped(wall.getValue())) {
+                    BlockPos corner = spot.pos();
+                    Piece piece = measure(level, structure, spot.turn());
+                    if (piece == null) continue;
+                    if (!within(player, corner, piece.size())) continue;
+                    // A build that knows which of its gaps is the way in is seated by that door, the way the pinned
+                    // path seats it, so a hold mouth's gate lands on the ground outside it whichever way it is turned. A
+                    // run has no door, so a curtain piece keeps the height the table gives it.
+                    Seat seat = seatFor(level, structure, piece.size());
+                    BlockPos at = corner;
+                    if (seat.doorway()) {
+                        Plane seated = plane(level, corner, piece.size().getX(), piece.size().getZ(),
+                                bedFor(structure, piece.size().getY()), seat, spot.turn(), ownDoor(level, structure));
+                        if (seated == null) continue;
+                        at = seated.corner();
+                    }
+                    // A build that brought its own dressing is not swept, here or on the pinned path: the hill over a
+                    // hold mouth is the drawing's, and scraping it off the face would cut a shelf where the slope should
+                    // be.
+                    lay(level, structure, piece, at, spot.turn(), UNDERPIN_DEPTH, !SELF_DRESSED.contains(structure));
+                    // A wall's toe is laid once round the wall and not around each of its runs: the run's own box is
+                    // kept here and handed to {@link #toe} with the rest of its wall.
+                    if (TOE_WHOLE.contains(structure)) {
+                        feet.computeIfAbsent(wall.getKey(), name -> new ArrayList<>())
+                                .add(Foot.of(at, piece.size()));
+                    }
                 }
-                // A build that brought its own dressing is not swept, here or on the pinned path: the hill over a hold
-                // mouth is the drawing's, and scraping it off the face would cut a shelf where the slope should be.
-                lay(level, structure, piece, at, spot.turn(), UNDERPIN_DEPTH, !SELF_DRESSED.contains(structure));
             }
         }
+        for (Map.Entry<String, List<Foot>> wall : feet.entrySet()) toe(level, cursor, wall.getKey(), wall.getValue());
     }
 
     /**
-     * The spots a key's lines stand at, each on the highest ground under its own turned footprint.
+     * The spots a key's lines stand at, each on the highest ground under its own turned footprint, kept by the wall it
+     * belongs to.
      * <p>
      * The line says where a run goes and the world says how high it stands, so a wall cannot carry a height the ground
      * has moved out from under. The piece's own blocks are read past, as a plot's are, so a wall that already stands is
-     * not measured on its own crenellations on the next approach.
+     * not measured on its own crenellations on the next approach. The spots come back by wall so that each wall's foot
+     * is stepped as one, and a side of one wall is never smoothed into a side of the other.
      */
-    private static List<Pins.Spot> spots(ServerLevel level, Map.Entry<String, List<Pins.Line>> row,
-                                         BlockPos.MutableBlockPos cursor) {
+    private static Map<String, List<Pins.Spot>> spots(ServerLevel level, Map.Entry<String, List<Pins.Line>> row,
+                                                      BlockPos.MutableBlockPos cursor) {
         String structure = row.getKey();
         Set<String> own = ownBlocks(level, structure);
-        List<Pins.Spot> spots = new ArrayList<>();
+        Map<String, List<Pins.Spot>> walls = new HashMap<>();
         for (Pins.Line line : row.getValue()) {
             Piece piece = measure(level, structure, line.turn());
-            if (piece == null) return List.of();
+            if (piece == null) return Map.of();
+            List<Pins.Spot> spots = walls.computeIfAbsent(line.wall(), wall -> new ArrayList<>());
             for (BlockPos along : line.walked()) {
                 // A spot is measured once a session: a wall that already stands is not ground-scanned again on every
                 // pass, in the way the laying remembers what it has laid.
@@ -2120,12 +2135,68 @@ public final class Sites extends SavedData {
                 spots.add(spot);
             }
         }
-        return spots;
+        return walls;
     }
 
     /** The key one walked spot is held under this session: what it is, the plan corner it stands on, and its turn. */
     private static String spotKey(String structure, BlockPos along, Rotation turn) {
         return structure + "@" + along.getX() + "," + along.getZ() + ":" + turn;
+    }
+
+    /**
+     * Steps a whole wall's foot down into the country, once round the wall and not once round each of its runs.
+     * <p>
+     * The toe under one piece is laid from that piece's own box, and the runs of a wall stand twelve apart with
+     * eighteen of stone: every joint had two edges of its own, so the foot came out with a lip at each run's end and a
+     * dip between the two. The wall's toe is laid from the box its pieces cover instead - {@link #TOE_REACH} rings round
+     * it, each a course lower than the piece beside it and no deeper than {@link #TOE_DEPTH} - so the foot is one line of
+     * steps round the whole wall.
+     * <p>
+     * The ring's course is the piece's own and not one height for the wall: a curtain steps with the ground, so its toe
+     * steps with it. A ring column that no piece of the wall reaches is left as the country has it.
+     */
+    private static void toe(ServerLevel level, BlockPos.MutableBlockPos cursor, String wall, List<Foot> feet) {
+        if (feet.isEmpty()) return;
+        int west = Integer.MAX_VALUE;
+        int north = Integer.MAX_VALUE;
+        int east = Integer.MIN_VALUE;
+        int south = Integer.MIN_VALUE;
+        for (Foot foot : feet) {
+            west = Math.min(west, foot.west());
+            north = Math.min(north, foot.north());
+            east = Math.max(east, foot.east());
+            south = Math.max(south, foot.south());
+        }
+        // One toe a wall a session, so a wall that already stands is not stepped again on every pass.
+        if (!TOED.add(level.dimension() + "@" + wall + "@" + west + "," + north + "," + east + "," + south)) return;
+        for (int ring = 1; ring <= TOE_REACH; ring++) {
+            for (int x = west - ring; x <= east + ring; x++) {
+                for (int z = north - ring; z <= south + ring; z++) {
+                    // The rings inside this one are under the pieces or already laid, so only this ring's border walks.
+                    if (x > west - ring && x < east + ring && z > north - ring && z < south + ring) continue;
+                    int base = Integer.MIN_VALUE;
+                    for (Foot foot : feet) {
+                        if (!foot.holds(x, z, ring)) continue;
+                        base = Math.max(base, foot.base());
+                    }
+                    if (base == Integer.MIN_VALUE) continue;
+                    fillColumn(level, cursor, new BlockPos(x, 0, z), 0, 0, base - 1 - ring, TOE_DEPTH);
+                }
+            }
+        }
+    }
+
+    /** One piece of a wall's foot: the box its footprint covers, and the base course it was laid from. */
+    private record Foot(int west, int north, int east, int south, int base) {
+        static Foot of(BlockPos corner, Vec3i size) {
+            return new Foot(corner.getX(), corner.getZ(), corner.getX() + size.getX() - 1,
+                    corner.getZ() + size.getZ() - 1, corner.getY());
+        }
+
+        /** Whether this piece's base reaches a column of the wall's ring. */
+        boolean holds(int x, int z, int reach) {
+            return x >= west - reach && x <= east + reach && z >= north - reach && z <= south + reach;
+        }
     }
 
     /**
@@ -2139,6 +2210,16 @@ public final class Sites extends SavedData {
      * so there is no gap in the wall.
      */
     private static final Set<String> LAID_LAST = Set.of(URUGARTH_CORNER, URUGARTH_PALISADE_CORNER);
+
+    /**
+     * The pieces whose toe is laid once round the whole wall instead of round each piece.
+     * <p>
+     * A run's own toe is laid from its six by eighteen box, and the runs of a wall stand twelve apart: the foot of a
+     * wall was therefore a row of lips, one at each run's two ends, with the country showing between them. The run,
+     * its corner and its gate take their toe from {@link #toe} instead, which lays one ring round the box the wall's
+     * pieces cover. Everything else keeps the toe that comes with its own fill.
+     */
+    private static final Set<String> TOE_WHOLE = Set.of(URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE);
 
     /** The extra spots in laying order: every run and gate first, then the corner pieces. */
     private static List<Map.Entry<String, List<Pins.Line>>> cornerLast() {
@@ -2391,7 +2472,7 @@ public final class Sites extends SavedData {
         if (groundAt != Integer.MIN_VALUE) {
             layers = Math.min(layers, Math.max(0, corner.getY() - groundAt));
         }
-        if (layers > 0) underpin(level, corner, size.getX(), size.getZ(), layers);
+        if (layers > 0) underpin(level, corner, size.getX(), size.getZ(), layers, !TOE_WHOLE.contains(structure));
         StructurePlaceSettings settings = laying(structure);
         settings.setRotation(turn);
         piece.template().placeInWorld(level, pivot, pivot, settings, level.getRandom(), 2);
@@ -2823,12 +2904,21 @@ public final class Sites extends SavedData {
      * that is already there.
      */
     public static void underpin(ServerLevel level, BlockPos corner, int wide, int deep, int layers) {
+        underpin(level, corner, wide, deep, layers, true);
+    }
+
+    /**
+     * {@link #underpin} with the toe left to the caller: a piece of a wall whose foot is laid once round the whole wall
+     * is filled here and stepped by {@link #toe}, so its own box lays no lip of its own.
+     */
+    private static void underpin(ServerLevel level, BlockPos corner, int wide, int deep, int layers, boolean toe) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int dx = 0; dx < wide; dx++) {
             for (int dz = 0; dz < deep; dz++) {
                 fillColumn(level, cursor, corner, dx, dz, corner.getY() - 1, layers);
             }
         }
+        if (!toe) return;
         for (int ring = 1; ring <= TOE_REACH; ring++) {
             int top = corner.getY() - 1 - ring;
             int reach = Math.min(layers, TOE_DEPTH);
@@ -2903,6 +2993,8 @@ public final class Sites extends SavedData {
      * scan of every column under every run on every pass. The ground is read once and the run stands where it stood.
      */
     private static final Map<String, Pins.Spot> WALKED = new HashMap<>();
+    /** Which walls this session has had their whole-foot toe laid, so a standing wall is stepped once a visit. */
+    private static final Set<String> TOED = new HashSet<>();
 
     /**
      * Carries the ground around a build to the build's own shape, and takes what grows over it.
