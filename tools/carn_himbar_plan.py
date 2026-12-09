@@ -67,7 +67,7 @@ MAIN = (4511, 4516, -7996, -7894)
 STREETS = [(4446, 4594, -7975, -7970), (4446, 4594, -7948, -7943), (4446, 4594, -7921, -7916)]
 BANDS = [(4452, 4592, -7996, -7976), (4452, 4592, -7969, -7949),
          (4452, 4592, -7942, -7922), (4452, 4592, -7915, -7895)]
-HALL = (4470, 4504, -7969, -7949)
+HALL = (4471, 4505, -7969, -7949)
 WELL = (4520, 4531, -7960, -7949)
 
 
@@ -141,15 +141,19 @@ def main():
     # The plots: 20 wide, two west of the main street and three east of it in each band.
     plots = []
     for z0, z1 in ((b[2], b[3]) for b in BANDS):
-        for x0 in (4452, 4472, 4492, 4517, 4537, 4556, 4575):
-            if x0 == 4472 and z0 == -7969:
-                continue  # the hall
-            if x0 == 4517 and z0 == -7969:
-                continue  # the well and its yard
+        for x0 in (4452, 4472, 4492, 4517, 4537, 4556, 4573):
             plots.append((x0, x0 + 18, z0, z1))
+    # A plot is a house's ground, so none may stand under the hall or the well: the hall at 4,471 covers exactly two
+    # plots in band 2 (4,472 and 4,492) and the well's yard covers one (4,517). 7 + 4 + 7 + 7 = 25.
+    def overlaps(a, b):
+        return a[0] <= b[1] and b[0] <= a[1] and a[2] <= b[3] and b[2] <= a[3]
+
+    plots = [p for p in plots if not overlaps(p, HALL) and not overlaps(p, WELL)]
     for p in plots:
-        if (p[0], p[2]) in ((4470, -7969), (4520, -7960)):
-            continue
+        for keep in (HALL, WELL):
+            assert not overlaps(p, keep), (p, keep)
+    assert len(plots) == 25, len(plots)
+    for p in plots:
         box(p, outline=(120, 110, 100))
 
     d.text((px(GATE[0] + 4, GATE[2] + 1)), "gate 56", font=small, fill=(255, 255, 255))
@@ -159,7 +163,7 @@ def main():
 
     d.text((20, 12), "Himbar - the plan on the drawn ground, 5 px to the block", font=big, fill=(40, 34, 30))
     d.text((20, 36), "wall x 4,446..4,594 by z -8,002..-7,888 | gate 4,486..4,541 in the north wall | "
-                     "26 plots, 4 bands, 3 streets | ground 88 to 105", font=small, fill=(80, 74, 70))
+                     "25 plots, 4 bands, 3 streets | ground 88 to 105", font=small, fill=(80, 74, 70))
     d.text((20, Hh + 62), "Ground by height: 88-90 green, 91-95, 96-100, 101-108, then grey where Carn Dum's crag "
                           "stands over the drawing.", font=small, fill=(90, 84, 80))
     d.text((20, Hh + 76), "Nothing here is placed. The pin column 4,470, -7,980 reads 89 drawn and 89 with the crag; "

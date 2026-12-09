@@ -36,19 +36,21 @@ so the wall steps with the hill and no cutting pass is needed.
 | band 4, 21 deep | 4,452 to 4,591 | -7,915 to -7,895 | ground 98 to 102 |
 
 **The plots.** Seven to a band, 19 wide by 21 deep: three west of the main street at x 4,452, 4,472 and 4,492,
-four east of it at x 4,517, 4,536, 4,555 and 4,574. That is 28 plots; the hall takes two in band 2 and the
-well's yard takes one, which leaves **26 houses** - inside the sheet's 20 to 30.
+four east of it at x 4,517, 4,537, 4,556 and 4,573. That is 28 plots; the hall takes two in band 2, at 4,472 and
+4,492, and the well's yard takes one, at 4,517, which leaves **25 houses** - inside the sheet's 20 to 30. The
+hall stands at 4,471 so that it covers exactly those two plots and not a block of the plot west of it; nothing is
+drawn under the hall or the well, and `tools/carn_himbar_plan.py` asserts it before it writes the sheet.
 
 | piece | size | how many | where |
 |---|---|---|---|
 | gatehouse | 56 by 15 by 19 | 1 | the north wall, 4,486, -8,002 |
 | wall run | 18 by 15 by 6 | 1 in the kit | the stretch east of the gate, 4,542, -8,002 |
 | wall corner | 18 by 18 | 1 in the kit | the north-east corner, 4,577, -8,002 |
-| the hall | 35 by 34 by 22 | 1 | band 2, 4,470, -7,969 |
+| the hall | 35 by 34 by 22 | 1 | band 2, 4,471, -7,969 |
 | the well | 12 by 11 by 14 | 1 | band 2, 4,520, -7,960 |
 | `carn_town_house_a` | 20 by 19 | 10 | the wider plots |
 | `carn_town_house_b` | 15 by 20 | 8 | the narrow ones |
-| `carn_town_hut` | 13 by 14 | 6 | the back corners of bands 1 and 4 |
+| `carn_town_hut` | 13 by 14 | 5 | the back corners of bands 1 and 4 |
 | `carn_village_farm` | 16 by 28 | 2 | the two plots either side of the south gate |
 
 **The wall is the one thing the kit cannot finish.** A 528-block perimeter is **29 runs and 4 corners**; the

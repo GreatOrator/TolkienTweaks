@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Himbar's plot count is settled at 25.** The doc said 28 plots minus the hall's two and the well's one left
+          26, which is 25, and the sheet still drew a plot under the hall's east half. The hall now stands at
+          4,471, one block east, so it covers exactly the two plots at 4,472 and 4,492 and no block of the plot
+          west of it; the plot at 4,492 is gone from the sheet, and the east plots run to 4,573 so the last one
+          ends at the wall at 4,591. `tools/carn_himbar_plan.py` drops any plot that meets the hall or the well
+          and asserts the count before it writes, so the sheet and the doc agree: 7 + 4 + 7 + 7 = 25 houses,
+          10 house_a, 8 house_b, 5 hut and 2 farm.
 - **One piece can stand at more than one pin, and Urugarth's curtain closes.** `Pins.Spot` is a block and the way
           the piece is turned there, and `Pins.EXTRA` holds the spots beyond a key's one pin; `Sites.curtain` lays
           them, every other path untouched, so a key with no line in `EXTRA` still stands at its single pin exactly
@@ -25,9 +32,9 @@ All notable changes to this project will be documented in this file.
           `docs/images/carn-dum-himbar.png`: the ground reads 88 to 105 over the 149 by 115 plan, and Carn Dum's
           crag is checked against it - the pin column reads 89 either way and the talus stops about 40 west. The
           plan is a wall line at 4,446..4,594 by -8,002..-7,888 with the 56-wide gate in its north wall, a six-wide
-          main street and three cross streets, four house bands 21 deep, 26 plots 19 wide, the hall on band 2 at
-          4,470, -7,969 and the well at 4,520, -7,960. **The wall cannot be finished**: 528 blocks of perimeter is
-          29 runs and 4 corners and the kit holds one of each, and 26 houses are 26 placements of four templates,
+          main street and three cross streets, four house bands 21 deep, 25 plots 19 wide, the hall on band 2 at
+          4,471, -7,969 and the well at 4,520, -7,960. **The wall cannot be finished**: 528 blocks of perimeter is
+          29 runs and 4 corners and the kit holds one of each, and 25 houses are 25 placements of four templates,
           so the houses want a plot list and not a pin. **Not seen in a world:** nothing placed.
 - **Urugarth is laid out on its knoll, nine pieces of the region's kit.** The fort on the pass road below the
           castle has its north front on the shelf at z -8,020, west to east: the corner bastion at 4,120, -7,820, the

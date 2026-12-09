@@ -116,9 +116,9 @@ the town wall, its run for the 8-10 line, four house types from 15 to 20 wide, a
 item 3 below; laid out at 20 to 30 houses this is the sheet's largest settlement. The wall line is the only
 thing that has to hold a contour, and it drops only 17 across a district, so a skirt will do it.
 **Planned, 9 December 2026:** `docs/carn-dum-himbar.md` is the town's plan on the drawn ground - the wall
-line at 4,446..4,594 by -8,002..-7,888, the gate in the north wall, four house bands and 26 plots, the hall and
+line at 4,446..4,594 by -8,002..-7,888, the gate in the north wall, four house bands and 25 plots, the hall and
 the well - and `docs/images/carn-dum-himbar.png` draws it with the crag laid over the drawing. Nothing is
-pinned: the wall wants 29 runs and 4 corners against the kit's one of each, and 26 houses want a plot list
+pinned: the wall wants 29 runs and 4 corners against the kit's one of each, and 25 houses want a plot list
 rather than a pin.
 
 
