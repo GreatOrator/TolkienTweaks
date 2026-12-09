@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Shirriff's hat bakes.** Three of the brim's six faces were mapped off the left edge of the hat's
+          128-pixel sheet, and the model baker will not read a face outside the image: the bake threw
+          "Cannot compute translucency out of bounds", the hat came out as the purple missing-model square on
+          every head, and the log said so at load. Those three rectangles are slid back onto the sheet at the
+          width they had, so the brim keeps its look and the hat loads.
 - **The Shirriff's hat, the six shirriff skins and Bucklebury's watch.** `shirriff_hat` is a registered item drawn
           on the head bone of a hobbit whose skin is one of the pack's six new `hobbit_shirriff_1..6` files, so the
           hat goes with the person rather than with the clothes: `HobbitEntity` carries a synched shirriff number,
