@@ -18,10 +18,11 @@ wear it. **Its first look failed:** three of the brim's UVs sat off the left edg
 those three rectangles onto the sheet at the width they had. **Still owed: the look.** The model is authored in the
 player model's own space, where the head runs 24 to 32 units over the feet and its brim is at 31, while a bone's own
 space starts at its pivot - the head's bottom course, on which the head's top is 8 units. **Seen in a world, 9 December
-2026:** the hat draws and its size reads right, and it hung about a block and a half over the head, so `HAT_DROP` in
-`HumanRender` now brings the hat down 23 units on the hat's entry alone (the badge's lift and scale are untouched).
-The first look also had the hat on backwards, so that same entry turns it a half-turn about the head's own axis.
-**Owed:** one more look for the brim on the head's top and for the feather over the right shoulder. The sheet is opaque all over with the brim's UVs on one flat
+2026:** the hat draws and its size reads right, and it hung about a block and a half over the head, so `HumanRender` now places the hat on the hat's entry alone, the badge's lift and scale untouched: it turns a
+half-turn about the head's axis (the first look had it backwards), comes down 19 units so the brim rests on the head's
+top course, and takes back the eight units of side and nine of depth that an item's model adds by being drawn around
+the block's centre rather than around the head. **Owed:** a look at all three - the brim on the head's top, the hat on
+the head's middle, and the north gate's pair. The sheet is opaque all over with the brim's UVs on one flat
 area, so the brim reads as a single colour - a repaint or a moved UV if that is not the hat he meant.
 **The watch** is `faction/Shirriffs`: six `HobbitEntity` with no brain, posed by `TableIdle` like the halls' staff,
 posted two at each of the three hedge gates once `BuckleburyPlots.complete` is true, each pair speaking one of ten

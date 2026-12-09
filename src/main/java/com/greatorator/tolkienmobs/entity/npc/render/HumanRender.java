@@ -336,12 +336,16 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
     private static final double BADGE_LIFT = 1.15D;
     private static final float BADGE_SCALE = 0.65F;
     /**
-     * How far down the hat comes to sit on the head. The hat's own file is drawn in the player model's space, where
-     * the head runs 24 to 32 units over the feet and its brim is at 31; the head bone's origin is that head's own
-     * bottom course, on which the head's top is 8 units - so 23 of the hat's 31 units come off and the brim lands on
-     * the head's top rather than 1.4 blocks over it.
+     * Where the hat goes on the head, in blocks. An item's model is drawn around the block's own centre, eight units
+     * in from its corner, while the hat's file was authored around the head - its brim at 31 units and its cap and
+     * feather either side of nought - so the file's own middle lands half a block to the side and nine sixteenths to
+     * the back of where it should be. The brim stands 23 units over the head's top course on the bone, and the head's
+     * own top course is four units over the bone's origin, so 19 of those 23 come off and the rest of the hat rides on
+     * the head. The owner's second look: the brim was over the eyes and the hat off its head's middle.
      */
-    private static final double HAT_DROP = 23.0D / 16.0D;
+    private static final double HAT_DROP = 19.0D / 16.0D;
+    private static final double HAT_SIDE = 8.0D / 16.0D;
+    private static final double HAT_BACK = 9.0D / 16.0D;
 
     static <E extends TolkienVillagerEntity> void holdItem(GeoEntityRenderer<E, TolkienGeoRenderState> renderer,
                                                           EntityRendererProvider.Context context) {
@@ -393,7 +397,7 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
                 poseStack.pushPose();
                 if (HEAD.equals(bone.name())) {
                     if (displayContext == ItemDisplayContext.HEAD) {
-                        poseStack.translate(0.0D, -HAT_DROP, 0.0D);
+                        poseStack.translate(-HAT_SIDE, -HAT_DROP, -HAT_BACK);
                         // The hat's file has its feather and its long brim to one side of the head; turned a
                         // half-turn about the head's own axis, which is both of its flat axes flipped, they sit
                         // where the owner drew them to sit.

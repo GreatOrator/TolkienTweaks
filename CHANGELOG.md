@@ -11,6 +11,10 @@ All notable changes to this project will be documented in this file.
           there - but swept along the wall until two columns abreast will take a hobbit, as near the doorway as the
           ground allows, and eight courses under the plan's course too, since a gate set on a bank has its lane well
           below it.
+- **The Shirriff's hat sits centred on the head.** The second look had the brim over the eyes and the hat off the
+          head's middle, because an item's model is drawn around the block's own centre and not around the head: the
+          hat's entry now takes back the eight units of side and the nine of depth the game adds, and comes down 19
+          units where it came down 23, so the brim rests on the head's top course.
 - **The Shirriff's hat faces the right way.** The hat's file has its feather and its longer brim to one side of the
           head, and the owner's look found it on backwards: the head bone now turns it a half-turn about the head's own
           axis, on the hat's entry alone, so the badge and the blade in the hand are touched by nothing.
