@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Aughaire is drawn on its green: `docs/images/carn-dum-aughaire.png`.** `tools/carn_aughaire_view.py` draws the
+          village at 6 pixels to the block from the same table `Sites.PLOTS` takes - the seven plots with their
+          2-block yards, each piece's own rectangle and its block count, the green, the way in from the east past
+          the watchtower, and a cut west to east through the green with the ground on it - so the sheet cannot drift
+          from the village that is laid. **Not seen in a world:** the sheet is the drawing, not a render. Of the
+          nine places, Himbar, imlad Balchorth, Gath Wor, Dan Gurch and now Aughaire have sheets; Carn Dum,
+          Urugarth, Gorthwail and Barad Gularan have none yet.
 - **Both holds are drawn on their slopes, `docs/images/carn-dum-holds.png`.** `tools/carn_hold_view.py` draws Gath
           Wor and Dan Gurch side by side at 6 pixels to the block, 44 blocks either way, on the ground the drawing
           made: the box, the rock face, the six-wide gate and the yard behind it, a contour every two blocks and a

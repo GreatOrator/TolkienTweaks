@@ -305,6 +305,11 @@ from are 3,650, 86, -6,901 (on the green, looking west along the rows), 3,700, 8
 east entry), 3,620, 85, -6,915 (the north-west corner of the green, looking south-east over the whole village) and
 3,655, 85, -6,855 (south of the village, outside it, looking north).
 
+**Drawn:** `docs/images/carn-dum-aughaire.png`, from `tools/carn_aughaire_view.py`, shows the village at 6 pixels to
+the block: the green, the seven plots with their 2-block yards and the pieces' own rectangles, the way in from the
+east past the watchtower, and a cut west to east through the green at z -6,901, which reads 85 the whole way with
+one course of step up from the west field.
+
 ## The country between them
 
 | country | block | ground | drop 32 | drop 160 | drop 224 | mountain | from Carn Dûm |
