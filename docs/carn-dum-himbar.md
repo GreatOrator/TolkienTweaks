@@ -45,7 +45,7 @@ drawn under the hall or the well, and `tools/carn_himbar_plan.py` asserts it bef
 |---|---|---|---|
 | gatehouse | 56 by 15 by 19 | 1 | the north wall, 4,486, -8,002 |
 | wall run | 18 by 15 by 6 | 1 in the kit | the stretch east of the gate, 4,542, -8,002 |
-| wall corner | 18 by 18 | 1 in the kit | the north-east corner, 4,577, -8,002 |
+| wall corner | 18 by 15 by 18 | 1 in the kit | the north-east corner, 4,577, -8,002 |
 | the hall | 35 by 34 by 22 | 1 | band 2, 4,471, -7,969 |
 | the well | 12 by 11 by 14 | 1 | band 2, 4,520, -7,960 |
 | `carn_town_house_a` | 20 by 19 | 10 | the wider plots |
@@ -53,13 +53,35 @@ drawn under the hall or the well, and `tools/carn_himbar_plan.py` asserts it bef
 | `carn_town_hut` | 13 by 14 | 5 | the back corners of bands 1 and 4 |
 | `carn_village_farm` | 16 by 28 | 2 | the two plots either side of the south gate |
 
-**The wall is the one thing the kit cannot finish.** A 528-block perimeter is **29 runs and 4 corners**; the
-kit holds one of each. So the plan is honest about it: the gate and the stretch of wall either side of it are
-what can stand today, and the rest of the line wants 28 more runs and 3 more corners. The same holds for the
-houses - 26 of them are 26 placements of four templates - so they cannot come from pins, which name one spot
-each. They want a plot list, the way Bucklebury's ribbon plots and Michel Delving's plots are laid: a list of
-rectangles, each with the piece and its turn, laid by one pass. That is the next piece of work, and it is what
-"pin nothing yet" is for.
+**What the wall costs, measured 9 December 2026.** The kit's pieces are smaller than their boxes: a **wall run**
+is 18 by 15 by 6 and holds **560 blocks** (35% of 1,620, the rest is the walkway's air), a **corner** holds 1,024 of
+4,860, the **gate** 2,333 of 15,960. All three files are already on disk, so more copies cost **nothing**: one
+template can stand at any number of spots, which is what `Pins.EXTRA` and `Sites.curtain` now do.
+
+The line measured: the outer face is 528, the **centreline 504**. The gate takes 56 of it and the four 6-block
+corners take 24, which leaves **424 of run** - 34, 47, 137, 103 and 103 on the five stretches, which is 2, 3, 8, 6
+and 6 runs, so **25 runs** close it with 26 cells of overlap where the last run of a stretch meets the next. The
+corners need no piece at all: two runs meeting at right angles already fill the 6 by
+6 square, so the corner piece is a bastion and not a joint. The count is:
+
+| the line, cheapest | pieces | blocks | spots |
+|---|---|---|---|
+| the gate | 1 | 2,333 | 1 |
+| wall run | 25 | 14,000 | 25 |
+| **total** | **26** | **16,333** | **26** |
+
+Four corner bastions are a look, not a need: they add 4,096 blocks and 4 spots, which makes 20,429 and 30. Each spot
+also gets its footprint underpinned with at most 6 of dirt and swept above the roofline, so the line is 26 terrain
+edits on ground that falls 17 blocks from the north-east to the south-west; the runs step with it, 1 block at a time.
+
+**The other way - the wall as ground.** A pass in `Sites` that writes the line block by block: 480 of length, 6
+thick, 15 tall, which is 43,200 solid, or about 15,000 if it is hollowed to the kit's 35%. It needs no art and no
+spot list, it follows the slope exactly so nothing is filled or swept, and it cannot leave a seam. But it is plain
+cobble unless the merlons, the walkway, the torches, the arrow slits and the buttressed base are all written again,
+and that is design the owner has to look at in game. Cost in code: about 120 lines and a new look to judge.
+
+**So the cheapest is the pieces**: 26 spots of files that exist, 16,333 blocks, and a mechanism that already stands
+Urugarth's 54. The gate is the only piece that must be pinned by eye, because its passage has to meet the road.
 
 ## Walking it, when it stands
 

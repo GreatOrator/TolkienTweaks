@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Himbar's wall is costed at 25 runs and the gate, and nothing is placed.** The kit's files are smaller than
+          their boxes: a run is 560 blocks in 18 by 15 by 6, a corner 1,024, the gate 2,333. The line's centreline
+          is 504, the gate takes 56 and the four 6-block corners 24, which leaves 424 - 25 runs of 18 with 26 cells
+          of overlap - so the wall is **26 spots and 16,333 blocks**, from three files already on disk; copies of a
+          template cost nothing now that `Pins.EXTRA` stands one file at many spots. Corner bastions are a look,
+          not a joint: two runs meeting already fill the 6 by 6, and four bastions add 4,096 blocks and 4 spots.
+          A wall written as ground is 43,200 solid blocks at 480 by 6 by 15, or about 15,000 hollowed to the kit's
+          35%, plus about 120 lines and a plain look the owner has to judge. The numbers and the reasoning are in
+          `docs/carn-dum-himbar.md`. **Nothing is placed.**
 - **Himbar's plot count is settled at 25.** The doc said 28 plots minus the hall's two and the well's one left
           26, which is 25, and the sheet still drew a plot under the hall's east half. The hall now stands at
           4,471, one block east, so it covers exactly the two plots at 4,472 and 4,492 and no block of the plot
