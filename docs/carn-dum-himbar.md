@@ -58,21 +58,21 @@ is 18 by 15 by 6 and holds **560 blocks** (35% of 1,620, the rest is the walkway
 4,860, the **gate** 2,333 of 15,960. All three files are already on disk, so more copies cost **nothing**: one
 template can stand at any number of spots, which is what `Pins.EXTRA` and `Sites.curtain` now do.
 
-The line measured: the outer face is 528, the **centreline 504**. The gate takes 56 of it and the four 6-block
-corners take 24, which leaves **424 of run** - 34, 47, 137, 103 and 103 on the five stretches, which is 2, 3, 8, 6
-and 6 runs, so **25 runs** close it with 26 cells of overlap where the last run of a stretch meets the next. The
-corners need no piece at all: two runs meeting at right angles already fill the 6 by
-6 square, so the corner piece is a bastion and not a joint. The count is:
+The line measured: the outer face is 528, the **centreline 504**. The gate takes 56 of it; the rest is five
+stretches - 40, 53, 149, 103 and 103 - because the runs carry the corners themselves: two runs meeting at right angles
+already fill the 6 by 6 square, so the corner piece is a bastion and not a joint. 40 needs 3 runs, 53 needs 3, 149
+needs 9, and each 103 needs 6, so the line is **27 runs** and the gate. The count is:
 
 | the line, cheapest | pieces | blocks | spots |
 |---|---|---|---|
 | the gate | 1 | 2,333 | 1 |
-| wall run | 25 | 14,000 | 25 |
-| **total** | **26** | **16,333** | **26** |
+| wall run | 27 | 15,120 | 27 |
+| **total** | **28** | **17,453** | **28** |
 
-Four corner bastions are a look, not a need: they add 4,096 blocks and 4 spots, which makes 20,429 and 30. Each spot
-also gets its footprint underpinned with at most 6 of dirt and swept above the roofline, so the line is 26 terrain
-edits on ground that falls 17 blocks from the north-east to the south-west; the runs step with it, 1 block at a time.
+Four corner bastions are a look, not a need: they add 4,096 blocks and 4 spots, which makes **21,549 blocks and
+32 spots**, and they are in the table now as the optional layer below. Each spot also gets its footprint underpinned
+with at most 6 of dirt and swept above the roofline, so the line is 32 terrain edits on ground that falls 17 blocks
+from the north-east to the south-west; the runs step with it, 1 block at a time.
 
 **The other way - the wall as ground.** A pass in `Sites` that writes the line block by block: 480 of length, 6
 thick, 15 tall, which is 43,200 solid, or about 15,000 if it is hollowed to the kit's 35%. It needs no art and no
@@ -80,14 +80,15 @@ spot list, it follows the slope exactly so nothing is filled or swept, and it ca
 cobble unless the merlons, the walkway, the torches, the arrow slits and the buttressed base are all written again,
 and that is design the owner has to look at in game. Cost in code: about 120 lines and a new look to judge.
 
-**So the cheapest is the pieces**: 26 spots of files that exist, 16,333 blocks, and a mechanism that already stands
-Urugarth's 54. The gate is the only piece that must be pinned by eye, because its passage has to meet the road.
+**So the cheapest is the pieces**: 32 spots of files that exist, 21,549 blocks, and a mechanism that already
+stands Urugarth's 54. The gate is the only piece that must be pinned by eye, because its passage has to meet the
+road.
 
-**The line is in the ground table, 9 December 2026.** `Pins.EXTRA` now holds Himbar's wall: **27 runs and one gate
-spot, 28 spots, 17,453 blocks**. The count settled at 27 and not the 25 the arithmetic gave, because a run cannot be
-split across a side: the stretches are 40 (north-west of the gate), 53 (north-east), 149 (south), 103 (east) and 103
-(west), and 40 needs 3, 53 needs 3, 149 needs 9, and each 103 needs 6. There are still no corner pieces - two runs
-meeting at right angles fill the 6 by 6 square - so the ends of the north and south sides carry the corners.
+**The line is in the ground table, 9 December 2026.** `Pins.EXTRA` now holds Himbar's wall: **27 runs, one gate
+spot and the four corner bastions - 32 spots, 21,549 blocks**. The run count settled at 27 and not the 25 the
+arithmetic gave, because a run cannot be split across a side: the stretches are 40 (north-west of the gate), 53
+(north-east), 149 (south), 103 (east) and 103 (west), and 40 needs 3, 53 needs 3, 149 needs 9, and each 103 needs 6.
+The north and south ends carry the corners, and the four bastions are the corner towers on top of them.
 
 Opposite sides are turned half about from each other: north and south are 180 apart and east and west are, so
 whichever long face of the run is the outer one, both sides of a pair show it outward. Urugarth's west return has
@@ -106,10 +107,11 @@ for the north side from the west; 4,600, 96, -7,995 for the north-east corner, l
 
 ### The four corner bastions, an optional layer
 
-The kit's corner piece is 18 by 18 by 15 and holds 1,024 blocks. It is **not** in `Pins.EXTRA`: the line stands
-without it, because two runs meeting at right angles already fill the 6 by 6 square. What it buys is a tower at each
-corner, 18 thick instead of 6, that juts 12 blocks into the yard on both sides. What it costs is 4,096 blocks and 4
-more spots, which would make the wall 32 spots and 21,549 blocks.
+The kit's corner piece is 18 by 18 by 15 and holds 1,024 blocks. It **is** in `Pins.EXTRA` now, under the
+corner key, as this layer. The line would stand without it - two runs meeting at right angles already fill the 6 by 6
+square, so the piece is a look and not a joint - but what it buys is a tower at each corner, 18 thick instead of 6,
+that juts 12 blocks into the yard on both sides. It costs 4,096 blocks and 4 spots, which makes the wall **32 spots
+and 21,549 blocks**.
 
 | corner | spot (north-west corner of the piece) | ground under it |
 |---|---|---|
@@ -120,8 +122,8 @@ more spots, which would make the wall 32 spots and 21,549 blocks.
 
 The runs do not have to move. Each bastion swallows the first run of the two sides it joins - the north side's
 westernmost run is 4,446..4,463 and the bastion at the north-west corner is 4,446..4,463 by -8,002..-7,985 - so the
-stone inside the bastion is simply hidden and the wall reads as continuous into it. If the layer goes in, four spots
-are appended to the corner key's list in `Pins.EXTRA`:
+stone inside the bastion is simply hidden and the wall reads as continuous into it. The four spots are in the
+corner key's list in `Pins.EXTRA`, after Urugarth's two:
 
 ```java
             new Spot(new BlockPos(4446, 89, -8002), Rotation.NONE),

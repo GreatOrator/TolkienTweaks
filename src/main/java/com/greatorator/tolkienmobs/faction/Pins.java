@@ -561,7 +561,15 @@ public final class Pins extends SavedData {
             new Spot(new BlockPos(4446, 98, -7911), Rotation.COUNTERCLOCKWISE_90)),
             "tolkienmobs:carndum/carn_dum_wall_corner", List.of(
             new Spot(new BlockPos(4114, 118, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4213, 121, -7750), Rotation.NONE)),
+            new Spot(new BlockPos(4213, 121, -7750), Rotation.NONE),
+            // Himbar's four corner bastions, the optional layer: 18 by 18 by 15, 1,024 blocks each, so every corner of
+            // the town is a tower 18 thick instead of 6 and juts 12 into the yard on both sides. The runs need no
+            // moving - each bastion swallows the first run of the two sides it joins - and the heights are the highest
+            // ground under each bastion's own footprint: 89, 94, 99 and 103.
+            new Spot(new BlockPos(4446, 89, -8002), Rotation.NONE),
+            new Spot(new BlockPos(4577, 94, -8002), Rotation.NONE),
+            new Spot(new BlockPos(4446, 99, -7905), Rotation.NONE),
+            new Spot(new BlockPos(4577, 103, -7905), Rotation.NONE)),
             // Himbar's gate: one spot under the gate key, which is also Urugarth's single pin. The two fronts are one
             // piece of stonework at two places, and the curtain lays the second.
             "tolkienmobs:carndum/carn_dum_wall_gate", List.of(

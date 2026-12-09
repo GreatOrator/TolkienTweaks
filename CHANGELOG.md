@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Himbar's four corner bastions are in `Pins.EXTRA`, and the plan's counts are 32 spots and 21,549 blocks.**
+          The four spots are the ones the doc listed - 4,446, 89, -8,002 / 4,577, 94, -8,002 / 4,446, 99,
+          -7,905 / 4,577, 103, -7,905 - appended to the corner key, which also holds Urugarth's two. The doc's
+          earlier cost table still said 25 runs and 26 spots, which the measured 27 corrected: it now reads 27
+          runs, the gate and the bastions, 32 spots and 21,549 blocks everywhere, and the optional layer is
+          written as in rather than proposed. The runs still need no move; each bastion swallows the first run
+          of the two sides it joins. **Not seen in a world:** nothing raised.
 - **Gath Wor's hold mouth is pinned, 4,480, 186, -7,560.** The drawn ground reads 184 at the named block, 182 to
           186 across the face, rising south to 190 by the yard's back and falling north to 181 by -7,584, so the
           face looks north and the yard is dug into the rise. The pin is the corner at the gate's own ground, 186,
