@@ -2040,8 +2040,11 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * Lays the spots a key stands at beyond its one pin: a curtain wall's runs and corners, each at its own height and
-     * turned the way its side runs.
+     * Lays the spots a key stands at beyond its one pin: a curtain wall's runs and corners, each on its side's own
+     * stepped line and turned the way its side runs.
+     * <p>
+     * The heights are the table's, brought into one line a side by {@link Pins#stepped}: a run may stand two
+     * courses over or under the run beside it and no more, and what the step lifts is filled under it by the bed.
      * <p>
      * The single pin keeps its own path - {@link #scenery} raises a key from {@link Pins#at}, unchanged - and this is
      * the second and further spots of a key whose line in {@link Pins#extras} names them. A quarter-turned piece is
@@ -2051,7 +2054,7 @@ public final class Sites extends SavedData {
     private static void curtain(ServerLevel level, ServerPlayer player) {
         for (Map.Entry<String, List<Pins.Spot>> row : cornerLast()) {
             String structure = row.getKey();
-            for (Pins.Spot spot : row.getValue()) {
+            for (Pins.Spot spot : Pins.stepped(row.getValue())) {
                 BlockPos corner = spot.pos();
                 Piece piece = measure(level, structure, spot.turn());
                 if (piece == null) continue;

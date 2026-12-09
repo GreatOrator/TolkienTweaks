@@ -601,6 +601,128 @@ public final class Pins extends SavedData {
         return EXTRA;
     }
 
+    /**
+     * How many courses one run of a side may stand above or below the run beside it.
+     * <p>
+     * The table's heights are the highest ground under each run's own footprint, and a footprint that catches a bump
+     * can read three or four courses over the run before it. A wall laid that way jumps: Urugarth's west return climbs
+     * 91, 92, 92, 93, 94, 94, 95, 96, 99, 101, 103, 105 and the east return reaches 106, 107, 108, 110, 113, 116, 119,
+     * 120, so two runs in five stand at a different height by more than a course. Two is the step a wall of this height
+     * wears when it is built on a slope.
+     */
+    private static final int STEP = 2;
+
+    /**
+     * How far a stepped run may stand over its own ground, in blocks.
+     * <p>
+     * A run lifted to smooth the line has its bed filled under it, and the bed under a curtain piece reaches six
+     * courses ({@code Sites.UNDERPIN_DEPTH}). A lift deeper than that would hang the piece, so the ground wins: where a
+     * side climbs faster than that over a cliff, the wall keeps the ground's own jump.
+     */
+    private static final int LIFT_MAX = 6;
+
+    /**
+     * How far apart two spots of one line may stand and still be runs of the same stretch of wall, in blocks.
+     * <p>
+     * A run is eighteen long and the table steps it every twelve, so neighbours of one wall stand twelve apart. A
+     * gate or a bastion breaks the line, and the runs on the far side of it are their own line: Himbar's north wall
+     * has a seventy-four block gap where its gate stands, and smoothing across that would lift a run for a run it
+     * does not touch.
+     */
+    private static final int NEIGHBOUR = 24;
+
+    /**
+     * The same spots, with each side's heights brought into one stepped line.
+     * <p>
+     * A side is one turn on one line - every run of it turned the same way, so every run shares the coordinate the
+     * side does not run along. The runs are sorted along the side and their heights raised until no run stands more
+     * than {@link #STEP} courses above or below the one beside it. Heights are only ever raised and never lowered, so a
+     * run never goes into its own ground; the lift is taken up by the bed under it instead, which is the dip the owner
+     * asked the fill to take. A run lifted further than {@link #LIFT_MAX} is put back on its own ground, because its
+     * bed does not reach further than that.
+     * <p>
+     * A key with one spot on a side - a gate, a hold mouth, a lone bastion - comes back unchanged, so this cannot move
+     * anything the table stands once.
+     */
+    public static List<Spot> stepped(List<Spot> spots) {
+        if (spots.size() < 2) return spots;
+        List<Spot> out = new ArrayList<>(spots.size());
+        for (List<Spot> side : sides(spots)) {
+            int count = side.size();
+            int[] ground = new int[count];
+            int[] height = new int[count];
+            for (int i = 0; i < count; i++) {
+                ground[i] = side.get(i).pos().getY();
+                height[i] = ground[i];
+            }
+            // Raise the lower of each pair until the whole side steps. Heights only go up, so this settles.
+            boolean moved = true;
+            while (moved) {
+                moved = false;
+                for (int i = 0; i < count - 1; i++) {
+                    if (!near(side.get(i), side.get(i + 1))) continue;
+                    if (height[i] < height[i + 1] - STEP) {
+                        height[i] = height[i + 1] - STEP;
+                        moved = true;
+                    }
+                    if (height[i + 1] < height[i] - STEP) {
+                        height[i + 1] = height[i] - STEP;
+                        moved = true;
+                    }
+                }
+            }
+            for (int i = 0; i < count; i++) {
+                BlockPos pos = side.get(i).pos();
+                int y = Math.min(height[i], ground[i] + LIFT_MAX);
+                out.add(new Spot(new BlockPos(pos.getX(), y, pos.getZ()), side.get(i).turn()));
+            }
+        }
+        return out;
+    }
+
+    /** The spots split into the sides they run along, each side sorted the way it runs. */
+    private static List<List<Spot>> sides(List<Spot> spots) {
+        List<List<Spot>> sides = new ArrayList<>();
+        for (Spot spot : spots) {
+            List<Spot> side = null;
+            for (List<Spot> candidate : sides) {
+                if (sameSide(candidate.get(0), spot)) {
+                    side = candidate;
+                    break;
+                }
+            }
+            if (side == null) {
+                side = new ArrayList<>();
+                sides.add(side);
+            }
+            side.add(spot);
+        }
+        for (List<Spot> side : sides) {
+            boolean eastWest = eastWest(side.get(0).turn());
+            side.sort((a, b) -> Integer.compare(eastWest ? a.pos().getX() : a.pos().getZ(),
+                    eastWest ? b.pos().getX() : b.pos().getZ()));
+        }
+        return sides;
+    }
+
+    /** Whether a run turned this way runs east to west, so its side is named by its z rather than its x. */
+    private static boolean eastWest(Rotation turn) {
+        return turn == Rotation.NONE || turn == Rotation.CLOCKWISE_180;
+    }
+
+    /** Whether two spots stand close enough along their line to be runs beside each other. */
+    private static boolean near(Spot a, Spot b) {
+        int gap = Math.abs(eastWest(a.turn()) ? a.pos().getX() - b.pos().getX()
+                : a.pos().getZ() - b.pos().getZ());
+        return gap <= NEIGHBOUR;
+    }
+
+    /** Whether two spots are runs of the same side: the same turn, on the same line. */
+    private static boolean sameSide(Spot a, Spot b) {
+        if (a.turn() != b.turn()) return false;
+        return eastWest(a.turn()) ? a.pos().getZ() == b.pos().getZ() : a.pos().getX() == b.pos().getX();
+    }
+
     /** Pins a location in this world, replacing one of the same key, and answers where it went. */
     public static BlockPos set(Level level, String key, BlockPos at) {
         Pins store = instance(level);

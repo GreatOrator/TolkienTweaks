@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A wall side steps two courses a run at the most, and the bed fills what the step lifts.** `Pins.stepped`
+          splits each key's spots into the sides they run along, pairs only runs that are beside each other, and raises
+          the runs before a rise, so no run stands
+          more than two courses (`STEP`) above or below the one beside it - Urugarth's returns no longer climb in
+          jumps of three and four. A run is only ever raised, never set into its own ground, and by no more than
+          six courses (`LIFT_MAX`); the dip under a lifted run is filled by `Sites.underpin`, which lays its bed
+          with the ground's own block. **Not seen in a world:** compiled only (`compileJava` exit 0).
 - **The fill under a build is the ground's own block, and its edge steps out.** `Sites.underpin` no longer lays
           dirt: each column is read from the build's base down to its first solid block, and the courses above it
           take that block's state - grass under grass, stone under stone, sand under sand. The fill's edge is then
