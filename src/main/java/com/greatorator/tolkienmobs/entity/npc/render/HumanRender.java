@@ -394,6 +394,10 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
                 if (HEAD.equals(bone.name())) {
                     if (displayContext == ItemDisplayContext.HEAD) {
                         poseStack.translate(0.0D, -HAT_DROP, 0.0D);
+                        // The hat's file has its feather and its long brim to one side of the head; turned a
+                        // half-turn about the head's own axis, which is both of its flat axes flipped, they sit
+                        // where the owner drew them to sit.
+                        poseStack.scale(-1.0F, 1.0F, -1.0F);
                     } else {
                         poseStack.translate(0.0D, BADGE_LIFT, 0.0D);
                         poseStack.scale(BADGE_SCALE, BADGE_SCALE, BADGE_SCALE);
