@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Angmar builds with no doorway row are bedded by hand, so a low seat cannot bury their way in.**
+          `Sites.BED_CAP` limits the bed of the eleven pieces that have no `DOORWAYS` row: Urugarth's wall run, corner
+          and gate, its wall tower, barracks, storehouse and three palisade pieces, Barad Gularan's tower, and the
+          town's houses, hut and hall, to one or two blocks. The barracks, the storehouse and the tower each carry
+          door blocks, but more than one and none on a face the kit calls a front, so a door seat chosen by hand
+          would put the wrong face on the ground; a bed of one or two keeps every opening at the ground it was cut
+          for. `bedFor` applies the cap wherever a build is seated, town plots included. **Not seen in a world:**
+          compiled only (`compileJava` exit 0).
 - **A build beds into the ground by a third of its own height at the most, so a small hall is not buried.**
           `Sites.plane` bedded a build to the whole fall under its footprint, which put a sixteen-high hall on a bank
           in up to its roof. The bed is now the lesser of `Sites.BURY_MAX` 32, the fall, and a third of the template's
