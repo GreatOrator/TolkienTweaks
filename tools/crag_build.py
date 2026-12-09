@@ -8,8 +8,10 @@ dressed: what the picture and the numbers answer is whether the shape is right b
 starts - the two fins, the slot sized to the castle's own footprint, and a skirt that runs out to meet the
 slope the drawing already has north of the site.
 
-The plan is the one `Sites` seats: the pin names the north-west corner of a 169 wide by 145 deep footprint,
-so the castle stands from 4,264, -8,000 and -z is north. The template is 113 courses tall - 145 is its
+The plan is the one `Sites` seats: the pin names the north-west corner of a 145 wide by 169 deep footprint,
+so the castle stands from 4,264, -8,000 and -z is north. The template was turned a quarter anticlockwise in its
+own file (`tools/carn_dum_turn.py`), so the town's entrance faces south onto the apron and its high side backs
+onto the crag. The template is 113 courses tall - 145 is its
 depth - so its highest cell is its top row. The crag stands behind the town, so its south face is the wall
 the town backs onto and its skirt falls away north, east and west.
 
@@ -35,12 +37,14 @@ sys.path.insert(0, str(HERE))
 import arda_ground as arda  # noqa: E402
 
 SITE = (4264, -8000)          # the pin, which is the footprint's north-west corner
-WIDE, DEEP, TALL = 169, 145, 113
+WIDE, DEEP, TALL = 145, 169, 113
 SEAT_SINK = 4                 # `Sites.SEAT_SINK`, the cap on how far a doorless build is sunk
 FIN_WEST = 240                # the west fin, the owner's peak
 FIN_EAST = 248                # the east fin, taller: the first crag's summit stood east of its slot
-SLOT_WIDE = 50                # the two fins and the slot span the castle's own 169
-SLOT_DEEP = 110               # long enough to take the town's rear third, about 48 of its 145 depth
+SLOT_WIDE = 50                # the width the bridge piece was cut for
+SLOT_DEEP = 110               # long enough to take the town's rear third, about 48 of its 169 depth
+FIN_THICK = 30                # the scan's thin fins, 28 to 30 thick, at the thicker end
+CREST = 1.0                   # drop per block from a fin's ridge to its faces, so its top is a contour
 FALL = 1.7                    # blocks of drop per block out from a fin: the talus, before any noise
 
 PALETTE = (
@@ -60,10 +64,10 @@ PALETTE = (
 def plan(site=SITE):
     """The fin rectangles and the slot, all read off the castle's own footprint."""
     x0, z0 = site
-    fin = (WIDE - SLOT_WIDE) // 2
-    west = (x0, x0 + fin - 1)
+    margin = (WIDE - 2 * FIN_THICK - SLOT_WIDE) // 2
+    west = (x0 + margin, x0 + margin + FIN_THICK - 1)
     slot = (west[1] + 1, west[1] + SLOT_WIDE)
-    east = (slot[1] + 1, x0 + WIDE - 1)
+    east = (slot[1] + 1, slot[1] + FIN_THICK)
     front = z0 - 1                     # one block clear of the footprint, so the seat's ground is untouched
     back = front - SLOT_DEEP + 1
     return west, slot, east, front, back
@@ -100,6 +104,12 @@ def shape(site=SITE):
         dx = np.maximum(np.maximum(fx0 - XX, 0), XX - fx1)
         dz = np.maximum(np.maximum(back - ZZ, 0), ZZ - front)
         mass = np.maximum(mass, top - FALL * np.hypot(dx, dz))
+
+    # Each fin's own top is a ridge: it falls from the fin's middle to both its faces.
+    for (fx0, fx1), top in ((west, FIN_WEST), (east, FIN_EAST)):
+        inside = (XX >= fx0) & (XX <= fx1) & (ZZ >= back) & (ZZ <= front)
+        crest = top - CREST * np.maximum(0.0, np.abs(XX - (fx0 + fx1) / 2.0) - 1.0)
+        mass = np.where(inside, np.minimum(mass, crest), mass)
 
     height = np.maximum(drawn, mass)
     # The slot is one level: the seat's landing, cut into whatever stone stands between the fins.

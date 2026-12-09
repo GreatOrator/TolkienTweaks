@@ -105,6 +105,26 @@ hold. Nothing here should reuse that row.
 
 ## The crag the castle stands in
 
+**Turned and thinned, 9 December 2026.** The owner walked the first version in a world: the town's entrance faced
+into the split and the crag read as two tall blocks of stone. Both are changed, and the numbers in the rest of this
+section are the unturned, 59-thick reading kept as the history of how they were chosen.
+**The turn is in the template.** `tools/carn_dum_turn.py` turns `carn_dum_castle.nbt` a quarter anticlockwise: the
+town's climb was up its west face, and west goes to south, so the entrance now opens onto the apron and the high side
+backs onto the rock. The pin did not move, so the footprint is 145 wide by 169 deep from 4,264, -8,000 - 24 blocks
+deeper south than the cut box - and the seat reads 85 to 109 under it, landing the base at **105**. Every stair,
+slab, door, fence, wall, pane and ladder is turned with the block; the tool reads the file back cell for cell and
+turns it four times to prove the direction arithmetic. The file is 145 by 113 by 169, 240,870 cells.
+**The fins are thin and crested.** Each fin is **30 thick** - the thicker end of the scan's 28 to 30 - so the spine
+is 30 + 50 + 30 = 110 across and centred on the town's 145, and 17 blocks of the rear wall have the talus falling
+away behind them at either end. A fin's top is not a course: it falls a block a block from its two-wide ridge to both
+its faces, 14 courses over the half-thickness, so the pair read as blades with summits. The slot keeps the **50** the
+bridge piece was cut for and the **110** depth, on the base's own floor. **240** west and **248** east still stand,
+and the town's crown is now **217**, so the fins clear it by 23 and 31. `tools/crag_build.py` draws the plan and the
+two sections from these numbers: 189,932 columns in the box, 58,372 of them raised, 4,459,516 blocks over the
+drawing, and the south face at z -8,001 clear of the footprint on all 24,505 of its columns. The stone line stays at
+**148**, 43 over the base.
+
+
 The castle is not to stand alone on the plain. It is to be set into a generated crag shaped like the owner's
 first hand-built Carn Dum in the Arda world (`12264, 39, 2957`, overworld): **two thin rock fins with a narrow
 open slot between them**, the town in the mouth of the slot and a bridge across it. That is what the scan

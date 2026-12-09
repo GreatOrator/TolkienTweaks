@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Carn Dum's castle faces out of the crag's split.** The template's climb up its hill was on its west face, so
+          the town's entrance looked into the split rather than out of it. `tools/carn_dum_turn.py` turns the file a
+          quarter anticlockwise, which brings the entrance round to the south onto the apron and puts the town's high
+          side against the rock; the turn is in the template so nothing in `Sites` has to know a build can be laid
+          turned. Every blockstate direction is turned with it - a facing rotates, an axis swaps x and z, a fence's
+          and a wall's four connections move round, a stair keeps its shape - and the tool checks itself by turning
+          the file four times and getting it back exactly: 240,870 cells, 330 palette states, all 41 door pairs still
+          agreeing on facing and hinge. The pin and the crag did not move, so the footprint is 145 by 169 from the
+          same north-west corner and the town now runs 24 blocks further south; the seat reads ground of 85 to 109
+          under it and lands the base at 105.
+- **Carn Dum's crag is two thin fins with crests, not two blocks of stone.** Each fin was the whole width the
+          169-block footprint left over - 59 thick - with one flat course for a top, which read as two towers. The
+          owner's first hand-built Carn Dum, and the scan of it, had two thin fins either side of a narrow slot: each
+          fin is 30 thick now, which with the 50-wide slot makes a 110-wide spine centred on the town's 145, and a
+          fin's top falls a block a block from its two-wide ridge to both its faces, so the pair are blades with
+          summits and a split between them. The base is 105, the crown 217, the fins 240 and 248 - 23 and 31 over the
+          crown - the slot 110 deep on the same floor, and the stone line stays at 148, 43 over the base.
 - **Carn Dum's castle is the front again, and the walk has its checks.** The castle is pinned and raised, and the
           crag, the rock line and the seat are written and compiled, but no world holds them yet: no save carries the
           region the footprint stands in (r.8.-16), so the first walk generates the crag and raises the town from this
