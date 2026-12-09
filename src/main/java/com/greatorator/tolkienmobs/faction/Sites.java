@@ -1953,7 +1953,7 @@ public final class Sites extends SavedData {
      * keeps a run from being laid twice on the next approach.
      */
     private static void curtain(ServerLevel level, ServerPlayer player) {
-        for (Map.Entry<String, List<Pins.Spot>> row : Pins.extras().entrySet()) {
+        for (Map.Entry<String, List<Pins.Spot>> row : cornerLast()) {
             String structure = row.getKey();
             for (Pins.Spot spot : row.getValue()) {
                 BlockPos corner = spot.pos();
@@ -1975,6 +1975,29 @@ public final class Sites extends SavedData {
                 lay(level, structure, piece, at, spot.turn(), UNDERPIN_DEPTH, !SELF_DRESSED.contains(structure));
             }
         }
+    }
+
+    /**
+     * The pieces that are laid after the rest of their wall, so a corner's own top is the one that stands.
+     * <p>
+     * A run is eighteen long and the table steps it every twelve, so six blocks of every joint are laid twice - twice
+     * over at a corner, where two runs and a bastion share the same ground. Each piece lays its own crenellations, and
+     * whichever is laid last is the crown. Left to the map's own order - which is not an order at all - the corner
+     * sometimes came out under the runs and its join read ragged, which is the seam the owner saw on 9 December 2026.
+     * The corner is laid last, so its crenellations are the ones at the join, and the runs still run into it under it,
+     * so there is no gap in the wall.
+     */
+    private static final Set<String> LAID_LAST = Set.of(URUGARTH_CORNER, URUGARTH_PALISADE_CORNER);
+
+    /** The extra spots in laying order: every run and gate first, then the corner pieces. */
+    private static List<Map.Entry<String, List<Pins.Spot>>> cornerLast() {
+        List<Map.Entry<String, List<Pins.Spot>>> first = new ArrayList<>();
+        List<Map.Entry<String, List<Pins.Spot>>> last = new ArrayList<>();
+        for (Map.Entry<String, List<Pins.Spot>> row : Pins.extras().entrySet()) {
+            (LAID_LAST.contains(row.getKey()) ? last : first).add(row);
+        }
+        first.addAll(last);
+        return first;
     }
 
     /**

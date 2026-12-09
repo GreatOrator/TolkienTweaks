@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A wall's corner is the last piece laid, so its own top is the crown at the join.**
+          A run is eighteen long and the table steps it every twelve, so the joints are laid twice; at a corner the
+          runs and the bastion were laid in the map's own order, which is no order at all, so the corner sometimes
+          stood under the runs and the seam read ragged. `Sites.cornerLast` lays the wall's runs and gates first and
+          the corner pieces last, and the runs still reach the corner under it, so the wall keeps no gap. The
+          palisade's corner is laid last the same way. **Not seen in a world:** compiled only (`compileJava` exit 0).
 - **A town's plots keep their own ground, and the earth between them stays flat.**
           `Sites.plots` no longer runs the camp sweep on a plot: a plot's ring of twelve reaches over the plots beside
           it, so each house graded the ground up to its own base and Himbar came out as a stair of wide platforms. The
