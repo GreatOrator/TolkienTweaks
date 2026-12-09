@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Aughaire's village is stood, and it is the ninth and last of the nine places.** The drawn ground is 85
+          across 65 blocks of the pin and 84 only at the south-west corner, a relief of 1, so nothing needed a pad.
+          A village is not one piece, so it is seven plots and no pin, in `Sites.PLOTS` with Himbar's: the farm,
+          the chief's hall, four `carn_dum_house` houses on two rows and `carn_village_tower` at the east entry -
+          10,037 blocks over x 3,600..3,703 by z -6,936..-6,870, with a green x 3,620..3,720 by z -6,910..-6,892
+          that nothing stands in. `tools/carn_aughaire.py` writes the list and refuses it if two bodies meet or
+          one stands in the green.
+          **Not seen in a world:** nothing raised. Judge it from 3,650, 86, -6,901; 3,700, 86, -6,890;
+          3,620, 85, -6,915 and 3,655, 85, -6,855.
 - **Dan Gurch's hold mouth is in `Pins.EXTRA`, the same piece turned half about.** The drawn ground at 4,400,
           -6,900 reads 165 and falls south to 156 by -6,865 while it rises north to 170, so the face points south
           and the yard digs north: `CLOCKWISE_180`, corner 4,384, 164, -6,929, gate 4,398..4,403 by -6,900..-6,902.

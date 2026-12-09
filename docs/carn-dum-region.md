@@ -274,6 +274,28 @@ and `carn_town_house_b` for the chief's hall. **The house** is `carn_dum_house.n
 and its box 19 by 21 across the roof and porch, 23 courses of wall above the floor - the sheet's 8-12, at
 the upper end, and the only piece here built for a village.
 
+**Stood, 9 December 2026.** The drawn ground is the flattest of the nine: **85 across 65 blocks of the pin**, and 84
+only at the south-west corner of that square - a relief of 1, so the village needs no pad and every piece stands on
+the same course. It is a village and not one piece, so it is **seven plots and no pin**: `Sites.PLOTS` lays it the way
+it lays Himbar, one green at 85 between two rows, the ground under each piece read and the dip filled with dirt.
+
+| piece | size | where |
+|---|---|---|
+| the farm | 16 by 28 | 3,600, -6,936, standing back to the west |
+| the chief's hall | 15 by 20 | 3,628, -6,930, heading the north row |
+| house | 19 by 21 | 3,648, -6,931 and 3,672, -6,931 in the north row |
+| house | 19 by 21 | 3,640, -6,890 and 3,664, -6,890 in the south row |
+| the watchtower | 12 by 13 | 3,692, -6,886, at the east entry |
+
+The whole village is **x 3,600..3,703 by z -6,936..-6,870**, 104 by 67, and the seven pieces are **10,037 blocks**.
+The green is x 3,620..3,720 by z -6,910..-6,892 and nothing stands in it: `tools/carn_aughaire.py` writes the list and
+refuses it if two bodies meet or one stands in the green, so the drawing and the build cannot drift apart.
+
+This is the ninth and last of the places on the sheet. **Not seen in a world:** nothing raised. The blocks to judge it
+from are 3,650, 86, -6,901 (on the green, looking west along the rows), 3,700, 86, -6,890 (by the watchtower at the
+east entry), 3,620, 85, -6,915 (the north-west corner of the green, looking south-east over the whole village) and
+3,655, 85, -6,855 (south of the village, outside it, looking north).
+
 ## The country between them
 
 | country | block | ground | drop 32 | drop 160 | drop 224 | mountain | from Carn Dûm |

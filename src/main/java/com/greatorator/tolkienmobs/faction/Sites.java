@@ -274,9 +274,11 @@ public final class Sites extends SavedData {
 
     /**
      * Himbar's twenty-five plots, from {@code tools/carn_himbar_plots.py}, which checks that no body meets another or
-     * crosses the wall, the hall, the well or a street.
+     * crosses the wall, the hall, the well or a street, and Aughaire's seven, from {@code tools/carn_aughaire.py},
+     * which checks that no body meets another or stands in the village green.
      * <p>
-     * Ten house_a, eight house_b, five huts and the two farms. The farms are not in the town: a field is 16 by 28 and
+     * Himbar is ten house_a, eight house_b, five huts and the two farms; Aughaire is four houses, the chief's hall,
+     * its watchtower and one farm. The Himbar farms are not in the town: a field is 16 by 28 and
      * a band is 21 deep, so both stand south of the south wall where a field belongs. The hall (4,471..4,505) and the
      * well (4,520..4,531) are not plots: one pin each is all they need.
      */
@@ -305,7 +307,17 @@ public final class Sites extends SavedData {
             new Plot("tolkienmobs:carndum/carn_town_house_b", 4556, -7915, 4574, -7895, Rotation.NONE),
             new Plot("tolkienmobs:carndum/carn_town_house_b", 4573, -7915, 4589, -7895, Rotation.NONE),
             new Plot("tolkienmobs:carndum/carn_village_farm", 4451, -7881, 4468, -7852, Rotation.NONE),
-            new Plot("tolkienmobs:carndum/carn_village_farm", 4544, -7881, 4561, -7852, Rotation.NONE));
+            new Plot("tolkienmobs:carndum/carn_village_farm", 4544, -7881, 4561, -7852, Rotation.NONE),
+            // Aughaire, the village in the south-west, from tools/carn_aughaire.py: seven pieces on one green at
+            // 85, the flattest of the nine places. The farm behind, the chief's hall heading the north row, four
+            // houses on the two rows and the watchtower at the east entry.
+            new Plot("tolkienmobs:carndum/carn_village_farm", 3598, -6938, 3617, -6907, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_b", 3626, -6932, 3644, -6909, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_dum_house", 3646, -6933, 3668, -6909, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_dum_house", 3670, -6933, 3692, -6909, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_dum_house", 3638, -6892, 3660, -6868, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_dum_house", 3662, -6892, 3684, -6868, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_village_tower", 3690, -6888, 3705, -6872, Rotation.NONE));
 
     /** The hilltop the West's line walks to, a landmark rather than a camp. */
     public static final String WEATHERTOP = "tolkienmobs:key_structures/weathertop";
