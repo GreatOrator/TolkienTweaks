@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The barrow comes up one, and the crag's two ends come down to the plain.** The owner's look of 9 December
+          2026 found the barrow sitting a course low, so its pin is 4,126, 87, -8,028 and its base 86. It also found
+          the fins' two ends flat planes standing on the plain like sawn blocks. A mountain split in half has no end
+          face: its ridge comes down to the ground at both ends, so the fins now keep their full 240 and 248 over the
+          middle 30 blocks of the 110-deep spine - where the slot and the bridge are - and fall from there to 150 at
+          the front and the back on a quarter sine - the slot's walls then read 128 at the mouth against its 105
+          floor - and the fall is taken off the talus with the rock, so the whole mass
+          steps down together. **Not seen in a world:** the new ends have not been walked.
 - **Carn Dum's wight barrow is the Downs' own mound, stood on the plain west of the town.** Page 36's errand is a
           HUNT on a barrow wight, so it wants a mound to meet the wight at and not a circle; `carndum/carn_barrow` was
           not it, since that piece is the pack's `tombom` recoloured and `tombom` is Tom Bombadil's house. What stands

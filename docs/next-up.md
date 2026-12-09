@@ -10,13 +10,13 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 The town on its crag is `Sites.CARN_DUM_CASTLE` at 4,264, -8,000, the corner the build is laid from
 (`Pins.SOURCE`), raised by `Sites.scenery` when a player stands within 64 blocks of its footprint; the name
 `carndum` is pinned at its apron, 4,348, 111, -7,847, so `/tmtp carndum` lands at its foot. The crag is terrain -
-`ArdaMap.carnDumCrag` - two 30-thick fins crested at 240 west and 248 east, a 50-wide slot floored at 105, and the rock above 148 is stone by
+`ArdaMap.carnDumCrag` - two 30-thick fins crested at 240 west and 248 east, a 50-wide slot floored at 105, their ends falling to 150 at the front and back so the pair read as a split mountain and not a sawn block, and the rock above 148 is stone by
 `angmarSurface`. **No save has a chunk of it:** the footprint stands in region r.8.-16 and the crag runs from it into r.8.-17, neither of which any of `run/saves` held, so the first walk generates both from this build and not over old ground: on 9 December 2026 the owner closed the client and 953 chunks of x 4,131..4,542 by z -8,267..-7,807 were taken out of `Chapter 2` (`run/chunk-trim-backup/20261209-carndum/`), and its `sites` record for the castle was dropped so the world re-seats it turned at 105 rather than keeping the old copy standing. **Checked:**
 `./gradlew compileJava -x createMinecraftArtifacts` exits 0; the template reads back at 240,870 cells in 145 by 113 by 169 after its quarter turn; the seat is the doorless `ON_SURFACE` one, base at 105. **Not seen:** any of it in a world.
 **What to judge, in that order:** the base at 105, with its lowest four courses buried and its floor course at 113 against the apron's 104 to 115; the north-west shoulder, where the plain falls to 85 and the castle's foot stands about twenty proud; the apron south of the footprint, which the drawing has at 102 to 110 and wants a
 cut; the two fins at 240 and 248, 30 thick and crested, with the crown at 217 under them by 23 and 31;
 and the rock line at 148, where the flanks should turn to stone above it and keep their coarse dirt below it.
-The bridge - `carndum/carn_dum_bridge.nbt`, 50 by 8 by 16, stood at 220 so its walk is 225 - is pinned at 4,311, 221, -8,063 and raises with the world, the apron track is not built and the wight's barrow is pinned at 4,126, 86, -8,028 (the Downs' own `ttmbarrow`), and page 33's four camps are pinned (seven orc pieces)
+The bridge - `carndum/carn_dum_bridge.nbt`, 50 by 8 by 16, stood at 220 so its walk is 225 - is pinned at 4,311, 221, -8,063 and raises with the world, the apron track is not built and the wight's barrow is pinned at 4,126, 87, -8,028 (the Downs' own `ttmbarrow`), and page 33's four camps are pinned (seven orc pieces)
 but not raised: two of the five pads stand under the new talus, so those two camps moved clear of it. Tune the build the way Bucklebury was tuned - name the block and what is wrong - with the numbers in
 `docs/carn-dum-look.md`.
 **The Bucklebury gates are closed.** The owner saw all six shirriffs standing at their three gates with the hats

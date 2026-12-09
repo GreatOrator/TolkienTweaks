@@ -895,6 +895,20 @@ public final class ArdaMap {
      * be bare and the country around it would read as a quarry.
      */
     public static final int CARN_ROCK = 148;
+    /**
+     * How high each fin's ridge stands at the crag's two ends, in absolute height: 150, forty-five over the base. The ends keep the slot's own walls above its floor
+     * at the mouth - 128 against 105 - so the split opens as a cut and not as a rise, and the bridge's ends keep
+     * rock at their springings.
+     * <p>
+     * The owner's look of 9 December 2026 found the fins' two ends flat planes, a sawn block standing on the plain. A
+     * mountain split in half has no end face: its ridge comes down to the ground at both ends and the cut is the only
+     * vertical side it has. The fins keep their full height over the middle 30 blocks of the 110-deep spine, where the
+     * slot and the bridge are, and fall from there to this height at the front and the back. The fall is a quarter
+     * sine, so the foot of each end is steep and the summit is flat, and it comes off the talus with the rock so the
+     * whole mass steps down together and no shell of scree stands where the ridge has dropped away.
+     */
+    private static final int CARN_NOSE = 150;
+
     /** How far the flanks' folded noise moves them, in blocks. The fins' own tops are left flat. */
     private static final int CARN_BITE = 6;
 
@@ -953,6 +967,12 @@ public final class ArdaMap {
         if (blockX >= eastFrom && blockX <= eastTo) {
             shaped = Math.min(shaped, CARN_FIN_EAST - CARN_CREST * carnCrest(eastFrom, eastTo, blockX));
         }
+        // Half a mountain, not a sawn block: the ridge comes down to the plain at both ends of the crag, so the fins
+        // are seen from the apron as slopes with a foot and the slot is the only vertical face they have. The fall is
+        // a quarter sine - steep at the foot, flat at the summit - and it is taken off the talus as well, so the whole
+        // mass steps down together instead of leaving a shell of scree round a dropped crest.
+        double toEnd = Mth.clamp(Math.min(blockZ - back, front - blockZ) / (double) (CARN_SLOT_DEEP / 2), 0.0D, 1.0D);
+        shaped -= (Math.max(CARN_FIN_WEST, CARN_FIN_EAST) - CARN_NOSE) * (1.0D - Math.sin(Math.PI * 0.5D * toEnd));
         if (shaped <= height) return height;
         // Broken by the map's own folded noise, faded in off the fins so the join is the fin's own edge.
         double out = Math.min(westOut, eastOut);

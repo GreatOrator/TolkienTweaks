@@ -118,6 +118,14 @@ turns it four times to prove the direction arithmetic. The file is 145 by 113 by
 is 30 + 50 + 30 = 110 across and centred on the town's 145, and 17 blocks of the rear wall have the talus falling
 away behind them at either end. A fin's top is not a course: it falls a block a block from its two-wide ridge to both
 its faces, 14 courses over the half-thickness, so the pair read as blades with summits. The slot keeps the **50** the
+
+**The ends come down to the plain.** The owner's look of 9 December 2026 found the fins' two ends flat planes, a sawn
+block standing on the plain. A mountain split in half has no end face: its ridge comes down to the ground and the cut
+is the only vertical side it has. The fins keep 240 and 248 over the middle 30 blocks of the 110-deep spine, where the
+slot and the bridge are, and fall from there to **150** at the front and the back on a quarter sine - steep at the
+foot, flat at the summit. The fall comes off the talus with the rock, so the whole mass steps down together. At the
+mouth that leaves the slot's walls 128 against its 105 floor, so the split still opens as a cut; at mid-span the walls
+are 226 and 234, and the bridge's walk at 225 runs level with the west wall's edge and nine under the east's.
 bridge piece was cut for and the **110** depth, on the base's own floor. **240** west and **248** east still stand,
 and the town's crown is now **217**, so the fins clear it by 23 and 31. `tools/crag_build.py` draws the plan and the
 two sections from these numbers: 189,932 columns in the box, 58,372 of them raised, 4,459,516 blocks over the
@@ -298,8 +306,8 @@ its piece's base. The sheet's pad blocks above are still the survey's; the four 
    body and a place to meet it, not a circle. The mound is the Downs' own, `tolkienmobs:ttmbarrow`: 16 by 8 by
    16, a dome of grass and dirt round a stone-brick chamber, cobwebs in it and a small stone cap on the crown.
    The chamber is sealed - its 169 air cells touch no outside face - so the wight is met at the mound, not
-   inside it. It stands on the plain west of the town at 4,126, 86, -8,028, its base one below its pin at 85, on
-   ground level within a course. `carndum/carn_barrow` is not it: that piece is the pack's `tombom` recoloured,
+   inside it. It stands on the plain west of the town at 4,126, 87, -8,028, its base one below its pin at 86, on
+   ground level within a course - raised a course on the owner's look of 9 December 2026. `carndum/carn_barrow` is not it: that piece is the pack's `tombom` recoloured,
    and `tombom` is Tom Bombadil's house. The body is still the page's: who stands at the mound, and the page
    that sends a player there, are chapter work.
 9. **Not this chapter, and not this file:** the walled town the reference sheet draws (Himbar), the watch-line

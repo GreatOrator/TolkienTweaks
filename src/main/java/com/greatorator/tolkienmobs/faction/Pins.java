@@ -368,7 +368,7 @@ public final class Pins extends SavedData {
             // 16 by 8 by 16, its pin the block a walker stands on at 86 and its base course one below it at 85. The
             // ground under its whole footprint reads 85 to 86, and it stands 141 west of the town's pin - the nearest
             // level, dry ground clear of the crag, the town and the four camps.
-            Map.entry(Sites.CARN_BARROW, new BlockPos(4126, 86, -8028))
+            Map.entry(Sites.CARN_BARROW, new BlockPos(4126, 87, -8028))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 
