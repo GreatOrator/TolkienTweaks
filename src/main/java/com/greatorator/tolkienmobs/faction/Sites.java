@@ -204,6 +204,52 @@ public final class Sites extends SavedData {
     public static final String URUGARTH_PALISADE_CORNER = "tolkienmobs:carndum/carn_palisade_corner";
     public static final String URUGARTH_BARRACKS = "tolkienmobs:carndum/carn_dum_barracks";
     public static final String URUGARTH_STOREHOUSE = "tolkienmobs:carndum/carn_dum_storehouse";
+    /**
+     * imlad Balchorth's five terraces, at the heights the region plan gives them: 144, 150, 156, 162 and 168, six
+     * apart, each 52 long by 27 deep and stepping south up the valley's flank.
+     * <p>
+     * A terrace is built ground and not a seated build, so every piece stands at a fixed height. Each front is
+     * three pieces along its 52 - the corner's 9 at x 4,170, the stair's 7 at 4,179, then two runs of 18 - and the
+     * buildings stand with their floor course on the terrace: the well and a hut on the first, a house_b and a hut on
+     * the second, a house_a and it on the third and the fourth, and the hall on the fifth. The stair is at the west
+     * end of every front, so one line of four flights climbs the whole town.
+     * <p>
+     * This list is the one thing a pin cannot name: a pin gives a template one spot, and a terrace line wants the
+     * corner, the stair and the run five times over. So they are laid together, the first time a player comes within
+     * reach, and each is left alone once it stands.
+     */
+    private record Terrace(String structure, BlockPos corner, boolean building) {}
+
+    private static final List<Terrace> TERRACES = List.of(
+            new Terrace("tolkienmobs:carndum/carn_terrace_corner", new BlockPos(4170, 136, -7604), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_stair", new BlockPos(4179, 136, -7604), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_wall", new BlockPos(4186, 136, -7604), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_wall", new BlockPos(4204, 136, -7604), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_corner", new BlockPos(4170, 142, -7577), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_stair", new BlockPos(4179, 142, -7577), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_wall", new BlockPos(4186, 142, -7577), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_wall", new BlockPos(4204, 142, -7577), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_corner", new BlockPos(4170, 148, -7550), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_stair", new BlockPos(4179, 148, -7550), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_wall", new BlockPos(4186, 148, -7550), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_wall", new BlockPos(4204, 148, -7550), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_corner", new BlockPos(4170, 154, -7523), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_stair", new BlockPos(4179, 154, -7523), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_wall", new BlockPos(4186, 154, -7523), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_wall", new BlockPos(4204, 154, -7523), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_corner", new BlockPos(4170, 160, -7496), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_stair", new BlockPos(4179, 160, -7496), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_wall", new BlockPos(4186, 160, -7496), false),
+            new Terrace("tolkienmobs:carndum/carn_terrace_wall", new BlockPos(4204, 160, -7496), false),
+            new Terrace("tolkienmobs:carndum/carn_town_well", new BlockPos(4190, 144, -7600), true),
+            new Terrace("tolkienmobs:carndum/carn_town_hut", new BlockPos(4205, 144, -7600), true),
+            new Terrace("tolkienmobs:carndum/carn_town_house_b", new BlockPos(4188, 150, -7574), true),
+            new Terrace("tolkienmobs:carndum/carn_town_hut", new BlockPos(4206, 150, -7574), true),
+            new Terrace("tolkienmobs:carndum/carn_town_house_a", new BlockPos(4186, 156, -7547), true),
+            new Terrace("tolkienmobs:carndum/carn_town_hut", new BlockPos(4208, 156, -7547), true),
+            new Terrace("tolkienmobs:carndum/carn_town_house_a", new BlockPos(4186, 162, -7520), true),
+            new Terrace("tolkienmobs:carndum/carn_town_hut", new BlockPos(4208, 162, -7520), true),
+            new Terrace("tolkienmobs:carndum/carn_town_hall", new BlockPos(4180, 168, -7493), true));
     /** The hilltop the West's line walks to, a landmark rather than a camp. */
     public static final String WEATHERTOP = "tolkienmobs:key_structures/weathertop";
     /**
@@ -1338,6 +1384,7 @@ public final class Sites extends SavedData {
     private static void scenery(ServerPlayer player) {
         if (!(player.level() instanceof ServerLevel level)) return;
         if (!TolkienDimensions.ARDA.equals(level.dimension())) return;
+        terraces(level, player);
         for (Scenery raised : sceneryFor(level)) {
             String structure = raised.structure();
             Site standing = standing(level, structure);
@@ -1748,6 +1795,25 @@ public final class Sites extends SavedData {
         if (body == Body.KEEPER) standKeeper(level, corner, size, seat, site.structure());
         if (body == Body.STEED) standSteed(level, corner, size, seat, site.structure());
         stoneAt(level, corner, size, seat, site.structure(), player);
+    }
+
+    /** Lays the terraces: the one list a pin cannot name, piece by piece and at fixed heights. */
+    private static void terraces(ServerLevel level, ServerPlayer player) {
+        for (Terrace piece : TERRACES) {
+            BlockPos corner = piece.corner();
+            if (player.distanceToSqr(corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)
+                    > (double) BUILD_REACH * BUILD_REACH) continue;
+            Identifier id = Identifier.tryParse(piece.structure());
+            if (id == null) continue;
+            StructureTemplate template = level.getStructureManager().get(id).orElse(null);
+            if (template == null) continue;
+            Vec3i size = template.getSize();
+            if (!chunksLoaded(level, corner, size.getX(), size.getZ())) continue;
+            if (standsAt(level, piece.structure(), corner)) continue;
+            if (piece.building()) underpin(level, corner, size.getX(), size.getZ(), UNDERPIN_MAX);
+            template.placeInWorld(level, corner, corner, laying(piece.structure()), level.getRandom(), 2);
+            if (piece.building()) sweep(level, corner, size, piece.structure(), true);
+        }
     }
 
     /**

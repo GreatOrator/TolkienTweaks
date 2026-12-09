@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **imlad Balchorth's five terraces are stood, 29 pieces at fixed heights.** The region plan's ladder is in
+          `Sites.TERRACES`: each front has its corner at x 4,170, its stair at 4,179 and two runs at 4,186 and 4,204,
+          on the row of its own level (z -7,604, -7,577, -7,550, -7,523, -7,496) at 144, 150, 156, 162 and 168, and
+          the nine buildings stand with their floor course on their terrace - the well and a hut, a house_b and a
+          hut, a house_a and a hut, a house_a and a hut, and the hall at 4,180, -7,493. A terrace line wants the
+          corner, the stair and the run five times over, which a pin cannot name, so they are laid together by a
+          fixed pass the first time a player comes within 64 blocks, and left alone once each stands. **No terrain is
+          cut**: the fronts stand over ground that reads 140..145 to 165..166, so a wall shows three to six courses.
+          **Not seen in a world:** none raised.
 - **Himbar is planned on its ground, and nothing is pinned.** The walled town at 4,470, -7,980 has its plan on
           the drawn ground in `docs/carn-dum-himbar.md`, drawn by `tools/carn_himbar_plan.py` into
           `docs/images/carn-dum-himbar.png`: the ground reads 88 to 105 over the 149 by 115 plan, and Carn Dum's

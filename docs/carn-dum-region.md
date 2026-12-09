@@ -157,7 +157,16 @@ the way up to Barad Gularan. South of it the ground climbs again, 183 by `z -737
 is the crag's foot, where a terrace would be a cutting, so the town ends.
 
 `docs/images/carn-dum-balchorth.png` draws it from `arda_ground` - the five rows from above and a cut at
-`x 4206` - and `tools/carn_balchorth_view.py` makes that sheet. **Not seen in a world:** nothing here is
+`x 4206` - and `tools/carn_balchorth_view.py` makes that sheet. **Stood, 9 December 2026:** the five terraces are in `Sites.TERRACES` and raise when a player
+comes within 64 blocks, piece by piece and at fixed heights. Each front is four pieces at x 4,170 (corner 9),
+4,179 (stair 7), 4,186 and 4,204 (two runs of 18), on the row of its own level - z -7,604, -7,577, -7,550,
+-7,523 and -7,496 - with the coping at the terrace's level, so a front's base is eight below it. The nine
+buildings stand with their floor course on their terrace: the well at 4,190, -7,600 and a hut at 4,205; a
+house_b at 4,188, -7,574 and a hut at 4,206; a house_a at 4,186, -7,547 and a hut at 4,208; a house_a at 4,186,
+-7,520 and a hut at 4,208; the hall at 4,180, -7,493. **No terrain is cut:** the terraces are set at their
+levels over ground that reads 140..145, 144..147, 152..155, 158..164 and 165..166 at the fronts, so a wall shows
+three to six courses rather than six. If that reads buried, the next step is a cut of each 52 by 27 pad.
+ **Not seen in a world:** nothing here is
 placed or built, so whether the fronts read as terraces from below, and whether four flights up are enough
 to walk 24, is the ground's to say.
 
