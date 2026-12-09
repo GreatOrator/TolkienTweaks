@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A walked wall spot is measured once a session.** `Sites.WALKED` holds each run's plan corner, turn and measured
+          ground height, keyed the way `Sites.LAID` keys what it has laid, so a wall that already stands costs a
+          lookup instead of a scan of every column under every run on every pass. The highest and the lowest ground
+          under a footprint now come from one walk, `Sites.groundSpan`, which a plot and a curtain run both read
+          instead of each scanning the same columns. **Not seen in a world:** compiled only (`compileJava` exit
+          0).
 - **A curtain wall is walked from its lines, not listed run by run.** `Pins.Line` is a stretch of wall - the two
           ends of a side, the stride between runs, the turn - and `Pins.LINES` holds two curtains as the boxes they
           close: Urugarth's yard and Himbar's 143 by 108 box, with the corners and the gate as lines of no length.

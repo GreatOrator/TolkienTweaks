@@ -2105,12 +2105,27 @@ public final class Sites extends SavedData {
             Piece piece = measure(level, structure, line.turn());
             if (piece == null) return List.of();
             for (BlockPos along : line.walked()) {
-                Integer high = highOf(level, along.getX(), along.getZ(), piece.size(), own, cursor);
-                if (high == null) continue;
-                spots.add(new Pins.Spot(new BlockPos(along.getX(), high, along.getZ()), line.turn()));
+                // A spot is measured once a session: a wall that already stands is not ground-scanned again on every
+                // pass, in the way the laying remembers what it has laid.
+                String key = spotKey(structure, along, line.turn());
+                Pins.Spot held = WALKED.get(key);
+                if (held != null) {
+                    spots.add(held);
+                    continue;
+                }
+                int[] span = groundSpan(level, along.getX(), along.getZ(), piece.size(), own, cursor);
+                if (span == null) continue;
+                Pins.Spot spot = new Pins.Spot(new BlockPos(along.getX(), span[1], along.getZ()), line.turn());
+                WALKED.put(key, spot);
+                spots.add(spot);
             }
         }
         return spots;
+    }
+
+    /** The key one walked spot is held under this session: what it is, the plan corner it stands on, and its turn. */
+    private static String spotKey(String structure, BlockPos along, Rotation turn) {
+        return structure + "@" + along.getX() + "," + along.getZ() + ":" + turn;
     }
 
     /**
@@ -2191,9 +2206,9 @@ public final class Sites extends SavedData {
             int z = north + (deep - size.getZ()) / 2;
             // The ground is read past the piece's own blocks, so a copy laid on a copy is not mistaken for the hill.
             Set<String> own = ownBlocks(level, plot.structure());
-            Integer foundLow = lowOf(level, x, z, size, own, cursor);
-            if (foundLow == null) continue;
-            int low = foundLow;
+            int[] span = groundSpan(level, x, z, size, own, cursor);
+            if (span == null) continue;
+            int low = span[0];
             // The plot's corner and its lowest ground are kept for the laying below, which seats it on its town's
             // street. Nothing is laid yet: the street is not known until every plot this pass can reach is measured.
             measured.add(new Measured(plot, piece, x, z, low));
@@ -2270,34 +2285,26 @@ public final class Sites extends SavedData {
         return Math.hypot(ax - bx, az - bz);
     }
 
-    /** The lowest ground under a piece's footprint, or null when no column of it is ground. */
+    /**
+     * The lowest and highest ground under a piece's footprint, as {low, high}, or null when no column of it is ground.
+     * <p>
+     * One walk answers both questions. A plot is seated on the low side and a curtain run on the high side, both read
+     * the same columns and in the same strides, so the ground is walked once for the pair rather than once for each.
+     */
     @Nullable
-    private static Integer lowOf(ServerLevel level, int x, int z, Vec3i size, Set<String> own,
-                                 BlockPos.MutableBlockPos cursor) {
+    private static int[] groundSpan(ServerLevel level, int x, int z, Vec3i size, Set<String> own,
+                                    BlockPos.MutableBlockPos cursor) {
         int low = Integer.MAX_VALUE;
-        for (int dx = 0; dx < size.getX(); dx += 2) {
-            for (int dz = 0; dz < size.getZ(); dz += 2) {
-                int ground = ground(level, x + dx, z + dz, cursor, own);
-                if (ground == Integer.MIN_VALUE) continue;
-                low = Math.min(low, ground - 1);
-            }
-        }
-        return low == Integer.MAX_VALUE ? null : low;
-    }
-
-    /** The highest ground under a piece's footprint, or null when no column of it is ground. */
-    @Nullable
-    private static Integer highOf(ServerLevel level, int x, int z, Vec3i size, Set<String> own,
-                                  BlockPos.MutableBlockPos cursor) {
         int high = Integer.MIN_VALUE;
         for (int dx = 0; dx < size.getX(); dx += 2) {
             for (int dz = 0; dz < size.getZ(); dz += 2) {
                 int ground = ground(level, x + dx, z + dz, cursor, own);
                 if (ground == Integer.MIN_VALUE) continue;
+                low = Math.min(low, ground - 1);
                 high = Math.max(high, ground - 1);
             }
         }
-        return high == Integer.MIN_VALUE ? null : high;
+        return low == Integer.MAX_VALUE ? null : new int[]{low, high};
     }
 
     /** The record key of one plot: the drawing's own rectangle and turn, so it does not move when the ground does. */
@@ -2890,6 +2897,12 @@ public final class Sites extends SavedData {
     private static final Set<String> SWEPT = new HashSet<>();
     /** Which pieces this session has already laid, so a second look does not seat a second copy. */
     private static final Set<String> LAID = new HashSet<>();
+    /**
+     * The spots a wall's lines stand at this session, by piece, plan corner and turn: the ground height each run was
+     * measured on. Held the way {@link #LAID} holds what has been laid, so a standing wall costs a lookup and not a
+     * scan of every column under every run on every pass. The ground is read once and the run stands where it stood.
+     */
+    private static final Map<String, Pins.Spot> WALKED = new HashMap<>();
 
     /**
      * Carries the ground around a build to the build's own shape, and takes what grows over it.
