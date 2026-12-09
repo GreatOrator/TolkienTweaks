@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Carn Dum's castle is the front again, and the walk has its checks.** The castle is pinned and raised, and the
+          crag, the rock line and the seat are written and compiled, but no world holds them yet: no save carries the
+          region the footprint stands in (r.8.-16), so the first walk generates the crag and raises the town from this
+          build. `docs/next-up.md` now opens with what to judge there in order - the base at 100 and its four buried
+          courses, the fifteen-block shoulder at the north-west foot, the apron cut, the fins at 240 and 248 over the
+          crown at 212, and the stone line at 148 - and records that Bucklebury's six shirriffs were seen standing at
+          their gates with the hats the right way round, leaving the hat's centring the one look still owed.
 - **The watch stands at all three of Bucklebury's gates.** Two gates came back "no ground" every ten seconds, and
           the log said so at every start. The pass read a column only from chunks already loaded, and a start has
           nothing but the chunks its player has walked while the gates are 460 blocks apart, so the north and

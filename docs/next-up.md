@@ -6,8 +6,29 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**Back at Carn Dum, 9 December 2026: the castle is pinned and raised, and the owner walks it to tune the build.**
+The town on its crag is `Sites.CARN_DUM_CASTLE` at 4,264, -8,000, the corner the build is laid from
+(`Pins.SOURCE`), raised by `Sites.scenery` when a player stands within 64 blocks of its footprint; the name
+`carndum` is pinned at its apron, 4,348, 111, -7,847, so `/tmtp carndum` lands at its foot. The crag is terrain -
+`ArdaMap.carnDumCrag`, 240 west and 248 east, a 50-wide slot floored at 100 - and the rock above 148 is stone by
+`angmarSurface`. **No save has a chunk of it:** the footprint and the crag stand in region r.8.-16, which none of
+`run/saves` holds, so the first walk generates both from this build and not over old ground. **Checked:**
+`./gradlew compileJava -x createMinecraftArtifacts` exits 0; the template reads back at 240,870 cells in 169 by
+113 by 145; the seat is the doorless `ON_SURFACE` one, base at 100. **Not seen:** any of it in a world.
+**What to judge, in that order:** the base at 100, with its lowest four courses buried and its floor course at
+108 against the plain's 104; the north-west shoulder, where the plain falls to 85 and the castle's back foot
+stands about fifteen proud; the apron south of the footprint, which the drawing has at 102 to 110 and wants a
+cut; the two fins at 240 and 248 with the town in the slot's mouth and the crown at 212 under them by 28 and 36;
+and the rock line at 148, where the flanks should turn to stone above it and keep their coarse dirt below it.
+The bridge - `carndum/carn_dum_bridge.nbt`, 50 by 8 by 16, stood at 215 so its walk is 220 - has never been
+placed, and the camps, the apron track and the wight's barrow are not built: they are pages 33-36's, not this
+walk's. Tune the build the way Bucklebury was tuned - name the block and what is wrong - with the numbers in
+`docs/carn-dum-look.md`.
+**The Bucklebury gates are closed.** The owner saw all six shirriffs standing at their three gates with the hats
+facing the right way, 9 December 2026; the centring pass `37cba8fd` is committed and is the one look still owed.
+
 **The Shirriff's hat is worn, and the six stand at Bucklebury's three gates.** 9 December 2026, and the owner's
-first look found the hat broken and two gates empty; both are fixed and neither has been seen standing yet.
+first look found the hat broken and two gates empty; both are fixed and the six have since been seen standing, the hats the right way round.
 **The hat** is `tolkienmobs:shirriff_hat`, a registered item whose model is the owner's own file, drawn on the head bone
 by the held-item layer `HumanRender.holdItem` - the badge's layer, with the badge's lift and scale still applied to the
 badge alone (the hat's entry is `ItemDisplayContext.HEAD` and skips both). Whose head is read from a synched int 0-6 on
@@ -21,8 +42,8 @@ space starts at its pivot - the head's bottom course, on which the head's top is
 2026:** the hat draws and its size reads right, and it hung about a block and a half over the head, so `HumanRender` now places the hat on the hat's entry alone, the badge's lift and scale untouched: it turns a
 half-turn about the head's axis (the first look had it backwards), comes down 19 units so the brim rests on the head's
 top course, and takes back the eight units of side and nine of depth that an item's model adds by being drawn around
-the block's centre rather than around the head. **Owed:** a look at all three - the brim on the head's top, the hat on
-the head's middle, and the north gate's pair. The sheet is opaque all over with the brim's UVs on one flat
+the block's centre rather than around the head. **Owed:** the centring pass - the brim on the head's top and the hat on the head's middle, `37cba8fd` - which is
+committed and not yet looked at. The sheet is opaque all over with the brim's UVs on one flat
 area, so the brim reads as a single colour - a repaint or a moved UV if that is not the hat he meant.
 **The watch** is `faction/Shirriffs`: six `HobbitEntity` with no brain, posed by `TableIdle` like the halls' staff,
 posted two at each of the three hedge gates once `BuckleburyPlots.complete` is true, each pair speaking one of ten
