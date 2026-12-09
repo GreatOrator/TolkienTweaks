@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A town's street is read from the plots the pass has already measured, not from a second walk of the town.**
+          `Sites.plots` now measures every plot it can lay, keeps the corner and the lowest ground, and works the
+          street out from those heights (`Sites.streets`) before it lays one. The ground under a plot is read once
+          a pass, and the level the houses are seated on is the level the laying found. The session cache
+          (`Sites.STREETS`) is gone, so a later look measures its own ground instead of reusing an old number.
+          **Not seen in a world:** compiled only (`compileJava` exit 0).
 - **A town is seated on one street level, not each house on its own ground.** `Sites.street` reads the lowest
           ground under every plot of a town whose chunks are loaded and takes the middle of those heights, so the
           dips are filled and the rises are left as they are. Each plot seats on that level where its bed can reach

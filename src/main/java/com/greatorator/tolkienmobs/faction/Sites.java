@@ -328,15 +328,6 @@ public final class Sites extends SavedData {
      */
     private static final int TOWN_SPREAD = 512;
 
-    /**
-     * The street level each town is laid at this session, by the world and the plan corner of the town's first plot.
-     * <p>
-     * A town chooses its street the first time a player comes near enough to lay a plot of it, and keeps it: a plot
-     * laid on a later look stands on the street the first look chose, rather than on a level measured again from
-     * whichever plots happen to be loaded by then. Two houses at one height are a street; two heights are a stair.
-     */
-    private static final Map<String, Integer> STREETS = new HashMap<>();
-
     /** The hilltop the West's line walks to, a landmark rather than a camp. */
     public static final String WEATHERTOP = "tolkienmobs:key_structures/weathertop";
     /**
@@ -2120,19 +2111,24 @@ public final class Sites extends SavedData {
 
     /**
      * Lays a town's plots in one pass: every rectangle that is within reach and whole, each piece centred in its
-     * ground and seated on the town's street, by no more than a third of its height over its lowest ground.
+     * ground and seated on its town's street, by no more than a third of its height over its lowest ground.
      * <p>
-     * A town has one street level - the middle of the lowest ground under its plots, see {@link #street} - and each
-     * plot is lifted to it where its bed can reach. Seated on its own lowest column instead, a house in a dip stood a
-     * course or two under the house beside it and one on a rise a course or two over, which is the uneven street the
-     * owner saw in Himbar on 9 December 2026. A plot whose own ground is above the street keeps its ground: a house is
-     * not sunk into a hill, so the fall of the town still shows, but every plot the fill can reach stands level.
+     * The pass reads the ground once. It measures each plot that can be laid, keeps the corner and the lowest ground it
+     * found, and only then works out each town's street - the middle of those heights, see {@link #streets} - and lays
+     * the plots on it. Measured first and laid after, the level cannot differ from the ground the laying stands on, and
+     * the town is not walked a second time to find it.
+     * <p>
+     * A plot whose own ground is above the street keeps its ground: a house is not sunk into a hill, so the fall of the
+     * town still shows, but every plot the fill can reach stands level. Seated each on its own lowest column instead, a
+     * house in a dip stood a course or two under the house beside it and one on a rise a course or two over, which is
+     * the uneven street the owner saw in Himbar on 9 December 2026.
      * <p>
      * A plot that cannot be laid - a piece wider than its ground, a footprint over a river - is passed over rather
      * than moved, because the list is a drawing: a thing in the wrong place is a thing to correct on the drawing.
      */
     private static void plots(ServerLevel level, ServerPlayer player) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        List<Measured> measured = new ArrayList<>();
         for (Plot plot : PLOTS) {
             int west = Math.min(plot.west(), plot.east());
             int east = Math.max(plot.west(), plot.east());
@@ -2171,20 +2167,29 @@ public final class Sites extends SavedData {
             Integer foundLow = lowOf(level, x, z, size, own, cursor);
             if (foundLow == null) continue;
             int low = foundLow;
+            // The plot's corner and its lowest ground are kept for the laying below, which seats it on its town's
+            // street. Nothing is laid yet: the street is not known until every plot this pass can reach is measured.
+            measured.add(new Measured(plot, piece, x, z, low));
+        }
+        if (measured.isEmpty()) return;
+        Map<Plot, Integer> streets = streets(measured);
+        for (Measured seat : measured) {
+            Plot plot = seat.plot();
+            Piece piece = seat.piece();
+            int low = seat.low();
             // The plot seats on the town's street, and never lower than its own lowest ground - the ground is not cut
             // away to make a house sit down, and a sill below the earth is a house buried. The lift is the bed and no
             // more, a third of the house at the most, so a hut in a dip stands on a bed of fill rather than on a tower
             // of it.
             int bed = bedFor(plot.structure(), piece.template().getSize().getY());
-            int street = street(level, townOf(plot), cursor);
-            int base = Math.max(low, Math.min(street, low + bed));
-            BlockPos corner = new BlockPos(x, base, z);
+            int base = Math.max(low, Math.min(streets.getOrDefault(townOf(plot), low), low + bed));
+            BlockPos corner = new BlockPos(seat.x(), base, seat.z());
             // The plot's ground is not dressed, on the owner's look of 9 December 2026: a plot's ring of twelve
             // reaches over the plots beside it, so every house graded the ground up to its own base and the town came
             // out as a stair of wide platforms with the earth banked against every wall. The plot is the piece and the
             // fill under it; the ground between plots is left exactly as the country has it.
             if (lay(level, plot.structure(), piece, corner, plot.turn(), UNDERPIN_MAX, false, low)) {
-                SITES.put(record, new Site(record, level.dimension(), corner, plot.structure(),
+                SITES.put(plotRecord(plot), new Site(plotRecord(plot), level.dimension(), corner, plot.structure(),
                         false, true, false, "", false, true, plot.turn().name()));
                 instance(level).setDirty();
             }
@@ -2192,49 +2197,33 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * The level a town's street is laid at, in blocks: the middle of the lowest ground under its plots.
+     * The street level of each town in one pass, in blocks: the middle of the lowest ground under the plots that pass
+     * has measured.
      * <p>
      * The middle and not the highest or the lowest, because both ends are wrong in their own way. Seated on the
      * highest plot's ground, the whole town is lifted to the highest house and the dips get a plinth the height of the
      * town's fall. Seated on the lowest, every house on a rise keeps its own ground and the street climbs anyway. The
      * middle lets the dips be filled and the rises be left as they are, so most of the town stands on one course.
      * <p>
-     * The level is measured from every plot of the town whose chunks are loaded, not only from the one being laid: a
-     * house seats on the town's street, not on its own. It is kept for the session - {@link #STREETS} - so a plot laid
-     * on a later look does not find the street a course higher than the one the first look chose.
+     * The heights are the ones the pass read as it measured the plots, so no ground is read twice and the level cannot
+     * disagree with the plots it is used to seat. A plot that cannot be laid is not among them: it is passed over, so
+     * it says nothing about the street either.
      * <p>
      * A town is the plots within {@link #TOWN_SPREAD} of each other, and its first plot in the list stands for it, so
      * the answer does not depend on which house the player walked up to.
      */
-    private static int street(ServerLevel level, Plot anchor, BlockPos.MutableBlockPos cursor) {
-        String key = level.dimension() + "@" + anchor.west() + "," + anchor.north();
-        Integer held = STREETS.get(key);
-        if (held != null) return held;
-        List<Integer> lows = new ArrayList<>();
-        for (Plot plot : PLOTS) {
-            if (!townOf(plot).equals(anchor)) continue;
-            Piece piece = measure(level, plot.structure(), plot.turn());
-            if (piece == null) continue;
-            Vec3i size = piece.size();
-            int wide = Math.abs(plot.east() - plot.west()) + 1;
-            int deep = Math.abs(plot.south() - plot.north()) + 1;
-            // A plot that will not fit its rectangle is passed over when it is laid, so it says nothing about the
-            // street either.
-            if (size.getX() > wide || size.getZ() > deep) continue;
-            int x = Math.min(plot.west(), plot.east()) + (wide - size.getX()) / 2;
-            int z = Math.min(plot.north(), plot.south()) + (deep - size.getZ()) / 2;
-            // Only ground the world has made can be read: a plot whose chunks are not loaded cannot speak for the
-            // town, and the pass that lays it will not lay it yet either.
-            if (!chunksLoaded(level, new BlockPos(x, 0, z), size.getX(), size.getZ())) continue;
-            Set<String> own = ownBlocks(level, plot.structure());
-            Integer found = lowOf(level, x, z, size, own, cursor);
-            if (found != null) lows.add(found);
+    private static Map<Plot, Integer> streets(List<Measured> measured) {
+        Map<Plot, List<Integer>> heights = new HashMap<>();
+        for (Measured seat : measured) {
+            heights.computeIfAbsent(townOf(seat.plot()), first -> new ArrayList<>()).add(seat.low());
         }
-        if (lows.isEmpty()) return Integer.MIN_VALUE;
-        lows.sort(null);
-        int plane = lows.get((lows.size() - 1) / 2);
-        STREETS.put(key, plane);
-        return plane;
+        Map<Plot, Integer> streets = new HashMap<>();
+        for (Map.Entry<Plot, List<Integer>> town : heights.entrySet()) {
+            List<Integer> lows = town.getValue();
+            lows.sort(null);
+            streets.put(town.getKey(), lows.get((lows.size() - 1) / 2));
+        }
+        return streets;
     }
 
     /** The plot that stands for a town: the first plot of the list within {@link #TOWN_SPREAD} of this one. */
@@ -2278,6 +2267,9 @@ public final class Sites extends SavedData {
 
     /** A template measured for laying: its file, and the footprint it takes once it is turned. */
     private record Piece(StructureTemplate template, Vec3i size) {}
+
+    /** A plot measured in a pass: its piece, the ground corner it is centred on, and the lowest ground under it. */
+    private record Measured(Plot plot, Piece piece, int x, int z, int low) {}
 
     /** The template and the size it takes when turned, or null when there is nothing to lay. */
     @Nullable
