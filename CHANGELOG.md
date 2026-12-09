@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Carn Dum's castle stands on a mound, and not on the edge of its own skirt.** The town is
+          `Sites.SELF_DRESSED`, so nothing filled under it: its file carries twenty-seven courses of ground from its
+          base at 105, and where the plain under the footprint falls to 85 at the north-west those courses stood over
+          air. `Drape.mound` carries the ground under the whole footprint up to the base course and eases it back to
+          the plain over a ring of twenty-four blocks (`Sites.CARN_MOUND_REACH`), and it never takes ground down - the
+          crag round the town is the rock it is cut into and is not the fill's to cut. Every course is the block the
+          column's own ground is made of, so the foot is Angmar's bare floor and the town reads as standing on a
+          raised hill. The castle's chunks are asked for with the ring's margin, so a half-loaded ring is waited out
+          rather than dropped. **Not seen in a world:** compiled only (`compileJava` exit 0).
 - **One path a piece: a pin that a wall's line already walks is not raised a second time.** `Sites.walked`
           asks whether any of a key's lines stands a piece on the key's own pin, and `Sites.pinnedStructures`
           leaves such a key to `Sites.curtain`, which lays it on the ground under it and turned the way its side

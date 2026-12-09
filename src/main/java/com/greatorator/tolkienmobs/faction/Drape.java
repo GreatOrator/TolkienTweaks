@@ -486,6 +486,49 @@ public final class Drape {
     }
 
     /**
+     * The mound under a build that stands on rock: the ground under its box and out into its ring carried up to the
+     * build's own floor course and eased back to the country, and never taken down.
+     * <p>
+     * This is {@link #knoll}'s fill without its cut. A knoll is laid over a build on a hillside, where the country
+     * above its floor is the hill to be graded; a mound is laid over a build set into rock, where the country above
+     * the floor is the mountain the build is cut into and is not the fill's to take away. So a column is only ever
+     * carried up, and the columns inside the box are carried to the floor itself: the build's file carries its own
+     * skirt from there, and what stands under it is the hill it stands on.
+     * <p>
+     * The fill takes the block the column's own ground is made of rather than a stone of its own, so the mound is the
+     * country's floor and not a wall round it. A tree inside the box is filled over, because the box is the build's
+     * own floor; a tree in the ring is left as it stands, and water is left alone, the same rule every other ring
+     * follows.
+     */
+    public static Counts mound(ServerLevel level, Declaration drape) {
+        Box box = drape.box();
+        Outline outline = drape.outline();
+        int wide = outline.wide();
+        int deep = outline.deep();
+        if (wide <= 0 || deep <= 0) return new Counts(0, 0, 0);
+        int ring = drape.reach();
+        int base = box.lowY() + drape.deck();
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int filled = 0;
+        for (int dx = -ring; dx < wide + ring; dx++) {
+            for (int dz = -ring; dz < deep + ring; dz++) {
+                int out = Math.max(0, Math.max(Math.max(-dx, dx - wide + 1), Math.max(-dz, dz - deep + 1)));
+                if (out > ring) continue;
+                int x = box.lowX() + dx;
+                int z = box.lowZ() + dz;
+                Footing foot = footing(level, x, z);
+                if (foot.ground() == Integer.MIN_VALUE) continue;
+                int surface = foot.ground();
+                if (wet(level, x, surface + 1, z)) continue;
+                if (foot.tree() && out > 0) continue;
+                int cap = ringCap(base, out, ring, surface);
+                if (surface < cap) filled += raise(level, cursor, x, z, surface, cap);
+            }
+        }
+        return new Counts(0, filled, 0);
+    }
+
+    /**
      * A build's apron: the ground outside its walls carried to the height its own wall stands at and eased back to the
      * country by the far edge of the ring, so a piece cut out of a hillside meets the lane beside it as a bank.
      *
@@ -818,6 +861,25 @@ public final class Drape {
         BlockState body = skin.isSolid() ? skin : Blocks.STONE.defaultBlockState();
         for (int y = surface + 1; y < cap; y++) {
             level.setBlock(cursor.set(x, y, z), Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+        level.setBlock(cursor.set(x, cap, z), body, Block.UPDATE_CLIENTS);
+        return 1;
+    }
+
+    /**
+     * One column of a mound: the ground is built up to the cap in the block the column's own ground is made of, and
+     * the cap is that same block.
+     * <p>
+     * {@link #lift} lays stone under a shoulder's skin because nothing of it is read but the top; a mound is the hill
+     * itself and its face is read from the side, so every course is the country's own floor - in Angmar the coarse
+     * dirt and grass the plain is made of. A ground that is not a solid block is filled with dirt, which is what a
+     * mound is.
+     */
+    private static int raise(ServerLevel level, BlockPos.MutableBlockPos cursor, int x, int z, int surface, int cap) {
+        BlockState body = level.getBlockState(cursor.set(x, surface, z));
+        if (!body.isSolid() || !body.getFluidState().isEmpty()) body = Blocks.DIRT.defaultBlockState();
+        for (int y = surface + 1; y < cap; y++) {
+            level.setBlock(cursor.set(x, y, z), body, Block.UPDATE_CLIENTS);
         }
         level.setBlock(cursor.set(x, cap, z), body, Block.UPDATE_CLIENTS);
         return 1;

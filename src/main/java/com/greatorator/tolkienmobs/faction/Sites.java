@@ -1951,7 +1951,11 @@ public final class Sites extends SavedData {
                         ? pinned.offset(0, FRONT_DROP, -(size.getZ() - 1))
                         : pinned;
         BlockPos anchor = spot != null ? spot : site.centre().offset(-size.getX() / 2, 0, -size.getZ() / 2);
-        if (!chunksLoaded(level, anchor, size.getX(), size.getZ())) return;
+        // The castle's mound reaches past its own footprint, so the ground the ring stands on has to be loaded too: a
+        // block written into an unloaded chunk is dropped, and a ring with a bite out of it is worse than a wait.
+        int margin = CARN_DUM_CASTLE.equals(site.structure()) ? CARN_MOUND_REACH : 0;
+        if (!chunksLoaded(level, anchor.offset(-margin, 0, -margin),
+                size.getX() + margin * 2, size.getZ() + margin * 2)) return;
         Seat seat = seatFor(level, site.structure(), size);
         // A pinned building stands at its pin, and nowhere else. The corner the pin names is the corner the
         // template is laid from, so the door the road leaves by and the pin a scout walked are the same block; the
@@ -2014,6 +2018,10 @@ public final class Sites extends SavedData {
             if (!selfDressed) {
                 underpin(level, corner, size.getX(), size.getZ(),
                         Math.min(UNDERPIN_MAX, Math.max(UNDERPIN_DEPTH, found.relief() + 2)), true);
+            } else if (CARN_DUM_CASTLE.equals(site.structure())) {
+                // The town is set into rock and carries its own ground, so nothing fills under it - and where the plain
+                // falls away under its footprint its base course stands over air. The mound is that fill.
+                mound(level, corner, size);
             }
             template.placeInWorld(level, corner, corner, laying(site.structure()), level.getRandom(), 2);
             // The ground it was laid into is carried to its own roofline, the way the valley's is dressed to the cut's:
@@ -3089,6 +3097,39 @@ public final class Sites extends SavedData {
         if (hill == null) return;
         Drape.shoulder(level, new Drape.Declaration("weathertop", structure, Drape.Box.of(corner, size),
                 HILL_REACH, 0, true, SWEEP_VERSION, hill), HILL_REACH);
+    }
+
+    /**
+     * How far the mound under Carn Dum's castle eases out, in blocks.
+     * <p>
+     * The plain under the footprint falls to 85 against the base course's 105, so a foot of twenty courses has to come
+     * down somewhere. At the drape's own twelve it is a wall all round the town; twenty-four spends the drop at about
+     * a course a block at the steepest and is flat by the far edge, which is a hill's foot and not a plinth's face.
+     */
+    private static final int CARN_MOUND_REACH = 24;
+
+    /**
+     * The mound Carn Dum's castle stands on: the ground under its footprint carried up to its base course, and out
+     * into a ring that eases back to the plain.
+     * <p>
+     * The castle is {@link #SELF_DRESSED}, so nothing filled under it, and it is {@link #ON_THE_PIN}, so its base
+     * course is the pin's own 105 and no seat read the ground under it. Its file carries twenty-seven courses of
+     * ground from that course - its own skirt - and where the plain under the footprint falls away to 85 at the
+     * north-west, those courses stood over air: the town read as floating on its own edge. This is that fill.
+     * <p>
+     * It is a mound and not a plinth: {@link Drape#mound} never takes ground down, so the crag the town is set into
+     * keeps its rock, and every course of the fill is the block the column's own ground is made of, so the hill's foot
+     * is the plain's own coarse dirt and grass.
+     */
+    private static void mound(ServerLevel level, BlockPos corner, Vec3i size) {
+        Drape.Declaration drape = Drape.declare(level, CARN_DUM_CASTLE, corner, size, CARN_MOUND_REACH);
+        if (drape == null) {
+            LOGGER.warn("Carn Dum's castle carries no outline, so the mound under it is not laid");
+            return;
+        }
+        Drape.Counts counts = Drape.mound(level, drape);
+        LOGGER.info("Carn Dum's castle: the mound under it stands from {} - {} column(s) filled to its base, the ring"
+                + " {} out", corner.toShortString(), counts.filled(), CARN_MOUND_REACH);
     }
 
     /**
