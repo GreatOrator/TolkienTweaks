@@ -334,11 +334,13 @@ public final class Pins extends SavedData {
             // floor; see Sites.BELOW_PIN.
             Map.entry(Sites.TOMBOM, new BlockPos(1799, 99, -3106)),
             Map.entry(Sites.OLD_MAN_WILLOW, new BlockPos(1764, 94, -3046)),
-            // Carn Dum's castle, on the north-west plain of Angmar: the block the crag's own numbers are read from
-            // (ArdaMap.CARN_X and CARN_Z), so the build, the rock behind it and the seat's landing agree. The y is
-            // the ground the site survey gives the column; the seat measures the footprint and sinks the build by
-            // half the drop, capped at four, which is the base at 100 the crag's levels are read over.
-            Map.entry(Sites.CARN_DUM_CASTLE, new BlockPos(ArdaMap.CARN_X, 88, ArdaMap.CARN_Z)),
+            // Carn Dum's castle, set 32 blocks back into the split mountain at the owner's word of 9 December 2026:
+            // the north-west corner is ArdaMap.CARN_X by CARN_Z less 32, so its rear third stands inside the crag's
+            // mass and the mountain closes over it instead of the town standing in front of the rock. The y is the
+            // base course itself, 105 - the landing the crag's levels are read over - because the footprint now
+            // covers ground the crag has raised, and a seat that measured it would lift the town onto the summit. It
+            // is on Sites.ON_THE_PIN for that reason: the pin is the height, and the hill is whatever the hill is.
+            Map.entry(Sites.CARN_DUM_CASTLE, new BlockPos(ArdaMap.CARN_X, 105, ArdaMap.CARN_Z - 32)),
             // The name, at the castle's apron: a hillside town has no gate, and the paths climb from the plain
             // south of the footprint, so the circle a page walks into is drawn at the town's foot. The ground
             // there reads 102 to 110; 111 is the air over it, which is what a jump and a circle both want.
@@ -567,6 +569,12 @@ public final class Pins extends SavedData {
             "tolkienmobs:carndum/carn_dum_wall_corner", List.of(
             new Spot(new BlockPos(4114, 118, -7750), Rotation.NONE),
             new Spot(new BlockPos(4213, 121, -7750), Rotation.NONE),
+            // Urugarth's north pair, where the returns meet the crag: the two south corners have had their own bastion
+            // since the wall was laid, and these two were left as runs meeting at a right angle - the seam the owner
+            // saw on 9 December 2026. 18 by 18 swallows the first run of each side it joins, so nothing else moves, and
+            // both stand on the ground there, which reads 90.
+            new Spot(new BlockPos(4114, 91, -8001), Rotation.NONE),
+            new Spot(new BlockPos(4213, 91, -8001), Rotation.NONE),
             // Himbar's four corner bastions, the optional layer: 18 by 18 by 15, 1,024 blocks each, so every corner of
             // the town is a tower 18 thick instead of 6 and juts 12 into the yard on both sides. The runs need no
             // moving - each bastion swallows the first run of the two sides it joins - and the heights are the highest

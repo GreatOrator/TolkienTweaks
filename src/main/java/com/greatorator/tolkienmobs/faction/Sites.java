@@ -673,9 +673,14 @@ public final class Sites extends SavedData {
      * arithmetic had nothing to add but error - measured from its highest column it stood proud of the hill, and
      * measured from its mouth it came down by a number that was still a guess at the ground the scout had already
      * stood on. The pin is the measurement.
+     * <p>
+     * Carn Dum's castle is the other, from 9 December 2026: set 32 blocks back into the crag at the owner's word, its
+     * footprint covers rock the heightmap has raised, and a seat that measured the footprint would read the summit and
+     * lift the town onto it. Its pin carries the base course itself, the landing the crag's levels are read over.
      */
-    private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_BRIDGE, CARN_BARROW,
-            ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2, ORC_LAVA_PIT);
+    private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
+            CARN_BARROW, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2,
+            ORC_LAVA_PIT);
 
     /**
      * Buildings whose pin marks the middle of the front rather than the north-west corner - the orc pieces, which are
@@ -741,15 +746,23 @@ public final class Sites extends SavedData {
      * keeper, no steed and no travel stone, since they are pieces being tried rather than places the campaign sends
      * anyone to; if a piece ever becomes one, it comes off this list and gets its own dressing.
      * <p>
+     * A curtain wall is the plain case, on the owner's look of 9 December 2026: a run crossing a slope was dressed by a
+     * ring that met its own top, and the ground laid against the stones read as a wall of earth with a coping of stone
+     * - so the run, its corner and its gate are now left exactly as the table lays them.
+     * <p>
+     * Carn Dum's castle joins them on the same word: set into the crag, a sweep over its footprint cuts the mountain
+     * away above it, which is the one thing a build meant to be embedded must not have, and the ring would bank earth
+     * against its walls. Left alone, the rock stays over the town's rear and the entrance stands open on the apron.
+     * <p>
      * Old Man Willow is the third, on the owner's word of 8 December 2026: it is a tree on the Withywindle's bank, and
      * the wood is meant to surround it. There is no ground to grade round a tree - the drape's ring followed its own
      * outline and laid a shoulder where the wood should be - and no plinth to fill under it either, the trunk's own
      * skirt being the ground it was cut with. What it keeps is its file's air passed over ({@link #laying}), so the
      * wood stands through it instead of being cleared out of it.
      */
-    private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_BRIDGE, CARN_BARROW,
-            ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2, ORC_LAVA_PIT,
-            OLD_MAN_WILLOW, GATH_WOR_HOLD);
+    private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
+            CARN_BARROW, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2,
+            ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE);
 
     /**
      * What the stone standing at a building's door is called, by template: the name a player reads in the travel
@@ -1500,6 +1513,8 @@ public final class Sites extends SavedData {
                     road(level, standing);
                     continue;
                 }
+                LOGGER.info("{} is recorded as standing at {} and is not there - raising it again", structure,
+                        standing.centre());
                 SITES.remove(standing.player());
                 instance(level).setDirty();
             }

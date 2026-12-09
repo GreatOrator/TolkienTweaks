@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The castle is set back into the split mountain, the curtain keeps its own stones, and a build that has gone says so.**
+          `Sites.CARN_DUM_CASTLE` is pinned 32 blocks further back at 4,264, -8,032, so its rear third stands inside the
+          crag; the pin carries the base course, 105, and the castle joins `Sites.ON_THE_PIN`, because a footprint that
+          now covers rock raised by the heightmap would seat the town on the summit. The castle and the three curtain
+          pieces join `Sites.SELF_DRESSED`, so no sweep cuts the mountain away over the town and no ring banks earth
+          against a wall run - the ground over a buried build is the one thing embedding must keep. `Pins.extras` gains
+          Urugarth's two north corners at 4,114 and 4,213 on -8,001, the corners its south side already had. A record
+          whose build is gone now writes to the log when it is forgotten and raised again. **Not seen in a world:**
+          compiled only (`compileJava` exit 0); the castle, the corners and the walls were not looked at.
 - **A build is looked for where it stands, and a town is raised by a player who stands over it.**
           A standing record is no longer spent on ground the game has not loaded: `Sites.footprintLoaded` asks that every
           chunk under the build is there before the once-a-session look at its blocks, so a login at a view distance too

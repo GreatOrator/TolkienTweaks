@@ -841,8 +841,9 @@ public final class ArdaMap {
      * The castle came in 169 by 145 with the climb up its hill on its west face, which put the entrance into the crag's
      * split rather than out of it; `tools/carn_dum_turn.py` turned the file a quarter anticlockwise, so the entrance
      * faces south onto the apron and the town's high side backs onto the rock. The pin did not move and is still the
-     * north-west corner, which is why the town now runs 24 blocks further south than the box it was cut to. The crag
-     * never stands on it.
+     * north-west corner, which is why the town now runs 24 blocks further south than the box it was cut to. On 9
+     * December 2026 the owner set the town 32 blocks back into the split, so the crag stands over its rear third; its
+     * pin carries the base course and not the ground under the footprint for that reason.
      */
     public static final int CARN_WIDE = 145;
     public static final int CARN_DEEP = 169;
