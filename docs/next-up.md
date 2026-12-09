@@ -16,9 +16,12 @@ skin from, so the hat goes with the person rather than with the clothes: `hobbit
 wear it. **Its first look failed:** three of the brim's UVs sat off the left edge of the 128 by 128 sheet, the bake threw
 "Cannot compute translucency out of bounds" and every shirriff drew the purple missing-model square - `dbf341bf` slides
 those three rectangles onto the sheet at the width they had. **Still owed: the look.** The model is authored in the
-head's own space (brim at y 31-32 over a head top of 32) and drawn with no shift, so its height and size on the head are
-unverified; and the sheet is opaque all over, its brim UVs on one flat area, so the brim reads as a single colour - that
-wants a repaint or a moved UV if it is not the hat he meant.
+player model's own space, where the head runs 24 to 32 units over the feet and its brim is at 31, while a bone's own
+space starts at its pivot - the head's bottom course, on which the head's top is 8 units. **Seen in a world, 9 December
+2026:** the hat draws and its size reads right, and it hung about a block and a half over the head, so `HAT_DROP` in
+`HumanRender` now brings the hat down 23 units on the hat's entry alone (the badge's lift and scale are untouched).
+**Owed:** one more look for the brim on the head's top. The sheet is opaque all over with the brim's UVs on one flat
+area, so the brim reads as a single colour - a repaint or a moved UV if that is not the hat he meant.
 **The watch** is `faction/Shirriffs`: six `HobbitEntity` with no brain, posed by `TableIdle` like the halls' staff,
 posted two at each of the three hedge gates once `BuckleburyPlots.complete` is true, each pair speaking one of ten
 Shire lines to a player who comes within reach, once a visit. **Its first look found two gates empty:** the pass read

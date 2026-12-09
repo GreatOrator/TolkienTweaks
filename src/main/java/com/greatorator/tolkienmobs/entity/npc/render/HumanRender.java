@@ -335,6 +335,13 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
     /** How far over the head a badge sits in the model's own units, and how large it is drawn there. */
     private static final double BADGE_LIFT = 1.15D;
     private static final float BADGE_SCALE = 0.65F;
+    /**
+     * How far down the hat comes to sit on the head. The hat's own file is drawn in the player model's space, where
+     * the head runs 24 to 32 units over the feet and its brim is at 31; the head bone's origin is that head's own
+     * bottom course, on which the head's top is 8 units - so 23 of the hat's 31 units come off and the brim lands on
+     * the head's top rather than 1.4 blocks over it.
+     */
+    private static final double HAT_DROP = 23.0D / 16.0D;
 
     static <E extends TolkienVillagerEntity> void holdItem(GeoEntityRenderer<E, TolkienGeoRenderState> renderer,
                                                           EntityRendererProvider.Context context) {
@@ -384,10 +391,14 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
                                                  TolkienGeoRenderState renderState,
                                                  SubmitNodeCollector renderTasks, int packedLight) {
                 poseStack.pushPose();
-                if (HEAD.equals(bone.name()) && displayContext != ItemDisplayContext.HEAD) {
-                    poseStack.translate(0.0D, BADGE_LIFT, 0.0D);
-                    poseStack.scale(BADGE_SCALE, BADGE_SCALE, BADGE_SCALE);
-                } else if (!HEAD.equals(bone.name())) {
+                if (HEAD.equals(bone.name())) {
+                    if (displayContext == ItemDisplayContext.HEAD) {
+                        poseStack.translate(0.0D, -HAT_DROP, 0.0D);
+                    } else {
+                        poseStack.translate(0.0D, BADGE_LIFT, 0.0D);
+                        poseStack.scale(BADGE_SCALE, BADGE_SCALE, BADGE_SCALE);
+                    }
+                } else {
                     poseStack.translate(0.45D, -0.4D, 0.0D);
                 }
                 super.submitItemStackRender(poseStack, bone, stackState, displayContext, renderState, renderTasks,

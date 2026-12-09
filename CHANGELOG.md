@@ -11,6 +11,11 @@ All notable changes to this project will be documented in this file.
           there - but swept along the wall until two columns abreast will take a hobbit, as near the doorway as the
           ground allows, and eight courses under the plan's course too, since a gate set on a bank has its lane well
           below it.
+- **The Shirriff's hat sits on the head.** It was drawn in the player model's own space, its brim at 31 units over
+          the feet where the head's top is 32 - but a bone's own space starts at the bone's pivot, and the head's pivot
+          is the head's bottom course at 24, so the hat hung a block and a half over every shirriff's head. The head
+          bone now brings the hat down the 23 units between the two, on the hat's own entry alone: the badge's lift
+          and scale are untouched.
 - **The Shirriff's hat bakes.** Three of the brim's six faces were mapped off the left edge of the hat's
           128-pixel sheet, and the model baker will not read a face outside the image: the bake threw
           "Cannot compute translucency out of bounds", the hat came out as the purple missing-model square on
