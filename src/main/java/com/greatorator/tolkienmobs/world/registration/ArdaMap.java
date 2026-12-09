@@ -848,12 +848,14 @@ public final class ArdaMap {
     public static final int CARN_WIDE = 145;
     public static final int CARN_DEEP = 169;
     /**
-     * The castle's base, which is the seat's own landing and not the crag's to move.
+     * The castle's base, which is the shelf's own top course and the slot's floor.
      * <p>
-     * Half the drop under the footprint, capped at {@code SEAT_SINK} four: the ground reads 85 to 109 at the stride
-     * {@code Sites.plane} samples at, so the landing is 109 less 4. The slot's floor is this same level.
+     * The north of Angmar stands on a shelf at 152 now, read by {@link #carnDumShelf}: the plain under the castle read
+     * 85 to 109, so the town stood at the edge of its own ground and the crag behind it grew out of nothing. The shelf
+     * lifts the whole northern ground - the castle, Urugarth, Himbar, the barrow and the camps - to this level, on
+     * terraces that climb from the plain, and the crag's levels are read over it.
      */
-    private static final int CARN_BASE = 105;
+    public static final int CARN_BASE = 152;
     /** The slot between the fins: 50 wide, 110 long, its floor the base and its walls the fins' inner faces. */
     private static final int CARN_SLOT = 50;
     private static final int CARN_SLOT_DEEP = 110;
@@ -867,6 +869,31 @@ public final class ArdaMap {
      */
     private static final int CARN_FIN = 30;
     /**
+     * The shelf's rim, in blocks: the ground inside it stands at {@link #CARN_BASE}, and the terraces climb to it from
+     * the drawn plain outside.
+     * <p>
+     * The box holds the castle and its apron, the crag and its talus, Urugarth and Himbar - the whole northern
+     * settlement - so no piece of that ground is left on the slope. The barrow and the four camps are inside it too.
+     */
+    private static final int CARN_SHELF_WEST = 4090;
+    private static final int CARN_SHELF_EAST = 4640;
+    private static final int CARN_SHELF_NORTH = -8160;
+    private static final int CARN_SHELF_SOUTH = -7740;
+    /**
+     * One terrace, in blocks: this much flat, then a ramp that climbs a course every two, four courses to the step.
+     * <p>
+     * The flat is 24 deep because that is the depth of the small and middle pieces - the wall runs, the houses, the
+     * huts - so each terrace can hold a row of them. The ramp is the owner's own reading of the shape on 9 December
+     * 2026: a course every two blocks over eight, which reads as a built step rather than a slope, and the terraces
+     * repeat outward until the steps meet the drawn ground.
+     */
+    private static final int CARN_STEP_FLAT = 24;
+    private static final int CARN_STEP_RAMP = 8;
+    private static final int CARN_STEP_RUN = CARN_STEP_FLAT + CARN_STEP_RAMP;
+    private static final int CARN_STEP_DROP = CARN_STEP_RAMP / 2;
+    /** How far out the steps are read, in blocks: past this the drawn ground is the ground. */
+    private static final int CARN_STEP_REACH = 640;
+    /**
      * How fast a fin's top falls from its ridge to its faces, in blocks per block.
      * <p>
      * One is the talus' own rate. It is what keeps a fin from being a slab: a 30-block blade then loses a course a
@@ -875,31 +902,32 @@ public final class ArdaMap {
      */
     private static final double CARN_CREST = 1.0D;
     /**
-     * The two fins, in absolute height: 240 west and 248 east.
+     * The two fins, in absolute height: 287 west and 295 east.
      * <p>
-     * 240 is the owner's peak and six over Barad Gularan's drawn 234; the east fin is eight higher because the first
-     * crag's summit stood east of its slot, and a pair of level fins reads as a wall rather than a split peak. They
-     * are absolute rather than offsets from the base, so that a re-pin does not carry Angmar's highest point with it.
-     * The town's crown stands at 217 over the seat's landing, so the fins clear it by 23 and 31.
+     * The owner's peak stood 135 over its plain at 240; the shelf under it is 47 higher now, so both fins rise with it
+     * and keep the same clearance. The east fin is eight higher because the first crag's summit stood east of its slot,
+     * and a pair of level fins reads as a wall rather than a split peak. They are absolute rather than offsets from the
+     * base, so that a re-pin does not carry Angmar's highest point with it. The town's crown stands at 264 over the
+     * shelf, so the fins clear it by 23 and 31.
      */
-    private static final int CARN_FIN_WEST = 240;
-    private static final int CARN_FIN_EAST = 248;
+    private static final int CARN_FIN_WEST = 287;
+    private static final int CARN_FIN_EAST = 295;
     /** Blocks of height the talus loses for a block of run out from a fin: the rate {@code crag_build.py} draws. */
     private static final double CARN_FALL = 1.7D;
-    /** The furthest the talus can run before it is under the lowest drawn ground in the box: 248 less 60, over 1.7. */
+    /** The furthest the talus can run before it is under the shelf: 295 less 152, over 1.7 - 84 blocks, inside this. */
     private static final int CARN_REACH = 120;
     /**
-     * The line Angmar's surface gives bare rock above: 148, forty-three over the base.
+     * The line Angmar's surface gives bare rock above: 195, forty-three over the base.
      * <p>
      * The fins and the upper flanks are stone, and the talus below stays the coarse dirt, podzol and grass the biome
      * already lays - so the line is set where the skirt has become rock and not at the foot, or the whole crag would
      * be bare and the country around it would read as a quarry.
      */
-    public static final int CARN_ROCK = 148;
+    public static final int CARN_ROCK = 195;
     /**
-     * How high each fin's ridge stands at the crag's two ends, in absolute height: 150, forty-five over the base. The ends keep the slot's own walls above its floor
-     * at the mouth - 128 against 105 - so the split opens as a cut and not as a rise, and the bridge's ends keep
-     * rock at their springings.
+     * How high each fin's ridge stands at the crag's two ends, in absolute height: 197, forty-five over the base. The
+     * ends keep the slot's own walls above its floor at the mouth - 175 against 152 - so the split opens as a cut and
+     * not as a rise, and the bridge's ends keep rock at their springings.
      * <p>
      * The owner's look of 9 December 2026 found the fins' two ends flat planes, a sawn block standing on the plain. A
      * mountain split in half has no end face: its ridge comes down to the ground at both ends and the cut is the only
@@ -908,7 +936,7 @@ public final class ArdaMap {
      * sine, so the foot of each end is steep and the summit is flat, and it comes off the talus with the rock so the
      * whole mass steps down together and no shell of scree stands where the ridge has dropped away.
      */
-    private static final int CARN_NOSE = 150;
+    private static final int CARN_NOSE = 197;
 
     /** How far the flanks' folded noise moves them, in blocks. The fins' own tops are left flat. */
     private static final int CARN_BITE = 6;
@@ -936,6 +964,20 @@ public final class ArdaMap {
      * read as thin blades with summits. The fins are centred on the town's 145, which leaves 17 blocks of plain at
      * either end of the rear wall where the talus falls in.
      */
+    private static int carnDumShelf(int blockX, int blockZ, int height) {
+        // The drawn water is not the shelf's to fill: a terrace laid over a lake stands the lake in a hole.
+        if (ArdaMasks.river(blockX, blockZ) || ArdaMasks.lake(blockX, blockZ)) return height;
+        int across = Math.max(0, Math.max(CARN_SHELF_WEST - blockX, blockX - CARN_SHELF_EAST));
+        int along = Math.max(0, Math.max(CARN_SHELF_NORTH - blockZ, blockZ - CARN_SHELF_SOUTH));
+        int out = Math.max(across, along);
+        if (out >= CARN_STEP_REACH) return height;
+        // A terrace is four courses below the one inside it, and the step between them climbs a course every two.
+        int terrace = out / CARN_STEP_RUN * CARN_STEP_DROP;
+        int within = out % CARN_STEP_RUN;
+        int ramp = within <= CARN_STEP_FLAT ? 0 : Math.min(CARN_STEP_DROP, (within - CARN_STEP_FLAT + 1) / 2);
+        return Math.max(height, CARN_BASE - terrace - ramp);
+    }
+
     private static int carnDumCrag(int blockX, int blockZ, int height) {
         // The footprint and everything south of it is the drawing's own ground, untouched.
         if (blockZ >= CARN_Z) return height;
@@ -3523,7 +3565,9 @@ public final class ArdaMap {
         }
         // Gundabad last of the drawn country, so the valley cuts the drawn rock, its crags and its lean-to at once,
         // and Carn Dum's crag after it: the one mass the drawing has no say in, cutting whatever the valley left.
-        return carnDumCrag(blockX, blockZ, breeHill(blockX, blockZ, gundabadPass(blockX, blockZ, height)));
+        // The shelf under the north first, so the crag rises out of the raised ground and not out of the plain.
+        return carnDumCrag(blockX, blockZ, carnDumShelf(blockX, blockZ,
+                breeHill(blockX, blockZ, gundabadPass(blockX, blockZ, height))));
     }
 
     /**

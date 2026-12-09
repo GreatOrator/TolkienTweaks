@@ -4,6 +4,21 @@ Written 7 December 2026, the same day the owner put the build in. `docs/carn-dum
 Carn Dum's and why the first three candidates were not; this file says what stands on it, what it is made of now,
 and what is still to be built and graded before pages 33-36 can be walked.
 
+## The shelf, 9 December 2026
+
+The owner's look found the castle on a plain that falls from 109 to 85, so the town stood at the edge of its own ground
+and the crag behind it had no hill to rise from. The north of Angmar is raised onto a shelf at **152** now, read by
+`ArdaMap.carnDumShelf`: x 4,090..4,640 by z -8,160..-7,740 stands flat at 152, and outside it the ground climbs to the
+shelf in terraces - 24 blocks of flat, wide enough for the small and middle pieces, then eight blocks of ramp that climb
+a course every two, four courses to a step - until the steps meet the drawn plain. At 32 blocks a terrace the shelf's
+foot is about eleven terraces and 350 blocks out, and its lowest terrace reads 108 against the 109 the owner named. A
+drawn river or lake is left where it is.
+
+Every level the crag is read over rises with the ground: the base and the slot's floor **152**, the west fin **287**, the
+east fin **295**, the two ends **197**, and the stone line **195**. The town's crown stands at **264**, so the fins still
+clear it by 23 and 31, and the bridge walks at **272**. The numbers below are the plain's reading, kept as the history
+of how they were chosen.
+
 ## What arrived
 
 The owner found a castle and dropped it in as

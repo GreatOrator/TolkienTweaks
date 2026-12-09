@@ -20,6 +20,10 @@ ground under the footprint every `max(wide, deep) / 24` blocks, halves the drop,
 and stands the build at the highest ground less that. On this site, sampled at the seat's own stride of six,
 that is 104 less 4, so 100, and the crown (the top row, 112 courses up) is 212.
 
+**The shelf is not in this file.** `ArdaMap.carnDumShelf` raises the ground under the site to 152 in the mod
+(9 December 2026), and this reader still draws the plain the map has, so its landing, base, crown and fins
+are 47 low. Add 47 to every height it prints and the mod's crag is what you have.
+
 Deliberately absent, and to come after the shape is agreed: the folded noise that breaks a flank into
 spurs, the surface (bare rock, and snow above a line), and every built thing - the bridge, the dressed
 walls of the slot and the mouth.

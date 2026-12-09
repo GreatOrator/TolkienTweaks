@@ -337,14 +337,14 @@ public final class Pins extends SavedData {
             // Carn Dum's castle, set 32 blocks back into the split mountain at the owner's word of 9 December 2026:
             // the north-west corner is ArdaMap.CARN_X by CARN_Z less 32, so its rear third stands inside the crag's
             // mass and the mountain closes over it instead of the town standing in front of the rock. The y is the
-            // base course itself, 105 - the landing the crag's levels are read over - because the footprint now
-            // covers ground the crag has raised, and a seat that measured it would lift the town onto the summit. It
-            // is on Sites.ON_THE_PIN for that reason: the pin is the height, and the hill is whatever the hill is.
-            Map.entry(Sites.CARN_DUM_CASTLE, new BlockPos(ArdaMap.CARN_X, 105, ArdaMap.CARN_Z - 32)),
+            // base course itself, the shelf's own top at 152 - the landing the crag's levels are read over - because
+            // the ground under the footprint is a flat shelf now, and the town stands on it. It is on
+            // Sites.ON_THE_PIN for that reason: the pin is the height, and the hill is whatever the hill is.
+            Map.entry(Sites.CARN_DUM_CASTLE, new BlockPos(ArdaMap.CARN_X, ArdaMap.CARN_BASE, ArdaMap.CARN_Z - 32)),
             // The name, at the castle's apron: a hillside town has no gate, and the paths climb from the plain
-            // south of the footprint, so the circle a page walks into is drawn at the town's foot. The ground
-            // there reads 102 to 110; 111 is the air over it, which is what a jump and a circle both want.
-            Map.entry("carndum", new BlockPos(ArdaMap.CARN_X + ArdaMap.CARN_WIDE / 2, 111,
+            // south of the footprint, so the circle a page walks into is drawn at the town's foot. The shelf
+            // there reads 152; 158 is the air over it, which is what a jump and a circle both want.
+            Map.entry("carndum", new BlockPos(ArdaMap.CARN_X + ArdaMap.CARN_WIDE / 2, ArdaMap.CARN_BASE + 6,
                     ArdaMap.CARN_Z + ArdaMap.CARN_DEEP + 8)),
             // Page 33's camps, on the borders of the name, and all seven of the pack's own orc pieces: one pin a
             // piece, because each is a FRONT_CORNER build - the pin is the block a builder stands in at the west end of
@@ -363,15 +363,15 @@ public final class Pins extends SavedData {
             Map.entry(Sites.ORC_FARM, new BlockPos(4144, 79, -8126)),
             // The bridge over the slit in the crag, at the north-west corner of its own 50 by 16 plan: it spans
             // the slot exactly, x 4,311 to 4,360, and stands centred in the slot's 110 blocks of depth, z -8,063 to
-            // -8,048. The pin is the block a walker stands on, 225, and the piece's base course is one below it at
-            // 220, so the deck lands under the walker's feet: five rows over the town's crown and its ends into
-            // both fins' inner faces.
-            Map.entry(Sites.CARN_DUM_BRIDGE, new BlockPos(4311, 221, -8063)),
+            // -8,048. The pin is the block a walker stands on, 116 over the shelf's own top, and the piece's base
+            // course is one below it, so the deck lands under the walker's feet: over the town's crown and its ends
+            // into both fins' inner faces.
+            Map.entry(Sites.CARN_DUM_BRIDGE, new BlockPos(4311, ArdaMap.CARN_BASE + 116, -8063)),
             // The wight's barrow, on the plain west of the town and clear of the crag: the Downs' own `ttmbarrow`,
-            // 16 by 8 by 16, its pin the block a walker stands on at 86 and its base course one below it at 85. The
-            // ground under its whole footprint reads 85 to 86, and it stands 141 west of the town's pin - the nearest
-            // level, dry ground clear of the crag, the town and the four camps.
-            Map.entry(Sites.CARN_BARROW, new BlockPos(4126, 87, -8028)),
+            // 16 by 8 by 16, its pin the block a walker stands on at the shelf's own top and its base course one
+            // below it. It stands 141 west of the town's pin, on the shelf and clear of the crag, the town and the
+            // four camps.
+            Map.entry(Sites.CARN_BARROW, new BlockPos(4126, ArdaMap.CARN_BASE, -8028)),
             // Urugarth, the fort on the pass road below the castle. Its north front runs east to west along z -8,020
             // on the knoll's shelf: the corner bastion, the wall run, the 56-wide gatehouse and the 19-wide corner
             // tower, end to end, x 4,120 to 4,230. The yard behind it holds the barracks and the stores, and the

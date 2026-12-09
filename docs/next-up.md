@@ -14,7 +14,7 @@ laid. The castle is the one fixed reference the layout is laid against. The pins
 tables, so an emptied box lays them again. The pieces are copied into `Chapter 2`'s
 `generated/minecraft/structure/carndum/`, thirty files, which a structure block loads as `carndum/<file>`, and 2,970
 chunks of the box were taken out of `Chapter 2` on 9 December 2026 (`run/chunk-trim-backup/20261209-150046`), so the
-ground is made again from the seed. **What to judge next:** that the world raises nothing in the box but the castle, and
+ground is made again from the seed. The north of Angmar stands on a stepped shelf at 152 now (`ArdaMap.carnDumShelf`), terraced up from the plain, so the castle, Urugarth, Himbar, the barrow and the camps all sit on the high ground and the crag rises out of it. **What to judge next:** that the world raises nothing in the box but the castle, and
 that the castle's mound still joins the plain. **Not seen in a world:** compiled only.
 
 **Back at Carn Dum, 9 December 2026: the castle is pinned and raised, and the owner walks it to tune the build.**

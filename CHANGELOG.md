@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The north of Angmar stands on a stepped shelf at 152, so the castle and its crag are the high ground.** The
+          plain under the castle fell from 109 to 85, so the town stood at the edge of its own ground. `ArdaMap.carnDumShelf`
+          lifts x 4,090..4,640 by z -8,160..-7,740 to the shelf's own top and climbs to it in terraces - 24 blocks of
+          flat, enough for the small and middle pieces, then eight blocks of ramp a course every two, four courses to a
+          step - until the steps meet the drawn plain about eleven terraces out. The castle, Urugarth, Himbar, the
+          barrow and the camps stand on it. The crag is read over the same level: base and slot floor 152, fins 287
+          and 295, ends 197, stone line 195, the town's crown 264 and the bridge's walk 272. The castle's pin, the
+          bridge's and the barrow's follow the shelf's top, and a drawn river or lake is left where it is. The height
+          chain is arithmetic per column, so a chunk makes no more work of it.
+          **Not seen in a world:** compiled only.
 - **Angmar's ground is cleared for the owner's own layout, and only Carn Dum's castle is raised there.** The owner
           is rebuilding the nine places piece by piece in a world, so `Sites` holds one box over x 3,500..4,700 by
           z -8,200..-6,700 (`Sites.byHand`) and every pass that would stand Angmar's pieces asks it first: a pinned

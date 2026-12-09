@@ -3137,9 +3137,10 @@ public final class Sites extends SavedData {
     /**
      * How far the mound under Carn Dum's castle eases out, in blocks.
      * <p>
-     * The plain under the footprint falls to 85 against the base course's 105, so a foot of twenty courses has to come
-     * down somewhere. At the drape's own twelve it is a wall all round the town; twenty-four spends the drop at about
-     * a course a block at the steepest and is flat by the far edge, which is a hill's foot and not a plinth's face.
+     * The shelf under the footprint stands at 152 and the base course is that same course, so the fill has little left
+     * to do - it is kept for a pin walked off the shelf, where the ground under a corner can still fall away. At the
+     * drape's own twelve a foot of twenty courses is a wall; twenty-four spends the drop at about a course a block at
+     * the steepest and is flat by the far edge, which is a hill's foot and not a plinth's face.
      */
     private static final int CARN_MOUND_REACH = 24;
 
@@ -3148,9 +3149,10 @@ public final class Sites extends SavedData {
      * into a ring that eases back to the plain.
      * <p>
      * The castle is {@link #SELF_DRESSED}, so nothing filled under it, and it is {@link #ON_THE_PIN}, so its base
-     * course is the pin's own 105 and no seat read the ground under it. Its file carries twenty-seven courses of
-     * ground from that course - its own skirt - and where the plain under the footprint falls away to 85 at the
-     * north-west, those courses stood over air: the town read as floating on its own edge. This is that fill.
+     * course is the pin's own - the shelf's top, 152 - and no seat read the ground under it. Its file carries
+     * twenty-seven courses of ground from that course - its own skirt - and a pin walked off the shelf, where the
+     * ground under a corner falls away, would leave those courses over air: the town would read as floating on its own
+     * edge. This is that fill.
      * <p>
      * It is a mound and not a plinth: {@link Drape#mound} never takes ground down, so the crag the town is set into
      * keeps its rock, and every course of the fill is the block the column's own ground is made of, so the hill's foot
