@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Himbar's four corner bastions are an optional layer, drawn both ways.** The corner piece is 18 by 18 by 15
+          and 1,024 blocks; the wall stands without it because two runs already fill the 6 by 6 joint. As a layer it
+          is 4,096 blocks and 4 spots - 4,446, 89, -8,002 / 4,577, 94, -8,002 / 4,446, 99, -7,905 / 4,577, 103,
+          -7,905 - and makes the wall 32 spots and 21,549 blocks, each corner 18 thick instead of 6 and jutting 12
+          into the yard. The runs need not move: the bastion swallows the first run of each side. It is **not** in
+          `Pins.EXTRA`. `tools/carn_himbar_corner.py` draws the north-east corner with and without it, at
+          `docs/images/carn-dum-himbar-corner.png`. **Not seen in a world:** the drawing is the plan only.
 - **Urugarth's west return is turned the other way, so both returns face out.** The two returns were both
           `CLOCKWISE_90`, which put the same long face of the run inward on one side and outward on the other;
           the west side is now `COUNTERCLOCKWISE_90` and the east keeps `CLOCKWISE_90`, so the side that faces out

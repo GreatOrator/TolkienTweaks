@@ -104,6 +104,38 @@ together; the passage is the thing to look at, because it has to meet the road i
 for the north side from the west; 4,600, 96, -7,995 for the north-east corner, looking west along the wall.
 **Not seen in a world:** nothing raised.
 
+### The four corner bastions, an optional layer
+
+The kit's corner piece is 18 by 18 by 15 and holds 1,024 blocks. It is **not** in `Pins.EXTRA`: the line stands
+without it, because two runs meeting at right angles already fill the 6 by 6 square. What it buys is a tower at each
+corner, 18 thick instead of 6, that juts 12 blocks into the yard on both sides. What it costs is 4,096 blocks and 4
+more spots, which would make the wall 32 spots and 21,549 blocks.
+
+| corner | spot (north-west corner of the piece) | ground under it |
+|---|---|---|
+| north-west | 4,446, **89**, -8,002 | 87 to 89 |
+| north-east | 4,577, **94**, -8,002 | 92 to 94 |
+| south-west | 4,446, **99**, -7,905 | 96 to 99 |
+| south-east | 4,577, **103**, -7,905 | 100 to 103 |
+
+The runs do not have to move. Each bastion swallows the first run of the two sides it joins - the north side's
+westernmost run is 4,446..4,463 and the bastion at the north-west corner is 4,446..4,463 by -8,002..-7,985 - so the
+stone inside the bastion is simply hidden and the wall reads as continuous into it. If the layer goes in, four spots
+are appended to the corner key's list in `Pins.EXTRA`:
+
+```java
+            new Spot(new BlockPos(4446, 89, -8002), Rotation.NONE),
+            new Spot(new BlockPos(4577, 94, -8002), Rotation.NONE),
+            new Spot(new BlockPos(4446, 99, -7905), Rotation.NONE),
+            new Spot(new BlockPos(4577, 103, -7905), Rotation.NONE)
+```
+
+**The look is drawn both ways:** `docs/images/carn-dum-himbar-corner.png`, from `tools/carn_himbar_corner.py`, the
+north-east corner at 10 pixels to the block. Without the bastion the corner is a 6 by 6 square, the same 15 high,
+and the wall turns at right angles with nothing but its own thickness at the turn. With it the north wall stops at
+the bastion's west face and the east wall leaves from its south face, so the corner is a square tower that reads as
+one from three sides. **Not seen in a world:** the drawing is the plan, not a render.
+
 **The plots are a list, and the town is laid from it, 9 December 2026.** A pin gives a template one spot, which
 cannot build a town: twenty-three houses of four kinds in a grid. So `Sites.Plot` is a rectangle of ground, the piece
 that stands in it and the way it is turned, and `Sites.PLOTS` is Himbar's twenty-five - ten house_a, eight house_b,
