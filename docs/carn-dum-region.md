@@ -97,6 +97,16 @@ its own ground rather than pinned flat: the front reads 103 to 109 under it, the
 stores 110 to 114. The kit holds one run of each, so this is the front, the yard and the annex and not a closed
 curtain. **Not seen in a world:** nothing raised.
 
+**The curtain closes, 9 December 2026.** A pin names one spot for a template, so a wall line could only ever be
+one front. `Pins.Spot` and `Pins.EXTRA` now let a key stand at more than one spot, each with its own turn, and
+`Sites.curtain` lays them, the single pin's own path unchanged. Urugarth's west and east returns run south from
+the front at x 4,114 and x 4,225 - the same 18-run turned a quarter, 6 wide by 18 deep - and the south line
+closes them at z -7,750, with a corner at 4,114, -7,750 and another at 4,213, -7,750. There are **52 runs and 2
+corners** in the line, each at the highest ground under its own footprint, so the curtain steps with the knoll:
+91 at the front, 118 to 124 at the south end. The runs overlap by six, because 18 does not divide the sides.
+**Not seen in a world:** nothing raised, and a turned run's outer face is untried - one of the two returns will
+show its crenellation into the yard rather than out.
+
 
 ### 3. Himbar
 

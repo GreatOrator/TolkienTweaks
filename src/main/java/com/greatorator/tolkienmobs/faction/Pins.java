@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
@@ -438,6 +439,87 @@ public final class Pins extends SavedData {
             if (here != null) return here;
         }
         return SOURCE.get(key);
+    }
+
+    /**
+     * One spot a piece stands at, and the way it is turned there: the wall run is 18 long and 6 deep, so a side that
+     * runs north to south is the same piece turned a quarter.
+     */
+    public record Spot(BlockPos pos, Rotation turn) {}
+
+    /**
+     * The spots a key stands at beyond its one pin.
+     * <p>
+     * A curtain wall is a run every length of itself, and one pin cannot say that. The first spot stays in
+     * {@link #SOURCE}, so a key with no line here behaves exactly as it did - one pin, one place - and a key with a
+     * line here still asks {@link #at} for its first spot, which is the pin a page or a command sets.
+     * <p>
+     * Urugarth's curtain is the one line so far: its front was already the corner, the run, the gate and the tower at
+     * z -8,020, and the west and east returns and the south line close the yard behind them. Each return is a run
+     * turned a quarter; each spot's height is the highest ground under its own footprint, so a run sits on the ground
+     * it crosses rather than at one height for the whole side.
+     */
+    private static final Map<String, List<Spot>> EXTRA = Map.of(
+            "tolkienmobs:carndum/carn_dum_wall_run", List.of(
+            new Spot(new BlockPos(4114, 91, -8001), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 92, -7989), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 92, -7977), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 93, -7965), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 94, -7953), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 94, -7941), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 95, -7929), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 96, -7917), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 99, -7905), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 101, -7893), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 103, -7881), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 105, -7869), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 105, -7857), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 105, -7845), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 106, -7833), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 107, -7821), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 109, -7809), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 110, -7797), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 111, -7785), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 113, -7773), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 114, -7768), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 91, -8001), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 91, -7989), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 92, -7977), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 93, -7965), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 94, -7953), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 95, -7941), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 95, -7929), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 96, -7917), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 98, -7905), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 99, -7893), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 99, -7881), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 100, -7869), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 102, -7857), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 106, -7845), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 107, -7833), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 108, -7821), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 110, -7809), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 113, -7797), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 116, -7785), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 119, -7773), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4225, 120, -7768), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4114, 115, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4126, 115, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4138, 115, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4150, 118, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4162, 118, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4174, 120, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4186, 122, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4198, 122, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4210, 121, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4213, 121, -7750), Rotation.NONE)),
+            "tolkienmobs:carndum/carn_dum_wall_corner", List.of(
+            new Spot(new BlockPos(4114, 118, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4213, 124, -7750), Rotation.NONE)));
+
+    /** Every spot a key stands at beyond its pin, by key. Empty for a key that stands once. */
+    public static Map<String, List<Spot>> extras() {
+        return EXTRA;
     }
 
     /** Pins a location in this world, replacing one of the same key, and answers where it went. */

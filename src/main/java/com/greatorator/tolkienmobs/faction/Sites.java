@@ -1385,6 +1385,7 @@ public final class Sites extends SavedData {
         if (!(player.level() instanceof ServerLevel level)) return;
         if (!TolkienDimensions.ARDA.equals(level.dimension())) return;
         terraces(level, player);
+        curtain(level, player);
         for (Scenery raised : sceneryFor(level)) {
             String structure = raised.structure();
             Site standing = standing(level, structure);
@@ -1795,6 +1796,42 @@ public final class Sites extends SavedData {
         if (body == Body.KEEPER) standKeeper(level, corner, size, seat, site.structure());
         if (body == Body.STEED) standSteed(level, corner, size, seat, site.structure());
         stoneAt(level, corner, size, seat, site.structure(), player);
+    }
+
+    /**
+     * Lays the spots a key stands at beyond its one pin: a curtain wall's runs and corners, each at its own height and
+     * turned the way its side runs.
+     * <p>
+     * The single pin keeps its own path - {@link #scenery} raises a key from {@link Pins#at}, unchanged - and this is
+     * the second and further spots of a key whose line in {@link Pins#extras} names them. A quarter-turned piece is
+     * measured by its turned footprint, so its own x and z swap, and it is looked for turned as well, which is what
+     * keeps a run from being laid twice on the next approach.
+     */
+    private static void curtain(ServerLevel level, ServerPlayer player) {
+        for (Map.Entry<String, List<Pins.Spot>> row : Pins.extras().entrySet()) {
+            String structure = row.getKey();
+            Identifier id = Identifier.tryParse(structure);
+            if (id == null) continue;
+            StructureTemplate template = level.getStructureManager().get(id).orElse(null);
+            if (template == null) continue;
+            Vec3i raw = template.getSize();
+            if (raw.getX() <= 0 || raw.getZ() <= 0) continue;
+            for (Pins.Spot spot : row.getValue()) {
+                BlockPos corner = spot.pos();
+                if (player.distanceToSqr(corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)
+                        > (double) BUILD_REACH * BUILD_REACH) continue;
+                Rotation turn = spot.turn();
+                boolean quarter = turn == Rotation.CLOCKWISE_90 || turn == Rotation.COUNTERCLOCKWISE_90;
+                Vec3i size = quarter ? new Vec3i(raw.getZ(), raw.getY(), raw.getX()) : raw;
+                if (!chunksLoaded(level, corner, size.getX(), size.getZ())) continue;
+                if (standsAt(level, structure, corner, turn)) continue;
+                underpin(level, corner, size.getX(), size.getZ(), UNDERPIN_DEPTH);
+                StructurePlaceSettings settings = laying(structure);
+                settings.setRotation(turn);
+                template.placeInWorld(level, corner, corner, settings, level.getRandom(), 2);
+                sweep(level, corner, size, structure, true);
+            }
+        }
     }
 
     /** Lays the terraces: the one list a pin cannot name, piece by piece and at fixed heights. */

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **One piece can stand at more than one pin, and Urugarth's curtain closes.** `Pins.Spot` is a block and the way
+          the piece is turned there, and `Pins.EXTRA` holds the spots beyond a key's one pin; `Sites.curtain` lays
+          them, every other path untouched, so a key with no line in `EXTRA` still stands at its single pin exactly
+          as it did. A quarter-turned piece is measured by its turned footprint and looked for turned, so it is not
+          laid twice. The first line is Urugarth's: 52 runs and 2 corners close the yard behind its front, the west
+          and east returns at x 4,114 and 4,225 and the south line at z -7,750, each at the highest ground under its
+          own footprint - 91 at the front, 118 to 124 at the south - and the runs overlap by six because 18 does not
+          divide the sides. **Not seen in a world:** nothing raised, and one return's crenellation may face inward.
 - **imlad Balchorth's five terraces are stood, 29 pieces at fixed heights.** The region plan's ladder is in
           `Sites.TERRACES`: each front has its corner at x 4,170, its stair at 4,179 and two runs at 4,186 and 4,204,
           on the row of its own level (z -7,604, -7,577, -7,550, -7,523, -7,496) at 144, 150, 156, 162 and 168, and
