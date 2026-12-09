@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Gath Wor's hold mouth is pinned, 4,480, 186, -7,560.** The drawn ground reads 184 at the named block, 182 to
+          186 across the face, rising south to 190 by the yard's back and falling north to 181 by -7,584, so the
+          face looks north and the yard is dug into the rise. The pin is the corner at the gate's own ground, 186,
+          and `Sites.GATH_WOR_HOLD` is in `DOORWAYS` as `new Seat(0, SEAT_SINK, 16, 0, 0, NORTH)`, the shelter
+          camp's pattern: the sill is laid on the ground the gate opens onto and the piece sinks at most 4, which
+          is what the footprint asks for over the yard. It is in `SELF_DRESSED`, so the hill above the mouth is
+          left as the drawing made it. The gate lands at 4,494..4,499 by -7,560..-7,558.
+          **Not seen in a world:** nothing raised. Judge it from 4,496, 182, -7,585; 4,496, 175, -7,600;
+          4,460, 185, -7,545 and 4,500, 195, -7,520.
 - **The terraces, the curtain and the plots lay a piece through one helper.** `measure` loads a template and
           turns its footprint, `within` asks the distance question, and `lay` does the rest - the chunk check, the
           standing check, the underpin, the turn, the place and the sweep - so those steps exist once instead of

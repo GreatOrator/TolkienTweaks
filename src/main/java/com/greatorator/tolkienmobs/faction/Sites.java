@@ -189,6 +189,11 @@ public final class Sites extends SavedData {
      */
     public static final String CARN_TOWER = "tolkienmobs:carndum/carn_dum_tower";
     /**
+     * Gath Wor's hold mouth, 34 by 19 by 30: the rock face with the six-wide gate at x 14..19 and the yard 27 deep
+     * behind it. The file's face points north and its floor is its own bottom course, so the gate is the datum.
+     */
+    public static final String GATH_WOR_HOLD = "tolkienmobs:carndum/carn_hold_mouth";
+    /**
      * Urugarth, the palisaded fort on the pass road below the castle: nine pieces of the region's kit, each standing at
      * its own pin.
      * <p>
@@ -642,7 +647,11 @@ public final class Sites extends SavedData {
             // turned a quarter on 4 December 2026, when the owner sited the pair of caves in the northern massif and
             // wanted this one's way in facing west with the goblin door's: the box is 21 by 24 now, and the mouth's
             // own column - the block the old north face's door named - is 12 along the box from its corner.
-            SHELTER_CAMP, new Seat(0, SEAT_SINK, 0, 12, 0, Direction.WEST));
+            SHELTER_CAMP, new Seat(0, SEAT_SINK, 0, 12, 0, Direction.WEST),
+            // The hold mouth is the same shape: a face cut into a slope with its floor on the file's bottom course. The
+            // gate is at x 14..19 of the face, its threshold on the file's north edge, so the sill is laid level with the
+            // ground a player walks up to the gate on and the yard is dug back into the rise behind it.
+            GATH_WOR_HOLD, new Seat(0, SEAT_SINK, 16, 0, 0, Direction.NORTH));
 
     /**
      * Buildings that stand exactly where their pin is, with the ground under them taken as it is found: no sampling
@@ -728,7 +737,7 @@ public final class Sites extends SavedData {
      */
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_BRIDGE, CARN_BARROW,
             ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2, ORC_LAVA_PIT,
-            OLD_MAN_WILLOW);
+            OLD_MAN_WILLOW, GATH_WOR_HOLD);
 
     /**
      * What the stone standing at a building's door is called, by template: the name a player reads in the travel

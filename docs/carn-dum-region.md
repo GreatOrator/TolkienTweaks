@@ -222,6 +222,25 @@ and a yard 27 deep behind it, drawn by `tools/carn_hold_mouth.py` rather than cu
 needed:** the ground under it, which is the hill the face is set into - the piece carries the mouth and the
 yard, and the slope outside it is the drawing's.
 
+**Pinned, 9 December 2026.** The drawn ground at 4,480, -7,560 is **184**. It is level across the face - 182 to 186
+from the west end to the east - and it does the two things the gate needs: it **rises south** to 190 by the yard's
+back and **falls north** to 181 by -7,584. So the face looks north, down the fall, and the yard is dug into the rise
+behind it. The pin is **4,480, 186, -7,560**: the piece's north-west corner at **186**, which is the drawn ground
+under the gate itself, at 4,496, -7,560, and not the 184 at the corner's own column - the gate is where the face
+meets the slope, so the gate is the height that matters.
+
+The gate is at x 14..19 of the face, so in the world it is **4,494..4,499 by -7,560..-7,558**, and the yard runs
+south to -7,531. The piece is seated by its gate, not by its highest column: `DOORWAYS` gets
+`new Seat(0, SEAT_SINK, 16, 0, 0, NORTH)`, so the sill is laid level with the ground a player walks up to it on and
+the piece sinks at most the seat's 4. Here the whole footprint rises 6 over the yard's 27, and the seat asks for
+exactly 4, so the base course lands at **186** - the gate's own surface block - with the rock face standing proud of
+the level ground in front of it.
+
+It is in `SELF_DRESSED`, because the hill above the mouth is the drawing's and not the build's: nothing is swept off
+it, no stone is stood at the gate and nobody is put in the yard. **Not seen in a world:** nothing raised. The blocks
+to judge it from are 4,496, 182, -7,585 (25 north, head on), 4,496, 175, -7,600 (40 north, from below the rise),
+4,460, 185, -7,545 (west of the face, three quarters) and 4,500, 195, -7,520 (on the hill behind, looking down).
+
 ### 8. Dan Gurch
 
 The second hold, in the south-east: ground **165**, mask 82, **50 over a district against 8 over a building**

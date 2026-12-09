@@ -391,7 +391,12 @@ public final class Pins extends SavedData {
             // to 235 under its footprint and 234 at the named corner itself. The pin is the corner at the highest of
             // those, so the piece stands on the crest and not in the notch beside it; its own seat then measures the
             // ground and sinks it half the drop, as every build without a doorway is seated.
-            Map.entry(Sites.CARN_TOWER, new BlockPos(4416, 235, -7200))
+            Map.entry(Sites.CARN_TOWER, new BlockPos(4416, 235, -7200)),
+            // Gath Wor, the hold cut into the north-east crags: the drawn ground at 4,480, -7,560 is 184, it rises
+            // south to 190 by the yard's back and falls north to 181 by -7,584, so the face looks north down the fall.
+            // The gate is at x 14..19 of the face and its own ground is 186, which is the pin's height; the seat then
+            // lays the sill on that ground and the yard is dug into the rise behind.
+            Map.entry(Sites.GATH_WOR_HOLD, new BlockPos(4480, 186, -7560))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 
