@@ -580,6 +580,32 @@ public final class Sites extends SavedData {
     /** How close the player has to be before anything is built, in blocks: four chunks. */
     private static final int BUILD_REACH = 64;
     /**
+     * The ground of Angmar the owner is laying by hand, in blocks: the nine places and the split crag, the same box its
+     * chunks were cleared over on 9 December 2026.
+     * <p>
+     * Carn Dum's layout is the owner's from this look: pieces are placed and turned in a world, seen, and moved until
+     * they are right, so the world raises nothing inside this box except the castle - the one fixed reference the rest
+     * is laid against. Every pass that would stand something there asks {@link #byHand} first. The pins, the plots and
+     * the terraces are still in the tables: this is a switch, not an edit, so the day the layout is settled the box is
+     * emptied and the world lays the pieces again.
+     */
+    private static final int HAND_WEST = 3500;
+    private static final int HAND_EAST = 4700;
+    private static final int HAND_NORTH = -8200;
+    private static final int HAND_SOUTH = -6700;
+
+    /** Whether a block is in the ground the owner is laying by hand, so no pass stands anything on it but the castle. */
+    private static boolean byHand(int x, int z) {
+        return x >= HAND_WEST && x <= HAND_EAST && z >= HAND_NORTH && z <= HAND_SOUTH;
+    }
+
+    /** Whether a pinned piece stands inside the ground the owner is laying by hand. */
+    private static boolean byHand(Level level, String structure) {
+        BlockPos pinned = Pins.at(level, structure);
+        return pinned != null && byHand(pinned.getX(), pinned.getZ());
+    }
+
+    /**
      * How close a player has to be to the block a road pass has reached for the pass to be stepped, in blocks.
      * <p>
      * A road is not the building's business once it leaves the door. Measured from the building, the pass stopped
@@ -1691,6 +1717,9 @@ public final class Sites extends SavedData {
         for (String structure : pinnedStructures(level)) {
             if (known.add(structure)) all.add(new Scenery(structure, Body.NONE));
         }
+        // The ground the owner is laying by hand raises nothing but the castle: a pinned piece inside the box is left out
+        // of the list whole - not laid, not dressed, not recorded - and the castle stays as the reference it is.
+        all.removeIf(raised -> !CARN_DUM_CASTLE.equals(raised.structure()) && byHand(level, raised.structure()));
         return all;
     }
 
@@ -2106,6 +2135,8 @@ public final class Sites extends SavedData {
             for (Map.Entry<String, List<Pins.Spot>> wall : spots(level, row, cursor).entrySet()) {
                 for (Pins.Spot spot : Pins.stepped(wall.getValue())) {
                     BlockPos corner = spot.pos();
+                    // Angmar's layout is the owner's: no run, corner or gate is walked and stood inside the box.
+                    if (byHand(corner.getX(), corner.getZ())) continue;
                     Piece piece = measure(level, structure, spot.turn());
                     if (piece == null) continue;
                     if (!within(player, corner, piece.size())) continue;
@@ -2294,6 +2325,8 @@ public final class Sites extends SavedData {
             int south = Math.max(plot.north(), plot.south());
             int wide = east - west + 1;
             int deep = south - north + 1;
+            // A plot inside the box is the owner's to place: no town is laid by the world there.
+            if (byHand(west, north) || byHand(east, south)) continue;
             // The reach is measured across the ground, not through the air: a player on the hill over a town is
             // standing over the town, and its chunks are loaded for them as they are for a player in the street.
             if (!within(player, west, north, east, south)) continue;
@@ -2525,6 +2558,8 @@ public final class Sites extends SavedData {
     private static void terraces(ServerLevel level, ServerPlayer player) {
         for (Terrace terrace : TERRACES) {
             BlockPos corner = terrace.corner();
+            // The terraces are inside the ground the owner is laying by hand, so none of them is raised.
+            if (byHand(corner.getX(), corner.getZ())) continue;
             // A terrace line is built ground, so its pieces stand at fixed heights and are never turned.
             Piece piece = measure(level, terrace.structure(), Rotation.NONE);
             if (piece == null) continue;

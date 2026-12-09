@@ -6,6 +6,17 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**Carn Dum is being laid by hand, 9 December 2026: the area is cleared and only the castle is raised there.** The owner
+has seen the castle and is rebuilding Angmar's layout piece by piece in a world with structure blocks. `Sites.byHand`
+holds the box x 3,500..4,700 by z -8,200..-6,700, and every pass that would stand something there asks it first: a pinned
+piece inside the box is left out of `Sites.sceneryFor`, and a curtain run, a terrace and a town plot inside it are not
+laid. The castle is the one fixed reference the layout is laid against. The pins, plots and terraces are still in the
+tables, so an emptied box lays them again. The pieces are copied into `Chapter 2`'s
+`generated/minecraft/structure/carndum/`, thirty files, which a structure block loads as `carndum/<file>`, and 2,970
+chunks of the box were taken out of `Chapter 2` on 9 December 2026 (`run/chunk-trim-backup/20261209-150046`), so the
+ground is made again from the seed. **What to judge next:** that the world raises nothing in the box but the castle, and
+that the castle's mound still joins the plain. **Not seen in a world:** compiled only.
+
 **Back at Carn Dum, 9 December 2026: the castle is pinned and raised, and the owner walks it to tune the build.**
 The town on its crag is `Sites.CARN_DUM_CASTLE` at 4,264, -8,000, the corner the build is laid from
 (`Pins.SOURCE`), raised by `Sites.scenery` when a player stands within 64 blocks of its footprint; the name

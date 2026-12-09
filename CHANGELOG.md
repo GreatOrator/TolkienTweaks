@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Angmar's ground is cleared for the owner's own layout, and only Carn Dum's castle is raised there.** The owner
+          is rebuilding the nine places piece by piece in a world, so `Sites` holds one box over x 3,500..4,700 by
+          z -8,200..-6,700 (`Sites.byHand`) and every pass that would stand Angmar's pieces asks it first: a pinned
+          piece inside the box is left out of the world's list, and a curtain run, a terrace and a town plot inside
+          it are not laid. The castle alone is raised, as the fixed reference the layout is laid against. The pins,
+          plots and terraces stay in the tables, so an emptied box lays them again. The pieces are copied into
+          `Chapter 2`'s `generated/minecraft/structure/carndum/`, so a structure block loads one by the name
+          `carndum/<file>`, and the area's chunks are taken out so the ground is made again from the seed.
+          **Not seen in a world:** the box is compiled only, and the save was read, not walked.
 - **Carn Dum's castle stands on a mound, and not on the edge of its own skirt.** The town is
           `Sites.SELF_DRESSED`, so nothing filled under it: its file carries twenty-seven courses of ground from its
           base at 105, and where the plain under the footprint falls to 85 at the north-west those courses stood over
