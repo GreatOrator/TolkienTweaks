@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Carn Dum region's layout is verified, and one line of it brought up to date.** `docs/carn-dum-region.md`
+          holds the whole plan - the nine places off the owner's sheet, the pieces each one takes, the terrace ladder
+          at imlad Balchorth and the five Fasach pads - and ten sheets in `docs/images` draw those pieces. Nothing in
+          it is placed: `carndum` is the only site with a row. Its Carn Dum entry still named `carn_barrow` as the
+          wight's mound, so it now names `tolkienmobs:ttmbarrow` and the bridge. **Not seen in a world:** unchanged.
 - **The barrow comes up one, and the crag's two ends come down to the plain.** The owner's look of 9 December
           2026 found the barrow sitting a course low, so its pin is 4,126, 87, -8,028 and its base 86. It also found
           the fins' two ends flat planes standing on the plain like sawn blocks. A mountain split in half has no end

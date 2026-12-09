@@ -71,7 +71,8 @@ A rough plan, 32 blocks to a column and 64 to a row, the glyphs in the table abo
 
 The crag and the castle on it, round towers at the corners. The build is in - `carn_dum_castle.nbt`, 169 by
 113 by 145 - and `carndum` is planned as `ON_SURFACE` with the base buried 4; see `carn-dum-look.md`. The
-ground is the plain at **88**. **Sourced:** the castle itself, the barrow is `carn_barrow`, and the camp of
+ground is the plain at **88**. **Sourced:** the castle itself, the bridge over the crag's slot, the wight's barrow - `tolkienmobs:ttmbarrow`,
+the Downs' own mound, since `carn_barrow` is the pack's `tombom` recoloured - and the camp of
 pages 33-36 has its ground - **pad 1, 4,168, -7,912**, 130 from the pin, dry, five blocks over a 48-square, 97
 from Urugarth, with `orcs/orc_hut` and `orcs/orc_tower` in a palisade yard. See "The camp" below. **Still
 needed:** nothing but the walk.
