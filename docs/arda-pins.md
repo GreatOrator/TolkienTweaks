@@ -407,9 +407,12 @@ behind the mark, which is the same path the autospawn takes on a new world.
 
 Gimli is met here now. His post is the room's dais - `GundabadCave.post()`, (5703, 188, -6676) - rather than the spiral's
 well up in the hold, because page 2-6 sends the player down and the step down is this cave. The reach is unchanged: he is
-stood when a player carrying that page is within ninety-six blocks of the dais, or inside the hold, which keeps a world
-that already holds him at the well to one body - `recall` walks him down rather than a second dwarf being stood. A new
-body is only placed when the player is at the cave, so nobody is popped into the rock from the far side of the massif.
+stood when a player carrying one of the hold's pages is within ninety-six blocks of the dais, or inside the hold, which
+keeps a world that already holds him at the well to one body - `recall` walks him down rather than a second dwarf being
+stood. A new body is only placed when the player is at the cave, so nobody is popped into the rock from the far side of
+the massif. The pages are the mouth's own four rather than his two (`Campaign.onHoldPage`): the mountain answers the walk
+to the hold and the vault errand as well, and a player the cave opens for should not find the room empty - the dwarf Gloin
+sent ahead is already there in the prose.
 
 ### His gaze
 

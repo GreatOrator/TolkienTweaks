@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Gimli stands in the cave for every page the mountain opens for.** The mouth answers the walk to the hold (2-3), the
+          vault (2-5) and the captain (2-7) as well as Gimli's own page, so a player sent to Gundabad on 2-3 walked into an
+          empty room: he is the hold's keeper and the prose already has him in the cave, but the body was only stood while
+          2-6 or 2-7 was in hand. `keepGimli` now asks the mouth's own question (`onHoldPage`), so the room the mountain
+          opens is never empty. The dais, the ninety-six-block reach and the one-body recall are unchanged.
 - **Elrond's note has an arrow to the courtyard.** The note ends chapter one by sending the player to the courtyard, and
   a player reading it in the city sees a milestone and takes that block for the place the note means: the courtyard is
   the staging disc outside the gate, a few hundred blocks from the stone the last page named. The HUD needle points at

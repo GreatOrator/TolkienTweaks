@@ -2015,7 +2015,10 @@ public final class Campaign extends SavedData {
      */
     private static void keepGimli(ServerPlayer player) {
         if (!(player.level() instanceof ServerLevel level)) return;
-        if (!carriesWordFor(player, GIMLI) && !holdsOrTakes(player, GIMLI)) return;
+        // He keeps the cave rather than a page: the mountain opens for every one of the hold's pages, so
+        // the room a player is sent into is never an empty one - the dwarf Gloin sent ahead is at the
+        // dais for the walk to the hold and the vault as well as for his own two pages.
+        if (!carriesWordFor(player, GIMLI) && !holdsOrTakes(player, GIMLI) && !onHoldPage(player)) return;
         // He keeps the cave east of the gate now, on the room's own dais: the page that sends the player
         // below the hold is met under the mountain rather than beside the well. The hold's own middle is
         // still asked about as well, so a world that has the dwarf stood at the well keeps one keeper -
