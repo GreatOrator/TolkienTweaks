@@ -255,15 +255,18 @@ west - 165 at 24 blocks either side - so there is one way to face, and it is sou
 the yard then digs north into the rise.
 
 Because Gath Wor's pin already holds this key, Dan Gurch is a spot in `Pins.EXTRA` and not a second pin - one key
-holds one pin. A turned piece cannot go through the pin path either, so the curtain seats it: a spot whose build knows
-its own door is laid by that door, with the seat's column turned with the piece. Under the half turn the gate's column
-at x 16, z 0 becomes x 17, z 29 of the box, so the sill is measured at **4,401, -6,900** - the named block - where
-the ground is 165.
+holds one pin. A turned piece cannot go through the pin path either, so the curtain seats it, the same seat Gath Wor
+has: a spot whose build knows its own door is laid by that door, with the seat's column turned with the piece. Under
+the half turn the gate's column at x 16, z 0 becomes x 17, z 29 of the box, so the sill is measured in the world at
+**4,401, -6,900** - the named block - and the base course comes down on whatever ground is there. On the drawing that
+reads 164 to 172 with the gate at 165, so the seat asks for 8, takes its cap of 8, and the base lands at 164; in a
+world it lands wherever that column's ground is.
 
-The corner is **4,384, -6,929**: 34 wide with the gate at x 14..19 of the face, and 30 deep from the corner to the
-gate. The gate lands at **4,398..4,403 by -6,900..-6,902**. The footprint reads 164 to 172, so the seat asks for 8,
-takes its cap of 8, and the base course lands at **164** - level with the shelf the gate opens onto. The curtain does
-not sweep a build in `SELF_DRESSED`, so the hill over the mouth stays the drawing's here too.
+The spot itself is **4,384, 172, -6,929**. The 172 is the drawn ground at the corner and is only a marker - the block
+the pass measures its reach to - because the seat, not the table, decides the height. **Not seen in a world:** nothing
+raised. The blocks to judge it from are 4,400, 162, -6,880 (20 south, head on), 4,400, 158, -6,865 (35 south, from
+below the fall), 4,360, 161, -6,880 (south-west, three quarters) and 4,400, 175, -6,935 (on the hill above, looking
+down into the yard).
 **Not seen in a world:** nothing raised. The blocks to judge it from are 4,400, 162, -6,880 (20 south, head on),
 4,400, 158, -6,865 (35 south, from below the fall), 4,360, 161, -6,880 (south-west, three quarters) and 4,400, 175,
 -6,935 (on the hill above, looking down into the yard).

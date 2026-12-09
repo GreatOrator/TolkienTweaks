@@ -578,10 +578,13 @@ public final class Pins extends SavedData {
             // Himbar's gate: one spot under the gate key, which is also Urugarth's single pin. The two fronts are one
             // piece of stonework at two places, and the curtain lays the second.
             // Dan Gurch, the second hold mouth: the same file turned half about, because its slope falls the other way.
-            // The face points south here, so the gate is at the far end of the box from the corner: the corner is
-            // 4,384, 164, -6,929 and the gate lands at 4,398..4,403 by -6,900..-6,902, on the level shelf at 165.
+            // The face points south, so the gate is at the far end of the box from the corner: the corner is 4,384,
+            // -6,929 and the gate lands at 4,398..4,403 by -6,900..-6,902. It is seated by its gate, as Gath Wor is, and
+            // the seat's column is turned with the piece - it reads the ground at 4,401, -6,900. The 172 here is the
+            // drawn ground at the corner and only marks the spot: a seated build takes its base from the world and never
+            // from this number.
             "tolkienmobs:carndum/carn_hold_mouth", List.of(
-            new Spot(new BlockPos(4384, 164, -6929), Rotation.CLOCKWISE_180)),
+            new Spot(new BlockPos(4384, 172, -6929), Rotation.CLOCKWISE_180)),
             "tolkienmobs:carndum/carn_dum_wall_gate", List.of(
             new Spot(new BlockPos(4486, 91, -8002), Rotation.NONE)));
 

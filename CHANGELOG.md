@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Dan Gurch reads its sill from the world, as Gath Wor does, and its spot carries only a marker.** The seat
+          was wired for a turned spot last change; what was left was the table's 164, which read like a course. The
+          spot is now 4,384, 172, -6,929 - 172 is the drawn ground at the corner and only the block the pass measures
+          its reach to - and the base comes down on the ground at the gate's own column, 4,401, -6,900, measured in
+          the world with the seat turned with the piece. On the drawing that is 165, so the seat asks for 8 and the
+          base lands at 164; a world with different ground gets a different answer. The wall's spots are not
+          touched: 27 runs, the gate and the 4 bastions are as they were.
+          **Not seen in a world:** nothing raised.
 - **Dan Gurch is now seated by its gate, the same seat as Gath Wor turned with the piece.** `plane` takes the
           turn and moves the seat's door column with it - under a half turn x 16, z 0 becomes x 17, z 29 - and the
           curtain uses that plane when a spot's build knows its own door, so a turned hold mouth measures the ground
