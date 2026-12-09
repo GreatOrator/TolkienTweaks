@@ -51,7 +51,7 @@ drawn under the hall or the well, and `tools/carn_himbar_plan.py` asserts it bef
 | `carn_town_house_a` | 20 by 19 | 10 | the wider plots |
 | `carn_town_house_b` | 15 by 20 | 8 | the narrow ones |
 | `carn_town_hut` | 13 by 14 | 5 | the back corners of bands 1 and 4 |
-| `carn_village_farm` | 16 by 28 | 2 | the two plots either side of the south gate |
+| `carn_village_farm` | 16 by 28 | 2 | two fields south of the south wall |
 
 **What the wall costs, measured 9 December 2026.** The kit's pieces are smaller than their boxes: a **wall run**
 is 18 by 15 by 6 and holds **560 blocks** (35% of 1,620, the rest is the walkway's air), a **corner** holds 1,024 of
@@ -82,6 +82,28 @@ and that is design the owner has to look at in game. Cost in code: about 120 lin
 
 **So the cheapest is the pieces**: 26 spots of files that exist, 16,333 blocks, and a mechanism that already stands
 Urugarth's 54. The gate is the only piece that must be pinned by eye, because its passage has to meet the road.
+
+**The plots are a list, and the town is laid from it, 9 December 2026.** A pin gives a template one spot, which
+cannot build a town: twenty-three houses of four kinds in a grid. So `Sites.Plot` is a rectangle of ground, the piece
+that stands in it and the way it is turned, and `Sites.PLOTS` is Himbar's twenty-five - ten house_a, eight house_b,
+five huts and the two farms. `tools/carn_himbar_plots.py` writes the list and refuses it if two bodies would meet or
+one would cross the wall, the hall, the well or a street, so the drawing and the build cannot drift apart.
+
+The pass works out what a plot does not say. It centres the piece in its rectangle, turns it, and sets it on the
+**highest earth under the piece's own footprint**, so every house stands on its own ground and the town steps down
+the fall from 88 at the north wall to 102 at the south in one-block steps rather than on one plinth. The ground under
+the rest of the footprint is filled with dirt, and the hill above the roof is swept off, as it is for any build.
+
+Read in a world, it is this: you come in from the gate and band 1 raises first - three wide houses facing the road,
+a hut, three of the narrow ones - then the far bands as you walk south, plot by plot, because a plot 64 blocks away
+is not laid. Nothing rises until you are near it, and nothing lays twice: a plot whose corner already holds its piece
+is left alone. The huts stand two blocks back from the street in a yard; the houses fill theirs; the hall and the well
+keep their own pins. The two farms are not in the town at all: a field is 16 by 28 and a band is 21 deep, so they
+stand south of the south wall, flanking the ground below the town.
+
+Two plots do not take a house: band 2 at 4,556 and band 3 at 4,573. They read as yards, which is what a town has.
+**Not seen in a world:** nothing raised, and the centring puts the last column of houses at 4,574..4,588, one clear of
+the east wall's inner face at 4,589.
 
 ## Walking it, when it stands
 

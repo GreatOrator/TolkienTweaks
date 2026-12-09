@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A town is a list of plots, and Himbar's twenty-five are in it.** `Sites.Plot` is a rectangle of ground, the
+          piece that stands in it and the way it is turned; `Sites.PLOTS` holds Himbar's twenty-five - ten house_a,
+          eight house_b, five huts and the two farms - and `plots(level, player)` lays them in one pass: each piece
+          centred in its rectangle, turned, and set on the highest earth under its own footprint, so the town steps
+          down the 88..102 fall in one-block steps. `tools/carn_himbar_plots.py` writes the list and refuses it if
+          two bodies would meet or one would cross the wall, the hall, the well or a street. The farms stand south
+          of the wall because a field is 16 by 28 and a band is 21 deep. The hall and the well keep their pins.
+          **Not seen in a world:** nothing raised.
 - **Himbar's wall is costed at 25 runs and the gate, and nothing is placed.** The kit's files are smaller than
           their boxes: a run is 560 blocks in 18 by 15 by 6, a corner 1,024, the gate 2,333. The line's centreline
           is 504, the gate takes 56 and the four 6-block corners 24, which leaves 424 - 25 runs of 18 with 26 cells

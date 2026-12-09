@@ -250,6 +250,52 @@ public final class Sites extends SavedData {
             new Terrace("tolkienmobs:carndum/carn_town_house_a", new BlockPos(4186, 162, -7520), true),
             new Terrace("tolkienmobs:carndum/carn_town_hut", new BlockPos(4208, 162, -7520), true),
             new Terrace("tolkienmobs:carndum/carn_town_hall", new BlockPos(4180, 168, -7493), true));
+    /**
+     * A plot: the ground a piece stands on, the piece, and the way it is turned in that ground.
+     * <p>
+     * A pin gives a template one spot, and a town is the same four houses over and over in a grid the plan drew. So a
+     * town is a list of plots instead: each says the rectangle of ground and what stands in it, and the pass works out
+     * the corner - the middle of the plot less half the piece, turned - and the height, which is the highest earth
+     * under the piece's own footprint. A hut keeps a yard two deep, so it stands back from the street; a house fills
+     * its plot; a field keeps one.
+     */
+    public record Plot(String structure, int west, int north, int east, int south, Rotation turn) {}
+
+    /**
+     * Himbar's twenty-five plots, from {@code tools/carn_himbar_plots.py}, which checks that no body meets another or
+     * crosses the wall, the hall, the well or a street.
+     * <p>
+     * Ten house_a, eight house_b, five huts and the two farms. The farms are not in the town: a field is 16 by 28 and
+     * a band is 21 deep, so both stand south of the south wall where a field belongs. The hall (4,471..4,505) and the
+     * well (4,520..4,531) are not plots: one pin each is all they need.
+     */
+    private static final List<Plot> PLOTS = List.of(
+            new Plot("tolkienmobs:carndum/carn_town_house_a", 4452, -7996, 4471, -7976, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_a", 4472, -7996, 4491, -7976, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_hut", 4490, -7996, 4512, -7974, Rotation.CLOCKWISE_180),
+            new Plot("tolkienmobs:carndum/carn_town_house_a", 4517, -7996, 4536, -7976, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_b", 4537, -7996, 4555, -7976, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_b", 4556, -7996, 4574, -7976, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_b", 4573, -7996, 4589, -7976, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_hut", 4452, -7971, 4472, -7947, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_a", 4537, -7969, 4556, -7949, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_hut", 4571, -7971, 4589, -7947, Rotation.CLOCKWISE_90),
+            new Plot("tolkienmobs:carndum/carn_town_house_a", 4452, -7942, 4471, -7922, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_a", 4472, -7942, 4491, -7922, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_b", 4492, -7942, 4510, -7922, Rotation.CLOCKWISE_180),
+            new Plot("tolkienmobs:carndum/carn_town_house_a", 4517, -7942, 4536, -7922, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_hut", 4535, -7944, 4557, -7920, Rotation.CLOCKWISE_90),
+            new Plot("tolkienmobs:carndum/carn_town_house_b", 4556, -7942, 4574, -7922, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_a", 4452, -7915, 4471, -7895, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_a", 4472, -7915, 4491, -7895, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_hut", 4490, -7917, 4512, -7895, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_a", 4517, -7915, 4536, -7895, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_b", 4537, -7915, 4555, -7895, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_b", 4556, -7915, 4574, -7895, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_town_house_b", 4573, -7915, 4589, -7895, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_village_farm", 4451, -7881, 4468, -7852, Rotation.NONE),
+            new Plot("tolkienmobs:carndum/carn_village_farm", 4544, -7881, 4561, -7852, Rotation.NONE));
+
     /** The hilltop the West's line walks to, a landmark rather than a camp. */
     public static final String WEATHERTOP = "tolkienmobs:key_structures/weathertop";
     /**
@@ -1386,6 +1432,7 @@ public final class Sites extends SavedData {
         if (!TolkienDimensions.ARDA.equals(level.dimension())) return;
         terraces(level, player);
         curtain(level, player);
+        plots(level, player);
         for (Scenery raised : sceneryFor(level)) {
             String structure = raised.structure();
             Site standing = standing(level, structure);
@@ -1798,6 +1845,12 @@ public final class Sites extends SavedData {
         stoneAt(level, corner, size, seat, site.structure(), player);
     }
 
+    /** A piece's footprint after a turn: a quarter turn swaps its x and its z. */
+    private static Vec3i turned(Vec3i size, Rotation turn) {
+        return turn == Rotation.CLOCKWISE_90 || turn == Rotation.COUNTERCLOCKWISE_90
+                ? new Vec3i(size.getZ(), size.getY(), size.getX()) : size;
+    }
+
     /**
      * Lays the spots a key stands at beyond its one pin: a curtain wall's runs and corners, each at its own height and
      * turned the way its side runs.
@@ -1821,8 +1874,7 @@ public final class Sites extends SavedData {
                 if (player.distanceToSqr(corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)
                         > (double) BUILD_REACH * BUILD_REACH) continue;
                 Rotation turn = spot.turn();
-                boolean quarter = turn == Rotation.CLOCKWISE_90 || turn == Rotation.COUNTERCLOCKWISE_90;
-                Vec3i size = quarter ? new Vec3i(raw.getZ(), raw.getY(), raw.getX()) : raw;
+                Vec3i size = turned(raw, turn);
                 if (!chunksLoaded(level, corner, size.getX(), size.getZ())) continue;
                 if (standsAt(level, structure, corner, turn)) continue;
                 underpin(level, corner, size.getX(), size.getZ(), UNDERPIN_DEPTH);
@@ -1831,6 +1883,55 @@ public final class Sites extends SavedData {
                 template.placeInWorld(level, corner, corner, settings, level.getRandom(), 2);
                 sweep(level, corner, size, structure, true);
             }
+        }
+    }
+
+    /**
+     * Lays a town's plots in one pass: every rectangle that is within reach and whole, each piece centred in its
+     * ground and set on the highest earth under its own footprint.
+     * <p>
+     * A plot that cannot be laid - a piece wider than its ground, a footprint over a river - is passed over rather
+     * than moved, because the list is a drawing: a thing in the wrong place is a thing to correct on the drawing.
+     */
+    private static void plots(ServerLevel level, ServerPlayer player) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (Plot plot : PLOTS) {
+            int west = Math.min(plot.west(), plot.east());
+            int east = Math.max(plot.west(), plot.east());
+            int north = Math.min(plot.north(), plot.south());
+            int south = Math.max(plot.north(), plot.south());
+            int wide = east - west + 1;
+            int deep = south - north + 1;
+            int middleX = (west + east) / 2;
+            int middleZ = (north + south) / 2;
+            int middle = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, middleX, middleZ);
+            if (player.distanceToSqr(middleX + 0.5D, middle, middleZ + 0.5D)
+                    > (double) BUILD_REACH * BUILD_REACH) continue;
+            Identifier id = Identifier.tryParse(plot.structure());
+            if (id == null) continue;
+            StructureTemplate template = level.getStructureManager().get(id).orElse(null);
+            if (template == null) continue;
+            Vec3i size = turned(template.getSize(), plot.turn());
+            if (size.getX() <= 0 || size.getZ() <= 0 || size.getX() > wide || size.getZ() > deep) continue;
+            int x = west + (wide - size.getX()) / 2;
+            int z = north + (deep - size.getZ()) / 2;
+            if (!chunksLoaded(level, new BlockPos(x, middle, z), size.getX(), size.getZ())) continue;
+            int top = Integer.MIN_VALUE;
+            for (int dx = 0; dx < size.getX(); dx += 2) {
+                for (int dz = 0; dz < size.getZ(); dz += 2) {
+                    int ground = ground(level, x + dx, z + dz, cursor);
+                    if (ground == Integer.MIN_VALUE) continue;
+                    top = Math.max(top, ground - 1);
+                }
+            }
+            if (top == Integer.MIN_VALUE) continue;
+            BlockPos corner = new BlockPos(x, top, z);
+            if (standsAt(level, plot.structure(), corner, plot.turn())) continue;
+            underpin(level, corner, size.getX(), size.getZ(), UNDERPIN_MAX);
+            StructurePlaceSettings settings = laying(plot.structure());
+            settings.setRotation(plot.turn());
+            template.placeInWorld(level, corner, corner, settings, level.getRandom(), 2);
+            sweep(level, corner, size, plot.structure(), true);
         }
     }
 
