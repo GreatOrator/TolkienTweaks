@@ -1869,25 +1869,12 @@ public final class Sites extends SavedData {
     private static void curtain(ServerLevel level, ServerPlayer player) {
         for (Map.Entry<String, List<Pins.Spot>> row : Pins.extras().entrySet()) {
             String structure = row.getKey();
-            Identifier id = Identifier.tryParse(structure);
-            if (id == null) continue;
-            StructureTemplate template = level.getStructureManager().get(id).orElse(null);
-            if (template == null) continue;
-            Vec3i raw = template.getSize();
-            if (raw.getX() <= 0 || raw.getZ() <= 0) continue;
             for (Pins.Spot spot : row.getValue()) {
                 BlockPos corner = spot.pos();
-                if (player.distanceToSqr(corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)
-                        > (double) BUILD_REACH * BUILD_REACH) continue;
-                Rotation turn = spot.turn();
-                Vec3i size = turned(raw, turn);
-                if (!chunksLoaded(level, corner, size.getX(), size.getZ())) continue;
-                if (standsAt(level, structure, corner, turn)) continue;
-                underpin(level, corner, size.getX(), size.getZ(), UNDERPIN_DEPTH);
-                StructurePlaceSettings settings = laying(structure);
-                settings.setRotation(turn);
-                template.placeInWorld(level, corner, corner, settings, level.getRandom(), 2);
-                sweep(level, corner, size, structure, true);
+                if (!within(player, corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)) continue;
+                Piece piece = measure(level, structure, spot.turn());
+                if (piece == null) continue;
+                lay(level, structure, piece, corner, spot.turn(), UNDERPIN_DEPTH, true);
             }
         }
     }
@@ -1911,17 +1898,14 @@ public final class Sites extends SavedData {
             int middleX = (west + east) / 2;
             int middleZ = (north + south) / 2;
             int middle = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, middleX, middleZ);
-            if (player.distanceToSqr(middleX + 0.5D, middle, middleZ + 0.5D)
-                    > (double) BUILD_REACH * BUILD_REACH) continue;
-            Identifier id = Identifier.tryParse(plot.structure());
-            if (id == null) continue;
-            StructureTemplate template = level.getStructureManager().get(id).orElse(null);
-            if (template == null) continue;
-            Vec3i size = turned(template.getSize(), plot.turn());
-            if (size.getX() <= 0 || size.getZ() <= 0 || size.getX() > wide || size.getZ() > deep) continue;
+            if (!within(player, middleX + 0.5D, middle, middleZ + 0.5D)) continue;
+            Piece piece = measure(level, plot.structure(), plot.turn());
+            if (piece == null) continue;
+            Vec3i size = piece.size();
+            // A piece that will not fit its ground is a fault in the list, not a piece to move: it is passed over.
+            if (size.getX() > wide || size.getZ() > deep) continue;
             int x = west + (wide - size.getX()) / 2;
             int z = north + (deep - size.getZ()) / 2;
-            if (!chunksLoaded(level, new BlockPos(x, middle, z), size.getX(), size.getZ())) continue;
             int top = Integer.MIN_VALUE;
             for (int dx = 0; dx < size.getX(); dx += 2) {
                 for (int dz = 0; dz < size.getZ(); dz += 2) {
@@ -1931,32 +1915,62 @@ public final class Sites extends SavedData {
                 }
             }
             if (top == Integer.MIN_VALUE) continue;
-            BlockPos corner = new BlockPos(x, top, z);
-            if (standsAt(level, plot.structure(), corner, plot.turn())) continue;
-            underpin(level, corner, size.getX(), size.getZ(), UNDERPIN_MAX);
-            StructurePlaceSettings settings = laying(plot.structure());
-            settings.setRotation(plot.turn());
-            template.placeInWorld(level, corner, corner, settings, level.getRandom(), 2);
-            sweep(level, corner, size, plot.structure(), true);
+            lay(level, plot.structure(), piece, new BlockPos(x, top, z), plot.turn(), UNDERPIN_MAX, true);
         }
+    }
+
+    /** A template measured for laying: its file, and the footprint it takes once it is turned. */
+    private record Piece(StructureTemplate template, Vec3i size) {}
+
+    /** The template and the size it takes when turned, or null when there is nothing to lay. */
+    @Nullable
+    private static Piece measure(ServerLevel level, String structure, Rotation turn) {
+        Identifier id = Identifier.tryParse(structure);
+        if (id == null) return null;
+        StructureTemplate template = level.getStructureManager().get(id).orElse(null);
+        if (template == null) return null;
+        Vec3i size = turned(template.getSize(), turn);
+        return size.getX() <= 0 || size.getZ() <= 0 ? null : new Piece(template, size);
+    }
+
+    /** Whether a pass may lay anything at a point: a piece further off than {@link #BUILD_REACH} waits for a look. */
+    private static boolean within(ServerPlayer player, double x, double y, double z) {
+        return player.distanceToSqr(x, y, z) <= (double) BUILD_REACH * BUILD_REACH;
+    }
+
+    /**
+     * Lays one measured piece at one corner, and is the whole of what a fixed pass does with a spot.
+     * <p>
+     * It refuses the piece unless every chunk it covers is loaded and it is not already standing there, then underpins
+     * the footprint, places the template turned and sweeps the ground above it. The terraces, the curtain and a town's
+     * plots differ in three things only - how deep the plinth may go, whether the ground is swept, and where the corner
+     * is worked out from - so those are the arguments, and everything else lives here once.
+     * <p>
+     * The single-pin path does not come through this: {@link #build} has a seat, a doorway and a site to answer to, and
+     * a pin is a place a player walked, not a spot a list names.
+     */
+    private static void lay(ServerLevel level, String structure, Piece piece, BlockPos corner, Rotation turn,
+                            int underpinTo, boolean sweepAfter) {
+        Vec3i size = piece.size();
+        if (!chunksLoaded(level, corner, size.getX(), size.getZ())) return;
+        if (standsAt(level, structure, corner, turn)) return;
+        if (underpinTo > 0) underpin(level, corner, size.getX(), size.getZ(), underpinTo);
+        StructurePlaceSettings settings = laying(structure);
+        settings.setRotation(turn);
+        piece.template().placeInWorld(level, corner, corner, settings, level.getRandom(), 2);
+        if (sweepAfter) sweep(level, corner, size, structure, true);
     }
 
     /** Lays the terraces: the one list a pin cannot name, piece by piece and at fixed heights. */
     private static void terraces(ServerLevel level, ServerPlayer player) {
-        for (Terrace piece : TERRACES) {
-            BlockPos corner = piece.corner();
-            if (player.distanceToSqr(corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)
-                    > (double) BUILD_REACH * BUILD_REACH) continue;
-            Identifier id = Identifier.tryParse(piece.structure());
-            if (id == null) continue;
-            StructureTemplate template = level.getStructureManager().get(id).orElse(null);
-            if (template == null) continue;
-            Vec3i size = template.getSize();
-            if (!chunksLoaded(level, corner, size.getX(), size.getZ())) continue;
-            if (standsAt(level, piece.structure(), corner)) continue;
-            if (piece.building()) underpin(level, corner, size.getX(), size.getZ(), UNDERPIN_MAX);
-            template.placeInWorld(level, corner, corner, laying(piece.structure()), level.getRandom(), 2);
-            if (piece.building()) sweep(level, corner, size, piece.structure(), true);
+        for (Terrace terrace : TERRACES) {
+            BlockPos corner = terrace.corner();
+            if (!within(player, corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)) continue;
+            // A terrace line is built ground, so its pieces stand at fixed heights and are never turned.
+            Piece piece = measure(level, terrace.structure(), Rotation.NONE);
+            if (piece == null) continue;
+            lay(level, terrace.structure(), piece, corner, Rotation.NONE,
+                    terrace.building() ? UNDERPIN_MAX : 0, terrace.building());
         }
     }
 

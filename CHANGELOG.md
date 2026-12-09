@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The terraces, the curtain and the plots lay a piece through one helper.** `measure` loads a template and
+          turns its footprint, `within` asks the distance question, and `lay` does the rest - the chunk check, the
+          standing check, the underpin, the turn, the place and the sweep - so those steps exist once instead of
+          three times. The three passes differ only in the corner they work out, how deep the plinth may go and
+          whether the ground is swept, and those are the arguments. `build`, `locate` and `plane` are untouched, so
+          the single-pin path lays exactly as it did. No listing, spot or plot changed.
 - **Himbar's four corner bastions are an optional layer, drawn both ways.** The corner piece is 18 by 18 by 15
           and 1,024 blocks; the wall stands without it because two runs already fill the 6 by 6 joint. As a layer it
           is 4,096 blocks and 4 spots - 4,446, 89, -8,002 / 4,577, 94, -8,002 / 4,446, 99, -7,905 / 4,577, 103,
