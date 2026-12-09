@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Himbar's curtain is in `Pins.EXTRA`: 27 runs and the gate, 28 spots, 17,453 blocks.** The count settled at
+          27, not 25: a run cannot be split across a side, and 40, 53, 149, 103 and 103 need 3, 3, 9, 6 and 6.
+          No corner pieces - two runs meeting already fill the 6 by 6 - and opposite sides are turned half about
+          from each other (north and south 180 apart, east and west too), so whichever long face of the run is its
+          outer one, both sides of a pair show it outward. Every spot sits on the highest ground under its own
+          footprint: 88 at the north-west end, 91 at the gate, up to 103 along the south. The gate is one spot
+          under the gate key, which is Urugarth's single pin, so it lays with the two runs nearest it.
+          **Not seen in a world:** nothing raised. Judge it from 4,513, 88, -8,035 (the passage), 4,460, 89,
+          -8,030 (north side) and 4,600, 96, -7,995 (north-east corner).
 - **Barad Gularan's tower is pinned, 4,416, 235, -7,200.** The drawn ground under the 23 by 23 footprint was
           read first: 227 to 235, mean 230, the highest column at 4,421, -7,200 and 234 at the named corner. It
           is the highest ground within 40 blocks, so the crest is the seat. `Sites.CARN_TOWER` names the file and

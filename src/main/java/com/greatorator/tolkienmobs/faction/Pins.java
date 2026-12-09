@@ -459,10 +459,14 @@ public final class Pins extends SavedData {
      * {@link #SOURCE}, so a key with no line here behaves exactly as it did - one pin, one place - and a key with a
      * line here still asks {@link #at} for its first spot, which is the pin a page or a command sets.
      * <p>
-     * Urugarth's curtain is the one line so far: its front was already the corner, the run, the gate and the tower at
-     * z -8,020, and the west and east returns and the south line close the yard behind them. Each return is a run
-     * turned a quarter; each spot's height is the highest ground under its own footprint, so a run sits on the ground
-     * it crosses rather than at one height for the whole side.
+     * Two curtains so far. Urugarth's front was already the corner, the run, the gate and the tower at z -8,020, and
+     * the west and east returns and the south line close the yard behind them. Himbar's wall closes a 149 by 115 box
+     * behind its gate: 27 runs, no corner pieces, because two runs meeting at right angles already fill the 6 by 6
+     * square. Opposite sides are turned half about from each other - north and south are 180 apart, east and west are
+     * - so that whichever face of the run is its outer one, both sides of a pair show it outward.
+     * <p>
+     * Every spot's height is the highest ground under its own footprint, so a run sits on the ground it crosses rather
+     * than at one height for the whole side.
      */
     private static final Map<String, List<Spot>> EXTRA = Map.of(
             "tolkienmobs:carndum/carn_dum_wall_run", List.of(
@@ -517,10 +521,41 @@ public final class Pins extends SavedData {
             new Spot(new BlockPos(4186, 122, -7750), Rotation.NONE),
             new Spot(new BlockPos(4198, 122, -7750), Rotation.NONE),
             new Spot(new BlockPos(4210, 121, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4213, 121, -7750), Rotation.NONE)),
+            new Spot(new BlockPos(4213, 121, -7750), Rotation.NONE),
+            new Spot(new BlockPos(4446, 88, -8002), Rotation.NONE),
+            new Spot(new BlockPos(4464, 88, -8002), Rotation.NONE),
+            new Spot(new BlockPos(4468, 88, -8002), Rotation.NONE),
+            new Spot(new BlockPos(4542, 92, -8002), Rotation.NONE),
+            new Spot(new BlockPos(4560, 93, -8002), Rotation.NONE),
+            new Spot(new BlockPos(4577, 92, -8002), Rotation.NONE),
+            new Spot(new BlockPos(4446, 99, -7894), Rotation.CLOCKWISE_180),
+            new Spot(new BlockPos(4464, 99, -7894), Rotation.CLOCKWISE_180),
+            new Spot(new BlockPos(4482, 98, -7894), Rotation.CLOCKWISE_180),
+            new Spot(new BlockPos(4500, 100, -7894), Rotation.CLOCKWISE_180),
+            new Spot(new BlockPos(4518, 100, -7894), Rotation.CLOCKWISE_180),
+            new Spot(new BlockPos(4536, 101, -7894), Rotation.CLOCKWISE_180),
+            new Spot(new BlockPos(4554, 101, -7894), Rotation.CLOCKWISE_180),
+            new Spot(new BlockPos(4572, 103, -7894), Rotation.CLOCKWISE_180),
+            new Spot(new BlockPos(4577, 103, -7894), Rotation.CLOCKWISE_180),
+            new Spot(new BlockPos(4589, 95, -7996), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4446, 89, -7996), Rotation.COUNTERCLOCKWISE_90),
+            new Spot(new BlockPos(4589, 96, -7978), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4446, 89, -7978), Rotation.COUNTERCLOCKWISE_90),
+            new Spot(new BlockPos(4589, 97, -7960), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4446, 93, -7960), Rotation.COUNTERCLOCKWISE_90),
+            new Spot(new BlockPos(4589, 99, -7942), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4446, 95, -7942), Rotation.COUNTERCLOCKWISE_90),
+            new Spot(new BlockPos(4589, 102, -7924), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4446, 97, -7924), Rotation.COUNTERCLOCKWISE_90),
+            new Spot(new BlockPos(4589, 102, -7911), Rotation.CLOCKWISE_90),
+            new Spot(new BlockPos(4446, 98, -7911), Rotation.COUNTERCLOCKWISE_90)),
             "tolkienmobs:carndum/carn_dum_wall_corner", List.of(
             new Spot(new BlockPos(4114, 118, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4213, 124, -7750), Rotation.NONE)));
+            new Spot(new BlockPos(4213, 121, -7750), Rotation.NONE)),
+            // Himbar's gate: one spot under the gate key, which is also Urugarth's single pin. The two fronts are one
+            // piece of stonework at two places, and the curtain lays the second.
+            "tolkienmobs:carndum/carn_dum_wall_gate", List.of(
+            new Spot(new BlockPos(4486, 91, -8002), Rotation.NONE)));
 
     /** Every spot a key stands at beyond its pin, by key. Empty for a key that stands once. */
     public static Map<String, List<Spot>> extras() {

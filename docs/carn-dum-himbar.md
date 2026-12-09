@@ -83,6 +83,27 @@ and that is design the owner has to look at in game. Cost in code: about 120 lin
 **So the cheapest is the pieces**: 26 spots of files that exist, 16,333 blocks, and a mechanism that already stands
 Urugarth's 54. The gate is the only piece that must be pinned by eye, because its passage has to meet the road.
 
+**The line is in the ground table, 9 December 2026.** `Pins.EXTRA` now holds Himbar's wall: **27 runs and one gate
+spot, 28 spots, 17,453 blocks**. The count settled at 27 and not the 25 the arithmetic gave, because a run cannot be
+split across a side: the stretches are 40 (north-west of the gate), 53 (north-east), 149 (south), 103 (east) and 103
+(west), and 40 needs 3, 53 needs 3, 149 needs 9, and each 103 needs 6. There are still no corner pieces - two runs
+meeting at right angles fill the 6 by 6 square - so the ends of the north and south sides carry the corners.
+
+Opposite sides are turned half about from each other: north and south are 180 apart and east and west are, so
+whichever long face of the run is the outer one, both sides of a pair show it outward. Urugarth's west return, laid
+before this, has both returns at the same quarter turn, so one of the two may show its crenellation into the yard.
+
+Each spot's height is the highest ground under its own footprint, so the line steps with the fall: 88 at the
+north-west end, 91 at the gate, 92 to 93 east of it, 95 to 102 down the east side and 99 to 103 along the south.
+
+The gate is one spot under the gate key, which is also Urugarth's single pin - one piece of stonework, two places.
+It lays in the same approach as the two runs nearest to it, so standing at it raises the gate and its neighbours
+together; the passage is the thing to look at, because it has to meet the road in.
+
+**Blocks to judge it from:** 4,513, 88, -8,035 for the gate passage, head on from the north road; 4,460, 89, -8,030
+for the north side from the west; 4,600, 96, -7,995 for the north-east corner, looking west along the wall.
+**Not seen in a world:** nothing raised.
+
 **The plots are a list, and the town is laid from it, 9 December 2026.** A pin gives a template one spot, which
 cannot build a town: twenty-three houses of four kinds in a grid. So `Sites.Plot` is a rectangle of ground, the piece
 that stands in it and the way it is turned, and `Sites.PLOTS` is Himbar's twenty-five - ten house_a, eight house_b,
