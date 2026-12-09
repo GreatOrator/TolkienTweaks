@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Urugarth's west return is turned the other way, so both returns face out.** The two returns were both
+          `CLOCKWISE_90`, which put the same long face of the run inward on one side and outward on the other;
+          the west side is now `COUNTERCLOCKWISE_90` and the east keeps `CLOCKWISE_90`, so the side that faces out
+          of one faces out of the other. Both footprints are 6 by 18 either way, so no spot moved. Nothing else
+          in the curtain changed. **Not seen in a world:** which long face is the outer one is still unconfirmed;
+          the two sides now mirror, which is right whichever it is.
 - **Himbar's curtain is in `Pins.EXTRA`: 27 runs and the gate, 28 spots, 17,453 blocks.** The count settled at
           27, not 25: a run cannot be split across a side, and 40, 53, 149, 103 and 103 need 3, 3, 9, 6 and 6.
           No corner pieces - two runs meeting already fill the 6 by 6 - and opposite sides are turned half about

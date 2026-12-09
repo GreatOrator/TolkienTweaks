@@ -104,8 +104,12 @@ the front at x 4,114 and x 4,225 - the same 18-run turned a quarter, 6 wide by 1
 closes them at z -7,750, with a corner at 4,114, -7,750 and another at 4,213, -7,750. There are **52 runs and 2
 corners** in the line, each at the highest ground under its own footprint, so the curtain steps with the knoll:
 91 at the front, 118 to 124 at the south end. The runs overlap by six, because 18 does not divide the sides.
-**Not seen in a world:** nothing raised, and a turned run's outer face is untried - one of the two returns will
-show its crenellation into the yard rather than out.
+**Both returns face out, 9 December 2026.** The west return was turned the same quarter as the east one, which put
+the same long face inward on one side and outward on the other. It is now turned one quarter the other way:
+`COUNTERCLOCKWISE_90` where the east side is `CLOCKWISE_90`, so the face that looks out of the east side looks out
+of the west. Both are 6 wide by 18 deep either way, so no spot moved and nothing else in the curtain changed.
+**Not seen in a world:** nothing raised, and which long face of the run is the outer one is still unconfirmed - this
+makes the two sides mirror each other, which is right whichever face it is.
 
 
 ### 3. Himbar

@@ -90,8 +90,8 @@ split across a side: the stretches are 40 (north-west of the gate), 53 (north-ea
 meeting at right angles fill the 6 by 6 square - so the ends of the north and south sides carry the corners.
 
 Opposite sides are turned half about from each other: north and south are 180 apart and east and west are, so
-whichever long face of the run is the outer one, both sides of a pair show it outward. Urugarth's west return, laid
-before this, has both returns at the same quarter turn, so one of the two may show its crenellation into the yard.
+whichever long face of the run is the outer one, both sides of a pair show it outward. Urugarth's west return has
+since been turned the same way about, so both its returns face out too.
 
 Each spot's height is the highest ground under its own footprint, so the line steps with the fall: 88 at the
 north-west end, 91 at the gate, 92 to 93 east of it, 95 to 102 down the east side and 99 to 103 along the south.
