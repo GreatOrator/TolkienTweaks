@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Urugarth is drawn, `docs/images/carn-dum-urugarth.png`, and the sheet shows a wall line out of place.**
+          `tools/carn_urugarth_view.py` reads every box out of the tables - the nine pins from `Pins.SOURCE`, the 52
+          runs and 2 corners from `Pins.EXTRA`, each footprint out of its own `.nbt` - and draws them at 3 pixels to
+          the block on the drawn ground with the crag laid over it, plus a cut west to east at z -7,820 through the
+          front and on into the crag. Drawing it found that the curtain's north end is at z -8,001, 181 blocks north
+          of the front row at z -7,820, so the west and east returns run that far past the front. Nothing is moved:
+          the sheet and the doc now say so, and the region doc's front row reads -7,820, which is where the pins and
+          their 103 to 109 heights are, not the -8,020 its prose had. **Not seen in a world:** the sheet is the
+          drawing, not a render.
 - **Aughaire is drawn on its green: `docs/images/carn-dum-aughaire.png`.** `tools/carn_aughaire_view.py` draws the
           village at 6 pixels to the block from the same table `Sites.PLOTS` takes - the seven plots with their
           2-block yards, each piece's own rectangle and its block count, the green, the way in from the east past

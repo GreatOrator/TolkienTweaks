@@ -89,7 +89,7 @@ barracks and its stores behind the wall.
 At **191** from the castle it and Carn Dum are one approach.
 
 **Laid out, 9 December 2026.** Nine pins, all read off the drawn ground. The north front sits on the shelf at
-z -8,020 and runs west to east: corner bastion 4,120..4,137, wall run 4,138..4,155, gatehouse 4,156..4,211,
+z -7,820 and runs west to east: corner bastion 4,120..4,137, wall run 4,138..4,155, gatehouse 4,156..4,211,
 corner tower 4,212..4,230. The yard behind it holds the barracks at 4,130, -7,783 (41 by 32) and the stores at
 4,185, -7,792 (16 by 16). East of the tower the palisade's run, gate and corner close a timber annex, x 4,231
 to 4,270. Every pin is the piece's north-west corner at its own ground plus one, and every piece is seated on
@@ -110,6 +110,17 @@ the same long face inward on one side and outward on the other. It is now turned
 of the west. Both are 6 wide by 18 deep either way, so no spot moved and nothing else in the curtain changed.
 **Not seen in a world:** nothing raised, and which long face of the run is the outer one is still unconfirmed - this
 makes the two sides mirror each other, which is right whichever face it is.
+
+**Drawn:** `docs/images/carn-dum-urugarth.png`, from `tools/carn_urugarth_view.py`, reads every box out of the tables -
+the nine pins from `Pins.SOURCE`, the 52 runs and 2 corners from `Pins.EXTRA`, each footprint out of its own `.nbt` -
+and draws them at 3 pixels to the block on the drawn ground with the crag laid over it, with a cut west to east at
+z -7,820 through the front and on into the crag. It shows what the table lays, and one thing the prose above does not:
+the curtain's north end is at z -8,001, **181 blocks north of the front row**, so the west and east returns run that
+far past the front before the south line closes them. The wall's own heights are right for its own ground - 91 at the
+north end, 122 by the south line - so the line was measured where it stands; the front is what moved. **Not seen in a
+world:** nothing raised. The blocks to judge it from are 4,156, 102, -7,868 (in the gate's passage, looking out),
+4,104, 97, -7,900 (west of the west return), 4,200, 126, -7,718 (south of the south line, looking back over the fort)
+and 4,292, 110, -7,820 (east, under the crag fin).
 
 
 ### 3. Himbar
