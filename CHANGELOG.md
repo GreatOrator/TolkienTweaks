@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Both holds are drawn on their slopes, `docs/images/carn-dum-holds.png`.** `tools/carn_hold_view.py` draws Gath
+          Wor and Dan Gurch side by side at 6 pixels to the block, 44 blocks either way, on the ground the drawing
+          made: the box, the rock face, the six-wide gate and the yard behind it, a contour every two blocks and a
+          heavy one every six, an arrow out of each gate down the fall, and the blocks to stand on as dots with their
+          ground. Both read the same way, so where each gate meets its fall can be compared before a walk.
+          **Not seen in a world:** the sheet is the drawing, not a render.
 - **Dan Gurch reads its sill from the world, as Gath Wor does, and its spot carries only a marker.** The seat
           was wired for a turned spot last change; what was left was the table's 164, which read like a course. The
           spot is now 4,384, 172, -6,929 - 172 is the drawn ground at the corner and only the block the pass measures

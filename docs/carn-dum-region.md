@@ -241,6 +241,10 @@ it, no stone is stood at the gate and nobody is put in the yard. **Not seen in a
 to judge it from are 4,496, 182, -7,585 (25 north, head on), 4,496, 175, -7,600 (40 north, from below the rise),
 4,460, 185, -7,545 (west of the face, three quarters) and 4,500, 195, -7,520 (on the hill behind, looking down).
 
+**Drawn:** `docs/images/carn-dum-holds.png`, from `tools/carn_hold_view.py`, shows both holds on their drawn
+ground at 6 pixels to the block, 44 blocks either way: the box, the rock face, the gate and the yard, a contour
+every two blocks and a heavy one every six, an arrow out of each gate down the fall, and the blocks to stand on.
+
 ### 8. Dan Gurch
 
 The second hold, in the south-east: ground **165**, mask 82, **50 over a district against 8 over a building**
@@ -267,10 +271,10 @@ the pass measures its reach to - because the seat, not the table, decides the he
 raised. The blocks to judge it from are 4,400, 162, -6,880 (20 south, head on), 4,400, 158, -6,865 (35 south, from
 below the fall), 4,360, 161, -6,880 (south-west, three quarters) and 4,400, 175, -6,935 (on the hill above, looking
 down into the yard).
-**Not seen in a world:** nothing raised. The blocks to judge it from are 4,400, 162, -6,880 (20 south, head on),
-4,400, 158, -6,865 (35 south, from below the fall), 4,360, 161, -6,880 (south-west, three quarters) and 4,400, 175,
--6,935 (on the hill above, looking down into the yard).
 
+**Drawn:** `docs/images/carn-dum-holds.png`, from `tools/carn_hold_view.py`, shows both holds on their drawn
+ground at 6 pixels to the block, 44 blocks either way: the box, the rock face, the gate and the yard, a contour
+every two blocks and a heavy one every six, an arrow out of each gate down the fall, and the blocks to stand on.
 ### 9. Aughaire
 
 The village in the south-west, between the fields and the marsh: ground **85**, **1 over a building and 4 over
