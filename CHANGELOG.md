@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Page 33's camps are pinned, and the crag took two of the pads.** The four camps on the borders of the name
+          are the pack's own orc pieces, and all seven are pinned now, one pin a piece because each is a front-cornered
+          build: the pin is the block a builder stands in at the west end of the piece's front row, and the piece runs
+          back from it by its depth and sits a course below. Pads 1 and 3 keep the ground the sheet gave them. Pads 4
+          and 5 do not: the crag's talus reads 244 at 4,392, -8,072 and 101 at 4,200, -8,120, so those two camps moved
+          to the nearest flat, dry ground clear of the rock - the butcher and the pit east of the east fin, the tent
+          and the farm west of the west fin. Every box is level within two courses; the ground is `arda_ground` read
+          under the crag's own numbers. **Not seen in a world:** nothing raised.
 - **Carn Dum's castle faces out of the crag's split.** The template's climb up its hill was on its west face, so
           the town's entrance looked into the split rather than out of it. `tools/carn_dum_turn.py` turns the file a
           quarter anticlockwise, which brings the entrance round to the south onto the apron and puts the town's high

@@ -280,6 +280,17 @@ In the order they block each other.
    footprint covers x 4,264 to 4,432 by z -8,000 to -7,855, and pad 2 stands inside that. The tent and farm
    are pad 5's instead. The pieces are `ON_THE_PIN` and `FRONT_CORNER` already: they are pinned by hand
    against a wall or the back of a yard and sit one course below the pin, so they want a walk, not a plan.
+
+**Pinned, 9 December 2026, and two pads moved.** Seven pins, one a piece, because every orc piece is front-cornered:
+the pin is the block a builder stands in at the west end of the piece's own front row, and the piece runs back from
+it by its depth and sits one course below it. **Pads 1 and 3 keep their ground:** the hut at 4,168, 97, -7,910 and
+the tower at 4,192, 97, -7,910; the hall at 4,048, 82, -8,074. **Pads 4 and 5 are under the new talus** - 244 at
+4,392, -8,072 and 101 at 4,200, -8,120, against ground of 81 and 80 - so those two camps stand on the nearest flat,
+dry ground clear of the rock instead: the butcher at 4,512, 87, -8,076 with the pit at 4,537, 87, -8,076, east of
+the east fin, and the tent at 4,128, 79, -8,126 with the farm at 4,144, 79, -8,126, west of the west fin. Every
+box is level within two courses, read off `arda_ground` under the crag's own numbers, and every pin is one over
+its piece's base. The sheet's pad blocks above are still the survey's; the four camp numbers are in `Pins.SOURCE`.
+
 7. **The approach.** The apron south of the castle is the cut the ground section names - 102 to 110, two to
    ten over the base - so the first stage is that cut and a track from the skirt's foot out to the camp line.
    After that the drawn road's end is at 5,578, -6,769, **1,647 away**: the road to Carn Dum is its own build

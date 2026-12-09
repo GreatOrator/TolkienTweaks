@@ -342,7 +342,22 @@ public final class Pins extends SavedData {
             // south of the footprint, so the circle a page walks into is drawn at the town's foot. The ground
             // there reads 102 to 110; 111 is the air over it, which is what a jump and a circle both want.
             Map.entry("carndum", new BlockPos(ArdaMap.CARN_X + ArdaMap.CARN_WIDE / 2, 111,
-                    ArdaMap.CARN_Z + ArdaMap.CARN_DEEP + 8))
+                    ArdaMap.CARN_Z + ArdaMap.CARN_DEEP + 8)),
+            // Page 33's camps, on the borders of the name, and all seven of the pack's own orc pieces: one pin a
+            // piece, because each is a FRONT_CORNER build - the pin is the block a builder stands in at the west end of
+            // the piece's own front row, and the piece runs back from it by its depth and sits one course below it.
+            // Pads 1 and 3 keep the ground the sheet gave them; the two others do not, because the crag raised on
+            // 9 December 2026 stands over both - its east talus reads 244 at 4,392, -8,072 and its west 101 at
+            // 4,200, -8,120 - so those camps moved to the nearest flat, dry ground clear of the rock: the butcher and
+            // the pit east of the east fin, the tent and the farm west of the west fin. Every box here is level within
+            // two courses, which is what a piece pinned on its own feet can take.
+            Map.entry(Sites.ORC_HUT, new BlockPos(4168, 97, -7910)),
+            Map.entry(Sites.ORC_TOWER, new BlockPos(4192, 97, -7910)),
+            Map.entry(Sites.ORC_HALL, new BlockPos(4048, 82, -8074)),
+            Map.entry(Sites.ORC_BUTCHER, new BlockPos(4512, 87, -8076)),
+            Map.entry(Sites.ORC_LAVA_PIT, new BlockPos(4537, 87, -8076)),
+            Map.entry(Sites.ORC_TENT, new BlockPos(4128, 79, -8126)),
+            Map.entry(Sites.ORC_FARM, new BlockPos(4144, 79, -8126))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

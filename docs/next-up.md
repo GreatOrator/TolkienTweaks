@@ -16,9 +16,9 @@ The town on its crag is `Sites.CARN_DUM_CASTLE` at 4,264, -8,000, the corner the
 **What to judge, in that order:** the base at 105, with its lowest four courses buried and its floor course at 113 against the apron's 104 to 115; the north-west shoulder, where the plain falls to 85 and the castle's foot stands about twenty proud; the apron south of the footprint, which the drawing has at 102 to 110 and wants a
 cut; the two fins at 240 and 248, 30 thick and crested, with the crown at 217 under them by 23 and 31;
 and the rock line at 148, where the flanks should turn to stone above it and keep their coarse dirt below it.
-The bridge - `carndum/carn_dum_bridge.nbt`, 50 by 8 by 16, stood at 215 so its walk is 220 - has never been
-placed, and the camps, the apron track and the wight's barrow are not built: they are pages 33-36's, not this
-walk's. Tune the build the way Bucklebury was tuned - name the block and what is wrong - with the numbers in
+The bridge - `carndum/carn_dum_bridge.nbt`, 50 by 8 by 16, stood at 220 so its walk is 225 - has never been
+placed, the apron track and the wight's barrow are not built, and page 33's four camps are pinned (seven orc pieces)
+but not raised: two of the five pads stand under the new talus, so those two camps moved clear of it. Tune the build the way Bucklebury was tuned - name the block and what is wrong - with the numbers in
 `docs/carn-dum-look.md`.
 **The Bucklebury gates are closed.** The owner saw all six shirriffs standing at their three gates with the hats
 facing the right way, 9 December 2026; the centring pass `37cba8fd` is committed and is the one look still owed.
