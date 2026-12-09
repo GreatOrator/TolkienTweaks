@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The watch stands at all three of Bucklebury's gates.** Two gates came back "no ground" every ten seconds, and
+          the log said so at every start. The pass read a column only from chunks already loaded, and a start has
+          nothing but the chunks its player has walked while the gates are 460 blocks apart, so the north and
+          south-east gates were read as bare ground. A column's chunk is now asked for and read, and the pair is no
+          longer looked for at a fixed two blocks either side of the gate's corner - the wood's line has its hedge
+          there - but swept along the wall until two columns abreast will take a hobbit, as near the doorway as the
+          ground allows, and eight courses under the plan's course too, since a gate set on a bank has its lane well
+          below it.
 - **The Shirriff's hat bakes.** Three of the brim's six faces were mapped off the left edge of the hat's
           128-pixel sheet, and the model baker will not read a face outside the image: the bake threw
           "Cannot compute translucency out of bounds", the hat came out as the purple missing-model square on
