@@ -295,9 +295,13 @@ its piece's base. The sheet's pad blocks above are still the survey's; the four 
    After that the drawn road's end is at 5,578, -6,769, **1,647 away**: the road to Carn Dum is its own build
    and its own chapter of work, not a corner of this one.
 8. **The wight's ground (page 36).** 2-11 is a `HUNT` on `tolkienmobs:entityttmbarrow`, so the page needs a
-   body and a place to meet it, not a circle. `key_structures/tombom.nbt` is 27 by 20 by 25 and is already a
-   barrow; a mound of the castle's own at one of the pads, or a cut of its own later, are the alternatives.
-   This is the one build here that has not been chosen.
+   body and a place to meet it, not a circle. The mound is the Downs' own, `tolkienmobs:ttmbarrow`: 16 by 8 by
+   16, a dome of grass and dirt round a stone-brick chamber, cobwebs in it and a small stone cap on the crown.
+   The chamber is sealed - its 169 air cells touch no outside face - so the wight is met at the mound, not
+   inside it. It stands on the plain west of the town at 4,126, 86, -8,028, its base one below its pin at 85, on
+   ground level within a course. `carndum/carn_barrow` is not it: that piece is the pack's `tombom` recoloured,
+   and `tombom` is Tom Bombadil's house. The body is still the page's: who stands at the mound, and the page
+   that sends a player there, are chapter work.
 9. **Not this chapter, and not this file:** the walled town the reference sheet draws (Himbar), the watch-line
    of towers on the Rammas Deluon, and Barad Gularan. They are the country's, and the chapter's pages do not
    go to them.

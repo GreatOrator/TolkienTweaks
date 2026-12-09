@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Carn Dum's wight barrow is the Downs' own mound, stood on the plain west of the town.** Page 36's errand is a
+          HUNT on a barrow wight, so it wants a mound to meet the wight at and not a circle; `carndum/carn_barrow` was
+          not it, since that piece is the pack's `tombom` recoloured and `tombom` is Tom Bombadil's house. What stands
+          at Carn Dum now is `tolkienmobs:ttmbarrow`, the Downs' piece as they generate it - 16 by 8 by 16, 2,048
+          cells, a dome of grass and dirt round a stone-brick chamber, cobwebs in it and a small stone cap on the crown;
+          the chamber is sealed, its 169 air cells touching no outside face, so a wight is met at the mound and not
+          inside it. Its pin is the block a walker stands on, 4,126, 86, -8,028, and its base course is one below it at 85, on ground
+          that reads 85 to 86 across the whole footprint: the nearest level, dry ground clear of the crag, the town
+          and the four camps, 141 west of the town's pin. Its id carries no folder, so it is named in `SCENERY` as
+          well as pinned, and the Downs' own generated barrows are untouched. **Not seen in a world:** nothing raised.
+          The piece is `CARN_BARROW` in `Sites` and `Pins.SOURCE`.
 - **The bridge over Carn Dum's slot is stood at a fixed height.** `carndum/carn_dum_bridge.nbt` is 50 by
           8 by 16 and its deck is on rows 3 and 4, so a piece whose base is at 220 walks at 225 - five rows over the
           town's own crown. It spans the slot exactly, x 4,311 to 4,360, and is centred in the slot's 110 blocks of

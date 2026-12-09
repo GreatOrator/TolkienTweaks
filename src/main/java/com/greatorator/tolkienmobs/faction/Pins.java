@@ -363,7 +363,12 @@ public final class Pins extends SavedData {
             // -8,048. The pin is the block a walker stands on, 225, and the piece's base course is one below it at
             // 220, so the deck lands under the walker's feet: five rows over the town's crown and its ends into
             // both fins' inner faces.
-            Map.entry(Sites.CARN_DUM_BRIDGE, new BlockPos(4311, 221, -8063))
+            Map.entry(Sites.CARN_DUM_BRIDGE, new BlockPos(4311, 221, -8063)),
+            // The wight's barrow, on the plain west of the town and clear of the crag: the Downs' own `ttmbarrow`,
+            // 16 by 8 by 16, its pin the block a walker stands on at 86 and its base course one below it at 85. The
+            // ground under its whole footprint reads 85 to 86, and it stands 141 west of the town's pin - the nearest
+            // level, dry ground clear of the crag, the town and the four camps.
+            Map.entry(Sites.CARN_BARROW, new BlockPos(4126, 86, -8028))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

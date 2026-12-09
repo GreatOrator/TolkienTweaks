@@ -166,6 +166,22 @@ public final class Sites extends SavedData {
      * off it, no stone by its door - so nothing the world does to a camp touches it.
      */
     public static final String CARN_DUM_BRIDGE = "tolkienmobs:carndum/carn_dum_bridge";
+    /**
+     * The barrow on the plain west of the crag, for the wight's page: the pack's own Barrow Downs piece,
+     * {@code ttmbarrow}, exactly as the Downs generate it - 16 by 8 by 16, 2,048 cells, a dome of grass and dirt
+     * round a stone-brick chamber, cobwebs in the corners and a small stone cap and grass on the crown. The
+     * chamber is sealed: its 169 air cells touch no outside face, so the wight is met at the mound, not inside it.
+     *
+     * <p>It stands at 4,126, -8,028, 141 west of the town's pin, on ground that reads 85 to 86 across the whole
+     * footprint: the nearest level, dry ground clear of the crag, the town and the four camps, and level within a
+     * course so the mound's own skirt meets the plain. Its pin is the block a walker stands on, 86, and its base
+     * course is one below it at 85.
+     *
+     * <p>Its id carries no folder, so like the Shire's village it is named in {@link #SCENERY} as well as pinned.
+     * Pinning it here leaves the Downs' own generated barrows alone: this is one mound in Angmar, not a change to the
+     * structure the Downs are seeded with.
+     */
+    public static final String CARN_BARROW = "tolkienmobs:ttmbarrow";
     /** The hilltop the West's line walks to, a landmark rather than a camp. */
     public static final String WEATHERTOP = "tolkienmobs:key_structures/weathertop";
     /**
@@ -315,6 +331,10 @@ public final class Sites extends SavedData {
             // raises rather than a page's build pass, so a player sent to Carn Dum finds it standing. It keeps no
             // keeper, animal or stone, so a page's needle reads the name's own pin rather than a stone nobody laid.
             new Scenery(CARN_DUM_CASTLE, Body.NONE),
+            // The wight's barrow on the plain west of the town: the Downs' own `ttmbarrow`, raised from its pin so a
+            // player sent to meet the wight finds a mound with a chamber in it. Its id has no folder, so it is named
+            // here rather than arriving through its pin alone; it carries no keeper, animal or stone.
+            new Scenery(CARN_BARROW, Body.NONE),
             // The Small Medieval Village, which is ground the world raises rather than ground a page builds: the
             // owner walked it, gave its corner, and expects to find it standing there in a world he starts. It
             // carries no keeper, animal or stone, so nobody and nothing is stood at it - but its ground is dressed as
@@ -340,6 +360,8 @@ public final class Sites extends SavedData {
             // answer for a world whose pin has been cleared, so the search still looks in Angmar and not near the
             // player.
             Map.entry(CARN_DUM_CASTLE, ArdaMap.Country.ANGMAR),
+            // The wight's barrow is on the same plain, west of the town.
+            Map.entry(CARN_BARROW, ArdaMap.Country.ANGMAR),
             // The camp the errands pitch and the three crags the stone asks in are the campaign's own
             // buildings, and a building that is pitched where the page was taken is a building two
             // players on one server get two of. They stand in the hills with the rest of the chapter,
@@ -511,7 +533,7 @@ public final class Sites extends SavedData {
      * measured from its mouth it came down by a number that was still a guess at the ground the scout had already
      * stood on. The pin is the measurement.
      */
-    private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_BRIDGE,
+    private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_BRIDGE, CARN_BARROW,
             ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2, ORC_LAVA_PIT);
 
     /**
@@ -546,7 +568,8 @@ public final class Sites extends SavedData {
     private static final Map<String, Integer> BELOW_PIN = Map.of(
             TOMBOM, 2,
             OLD_MAN_WILLOW, 5,
-            CARN_DUM_BRIDGE, 1);
+            CARN_DUM_BRIDGE, 1,
+            CARN_BARROW, 1);
 
     /**
      * Buildings whose template is the whole of what they are meant to be: laid and left, with nothing filled under
@@ -583,7 +606,7 @@ public final class Sites extends SavedData {
      * skirt being the ground it was cut with. What it keeps is its file's air passed over ({@link #laying}), so the
      * wood stands through it instead of being cleared out of it.
      */
-    private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_BRIDGE,
+    private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_BRIDGE, CARN_BARROW,
             ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2, ORC_LAVA_PIT,
             OLD_MAN_WILLOW);
 
