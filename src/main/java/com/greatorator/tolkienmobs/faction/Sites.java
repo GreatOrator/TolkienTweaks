@@ -157,6 +157,15 @@ public final class Sites extends SavedData {
      * landing are one block and cannot drift.
      */
     public static final String CARN_DUM_CASTLE = "tolkienmobs:carndum/carn_dum_castle";
+    /**
+     * The bridge over the slot in the crag: 50 long by 8 tall by 16 wide, the slot's own width, its deck on rows
+     * 3 and 4. It stands in mid-air, so it is pinned on a fixed height rather than seated on ground: its pin is
+     * the block a walker stands on, 4,311, 221, -8,063 - the north-west corner of the piece - and its base course
+     * is one below that, at 220, which puts the deck under the walker's feet at 225. Its ends run into the two
+     * fins' inner faces, five rows over the town's crown at 217. It brings its own dressing - no ground swept
+     * off it, no stone by its door - so nothing the world does to a camp touches it.
+     */
+    public static final String CARN_DUM_BRIDGE = "tolkienmobs:carndum/carn_dum_bridge";
     /** The hilltop the West's line walks to, a landmark rather than a camp. */
     public static final String WEATHERTOP = "tolkienmobs:key_structures/weathertop";
     /**
@@ -502,7 +511,7 @@ public final class Sites extends SavedData {
      * measured from its mouth it came down by a number that was still a guess at the ground the scout had already
      * stood on. The pin is the measurement.
      */
-    private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD,
+    private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_BRIDGE,
             ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2, ORC_LAVA_PIT);
 
     /**
@@ -526,7 +535,7 @@ public final class Sites extends SavedData {
      * Buildings whose base course sits a fixed number of blocks below their pin rather than on the ground the seat
      * measures.
      * <p>
-     * Tom's house and Old Man Willow are the two. The seat takes the highest column under a footprint and sinks the
+     * Tom's house and Old Man Willow are two of the three. The seat takes the highest column under a footprint and sinks the
      * build half the drop under it, which is the right answer for a camp on a hillside; it is the wrong one under a
      * wood. The ground there is grown over and cut about - a bank, a root, a lightning bug hanging in the leaves all
      * read as the floor to sink from - and the owner judged both copies by eye on 8 December 2026 and asked for the
@@ -536,7 +545,8 @@ public final class Sites extends SavedData {
      */
     private static final Map<String, Integer> BELOW_PIN = Map.of(
             TOMBOM, 2,
-            OLD_MAN_WILLOW, 5);
+            OLD_MAN_WILLOW, 5,
+            CARN_DUM_BRIDGE, 1);
 
     /**
      * Buildings whose template is the whole of what they are meant to be: laid and left, with nothing filled under
@@ -573,7 +583,7 @@ public final class Sites extends SavedData {
      * skirt being the ground it was cut with. What it keeps is its file's air passed over ({@link #laying}), so the
      * wood stands through it instead of being cleared out of it.
      */
-    private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD,
+    private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_BRIDGE,
             ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2, ORC_LAVA_PIT,
             OLD_MAN_WILLOW);
 

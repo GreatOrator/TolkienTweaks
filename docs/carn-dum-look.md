@@ -197,14 +197,14 @@ That breadth is what a rule with no position in it costs; narrowing it to the cr
 `SurfaceRules.ConditionSource` testing the footprint and its skirt, which is not written. Decide in a world
 whether Angmar wants stone above the line or only the crag does.
 
-**Two built pieces, and only two.** The **bridge at 220**, 50 long and 16 wide, crosses the slot; the
+**Two built pieces, and only two.** The **bridge at 225**, 50 long and 16 wide, crosses the slot; the
 **dressed slot mouth** is cut stone where the town's own skirt meets the rock, because a generated face
 carries no gate. Everything else - the fins, the slot's floor and walls, the talus - is terrain, so the town
 and the crag meet at the base and at the mouth and nowhere else.
 
 **The bridge's piece is drawn, and it is Carn Dum's stone.** `carndum/carn_dum_bridge.nbt` is 50 long,
 8 tall and 16 wide - the slot's width and the doc's two numbers - with its deck on rows 3 and 4, so a
-piece stood at 215 walks at 220 and its springings, on row 0, are into the two fins' faces three rows
+piece stood at 220 walks at 225 and its springings, on row 0, are into the two fins' faces three rows
 above the crown. Under the deck the masonry arches: every column hangs one row below the deck's bottom
 plus two more at each springing and none at the centre, and the column where that step falls takes an
 upside-down stair facing the shallower neighbour, so the soffit is a shallow segment and not a
@@ -259,8 +259,7 @@ In the order they block each other.
 4. **The site - done.** `Sites.CARN_DUM_CASTLE` is in `Sites.SCENERY`, so the world raises the castle as a
    player comes near it, and it takes the doorless seat with no `DOORWAYS` row (`ON_SURFACE`, half the drop
    capped at 4). **Not seen in a world:** nothing has raised it yet.
-5. **The two built pieces.** `carndum/carn_dum_bridge.nbt`, 50 long by 8 tall by 16 wide, stood at 215 so
-   its walk is 220, and the dressed stone at the slot's mouth, once the castle is seated and the crag
+5. **The two built pieces.** `carndum/carn_dum_bridge.nbt`, 50 long by 8 tall by 16 wide, stood at 220 so its walk is 225, and the dressed stone at the slot's mouth, once the castle is seated and the crag
    stands: the bridge joins the town's two halves over the slot, and the mouth is cut stone where the
    castle's skirt meets a generated face. Both are laid by hand like the town, not part of the hook, and
    the mouth cannot be dressed until the crag is there to meet.

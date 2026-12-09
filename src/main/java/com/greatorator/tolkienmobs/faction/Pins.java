@@ -357,7 +357,13 @@ public final class Pins extends SavedData {
             Map.entry(Sites.ORC_BUTCHER, new BlockPos(4512, 87, -8076)),
             Map.entry(Sites.ORC_LAVA_PIT, new BlockPos(4537, 87, -8076)),
             Map.entry(Sites.ORC_TENT, new BlockPos(4128, 79, -8126)),
-            Map.entry(Sites.ORC_FARM, new BlockPos(4144, 79, -8126))
+            Map.entry(Sites.ORC_FARM, new BlockPos(4144, 79, -8126)),
+            // The bridge over the slit in the crag, at the north-west corner of its own 50 by 16 plan: it spans
+            // the slot exactly, x 4,311 to 4,360, and stands centred in the slot's 110 blocks of depth, z -8,063 to
+            // -8,048. The pin is the block a walker stands on, 225, and the piece's base course is one below it at
+            // 220, so the deck lands under the walker's feet: five rows over the town's crown and its ends into
+            // both fins' inner faces.
+            Map.entry(Sites.CARN_DUM_BRIDGE, new BlockPos(4311, 221, -8063))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

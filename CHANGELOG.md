@@ -3,14 +3,21 @@
 All notable changes to this project will be documented in this file.
 
 
-- **Page 33's camps are pinned, and the crag took two of the pads.** The four camps on the borders of the name
-          are the pack's own orc pieces, and all seven are pinned now, one pin a piece because each is a front-cornered
-          build: the pin is the block a builder stands in at the west end of the piece's front row, and the piece runs
-          back from it by its depth and sits a course below. Pads 1 and 3 keep the ground the sheet gave them. Pads 4
-          and 5 do not: the crag's talus reads 244 at 4,392, -8,072 and 101 at 4,200, -8,120, so those two camps moved
-          to the nearest flat, dry ground clear of the rock - the butcher and the pit east of the east fin, the tent
-          and the farm west of the west fin. Every box is level within two courses; the ground is `arda_ground` read
-          under the crag's own numbers. **Not seen in a world:** nothing raised.
+- **The bridge over Carn Dum's slot is stood at a fixed height.** `carndum/carn_dum_bridge.nbt` is 50 by
+          8 by 16 and its deck is on rows 3 and 4, so a piece whose base is at 220 walks at 225 - five rows over the
+          town's own crown. It spans the slot exactly, x 4,311 to 4,360, and is centred in the slot's 110 blocks of
+          depth at z -8,063 to -8,048, its ends five rows into the two fins' inner faces. It stands in mid-air, so
+          it is pinned on a fixed height rather than seated: its pin is the block a walker stands on, 4,311, 221,
+          -8,063, its base one below it, and it is on the pin and self-dressed lists so no ground is measured
+          under it, swept off it or tidied around it. **Not seen in a world:** nothing raised.
+- **Page 33's camps are pinned, and the crag took two of the pads.** The four camps on the borders of the name
+          are the pack's own orc pieces, and all seven are pinned now, one pin a piece because each is a front-cornered
+          build: the pin is the block a builder stands in at the west end of the piece's front row, and the piece runs
+          back from it by its depth and sits a course below. Pads 1 and 3 keep the ground the sheet gave them. Pads 4
+          and 5 do not: the crag's talus reads 244 at 4,392, -8,072 and 101 at 4,200, -8,120, so those two camps moved
+          to the nearest flat, dry ground clear of the rock - the butcher and the pit east of the east fin, the tent
+          and the farm west of the west fin. Every box is level within two courses; the ground is `arda_ground` read
+          under the crag's own numbers. **Not seen in a world:** nothing raised.
 - **Carn Dum's castle faces out of the crag's split.** The template's climb up its hill was on its west face, so
           the town's entrance looked into the split rather than out of it. `tools/carn_dum_turn.py` turns the file a
           quarter anticlockwise, which brings the entrance round to the south onto the apron and puts the town's high
