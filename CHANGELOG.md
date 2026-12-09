@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Himbar is planned on its ground, and nothing is pinned.** The walled town at 4,470, -7,980 has its plan on
+          the drawn ground in `docs/carn-dum-himbar.md`, drawn by `tools/carn_himbar_plan.py` into
+          `docs/images/carn-dum-himbar.png`: the ground reads 88 to 105 over the 149 by 115 plan, and Carn Dum's
+          crag is checked against it - the pin column reads 89 either way and the talus stops about 40 west. The
+          plan is a wall line at 4,446..4,594 by -8,002..-7,888 with the 56-wide gate in its north wall, a six-wide
+          main street and three cross streets, four house bands 21 deep, 26 plots 19 wide, the hall on band 2 at
+          4,470, -7,969 and the well at 4,520, -7,960. **The wall cannot be finished**: 528 blocks of perimeter is
+          29 runs and 4 corners and the kit holds one of each, and 26 houses are 26 placements of four templates,
+          so the houses want a plot list and not a pin. **Not seen in a world:** nothing placed.
 - **Urugarth is laid out on its knoll, nine pieces of the region's kit.** The fort on the pass road below the
           castle has its north front on the shelf at z -8,020, west to east: the corner bastion at 4,120, -7,820, the
           wall run at 4,138, the 56-wide gatehouse at 4,156 and the 19-wide corner tower at 4,212. The yard behind
