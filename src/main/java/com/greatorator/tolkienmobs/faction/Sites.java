@@ -182,6 +182,28 @@ public final class Sites extends SavedData {
      * structure the Downs are seeded with.
      */
     public static final String CARN_BARROW = "tolkienmobs:ttmbarrow";
+    /**
+     * Urugarth, the palisaded fort on the pass road below the castle: nine pieces of the region's kit, each standing at
+     * its own pin.
+     * <p>
+     * The fort is its north front - the corner bastion, the wall run, the 56-wide gatehouse and the 19-wide corner
+     * tower, end to end on the knoll's shelf at z -8,020 - with the yard behind it holding the barracks and the stores,
+     * and a timber annex of the palisade's run, gate and corner east of the tower. Each piece is seated on its own
+     * ground rather than pinned on a fixed height, because the knoll falls four to six blocks under a piece and a
+     * curtain wall that steps with the ground is what a pass fort is; the world underpins and dresses each one.
+     * <p>
+     * The kit holds one run of each, so this is the fort's front, its yard and its annex and not a closed curtain: a
+     * closed enceinte wants the run pieces again, and a pin names one spot.
+     */
+    public static final String URUGARTH_CORNER = "tolkienmobs:carndum/carn_dum_wall_corner";
+    public static final String URUGARTH_RUN = "tolkienmobs:carndum/carn_dum_wall_run";
+    public static final String URUGARTH_GATE = "tolkienmobs:carndum/carn_dum_wall_gate";
+    public static final String URUGARTH_TOWER = "tolkienmobs:carndum/urugarth_wall_tower";
+    public static final String URUGARTH_PALISADE_RUN = "tolkienmobs:carndum/carn_palisade_run";
+    public static final String URUGARTH_PALISADE_GATE = "tolkienmobs:carndum/carn_palisade_gate";
+    public static final String URUGARTH_PALISADE_CORNER = "tolkienmobs:carndum/carn_palisade_corner";
+    public static final String URUGARTH_BARRACKS = "tolkienmobs:carndum/carn_dum_barracks";
+    public static final String URUGARTH_STOREHOUSE = "tolkienmobs:carndum/carn_dum_storehouse";
     /** The hilltop the West's line walks to, a landmark rather than a camp. */
     public static final String WEATHERTOP = "tolkienmobs:key_structures/weathertop";
     /**

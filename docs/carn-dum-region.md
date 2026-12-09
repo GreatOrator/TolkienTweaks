@@ -88,6 +88,16 @@ not reach - the run of 16, its corner and a gate, all in Fangorn oak. **The inte
 barracks and its stores behind the wall.
 At **191** from the castle it and Carn Dum are one approach.
 
+**Laid out, 9 December 2026.** Nine pins, all read off the drawn ground. The north front sits on the shelf at
+z -8,020 and runs west to east: corner bastion 4,120..4,137, wall run 4,138..4,155, gatehouse 4,156..4,211,
+corner tower 4,212..4,230. The yard behind it holds the barracks at 4,130, -7,783 (41 by 32) and the stores at
+4,185, -7,792 (16 by 16). East of the tower the palisade's run, gate and corner close a timber annex, x 4,231
+to 4,270. Every pin is the piece's north-west corner at its own ground plus one, and every piece is seated on
+its own ground rather than pinned flat: the front reads 103 to 109 under it, the barracks 108 to 115 and the
+stores 110 to 114. The kit holds one run of each, so this is the front, the yard and the annex and not a closed
+curtain. **Not seen in a world:** nothing raised.
+
+
 ### 3. Himbar
 
 The walled town on the northern plain, the road in at one gate and out at the other. Ground **89** - the

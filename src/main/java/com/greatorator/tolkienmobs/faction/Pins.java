@@ -368,7 +368,24 @@ public final class Pins extends SavedData {
             // 16 by 8 by 16, its pin the block a walker stands on at 86 and its base course one below it at 85. The
             // ground under its whole footprint reads 85 to 86, and it stands 141 west of the town's pin - the nearest
             // level, dry ground clear of the crag, the town and the four camps.
-            Map.entry(Sites.CARN_BARROW, new BlockPos(4126, 87, -8028))
+            Map.entry(Sites.CARN_BARROW, new BlockPos(4126, 87, -8028)),
+            // Urugarth, the fort on the pass road below the castle. Its north front runs east to west along z -8,020
+            // on the knoll's shelf: the corner bastion, the wall run, the 56-wide gatehouse and the 19-wide corner
+            // tower, end to end, x 4,120 to 4,230. The yard behind it holds the barracks and the stores, and the
+            // palisade's run, gate and corner close a timber annex east of the tower, x 4,231 to 4,270. Every pin is
+            // the piece's north-west corner at its own ground plus one, because each piece is seated on the ground it
+            // stands over and not pinned on a fixed height: the shelf falls three to six blocks under a piece.
+            Map.entry(Sites.URUGARTH_CORNER, new BlockPos(4120, 106, -7820)),
+            Map.entry(Sites.URUGARTH_RUN, new BlockPos(4138, 106, -7820)),
+            Map.entry(Sites.URUGARTH_GATE, new BlockPos(4156, 104, -7820)),
+            Map.entry(Sites.URUGARTH_TOWER, new BlockPos(4212, 108, -7820)),
+            Map.entry(Sites.URUGARTH_PALISADE_RUN, new BlockPos(4231, 108, -7820)),
+            Map.entry(Sites.URUGARTH_PALISADE_GATE, new BlockPos(4247, 106, -7820)),
+            Map.entry(Sites.URUGARTH_PALISADE_CORNER, new BlockPos(4263, 107, -7820)),
+            // The barracks on the yard's west side, 41 by 32 on ground 108 to 115; the stores east of it, 16 by 16
+            // on 110 to 114.
+            Map.entry(Sites.URUGARTH_BARRACKS, new BlockPos(4130, 110, -7783)),
+            Map.entry(Sites.URUGARTH_STOREHOUSE, new BlockPos(4185, 111, -7792))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

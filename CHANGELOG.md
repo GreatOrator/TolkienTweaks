@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Urugarth is laid out on its knoll, nine pieces of the region's kit.** The fort on the pass road below the
+          castle has its north front on the shelf at z -8,020, west to east: the corner bastion at 4,120, -7,820, the
+          wall run at 4,138, the 56-wide gatehouse at 4,156 and the 19-wide corner tower at 4,212. The yard behind
+          holds the barracks at 4,130, -7,783 and the stores at 4,185, -7,792, and the palisade's run, gate and
+          corner close a timber annex east of the tower from 4,231 to 4,270. Each pin is the piece's north-west
+          corner at its own drawn ground plus one, and each piece is seated on that ground: the front stands over
+          103 to 109, the barracks over 108 to 115, the stores over 110 to 114. The kit holds one run of each, so
+          this is a front, a yard and an annex, not a closed curtain. **Not seen in a world:** nothing raised.
 - **The Carn Dum region's layout is verified, and one line of it brought up to date.** `docs/carn-dum-region.md`
           holds the whole plan - the nine places off the owner's sheet, the pieces each one takes, the terrace ladder
           at imlad Balchorth and the five Fasach pads - and ten sheets in `docs/images` draw those pieces. Nothing in
