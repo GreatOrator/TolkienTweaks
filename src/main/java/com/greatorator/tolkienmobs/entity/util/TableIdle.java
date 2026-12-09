@@ -26,6 +26,8 @@ public final class TableIdle {
     private static final String ENVOY = "tolkienmobs:faction_vendor";
     /** The tag a hall doorway guard carries, so a soldier standing at a door is posed like staff. */
     private static final String HALL_GUARD = "tolkienmobs:hall_guard";
+    /** The tag one of Bucklebury's watch carries, so a hobbit holding a gate is posed like the hall's staff. */
+    private static final String SHIRRIFF = "tolkienmobs:shirriff";
     /** The longest turn away from where the body was set, and how far the head is tipped at work. */
     private static final float TURN = 9.0F;
     private static final float LIFT = 12.0F;
@@ -47,7 +49,7 @@ public final class TableIdle {
         public void tick(Mob body) {
             if (body.level().isClientSide() || !body.isNoAi()) return;
             if (!body.entityTags().contains(WARDEN) && !body.entityTags().contains(ENVOY)
-                    && !body.entityTags().contains(HALL_GUARD)) return;
+                    && !body.entityTags().contains(HALL_GUARD) && !body.entityTags().contains(SHIRRIFF)) return;
             if (Float.isNaN(this.placedYaw)) this.placedYaw = body.getYRot();
             int ticks = body.tickCount;
 

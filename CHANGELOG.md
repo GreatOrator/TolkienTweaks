@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The Shirriff's hat, the six shirriff skins and Bucklebury's watch.** `shirriff_hat` is a registered item drawn
+          on the head bone of a hobbit whose skin is one of the pack's six new `hobbit_shirriff_1..6` files, so the
+          hat goes with the person rather than with the clothes: `HobbitEntity` carries a synched shirriff number,
+          its renderer reads the skin from it, and the held-item layer in `HumanRender` draws the hat from the same
+          number - nobody else, player or hobbit, ever wears it. Six of them are stood two at each of Bucklebury's
+          three hedge gates, inside the town and facing out, with no brain and the halls' own idle, by `Shirriffs`,
+          which runs at a start and on the ten-second clock until the ribbon is up. Each pair speaks to a player who
+          comes up to the gate, once a visit, one of ten lines from the Shire - a question, a warning, the Rules, a
+          "daresay".
 - **Carn Dum's castle is pinned on the north-west plain and the world raises it.** The town on its crag - 169 by
           113 by 145 - has sat as a file since 7 December because nothing raised it: no pin, and no row in the list of
           buildings the world stands. It is now `Sites.CARN_DUM_CASTLE`, raised as a player comes near the corner

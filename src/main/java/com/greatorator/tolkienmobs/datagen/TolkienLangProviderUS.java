@@ -646,6 +646,18 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
         this.add("faction.tolkienmobs.hall_guard.west", "Keep your peace under this roof and you may keep your teeth.");
         this.add("faction.tolkienmobs.hall_guard.east", "Mind your tongue in here. And your hands.");
         this.add("faction.tolkienmobs.hall_guard.harad", "The shade is a gift. The trouble would not be.");
+        // Bucklebury's watch: a question, a warning, a rule, and the way a hobbit rounds off a sentence.
+        this.add("faction.tolkienmobs.shirriff.1", "What in the Shire is that?");
+        this.add("faction.tolkienmobs.shirriff.2", "Mind yourself!");
+        this.add("faction.tolkienmobs.shirriff.3", "There isn't no call to go talking like that.");
+        this.add("faction.tolkienmobs.shirriff.4", "I daresay you'll want to keep to the Rules while you're here.");
+        this.add("faction.tolkienmobs.shirriff.5", "I reckon we'll have no trouble out of you.");
+        this.add("faction.tolkienmobs.shirriff.6", "Mark you, the Rules are the Rules.");
+        this.add("faction.tolkienmobs.shirriff.7", "I've heard tell of folk like you.");
+        this.add("faction.tolkienmobs.shirriff.8", "We're keeping the peace here, and that's all.");
+        this.add("faction.tolkienmobs.shirriff.9", "Mind the Rules and there's a feather in your cap.");
+        this.add("faction.tolkienmobs.shirriff.10", "A job done proper earns a feather in your cap.");
+        this.add("item.tolkienmobs.shirriff_hat", "Shirriff's Hat");
             this.add("faction.tolkienmobs.vendor.unknown", "%s serves only those it knows. Earn %s standing with them.");
             this.add("item.tolkienmobs.faction_charm_west", "Faction Charm");
             this.add("item.tolkienmobs.faction_charm_west.long_night_vision", "Star of Earendil");

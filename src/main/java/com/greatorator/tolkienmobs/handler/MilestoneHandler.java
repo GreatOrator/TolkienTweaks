@@ -29,6 +29,7 @@ import com.greatorator.tolkienmobs.faction.OrcPieces;
 import com.greatorator.tolkienmobs.faction.Stones;
 import com.greatorator.tolkienmobs.init.TolkienBlocks;
 import com.greatorator.tolkienmobs.faction.Places;
+import com.greatorator.tolkienmobs.faction.Shirriffs;
 import com.greatorator.tolkienmobs.faction.Hobbiton;
 import com.greatorator.tolkienmobs.world.registration.ArdaMap;
 import com.greatorator.tolkienmobs.world.registration.TolkienDimensions;
@@ -52,6 +53,8 @@ public class MilestoneHandler extends SavedData {
     private static final int STONE_RETRY = 200;
     /** Whether both towns' stones are standing, so the clock stops asking for them. */
     private static boolean stonesDone;
+    /** Whether Bucklebury's watch is standing, so the clock stops asking for it. */
+    private static boolean shirriffsDone;
 
     /**
      * The entries are the whole of this saved data, so the codec is a list of them and nothing else.
@@ -120,6 +123,11 @@ public class MilestoneHandler extends SavedData {
             // door, so every name the pack knows the ground of is stood from the first start, whether or not a player
             // has walked into any of them.
             Places.standPlaces(arda);
+            // Bucklebury's watch: two of the six at each of the ribbon's three gates, inside them and facing the
+            // way out. The town raises itself over minutes, so a world whose ribbon is not up yet is answered false
+            // here and asked again on the clock - the watch is stood on the town's ground, and there is none before
+            // it is laid.
+            shirriffsDone = Shirriffs.raise(arda);
             // Arda's own spawn is the crossing the portal arrives at, so /spawn and a bed-less death in Arda both land
             // on the block a doorway out of the overworld puts a traveller on. 26.1 keeps one spawn record for the
             // server and names the dimension inside it, which is why this is the same write /setworldspawn makes from
@@ -197,9 +205,13 @@ public class MilestoneHandler extends SavedData {
         // stones' clock, so it is stepped before this method's own early return rather than inside it. A server with
         // no pass in flight pays one null read.
         DolGuldur.onServerTick(event.getServer());
-        if (stonesDone || event.getServer().getTickCount() % STONE_RETRY != 0) return;
+        if (event.getServer().getTickCount() % STONE_RETRY != 0) return;
         ServerLevel arda = event.getServer().getLevel(TolkienDimensions.ARDA);
         if (arda == null) return;
+        // The watch is owed the moment the town is finished, and a town raises itself over minutes: the same
+        // clock that asks for the stones asks for the six, and stops asking once all three gates are held.
+        if (!shirriffsDone) shirriffsDone = Shirriffs.raise(arda);
+        if (stonesDone) return;
         stonesDone = plantTownStones(arda, false);
     }
 

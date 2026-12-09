@@ -139,6 +139,15 @@ public class TolkienItems {
             properties -> new TolkienItem(properties).setHasLore(), () -> new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> ITEM_SCROLL2 = ITEMS.registerItem("item_scroll2",
             properties -> new TolkienItem(properties).setEffectOverride().setHasLore(), () -> new Item.Properties().stacksTo(1));
+    /**
+     * The Shirriff's hat: the badge of the Shire's watch, worn by the six hobbits that keep Bucklebury's gates.
+     * <p>
+     * It is an item rather than an armour piece on purpose: nobody puts it on. The watch is stood with it, and the
+     * hobbit renderer draws it on the head bone of a body whose skin is one of the shirriff's - see
+     * {@code HumanRender.holdItem}. A player who has one holds it and wears nothing.
+     */
+    public static final DeferredItem<Item> SHIRRIFF_HAT = ITEMS.registerItem("shirriff_hat",
+            TolkienItem::new, () -> new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> ITEM_SPECIALFLOWER = ITEMS.registerItem("item_specialflower",
             properties -> new TolkienItem(properties).setEffectOverride().setHasLore(), () -> new Item.Properties().stacksTo(12));
     public static final DeferredItem<Item> ITEM_STORYBOOK = ITEMS.registerItem("item_storybook",

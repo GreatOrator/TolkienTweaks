@@ -639,6 +639,17 @@ public class TolkienLangProviderCN extends TolkienLangHelperCN {
         this.add("faction.tolkienmobs.hall_guard.west", "在这屋顶下安分些，牙也就能留住。");
         this.add("faction.tolkienmobs.hall_guard.east", "在这里管好你的嘴。还有你的手。");
         this.add("faction.tolkienmobs.hall_guard.harad", "阴凉是白送的，麻烦可不是。");
+        this.add("faction.tolkienmobs.shirriff.1", "夏尔这是出了什么事？");
+        this.add("faction.tolkienmobs.shirriff.2", "当心点！");
+        this.add("faction.tolkienmobs.shirriff.3", "话可不是这么说的。");
+        this.add("faction.tolkienmobs.shirriff.4", "我敢说，你在这儿得守规矩。");
+        this.add("faction.tolkienmobs.shirriff.5", "依我看，你不会惹麻烦的。");
+        this.add("faction.tolkienmobs.shirriff.6", "记着，规矩就是规矩。");
+        this.add("faction.tolkienmobs.shirriff.7", "我听说过你这样的人。");
+        this.add("faction.tolkienmobs.shirriff.8", "我们这儿只求太平。");
+        this.add("faction.tolkienmobs.shirriff.9", "守规矩，帽子上就有一根羽毛。");
+        this.add("faction.tolkienmobs.shirriff.10", "事情办得体面，帽子上自然有羽毛。");
+        this.add("item.tolkienmobs.shirriff_hat", "警长帽");
             this.add("faction.tolkienmobs.vendor.unknown", "%s 只与相识之人交易。需获得 %s 点声望。");
             this.add("item.tolkienmobs.faction_charm_west", "阵营饰品");
             this.add("item.tolkienmobs.faction_charm_west.long_night_vision", "埃雅仁迪尔之星");

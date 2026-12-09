@@ -1,5 +1,7 @@
 package com.greatorator.tolkienmobs.entity.npc.render;
 
+import com.greatorator.tolkienmobs.entity.npc.HobbitEntity;
+
 import com.geckolib.cache.model.GeoBone;
 import com.geckolib.constant.DataTickets;
 import com.geckolib.renderer.GeoEntityRenderer;
@@ -358,6 +360,14 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
                             new ItemStack(TolkienItems.ITEM_SCROLL.get()), this.itemModelResolver,
                             ItemDisplayContext.FIXED, animatable)));
                 }
+                // The Shirriff's hat: the watch's badge, on the head bone of a hobbit whose skin is one of the
+                // six. It is the pack's own model, drawn in the head's own space - its brim is authored over a
+                // head at y 32 - so the bone's transform is the whole of the placing and nothing is shifted.
+                if (animatable instanceof HobbitEntity hobbit && hobbit.shirriff() > 0) {
+                    entries.add(RenderData.item(HEAD, ItemDisplayContext.HEAD, RenderUtil.createRenderStateForItem(
+                            new ItemStack(TolkienItems.SHIRRIFF_HAT.get()), this.itemModelResolver,
+                            ItemDisplayContext.HEAD, animatable)));
+                }
                 return entries;
             }
 
@@ -374,10 +384,10 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
                                                  TolkienGeoRenderState renderState,
                                                  SubmitNodeCollector renderTasks, int packedLight) {
                 poseStack.pushPose();
-                if (HEAD.equals(bone.name())) {
+                if (HEAD.equals(bone.name()) && displayContext != ItemDisplayContext.HEAD) {
                     poseStack.translate(0.0D, BADGE_LIFT, 0.0D);
                     poseStack.scale(BADGE_SCALE, BADGE_SCALE, BADGE_SCALE);
-                } else {
+                } else if (!HEAD.equals(bone.name())) {
                     poseStack.translate(0.45D, -0.4D, 0.0D);
                 }
                 super.submitItemStackRender(poseStack, bone, stackState, displayContext, renderState, renderTasks,

@@ -77,6 +77,11 @@ public class HobbitRender extends GeoEntityRenderer<HobbitEntity, TolkienGeoRend
      * art arrives by degrees, so a missing file is passed over without a word in the log.
      */
     public static Identifier textureFor(TolkienGeoRenderState renderState) {
+        // The watch wears a livery of its own, and the number is the livery: hobbit_shirriff_1 to _6.
+        if (renderState.shirriff > 0) {
+            return Identifier.fromNamespaceAndPath(MODID,
+                    "textures/entity/hobbit/hobbit_shirriff_" + renderState.shirriff + ".png");
+        }
         Identifier own = renderState.giverName.isEmpty() ? null
                 : HumanRender.namedSkin(renderState.giverName);
         if (own != null && HumanRender.resourcePresent(own)) return own;
@@ -91,6 +96,7 @@ public class HobbitRender extends GeoEntityRenderer<HobbitEntity, TolkienGeoRend
     @Override
     public void addRenderData(HobbitEntity animatable, Void relatedObject, TolkienGeoRenderState renderState, float partialTick) {
         renderState.variant = animatable.getTolkienVariant();
+        renderState.shirriff = animatable.shirriff();
         // A name is a synched fact and a variant is not a person, so the name is what a face of one's own
         // is looked for by. Hobbits in the mod's own scenes are the only named ones, so asking every
         // unnamed villager is not a case worth guarding against - there is no name to read.

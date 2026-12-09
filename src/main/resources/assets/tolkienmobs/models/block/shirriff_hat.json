@@ -1,0 +1,50 @@
+{
+	"textures": {
+		"0": "tolkienmobs:block/custom/shirriff_hat",
+		"particle": "tolkienmobs:block/custom/shirriff_hat"
+	},
+	"elements": [
+		{
+			"name": "brim",
+			"from": [-5, 31, -7],
+			"to": [5, 32, 5],
+			"rotation": {"x": 180, "y": 0, "z": 0, "origin": [0, 32, 0]},
+			"faces": {
+				"north": {"uv": [-0.5, 15.25, 2, 15.5], "texture": "#0"},
+				"east": {"uv": [-3.5, 15.25, -0.5, 15.5], "texture": "#0"},
+				"south": {"uv": [5, 15.25, 7.5, 15.5], "texture": "#0"},
+				"west": {"uv": [2, 15.25, 5, 15.5], "texture": "#0"},
+				"up": {"uv": [2, 15.25, -0.5, 12.25], "texture": "#0"},
+				"down": {"uv": [4.5, 12.25, 2, 15.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "cap",
+			"from": [-4.7, 29, -5],
+			"to": [4.7, 32, 4.7],
+			"rotation": {"x": 180, "y": 0, "z": 0, "origin": [0, 32.2, 0]},
+			"faces": {
+				"north": {"uv": [2.25, 2.25, 4.5, 3], "texture": "#0"},
+				"east": {"uv": [0, 2.25, 2.25, 3], "texture": "#0"},
+				"south": {"uv": [6.75, 2.25, 9, 3], "texture": "#0"},
+				"west": {"uv": [4.5, 2.25, 6.75, 3], "texture": "#0"},
+				"up": {"uv": [4.5, 2.25, 2.25, 0], "texture": "#0"},
+				"down": {"uv": [6.75, 0, 4.5, 2.25], "texture": "#0"}
+			}
+		},
+		{
+			"name": "feather",
+			"from": [4.9, 19, 5],
+			"to": [4.9, 26, 7.7],
+			"rotation": {"x": 147.5, "y": 0, "z": 0, "origin": [9.6, 30.2, 3]},
+			"faces": {
+				"north": {"uv": [14, 10.25, 14, 12], "texture": "#0"},
+				"east": {"uv": [13.875, 10.125, 15.625, 12], "texture": "#0"},
+				"south": {"uv": [14.5, 10.25, 14.5, 12], "texture": "#0"},
+				"west": {"uv": [15.625, 10.125, 13.875, 12], "texture": "#0"},
+				"up": {"uv": [14, 10.25, 14, 9.75], "texture": "#0"},
+				"down": {"uv": [14, 9.75, 14, 10.25], "texture": "#0"}
+			}
+		}
+	]
+}

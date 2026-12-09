@@ -29,6 +29,13 @@ public class TolkienGeoRenderState extends LivingEntityRenderState implements Ge
     /** The mob's colour variant, set by the renderer during extraction. */
     public TolkienVariant variant = TolkienVariant.DEFAULT;
 
+    /**
+     * Which of the shirriff's six skins a hobbit wears, set by its renderer during extraction, as 0 for a hobbit
+     * who is not one of the watch. It outranks the variant: a shirriff is one of six people, and the hat that goes
+     * with the skin is drawn from the same number.
+     */
+    public int shirriff;
+
     /** Whether a human is in its winter clothing, set by the renderer during extraction. */
     public boolean winter;
 
