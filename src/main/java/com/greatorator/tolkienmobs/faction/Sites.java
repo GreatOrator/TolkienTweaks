@@ -608,6 +608,17 @@ public final class Sites extends SavedData {
      * up around its foot and the slope shows through the bottom of the building rather than beside it.
      */
     private static final int SEAT_SINK = 4;
+
+    /**
+     * How far a building with no door may be set into its ground, in blocks.
+     * <p>
+     * {@link #SEAT_SINK} is the cap for a build with a doorway, where sinking is what buries the way in. A hall, a
+     * tower or a castle has no such number to keep: seated on the highest column of a slope it stands on a skirt of
+     * fill the height of the fall, which is the square base the owner saw under Urugarth's wall tower on 9 December
+     * 2026. Set on the lowest column of its own footprint instead, the high side of the hill comes up round its foot
+     * and the build reads as cut into the ground; this is the most it may be bedded, so a butte is still a butte.
+     */
+    private static final int BURY_MAX = 32;
     /**
      * Where each crag's way in is, in its own template's blocks: the column on the footprint's edge, the layer of the
      * block a walker stands on, and the face it opens through.
@@ -762,7 +773,8 @@ public final class Sites extends SavedData {
      */
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2,
-            ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE);
+            ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
+            URUGARTH_TOWER);
 
     /**
      * What the stone standing at a building's door is called, by template: the name a player reads in the travel
@@ -2044,18 +2056,19 @@ public final class Sites extends SavedData {
             int z = north + (deep - size.getZ()) / 2;
             // The ground is read past the piece's own blocks, so a copy laid on a copy is not mistaken for the hill.
             Set<String> own = ownBlocks(level, plot.structure());
-            int top = Integer.MIN_VALUE;
             int low = Integer.MAX_VALUE;
             for (int dx = 0; dx < size.getX(); dx += 2) {
                 for (int dz = 0; dz < size.getZ(); dz += 2) {
                     int ground = ground(level, x + dx, z + dz, cursor, own);
                     if (ground == Integer.MIN_VALUE) continue;
-                    top = Math.max(top, ground - 1);
                     low = Math.min(low, ground - 1);
                 }
             }
-            if (top == Integer.MIN_VALUE) continue;
-            BlockPos corner = new BlockPos(x, top, z);
+            if (low == Integer.MAX_VALUE) continue;
+            // The plot is bedded at its lowest ground, so the house sits in its plot rather than on the high side of
+            // it: seated high, every house stood on a square of its own base above the street, which is the stair of
+            // platforms the owner saw in Himbar on 9 December 2026.
+            BlockPos corner = new BlockPos(x, low, z);
             // The plot's ground is not dressed, on the owner's look of 9 December 2026: a plot's ring of twelve
             // reaches over the plots beside it, so every house graded the ground up to its own base and the town came
             // out as a stair of wide platforms with the earth banked against every wall. The plot is the piece and the
@@ -2369,7 +2382,10 @@ public final class Sites extends SavedData {
             // Half the drop under the footprint, so the plinth it would have stood on is halved and the
             // ground rises around its base. Bounded, because a castle on a hillside still has to keep its
             // door above the ground it opens onto, and flat ground has nothing to sink into at all.
-            sink = Math.min(seat.cap(), Math.max(seat.floor(), (high - low) / 2));
+            // The lowest ground under the footprint, not the highest. A build seated on the high column stands on a
+            // plinth of fill the height of the fall under it - the square base in the owner's screenshots of 9
+            // December 2026 - while one bedded to its lowest column has the hill against its foot and no skirt at all.
+            sink = Math.min(BURY_MAX, Math.max(seat.floor(), high - low));
         }
         return new Plane(new BlockPos(spot.getX(), high - sink, spot.getZ()), high - low);
     }

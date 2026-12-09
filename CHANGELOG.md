@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A build with no door is bedded at the lowest ground under its footprint, so it stops standing on a skirt.**
+          `Sites.plane` took the highest column of the footprint and could sink a build no more than four blocks, so
+          a hall, a tower or the castle on a slope stood on a square of fill the height of the fall under it; it now
+          sinks to the lowest column, up to `Sites.BURY_MAX` 32, so the hill comes up round the foot and the base
+          course is buried instead of shown. A build with a doorway keeps its door's seat, because sinking is what
+          buries a way in. `Sites.plots` seats each house on the lowest ground of its own plot for the same reason,
+          and Urugarth's wall tower joins `Sites.SELF_DRESSED`, so the camp sweep no longer cones earth over its
+          stones. **Not seen in a world:** compiled only (`compileJava` exit 0).
 - **A wall's corner is the last piece laid, so its own top is the crown at the join.**
           A run is eighteen long and the table steps it every twelve, so the joints are laid twice; at a corner the
           runs and the bastion were laid in the map's own order, which is no order at all, so the corner sometimes
