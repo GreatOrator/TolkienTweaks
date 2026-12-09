@@ -194,6 +194,21 @@ the mask at 213. The 29 blocks it drops over a district are the shoulder falling
 what a tower on a crest should have. **Sourced:** `carn_dum_tower`, 23 by 71 by 23 - the piece nothing else
 could stand in for. It is the one build on the sheet read from a kilometre.
 
+**Pinned, 9 December 2026.** The drawn ground under the whole footprint was read before the pin was set: 23 by 23
+at 4,416, -7,200 reads **227 to 235**, a mean of 230, and the highest column in it is 4,421, -7,200 at 235. The
+named corner itself is 234, the number the table above has. The crest is a real one - the highest ground within 40
+blocks is that same 235, and the shoulder falls 6 over 12 blocks and 29 over a district - so there is no higher
+seat to move the tower to. The pin is **4,416, 235, -7,200**: the corner at the highest ground under it, so the
+piece stands on the crest and not in the notch beside the corner.
+
+The tower is not in `ON_THE_PIN`, so its own seat still measures the ground: a build with no doorway sinks by half
+the drop under its footprint, which is (235 - 227) / 2 = **4**. The base course therefore lands at **231**, the
+bottom four courses are set into the crest, the ground below the rest is filled with dirt up to 10 deep, and the
+top course is at **301**. The pin names the corner and the height; the ground decides the last four blocks.
+
+**Not seen in a world:** nothing raised. The blocks to judge it from are 4,416, 223, -7,150 (60 south, head on),
+4,360, 225, -7,200 (56 west, on the shoulder) and 4,470, 225, -7,250 (south-east, three quarters).
+
 ### 7. Gath Wor
 
 A hold cut into the north-east crags. Ground **184**, mask 155, and **49 over a district against 8 over a

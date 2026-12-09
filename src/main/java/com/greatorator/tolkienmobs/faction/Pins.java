@@ -386,7 +386,12 @@ public final class Pins extends SavedData {
             // The barracks on the yard's west side, 41 by 32 on ground 108 to 115; the stores east of it, 16 by 16
             // on 110 to 114.
             Map.entry(Sites.URUGARTH_BARRACKS, new BlockPos(4130, 110, -7783)),
-            Map.entry(Sites.URUGARTH_STOREHOUSE, new BlockPos(4185, 111, -7792))
+            Map.entry(Sites.URUGARTH_STOREHOUSE, new BlockPos(4185, 111, -7792)),
+            // Barad Gularan, the tower drawn alone in the mountains: 23 by 71 by 23 on the drawn crest, which reads 227
+            // to 235 under its footprint and 234 at the named corner itself. The pin is the corner at the highest of
+            // those, so the piece stands on the crest and not in the notch beside it; its own seat then measures the
+            // ground and sinks it half the drop, as every build without a doorway is seated.
+            Map.entry(Sites.CARN_TOWER, new BlockPos(4416, 235, -7200))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

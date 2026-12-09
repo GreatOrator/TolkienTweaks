@@ -183,6 +183,12 @@ public final class Sites extends SavedData {
      */
     public static final String CARN_BARROW = "tolkienmobs:ttmbarrow";
     /**
+     * Barad Gularan's tower, 23 by 71 by 23 - the piece nothing else could stand in for, and the one build on the
+     * sheet read from a kilometre. It is pinned on 234 to 235 of drawn ground, the highest in Angmar, and its own seat
+     * measures the ground under it rather than trusting the number: see its paragraph in docs/carn-dum-region.md.
+     */
+    public static final String CARN_TOWER = "tolkienmobs:carndum/carn_dum_tower";
+    /**
      * Urugarth, the palisaded fort on the pass road below the castle: nine pieces of the region's kit, each standing at
      * its own pin.
      * <p>

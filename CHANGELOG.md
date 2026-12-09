@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Barad Gularan's tower is pinned, 4,416, 235, -7,200.** The drawn ground under the 23 by 23 footprint was
+          read first: 227 to 235, mean 230, the highest column at 4,421, -7,200 and 234 at the named corner. It
+          is the highest ground within 40 blocks, so the crest is the seat. `Sites.CARN_TOWER` names the file and
+          the pin raises it from the source table, a folder key needing nothing else. The tower is not in
+          `ON_THE_PIN`, so its own seat measures the ground and sinks half the drop - (235 - 227) / 2 = 4 - and
+          the base course lands at 231 with up to 10 of dirt under it; the top course is at 301.
+          **Not seen in a world:** nothing raised. Judge it from 4,416, 223, -7,150, 4,360, 225, -7,200 and
+          4,470, 225, -7,250.
 - **A town is a list of plots, and Himbar's twenty-five are in it.** `Sites.Plot` is a rectangle of ground, the
           piece that stands in it and the way it is turned; `Sites.PLOTS` holds Himbar's twenty-five - ten house_a,
           eight house_b, five huts and the two farms - and `plots(level, player)` lays them in one pass: each piece
