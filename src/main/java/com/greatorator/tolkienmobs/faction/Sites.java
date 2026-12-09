@@ -1694,16 +1694,43 @@ public final class Sites extends SavedData {
         return all;
     }
 
-    /** The pins that name a building to raise, from the pack's own table and from this world's. */
+    /**
+     * The pins that name a building to raise, from the pack's own table and from this world's: one path a piece.
+     * <p>
+     * A key can hold a pin and lines, and both ways of laying the same piece were walked: the pinned path raised the
+     * pin, and the curtain walked the lines, so a pin standing on its own line was stonework laid twice by two paths. A
+     * key whose pin one of its lines already walks is left to the curtain here, which lays it on the ground it stands on
+     * and turned the way its side runs. A pin that stands off its lines - Urugarth's front run, its corner and its gate
+     * - is raised from its pin as it always was.
+     */
     private static Set<String> pinnedStructures(Level level) {
         Set<String> structures = new LinkedHashSet<>();
         for (String key : Pins.sourceKeys()) {
-            if (isStructure(key)) structures.add(key);
+            if (isStructure(key) && !walked(level, key)) structures.add(key);
         }
         for (Pins.Pin pin : Pins.pinned(level)) {
-            if (isStructure(pin.key())) structures.add(pin.key());
+            if (isStructure(pin.key()) && !walked(level, pin.key())) structures.add(pin.key());
         }
         return structures;
+    }
+
+    /**
+     * Whether a key's own lines already stand a piece on its pin, so the curtain lays it and the pinned path must not.
+     * <p>
+     * The block is what is compared, as the laying compares a piece by where it stands, and the pin's height is that
+     * scout's note rather than the ground: a line's spot takes the ground under it and the pin's y is not a measure.
+     */
+    private static boolean walked(Level level, String key) {
+        List<Pins.Line> lines = Pins.lines().get(key);
+        if (lines == null) return false;
+        BlockPos pin = Pins.at(level, key);
+        if (pin == null) return false;
+        for (Pins.Line line : lines) {
+            for (BlockPos along : line.walked()) {
+                if (along.getX() == pin.getX() && along.getZ() == pin.getZ()) return true;
+            }
+        }
+        return false;
     }
 
     /** Whether a pin's key is a template to build, as against a name to announce or a role at a build. */
@@ -2057,10 +2084,10 @@ public final class Sites extends SavedData {
      * brought into one line a side by {@link Pins#stepped}: a run may stand two courses over or under the run beside
      * it and no more, and what the step lifts is filled under it by the bed.
      * <p>
-     * The single pin keeps its own path - {@link #scenery} raises a key from {@link Pins#at}, unchanged - and this is
-     * the second and further spots of a key whose line in {@link Pins#lines} names them. A quarter-turned piece is
-     * measured by its turned footprint, so its own x and z swap, and it is looked for turned as well, which is what
-     * keeps a run from being laid twice on the next approach.
+     * The single pin keeps its own path - {@link #scenery} raises a key from {@link Pins#at} - unless one of the key's
+     * lines walks the pin's own block, and then this pass lays it and the pinned path leaves it alone: one path a
+     * piece. A quarter-turned piece is measured by its turned footprint, so its own x and z swap, and it is looked for
+     * turned as well, which is what keeps a run from being laid twice on the next approach.
      */
     private static void curtain(ServerLevel level, ServerPlayer player) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();

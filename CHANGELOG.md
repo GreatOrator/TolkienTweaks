@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **One path a piece: a pin that a wall's line already walks is not raised a second time.** `Sites.walked`
+          asks whether any of a key's lines stands a piece on the key's own pin, and `Sites.pinnedStructures`
+          leaves such a key to `Sites.curtain`, which lays it on the ground under it and turned the way its side
+          runs. A pin that stands off its lines - Urugarth's front run, its corner and its gate - is raised from its
+          pin as before, so nothing that had one place loses it. No visible change when it is right: the piece
+          that used to be laid by both paths is now laid by one. **Not seen in a world:** compiled only
+          (`compileJava` exit 0).
 - **A wall's foot is stepped once round the whole wall, not once round every run.** `Sites.toe` lays
           `TOE_REACH` rings around the box a wall's pieces cover, each ring a course lower than the piece beside
           it and no deeper than `TOE_DEPTH`, so the foot is one line of steps instead of a lip at each run's two
