@@ -892,7 +892,8 @@ public final class Sites extends SavedData {
      * that, so a distance to it always means the same thing.
      */
     public record Site(UUID player, ResourceKey<Level> dimension, BlockPos centre, String structure,
-                       boolean keeper, boolean built, boolean found, String country, boolean road) {
+                       boolean keeper, boolean built, boolean found, String country, boolean road,
+                       boolean plot, String turn) {
         static final Codec<Site> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 UUIDUtil.CODEC.fieldOf("player").forGetter(Site::player),
                 ResourceKey.codec(Registries.DIMENSION).fieldOf("dimension").forGetter(Site::dimension),
@@ -902,16 +903,24 @@ public final class Sites extends SavedData {
                 Codec.BOOL.optionalFieldOf("built", false).forGetter(Site::built),
                 Codec.BOOL.optionalFieldOf("found", false).forGetter(Site::found),
                 Codec.STRING.optionalFieldOf("country", "").forGetter(Site::country),
-                Codec.BOOL.optionalFieldOf("road", false).forGetter(Site::road)
+                Codec.BOOL.optionalFieldOf("road", false).forGetter(Site::road),
+                Codec.BOOL.optionalFieldOf("plot", false).forGetter(Site::plot),
+                Codec.STRING.optionalFieldOf("turn", "NONE").forGetter(Site::turn)
         ).apply(instance, Site::new));
 
+        /** The nine-part site every record except a plot uses; a plot adds its corner and turn below. */
+        Site(UUID player, ResourceKey<Level> dimension, BlockPos centre, String structure,
+             boolean keeper, boolean built, boolean found, String country, boolean road) {
+            this(player, dimension, centre, structure, keeper, built, found, country, road, false, "NONE");
+        }
+
         Site builtAt(BlockPos middle) {
-            return new Site(player, dimension, middle, structure, keeper, true, found, country, road);
+            return new Site(player, dimension, middle, structure, keeper, true, found, country, road, plot, turn);
         }
 
         /** The same site, noted as walked into. Named apart from the accessor it shadows. */
         Site markedFound() {
-            return new Site(player, dimension, centre, structure, keeper, built, true, country, road);
+            return new Site(player, dimension, centre, structure, keeper, built, true, country, road, plot, turn);
         }
 
         /**
@@ -922,7 +931,7 @@ public final class Sites extends SavedData {
          * again on every start, once for each build a player walked up to.
          */
         Site roaded() {
-            return new Site(player, dimension, centre, structure, keeper, built, found, country, true);
+            return new Site(player, dimension, centre, structure, keeper, built, found, country, true, plot, turn);
         }
     }
 
@@ -1059,7 +1068,8 @@ public final class Sites extends SavedData {
     @Nullable
     private static Site standing(ServerLevel level, String structure) {
         for (Site site : SITES.values()) {
-            if (!site.built() || !site.structure().equals(structure)) continue;
+            // A plot's record is a corner to compare a piece with, not a landmark of its own: the plot pass owns it.
+            if (site.plot() || !site.built() || !site.structure().equals(structure)) continue;
             if (level.dimension().equals(site.dimension())) return site;
         }
         return null;
@@ -1217,8 +1227,13 @@ public final class Sites extends SavedData {
         return standsAt(level, site.structure(), corner);
     }
 
-    /** One of a template's own blocks: where it sits from the corner, and the block the file says is there. */
-    /** Where a template's own offset lands once the piece is turned, which is how {@code Rotation} turns a block. */
+    /**
+     * Where a template's own offset lands once the piece is turned about the block it is placed at, which is how
+     * {@code Rotation} turns a block: the placement position is the pivot, so a quarter turn sends (x, z) to (-z, x).
+     * <p>
+     * A piece's own low corner therefore moves with the turn. {@link #placedAt} is the other reading, for a caller
+     * that has a low corner and needs the block to place from.
+     */
     public static int[] turnedSample(Rotation rotation, int x, int z) {
         return switch (rotation) {
             case NONE -> new int[]{x, z};
@@ -1892,6 +1907,22 @@ public final class Sites extends SavedData {
     }
 
     /**
+     * The block a turned piece is placed from so that its box's own low corner lands on {@code corner}.
+     * <p>
+     * Vanilla turns a template about the block it is placed at and carries the box back from there - a piece laid half
+     * round reaches fifteen blocks west and north of that block, one laid a quarter turn clockwise fifteen west - so
+     * the reach its turn carries across has to be put back before the placing.
+     */
+    private static BlockPos placedAt(BlockPos corner, Vec3i size, Rotation turn) {
+        return switch (turn) {
+            case CLOCKWISE_90 -> corner.offset(size.getZ() - 1, 0, 0);
+            case CLOCKWISE_180 -> corner.offset(size.getX() - 1, 0, size.getZ() - 1);
+            case COUNTERCLOCKWISE_90 -> corner.offset(0, 0, size.getX() - 1);
+            default -> corner;
+        };
+    }
+
+    /**
      * Lays the spots a key stands at beyond its one pin: a curtain wall's runs and corners, each at its own height and
      * turned the way its side runs.
      * <p>
@@ -1950,19 +1981,51 @@ public final class Sites extends SavedData {
             Vec3i size = piece.size();
             // A piece that will not fit its ground is a fault in the list, not a piece to move: it is passed over.
             if (size.getX() > wide || size.getZ() > deep) continue;
+            // The corner this plot was laid from is written down. A second look then compares the piece with the
+            // ground at the corner it actually stands on, instead of measuring the world again and finding its roof.
+            UUID record = plotRecord(plot);
+            Site laid = SITES.get(record);
+            if (laid != null) {
+                if (level.dimension().equals(laid.dimension())) {
+                    // Nothing is decided from chunks that are not loaded: the record waits for a look that can see it.
+                    if (!chunksLoaded(level, laid.centre(), size.getX(), size.getZ())) continue;
+                    BlockPos pivot = placedAt(laid.centre(), piece.template().getSize(), plot.turn());
+                    if (standsAt(level, plot.structure(), pivot, plot.turn())) continue;
+                }
+                // The piece is not there any more, so its record is not a reason to skip the laying.
+                LAID.remove(laidKey(plot.structure(), laid.centre(), plot.turn()));
+                SITES.remove(record);
+                instance(level).setDirty();
+            }
             int x = west + (wide - size.getX()) / 2;
             int z = north + (deep - size.getZ()) / 2;
+            // The ground is read past the piece's own blocks, so a copy laid on a copy is not mistaken for the hill.
+            Set<String> own = ownBlocks(level, plot.structure());
             int top = Integer.MIN_VALUE;
+            int low = Integer.MAX_VALUE;
             for (int dx = 0; dx < size.getX(); dx += 2) {
                 for (int dz = 0; dz < size.getZ(); dz += 2) {
-                    int ground = ground(level, x + dx, z + dz, cursor);
+                    int ground = ground(level, x + dx, z + dz, cursor, own);
                     if (ground == Integer.MIN_VALUE) continue;
                     top = Math.max(top, ground - 1);
+                    low = Math.min(low, ground - 1);
                 }
             }
             if (top == Integer.MIN_VALUE) continue;
-            lay(level, plot.structure(), piece, new BlockPos(x, top, z), plot.turn(), UNDERPIN_MAX, true);
+            BlockPos corner = new BlockPos(x, top, z);
+            if (lay(level, plot.structure(), piece, corner, plot.turn(), UNDERPIN_MAX, true, low)) {
+                SITES.put(record, new Site(record, level.dimension(), corner, plot.structure(),
+                        false, true, false, "", false, true, plot.turn().name()));
+                instance(level).setDirty();
+            }
         }
+    }
+
+    /** The record key of one plot: the drawing's own rectangle and turn, so it does not move when the ground does. */
+    private static UUID plotRecord(Plot plot) {
+        return UUID.nameUUIDFromBytes(("plot:" + plot.structure() + ":" + plot.west() + "," + plot.north()
+                + "," + plot.east() + "," + plot.south() + ":" + plot.turn())
+                .getBytes(StandardCharsets.UTF_8));
     }
 
     /** A template measured for laying: its file, and the footprint it takes once it is turned. */
@@ -1995,16 +2058,45 @@ public final class Sites extends SavedData {
      * The single-pin path does not come through this: {@link #build} has a seat, a doorway and a site to answer to, and
      * a pin is a place a player walked, not a spot a list names.
      */
-    private static void lay(ServerLevel level, String structure, Piece piece, BlockPos corner, Rotation turn,
-                            int underpinTo, boolean sweepAfter) {
+    private static boolean lay(ServerLevel level, String structure, Piece piece, BlockPos corner, Rotation turn,
+                               int underpinTo, boolean sweepAfter) {
+        return lay(level, structure, piece, corner, turn, underpinTo, sweepAfter, Integer.MIN_VALUE);
+    }
+
+    /**
+     * {@link #lay} with the lowest ground the caller measured under the footprint. The fill stops there, so a
+     * piece's plinth reaches the hill and never a storey of some earlier copy below it.
+     */
+    private static boolean lay(ServerLevel level, String structure, Piece piece, BlockPos corner, Rotation turn,
+                               int underpinTo, boolean sweepAfter, int groundAt) {
         Vec3i size = piece.size();
-        if (!chunksLoaded(level, corner, size.getX(), size.getZ())) return;
-        if (standsAt(level, structure, corner, turn)) return;
-        if (underpinTo > 0) underpin(level, corner, size.getX(), size.getZ(), underpinTo);
+        // The caller gives the box's own low corner; a turn carries the box back from where it is placed, so the
+        // placing block is worked out from that corner and the turn.
+        BlockPos pivot = placedAt(corner, piece.template().getSize(), turn);
+        String key = laidKey(structure, corner, turn);
+        // A piece laid once this session is not measured and laid again on the next look.
+        if (LAID.contains(key)) return true;
+        if (!chunksLoaded(level, corner, size.getX(), size.getZ())) return false;
+        if (standsAt(level, structure, pivot, turn)) {
+            LAID.add(key);
+            return true;
+        }
+        int layers = underpinTo;
+        if (groundAt != Integer.MIN_VALUE) {
+            layers = Math.min(layers, Math.max(0, corner.getY() - groundAt));
+        }
+        if (layers > 0) underpin(level, corner, size.getX(), size.getZ(), layers);
         StructurePlaceSettings settings = laying(structure);
         settings.setRotation(turn);
-        piece.template().placeInWorld(level, corner, corner, settings, level.getRandom(), 2);
+        piece.template().placeInWorld(level, pivot, pivot, settings, level.getRandom(), 2);
         if (sweepAfter) sweep(level, corner, size, structure, true);
+        LAID.add(key);
+        return true;
+    }
+
+    /** The key a piece is remembered under for this session: what it is, where its corner is, and how it is turned. */
+    private static String laidKey(String structure, BlockPos corner, Rotation turn) {
+        return structure + "@" + corner.getX() + "," + corner.getY() + "," + corner.getZ() + ":" + turn;
     }
 
     /** Lays the terraces: the one list a pin cannot name, piece by piece and at fixed heights. */
@@ -2228,6 +2320,17 @@ public final class Sites extends SavedData {
      * water, a column buried in stone - comes back as {@link Integer#MIN_VALUE}.
      */
     private static int ground(ServerLevel level, int x, int z, BlockPos.MutableBlockPos cursor) {
+        return ground(level, x, z, cursor, Set.of());
+    }
+
+    /**
+     * {@link #ground} with a piece's own block names, which are stepped down through as well.
+     * <p>
+     * A plot laid on its own roof reads the roof as the hill, so the pieces a plot is made of are read through on the
+     * way down. The country's own earth is never read through, or a stone-walled piece in rocky ground would sink until
+     * it met the first course that was not its own.
+     */
+    private static int ground(ServerLevel level, int x, int z, BlockPos.MutableBlockPos cursor, Set<String> own) {
         int height = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
         for (int guard = 0; guard < 96; guard++) {
             cursor.set(x, height - 1, z);
@@ -2239,9 +2342,12 @@ public final class Sites extends SavedData {
             // that read one as a cliff refused a whole meadow - which is what stopped two of the three crags being
             // raised at their pins, a crag's footprint being wide enough that some column of any meadow has a tuft on
             // it. Wood and anything with no collision at all are stepped down through, so the answer is the earth the
-            // column is actually made of.
+            // column is actually made of. A plot's own blocks are stepped through too, unless they are earth.
+            boolean piece = !own.isEmpty()
+                    && own.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString())
+                    && !earth(state);
             if (state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)
-                    || state.getCollisionShape(level, cursor).isEmpty()) {
+                    || state.getCollisionShape(level, cursor).isEmpty() || piece) {
                 height--;
                 continue;
             }
@@ -2251,6 +2357,24 @@ public final class Sites extends SavedData {
             return height;
         }
         return Integer.MIN_VALUE;
+    }
+
+    /** The names a template is made of, kept so a plot's ground can be read past a copy of the piece. */
+    private static final Map<String, Set<String>> OWN_BLOCKS = new HashMap<>();
+
+    private static Set<String> ownBlocks(ServerLevel level, String structure) {
+        return OWN_BLOCKS.computeIfAbsent(structure, key -> {
+            Identifier id = Identifier.tryParse(key);
+            if (id == null) return Set.of();
+            Set<String> names = new HashSet<>();
+            for (Cell cell : cellsOf(level, id)) names.add(cell.block());
+            return Set.copyOf(names);
+        });
+    }
+
+    /** Whether a block is the country's own earth, which is never read through as a build's own. */
+    private static boolean earth(BlockState state) {
+        return state.is(BlockTags.DIRT) || state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.SAND);
     }
 
     /**
@@ -2365,6 +2489,8 @@ public final class Sites extends SavedData {
     private static final int SWEEP_VERSION = 1;
     /** Which builds this session has already had their ground swept, so a standing one is swept once a visit. */
     private static final Set<String> SWEPT = new HashSet<>();
+    /** Which pieces this session has already laid, so a second look does not seat a second copy. */
+    private static final Set<String> LAID = new HashSet<>();
 
     /**
      * Carries the ground around a build to the build's own shape, and takes what grows over it.
