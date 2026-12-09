@@ -30,6 +30,9 @@ All notable changes to this project will be documented in this file.
 - **The Shirriff's hat sits two units further back and two higher.** The owner's look in a world had the brim still
           over the eyes and the hat short of the back of the head, so the drop comes off 17 units where it came off 19,
           and the hat takes back eleven units of depth where it took nine. The side and the half-turn are untouched.
+- **The Shirriff's hat comes back two more units and up one.** The owner's look had it still short of the back of the
+          head and a unit low, so it takes back thirteen units of depth where it took eleven and the drop comes off 16
+          where it came off 17. The side and the half-turn are still untouched.
 - **The watch stands at all three of Bucklebury's gates.** Two gates came back "no ground" every ten seconds, and
           the log said so at every start. The pass read a column only from chunks already loaded, and a start has
           nothing but the chunks its player has walked while the gates are 460 blocks apart, so the north and
