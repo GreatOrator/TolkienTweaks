@@ -2033,7 +2033,11 @@ public final class Sites extends SavedData {
             }
             if (top == Integer.MIN_VALUE) continue;
             BlockPos corner = new BlockPos(x, top, z);
-            if (lay(level, plot.structure(), piece, corner, plot.turn(), UNDERPIN_MAX, true, low)) {
+            // The plot's ground is not dressed, on the owner's look of 9 December 2026: a plot's ring of twelve
+            // reaches over the plots beside it, so every house graded the ground up to its own base and the town came
+            // out as a stair of wide platforms with the earth banked against every wall. The plot is the piece and the
+            // fill under it; the ground between plots is left exactly as the country has it.
+            if (lay(level, plot.structure(), piece, corner, plot.turn(), UNDERPIN_MAX, false, low)) {
                 SITES.put(record, new Site(record, level.dimension(), corner, plot.structure(),
                         false, true, false, "", false, true, plot.turn().name()));
                 instance(level).setDirty();

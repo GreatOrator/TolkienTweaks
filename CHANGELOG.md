@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A town's plots keep their own ground, and the earth between them stays flat.**
+          `Sites.plots` no longer runs the camp sweep on a plot: a plot's ring of twelve reaches over the plots beside
+          it, so each house graded the ground up to its own base and Himbar came out as a stair of wide platforms. The
+          plot now lays the piece and the fill under it and leaves the ground between plots as the country has it.
+          **Not seen in a world:** compiled only (`compileJava` exit 0); the town was not looked at.
 - **The castle is set back into the split mountain, the curtain keeps its own stones, and a build that has gone says so.**
           `Sites.CARN_DUM_CASTLE` is pinned 32 blocks further back at 4,264, -8,032, so its rear third stands inside the
           crag; the pin carries the base course, 105, and the castle joins `Sites.ON_THE_PIN`, because a footprint that
