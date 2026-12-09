@@ -272,6 +272,28 @@ public final class QuestLedger extends SavedData {
     }
 
     /**
+     * Forgets the story page a player carries for one front, which is what starting that line again needs: a giver
+     * does not hand a second page of a front while one is in the book, so the old one has to go first.
+     *
+     * @return how many pages were forgotten
+     */
+    public static int forgetStory(ServerPlayer player, String employer) {
+        List<Quest> quests = row(player);
+        int forgotten = 0;
+        for (int i = quests.size() - 1; i >= 0; i--) {
+            Quest quest = quests.get(i);
+            if (!quest.story() || !employer.equals(quest.employer())) continue;
+            quests.remove(i);
+            forgotten++;
+        }
+        if (forgotten > 0) {
+            store(player).setDirty();
+            sync(player);
+        }
+        return forgotten;
+    }
+
+    /**
      * Pays a player's carried work off without asking them to earn it, which is what an operator
      * walking the campaign in a test world needs: three pages a front is a week of play, and the
      * question being asked of a test is whether the pages chain, not whether the wights can be found.

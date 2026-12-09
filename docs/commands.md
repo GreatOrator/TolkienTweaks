@@ -23,7 +23,7 @@ Read this before reaching for one. **Eleven roots touch blocks, and only one of 
 | `/tmroad` | the graded roads, planned from two pinned ends and laid by the pass: `build [x z] [kind]`, `pin <x z> <x z> [kind]`, `plan <x z> [kind]`, `forget`. Detailed below. | lays, cuts, fills |
 | `/tmsign` | the fingerposts on the roads: `place` posts whatever the laid roads here are owed - one post every 1000 blocks and one at each junction - and a world does the same for itself every twenty seconds. Detailed below. | stands posts |
 | `/tmscene` | the chapter-one seam by hand: `state`, `note`, `play` (a rehearsal, taken away after), `stop`, `skip`, `forget`, `marks`, `route`. | stands bodies |
-| `/tmquest` | the work by hand: `give [count]`, `quit`, `complete [count]`, `spawn`, `campaign_giver <alliance>`. | none — it writes |
+| `/tmquest` | the work by hand: `give [count]`, `quit`, `complete [count]`, `spawn`, `campaign_giver <alliance>`, `pages`, `start <step>`. | none — it writes |
 | `/tmfaction` | `set` and `get` a player's standing with the three alliances; the same two are flat as `/tmsetfaction` and `/tmgetfaction`. | none |
 | `/tmcourage` | `get`, or set a player's deeds, so a high rung can be tried without a week of questing. | none |
 | `/tmtp` | the quick map: `list`, then a jump per country, place or build. Points are computed from the drawing, so they follow it. | none |
@@ -168,7 +168,9 @@ posted as its ground loads; `/tmsign place` does the same on demand and reports 
 | `<targets> give [count]` | Fills the targets' books with work drawn as a giver draws it, from the country they stand in. |
 | `<targets> quit` | Takes the work back off the targets without paying for any of it. |
 | `<targets> spawn` | Stands a giver beside each target, holding work of its own. |
-| `<targets> complete [count]` | Settles what the targets carry, up to `count` pages, without earning it. |
+| `<targets> complete [count]` | Settles what the targets carry, up to `count` pages, without earning it. A campaign page settled this way moves its front on. |
+| `pages` | Lists the West's line: each step's number, its name and the two bodies it passes between. The step the caller is on is green. |
+| `start <step>` | Puts the caller's West front on that step, forgets the page they were carrying, and names the body who holds the chosen one. Steps are the numbers `pages` prints, from one. |
 | `<targets> campaign_giver <alliance>` | Stands the campaign's own herald for `west`, `east` or `harad`. |
 
 ## `/tmplace` — ground the world knows by name

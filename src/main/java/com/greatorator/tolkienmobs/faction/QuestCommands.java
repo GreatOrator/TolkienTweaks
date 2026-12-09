@@ -8,6 +8,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,7 +38,13 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  *   <li>{@code complete [count]} pays off what the targets are carrying at once, through the same
  *   path a hand-in takes, so a line of campaign pages can be walked without earning every one of them.
  *   This is the only entry here that gives a player something they did not do, and that is why it
- *   stands beside {@code quit} rather than being folded into {@code give}.</li>
+ *   stands beside {@code quit} rather than being folded into {@code give}. A campaign page settled
+ *   this way moves its front on, so the step after it is the one a giver holds.</li>
+ *   <li>{@code pages} lists the West's line: each step's number, its name and the two bodies it passes
+ *   between, with the step the caller is on written first in green.</li>
+ *   <li>{@code start <step>} puts the West's front on that step of the line, forgets the page the caller
+ *   was carrying, and names the body who holds the chosen one. Steps are the numbers {@code pages}
+ *   prints, from one.</li>
  *   <li>{@code spawn} puts a real giver, with a real offer, beside each target now, skipping the wait
  *   between givers and the one-near rule: those are the player's experience of the feature, not rules
  *   about the world.</li>
@@ -82,6 +89,18 @@ public final class QuestCommands {
                                                         IntegerArgumentType.integer(1, 64))
                                                 .executes(context -> page(context,
                                                         IntegerArgumentType.getInteger(context, "goal")))))))
+                // The campaign's own line, by step: an operator can read it, and start it at the section
+                // being tried rather than walking a chapter of pages to reach it.
+                .then(Commands.literal("pages").executes(QuestCommands::pages))
+                .then(Commands.literal("start")
+                        .then(Commands.argument("step", IntegerArgumentType.integer(1, 128))
+                                .suggests((context, builder) -> {
+                                    for (int step = 1; step <= Campaign.steps(Alliance.WEST); step++) {
+                                        builder.suggest(step);
+                                    }
+                                    return builder.buildFuture();
+                                })
+                                .executes(QuestCommands::start)))
                 .then(Commands.argument("targets", EntityArgument.players())
                         .then(Commands.literal("give")
                                 .executes(context -> give(context, 1))
@@ -165,6 +184,62 @@ public final class QuestCommands {
         context.getSource().sendSuccess(() -> Component.translatable("command.tolkienmobs.quest.complete",
                 nameOf(who), Component.literal(String.valueOf(total))), true);
         return settled;
+    }
+
+    /**
+     * Lists the West's line, so an operator can read which step is which before starting one. The step the
+     * caller is on is written in green, and the rest in grey: the list is also the answer to "where am I".
+     */
+    private static int pages(CommandContext<CommandSourceStack> context) {
+        ServerPlayer player = context.getSource().getPlayer();
+        int here = player == null ? -1 : Campaign.stage(player, Alliance.WEST);
+        int count = Campaign.steps(Alliance.WEST);
+        context.getSource().sendSuccess(() -> Component.translatable("command.tolkienmobs.quest.pages",
+                Component.literal(String.valueOf(count))), false);
+        for (int index = 0; index < count; index++) {
+            Campaign.Step step = Campaign.stepOf(Alliance.WEST, index);
+            if (step == null) continue;
+            int number = index + 1;
+            int at = index;
+            context.getSource().sendSuccess(() -> Component.translatable(
+                            "command.tolkienmobs.quest.pages.step",
+                            Component.literal(String.valueOf(number)), stepName(step),
+                            Component.literal(step.giver().isEmpty() ? "-" : step.giver()),
+                            Component.literal(step.turnIn().isEmpty() ? "-" : step.turnIn()))
+                    .withStyle(at == here ? ChatFormatting.GREEN : ChatFormatting.GRAY), false);
+        }
+        return count;
+    }
+
+    /**
+     * Starts the West's line at a chosen step: the front is put on it, the page the caller was carrying is
+     * forgotten, and the body who holds the chosen page is named. Chapter two's first page still waits on
+     * Elrond's note, so starting there before the courtyard is walked hands nothing - the line moves, the
+     * giver does not.
+     */
+    private static int start(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        int step = IntegerArgumentType.getInteger(context, "step");
+        Campaign.Step chosen = Campaign.stepOf(Alliance.WEST, step - 1);
+        if (chosen == null) {
+            context.getSource().sendFailure(Component.translatable(
+                    "command.tolkienmobs.quest.start.none", Component.literal(String.valueOf(step)),
+                    Component.literal(String.valueOf(Campaign.steps(Alliance.WEST)))));
+            return 0;
+        }
+        QuestLedger.forgetStory(player, Alliance.WEST.id());
+        Campaign.beginAt(player, Alliance.WEST, step - 1);
+        Campaign.announceNext(player);
+        context.getSource().sendSuccess(() -> Component.translatable("command.tolkienmobs.quest.start",
+                Component.literal(String.valueOf(step)), stepName(chosen),
+                Component.literal(chosen.giver().isEmpty() ? "?" : chosen.giver())), true);
+        return step;
+    }
+
+    /** The words a step is known by: its title, or its place when the page has no title of its own. */
+    private static Component stepName(Campaign.Step step) {
+        if (!step.title().isEmpty()) return Component.translatable(step.title());
+        return step.place().isEmpty() ? Component.literal("?") : Component.translatable(step.place());
     }
 
     /** Stands a giver beside each target at once, each holding work of its own. */

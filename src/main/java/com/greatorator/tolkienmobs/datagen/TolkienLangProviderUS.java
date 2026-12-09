@@ -1341,6 +1341,10 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
         this.add("quest.tolkienmobs.herald.rider", "All three fronts are settled. The Rider is yours.");
         this.add("command.tolkienmobs.quest.complete", "Settled the work of %s (%s quest(s)).");
         this.add("command.tolkienmobs.quest.complete.none", "There is no work in hand to settle.");
+        this.add("command.tolkienmobs.quest.pages", "The West's line, %s steps. Start one with /tmquest start <step>.");
+        this.add("command.tolkienmobs.quest.pages.step", "%s. %s - %s to %s");
+        this.add("command.tolkienmobs.quest.start", "The West's line is on step %s: %s, held by %s.");
+        this.add("command.tolkienmobs.quest.start.none", "The West's line has no step %s; it has %s.");
         this.add("quest.tolkienmobs.rider.again", "He is on the road again, and he has lost nothing.");
         this.add("quest.tolkienmobs.quarry.staged", "You will not have to look far for the %s. %s of them are on the ground ahead.");
         this.add("quest.tolkienmobs.herald.carrying", "You are already carrying this front's page. Finish it before another is written.");

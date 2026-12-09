@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **`/tmquest complete` no longer resets the campaign.** Settling a page cleared the slot's note of what it had
+          handed out, and the campaign file could not be read back with that note empty: the front's codec turned the
+          missing page into a null, and the decoder refused it, so the next start loaded every front at nought - the
+          whole chapter gone for an operator who had only asked to skip a step. The page is read as an optional and
+          unwrapped, a front between pages now writes and reads as one, and a paid page is matched against the step the
+          front stands on as well as the note, so settling it moves the line on the way a conversation does.
+- **`/tmquest pages` and `/tmquest start <step>` put an operator anywhere on the West's line.** `pages` lists the
+          line with each step's number, name and the two bodies it passes between, and writes the step the caller is
+          on in green. `start` moves the front to a chosen step, forgets the page the caller was carrying so a giver
+          will hand the chosen one, and names who holds it - the way to try a section of the chapter without walking
+          the pages before it.
 - **The walk to Gundabad settles at its gate, and the page no longer says to carry it back to Gloin.** Page 2-3 is a
           page the ground finishes, but the hold is raised by the world at its own plan rather than by a page's build
           pass, so the campaign held no record of it as standing: `Sites.reached` answered no for ever, a player at the

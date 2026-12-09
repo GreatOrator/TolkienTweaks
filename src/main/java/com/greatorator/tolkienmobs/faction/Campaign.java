@@ -891,9 +891,12 @@ public final class Campaign extends SavedData {
     public record Front(int stage, @Nullable Quest handed) {
         static final Codec<Front> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.INT.optionalFieldOf("stage", 0).forGetter(Front::stage),
-                Quest.CODEC.optionalFieldOf("handed").xmap(o -> o.orElse(null), Optional::ofNullable)
-                        .forGetter(Front::handed)
-        ).apply(instance, Front::new));
+                // Read as an optional and unwrapped, not mapped to a null: a front between pages has no page to
+                // write, and a codec whose value is null cannot read its own file back - the decoder wraps the
+                // value with Optional.of. That is how settling a step emptied every front in the campaign file.
+                Quest.CODEC.optionalFieldOf("handed")
+                        .forGetter(front -> Optional.ofNullable(front.handed()))
+        ).apply(instance, (stage, handed) -> new Front(stage, handed.orElse(null))));
     }
 
     /**
@@ -1177,6 +1180,49 @@ public final class Campaign extends SavedData {
             case 3 -> witchKingPage();
             default -> null;
         };
+    }
+
+    /**
+     * One step of a front's line as an operator reads it: where it sits, what it is called, and the two bodies
+     * who hand it over and take it back.
+     * <p>
+     * The line is the campaign's own order and the only numbering it has, so this is what a command reads to list
+     * the steps and to say which one a player is on. The title and the place are translation keys, as they are on
+     * the page itself.
+     */
+    public record Step(int index, String title, String place, String giver, String turnIn) {
+    }
+
+    /** How many steps a front's line has. Nought for a front whose line is not written. */
+    public static int steps(Alliance alliance) {
+        return PAGE_LINES.getOrDefault(alliance, List.of()).size();
+    }
+
+    /** The step at this place in a front's line, or null past its end. */
+    @Nullable
+    public static Step stepOf(Alliance alliance, int index) {
+        List<Page> line = PAGE_LINES.getOrDefault(alliance, List.of());
+        if (index < 0 || index >= line.size()) return null;
+        Page page = line.get(index);
+        return new Step(index, page.title(), page.place(), page.giver(), page.turnIn());
+    }
+
+    /**
+     * Puts a front on a chosen step of its line, for an operator starting a section rather than walking to it.
+     * <p>
+     * The page the slot noted as handed out goes with the step: the giver of the chosen step then hands that page
+     * rather than the slot remembering one nobody carries. A step the line does not have is refused rather than
+     * clamped, so a typo does not land the player somewhere they did not ask for.
+     */
+    public static boolean beginAt(ServerPlayer player, Alliance alliance, int index) {
+        ensureLoaded(player.level());
+        List<Page> line = PAGE_LINES.getOrDefault(alliance, List.of());
+        if (index < 0 || index >= line.size()) return false;
+        Front[] row = row(player);
+        row[alliance.ordinal()] = new Front(index, null);
+        store(player).setDirty();
+        sync(player);
+        return true;
     }
 
     /**
@@ -4135,6 +4181,12 @@ public final class Campaign extends SavedData {
                 && handed.goal() == paid.goal();
     }
 
+    /** Whether a page of the line is the errand that was paid: the same shape, the same ground, the same count. */
+    private static boolean sameStep(@Nullable Page page, Quest paid) {
+        return page != null && page.kind() == paid.kind() && page.target().equals(paid.target())
+                && page.goal() == paid.goal();
+    }
+
     /**
      * Moves a front on when the page it handed out is paid, and answers whether the page settled was the
      * campaign's own rather than a front's - the ledger pays that one differently, because it has no
@@ -4151,7 +4203,13 @@ public final class Campaign extends SavedData {
         if (row == null) return false;
         for (Alliance alliance : Alliance.values()) {
             Front front = row[alliance.ordinal()];
-            if (!sameErrand(front.handed(), quest)) continue;
+            // The page paid is this front's: the one the slot noted as handed out, or - when that note is missing,
+            // as an operator's complete leaves it or a world reloaded between pages - the step the front stands on.
+            // Read one way only, settling the page took it out of the book and left the front where it was, which is
+            // the campaign step being lost.
+            List<Page> current = PAGE_LINES.getOrDefault(alliance, List.of());
+            Page standing = front.stage() < current.size() ? current.get(front.stage()) : null;
+            if (!sameErrand(front.handed(), quest) && !sameStep(standing, quest)) continue;
             // A front's page is worth courage as well as standing: the ladder the campaign is built
             // on is climbed by walking the war, and a player who carries three fronts to the end is
             // not the frightened one they started as. The Rider's page needs no figure of its own -
