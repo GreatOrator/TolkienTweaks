@@ -332,7 +332,17 @@ public final class Pins extends SavedData {
             // willow 89, five under its 94 - because a wood's ground is grown over and the seat read the banks as the
             // floor; see Sites.BELOW_PIN.
             Map.entry(Sites.TOMBOM, new BlockPos(1799, 99, -3106)),
-            Map.entry(Sites.OLD_MAN_WILLOW, new BlockPos(1764, 94, -3046))
+            Map.entry(Sites.OLD_MAN_WILLOW, new BlockPos(1764, 94, -3046)),
+            // Carn Dum's castle, on the north-west plain of Angmar: the block the crag's own numbers are read from
+            // (ArdaMap.CARN_X and CARN_Z), so the build, the rock behind it and the seat's landing agree. The y is
+            // the ground the site survey gives the column; the seat measures the footprint and sinks the build by
+            // half the drop, capped at four, which is the base at 100 the crag's levels are read over.
+            Map.entry(Sites.CARN_DUM_CASTLE, new BlockPos(ArdaMap.CARN_X, 88, ArdaMap.CARN_Z)),
+            // The name, at the castle's apron: a hillside town has no gate, and the paths climb from the plain
+            // south of the footprint, so the circle a page walks into is drawn at the town's foot. The ground
+            // there reads 102 to 110; 111 is the air over it, which is what a jump and a circle both want.
+            Map.entry("carndum", new BlockPos(ArdaMap.CARN_X + ArdaMap.CARN_WIDE / 2, 111,
+                    ArdaMap.CARN_Z + ArdaMap.CARN_DEEP + 8))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

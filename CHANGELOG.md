@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Carn Dum's castle is pinned on the north-west plain and the world raises it.** The town on its crag - 169 by
+          113 by 145 - has sat as a file since 7 December because nothing raised it: no pin, and no row in the list of
+          buildings the world stands. It is now `Sites.CARN_DUM_CASTLE`, raised as a player comes near the corner
+          4,264, -8,000 that the crag's own `CARN_X` and `CARN_Z` are read from, with the doorless seat it needs and
+          no `DOORWAYS` row. The name `carndum` is pinned at the apron south of the footprint, 4,348, 111, -7,847,
+          so page 2-8 finishes at the town's foot rather than at a survey point 430 blocks away.
 - **`/tmquest complete` no longer resets the campaign.** Settling a page cleared the slot's note of what it had
           handed out, and the campaign file could not be read back with that note empty: the front's codec turned the
           missing page into a null, and the decoder refused it, so the next start loaded every front at nought - the

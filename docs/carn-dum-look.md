@@ -217,9 +217,11 @@ north-west plain's (4,264, -8,000) until the site is pinned.
 
 In the order they block each other.
 
-1. **The pin.** Nothing else can be measured until the owner walks one of the three Angmar sites and stands
-   on the block the build's north-west corner should be at: `/tmpin place carndum` (`docs/arda-pinning.md`).
-   The numbers below are the north-west plain's, 4,264, -8,000; a different site means re-reading them.
+1. **The pin - done.** The castle is pinned at the north-west plain's own corner, **4,264, -8,000**
+   (`Pins.SOURCE`, `Sites.CARN_DUM_CASTLE`), which is the block the crag's `CARN_X` and `CARN_Z` are read
+   from: the build, the rock behind it and the seat's landing cannot drift apart. The name `carndum` is pinned
+   at the apron south of the footprint, **4,348, 111, -7,847** - a hillside town has no gate, and the paths
+   climb from the plain - so page 2-8's circle is drawn at the town's foot and not at the middle of its rock.
 2. **The crag, as terrain.** `carnDumCrag` in `ArdaMap`, called outermost so it wraps both `breeHill` and
    `gundabadPass` - `carnDumCrag(blockX, blockZ, breeHill(blockX, blockZ, gundabadPass(blockX, blockZ,
    height)))` - and cuts what they leave, raising the two fins, the slot and the talus against the drawing,
@@ -234,9 +236,9 @@ In the order they block each other.
    of columns, so Barad Gularan's drawn 234 and the mask-lifted ridges above 148 go to stone with it.
    Narrowing it to the crag needs a `SurfaceRules.ConditionSource` over the footprint and its skirt, which is
    not written.
-4. **The site** - a `carndum` entry with no `DOORWAYS` row, so `Sites` seats the castle on its own footprint
-   (`ON_SURFACE`, half the drop capped at 4) and the drape grades the ring to its skirt. Until this exists the
-   template is a file and nothing more; by this point the crag stands, so the ring is graded to rock.
+4. **The site - done.** `Sites.CARN_DUM_CASTLE` is in `Sites.SCENERY`, so the world raises the castle as a
+   player comes near it, and it takes the doorless seat with no `DOORWAYS` row (`ON_SURFACE`, half the drop
+   capped at 4). **Not seen in a world:** nothing has raised it yet.
 5. **The two built pieces.** `carndum/carn_dum_bridge.nbt`, 50 long by 8 tall by 16 wide, stood at 215 so
    its walk is 220, and the dressed stone at the slot's mouth, once the castle is seated and the crag
    stands: the bridge joins the town's two halves over the slot, and the mouth is cut stone where the

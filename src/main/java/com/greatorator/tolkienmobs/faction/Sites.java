@@ -147,6 +147,16 @@ public final class Sites extends SavedData {
      * the page that sends the player there names this and the keep is built for them.
      */
     public static final String GUNDABAD = "tolkienmobs:key_structures/gundabad";
+    /**
+     * Carn Dum's castle: the town on its own crag, 169 by 113 by 145, which the world raises on the north-west
+     * plain of Angmar.
+     * <p>
+     * It is a hillside town with no gate, so it takes the doorless building's seat - buried by half the drop under
+     * its footprint, capped at four - and needs no {@code DOORWAYS} row. The crag it stands in is terrain
+     * ({@link ArdaMap#CARN_X}, {@link ArdaMap#CARN_Z}), not this template, so the pin, the rock and the seat's
+     * landing are one block and cannot drift.
+     */
+    public static final String CARN_DUM_CASTLE = "tolkienmobs:carndum/carn_dum_castle";
     /** The hilltop the West's line walks to, a landmark rather than a camp. */
     public static final String WEATHERTOP = "tolkienmobs:key_structures/weathertop";
     /**
@@ -292,6 +302,10 @@ public final class Sites extends SavedData {
             new Scenery(TROLL_CAVE, Body.NONE),
             new Scenery(TROLL_CAVE_2, Body.NONE),
             new Scenery(TROLL_CAVE_3, Body.NONE),
+            // Carn Dum's castle, on the Angmar plain the crag is cut behind: the chapter's town, which the world
+            // raises rather than a page's build pass, so a player sent to Carn Dum finds it standing. It keeps no
+            // keeper, animal or stone, so a page's needle reads the name's own pin rather than a stone nobody laid.
+            new Scenery(CARN_DUM_CASTLE, Body.NONE),
             // The Small Medieval Village, which is ground the world raises rather than ground a page builds: the
             // owner walked it, gave its corner, and expects to find it standing there in a world he starts. It
             // carries no keeper, animal or stone, so nobody and nothing is stood at it - but its ground is dressed as
@@ -313,6 +327,10 @@ public final class Sites extends SavedData {
             Map.entry(BOSS_CASTLE, ArdaMap.Country.ANGMAR),
             Map.entry(BOSS_ARENA, ArdaMap.Country.ANGMAR),
             Map.entry(WOOD_RUIN, ArdaMap.Country.TROLLSHAWS),
+            // Carn Dum's castle, in the country the name already stands in. The pin is what seats it; this is the
+            // answer for a world whose pin has been cleared, so the search still looks in Angmar and not near the
+            // player.
+            Map.entry(CARN_DUM_CASTLE, ArdaMap.Country.ANGMAR),
             // The camp the errands pitch and the three crags the stone asks in are the campaign's own
             // buildings, and a building that is pitched where the page was taken is a building two
             // players on one server get two of. They stand in the hills with the rest of the chapter,
