@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **Dan Gurch's hold mouth is in `Pins.EXTRA`, the same piece turned half about.** The drawn ground at 4,400,
+          -6,900 reads 165 and falls south to 156 by -6,865 while it rises north to 170, so the face points south
+          and the yard digs north: `CLOCKWISE_180`, corner 4,384, 164, -6,929, gate 4,398..4,403 by -6,900..-6,902.
+          It cannot be a pin: Gath Wor's pin holds that key, and `build` lays a pinned template unturned, so a
+          south-facing mouth has to come through the curtain. The curtain now skips the sweep for a build in
+          `SELF_DRESSED`, so the hill over a hold mouth is left as the drawing made it - the rule the pinned path
+          already followed.
+          **Not seen in a world:** nothing raised. Judge it from 4,400, 162, -6,880; 4,400, 158, -6,865;
+          4,360, 161, -6,880 and 4,400, 175, -6,935.
 - **Himbar's four corner bastions are in `Pins.EXTRA`, and the plan's counts are 32 spots and 21,549 blocks.**
           The four spots are the ones the doc listed - 4,446, 89, -8,002 / 4,577, 94, -8,002 / 4,446, 99,
           -7,905 / 4,577, 103, -7,905 - appended to the corner key, which also holds Urugarth's two. The doc's

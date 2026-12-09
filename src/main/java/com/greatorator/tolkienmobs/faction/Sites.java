@@ -1883,7 +1883,9 @@ public final class Sites extends SavedData {
                 if (!within(player, corner.getX() + 0.5D, corner.getY(), corner.getZ() + 0.5D)) continue;
                 Piece piece = measure(level, structure, spot.turn());
                 if (piece == null) continue;
-                lay(level, structure, piece, corner, spot.turn(), UNDERPIN_DEPTH, true);
+                // A build that brought its own dressing is not swept, here or on the pinned path: the hill over a hold
+                // mouth is the drawing's, and scraping it off the face would cut a shelf where the slope should be.
+                lay(level, structure, piece, corner, spot.turn(), UNDERPIN_DEPTH, !SELF_DRESSED.contains(structure));
             }
         }
     }

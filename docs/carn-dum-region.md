@@ -248,6 +248,24 @@ The second hold, in the south-east: ground **165**, mask 82, **50 over a distric
 `carn_hold_mouth.nbt` serves this mouth as it serves that one, turned to face its own slope, so the two holds
 are one piece of stonework and two hills.
 
+**Pinned, 9 December 2026.** The drawn ground at 4,400, -6,900 is **165**, and it falls the other way from Gath
+Wor's: it drops **south** to 161 by -6,876 and 156 by -6,865, and rises **north** to 170 by -6,924. Level east to
+west - 165 at 24 blocks either side - so there is one way to face, and it is south. The piece is turned
+`CLOCKWISE_180`, which turns the face to the south edge of its box and leaves the gate at the same six columns of it;
+the yard then digs north into the rise.
+
+Because Gath Wor's pin already holds this key, Dan Gurch is a spot in `Pins.EXTRA` and not a second pin - one key
+holds one pin. A turned piece cannot go through the pin path anyway: `build` places a pinned template unturned, so a
+south-facing mouth has to be laid by the curtain. The corner is **4,384, 164, -6,929**: 30 deep from the corner to
+the gate, and 34 wide with the gate at x 14..19 of the face. The gate lands at **4,398..4,403 by -6,900..-6,902**,
+the named block inside it, and the base course at **164** is the ground under the gate at 4,400 less one, which is
+the sill rule the seat would have applied at Gath Wor.
+
+The curtain does not sweep a build in `SELF_DRESSED`, so the hill over the mouth stays the drawing's here too.
+**Not seen in a world:** nothing raised. The blocks to judge it from are 4,400, 162, -6,880 (20 south, head on),
+4,400, 158, -6,865 (35 south, from below the fall), 4,360, 161, -6,880 (south-west, three quarters) and 4,400, 175,
+-6,935 (on the hill above, looking down into the yard).
+
 ### 9. Aughaire
 
 The village in the south-west, between the fields and the marsh: ground **85**, **1 over a building and 4 over

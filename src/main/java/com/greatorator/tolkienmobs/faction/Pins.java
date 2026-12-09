@@ -472,6 +472,11 @@ public final class Pins extends SavedData {
      * <p>
      * Every spot's height is the highest ground under its own footprint, so a run sits on the ground it crosses rather
      * than at one height for the whole side.
+     * <p>
+     * Two single pieces are here as well, for the one thing a pin cannot do: a second place for a template whose key
+     * already holds a pin. Himbar's gate shares Urugarth's, and Dan Gurch's hold mouth shares Gath Wor's, turned half
+     * about because its slope falls the other way. A turned piece is laid by this table and not by {@link #at}, which
+     * carries no turn.
      */
     private static final Map<String, List<Spot>> EXTRA = Map.of(
             "tolkienmobs:carndum/carn_dum_wall_run", List.of(
@@ -572,6 +577,11 @@ public final class Pins extends SavedData {
             new Spot(new BlockPos(4577, 103, -7905), Rotation.NONE)),
             // Himbar's gate: one spot under the gate key, which is also Urugarth's single pin. The two fronts are one
             // piece of stonework at two places, and the curtain lays the second.
+            // Dan Gurch, the second hold mouth: the same file turned half about, because its slope falls the other way.
+            // The face points south here, so the gate is at the far end of the box from the corner: the corner is
+            // 4,384, 164, -6,929 and the gate lands at 4,398..4,403 by -6,900..-6,902, on the level shelf at 165.
+            "tolkienmobs:carndum/carn_hold_mouth", List.of(
+            new Spot(new BlockPos(4384, 164, -6929), Rotation.CLOCKWISE_180)),
             "tolkienmobs:carndum/carn_dum_wall_gate", List.of(
             new Spot(new BlockPos(4486, 91, -8002), Rotation.NONE)));
 
