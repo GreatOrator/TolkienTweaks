@@ -601,6 +601,18 @@ public final class Sites extends SavedData {
     /** How far the fill is allowed to reach when the ground under a footprint falls away badly. */
     private static final int UNDERPIN_MAX = 24;
     /**
+     * How far out the foot of a fill steps, in blocks, and the most courses one step is built down.
+     * <p>
+     * A fill that stops at the footprint's own edge ends in a square lip of dirt standing off the ground, which is
+     * what the owner saw under Urugarth's wall tower on 9 December 2026. The edge is stepped out instead: a ring one
+     * block off the footprint, its top one course under the fill's, and a second ring a course under that. The face
+     * reads as a bank that was worn away rather than a plinth that was cut. Two rings is enough to break the outline
+     * at the distance a player sees it, and a step is only built down four courses: past that the ground is a cliff
+     * and a toe of two blocks does not meet it, so the fill is left as it is.
+     */
+    private static final int TOE_REACH = 2;
+    private static final int TOE_DEPTH = 4;
+    /**
      * How far into its own ground a building is set, in blocks, at the most: half the drop under its
      * footprint, and never more than this. Seated on the highest column alone, a building stood on a
      * plinth of its own fill the height of the slope it had been dropped on - a bare wall of dirt under
@@ -2652,17 +2664,70 @@ public final class Sites extends SavedData {
         }
     }
 
+    /**
+     * Puts ground under a build, of the ground's own kind, and steps the edge of it out into the country.
+     * <p>
+     * The fill under a building used to be dirt, whatever the build stood on: a camp on stone, a hall on grass and a
+     * tower on gravel all stood on the same brown plinth, and its square edge showed where the ground had been made.
+     * Each column is now filled with the block of its own top - the first solid block under the build's base - so the
+     * plinth is grass where the ground is grass, stone where it is stone, and sand where the ground under it is sand.
+     * The column is read before anything is written, so a column whose ground is further down than the fill may reach
+     * gets no block at all rather than a hanging one.
+     * <p>
+     * The toe is the shape of the same fix: {@link #TOE_REACH} rings around the footprint, each a course lower than the
+     * fill, each filled only as far down as {@link #TOE_DEPTH}, and each in the ground's own block. On flat ground the
+     * ground is at the toe's own level and nothing is placed; on a bank the fill's face steps down two courses before
+     * it meets the country.
+     * <p>
+     * Water and air are filled, and a solid block is what stops the fill, as before: the fill still never covers ground
+     * that is already there.
+     */
     public static void underpin(ServerLevel level, BlockPos corner, int wide, int deep, int layers) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int dx = 0; dx < wide; dx++) {
             for (int dz = 0; dz < deep; dz++) {
-                for (int dy = 1; dy <= layers; dy++) {
-                    cursor.set(corner.getX() + dx, corner.getY() - dy, corner.getZ() + dz);
-                    BlockState state = level.getBlockState(cursor);
-                    if (!state.isAir() && state.getFluidState().isEmpty()) break;
-                    level.setBlock(cursor, Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
+                fillColumn(level, cursor, corner, dx, dz, corner.getY() - 1, layers);
+            }
+        }
+        for (int ring = 1; ring <= TOE_REACH; ring++) {
+            int top = corner.getY() - 1 - ring;
+            int reach = Math.min(layers, TOE_DEPTH);
+            for (int dx = -ring; dx < wide + ring; dx++) {
+                for (int dz = -ring; dz < deep + ring; dz++) {
+                    // The inner rings are already filled, so only this ring's own border is walked.
+                    if (dx > -ring && dx < wide + ring - 1 && dz > -ring && dz < deep + ring - 1) continue;
+                    fillColumn(level, cursor, corner, dx, dz, top, reach);
                 }
             }
+        }
+    }
+
+    /**
+     * Fills one column from {@code top} down to its ground, with the ground's own block.
+     * <p>
+     * The column is read first and written second, which is what makes the fill take the ground's kind: the first
+     * solid block met is the column's top, and its state is the block every course above it gets. A column that meets
+     * no solid block within {@code reach} courses is left alone - the ground there is a cliff or a pool with no floor,
+     * and a fill that does not touch the ground is a hanging plinth, not a fix.
+     */
+    private static void fillColumn(ServerLevel level, BlockPos.MutableBlockPos cursor, BlockPos corner,
+                                   int dx, int dz, int top, int reach) {
+        int x = corner.getX() + dx;
+        int z = corner.getZ() + dz;
+        int floor = top - reach + 1;
+        BlockState skin = null;
+        int ground = top;
+        for (int y = top; y >= floor; y--) {
+            cursor.set(x, y, z);
+            BlockState state = level.getBlockState(cursor);
+            if (state.isAir() || !state.getFluidState().isEmpty()) continue;
+            skin = state.getBlock().defaultBlockState();
+            ground = y;
+            break;
+        }
+        if (skin == null) return;
+        for (int y = top; y > ground; y--) {
+            level.setBlock(cursor.set(x, y, z), skin, Block.UPDATE_CLIENTS);
         }
     }
 

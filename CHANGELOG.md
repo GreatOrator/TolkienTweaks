@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The fill under a build is the ground's own block, and its edge steps out.** `Sites.underpin` no longer lays
+          dirt: each column is read from the build's base down to its first solid block, and the courses above it
+          take that block's state - grass under grass, stone under stone, sand under sand. The fill's edge is then
+          stepped into the country by two rings (`TOE_REACH`), a course lower each and never deeper than four
+          courses (`TOE_DEPTH`), so the plinth meets a bank as a toe instead of a square lip of dirt. A column that
+          meets no ground within its reach is left unfilled rather than hanging. **Not seen in a world:** compiled
+          only (`compileJava` exit 0).
 - **The seating rule is one rule again: a build's own door sets its seat, and only a piece with an opening but no
           door is capped by hand.** The fourteen-entry `BED_CAP` table is gone. A build with no `DOORWAYS` row now has
           the lowest door in its own file read out (`Sites.ownDoor`), and its bed is limited so that sill stays on the
