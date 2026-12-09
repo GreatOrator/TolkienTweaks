@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A curtain wall is walked from its lines, not listed run by run.** `Pins.Line` is a stretch of wall - the two
+          ends of a side, the stride between runs, the turn - and `Pins.LINES` holds two curtains as the boxes they
+          close: Urugarth's yard and Himbar's 143 by 108 box, with the corners and the gate as lines of no length.
+          `Line.walked` plants a run every stride and the last on the far end, so a side stops on its corner.
+          `Sites.curtain` reads the height of each piece from the world (`Sites.highOf`, the highest ground under its
+          own turned footprint), so the hand heights are gone and a wall cannot carry a number the ground has moved
+          out from under. The lines reproduce the table's 52 Urugarth runs and Himbar's 23 exactly; only the heights
+          are now measured. **Not seen in a world:** compiled only (`compileJava` exit 0).
 - **A town's street is read from the plots the pass has already measured, not from a second walk of the town.**
           `Sites.plots` now measures every plot it can lay, keeps the corner and the lowest ground, and works the
           street out from those heights (`Sites.streets`) before it lays one. The ground under a plot is read once

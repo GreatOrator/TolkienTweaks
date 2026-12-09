@@ -98,8 +98,9 @@ stores 110 to 114. The kit holds one run of each, so this is the front, the yard
 curtain. **Not seen in a world:** nothing raised.
 
 **The curtain closes, 9 December 2026.** A pin names one spot for a template, so a wall line could only ever be
-one front. `Pins.Spot` and `Pins.EXTRA` now let a key stand at more than one spot, each with its own turn, and
-`Sites.curtain` lays them, the single pin's own path unchanged. Urugarth's west and east returns run south from
+one front. `Pins.Spot` and `Pins.Line` now let a key stand at more than one spot, each with its own turn, and
+`Sites.curtain` lays them, the single pin's own path unchanged. The spots are walked from a line rather than
+listed run by run: a side is its two ends and a stride. Urugarth's west and east returns run south from
 the front at x 4,114 and x 4,225 - the same 18-run turned a quarter, 6 wide by 18 deep - and the south line
 closes them at z -7,750, with a corner at 4,114, -7,750 and another at 4,213, -7,750. There are **52 runs and 2
 corners** in the line, each at the highest ground under its own footprint, so the curtain steps with the knoll:

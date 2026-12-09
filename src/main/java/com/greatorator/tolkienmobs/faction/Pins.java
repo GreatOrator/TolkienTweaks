@@ -460,145 +460,92 @@ public final class Pins extends SavedData {
     public record Spot(BlockPos pos, Rotation turn) {}
 
     /**
-     * The spots a key stands at beyond its one pin.
+     * One stretch of a curtain wall: the line its runs stand along, and the way each run is turned there.
      * <p>
-     * A curtain wall is a run every length of itself, and one pin cannot say that. The first spot stays in
-     * {@link #SOURCE}, so a key with no line here behaves exactly as it did - one pin, one place - and a key with a
-     * line here still asks {@link #at} for its first spot, which is the pin a page or a command sets.
+     * A side runs from one corner of the wall to the next. A run stands every {@link #step} blocks along it and the
+     * last is planted on the far end, so a side stops on its corner and the next side begins there - the corners are
+     * not counted off by hand and cannot drift from the lines they belong to. A line with no length is one piece at
+     * one spot, a gate or a bastion or a hold mouth, and is walked as the single spot it is.
      * <p>
-     * Two curtains so far. Urugarth's front was already the corner, the run, the gate and the tower at z -8,020, and
-     * the west and east returns and the south line close the yard behind them. Himbar's wall closes a 149 by 115 box
-     * behind its gate: 27 runs, no corner pieces, because two runs meeting at right angles already fill the 6 by 6
-     * square. Opposite sides are turned half about from each other - north and south are 180 apart, east and west are
-     * - so that whichever face of the run is its outer one, both sides of a pair show it outward.
-     * <p>
-     * Every spot's height is the highest ground under its own footprint, so a run sits on the ground it crosses rather
-     * than at one height for the whole side.
-     * <p>
-     * Two single pieces are here as well, for the one thing a pin cannot do: a second place for a template whose key
-     * already holds a pin. Himbar's gate shares Urugarth's, and Dan Gurch's hold mouth shares Gath Wor's, turned half
-     * about because its slope falls the other way. A turned piece is laid by this table and not by {@link #at}, which
-     * carries no turn.
+     * The y is not here. The ground says it: {@code Sites.curtain} reads the highest ground under each run's own
+     * turned footprint, which is what the hand table used to carry, so a run stands on the ground it crosses and no
+     * number can go stale when the country is made again.
      */
-    private static final Map<String, List<Spot>> EXTRA = Map.of(
-            "tolkienmobs:carndum/carn_dum_wall_run", List.of(
-            // Urugarth's east side, then its west: the returns are a quarter turn each, and the two are turned one
-            // about the other - a quarter turn one way faces east, the same quarter the other way faces west - so the
-            // long face that looks out of one side looks out of the other. The footprint is 6 by 18 either way, so only
-            // the stonework inside it turns and no spot moves.
-            new Spot(new BlockPos(4114, 91, -8001), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 92, -7989), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 92, -7977), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 93, -7965), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 94, -7953), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 94, -7941), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 95, -7929), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 96, -7917), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 99, -7905), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 101, -7893), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 103, -7881), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 105, -7869), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 105, -7857), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 105, -7845), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 106, -7833), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 107, -7821), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 109, -7809), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 110, -7797), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 111, -7785), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 113, -7773), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4114, 114, -7768), Rotation.COUNTERCLOCKWISE_90),
-            // The east return, and then Himbar's wall below: 27 runs one turn out from each other's side.
-            new Spot(new BlockPos(4225, 91, -8001), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 91, -7989), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 92, -7977), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 93, -7965), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 94, -7953), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 95, -7941), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 95, -7929), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 96, -7917), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 98, -7905), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 99, -7893), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 99, -7881), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 100, -7869), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 102, -7857), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 106, -7845), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 107, -7833), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 108, -7821), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 110, -7809), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 113, -7797), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 116, -7785), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 119, -7773), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4225, 120, -7768), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4114, 115, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4126, 115, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4138, 115, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4150, 118, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4162, 118, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4174, 120, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4186, 122, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4198, 122, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4210, 121, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4213, 121, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4446, 88, -8002), Rotation.NONE),
-            new Spot(new BlockPos(4464, 88, -8002), Rotation.NONE),
-            new Spot(new BlockPos(4468, 88, -8002), Rotation.NONE),
-            new Spot(new BlockPos(4542, 92, -8002), Rotation.NONE),
-            new Spot(new BlockPos(4560, 93, -8002), Rotation.NONE),
-            new Spot(new BlockPos(4577, 92, -8002), Rotation.NONE),
-            new Spot(new BlockPos(4446, 99, -7894), Rotation.CLOCKWISE_180),
-            new Spot(new BlockPos(4464, 99, -7894), Rotation.CLOCKWISE_180),
-            new Spot(new BlockPos(4482, 98, -7894), Rotation.CLOCKWISE_180),
-            new Spot(new BlockPos(4500, 100, -7894), Rotation.CLOCKWISE_180),
-            new Spot(new BlockPos(4518, 100, -7894), Rotation.CLOCKWISE_180),
-            new Spot(new BlockPos(4536, 101, -7894), Rotation.CLOCKWISE_180),
-            new Spot(new BlockPos(4554, 101, -7894), Rotation.CLOCKWISE_180),
-            new Spot(new BlockPos(4572, 103, -7894), Rotation.CLOCKWISE_180),
-            new Spot(new BlockPos(4577, 103, -7894), Rotation.CLOCKWISE_180),
-            new Spot(new BlockPos(4589, 95, -7996), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4446, 89, -7996), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4589, 96, -7978), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4446, 89, -7978), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4589, 97, -7960), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4446, 93, -7960), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4589, 99, -7942), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4446, 95, -7942), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4589, 102, -7924), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4446, 97, -7924), Rotation.COUNTERCLOCKWISE_90),
-            new Spot(new BlockPos(4589, 102, -7911), Rotation.CLOCKWISE_90),
-            new Spot(new BlockPos(4446, 98, -7911), Rotation.COUNTERCLOCKWISE_90)),
-            "tolkienmobs:carndum/carn_dum_wall_corner", List.of(
-            new Spot(new BlockPos(4114, 118, -7750), Rotation.NONE),
-            new Spot(new BlockPos(4213, 121, -7750), Rotation.NONE),
-            // Urugarth's north pair, where the returns meet the crag: the two south corners have had their own bastion
-            // since the wall was laid, and these two were left as runs meeting at a right angle - the seam the owner
-            // saw on 9 December 2026. 18 by 18 swallows the first run of each side it joins, so nothing else moves, and
-            // both stand on the ground there, which reads 90.
-            new Spot(new BlockPos(4114, 91, -8001), Rotation.NONE),
-            new Spot(new BlockPos(4213, 91, -8001), Rotation.NONE),
-            // Himbar's four corner bastions, the optional layer: 18 by 18 by 15, 1,024 blocks each, so every corner of
-            // the town is a tower 18 thick instead of 6 and juts 12 into the yard on both sides. The runs need no
-            // moving - each bastion swallows the first run of the two sides it joins - and the heights are the highest
-            // ground under each bastion's own footprint: 89, 94, 99 and 103.
-            new Spot(new BlockPos(4446, 89, -8002), Rotation.NONE),
-            new Spot(new BlockPos(4577, 94, -8002), Rotation.NONE),
-            new Spot(new BlockPos(4446, 99, -7905), Rotation.NONE),
-            new Spot(new BlockPos(4577, 103, -7905), Rotation.NONE)),
-            // Himbar's gate: one spot under the gate key, which is also Urugarth's single pin. The two fronts are one
-            // piece of stonework at two places, and the curtain lays the second.
-            // Dan Gurch, the second hold mouth: the same file turned half about, because its slope falls the other way.
-            // The face points south, so the gate is at the far end of the box from the corner: the corner is 4,384,
-            // -6,929 and the gate lands at 4,398..4,403 by -6,900..-6,902. It is seated by its gate, as Gath Wor is, and
-            // the seat's column is turned with the piece - it reads the ground at 4,401, -6,900. The 172 here is the
-            // drawn ground at the corner and only marks the spot: a seated build takes its base from the world and never
-            // from this number.
-            "tolkienmobs:carndum/carn_hold_mouth", List.of(
-            new Spot(new BlockPos(4384, 172, -6929), Rotation.CLOCKWISE_180)),
-            "tolkienmobs:carndum/carn_dum_wall_gate", List.of(
-            new Spot(new BlockPos(4486, 91, -8002), Rotation.NONE)));
+    public record Line(int fromX, int fromZ, int toX, int toZ, int step, Rotation turn) {
+        /** One piece standing at one spot, turned there. */
+        static Line at(int x, int z, Rotation turn) {
+            return new Line(x, z, x, z, 1, turn);
+        }
 
-    /** Every spot a key stands at beyond its pin, by key. Empty for a key that stands once. */
-    public static Map<String, List<Spot>> extras() {
-        return EXTRA;
+        /** The corners this line plants, from its start to its far end. The y is filled in from the world. */
+        List<BlockPos> walked() {
+            List<BlockPos> out = new ArrayList<>();
+            int length = Math.max(Math.abs(toX - fromX), Math.abs(toZ - fromZ));
+            int sx = Integer.signum(toX - fromX);
+            int sz = Integer.signum(toZ - fromZ);
+            for (int along = 0; along <= length; along += step) {
+                out.add(new BlockPos(fromX + sx * along, 0, fromZ + sz * along));
+            }
+            // The far end is planted whatever the step: a side stops on its corner and not a stride short of it.
+            if (length > 0 && length % step != 0) out.add(new BlockPos(toX, 0, toZ));
+            return out;
+        }
+    }
+
+    /**
+     * The walls that are walked rather than listed, by the key each piece is laid under.
+     * <p>
+     * A curtain is a box: four sides, each a line, and a bastion on every corner. Written as lines, the runs of a side
+     * come from the side itself, so a wall is one number to move rather than twenty-seven, and a side that grows or
+     * shrinks grows by itself. The heights were the hand table's work and are now the world's: each run stands on the
+     * highest ground under its own footprint, before {@link #stepped} brings a side into one line.
+     * <p>
+     * Two curtains and two single pieces. Urugarth's front is the corner, the run, the gate and the tower at z -8,020,
+     * and this is its yard behind: the west and east returns and the south line. Himbar's wall closes a 143 by 108 box
+     * behind its gate, its north side in two stretches with the seventy-four block gate between them. The hold mouth
+     * is here because it is a template whose key already holds Urugarth's own gate pin, turned half about because its
+     * slope falls the other way; a turned piece is laid by this table and not by {@link #at}, which carries no turn.
+     */
+    private static final Map<String, List<Line>> LINES = Map.of(
+            "tolkienmobs:carndum/carn_dum_wall_run", List.of(
+                    // Urugarth's yard, a run every twelve: the returns are a quarter turn each and turned one about the
+                    // other - a quarter turn one way faces east, the same quarter the other way faces west - so the
+                    // long face that looks out of one side looks out of the other. The sixth run of each side stands
+                    // on the line's far end without a stride to spare.
+                    new Line(4114, -8001, 4114, -7768, 12, Rotation.COUNTERCLOCKWISE_90),
+                    new Line(4225, -8001, 4225, -7768, 12, Rotation.CLOCKWISE_90),
+                    new Line(4114, -7750, 4213, -7750, 12, Rotation.NONE),
+                    // Himbar's box: the north side either side of its gate, the south side in one line, and the two
+                    // returns. Opposite sides are turned half about from each other, so both show a face outward.
+                    new Line(4446, -8002, 4468, -8002, 18, Rotation.NONE),
+                    new Line(4542, -8002, 4577, -8002, 18, Rotation.NONE),
+                    new Line(4446, -7894, 4577, -7894, 18, Rotation.CLOCKWISE_180),
+                    new Line(4446, -7996, 4446, -7911, 18, Rotation.COUNTERCLOCKWISE_90),
+                    new Line(4589, -7996, 4589, -7911, 18, Rotation.CLOCKWISE_90)),
+            "tolkienmobs:carndum/carn_dum_wall_corner", List.of(
+                    // The corners of both boxes: Urugarth's two south ones, its two north ones where the returns meet
+                    // the crag, and Himbar's four. A bastion is 18 by 18 and swallows the first run of each side it
+                    // joins, so the runs need no moving.
+                    Line.at(4114, -7750, Rotation.NONE),
+                    Line.at(4213, -7750, Rotation.NONE),
+                    Line.at(4114, -8001, Rotation.NONE),
+                    Line.at(4213, -8001, Rotation.NONE),
+                    Line.at(4446, -8002, Rotation.NONE),
+                    Line.at(4577, -8002, Rotation.NONE),
+                    Line.at(4446, -7905, Rotation.NONE),
+                    Line.at(4577, -7905, Rotation.NONE)),
+            "tolkienmobs:carndum/carn_dum_wall_gate", List.of(
+                    // Himbar's gate, in the gap the north side leaves for it.
+                    Line.at(4486, -8002, Rotation.NONE)),
+            "tolkienmobs:carndum/carn_hold_mouth", List.of(
+                    // Dan Gurch's hold mouth, the second place for a template whose key already holds Gath Wor's: the
+                    // face points south, so the gate is at the far end of the box from this corner, and the seat reads
+                    // the ground at the doorway rather than here.
+                    Line.at(4384, -6929, Rotation.CLOCKWISE_180)));
+
+    /** Every line a key stands along, by key. A key that stands once has one line of no length. */
+    public static Map<String, List<Line>> lines() {
+        return LINES;
     }
 
     /**

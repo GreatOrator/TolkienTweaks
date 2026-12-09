@@ -2049,21 +2049,24 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * Lays the spots a key stands at beyond its one pin: a curtain wall's runs and corners, each on its side's own
-     * stepped line and turned the way its side runs.
+     * Lays the spots a key's lines stand at: a curtain wall's runs and corners, each on the ground under its own
+     * footprint and its side's own stepped line, turned the way its side runs.
      * <p>
-     * The heights are the table's, brought into one line a side by {@link Pins#stepped}: a run may stand two
-     * courses over or under the run beside it and no more, and what the step lifts is filled under it by the bed.
+     * The corners come from the lines in {@link Pins#lines}, which walk a side at a stride rather than listing every
+     * run, and the heights come from the world, which reads the highest ground under each piece. The two are then
+     * brought into one line a side by {@link Pins#stepped}: a run may stand two courses over or under the run beside
+     * it and no more, and what the step lifts is filled under it by the bed.
      * <p>
      * The single pin keeps its own path - {@link #scenery} raises a key from {@link Pins#at}, unchanged - and this is
-     * the second and further spots of a key whose line in {@link Pins#extras} names them. A quarter-turned piece is
+     * the second and further spots of a key whose line in {@link Pins#lines} names them. A quarter-turned piece is
      * measured by its turned footprint, so its own x and z swap, and it is looked for turned as well, which is what
      * keeps a run from being laid twice on the next approach.
      */
     private static void curtain(ServerLevel level, ServerPlayer player) {
-        for (Map.Entry<String, List<Pins.Spot>> row : cornerLast()) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (Map.Entry<String, List<Pins.Line>> row : cornerLast()) {
             String structure = row.getKey();
-            for (Pins.Spot spot : Pins.stepped(row.getValue())) {
+            for (Pins.Spot spot : Pins.stepped(spots(level, row, cursor))) {
                 BlockPos corner = spot.pos();
                 Piece piece = measure(level, structure, spot.turn());
                 if (piece == null) continue;
@@ -2087,6 +2090,30 @@ public final class Sites extends SavedData {
     }
 
     /**
+     * The spots a key's lines stand at, each on the highest ground under its own turned footprint.
+     * <p>
+     * The line says where a run goes and the world says how high it stands, so a wall cannot carry a height the ground
+     * has moved out from under. The piece's own blocks are read past, as a plot's are, so a wall that already stands is
+     * not measured on its own crenellations on the next approach.
+     */
+    private static List<Pins.Spot> spots(ServerLevel level, Map.Entry<String, List<Pins.Line>> row,
+                                         BlockPos.MutableBlockPos cursor) {
+        String structure = row.getKey();
+        Set<String> own = ownBlocks(level, structure);
+        List<Pins.Spot> spots = new ArrayList<>();
+        for (Pins.Line line : row.getValue()) {
+            Piece piece = measure(level, structure, line.turn());
+            if (piece == null) return List.of();
+            for (BlockPos along : line.walked()) {
+                Integer high = highOf(level, along.getX(), along.getZ(), piece.size(), own, cursor);
+                if (high == null) continue;
+                spots.add(new Pins.Spot(new BlockPos(along.getX(), high, along.getZ()), line.turn()));
+            }
+        }
+        return spots;
+    }
+
+    /**
      * The pieces that are laid after the rest of their wall, so a corner's own top is the one that stands.
      * <p>
      * A run is eighteen long and the table steps it every twelve, so six blocks of every joint are laid twice - twice
@@ -2099,10 +2126,10 @@ public final class Sites extends SavedData {
     private static final Set<String> LAID_LAST = Set.of(URUGARTH_CORNER, URUGARTH_PALISADE_CORNER);
 
     /** The extra spots in laying order: every run and gate first, then the corner pieces. */
-    private static List<Map.Entry<String, List<Pins.Spot>>> cornerLast() {
-        List<Map.Entry<String, List<Pins.Spot>>> first = new ArrayList<>();
-        List<Map.Entry<String, List<Pins.Spot>>> last = new ArrayList<>();
-        for (Map.Entry<String, List<Pins.Spot>> row : Pins.extras().entrySet()) {
+    private static List<Map.Entry<String, List<Pins.Line>>> cornerLast() {
+        List<Map.Entry<String, List<Pins.Line>>> first = new ArrayList<>();
+        List<Map.Entry<String, List<Pins.Line>>> last = new ArrayList<>();
+        for (Map.Entry<String, List<Pins.Line>> row : Pins.lines().entrySet()) {
             (LAID_LAST.contains(row.getKey()) ? last : first).add(row);
         }
         first.addAll(last);
@@ -2256,6 +2283,21 @@ public final class Sites extends SavedData {
             }
         }
         return low == Integer.MAX_VALUE ? null : low;
+    }
+
+    /** The highest ground under a piece's footprint, or null when no column of it is ground. */
+    @Nullable
+    private static Integer highOf(ServerLevel level, int x, int z, Vec3i size, Set<String> own,
+                                  BlockPos.MutableBlockPos cursor) {
+        int high = Integer.MIN_VALUE;
+        for (int dx = 0; dx < size.getX(); dx += 2) {
+            for (int dz = 0; dz < size.getZ(); dz += 2) {
+                int ground = ground(level, x + dx, z + dz, cursor, own);
+                if (ground == Integer.MIN_VALUE) continue;
+                high = Math.max(high, ground - 1);
+            }
+        }
+        return high == Integer.MIN_VALUE ? null : high;
     }
 
     /** The record key of one plot: the drawing's own rectangle and turn, so it does not move when the ground does. */
