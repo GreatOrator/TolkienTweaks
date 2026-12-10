@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A marked copy of the base sheet names every pad's flat and its level.** `docs/images/carn-dum-shelf-pads.png` is
+          the same ground at one pixel to the block with a 100-block grid, each pad's flat outlined in its own colour
+          and named - the castle 152, Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140 - and the town's footprint
+          as a thin grey box, so placements are planned on it. `tools/carn_shelf_sheet.py` writes it beside the bare
+          sheet, which stays the original.
 - **The four lower pads are flats of their own, cut into the mass at their tops.** Urugarth 138, Himbar 134, Gath
           Wor 144 and Balchorth 140 read their own top inside their outline and a bank climbing out of it one step every
           fourteen blocks; before, the castle's ladder stood over the first two and the drawing over the last two. Where

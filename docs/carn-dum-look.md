@@ -135,6 +135,11 @@ world will seat them at, and a grid every 100 blocks lets a placement be read of
 rules as `ArdaMap` - the pads, the steps, the eased foot, the hold-off from drawn water and the crag - on
 `arda_ground`'s drawing, so the heights are within a course or two rather than exact.
 
+**The pads' sheet marks the flats, 10 December 2026.** `docs/images/carn-dum-shelf-pads.png` is the base with a
+100-block grid and each pad's flat outlined in its own colour and named with the level it stands at - the castle 152,
+Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140 - and the town's 145 by 169 footprint as a thin grey box. A
+placement is planned on it against the same ground the bare sheet shows, and the bare sheet stays the original.
+
 **The base sheet is the original, 10 December 2026.** `docs/images/carn-dum-shelf-base.png` is the same window with
 nothing drawn on it - no grid, no places, no footprint, no lettering - so a plan is a copy of it and every copy
 registers with the marked sheet. `tools/carn_shelf_sheet.py` writes it first, then draws the marked one over the same

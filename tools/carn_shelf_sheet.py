@@ -4,10 +4,10 @@
     python tools/carn_shelf_sheet.py
 
 Writes `docs/images/carn-dum-shelf-base.png` - the whole mass at one pixel to the block, the shelf and the split
-mountain and nothing drawn on them, which is the sheet a plan is a copy of - and `docs/images/carn-dum-shelf-now.png`,
-the same ground with the nine places, the town's footprint, the slot and a grid every 100 blocks to plan a placement
-against - and `docs/images/carn-dum-crag-shelf.png`, the crag close up with a section across the fins and one along the
-slot.
+mountain and nothing drawn on them, which is the sheet a plan is a copy of - `docs/images/carn-dum-shelf-pads.png`, the
+same ground with a 100-block grid and every pad's flat outlined and named with its level - and
+`docs/images/carn-dum-shelf-now.png`, the same ground with the nine places, the town's footprint, the slot and the grid -
+and `docs/images/carn-dum-crag-shelf.png`, the crag close up with a section across the fins and one along the slot.
 
 Both read the rules `ArdaMap` reads: the five pads and their steps, the eased foot, the hold-off from drawn water,
 the one piece of the mass that is kept, and the crag's fins and slot. Nothing here is invented, so a sheet is the
@@ -260,6 +260,75 @@ def base_sheet(drawn, height, water):
     print("wrote docs/images/carn-dum-shelf-base.png (%d x %d)" % (image.width, image.height))
 
 
+PAD_MARKS = (
+    ("the castle", (190, 40, 30)),
+    ("Urugarth", (40, 90, 190)),
+    ("Himbar", (28, 120, 74)),
+    ("Gath Wor", (132, 60, 162)),
+    ("Balchorth", (214, 128, 18)),
+)
+
+
+def pad_sheet(drawn, height, water):
+    """The base ground marked up: every pad's flat outlined, its level named, and a grid to plan against."""
+    x0, z0, wide, deep = WINDOW
+    picture = np.uint8(np.clip(paint(height, water, drawn), 0, 255))
+    margin = 60
+    canvas = Image.new("RGB", (wide + margin * 2, deep + margin + 150), (250, 249, 245))
+    canvas.paste(Image.fromarray(picture), (margin, margin + 44))
+    draw = ImageDraw.Draw(canvas)
+    big, small = font(34), font(21)
+
+    def at(block_x, block_z):
+        return margin + block_x - x0, margin + 44 + block_z - z0
+
+    for grid_x in range(3300, 5300, 100):
+        px = at(grid_x, z0)[0]
+        draw.line([(px, margin + 44), (px, margin + 44 + deep)], fill=(126, 118, 104), width=1)
+        draw.text((px + 3, margin + 18), str(grid_x), fill=(90, 84, 72), font=small)
+    for grid_z in range(-9000, -6800, 100):
+        py = at(x0, grid_z)[1]
+        draw.line([(margin, py), (margin + wide, py)], fill=(126, 118, 104), width=1)
+        draw.text((2, py - 10), str(grid_z), fill=(90, 84, 72), font=small)
+
+    rows = np.arange(deep) + z0
+    cols = np.arange(wide) + x0
+    for index, pad in enumerate(PADS):
+        centre_x, centre_z, radius, top = pad[0], pad[1], pad[2], pad[3]
+        name, colour = PAD_MARKS[index]
+        flat = (height == top) & (np.hypot(cols[None, :] - centre_x, rows[:, None] - centre_z) <= radius * 1.45)
+        edge = flat & ~ndimage.binary_erosion(flat, iterations=1)
+        edge = ndimage.binary_dilation(edge, iterations=1) & ~water
+        marked = np.array(canvas.crop((margin, margin + 44, margin + wide, margin + 44 + deep)))
+        marked[edge] = colour
+        canvas.paste(Image.fromarray(marked), (margin, margin + 44))
+
+    # the castle's own label is stood off its centre, where the crag and the footprint are drawn
+    labels = ((4254, -7798), None, None, None, None)
+    for index, pad in enumerate(PADS):
+        name, colour = PAD_MARKS[index]
+        where = labels[index] or (pad[0], pad[1])
+        px, py = at(*where)
+        draw.text((px + 10, py - 34), "%s  %d" % (name, pad[3]), fill=colour, font=small,
+                  stroke_width=3, stroke_fill=(250, 249, 245))
+
+    draw.rectangle([*at(CARN_X, CARN_Z), *at(CARN_X + WIDE - 1, CARN_Z + DEPTH - 1)],
+                   outline=(120, 112, 100), width=1)
+
+    draw.text((margin, 10), "Carn Dum: the shelf and the split mountain, with each pad's flat and its level",
+              fill=(30, 30, 30), font=big)
+    bottom = margin + 44 + deep + 20
+    draw.line([(margin, bottom), (margin + 200, bottom)], fill=(30, 30, 30), width=5)
+    draw.text((margin, bottom + 8), "200 blocks", fill=(30, 30, 30), font=small)
+    draw.text((margin + 360, bottom + 8),
+              "a line on every terrace, a heavy one every 10 courses, water blue.  100-block grid, its lines named in "
+              "blocks.\nEach coloured line is the edge of one pad's flat and the number is the level that flat stands "
+              "at.  The thin grey box is the town's 145 x 169 footprint.",
+              fill=(80, 76, 68), font=small)
+    canvas.save(ROOT / "docs/images/carn-dum-shelf-pads.png")
+    print("wrote docs/images/carn-dum-shelf-pads.png (%d x %d)" % (canvas.width, canvas.height))
+
+
 def wide_sheet(drawn, height, water):
     x0, z0, wide, deep = WINDOW
     picture = paint(height, water, drawn)
@@ -363,6 +432,7 @@ def crag_sheet(drawn, height, water):
 def main():
     drawn, shelf, height, water = ground(*WINDOW)
     base_sheet(drawn, height, water)
+    pad_sheet(drawn, height, water)
     wide_sheet(drawn, height, water)
     raised = height > drawn
     rows, cols = np.nonzero(raised)
