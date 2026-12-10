@@ -41,9 +41,9 @@ Every place keeps a pad of its own, and a pad's top is the ground its pieces sta
 | Balchorth | 4,150, -7,530 | 145 | 140 |
 
 - **The castle's pad is the north of the mass.** Nothing is raised north of it, so it carries the crag's base at 152 and
-  the town's plateau, and every other pad lies south. It is the one pad that takes no wander: **a plain circle of 200**,
-  because the footprint's far corner stands 193 from its centre and the seat, the town's plateau and the crag's slot floor
-  all read that one level - an outline that wandered could leave a corner of the town a course low.
+  the town's plateau, and every other pad lies south. Its own footprint and eight blocks round it are held at its top -
+  the seat, the town's plateau and the crag's slot floor all read that one level - and its outline wanders both ways
+  outside that apron, so the mass is a mountain and not a disc.
 - **A pad is flat to its outline, then stepped.** The outline is its radius, wobbled by 30% at 190 blocks and 12% at 70,
   and the distance out is nudged again by 3 blocks at 48 and 1.5 at 24. Both wobbles are read from the map's own hash, so
   they are the same every visit, and it is what turns five circles into a mass with bays and saddles. The castle's pad
@@ -76,8 +76,8 @@ ground pale and its water blue.
   outline's wander on the drawing's own hash, the foot's ease over its last 12 courses, nothing raised inside 8 blocks of
   drawn water with the fade to 48, and one mass only. It answers x 3,500..4,970 by z -8,960..-7,230 before it reads any
   noise, and the water distance and the mass are read once over that box at 8 blocks a cell.
-- **The sheet is one step behind the code.** It was drawn with the castle's pad at 190 and a wandering outline; the built
-  pad is a plain circle of 200, so its edge stands 10 blocks outside the sheet's.
+- **The sheet is drawn by a tool.** `tools/carn_shelf_sheet.py` draws it from the same rules the mod reads, so a change
+  to the shape is one command away; the sheet's own pad was 190 and the built one is 200 with an apron.
 
 ### The trim box, and the ground it clears
 
@@ -93,8 +93,8 @@ castle again on the new ground; that file is copied to `run/chunk-trim-backup/si
 
 **The box is cleared, and the shelf now fills it.** `carnDumShelf` lays the pads above, so a world opened on this build
 makes the new ground inside the cleared box. The mass's own reach, x 3,564..4,909 by z -8,897..-7,293, stands inside the
-box with some 30 blocks to spare at its nearest edge; the castle's pad grew to 200 and a plain circle, which is what keeps
-the town's whole footprint at 152.
+box with some 30 blocks to spare at its nearest edge; the castle's pad is 200 with an eight-block apron that holds the
+town's whole footprint at 152.
 
 ### The split mountain on the new shelf, 10 December 2026
 
@@ -163,6 +163,24 @@ end read as two walls with a slit, not as a mountain split in half. They are rid
 
 Both sheets are drawn from it: `docs/images/carn-dum-crag-shelf.png` close up with a section across the fins and one
 along the slot, and `docs/images/carn-dum-shelf-now.png` wide with the nine places.
+
+### The castle's pad wanders again, 10 December 2026
+
+Held flat as a plain circle of 200 - the shape the shelf was first built to - the pad's ladder drew the whole mass, and
+the shelf came out a disc about 1,500 blocks across; the owner saw it at once in `docs/images/carn-dum-shelf-now.png`. The
+fix is an apron, not a circle: the town's own footprint and eight blocks round it are held at 152, and the pad's outline
+wanders both ways outside it, as the draft's did.
+
+- **The flat is the footprint, not the pad.** 153 by 177 blocks at 152 - the seat's own ground with eight blocks to
+  spare - and every contour outside it follows a wandering edge.
+- **The bays are back.** The outline runs from 116 to 284 blocks of the pad's centre: 30% of 200 on a 190-block lattice
+  and 12% at 70, plus the nudges, so the terraces form spurs and inlets again.
+- **The mass still stands inside the cleared box.** The raised ground now runs x 3,563..4,912 by z -8,898..-7,300, inside
+  x 3,536..4,927 by z -8,928..-7,265, with 15 to 35 blocks to spare on every side.
+- **Nothing of the town moves.** Its ground is 152 across the footprint, the crag's slot floor is 152, and a bay can only
+  take a course or two off the ground at the apron's edge.
+- **Both sheets are drawn by a tool now.** `tools/carn_shelf_sheet.py` draws them from the rules the mod reads, so a
+  change to the shape is one command away.
 
 ## What arrived
 

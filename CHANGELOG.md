@@ -3,7 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
-- **The crag's fins are ridges now, so the split mountain reads as a peak and not as two walls.** The crest climbs from
+- **The castle's pad wanders both ways again, so the shelf is a mountain and not a disc.** Held as a plain circle of 200
+          to keep the town's footprint flat, the pad's ladder drew the whole mass: the shelf came out a circle about 1,500
+          blocks across. An eight-block apron round the town's 145 by 169 footprint now holds 152 under it, and the pad's
+          outline wanders from 116 to 284 blocks of its centre outside that, as the draft's did. The raised ground runs
+          x 3,563..4,912 by z -8,898..-7,300, still inside the cleared box. Both sheets are redrawn, and
+          `tools/carn_shelf_sheet.py` now draws them from the mod's own rules.
+- **- **The crag's fins are ridges now, so the split mountain reads as a peak and not as two walls.** The crest climbs from
           the nose's 197 at each end of the spine to the crown on `CARN_CLIMB` 0.8, and the drawing's own folded noise cuts
           up to 8 blocks of notches into the shoulders, held 30 blocks off the crown where the bridge's deck meets rock at
           274 against 268. 287 and 295 stay the most a fin may stand. Both sheets are redrawn:
