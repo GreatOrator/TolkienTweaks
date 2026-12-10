@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A flight's top step is read from its own column.** The owner's west flight started two courses under the walk, so
+          three columns of step were missing over it: the top step took its height from the rim column the gate is named
+          by, and on a shoulder that rim stands lower than the wall's inner face, where the steps are laid. The height now
+          comes from the first step's own column, so the top step lies level with the walk on both sides. **Not seen in a
+          world:** compiled only.
 - **A flight runs down to the ground and does not stop on a pier.** The owner's flight ended on top of a stone pier with a
           drop to the ground below it: the flight stopped at the wall's own height, but the ground under it stands lower, so
           its last step was still courses above the shelf. A flight now runs on until its step would stand at or in the

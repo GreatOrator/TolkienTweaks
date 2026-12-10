@@ -6,6 +6,12 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**A flight's top step, 10 December 2026.** The owner's second picture of the gate flights read off the world file: the
+east flight climbs 153 to 159 in six columns and meets the walk, and the west flight tops out at 157, three columns
+short. The rim column the gate is named by stands at `made` 150 there, while the wall's inner face, where the steps are
+laid, stands at 152, so a top step taken from the rim started two courses low. The height now comes from the first
+step's own column. **Not seen in a world:** compiled only.
+
 **A flight runs to the ground, 10 December 2026.** The owner's flight ended on top of a stone pier: it stopped at the
 wall's own height, but the ground under it stands lower, so its last step was courses above the shelf. The run now goes
 on until a step would stand at or in the ground - that column is laid at `ground + 1` - with twice the wall's height as

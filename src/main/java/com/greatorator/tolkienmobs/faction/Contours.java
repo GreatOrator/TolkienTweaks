@@ -491,8 +491,9 @@ public final class Contours {
      * course the wall lays at that stop, however thick that stop is - so the flight cannot slip off the wall or skip a
      * column: a column already stepped is passed over, and a turn that runs sideways gets its corner stepped too.
      * <p>
-     * The top step stands one course under the wall's top course, so its full half is the walk's own surface. Each step
-     * below is one course lower, and the flight runs on until it meets the ground: the column whose step would stand at or
+     * The top step stands one course under the wall's top course at its own column, so its full half is the walk's own
+     * surface: the height is read there and not at the rim column the gate is named by, which on a shoulder stands lower
+     * than the wall's inner face, so the flight would start courses under the walk. Each step below is one course lower, and the flight runs on until it meets the ground: the column whose step would stand at or
      * in the ground is laid on the ground instead, so the bottom step meets it and the flight does not end on a pier over
      * a low shelf. Twice the wall's height is the most it runs. Under every step the wall's own stone runs down to the
      * ground under it, so nothing floats.
@@ -506,9 +507,10 @@ public final class Contours {
         for (int side = -1; side <= 1; side += 2) {
             int near = trim.gateAt() + side * clear;
             if (near < 0 || near >= stops.size()) continue;
-            // One course under the wall's top course: the wall's own stone filled the column above it, so the stair's full
-            // half lies level with the walk.
-            int top = made(level, stops.get(near).x(), stops.get(near).z()) + height;
+            // The walk's own surface is read from the first step's own column, not from the rim column the gate is
+            // named by: on a shoulder the rim dips under the wall's inner face, and a top step taken from the rim would
+            // start courses under the walk and leave that gap above it.
+            int top = 0;
             int laid = 0;
             int faceX = 0;
             int faceZ = 0;
@@ -522,6 +524,9 @@ public final class Contours {
                 int x = stop.x() + inward[0] * (layers - 1);
                 int z = stop.z() + inward[1] * (layers - 1);
                 if (!stepped.add(((long) x << 32) ^ (z & 0xFFFFFFFFL))) continue;
+                // One course under the wall's top course at this very column: the wall's own stone filled the column
+                // above it, so the stair's full half lies level with the walk.
+                if (laid == 0) top = made(level, x, z) + height;
                 Direction climb = along(stops, index, index - trim.gateAt() < 0 ? index + 1 : index - 1);
                 int ground = made(level, x, z);
                 int y = top - laid;
