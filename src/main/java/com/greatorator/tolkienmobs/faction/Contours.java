@@ -267,7 +267,9 @@ public final class Contours {
             for (int thick = 0; thick < layers; thick++) {
                 int bx = stop.x() + stop.inwardX() * thick;
                 int bz = stop.z() + stop.inwardZ() * thick;
-                if (!level.hasChunkAt(bx, bz)) break;
+                // The rim runs the length of the shelf and a player has walked only part of it, so the column's
+                // chunk is asked for and made when it is not there: a wall stands where it is told to stand.
+                if (!level.hasChunkAt(bx, bz)) level.getChunk(bx >> 4, bz >> 4);
                 cursor.set(bx, 0, bz);
                 if (skip.test(cursor)) break;
                 int top = surface(level, bx, bz);
@@ -307,7 +309,7 @@ public final class Contours {
      * world, which is what a recorded line needs, and it answers for ground that is not loaded, so the trace does not
      * depend on how far the player has walked.
      */
-    private static int made(ServerLevel level, int x, int z) {
+    public static int made(ServerLevel level, int x, int z) {
         return level.getChunkSource().getGenerator().getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level,
                 level.getChunkSource().randomState()) - 1;
     }

@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A contour wall needs no loaded chunks.** The command refused a point whose chunk was not loaded - it read every
+          point with the argument that checks loading - which answered "position is not loaded" for a via point 250 blocks
+          out along the shelf he is walling. Every point is read as plain numbers now, the level comes from the
+          generator when none is named, and a column whose chunk is not loaded asks for its own chunk while the wall is
+          laid, so the whole 1,106-column rim stands in one call. **Not seen in a world:** compiled only.
 - **A contour wall takes the way round the shelf that is named, and its rim comes from the generator's own ground.**
           The owner's points `4387 153 -8137` and `4427 153 -8104` stand either side of the crag's foot on the
           shelf's north-east, so the shortest walk along the rim is a 361-column stub across that foot and not the

@@ -113,7 +113,7 @@ public final class ContourCommands {
         return wall(context, level(context), inset(context),
                 IntegerArgumentType.getInteger(context, "height"),
                 IntegerArgumentType.getInteger(context, "thickness"),
-                via ? BlockPosArgument.getLoadedBlockPos(context, "via") : null);
+                via ? BlockPosArgument.getBlockPos(context, "via") : null);
     }
 
     private static int level(CommandContext<CommandSourceStack> context) {
@@ -135,9 +135,9 @@ public final class ContourCommands {
             source.sendFailure(Component.literal("A contour is the ground's - ask this in a world."));
             return 0;
         }
-        BlockPos from = BlockPosArgument.getLoadedBlockPos(context, "from");
-        BlockPos to = BlockPosArgument.getLoadedBlockPos(context, "to");
-        int at = given == Integer.MIN_VALUE ? Contours.surface(level, from.getX(), from.getZ()) : given;
+        BlockPos from = BlockPosArgument.getBlockPos(context, "from");
+        BlockPos to = BlockPosArgument.getBlockPos(context, "to");
+        int at = given == Integer.MIN_VALUE ? Contours.made(level, from.getX(), from.getZ()) : given;
 
         Contours.Trace trace = Contours.trace(level, from, to, via, at, inset, thickness);
         if (trace.problem() != null) {
