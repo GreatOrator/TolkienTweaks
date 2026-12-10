@@ -6,11 +6,13 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.Blocks;
+import com.greatorator.tolkienmobs.init.TolkienBlocks;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -38,10 +40,12 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * <p>
  * It lays plain blocks and not a piece, because a rim bends and an eighteen-long run does not. The block, the height of
  * the courses and the thickness of the wall are the caller's; the shelf stopped at is the level the caller gives, or the
- * ground under the first point when no level is given.
+ * ground under the first point when no level is given. The stone defaults to the mod's own cobbled mountain stone, which
+ * is what the curtain pieces round the town are made of.
  * <p>
- * One root, {@code /tmwall <from> <to> [level] [inset] [height] [thickness]}. It answers to the same caller the other
- * arrangement commands do: a gamemaster-level operator, or a player in creative.
+ * One root, {@code /tmwall <from> <to> [level] [inset] [height] [thickness] [block]}, where the block is any block state
+ * and is Angmar's own cobbled mountain stone when it is not named. It answers to the same caller the other arrangement
+ * commands do: a gamemaster-level operator, or a player in creative.
  * <p>
  * <b>Not seen in a world:</b> the trace is drawn and the code compiles; no wall has been stood by it yet.
  */
@@ -55,8 +59,6 @@ public final class ContourCommands {
 
     /** How far round the two points the ground is read for the level's edge, in blocks. */
     private static final int REACH = 48;
-    /** The wall's block until a caller can name one: Angmar's own grey stone. */
-    private static final BlockState WALL = Blocks.STONE_BRICKS.defaultBlockState();
     /** The side a wall takes when neither side of the rim is shelf all the way through: it stays one thick. */
     private static final int[] NO_SIDE = {0, 0};
     /** The most columns a rim may have and still be laid in one command. */
@@ -86,7 +88,16 @@ public final class ContourCommands {
                                                                         inset(context),
                                                                         IntegerArgumentType.getInteger(context, "height"),
                                                                         IntegerArgumentType.getInteger(
-                                                                                context, "thickness"))))))))));
+                                                                                context, "thickness")))
+                                                                .then(Commands.argument("block",
+                                                                                BlockStateArgument.block(
+                                                                                        event.getBuildContext()))
+                                                                        .executes(context -> wall(context,
+                                                                                level(context), inset(context),
+                                                                                IntegerArgumentType.getInteger(
+                                                                                        context, "height"),
+                                                                                IntegerArgumentType.getInteger(
+                                                                                        context, "thickness")))))))))));
     }
 
     private static int level(CommandContext<CommandSourceStack> context) {
@@ -154,6 +165,7 @@ public final class ContourCommands {
             return 0;
         }
 
+        BlockState wall = blockOf(context);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int stood = 0;
         for (int step = 0; step < path.length; step++) {
@@ -172,7 +184,7 @@ public final class ContourCommands {
                 int top = surface(level, bx, bz);
                 for (int course = 1; course <= height; course++) {
                     cursor.set(bx, top + course, bz);
-                    level.setBlock(cursor, WALL, 2);
+                    level.setBlock(cursor, wall, 2);
                 }
                 stood++;
             }
@@ -180,10 +192,23 @@ public final class ContourCommands {
         int laid = stood;
         int rim = at;
         int ends = path.length;
-        source.sendSuccess(() -> Component.literal("A wall of " + laid + " columns stands on the rim at " + rim
-                + ", " + ends + " blocks of rim between the points, " + height + " courses high and " + thickness
+        String stone = BuiltInRegistries.BLOCK.getKey(wall.getBlock()).toString();
+        source.sendSuccess(() -> Component.literal("A wall of " + laid + " columns of " + stone + " stands on the rim at "
+                + rim + ", " + ends + " blocks of rim between the points, " + height + " courses high and " + thickness
                 + " thick."), true);
         return laid;
+    }
+
+    /**
+     * The block the wall is built of: the one the caller named, or Angmar's own cobbled mountain stone, which is what
+     * the curtain pieces round the town are made of.
+     */
+    private static BlockState blockOf(CommandContext<CommandSourceStack> context) {
+        try {
+            return BlockStateArgument.getBlock(context, "block").getState();
+        } catch (IllegalArgumentException notNamed) {
+            return TolkienBlocks.COBBLED_MOUNTAIN_STONE.get().defaultBlockState();
+        }
     }
 
     /** The ground's own top block at a column: what a wall stands on. */
