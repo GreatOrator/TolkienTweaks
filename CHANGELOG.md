@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The crown reads after the steps.** The owner's `... steps crown stairs towers <stone>` parsed `crown` as a block
+          name and answered `Unknown block type 'minecraft:crown'`, because a staircase ended the command. The crown now
+          hangs under `steps`, so the words read in the order `steps`, `crown`, `stairs` or `slabs`, `towers`, stones.
+          **Not seen in a world:** compiled only.
 - **The crown reads with the towers after its slabs or stairs.** The owner typed `crown towers stairs` and the word
           `stairs` turned red, because a crown's slabs and stairs ended the command. `towers` now hangs under both of them,
           so `crown stairs towers <stone>` and `crown slabs towers <stone>` read, and the wall wears both. **Not seen in a

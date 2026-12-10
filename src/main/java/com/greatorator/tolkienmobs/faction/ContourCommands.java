@@ -156,6 +156,7 @@ public final class ContourCommands {
     private static LiteralArgumentBuilder<CommandSourceStack> stepsWord(RegisterCommandsEvent event) {
         return Commands.literal("steps")
                 .executes(ContourCommands::asGiven)
+                .then(crown(event))
                 .then(towersWord(event))
                 .then(stones(event));
     }
