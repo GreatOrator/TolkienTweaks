@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A contour wall takes the way round the shelf that is named, and its rim comes from the generator's own ground.**
+          The owner's points `4387 153 -8137` and `4427 153 -8104` stand either side of the crag's foot on the
+          shelf's north-east, so the shortest walk along the rim is a 361-column stub across that foot and not the
+          length of the shelf he wanted. `/tmwall` now takes an optional `via <point>` before the stones, and the
+          walk must pass it: with `via 4190 153 -7950` on the shelf's west the same command runs 1,106 columns round
+          the shelf. Two more faults made a wall look shorter than it was: the window the ground was read in stopped
+          48 blocks past the points, which cut the shelf's rim into pieces that did not join, and the rim was read
+          from the surface, so anything standing on the shelf cut it again - the window now grows until the shelf is
+          closed inside it (697 by 690 for these points) and the rim is read from the generator's own ground, the
+          same answer in every world and with no loaded chunks needed. **Not seen in a world:** compiled and drawn
+          only.
 - **A contour wall keeps to one piece of rim.** A rim comes in pieces - a build standing on the shelf cuts its level
           set, and the crag's own foot is a ring of its own - so a second point on another piece stopped the command with
           "the two points stand on two rims". The stretch now keeps to the piece the first point stands on and ends at

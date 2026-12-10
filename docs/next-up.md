@@ -23,20 +23,25 @@ doorway is one level through stone, and a run with a column that would drop more
 sweep. It applies where a curtain is walked, and the box the owner is laying by hand is skipped by that pass, so the walls
 inside it will not change until he places them himself. **Not seen in a world:** compiled only.
 
-**A wall can be drawn along the contour, 10 December 2026.** `/tmwall <from> <to> [level] [inset] [height] [thickness]`
-reads the ground round the two points for the shelf at `level` (or at the first point's own ground when no level is
+**A wall can be drawn along the contour, 10 December 2026.** `/tmwall <from> <to> [level] [inset] [height] [thickness] [via <point>]`
+reads the ground the world's own generator makes round the two points for the shelf at `level` (or at the first point's own ground when no level is
 given), takes the set of columns standing exactly at it, steps that set's rim in by `inset` blocks, and stands a wall of
 `height` courses and `thickness` blocks along the rim between the two points. Each column stands on its own ground, so a
 rim that crosses a slope is followed. Up to four stones can be named, each any block state, and they are drawn evenly as
 the wall is laid, one draw a block, so the wall reads as a mixed stone and not as courses; a stone named twice is drawn
 twice as often. With none named it lays the mod's cobbled mountain stone - the stone the curtain pieces round the town are
-made of. The two points are full positions; their y is only used to find the ground. The stretch is the shortest walk along the rim, and it keeps to the piece of rim the first point stands on: a rim comes in pieces where a build stands on the shelf or the crag's foot rings it, so a second point on another piece is snapped to the nearest cell of the first point's piece and the answer says so.
+made of. The two points are full positions; their y is only used to find the ground. The window the ground is read in grows until the shelf is closed inside it, so a window smaller than the shelf cannot cut its rim into pieces. The rim is read from the generator's own ground and not from the surface, so a build standing on the shelf cannot cut the shelf's level set, the same numbers give the same rim in every world, and no loaded chunks are needed. The stretch is the shortest walk along the rim, and it keeps to the piece of rim the first point stands on: where the crag's foot rings the shelf, a second point on another piece is snapped to the nearest cell of the first point's piece and the answer says so. Two points that stand close together have two ways round a closed rim and the short one is a stub, so `via <point>` makes the walk pass that point: the wall then runs the other way round, the length of the shelf.
 The thickness is taken into the shelf and never out over the drop: the rim is one cell wide, so a wall thickens to a
 side only when every cell it would take stands inside the inset line, and a cell with no such side stays one column
 thick. **A first try on the town's shelf:** stand over the shelf and run
 `/tmwall 4330 153 -7820 4190 153 -7950 152 2 4 2 tolkienmobs:cobbled_mountain_stone tolkienmobs:mossy_cobbled_mountain_stone` - the same trace drawn on this build's ground runs 234 columns round
 the shelf's south-west, steps the bay out with the rim, and keeps the second course inside the line at all 234 columns.
-**Not seen in a world:** compiled and drawn only.
+**The owner's own points, drawn 10 December 2026:**
+`/tmwall 4387 153 -8137 4427 153 -8104 152 2 7 3 tolkienmobs:cobbled_mountain_stone tolkienmobs:mossy_cobbled_mountain_stone`
+stands a stub of 361 columns: the two points sit either side of the crag's foot on the shelf's north-east, and the short
+way crosses that foot. With `via 4190 153 -7950` named on the shelf's west it runs 1,106 columns, the whole shelf, and
+comes back to the second point - the stretch the owner asked for. The window grew to 697 by 690 blocks before the shelf
+closed inside it. **Not seen in a world:** compiled and drawn only.
 
 **A chosen contour wall is recorded in code, 10 December 2026.** Once the owner has walked a `/tmwall` line and likes it, its
 numbers become one entry in `Contours.LINES` (in `faction/Contours`): a name, the two points, the level, the inset, the
