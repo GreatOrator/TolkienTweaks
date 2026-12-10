@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The contour wall thickens into the shelf, not out over the drop.** `/tmwall` took its inward side by looking for
+          another line cell two blocks away, and the rim is one cell wide, so the wall could thicken outward. It now
+          takes a side only when every cell it would lay stands inside the inset line, and stays one column thick where
+          neither side does. Checked on the drawing tool: 234 columns on the town's 152 shelf, none thin, none outside
+          the line. **Not seen in a world:** compiled and drawn only.
 - **A wall can be laid along the ground's own contour.** `/tmwall <from> <to> [level] [inset] [height] [thickness]`
           reads the shelf at the level between two points, steps its rim in by the inset, and stands a wall of the
           given height and thickness along the rim between them, every column on its own ground. It lays plain blocks,

@@ -29,9 +29,12 @@ given), takes the set of columns standing exactly at it, steps that set's rim in
 `height` courses and `thickness` blocks along the rim between the two points. Each column stands on its own ground, so a
 rim that crosses a slope is followed. The block is Angmar's grey stone for now. The two points are full positions; their
 y is only used to find the ground. The stretch is the shortest walk along the rim, so two points on two rims are refused.
-**A first try on the town's shelf:** stand over the shelf and run
-`/tmwall 4330 153 -7820 4190 153 -7950 152 2 4 1` - the same trace drawn on this build's ground runs 234 columns round
-the shelf's south-west and steps the bay out with the rim. **Not seen in a world:** compiled and drawn only.
+The thickness is taken into the shelf and never out over the drop: the rim is one cell wide, so a wall thickens to a
+side only when every cell it would take stands inside the inset line, and a cell with no such side stays one column
+thick. **A first try on the town's shelf:** stand over the shelf and run
+`/tmwall 4330 153 -7820 4190 153 -7950 152 2 4 2` - the same trace drawn on this build's ground runs 234 columns round
+the shelf's south-west, steps the bay out with the rim, and keeps the second course inside the line at all 234 columns.
+**Not seen in a world:** compiled and drawn only.
 
 **To look at it:** `./gradlew runClient` (it runs from the source, so do not use `build/libs`), load `Chapter 2`,
 `/tmtp carndum` onto the apron's south at 4,336, 158, -7,823, then walk out of the town to each pad. **What to judge:**

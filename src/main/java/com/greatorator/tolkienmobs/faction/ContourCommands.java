@@ -17,6 +17,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
+import javax.annotation.Nullable;
+
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
@@ -55,6 +57,8 @@ public final class ContourCommands {
     private static final int REACH = 48;
     /** The wall's block until a caller can name one: Angmar's own grey stone. */
     private static final BlockState WALL = Blocks.STONE_BRICKS.defaultBlockState();
+    /** The side a wall takes when neither side of the rim is shelf all the way through: it stays one thick. */
+    private static final int[] NO_SIDE = {0, 0};
     /** The most columns a rim may have and still be laid in one command. */
     private static final int MOST = 4096;
 
@@ -157,8 +161,11 @@ public final class ContourCommands {
             int x = minX + cell / deep;
             int z = minZ + cell % deep;
             // The inside of the rim is the way the wall thickens, read from the line's own run.
-            int[] inward = inward(line, wide, deep, path, step);
-            for (int thick = 0; thick < thickness; thick++) {
+            int[] inward = inward(inner, wide, deep, path, step, thickness);
+            // A cell whose two sides both leave the shelf is one column thick, so nothing is ever laid over the drop.
+            int layers = inward == null ? 1 : thickness;
+            if (inward == null) inward = NO_SIDE;
+            for (int thick = 0; thick < layers; thick++) {
                 int bx = x + inward[0] * thick;
                 int bz = z + inward[1] * thick;
                 if (!level.hasChunkAt(bx, bz)) break;
@@ -277,8 +284,14 @@ public final class ContourCommands {
     /**
      * The way a wall thickens at one cell of the rim: the line's own run turned a quarter, taken to the side the shelf
      * lies on.
+     * <p>
+     * The rim is one cell wide, so looking for another rim cell beside it answered nothing and the wall thickened
+     * outward, on the drop, where the owner saw it would. The inset line's own inside is what is read instead: the wall
+     * thickens into a side only when every cell it would take there stands inside the line, and a cell whose two sides
+     * both fail is left one column thick rather than laid out on the lip.
      */
-    private static int[] inward(boolean[] line, int wide, int deep, int[] path, int step) {
+    @Nullable
+    private static int[] inward(boolean[] inside, int wide, int deep, int[] path, int step, int thickness) {
         int before = path[Math.max(0, step - 2)];
         int after = path[Math.min(path.length - 1, step + 2)];
         int runX = Integer.signum(after / deep - before / deep);
@@ -287,9 +300,20 @@ public final class ContourCommands {
         if (side[0] == 0 && side[1] == 0) side = new int[]{1, 0};
         int x = path[step] / deep;
         int z = path[step] % deep;
-        int nx = x + side[0] * 2;
-        int nz = z + side[1] * 2;
-        if (nx >= 0 && nz >= 0 && nx < wide && nz < deep && line[nx * deep + nz]) return side;
-        return new int[]{-side[0], -side[1]};
+        if (holdsShelf(inside, wide, deep, x, z, side[0], side[1], thickness)) return side;
+        if (holdsShelf(inside, wide, deep, x, z, -side[0], -side[1], thickness)) return new int[]{-side[0], -side[1]};
+        return null;
+    }
+
+    /** Whether every cell the wall would take on one side stands on the shelf, the rim's own cell included. */
+    private static boolean holdsShelf(boolean[] inside, int wide, int deep, int x, int z, int stepX, int stepZ,
+                                      int thickness) {
+        for (int away = 0; away < thickness; away++) {
+            int nx = x + stepX * away;
+            int nz = z + stepZ * away;
+            if (nx < 0 || nz < 0 || nx >= wide || nz >= deep) return false;
+            if (!inside[nx * deep + nz]) return false;
+        }
+        return true;
     }
 }
