@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The contour wall takes up to four stones and mixes them evenly.** `/tmwall` now closes with `block`, `block2`,
+          `block3` and `block4`, each any block state, and every block it lays draws one of them at even weight, so a
+          wall can wear the varied stone Angmar uses instead of one flat block. A stone named twice is drawn twice as
+          often; with none named it lays the mod's cobbled mountain stone. **Not seen in a world:** compiled only.
 - **The contour wall takes the stone it is told to use.** `/tmwall` ends with a block argument - any block state -
           so a wall can be built in the stone the rest of Angmar uses; with no block named it lays the mod's own cobbled
           mountain stone, which is what the curtain pieces round the town are made of, instead of grey stone bricks.

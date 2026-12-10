@@ -22,8 +22,10 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import javax.annotation.Nullable;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Deque;
+import java.util.List;
 import java.util.function.Predicate;
 
 import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
@@ -43,9 +45,10 @@ import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
  * ground under the first point when no level is given. The stone defaults to the mod's own cobbled mountain stone, which
  * is what the curtain pieces round the town are made of.
  * <p>
- * One root, {@code /tmwall <from> <to> [level] [inset] [height] [thickness] [block]}, where the block is any block state
- * and is Angmar's own cobbled mountain stone when it is not named. It answers to the same caller the other arrangement
- * commands do: a gamemaster-level operator, or a player in creative.
+ * One root, {@code /tmwall <from> <to> [level] [inset] [height] [thickness] [block] [block2] [block3] [block4]}, where
+ * each block is any block state, up to four are mixed evenly as the wall is laid, and Angmar's own cobbled mountain stone
+ * is what is laid when none is named. It answers to the same caller the other arrangement commands do: a gamemaster-level
+ * operator, or a player in creative.
  * <p>
  * <b>Not seen in a world:</b> the trace is drawn and the code compiles; no wall has been stood by it yet.
  */
@@ -61,6 +64,8 @@ public final class ContourCommands {
     private static final int REACH = 48;
     /** The side a wall takes when neither side of the rim is shelf all the way through: it stays one thick. */
     private static final int[] NO_SIDE = {0, 0};
+    /** The block arguments, in the order the command takes them, so the wall can be built of up to four stones. */
+    private static final String[] BLOCK_ARGUMENTS = {"block", "block2", "block3", "block4"};
     /** The most columns a rim may have and still be laid in one command. */
     private static final int MOST = 4096;
 
@@ -84,20 +89,30 @@ public final class ContourCommands {
                                                                 IntegerArgumentType.getInteger(context, "height"), 1))
                                                         .then(Commands.argument("thickness",
                                                                         IntegerArgumentType.integer(1, 8))
-                                                                .executes(context -> wall(context, level(context),
-                                                                        inset(context),
-                                                                        IntegerArgumentType.getInteger(context, "height"),
-                                                                        IntegerArgumentType.getInteger(
-                                                                                context, "thickness")))
-                                                                .then(Commands.argument("block",
-                                                                                BlockStateArgument.block(
-                                                                                        event.getBuildContext()))
-                                                                        .executes(context -> wall(context,
-                                                                                level(context), inset(context),
-                                                                                IntegerArgumentType.getInteger(
-                                                                                        context, "height"),
-                                                                                IntegerArgumentType.getInteger(
-                                                                                        context, "thickness")))))))))));
+                                                                .executes(ContourCommands::asGiven)
+                                                                .then(Commands.argument("block", blockArgument(event))
+                                                                        .executes(ContourCommands::asGiven)
+                                                                        .then(Commands.argument("block2",
+                                                                                        blockArgument(event))
+                                                                                .executes(ContourCommands::asGiven)
+                                                                                .then(Commands.argument("block3",
+                                                                                                blockArgument(event))
+                                                                                        .executes(ContourCommands::asGiven)
+                                                                                        .then(Commands.argument("block4",
+                                                                                                        blockArgument(event))
+                                                                                                .executes(ContourCommands::asGiven))))))))))));
+    }
+
+    /** One block argument: any block state, properties and all. */
+    private static BlockStateArgument blockArgument(RegisterCommandsEvent event) {
+        return BlockStateArgument.block(event.getBuildContext());
+    }
+
+    /** The wall at the point of the command where every argument it needs is named. */
+    private static int asGiven(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        return wall(context, level(context), inset(context),
+                IntegerArgumentType.getInteger(context, "height"),
+                IntegerArgumentType.getInteger(context, "thickness"));
     }
 
     private static int level(CommandContext<CommandSourceStack> context) {
@@ -165,7 +180,7 @@ public final class ContourCommands {
             return 0;
         }
 
-        BlockState wall = blockOf(context);
+        List<BlockState> stones = stonesOf(context);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int stood = 0;
         for (int step = 0; step < path.length; step++) {
@@ -184,7 +199,7 @@ public final class ContourCommands {
                 int top = surface(level, bx, bz);
                 for (int course = 1; course <= height; course++) {
                     cursor.set(bx, top + course, bz);
-                    level.setBlock(cursor, wall, 2);
+                    level.setBlock(cursor, stones.get(level.getRandom().nextInt(stones.size())), 2);
                 }
                 stood++;
             }
@@ -192,7 +207,14 @@ public final class ContourCommands {
         int laid = stood;
         int rim = at;
         int ends = path.length;
-        String stone = BuiltInRegistries.BLOCK.getKey(wall.getBlock()).toString();
+        StringBuilder named = new StringBuilder();
+        for (BlockState stone : stones) {
+            String id = BuiltInRegistries.BLOCK.getKey(stone.getBlock()).toString();
+            if (named.indexOf(id) >= 0) continue;
+            if (named.length() > 0) named.append(", ");
+            named.append(id);
+        }
+        String stone = named.toString();
         source.sendSuccess(() -> Component.literal("A wall of " + laid + " columns of " + stone + " stands on the rim at "
                 + rim + ", " + ends + " blocks of rim between the points, " + height + " courses high and " + thickness
                 + " thick."), true);
@@ -200,15 +222,23 @@ public final class ContourCommands {
     }
 
     /**
-     * The block the wall is built of: the one the caller named, or Angmar's own cobbled mountain stone, which is what
-     * the curtain pieces round the town are made of.
+     * The stones the wall is built of: up to four the caller named, or Angmar's own cobbled mountain stone - which is
+     * what the curtain pieces round the town are made of - when none is named.
+     * <p>
+     * The stones are picked evenly as the wall is laid, one draw a block, so a wall of two stones reads as a mix and not
+     * as courses. A stone named twice is drawn twice as often.
      */
-    private static BlockState blockOf(CommandContext<CommandSourceStack> context) {
-        try {
-            return BlockStateArgument.getBlock(context, "block").getState();
-        } catch (IllegalArgumentException notNamed) {
-            return TolkienBlocks.COBBLED_MOUNTAIN_STONE.get().defaultBlockState();
+    private static List<BlockState> stonesOf(CommandContext<CommandSourceStack> context) {
+        List<BlockState> stones = new ArrayList<>(4);
+        for (String name : BLOCK_ARGUMENTS) {
+            try {
+                stones.add(BlockStateArgument.getBlock(context, name).getState());
+            } catch (IllegalArgumentException notNamed) {
+                // That argument is not part of this call: a wall may name one stone and no more.
+            }
         }
+        if (stones.isEmpty()) stones.add(TolkienBlocks.COBBLED_MOUNTAIN_STONE.get().defaultBlockState());
+        return stones;
     }
 
     /** The ground's own top block at a column: what a wall stands on. */
