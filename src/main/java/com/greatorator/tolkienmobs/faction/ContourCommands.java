@@ -2,18 +2,24 @@ package com.greatorator.tolkienmobs.faction;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.blocks.BlockInput;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -24,6 +30,8 @@ import javax.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.function.Predicate;
 
 import static com.greatorator.tolkienmobs.TolkienMobsMain.MODID;
@@ -69,6 +77,22 @@ public final class ContourCommands {
 
     /** The block arguments, in the order the command takes them, so the wall can be built of up to four stones. */
     private static final String[] BLOCK_ARGUMENTS = {"block", "block2", "block3", "block4"};
+
+    /** The short names of the same four stones, so a wall of four fits inside chat's character cap. */
+    private static final String[] SHORT_ARGUMENTS = {"stone", "stone2", "stone3", "stone4"};
+
+    /** A short name for a stone of the mountain set: the wall's own kit, spelled so four of them fit one command. */
+    private static final Map<String, String> SHORT_STONES = Map.of(
+            "stone", "mountain_stone",
+            "cobbled", "cobbled_mountain_stone",
+            "mossy_cobbled", "mossy_cobbled_mountain_stone",
+            "bricks", "mountain_stone_bricks",
+            "mossy_bricks", "mossy_mountain_stone_bricks",
+            "cracked", "cracked_mountain_stone_bricks",
+            "smooth", "smooth_mountain_stone");
+
+    private static final SimpleCommandExceptionType NOT_A_STONE =
+            new SimpleCommandExceptionType(Component.literal("That short name is not a stone of the mountain set."));
 
     private ContourCommands() {
     }
@@ -168,7 +192,29 @@ public final class ContourCommands {
     private static LiteralArgumentBuilder<CommandSourceStack> towersWord(RegisterCommandsEvent event) {
         return Commands.literal("towers")
                 .executes(ContourCommands::asGiven)
+                .then(names(event))
                 .then(stones(event));
+    }
+
+    /**
+     * The stones by a short name: {@code stone}, {@code cobbled}, {@code mossy_cobbled}, {@code bricks},
+     * {@code mossy_bricks}, {@code cracked} or {@code smooth}, each the mod's own block of the mountain set.
+     * <p>
+     * They hang under {@code towers} and not beside the block arguments, so a word that is also a subcommand - {@code
+     * gate}, {@code crown} - still reads as that subcommand. A full block id reads here too.
+     */
+    private static RequiredArgumentBuilder<CommandSourceStack, String> names(RegisterCommandsEvent event) {
+        RequiredArgumentBuilder<CommandSourceStack, String> chain = null;
+        for (int index = SHORT_ARGUMENTS.length - 1; index >= 0; index--) {
+            RequiredArgumentBuilder<CommandSourceStack, String> node =
+                    Commands.argument(SHORT_ARGUMENTS[index], StringArgumentType.word())
+                            .suggests((context, builder) ->
+                                    SharedSuggestionProvider.suggest(SHORT_STONES.keySet(), builder));
+            node.executes(ContourCommands::asGiven);
+            if (chain != null) node.then(chain);
+            chain = node;
+        }
+        return chain;
     }
 
     /** The stones of a wall, each an optional block argument hung under the one before it. */
@@ -295,7 +341,8 @@ public final class ContourCommands {
      * The stones are picked evenly as the wall is laid, one draw a block, so a wall of two stones reads as a mix and not
      * as courses. A stone named twice is drawn twice as often.
      */
-    private static List<BlockState> stonesOf(CommandContext<CommandSourceStack> context) {
+    private static List<BlockState> stonesOf(CommandContext<CommandSourceStack> context)
+            throws CommandSyntaxException {
         List<BlockState> stones = new ArrayList<>(BLOCK_ARGUMENTS.length);
         for (String name : BLOCK_ARGUMENTS) {
             try {
@@ -304,7 +351,28 @@ public final class ContourCommands {
                 // That argument is not part of this call: a wall may name one stone and no more.
             }
         }
+        for (String name : SHORT_ARGUMENTS) {
+            String given;
+            try {
+                given = StringArgumentType.getString(context, name);
+            } catch (IllegalArgumentException notNamed) {
+                continue;
+            }
+            BlockState stone = shortStone(given);
+            if (stone == null) throw NOT_A_STONE.create();
+            stones.add(stone);
+        }
         if (stones.isEmpty()) stones.add(COBBLED_MOUNTAIN_STONE.get().defaultBlockState());
         return stones;
+    }
+
+    /** The stone a short name or a block id stands for, or null when neither knows it. A bare name is the mod's own. */
+    @Nullable
+    private static BlockState shortStone(String given) {
+        String id = SHORT_STONES.getOrDefault(given.toLowerCase(Locale.ROOT), given);
+        Identifier key = Identifier.tryParse(id.indexOf(':') >= 0 ? id : MODID + ":" + id);
+        if (key == null) return null;
+        return BuiltInRegistries.BLOCK.getOptional(ResourceKey.create(Registries.BLOCK, key))
+                .map(block -> block.defaultBlockState()).orElse(null);
     }
 }

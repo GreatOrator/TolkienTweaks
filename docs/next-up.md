@@ -16,8 +16,13 @@ mountain stone bricks, the marker slab to a cobbled mountain stone - and every a
 a tower never clears the ground or the wall about it. `/tmwall ... towers` stands one on each end of the wall, one every
 100 columns, and one either side of the gate three columns past the bottom step. The wall is laid through the tower's own
 wall of the same stone and leaves only the tower's 3 by 3 room alone, so the two meet with no gap, and the tower is placed
-after the wall so its own blocks settle where they overlap. A recorded line keeps the flag. **Not seen in a world:**
-compiled only.
+after the wall so its own blocks settle where they overlap. A recorded line keeps the flag.
+
+**A wall's stones have short names, 10 December 2026.** Four block ids ran to 269 characters and chat cut the fourth off
+at its 256 cap, so `towers` takes short words after it: `stone`, `cobbled`, `mossy_cobbled`, `bricks`, `mossy_bricks`,
+`cracked`, `smooth`, each a block of the mountain set, and a full id reads there too with `tolkienmobs:` left off when
+none is named. The owner's command reads in 154 characters with the same four stones. The words sit under `towers` and
+not beside the block arguments, so `gate` and `crown` still read as themselves. **Not seen in a world:** compiled only.
 
 **Pick up here, 10 December 2026: the shelf's shape stands, and the owner's walk of the town's stair is the next thing.**
 Nothing is uncommitted; `main` is 66 commits ahead of `origin/main` and none of them is pushed. The build draws the

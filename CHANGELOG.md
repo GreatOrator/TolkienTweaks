@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A wall's stones have short names, so four of them fit one command.** The owner's four stone ids ran to 269
+          characters and chat cut the fourth off at its 256 cap. `towers` now takes short words after it -
+          `stone`, `cobbled`, `mossy_cobbled`, `bricks`, `mossy_bricks`, `cracked`, `smooth` - each the mod's own block of
+          the mountain set, and the same four stones read in 154 characters. A full block id reads there too, with
+          `tolkienmobs:` left off when none is named. The words hang under `towers` and not beside the block arguments, so
+          `gate` and `crown` still read as themselves. **Not seen in a world:** compiled only.
 - **The crown reads after the steps.** The owner's `... steps crown stairs towers <stone>` parsed `crown` as a block
           name and answered `Unknown block type 'minecraft:crown'`, because a staircase ended the command. The crown now
           hangs under `steps`, so the words read in the order `steps`, `crown`, `stairs` or `slabs`, `towers`, stones.
