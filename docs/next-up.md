@@ -14,7 +14,17 @@ laid. The castle is the one fixed reference the layout is laid against. The pins
 tables, so an emptied box lays them again. The pieces are copied into `Chapter 2`'s
 `generated/minecraft/structure/carndum/`, thirty files, which a structure block loads as `carndum/<file>`, and 2,970
 chunks of the box were taken out of `Chapter 2` on 9 December 2026 (`run/chunk-trim-backup/20261209-150046`), so the
-ground is made again from the seed. The north of Angmar stands on a stepped shelf at 152 now (`ArdaMap.carnDumShelf`), terraced up from the plain, so the castle, Urugarth, Himbar, the barrow and the camps all sit on the high ground and the crag rises out of it. **What to judge next:** that the world raises nothing in the box but the castle, and
+ground is made again from the seed. The north of Angmar stands on a stepped shelf at 152 now (`ArdaMap.carnDumShelf`), terraced up from the plain, so the castle, Urugarth, Himbar, the barrow and the camps all sit on the high ground and the crag rises out of it.
+
+**The ground is cleared again for the shelf's new shape, 10 December 2026.** The shape is recorded in
+`docs/carn-dum-look.md` - five pads, the castle's at the north, 2 courses a step over 14 blocks - and its box is
+x 3,536..4,927 by z -8,928..-7,265: 9,069 chunks were taken out of `Chapter 2` there
+(`run/chunk-trim-backup/20261209-171753`) and the castle's record came out of `sites.dat`
+(`run/chunk-trim-backup/sites-before-20261209-171817.dat`), so the world makes the new ground and seats the castle on it
+again. **Do not open the world for this until `carnDumShelf` lays the recorded shape:** it still lays the square box of
+9 December, so ground made now would be the old shelf and the trim would be wasted.
+
+**What to judge next:** that the world raises nothing in the box but the castle, and
 that the castle's mound still joins the plain. **Not seen in a world:** compiled only.
 
 **Back at Carn Dum, 9 December 2026: the castle is pinned and raised, and the owner walks it to tune the build.**

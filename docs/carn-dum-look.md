@@ -72,6 +72,22 @@ ground pale and its water blue.
 - **Not code yet.** Nothing in `ArdaMap` reads any of this - `carnDumShelf` still lays the square box of 9 December, and
   the next pass replaces it with the pads above.
 
+### The trim box, and the ground it clears
+
+The shape's raised ground runs **x 3,564..4,909 by z -8,897..-7,293** - 1,346 by 1,605 blocks - and the box that covers
+it with a chunk of margin is **x 3,536..4,927 by z -8,928..-7,265**, 1,392 by 1,664 blocks and 9,048 chunks. The north
+reach is the long one: the drawn plain there is 71 to 76, so the foot needs some 560 blocks of terraces to come down from
+152, where the south-east foot meets ground at 150 and stops after a step or two.
+
+**Cleared, 10 December 2026:** 9,069 chunks were taken out of `Chapter 2` inside that box - 60.3 MB of region files down
+to 16.1 MB - and copied first to `run/chunk-trim-backup/20261209-171753`. None is left inside it and 4,977 chunks are
+kept outside it. The castle's own record was taken out of `sites.dat`, 61 records down to 60, so the world seats the
+castle again on the new ground; that file is copied to `run/chunk-trim-backup/sites-before-20261209-171817.dat`.
+
+**The box is cleared ahead of the code.** `carnDumShelf` still lays the square box of 9 December, so a world opened now
+would make the old shelf again inside the cleared ground and the trim would have to be done a second time. Open it only
+on a build whose shelf lays the pads above.
+
 ## What arrived
 
 The owner found a castle and dropped it in as

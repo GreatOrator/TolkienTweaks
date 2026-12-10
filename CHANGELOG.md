@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The ground under the new shelf is cleared, so its steps do not end in a wall where the old plain stands.** The
+          shape recorded on 10 December raises ground over x 3,564..4,909 by z -8,897..-7,293, so its box is
+          x 3,536..4,927 by z -8,928..-7,265 and 9,069 chunks of `Chapter 2` were taken out of it - 60.3 MB of region
+          files down to 16.1 MB, copied first to `run/chunk-trim-backup/20261209-171753` - which keeps 4,977 chunks
+          outside it. The castle's record came out of `sites.dat` (61 down to 60), so the world seats it again on the new
+          ground. Nothing reads the new shape yet: `carnDumShelf` still lays the square box, so the world must not be
+          opened until it does.
 - **The shelf's shape is recorded before any code: one pad each for five places, the castle's at the north.** The
           square box of 9 December read too squared where its steps met the drawing, so three outlines were drawn from the
           drawing's ground and the owner chose the last: the castle's pad at 152 on the north of the mass, Urugarth 138,
