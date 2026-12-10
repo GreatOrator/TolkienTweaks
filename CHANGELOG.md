@@ -2,7 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-
+- **A contour wall stands on the made ground and sweeps its foot.** The owner's first run stood single columns twice the
+          height he asked for. Two causes: the foot was read from the surface, so a boulder, a snow layer or a bush under
+          one column raised that column alone, and a column the rim reached twice was laid twice, the second wall on top
+          of the first. The foot is the ground the generator makes now, so the top follows the shelf and not the litter on
+          it; a column reached twice is laid once; the wall's own column is emptied two courses above its top, so a
+          re-run clears an old spike; and plants and snow are swept from a circle of five blocks round each column, while
+          the ground and any boulder stay. **Not seen in a world:** compiled only.
 - **A contour wall needs no loaded chunks.** The command refused a point whose chunk was not loaded - it read every
           point with the argument that checks loading - which answered "position is not loaded" for a via point 250 blocks
           out along the shelf he is walling. Every point is read as plain numbers now, the level comes from the

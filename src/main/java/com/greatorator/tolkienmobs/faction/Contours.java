@@ -1,10 +1,12 @@
 package com.greatorator.tolkienmobs.faction;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -15,6 +17,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 import java.util.function.Predicate;
 
 import static com.greatorator.tolkienmobs.init.TolkienBlocks.COBBLED_MOUNTAIN_STONE;
@@ -249,9 +253,19 @@ public final class Contours {
         return marks;
     }
 
+    /** How far round each wall column the plants and the snow are swept away from the ground. */
+    public static final int BROOM = 5;
+
     /**
      * Stands a wall on the ground under every column of a traced rim, thickening into the shelf and drawing the stones
      * block by block.
+     * <p>
+     * The wall's foot is the ground the generator makes, not the top of whatever stands on it: a boulder, a snow layer or
+     * a bush under one column used to raise that column's base, and the wall came out with spikes two courses for one.
+     * The base is the made ground now, so the top of the wall follows the shelf and not the litter on it. The column the
+     * wall stands in is emptied first, so no boulder is left inside the stone, and plants and snow are swept from the
+     * ground five blocks round it ({@link #BROOM}), so nothing leans against the new wall and nothing stands on its foot.
+     * A column reached twice is laid once, so a wall that laps over itself cannot stack two walls on one spot.
      * <p>
      * A column the skip test refuses is left alone, which is how a recorded line keeps out of the ground the owner lays
      * by hand. The stone is drawn from the world's own random, so a mixed wall reads as a mix and each world differs.
@@ -261,8 +275,12 @@ public final class Contours {
     public static int lay(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
                           Predicate<BlockPos> skip) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        Set<Long> laid = new HashSet<>();
         int stood = 0;
         for (Stop stop : stops) {
+            cursor.set(stop.x(), 0, stop.z());
+            boolean held = skip.test(cursor);
+            if (!held) broom(level, cursor, stop.x(), stop.z(), height, skip);
             int layers = stop.thick() ? thickness : 1;
             for (int thick = 0; thick < layers; thick++) {
                 int bx = stop.x() + stop.inwardX() * thick;
@@ -272,7 +290,15 @@ public final class Contours {
                 if (!level.hasChunkAt(bx, bz)) level.getChunk(bx >> 4, bz >> 4);
                 cursor.set(bx, 0, bz);
                 if (skip.test(cursor)) break;
-                int top = surface(level, bx, bz);
+                if (!laid.add(((long) bx << 32) ^ (bz & 0xFFFFFFFFL))) continue;
+                int top = made(level, bx, bz);
+                // Two courses of headroom are emptied above the foot as well as the courses the wall takes: a wall laid
+                // before the spikes were fixed leaves a column standing twice the height, and a second run clears it.
+                for (int y = top + 1; y <= top + height + height; y++) {
+                    cursor.set(bx, y, bz);
+                    if (level.getBlockState(cursor).isAir()) continue;
+                    level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                }
                 for (int course = 1; course <= height; course++) {
                     cursor.set(bx, top + course, bz);
                     level.setBlock(cursor, stones.get(level.getRandom().nextInt(stones.size())), 2);
@@ -281,6 +307,36 @@ public final class Contours {
             }
         }
         return stood;
+    }
+
+    /**
+     * Sweeps plants and snow from the ground round one wall column, from the made ground up to the wall's own height.
+     * <p>
+     * A block is swept when it holds nothing against motion - a tuft, a flower, a fallen leaf - or when it is snow, which
+     * lies in layers over the shelf. The ground itself and any boulder in it are left: only the litter goes. A column the
+     * skip test refuses is not swept, and neither is a column within one block of it, so the owner's hand-laid ground is
+     * never touched.
+     */
+    private static void broom(ServerLevel level, BlockPos.MutableBlockPos cursor, int bx, int bz, int height,
+                              Predicate<BlockPos> skip) {
+        for (int dx = -BROOM; dx <= BROOM; dx++) {
+            for (int dz = -BROOM; dz <= BROOM; dz++) {
+                if (dx * dx + dz * dz > BROOM * BROOM) continue;
+                int x = bx + dx;
+                int z = bz + dz;
+                if (!level.hasChunkAt(x, z)) continue;
+                cursor.set(x, 0, z);
+                if (skip.test(cursor)) continue;
+                int ground = made(level, x, z);
+                for (int y = ground + 1; y <= ground + height; y++) {
+                    cursor.set(x, y, z);
+                    BlockState state = level.getBlockState(cursor);
+                    if (state.isAir()) continue;
+                    if (!state.is(BlockTags.SNOW) && !state.getCollisionShape(level, cursor).isEmpty()) continue;
+                    level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
     }
 
     /** The stones a line names, in order: an unknown id is left out, and a line that names none wears the mod's stone. */
