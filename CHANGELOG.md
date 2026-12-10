@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A tower is grounded on a stepping rim, and the wall's three words come in any order.** Two reads of the tower
+          code found one fault and one gap. The fault: a tower was seated on the ground under its centre column alone, and
+          a rim steps, so a corner of its 9 blocks could hang over a lower course with air under it. It now carries a
+          skirt - the wall's stone run down under its whole footprint, from the base to the ground under each column, at
+          most eight courses (`TOWER_SKIRT`) - so no corner floats and no gap shows under it, and the door stays at the
+          wall walk's foot because the base is still the centre column's ground. The gap: a tower stood in the box the
+          owner lays by hand, because the recorded walls passed their hand-built check to the wall and not to the towers;
+          they pass it to both now. The three words `steps`, `crown` and `towers` were chained one way each, so
+          `crown steps` and `steps towers` turned red; they now read in any order, each at most once, with the stones
+          last. Three more things read with them: a tower beside a gate now stands three columns clear of the bottom step
+          counted to its near stone, not from its centre, so it no longer stands on the stair; a stop with no way inward
+          no longer clears the whole wall; and a short stone name reads anywhere a block name does, and not only after
+          `towers`. **Not seen in a world:** compiled only - no tower has been stood and no word order typed in a client.
 - **The tower's doorway stays open however thick the wall is.** The wall was laid through the tower's wall and only the
           tower's 3 by 3 room was left alone, so a wall three thick reached the tunnel behind the door - the door stands
           one block from the tower's centre and its tunnel runs two blocks on to the tower's outer face - and filled it

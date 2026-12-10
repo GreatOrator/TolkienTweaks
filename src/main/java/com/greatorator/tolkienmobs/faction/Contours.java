@@ -140,6 +140,11 @@ public final class Contours {
      * it. The lane along that line is kept clear of the wall however thick the wall is.
      */
     public static final int TOWER_DOOR = 3;
+    /**
+     * How many courses the stone under a tower may run down to meet the ground. The rim steps with the ground, so the
+     * ground under the tower's own 9 blocks can stand lower than the column it is seated on; the skirt closes that gap.
+     */
+    public static final int TOWER_SKIRT = 8;
 
     /** One column of a traced rim: where it stands, and the way the wall thickens there. */
     public record Stop(int x, int z, int inwardX, int inwardZ, boolean thick) {
@@ -564,7 +569,9 @@ public final class Contours {
         wanted.add(length - 1);
         for (int index = TOWER_SPACING; index < length - 1; index += TOWER_SPACING) wanted.add(index);
         if (gate > 0 && gateAt >= 0) {
-            int beside = (gate - 1) / 2 + STEPS_CLEAR + (steps ? Math.max(height - 1, 0) : 0) + TOWER_BESIDE_GATE;
+            int bottom = (gate - 1) / 2 + STEPS_CLEAR + (steps ? Math.max(height - 1, 0) : 0);
+            // Three columns clear of the bottom step, then the tower's own half, so its near stone stands three from it.
+            int beside = bottom + TOWER_BESIDE_GATE + TOWER_REACH;
             if (gateAt - beside >= 0) wanted.add(gateAt - beside);
             if (gateAt + beside < length) wanted.add(gateAt + beside);
         }
@@ -605,6 +612,8 @@ public final class Contours {
                 int dx = column.getX() - tower[0];
                 int dz = column.getZ() - tower[1];
                 if (Math.abs(dx) <= TOWER_CORE && Math.abs(dz) <= TOWER_CORE) return true;
+                // A stop with no way inward has no lane: only its room is left alone.
+                if (tower[2] == 0 && tower[3] == 0) continue;
                 int along = dx * tower[2] + dz * tower[3];
                 int across = dx * tower[3] - dz * tower[2];
                 if (across == 0 && along >= 0 && along <= lane) return true;
@@ -615,28 +624,59 @@ public final class Contours {
 
     /**
      * Stands the towers, each turned so its door looks into the shelf, on the ground the generator makes under the column
-     * the tower stands on.
+     * the tower stands on, with a skirt of stone down to the ground under its whole footprint.
      * <p>
      * The Carn Dum copy carries no air, so a tower writes its own blocks and never clears the ground or the wall about it.
      * The wall leaves only the tower's room and its doorway alone ({@link #inTowers(List, List, int)}), so the wall runs
      * into the tower's wall, no gap is left between them, and the door still opens.
      *
+     * @param held a column the owner lays by hand, where no tower stands
      * @return the towers stood
      */
-    public static int towers(ServerLevel level, List<Stop> stops, List<Integer> spots) {
+    public static int towers(ServerLevel level, List<Stop> stops, List<Integer> spots, Predicate<BlockPos> held) {
         if (spots.isEmpty()) return 0;
         Identifier id = Identifier.tryParse(TOWER);
         if (id == null) return 0;
         StructureTemplate template = level.getStructureManager().get(id).orElse(null);
         if (template == null) return 0;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int stood = 0;
         for (int index : spots) {
             Stop stop = stops.get(index);
-            if (!level.hasChunkAt(stop.x(), stop.z())) level.getChunk(stop.x() >> 4, stop.z() >> 4);
+            cursor.set(stop.x(), 0, stop.z());
+            // A tower in the ground the owner lays by hand is his to place.
+            if (held.test(cursor)) continue;
             Rotation turn = turn(stop.inwardX(), stop.inwardZ());
-            BlockPos origin = seat(template, stop.x(), made(level, stop.x(), stop.z()) + 1, stop.z(), turn);
-            template.placeInWorld(level, origin, origin,
-                    new StructurePlaceSettings().setRotation(turn).setIgnoreEntities(true), level.getRandom(), 2);
+            StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(turn).setIgnoreEntities(true);
+            int base = made(level, stop.x(), stop.z()) + 1;
+            BlockPos origin = seat(template, stop.x(), base, stop.z(), turn);
+            BoundingBox box = template.getBoundingBox(settings, BlockPos.ZERO);
+            int across = box.maxX() - box.minX() + 1;
+            int deep = box.maxZ() - box.minZ() + 1;
+            for (int x = 0; x < across; x += 8) {
+                for (int z = 0; z < deep; z += 8) {
+                    int at = origin.getX() + x;
+                    int be = origin.getZ() + z;
+                    if (!level.hasChunkAt(at, be)) level.getChunk(at >> 4, be >> 4);
+                }
+            }
+            // The rim steps, so the ground under the tower's own 9 blocks can stand a course or two below the column the
+            // tower is seated on. The skirt runs the wall's stone down to the ground under every column of the footprint,
+            // so no corner of the tower hangs in the air and no gap shows under it. Past the skirt's depth the ground is
+            // a cliff and the tower stands on its own stone.
+            for (int x = 0; x < across; x++) {
+                for (int z = 0; z < deep; z++) {
+                    int at = origin.getX() + x;
+                    int be = origin.getZ() + z;
+                    int ground = made(level, at, be);
+                    for (int y = Math.max(ground + 1, base - TOWER_SKIRT); y < base; y++) {
+                        cursor.set(at, y, be);
+                        if (!level.getBlockState(cursor).isAir()) continue;
+                        level.setBlock(cursor, COBBLED_MOUNTAIN_STONE.get().defaultBlockState(), 2);
+                    }
+                }
+            }
+            template.placeInWorld(level, origin, origin, settings, level.getRandom(), 2);
             stood++;
         }
         return stood;

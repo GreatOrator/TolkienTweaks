@@ -32,6 +32,20 @@ and the lane on the door's side clear, from the centre out to 3 and, past that, 
 is open at any thickness. The wall still runs into the tower's wall either side of the door. **Not seen in a world:**
 compiled only.
 
+**Towers are grounded, and the words are free, 10 December 2026.** A read of the tower code before a rebuild found a
+float: a tower was seated on the ground under its centre column alone, and the town's rim is a stair of one step per
+seven blocks, so a corner of its 9 blocks could stand a course or two over air. `Contours.TOWER_SKIRT` is 8: the wall's
+cobbled mountain stone runs down under every column of the tower's footprint, from its base to the ground there, so no
+corner floats; past eight courses the ground is the crag and the tower stands on its own stone. The base stays the centre
+column's ground, so the door meets the wall walk's foot. Two more faults went with it: a recorded wall passed its
+hand-built check to `lay` and not to `Contours.towers`, so a tower could stand in the owner's box - it takes the check
+now - and the three words `steps`, `crown` and `towers` were chained one way each, which is what turned two of the owner's
+commands red. They now read in any order, each at most once, and the stones end the command. Three smaller ones went with
+them: the tower beside a gate is now three columns clear of the bottom step counted to its near stone, not from its
+centre, so it no longer stands on the stair; a stop with no way inward no longer clears every column of the wall, which
+it did because a zero inward made the doorway test true everywhere; and a short stone name now reads anywhere a block name
+does, not only after `towers`. **Not seen in a world:** compiled only.
+
 **Pick up here, 10 December 2026: the shelf's shape stands, and the owner's walk of the town's stair is the next thing.**
 Nothing is uncommitted; `main` is 66 commits ahead of `origin/main` and none of them is pushed. The build draws the
 recorded shape: five pads (the town's 152, Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140), 2 courses a step over

@@ -2709,7 +2709,7 @@ public final class Sites extends SavedData {
                     ? null : Contours.inTowers(trace.stops(), towers, line.thickness());
             Contours.lay(level, trace.stops(), line.height(), line.thickness(), stones,
                     column -> byHand(column.getX(), column.getZ()) || (tower != null && tower.test(column)), trim);
-            Contours.towers(level, trace.stops(), towers);
+            Contours.towers(level, trace.stops(), towers, column -> byHand(column.getX(), column.getZ()));
         }
     }
 

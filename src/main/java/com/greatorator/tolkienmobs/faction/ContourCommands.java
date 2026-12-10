@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -62,10 +63,12 @@ import static com.greatorator.tolkienmobs.init.TolkienBlocks.COBBLED_MOUNTAIN_ST
  * the two meet with no gap, and leaves the tower's room and its doorway lane clear, so the door opens whatever the wall's
  * thickness. The Carn Dum copy of the tower carries no air, so it never clears the ground about it.
  * <p>
- * One root, {@code /tmwall <from> <to> [level] [inset] [height] [thickness] [via <point>] [gate <point> <width> [arch]]
- * [crown [slabs|stairs]]
- * [block] [block2] [block3] [block4]}: each stone is any block state, up to four are mixed evenly block by block, and
- * the mod's cobbled mountain stone is laid when none is named. It answers to the same caller the other arrangement
+ * One root, {@code /tmwall <from> <to> [level] [inset] [height] [thickness] [via <point>] [gate <point> <width>
+ * [arch]] [steps] [crown [slabs|stairs]] [towers] [block..block4 | stone..stone4]}: {@code via} and {@code gate} stand
+ * before the wall's own words, the three words {@code steps}, {@code crown} and {@code towers} come in any order, each at
+ * most once, and the stones end the command. Each block argument is any block state, and each short name is a block of
+ * the mountain set; up to four of either are mixed evenly block by block, and the mod's cobbled mountain stone is laid
+ * when none is named. It answers to the same caller the other arrangement
  * commands do: a gamemaster-level operator, or a player in creative.
  */
 @EventBusSubscriber(modid = MODID)
@@ -101,100 +104,118 @@ public final class ContourCommands {
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
+        RequiredArgumentBuilder<CommandSourceStack, Integer> thicknessArg =
+                Commands.argument("thickness", IntegerArgumentType.integer(1, 8))
+                        .executes(ContourCommands::asGiven);
+        rest(thicknessArg, event, 0);
+        stonesAndNames(thicknessArg, event);
+        // A gate names the point it stands at, so it can stand away from the via point - and with no via point at all.
+        thicknessArg.then(gate(event));
+        // The via point is how a wall is sent the long way round a closed rim: the walk must pass it.
+        var viaArg = Commands.argument("via", BlockPosArgument.blockPos())
+                .executes(ContourCommands::asGiven);
+        rest(viaArg, event, 0);
+        stonesAndNames(viaArg, event);
+        viaArg.then(gate(event));
+        thicknessArg.then(Commands.literal("via").then(viaArg));
+
+        RequiredArgumentBuilder<CommandSourceStack, Integer> heightArg =
+                Commands.argument("height", IntegerArgumentType.integer(1, 32))
+                        .executes(context -> wall(context, level(context), inset(context),
+                                IntegerArgumentType.getInteger(context, "height"), 1))
+                        .then(thicknessArg);
+        RequiredArgumentBuilder<CommandSourceStack, Integer> insetArg =
+                Commands.argument("inset", IntegerArgumentType.integer(0, 16))
+                        .executes(context -> wall(context, level(context), inset(context), 4, 1))
+                        .then(heightArg);
+        RequiredArgumentBuilder<CommandSourceStack, Integer> levelArg =
+                Commands.argument("level", IntegerArgumentType.integer(-64, 400))
+                        .executes(context -> wall(context, level(context), 2, 4, 1))
+                        .then(insetArg);
         dispatcher.register(Commands.literal("tmwall")
                 .requires(MAY_ARRANGE)
                 .then(Commands.argument("from", BlockPosArgument.blockPos())
                         .then(Commands.argument("to", BlockPosArgument.blockPos())
                                 .executes(context -> wall(context, Integer.MIN_VALUE, 2, 4, 1))
-                                .then(Commands.argument("level", IntegerArgumentType.integer(-64, 400))
-                                        .executes(context -> wall(context, level(context), 2, 4, 1))
-                                        .then(Commands.argument("inset", IntegerArgumentType.integer(0, 16))
-                                                .executes(context -> wall(context, level(context), inset(context), 4, 1))
-                                                .then(Commands.argument("height", IntegerArgumentType.integer(1, 32))
-                                                        .executes(context -> wall(context, level(context), inset(context),
-                                                                IntegerArgumentType.getInteger(context, "height"), 1))
-                                                        .then(Commands.argument("thickness",
-                                                                        IntegerArgumentType.integer(1, 8))
-                                                                .executes(ContourCommands::asGiven)
-                                                                .then(stepsWord(event))
-                                                                .then(crown(event))
-                                                                .then(towersWord(event))
-                                                                .then(stones(event))
-                                                                // A gate names the point it stands at, so it can stand
-                                                                // away from the via point - and with no via point at all.
-                                                                .then(gate(event))
-                                                                // The via point is how a wall is sent the long way round a
-                                                                // closed rim: the walk must pass it.
-                                                                .then(Commands.literal("via")
-                                                                        .then(Commands.argument("via",
-                                                                                        BlockPosArgument.blockPos())
-                                                                                .executes(ContourCommands::asGiven)
-                                                                                .then(stepsWord(event))
-                                                                                .then(crown(event))
-                                                                                .then(towersWord(event))
-                                                                                .then(stones(event))
-                                                                                .then(gate(event)))))))))));
+                                .then(levelArg))));
+    }
+
+    /** The wall's words: each lays one thing, and each is taken at most once. */
+    private static final int STEPS = 1;
+    private static final int CROWN = 2;
+    private static final int TOWERS = 4;
+
+    /** The words still to come after one of them: every word the wall does not carry yet, in any order. */
+    private static void rest(ArgumentBuilder<CommandSourceStack, ?> node, RegisterCommandsEvent event, int used) {
+        if ((used & STEPS) == 0) node.then(stepsWord(event, used | STEPS));
+        if ((used & CROWN) == 0) node.then(crown(event, used | CROWN));
+        if ((used & TOWERS) == 0) node.then(towersWord(event, used | TOWERS));
+    }
+
+    /** The stones at the end of a wall: short names first, then blocks, each up to four. */
+    private static void stonesAndNames(ArgumentBuilder<CommandSourceStack, ?> node, RegisterCommandsEvent event) {
+        node.then(names(event));
+        node.then(stones(event));
     }
 
     /** The gate: the point it stands at, its width, and whether its opening is arched. */
     private static LiteralArgumentBuilder<CommandSourceStack> gate(RegisterCommandsEvent event) {
+        RequiredArgumentBuilder<CommandSourceStack, Integer> span =
+                Commands.argument("span", IntegerArgumentType.integer(1, 9))
+                        .executes(ContourCommands::asGiven);
+        rest(span, event, 0);
+        stonesAndNames(span, event);
+        // The arch cuts the opening's top corners: stairs, not a square hole.
+        LiteralArgumentBuilder<CommandSourceStack> arch =
+                Commands.literal("arch").executes(ContourCommands::asGiven);
+        rest(arch, event, 0);
+        stonesAndNames(arch, event);
+        span.then(arch);
         return Commands.literal("gate")
-                .then(Commands.argument("gateat", BlockPosArgument.blockPos())
-                        .then(Commands.argument("span", IntegerArgumentType.integer(1, 9))
-                                .executes(ContourCommands::asGiven)
-                                .then(stepsWord(event))
-                                .then(crown(event))
-                                .then(towersWord(event))
-                                .then(stones(event))
-                                // The arch cuts the opening's top corners: stairs, not a square hole.
-                                .then(Commands.literal("arch")
-                                        .executes(ContourCommands::asGiven)
-                                        .then(stepsWord(event))
-                                        .then(crown(event))
-                                        .then(towersWord(event))
-                                        .then(stones(event)))));
+                .then(Commands.argument("gateat", BlockPosArgument.blockPos()).then(span));
     }
 
     /**
      * The crown: a word on its own for a battlement of the wall's stone, or with {@code slabs} or {@code stairs} after it
      * for a course of those. One merlon stands on every other column, with the gap beside it left open.
      */
-    private static LiteralArgumentBuilder<CommandSourceStack> crown(RegisterCommandsEvent event) {
-        return Commands.literal("crown")
-                .executes(ContourCommands::asGiven)
-                .then(towersWord(event))
-                .then(stones(event))
-                .then(Commands.literal("slabs")
-                        .executes(ContourCommands::asGiven)
-                        .then(towersWord(event))
-                        .then(stones(event)))
-                .then(Commands.literal("stairs")
-                        .executes(ContourCommands::asGiven)
-                        .then(towersWord(event))
-                        .then(stones(event)));
+    private static LiteralArgumentBuilder<CommandSourceStack> crown(RegisterCommandsEvent event, int used) {
+        LiteralArgumentBuilder<CommandSourceStack> node = Commands.literal("crown")
+                .executes(ContourCommands::asGiven);
+        rest(node, event, used);
+        stonesAndNames(node, event);
+        for (String shape : new String[] {"slabs", "stairs"}) {
+            LiteralArgumentBuilder<CommandSourceStack> variant = Commands.literal(shape)
+                    .executes(ContourCommands::asGiven);
+            rest(variant, event, used);
+            stonesAndNames(variant, event);
+            node.then(variant);
+        }
+        return node;
     }
 
     /**
      * The steps: a staircase up the wall's inside face on either side of the gate, two columns clear of the opening and
      * one course higher a column, so the wall walk is reached from the town.
      */
-    private static LiteralArgumentBuilder<CommandSourceStack> stepsWord(RegisterCommandsEvent event) {
-        return Commands.literal("steps")
-                .executes(ContourCommands::asGiven)
-                .then(crown(event))
-                .then(towersWord(event))
-                .then(stones(event));
+    private static LiteralArgumentBuilder<CommandSourceStack> stepsWord(RegisterCommandsEvent event, int used) {
+        LiteralArgumentBuilder<CommandSourceStack> node = Commands.literal("steps")
+                .executes(ContourCommands::asGiven);
+        rest(node, event, used);
+        stonesAndNames(node, event);
+        return node;
     }
 
     /**
      * The towers: the wall tower on each end of the wall, one every hundred columns between them, and one either side of
      * the gate, three columns past the bottom step of its stair.
      */
-    private static LiteralArgumentBuilder<CommandSourceStack> towersWord(RegisterCommandsEvent event) {
-        return Commands.literal("towers")
-                .executes(ContourCommands::asGiven)
-                .then(names(event))
-                .then(stones(event));
+    private static LiteralArgumentBuilder<CommandSourceStack> towersWord(RegisterCommandsEvent event, int used) {
+        LiteralArgumentBuilder<CommandSourceStack> node = Commands.literal("towers")
+                .executes(ContourCommands::asGiven);
+        rest(node, event, used);
+        stonesAndNames(node, event);
+        return node;
     }
 
     /**
@@ -303,7 +324,7 @@ public final class ContourCommands {
         Predicate<BlockPos> tower = spots.isEmpty() ? null : Contours.inTowers(trace.stops(), spots, thickness);
         int stood = Contours.lay(level, trace.stops(), height, thickness, stones,
                 column -> tower != null && tower.test(column), trim);
-        int raised = Contours.towers(level, trace.stops(), spots);
+        int raised = Contours.towers(level, trace.stops(), spots, column -> false);
 
         StringBuilder named = new StringBuilder();
         for (BlockState stone : stones) {
