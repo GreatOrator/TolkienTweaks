@@ -86,6 +86,7 @@ public class TolkienSurfaceRules {
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.BROWN_LANDS, TolkienBiomes.EASTERN_WASTE, TolkienBiomes.DAGORLAD), wastelandFloor()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.RIVER, TolkienBiomes.RIVER_ANDUIN, TolkienBiomes.RIVER_CELDUIN, TolkienBiomes.RIVER_GWATHLO, TolkienBiomes.RIVER_LUNE, TolkienBiomes.RIVER_BRANDYWINE, TolkienBiomes.LAKE, TolkienBiomes.LAKE_EVENDIM, TolkienBiomes.LONG_LAKE, TolkienBiomes.SEA_OF_RHUN, TolkienBiomes.SEA_OF_NURNEN), waterBed()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.FOROCHEL, TolkienBiomes.FOROCHEL_SLOPES, TolkienBiomes.ERED_MITHRIN), snowFloor()),
+                                SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.FORODWAITH), northWasteFloor()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.MORIA), MOUNTAIN_STONE),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.CARDOLAN, TolkienBiomes.RHUDAUR, TolkienBiomes.DUNLAND, TolkienBiomes.ETTENMOORS, TolkienBiomes.BARROW_DOWNS, TolkienBiomes.EMYN_MUIL, TolkienBiomes.TROLLSHAWS, TolkienBiomes.EREGION), highlandFloor()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.ENEDWAITH, TolkienBiomes.GLADDEN), wetFloor()),
@@ -351,6 +352,14 @@ private static SurfaceRules.RuleSource makeTolkienWorldRules() {
 				SNOW_BLOCK);
 	}
 
+
+                                /** The north waste: snow over rock, with the rock breaking through where the weather strips it. */
+                                private static SurfaceRules.RuleSource northWasteFloor() {
+                                	return SurfaceRules.sequence(
+                                			SurfaceRules.ifTrue(SurfaceRules.steep(), STONE),
+                                			SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.55D, 1.0D), STONE),
+                                			SNOW_BLOCK);
+                                }
 	/** The high, broken countries: rock through the grass, coarse dirt where the weather strips the soil. */
 	private static SurfaceRules.RuleSource highlandFloor() {
 		return SurfaceRules.sequence(

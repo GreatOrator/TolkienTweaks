@@ -739,6 +739,7 @@ public class TolkienLangProviderCN extends TolkienLangHelperCN {
             this.add("biome.tolkienmobs.mordor", "魔多");
             this.add("biome.tolkienmobs.ash_mountains", "埃瑞德砾苏伊");
             this.add("biome.tolkienmobs.nurn", "努恩");
+            this.add("biome.tolkienmobs.forodwaith", "佛洛德外域");
             this.add("biome.tolkienmobs.forochel", "福罗切尔");
             this.add("biome.tolkienmobs.forochel_slopes", "福罗切尔坡地");
             this.add("biome.tolkienmobs.marshes", "宁达尔夫草沼");

@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The northern waste wears a Forodwaith biome of its own.** The owner found a stretch of the north reading as
+          `minecraft:frozen_ocean` in a world. `Country.FORODWAITH` had no biome of its own and wore the frozen ocean's as
+          a stand-in, so the land north of the Ice Bay took that biome's ground and its name. `tolkienmobs:forodwaith` is
+          now that country's biome: the coldest of the map at -0.9, white fog, no feature above the snow except the
+          weather's own freezing, and polar bears, goats and rabbits in small numbers; it is tagged snowy, cold, wasteland
+          and sparse, and its floor is snow over rock, with stone where the ground is steep. The shallow band of the northern
+          sea is named in Arda's biome list in its own right now - it used to arrive only because Forodwaith wore the
+          frozen ocean - so the water off the coast still reads as `minecraft:frozen_ocean`. The generated tags, the
+          dimension's list and both language files carry the new entry. **Not seen in a world:** compiled only.
 - **A gate stands where its own point stands, not only at the via point.** The owner asked for a gate away from the point
           that sends the wall round the shelf, so `gate <point> <width>` names the gate's own spot on the rim, with a via
           point or without one: the column nearest that point is left open. A recorded line carries the gate's point too.

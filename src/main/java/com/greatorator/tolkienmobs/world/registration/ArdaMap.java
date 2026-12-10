@@ -2044,7 +2044,7 @@ public final class ArdaMap {
         WARM_SEA(Biomes.WARM_OCEAN, SEA_LEVEL - 23, 5, false),
 
         // The north and the western seaboard.
-        FORODWAITH(Biomes.FROZEN_OCEAN, 70, 8, true),
+        FORODWAITH(TolkienBiomes.FORODWAITH, 70, 8, true),
         // The Ice Bay of Forochel and the snowfield round it, with the slopes that climb out of it
         // toward Ered Luin and Angmar. A low frozen coast is what the bay is; the slopes behind it
         // are hills rather than peaks.

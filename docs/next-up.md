@@ -23,6 +23,14 @@ doorway is one level through stone, and a run with a column that would drop more
 sweep. It applies where a curtain is walked, and the box the owner is laying by hand is skipped by that pass, so the walls
 inside it will not change until he places them himself. **Not seen in a world:** compiled only.
 
+**Forodwaith wears a biome of its own, 10 December 2026.** The owner saw a stretch of the northern waste read as
+`minecraft:frozen_ocean` in a world. The country had no biome of its own and wore the frozen ocean's as a stand-in, which
+is also why its ground was ocean ground. `tolkienmobs:forodwaith` is that biome now: temperature -0.9, white fog at
+eight to ninety-six blocks, no feature above the snow but the weather's own freeze, and polar bears, goats and rabbits in
+small numbers, tagged snowy, cold, wasteland and sparse. Its floor is a rule of its own - snow over rock, stone where the
+ground is steep or the surface noise runs high - so the north reads as snow-covered land and not as ice-covered water.
+`Country.FORODWAITH` points at it. **Not seen in a world:** compiled only; the biome has not been stood in a client.
+
 **A wall can be drawn along the contour, 10 December 2026.** `/tmwall <from> <to> [level] [inset] [height] [thickness] [via <point>]`
 reads the ground the world's own generator makes round the two points for the shelf at `level` (or at the first point's own ground when no level is
 given), takes the set of columns standing exactly at it, steps that set's rim in by `inset` blocks, and stands a wall of

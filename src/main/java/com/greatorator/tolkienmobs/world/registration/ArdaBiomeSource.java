@@ -43,7 +43,9 @@ import java.util.stream.Stream;
  */
 public class ArdaBiomeSource extends BiomeSource {
     /** The biomes the map can name that are not countries: a river's bed and a shore. */
-    private static final List<ResourceKey<Biome>> OVERLAYS = List.of(Biomes.RIVER, Biomes.BEACH, Biomes.OCEAN,
+    private static final List<ResourceKey<Biome>> OVERLAYS = List.of(Biomes.RIVER, Biomes.BEACH, Biomes.OCEAN,
+            // The shallow band of the northern sea, which the map names for the water off Forodwaith.
+            Biomes.FROZEN_OCEAN,
             TolkienBiomes.RIVER, TolkienBiomes.LAKE, TolkienBiomes.LAKE_EVENDIM, TolkienBiomes.SEA_OF_RHUN,
             TolkienBiomes.SEA_OF_NURNEN, TolkienBiomes.LONG_LAKE, TolkienBiomes.RIVER_ANDUIN,
             TolkienBiomes.RIVER_CELDUIN, TolkienBiomes.RIVER_GWATHLO, TolkienBiomes.RIVER_LUNE,

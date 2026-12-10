@@ -1005,6 +1005,27 @@ public class BiomeMaker extends BiomeHelper{
     }
 
     /**
+     * Forodwaith, the northern waste: bare snow over rock from the Ice Bay to the northern sea. It is the coldest country
+     * of the map, and the one thing it holds is snow: the weather leaves a layer on every flat block, the water freezes
+     * where it touches, and nothing grows. Its fog is white at half the view, as Forochel's is.
+     */
+    public static Biome makeBiomeForodwaith(HolderGetter<PlacedFeature> placedFeatureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
+        return foggedBiome(8.0F, 96.0F)
+                .hasPrecipitation(true)
+                .temperature(-0.9F)
+                .downfall(0.5F)
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.opaque(getSkyColorWithTemperatureModifier(-0.9F)))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.opaque(0xE6EFF5))
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.opaque(329011))
+                .specialEffects((new BiomeSpecialEffects.Builder())
+                        .waterColor(329011)
+                        .build())
+                .mobSpawnSettings(forodwaithSpawning().build())
+                .generationSettings(forodwaithGen(placedFeatureGetter, carverGetter).build())
+                .build();
+    }
+
+    /**
      * The Wild Wood: the broadleaf belt the maps draw across Rhovanion, between Mirkwood's southern
      * edge and the Brown Lands. It is a wood of the enemy's country, so it is fogged like Mirkwood
      * but with a lighter, greener mist, and its ground is a brighter green than that wood's floor.

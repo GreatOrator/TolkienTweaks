@@ -460,6 +460,21 @@ public abstract class BiomeHelper {
                 .addMobCharge(TolkienEntities.ENTITY_TTM_SQUIRREL.get(), 0.6, 0.15);
     }
 
+    /**
+     * The north waste's spawn list: the few beasts that live on bare snow and rock. It is tagged sparse and cold, so it
+     * keeps little else.
+     */
+    public static MobSpawnSettings.Builder forodwaithSpawning() {
+
+        return new MobSpawnSettings.Builder()
+                .addSpawn(MobCategory.CREATURE, 8, new MobSpawnSettings.SpawnerData(EntityType.POLAR_BEAR, 1, 2))
+                .addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(EntityType.GOAT, 1, 2))
+                .addSpawn(MobCategory.CREATURE, 6, new MobSpawnSettings.SpawnerData(EntityType.RABBIT, 1, 3))
+                .addMobCharge(EntityType.POLAR_BEAR, 0.6, 0.15)
+                .addMobCharge(EntityType.GOAT, 0.6, 0.15)
+                .addMobCharge(EntityType.RABBIT, 0.6, 0.15);
+    }
+
     public static MobSpawnSettings.Builder forochelSlopesSpawning() {
 
         return new MobSpawnSettings.Builder()
@@ -1294,6 +1309,23 @@ public abstract class BiomeHelper {
         BiomeDefaultFeatures.addDefaultOres(biome);
         BiomeDefaultFeatures.addDefaultMonsterRoom(biome);
         BiomeDefaultFeatures.addDefaultMushrooms(biome);
+        BiomeDefaultFeatures.addDefaultUndergroundVariety(biome);
+        BiomeDefaultFeatures.addDefaultCarversAndLakes(biome);
+        BiomeDefaultFeatures.addSurfaceFreezing(biome);
+        addLegacyOres(biome);
+
+        return biome;
+    }
+
+    /**
+     * The north waste's ground: no feature of its own above the snow. The ore, the caves and the freezing weather are the
+     * whole of it, and {@code addSurfaceFreezing} is what lays the snow layer on every flat block it can reach.
+     */
+    public static BiomeGenerationSettings.Builder forodwaithGen(HolderGetter<PlacedFeature> featureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
+        BiomeGenerationSettings.Builder biome = new TolkienBiomeGenerationSettings(featureGetter, carverGetter);
+
+        BiomeDefaultFeatures.addDefaultOres(biome);
+        BiomeDefaultFeatures.addDefaultMonsterRoom(biome);
         BiomeDefaultFeatures.addDefaultUndergroundVariety(biome);
         BiomeDefaultFeatures.addDefaultCarversAndLakes(biome);
         BiomeDefaultFeatures.addSurfaceFreezing(biome);

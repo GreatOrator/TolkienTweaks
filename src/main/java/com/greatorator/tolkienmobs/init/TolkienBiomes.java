@@ -113,6 +113,15 @@ public class TolkienBiomes {
     public static final ResourceKey<Biome> HARADWAITH = createBiome("haradwaith", BiomeMaker::makeBiomeHaradwaith, TolkienTags.Biomes.DESERT, TolkienTags.Biomes.DRY, TolkienTags.Biomes.HOSTILE);
     public static final ResourceKey<Biome> DAGORLAD = createBiome("dagorlad", BiomeMaker::makeBiomeDagorland, TolkienTags.Biomes.PLAINS, TolkienTags.Biomes.TEMPERATE);
     public static final ResourceKey<Biome> GLADDEN = createBiome("gladden", BiomeMaker::makeBiomeGladden, TolkienTags.Biomes.PLAINS, TolkienTags.Biomes.TEMPERATE, TolkienTags.Biomes.PEACEFUL);
+    /**
+     * Forodwaith, the northern waste: the snowfield across the top of the map, north of the Ice Bay and the Mountains of
+     * Angmar. It is bare snow over rock - no wood, no grass, no field - so the world's north edge reads as land and not as
+     * the frozen sea beside it. Before this key existed the country wore the frozen ocean's own biome as a stand-in, which
+     * is why the north of the old worlds read as `minecraft:frozen_ocean`.
+     */
+    public static final ResourceKey<Biome> FORODWAITH = createBiome("forodwaith", BiomeMaker::makeBiomeForodwaith,
+            TolkienTags.Biomes.SNOWY, TolkienTags.Biomes.COLD, TolkienTags.Biomes.WASTELAND, TolkienTags.Biomes.SPARSE);
+
     public static final ResourceKey<Biome> FOROCHEL = createBiome("forochel", BiomeMaker::makeBiomeForochel, TolkienTags.Biomes.PLAINS, TolkienTags.Biomes.COLD, TolkienTags.Biomes.PEACEFUL);
     public static final ResourceKey<Biome> FOROCHEL_SLOPES = createBiome("forochel_slopes", BiomeMaker::makeBiomeForochelSlopes, TolkienTags.Biomes.MOUNTAIN, TolkienTags.Biomes.COLD);
 
