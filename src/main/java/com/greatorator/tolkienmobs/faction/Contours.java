@@ -492,8 +492,9 @@ public final class Contours {
      * column: a column already stepped is passed over, and a turn that runs sideways gets its corner stepped too.
      * <p>
      * The top step stands one course under the wall's top course, so its full half is the walk's own surface. Each step
-     * below is one course lower, and the flight ends at the column whose step would stand at or in the ground: that column
-     * is laid on the ground instead, so the bottom step meets it. Under every step the wall's own stone runs down to the
+     * below is one course lower, and the flight runs on until it meets the ground: the column whose step would stand at or
+     * in the ground is laid on the ground instead, so the bottom step meets it and the flight does not end on a pier over
+     * a low shelf. Twice the wall's height is the most it runs. Under every step the wall's own stone runs down to the
      * ground under it, so nothing floats.
      */
     private static void steps(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
@@ -511,7 +512,9 @@ public final class Contours {
             int laid = 0;
             int faceX = 0;
             int faceZ = 0;
-            for (int index = near; index >= 0 && index < stops.size() && laid < height; index += side) {
+            // The flight runs on past the wall's own height where the ground falls away, so its bottom meets the ground
+            // and not a pier's top. Twice the wall's height is the most it runs.
+            for (int index = near; index >= 0 && index < stops.size() && laid < height * 2; index += side) {
                 Stop stop = stops.get(index);
                 int[] inward = inwardAt(stops, index);
                 if (inward == null) continue;

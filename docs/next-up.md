@@ -6,6 +6,14 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**A flight runs to the ground, 10 December 2026.** The owner's flight ended on top of a stone pier: it stopped at the
+wall's own height, but the ground under it stands lower, so its last step was courses above the shelf. The run now goes
+on until a step would stand at or in the ground - that column is laid at `ground + 1` - with twice the wall's height as
+the most it runs. **Not seen in a world:** compiled only. The owner asked whether to clear chunks to test: the wall, the
+crown, the towers and the flights only write blocks, so stone from an earlier run stays and reads as a gap or a stub. A
+box can be cleared of the mod's own stones with `/fill <x1> <y1> <z1> <x2> <y2> <z2> air replace <stone>`, one stone per
+call and under 32,768 blocks a call; a region file removed is a truer test but changes the ground itself.
+
 **A flight comes off the wall's own columns, 10 December 2026.** The steps were counted by rim index and set at an offset
 from the rim, so a bent rim or a stop that could not thicken could leave a step out. Each step is now named by the wall's
 own innermost column at its stop - `stop + inward * (layers - 1)`, where `layers` is the wall's thickness there or 1 when

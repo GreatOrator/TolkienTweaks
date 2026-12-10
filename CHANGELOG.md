@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A flight runs down to the ground and does not stop on a pier.** The owner's flight ended on top of a stone pier with a
+          drop to the ground below it: the flight stopped at the wall's own height, but the ground under it stands lower, so
+          its last step was still courses above the shelf. A flight now runs on until its step would stand at or in the
+          ground, and that step is laid on the ground instead; twice the wall's height is the most it runs. **Not seen in a
+          world:** compiled only.
 - **A flight is worked out from the wall's own columns.** The steps were counted by rim index and placed at an offset
           from the rim, so a bent rim or a column that could not thicken could leave a step out. Each step is now named by
           the wall's own innermost column at its stop - however thick that stop is - and a column already stepped is
