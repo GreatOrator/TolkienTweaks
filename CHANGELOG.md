@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A chosen contour wall can be recorded once and made in every world.** `Contours` holds the trace and the laying
+          that `/tmwall` uses, and a list of recorded lines - a name, two points, the level, the inset, the height, the
+          thickness and up to four stones - that `Sites` walks beside the terraces and the curtain. A recorded wall is
+          traced out of each world's own ground, so nothing is stored in a save; its stone is drawn fresh in each world,
+          and columns inside the box the owner lays by hand are left alone. The list is empty until he picks a wall.
+          **Not seen in a world:** compiled only.
 - **The contour wall takes up to four stones and mixes them evenly.** `/tmwall` now closes with `block`, `block2`,
           `block3` and `block4`, each any block state, and every block it lays draws one of them at even weight, so a
           wall can wear the varied stone Angmar uses instead of one flat block. A stone named twice is drawn twice as

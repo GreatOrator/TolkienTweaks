@@ -38,6 +38,14 @@ thick. **A first try on the town's shelf:** stand over the shelf and run
 the shelf's south-west, steps the bay out with the rim, and keeps the second course inside the line at all 234 columns.
 **Not seen in a world:** compiled and drawn only.
 
+**A chosen contour wall is recorded in code, 10 December 2026.** Once the owner has walked a `/tmwall` line and likes it, its
+numbers become one entry in `Contours.LINES` (in `faction/Contours`): a name, the two points, the level, the inset, the
+height, the thickness and up to four block ids. The commented example there is the town's south-west rim. `Sites` walks
+those lines beside the terraces and the curtain, so every world traces the rim out of its own ground and stands the wall -
+nothing is stored in a save, and a world makes it on the first walk near the line. Two rules: the stone is drawn fresh in
+each world, as the owner chose, so the mix differs from world to world; and columns inside the box he lays by hand are
+left alone, so a recorded wall waits for him there. One line is stood once a session.
+
 **To look at it:** `./gradlew runClient` (it runs from the source, so do not use `build/libs`), load `Chapter 2`,
 `/tmtp carndum` onto the apron's south at 4,336, 158, -7,823, then walk out of the town to each pad. **What to judge:**
 that each walk down from the town 152 is a stair you can take and no cliff is left on any side; that the plateau, the

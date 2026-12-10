@@ -1632,6 +1632,7 @@ public final class Sites extends SavedData {
         if (!TolkienDimensions.ARDA.equals(level.dimension())) return;
         terraces(level, player);
         curtain(level, player);
+        contours(level, player);
         plots(level, player);
         for (Scenery raised : sceneryFor(level)) {
             String structure = raised.structure();
@@ -2670,6 +2671,31 @@ public final class Sites extends SavedData {
         }
     }
 
+    /**
+     * Lays the walls written down as contours in {@link Contours#lines()}, in the world's own ground.
+     * <p>
+     * A line is numbers, not blocks: its rim is traced out of the ground this world makes, so a wall recorded once stands
+     * in every world and cannot go stale when the country is made again. The pass is asked only when the owner walks near
+     * the line, and a line is stood once a session. Columns inside the box the owner lays by hand are left alone, the way
+     * the curtain pass leaves them, so a recorded wall never stands in his way.
+     */
+    private static void contours(ServerLevel level, ServerPlayer player) {
+        for (Contours.Line line : Contours.lines()) {
+            int west = Math.min(line.fromX(), line.toX()) - Contours.REACH;
+            int east = Math.max(line.fromX(), line.toX()) + Contours.REACH;
+            int north = Math.min(line.fromZ(), line.toZ()) - Contours.REACH;
+            int south = Math.max(line.fromZ(), line.toZ()) + Contours.REACH;
+            if (!within(player, west, north, east, south)) continue;
+            if (!CONTOURS_LAID.add(level.dimension() + "@" + line.name())) continue;
+            BlockPos from = new BlockPos(line.fromX(), line.level() + 1, line.fromZ());
+            BlockPos to = new BlockPos(line.toX(), line.level() + 1, line.toZ());
+            Contours.Trace trace = Contours.trace(level, from, to, line.level(), line.inset(), line.thickness());
+            if (trace.problem() != null) continue;
+            Contours.lay(level, trace.stops(), line.height(), line.thickness(), Contours.stonesOf(line),
+                    column -> byHand(column.getX(), column.getZ()));
+        }
+    }
+
     /** The key a piece is remembered under for this session: what it is, where its corner is, and how it is turned. */
     private static String laidKey(String structure, BlockPos corner, Rotation turn) {
         return structure + "@" + corner.getX() + "," + corner.getY() + "," + corner.getZ() + ":" + turn;
@@ -3186,6 +3212,8 @@ public final class Sites extends SavedData {
     private static final Map<String, Pins.Spot> WALKED = new HashMap<>();
     /** Which walls this session has had their whole-foot toe laid, so a standing wall is stepped once a visit. */
     private static final Set<String> TOED = new HashSet<>();
+    /** Which recorded contour walls this session has already stood, so a wall is laid once a visit. */
+    private static final Set<String> CONTOURS_LAID = new HashSet<>();
 
     /**
      * Carries the ground around a build to the build's own shape, and takes what grows over it.
