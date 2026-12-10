@@ -10,12 +10,10 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 Nothing is uncommitted; `main` is 66 commits ahead of `origin/main` and none of them is pushed. The build draws the
 recorded shape: five pads (the town's 152, Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140), 2 courses a step over
 14 blocks, the outline's wander, the foot eased over its last 12 courses, nothing raised inside 8 blocks of drawn water,
-and the town's rim a stair of one step per seven blocks (`CARN_RIM`). The box was cleared (5,449 chunks,
-`run/chunk-trim-backup/20261209-191118`) and the castle's record taken out of `sites.dat`
-(`sites-before-20261209-191118.dat`), but a client was open on `Chapter 2` and saved over both. With the client closed
-on 10 December 2026 they were done again: 2,899 chunks out (`run/chunk-trim-backup/20261210-032003`, 28.9 MB down to
-16.5 MB) and the castle's record out of `sites.dat` (61 to 60, `sites-before-20261210-032007.dat`). **The world holds the
-new ground now:** a dry run reports 0 chunks in the box and 0 castle records, ready for a client to make it.
+and the town's rim a stair of one step per seven blocks (`CARN_RIM`). **The world holds the new ground now:** the last
+clear took 2,899 chunks and the castle's record out of `sites.dat` (61 to 60, `run/chunk-trim-backup/20261210-032003`
+and `sites-before-20261210-032007.dat`), a dry run reports 0 chunks in the box and 0 castle records, and the four
+clears it took are in `docs/carn-dum-look.md`.
 
 **To look at it:** `./gradlew runClient` (it runs from the source, so do not use `build/libs`), load `Chapter 2`,
 `/tmtp carndum` onto the apron's south at 4,336, 158, -7,823, then walk out of the town to each pad. **What to judge:**
@@ -63,30 +61,18 @@ tables, so an emptied box lays them again. The pieces are copied into `Chapter 2
 chunks of the box were taken out of `Chapter 2` on 9 December 2026 (`run/chunk-trim-backup/20261209-150046`), so the
 ground is made again from the seed. The north of Angmar stands on a stepped shelf at 152 now (`ArdaMap.carnDumShelf`), terraced up from the plain, so the castle, Urugarth, Himbar, the barrow and the camps all sit on the high ground and the crag rises out of it.
 
-**The ground is cleared again for the shelf's new shape, 10 December 2026.** The shape is recorded in
-`docs/carn-dum-look.md` - five pads, the castle's at the north, 2 courses a step over 14 blocks - and its box is
-x 3,536..4,927 by z -8,928..-7,265: 9,069 chunks were taken out of `Chapter 2` there
-(`run/chunk-trim-backup/20261209-171753`) and the castle's record came out of `sites.dat`
-(`run/chunk-trim-backup/sites-before-20261209-171817.dat`), so the world makes the new ground and seats the castle on it
-again. **The world can be opened on this build:** `carnDumShelf` now lays the recorded shape - the five pads, 2 courses
-a step over 14 blocks, the outline's wander, the foot eased over its last 12 courses, and nothing raised inside 8 blocks
-of drawn water - and the town's own 145 by 169 footprint with 8 blocks round it is held at 152, so its seat, its town
-and the crag's slot floor read one level, and the pad's outline wanders outside that apron.
-
-**All five pads are flats, and the ground is cleared again for them, 10 December 2026.** The four lower pads are cut into
-the mass at their own tops now - Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140 - each with a bank climbing out
-of it one step every fourteen blocks until it meets the mass; where two banks cross the lower is the ground, and the
-town's own ground stays at 152. `ArdaMap.carnFlat` and `carnBank` read it, and `tools/carn_shelf_sheet.py` draws it.
-The town's rim is a stair now (`CARN_RIM` 7): the cut may stand no more than a step below the town's ground for every
-seven blocks outside it, so the plateau ends in terraces instead of the 14-course wall the owner found, and the worst
-step on any line out of the town is 2 courses. The box is clear again - 5,449 chunks out
-(`run/chunk-trim-backup/20261209-191118`) - and the castle's record is out of `sites.dat` again (61 to 60,
-`sites-before-20261209-191118.dat`). `/tmtp carndum`
-lands on the apron's south at 4,336, 158, -7,823. **What to judge, in this order:** that every walk out of the town
-down to a pad is a stair and no cliff is left; that the castle's plateau, apron and slot floor still read 152 and
-nothing of the town moved; that Himbar's centre now reads 144 with its 134 flat as the crescent beyond it, and that
-Urugarth, Gath Wor and Balchorth still read their own tops; and that the foot still joins the plain. **Not seen in a
-world:** compiled and drawn only.
+**How the shelf's shape came to be, 10 December 2026.** First the shelf itself: five pads, the castle's at the north, 2
+courses a step over 14 blocks, the outline's wander, the foot eased over its last 12 courses, and nothing raised inside 8
+blocks of drawn water. Then the four lower pads as flats cut to their own tops - Urugarth 138, Himbar 134, Gath Wor 144,
+Balchorth 140 - each with a bank climbing out of it one step every fourteen blocks until it meets the mass, where two
+banks cross the lower is the ground, and the town's own 145 by 169 footprint with its 8-block apron is held at 152. Then
+the town's rim as a stair (`CARN_RIM` 7), because the pads' cut met that 152 in a 14-course wall; the plateau now ends in
+terraces and the worst step on any line out of the town is 2 courses. The box is x 3,536..4,927 by z -8,928..-7,265 and
+the four clears it took are in `docs/carn-dum-look.md`. `/tmtp carndum` lands on the apron's south at 4,336, 158, -7,823.
+**What to judge, in this order:** that every walk out of the town down to a pad is a stair and no cliff is left; that
+the castle's plateau, apron and slot floor still read 152 and nothing of the town moved; that Himbar's centre now reads
+144 with its 134 flat as the crescent beyond it, and that Urugarth, Gath Wor and Balchorth still read their own tops; and
+that the foot still joins the plain. **Not seen in a world:** compiled and drawn only.
 
 **Back at Carn Dum, 9 December 2026: the castle is pinned and raised, and the owner walks it to tune the build.**
 The town on its crag is `Sites.CARN_DUM_CASTLE` at 4,264, -8,000, the corner the build is laid from

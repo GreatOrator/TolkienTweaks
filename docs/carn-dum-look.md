@@ -86,19 +86,14 @@ it with a chunk of margin is **x 3,536..4,927 by z -8,928..-7,265**, 1,392 by 1,
 reach is the long one: the drawn plain there runs 60 to 76, so the foot needs some 560 blocks of terraces to come down from
 152, where the south-east foot meets ground at 150 and stops after a step or two.
 
-**Cleared, 10 December 2026:** 9,069 chunks were taken out of `Chapter 2` inside that box - 60.3 MB of region files down
-to 16.1 MB - and copied first to `run/chunk-trim-backup/20261209-171753`. None is left inside it and 4,977 chunks are
-kept outside it. The castle's own record was taken out of `sites.dat`, 61 records down to 60, so the world seats the
-castle again on the new ground; that file is copied to `run/chunk-trim-backup/sites-before-20261209-171817.dat`.
-
-**Cleared again for the four lower pads' cut, 10 December 2026:** the owner walked the shelf and let the box be taken
-out a second time - 6,940 chunks, 48.7 MB of region files down to 16.5 MB (`run/chunk-trim-backup/20261209-185101`) -
-and the castle's record went with them, 61 down to 60 (`run/chunk-trim-backup/sites-before-20261209-185107.dat`), so the
-next load makes all five pads and seats the castle on the new ground.
-
-**Cleared a third time for the town's stair, 10 December 2026:** 5,449 chunks out of the box, 40.1 MB of region files
-down to 16.5 MB (`run/chunk-trim-backup/20261209-191118`), and the castle's record out again, 61 down to 60
-(`run/chunk-trim-backup/sites-before-20261209-191118.dat`), so the next load makes the stair and seats the castle on it.
+**Cleared for the ground, 10 December 2026:** a clear takes every chunk out of that box and the castle's record out of
+`sites.dat` (61 to 60), so the next load makes the new ground and seats the castle on it, and copies each file it
+rewrites to `run/chunk-trim-backup/<time>/` first. There were four: the shelf's first shape (9,069 chunks, 60.3 MB of
+region files down to 16.1 MB, `20261209-171753` and `sites-before-20261209-171817.dat`); the four lower pads (6,940,
+48.7 to 16.5 MB, `20261209-185101` and `sites-before-20261209-185107.dat`); the town's stair (5,449, 40.1 to 16.5 MB,
+`20261209-191118` and `sites-before-20261209-191118.dat`), which a client then saved over; and the same clear done
+again with the client closed (2,899, 28.9 to 16.5 MB, `20261210-032003` and `sites-before-20261210-032007.dat`), which
+is the ground the world makes now.
 
 **The box is cleared, and the shelf now fills it.** `carnDumShelf` lays the pads above, so a world opened on this build
 makes the new ground inside the cleared box. The mass's own reach, x 3,564..4,909 by z -8,897..-7,293, stands inside the
