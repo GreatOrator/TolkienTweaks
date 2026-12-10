@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A world keeps the old tower pads until they are cleared, so there is a script for them.**
+          `tools/clear_tower_pads.py` finds the stray stone by what it is - cobbled mountain stone with no wood over it,
+          outside every tower's own 9 by 9 - prints every patch it would take out, and writes nothing without `--apply`.
+          It refuses an open save, copies each region file to `run/tower-pads-backup/<time>/` before rewriting it, checks
+          the file after the write, and counts the blocks again. **Seen on a copy of the owner's world:** 1,157 blocks in
+          525 columns over 30 chunks went, and a walk of every chunk in the file found no change besides those cells.
 - **A tower's skirt stands under the tower, not eight blocks beside it.** The owner's world showed a large square of
           stone on the ground in front of the wall, one for each tower. A turned template's box is not anchored at its corner:
           its low side reads -8 after the tower's quarter turn, and the fill read the footprint from the corner the tower is
