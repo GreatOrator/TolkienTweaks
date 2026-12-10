@@ -2689,7 +2689,7 @@ public final class Sites extends SavedData {
             if (!CONTOURS_LAID.add(level.dimension() + "@" + line.name())) continue;
             BlockPos from = new BlockPos(line.fromX(), line.level() + 1, line.fromZ());
             BlockPos to = new BlockPos(line.toX(), line.level() + 1, line.toZ());
-            Contours.Trace trace = Contours.trace(level, from, to, line.level(), line.inset(), line.thickness());
+            Contours.Trace trace = Contours.trace(level, from, to, null, line.level(), line.inset(), line.thickness());
             if (trace.problem() != null) continue;
             Contours.lay(level, trace.stops(), line.height(), line.thickness(), Contours.stonesOf(line),
                     column -> byHand(column.getX(), column.getZ()));

@@ -8,6 +8,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
+import javax.annotation.Nullable;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,6 +41,8 @@ public final class Contours {
     public static final int REACH = 48;
     /** The most columns a rim may have and still be laid in one call. */
     public static final int MOST = 4096;
+    /** The furthest the ground is read for a shelf's rim, in blocks each way from the two points. */
+    private static final int MOST_REACH = 448;
 
     /**
      * One recorded contour wall.
@@ -95,29 +99,41 @@ public final class Contours {
     }
 
     /**
-     * The rim at a level between two points, stepped in by an inset: the line a wall is laid along.
+     * The rim at a level, stepped in by an inset: the line a wall is laid along.
      * <p>
-     * Every column whose ground is exactly the level is the shelf, and the edge of that set is its rim. The rim is
-     * walked between the two points that stand nearest each of them, in eight directions because a rim drawn on the
-     * block grid steps diagonally as often as straight.
+     * Every column whose ground is exactly the level is the shelf, and the edge of that set is its rim. The window the
+     * ground is read in grows until the shelf is closed inside it, because a window smaller than the shelf cuts its rim
+     * into pieces that do not join - which is what made two points on one rim read as two rims. The rim is then walked
+     * between the cells nearest the two points, in eight directions because a rim drawn on the block grid steps
+     * diagonally as often as straight.
+     * <p>
+     * A {@code via} point, when one is given, makes the walk pass it. That is how a wall round a shelf is told to take
+     * the long way when its two points stand close together and the short way would be a stub.
      */
-    public static Trace trace(ServerLevel level, BlockPos from, BlockPos to, int at, int inset, int thickness) {
-        int minX = Math.min(from.getX(), to.getX()) - REACH;
-        int maxX = Math.max(from.getX(), to.getX()) + REACH;
-        int minZ = Math.min(from.getZ(), to.getZ()) - REACH;
-        int maxZ = Math.max(from.getZ(), to.getZ()) + REACH;
-        if (!level.hasChunksAt(new BlockPos(minX, from.getY(), minZ), new BlockPos(maxX, from.getY(), maxZ))) {
-            return Trace.problem(at, "the ground round those two points is not loaded far enough - walk closer first");
+    public static Trace trace(ServerLevel level, BlockPos from, BlockPos to, @Nullable BlockPos via, int at, int inset,
+                              int thickness) {
+        int reach = Math.max(REACH, Math.max(Math.abs(to.getX() - from.getX()),
+                Math.abs(to.getZ() - from.getZ())) + REACH);
+        int minX = Math.min(from.getX(), to.getX()) - reach;
+        int minZ = Math.min(from.getZ(), to.getZ()) - reach;
+        int wide;
+        int deep;
+        boolean[] shelf;
+        while (true) {
+            minX = Math.min(from.getX(), to.getX()) - reach;
+            minZ = Math.min(from.getZ(), to.getZ()) - reach;
+            wide = Math.abs(to.getX() - from.getX()) + 2 * reach + 1;
+            deep = Math.abs(to.getZ() - from.getZ()) + 2 * reach + 1;
+            shelf = new boolean[wide * deep];
+            for (int x = 0; x < wide; x++) {
+                for (int z = 0; z < deep; z++) {
+                    shelf[x * deep + z] = made(level, minX + x, minZ + z) == at;
+                }
+            }
+            if (!open(shelf, wide, deep) || reach >= MOST_REACH) break;
+            reach += REACH;
         }
 
-        int wide = maxX - minX + 1;
-        int deep = maxZ - minZ + 1;
-        boolean[] shelf = new boolean[wide * deep];
-        for (int x = 0; x < wide; x++) {
-            for (int z = 0; z < deep; z++) {
-                shelf[x * deep + z] = surface(level, minX + x, minZ + z) == at;
-            }
-        }
         boolean[] inner = shelf.clone();
         for (int step = 0; step < inset; step++) inner = erode(inner, wide, deep);
         boolean[] line = edge(inner, wide, deep);
@@ -125,35 +141,34 @@ public final class Contours {
         int start = nearest(line, wide, deep, from.getX() - minX, from.getZ() - minZ);
         int end = nearest(line, wide, deep, to.getX() - minX, to.getZ() - minZ);
         if (start < 0 || end < 0) {
-            return Trace.problem(at, "no rim at " + at + " was found within " + REACH + " blocks of those points");
+            return Trace.problem(at, "no rim at " + at + " was found near those points");
         }
-        // A rim can come in pieces - a build standing on the shelf cuts its level set, and the crag's own foot is a
-        // ring of its own - so the stretch is kept to the piece the first point stands on, and the note says where it
-        // stopped.
+        // A rim can come in pieces - a build standing on the shelf cuts its level set, and the crag's own foot is a ring
+        // of its own - so the stretch is kept to the piece the first point stands on, and the note says where it stopped.
         int[] piece = piece(line, wide, deep, start);
         String note = null;
         if (piece[end] == 0) {
-            long shortest = Long.MAX_VALUE;
-            for (int cx = 0; cx < wide; cx++) {
-                for (int cz = 0; cz < deep; cz++) {
-                    int cell = cx * deep + cz;
-                    if (piece[cell] == 0) continue;
-                    long dx = cx - (to.getX() - minX);
-                    long dz = cz - (to.getZ() - minZ);
-                    long away = dx * dx + dz * dz;
-                    if (away < shortest) {
-                        shortest = away;
-                        end = cell;
-                    }
-                }
-            }
+            end = closest(piece, wide, deep, to.getX() - minX, to.getZ() - minZ);
             note = "the second point stands on a piece of the rim at " + at + " that does not join the first point's,"
                     + " so the wall stops at the nearest cell of the first point's piece";
         }
-        int[] path = walk(line, wide, deep, start, end);
+        int through = -1;
+        if (via != null) {
+            through = closest(piece, wide, deep, via.getX() - minX, via.getZ() - minZ);
+            if (through < 0) {
+                return Trace.problem(at, "no cell of the rim at " + at + " was found near the via point");
+            }
+        }
+        int[] path;
+        if (through < 0 || through == start || through == end) {
+            path = walk(line, wide, deep, start, end);
+        } else {
+            int[] one = walk(line, wide, deep, start, through);
+            int[] two = walk(line, wide, deep, through, end);
+            path = one == null || two == null ? null : join(one, two);
+        }
         if (path == null) {
-            return Trace.problem(at, "the two points stand on two pieces of the rim at " + at
-                    + " with no walk between them");
+            return Trace.problem(at, "the points stand on pieces of the rim at " + at + " with no walk between them");
         }
         if (path.length > MOST) {
             return Trace.problem(at, "that rim is " + path.length + " columns long - too long for one pass");
@@ -167,6 +182,45 @@ public final class Contours {
             stops.add(inward == null ? new Stop(x, z, 0, 0, false) : new Stop(x, z, inward[0], inward[1], true));
         }
         return new Trace(stops, at, null, note);
+    }
+
+    /** Whether any cell of the shelf stands on the window's own border, so the window is too small for it. */
+    private static boolean open(boolean[] cells, int wide, int deep) {
+        for (int x = 0; x < wide; x++) {
+            if (cells[x * deep] || cells[x * deep + deep - 1]) return true;
+        }
+        for (int z = 0; z < deep; z++) {
+            if (cells[z] || cells[(wide - 1) * deep + z]) return true;
+        }
+        return false;
+    }
+
+    /** The cell of a marked piece nearest a point, or -1 when the piece has no cells. */
+    private static int closest(int[] piece, int wide, int deep, int x, int z) {
+        int best = -1;
+        long shortest = Long.MAX_VALUE;
+        for (int cx = 0; cx < wide; cx++) {
+            for (int cz = 0; cz < deep; cz++) {
+                int cell = cx * deep + cz;
+                if (piece[cell] == 0) continue;
+                long dx = cx - x;
+                long dz = cz - z;
+                long away = dx * dx + dz * dz;
+                if (away < shortest) {
+                    shortest = away;
+                    best = cell;
+                }
+            }
+        }
+        return best;
+    }
+
+    /** Two walks joined into one, with the cell they meet on kept once. */
+    private static int[] join(int[] one, int[] two) {
+        int[] path = new int[one.length + two.length - 1];
+        System.arraycopy(one, 0, path, 0, one.length);
+        System.arraycopy(two, 1, path, one.length, two.length - 1);
+        return path;
     }
 
     /** Marks the rim cells that join one cell, walking in the same eight directions a rim is walked in. */
@@ -243,6 +297,19 @@ public final class Contours {
     /** The ground's own top block at a column: what a wall stands on. */
     public static int surface(ServerLevel level, int x, int z) {
         return level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
+    }
+
+    /**
+     * The ground the world's own generator makes at a column, whatever stands on it now.
+     * <p>
+     * The rim is read from this and not from the surface, so a build standing on the shelf - a wall, a tower, a piece the
+     * owner is trying out - cannot cut the shelf's level set and break its rim in two. It is also the same answer in every
+     * world, which is what a recorded line needs, and it answers for ground that is not loaded, so the trace does not
+     * depend on how far the player has walked.
+     */
+    private static int made(ServerLevel level, int x, int z) {
+        return level.getChunkSource().getGenerator().getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level,
+                level.getChunkSource().randomState()) - 1;
     }
 
     /** The set with its outermost ring taken off, once a step. */
