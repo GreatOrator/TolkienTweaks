@@ -6,6 +6,17 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**The crown and the flights read from a 3-thick wall, 10 December 2026.** The owner sent a picture of his gate: the crown
+was laid on every course of the wall's thickness, so the middle of the walk was filled with merlons, and the flights up
+the inside face were turned out from the wall, where each step is a full block above the last and cannot be walked up.
+The crown now stands on the wall's two faces only, its middle clear, its stairs flat part down and looking out from their
+own face. Each flight's stairs face up the flight - low side toward the step below, high side toward the gate - and the
+flights are laid after the wall, because a bent rim's wall stone can stand in a step's own column and walled the steps
+over; a column with no way inward of its own now borrows its neighbour's, so the run has no missing step. A merlon is
+left out of the inner face where a flight comes up, so the stair has its way onto the walk. The stair reading, which the
+flights and the crown share, is that a stair's rise is toward its `facing`: its flat part down, and the tall side toward
+the way it is faced. **Not seen in a world:** compiled only.
+
 **A wall can wear its towers, 10 December 2026.** The owner added a structure, `wall_tower`, and asked for towers in the
 contour wall, so it is scanned, copied and placed. The file is 9 wide, 21 tall and 9 deep, with a door at (5, 1..2, 4)
 facing east and one `smooth_stone_slab` at (7, 0, 4) on the same face, which is the floor outside the door. **That file has

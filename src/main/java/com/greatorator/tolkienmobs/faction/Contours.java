@@ -348,7 +348,6 @@ public final class Contours {
      */
     public static int lay(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
                           Predicate<BlockPos> skip, Trim trim) {
-        if (trim.steps()) steps(level, stops, height, thickness, stones, trim, skip);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         Set<Long> laid = new HashSet<>();
         int stood = 0;
@@ -396,15 +395,23 @@ public final class Contours {
                     level.setBlock(cursor, archState(stairs.get(level.getRandom().nextInt(stairs.size())),
                             toward.getOpposite()), 2);
                 }
-                // The crown is one course above the top: a merlon on every other column, a gap between them, so the wall
-                // reads as a battlement and not as a flat top.
-                if (trim.crown() != Crown.NONE && index % 2 == 0) {
+                // The crown is one course above the top, on the wall's two faces: a merlon on every other column, a gap
+                // between them, and the middle of a thick wall left clear, so the wall reads as a battlement and the walk
+                // between the merlons is open.
+                boolean onFace = thick == 0 || thick == layers - 1;
+                // The stair's top step comes up at the wall's inner face: a merlon there would stand in its way.
+                boolean stairTop = trim.steps() && gateAt >= 0
+                        && Math.abs(index - gateAt) == edge + STEPS_CLEAR;
+                if (trim.crown() != Crown.NONE && onFace && index % 2 == 0 && !(stairTop && thick == layers - 1)) {
                     cursor.set(bx, top + height + 1, bz);
-                    level.setBlock(cursor, crownState(level, trim, stops, index), 2);
+                    level.setBlock(cursor, crownState(level, trim, stops, index, face(stop, thick == 0 ? -1 : 1)), 2);
                 }
                 stood++;
             }
         }
+        // The flights come last. A bent rim's wall stone can stand in a step's own column - the inner layer of one rim
+        // column is the step column of its neighbour - so a step laid before the wall was walled over and went missing.
+        if (trim.steps()) steps(level, stops, height, thickness, stones, trim, skip);
         return stood;
     }
 
@@ -438,6 +445,24 @@ public final class Contours {
         }
     }
 
+    /** The way inward at one column of the rim: its own, or the nearest column's that has one, or null when none has. */
+    @Nullable
+    private static int[] inwardAt(List<Stop> stops, int index) {
+        for (int reach = 0; reach < stops.size(); reach++) {
+            int before = index - reach;
+            if (before >= 0) {
+                Stop stop = stops.get(before);
+                if (stop.inwardX() != 0 || stop.inwardZ() != 0) return new int[] {stop.inwardX(), stop.inwardZ()};
+            }
+            int after = index + reach;
+            if (after < stops.size()) {
+                Stop stop = stops.get(after);
+                if (stop.inwardX() != 0 || stop.inwardZ() != 0) return new int[] {stop.inwardX(), stop.inwardZ()};
+            }
+        }
+        return null;
+    }
+
     /** The way the rim runs from one column to the next, which is the way an arch's stair turns. */
     private static Direction along(List<Stop> stops, int from, int to) {
         if (to < 0 || to >= stops.size()) return Direction.NORTH;
@@ -455,8 +480,8 @@ public final class Contours {
      * in from the wall's own thickness - and it runs away from the opening, one course higher a column, so a walker turns
      * off the wall walk at the gate and comes down into the town, and the two flights run in opposite directions.
      * <p>
-     * A column of the rim that does not thicken (a cell with no room inside it) gets no step: a stair needs the inside face
-     * to stand against.
+     * A column of the rim that does not thicken has no way inward of its own, so it borrows its neighbour's: the flight is
+     * one column a course, and a missing step makes it unclimbable.
      */
     private static void steps(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
                               Trim trim, Predicate<BlockPos> skip) {
@@ -465,20 +490,17 @@ public final class Contours {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int index = 0; index < stops.size(); index++) {
             Stop stop = stops.get(index);
-            if (!stop.thick()) continue;
             int away = Math.abs(index - trim.gateAt()) - edge - STEPS_CLEAR;
             if (away < 0 || away >= height) continue;
-            int bx = stop.x() + stop.inwardX() * thickness;
-            int bz = stop.z() + stop.inwardZ() * thickness;
+            int[] inward = inwardAt(stops, index);
+            if (inward == null) continue;
+            int bx = stop.x() + inward[0] * thickness;
+            int bz = stop.z() + inward[1] * thickness;
             cursor.set(bx, 0, bz);
             if (skip.test(cursor)) continue;
             if (!level.hasChunkAt(bx, bz)) level.getChunk(bx >> 4, bz >> 4);
             int foot = made(level, bx, bz);
             Direction climb = along(stops, index, index - trim.gateAt() < 0 ? index + 1 : index - 1);
-            Direction out = stop.inwardX() == 0 && stop.inwardZ() == 0 ? climb
-                    : Math.abs(stop.inwardX()) >= Math.abs(stop.inwardZ())
-                            ? (stop.inwardX() >= 0 ? Direction.EAST : Direction.WEST)
-                            : (stop.inwardZ() >= 0 ? Direction.SOUTH : Direction.NORTH);
             int y = foot + height - away;
             // The flight is solid: the wall's own stone stands under each step, so nothing floats and the stair reads as
             // part of the wall's mass.
@@ -488,22 +510,33 @@ public final class Contours {
             }
             cursor.set(bx, y, bz);
             BlockState stair = trim.stairs().get(level.getRandom().nextInt(trim.stairs().size()));
-            // The tread faces out from the wall's inner face, as a side stair does: the flight climbs along the rim and its
-            // steps stand out from the wall, so the staircase reads as part of the wall and not as a ramp against it.
-            level.setBlock(cursor, stairState(stair, out, Half.BOTTOM), 2);
+            // The flight climbs along the rim toward the gate, so each stair faces up the flight: its low side looks back
+            // down the flight and its high side at the next, higher column. Turned out from the wall instead, every step
+            // is a full block higher than the last and cannot be walked up.
+            level.setBlock(cursor, stairState(stair, climb, Half.BOTTOM), 2);
         }
     }
 
-    /** One merlon of the crown course: a stone, a slab, or a stair that lies on its back along the wall. */
-    private static BlockState crownState(ServerLevel level, Trim trim, List<Stop> stops, int index) {
+    /**
+     * One merlon of the crown course: a stone, a slab, or a stair with its flat part down, its face turned out from the
+     * wall's own face, so the merlon stands on the wall and its step looks away over the drop or into the town.
+     */
+    private static BlockState crownState(ServerLevel level, Trim trim, List<Stop> stops, int index, Direction out) {
         List<BlockState> pool = trim.crown() == Crown.STAIR ? trim.stairs() : trim.merlons();
         if (pool.isEmpty()) return Blocks.AIR.defaultBlockState();
         BlockState state = pool.get(level.getRandom().nextInt(pool.size()));
         if (trim.crown() != Crown.STAIR) return state;
-        Direction along = along(stops, index, index + 1 < stops.size() ? index + 1 : index - 1);
-        if (state.hasProperty(StairBlock.HALF)) state = state.setValue(StairBlock.HALF, Half.TOP);
-        if (state.hasProperty(StairBlock.FACING)) state = state.setValue(StairBlock.FACING, along);
+        if (state.hasProperty(StairBlock.HALF)) state = state.setValue(StairBlock.HALF, Half.BOTTOM);
+        if (state.hasProperty(StairBlock.FACING)) state = state.setValue(StairBlock.FACING, out);
         return state;
+    }
+
+    /** The way one face of a wall looks: its outside when {@code side} is -1, its inside when it is 1. */
+    private static Direction face(Stop stop, int side) {
+        int x = stop.inwardX() * side;
+        int z = stop.inwardZ() * side;
+        if (Math.abs(x) >= Math.abs(z)) return x >= 0 ? Direction.EAST : Direction.WEST;
+        return z >= 0 ? Direction.SOUTH : Direction.NORTH;
     }
 
     /**

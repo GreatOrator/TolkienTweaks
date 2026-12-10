@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The crown stands on the wall's two faces, and the flights can be walked.** The owner looked at a 3-thick wall and
+          found the crown laid across all three of its courses, so the middle of the walk was blocked; it now stands on the
+          two faces only - the outer looking over the drop, the inner looking into the town - with the middle left clear,
+          and its stairs have their flat part down and look out from their own face instead of lying on their back along
+          the wall. The flights up the inside face were turned out from the wall, so each step stood a full block above the
+          last and could not be walked up; each stair now faces up its own flight, its low side toward the step below and
+          its high side toward the gate. The flights also come after the wall now: a bent rim's wall stone can stand in a
+          step's own column, so steps laid first were walled over and went missing - the flight has a step on every column
+          of its run now, borrowing a neighbour's way inward where a column has none of its own. A merlon is left out of
+          the inner face where a flight comes up, so the stair has its way onto the walk. **Not seen in a world:**
+          compiled only - the crown, the flights and their climb have not been looked at in a client.
 - **A tower is grounded on a stepping rim, and the wall's three words come in any order.** Two reads of the tower
           code found one fault and one gap. The fault: a tower was seated on the ground under its centre column alone, and
           a rim steps, so a corner of its 9 blocks could hang over a lower course with air under it. It now carries a
