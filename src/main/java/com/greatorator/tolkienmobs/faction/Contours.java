@@ -61,7 +61,7 @@ public final class Contours {
      * a save. The shape is forced, so the numbers are the same everywhere.
      */
     public record Line(String name, int fromX, int fromZ, int toX, int toZ, int level, int inset, int height,
-                       int thickness, int viaX, int viaZ, int gate, List<String> stones) {
+                       int thickness, int viaX, int viaZ, int gateX, int gateZ, int gate, List<String> stones) {
     }
 
     /**
@@ -72,11 +72,12 @@ public final class Contours {
      * example, the town's south-west rim at 152, two courses in, four courses high, two thick, in two stones, walked the
      * long way round past a gate on the shelf's south front:
      * <pre>{@code
-     * new Line("carndum-south-west", 4330, -7820, 4190, -7950, 152, 2, 4, 2, 4270, -7816, 3,
+     * new Line("carndum-south-west", 4330, -7820, 4190, -7950, 152, 2, 4, 2, 4270, -7816, 4270, -7816, 3,
      *         List.of("tolkienmobs:cobbled_mountain_stone", "tolkienmobs:mossy_cobbled_mountain_stone"))
      * }</pre>
      * {@code viaX} and {@code viaZ} are the point the wall must pass, or {@link #NONE} for a wall that takes the shorter
-     * way round; {@code gate} is how many columns wide the opening at that point is, or 0 for no gate.
+     * way round. {@code gateX} and {@code gateZ} are the point the gate stands at - any spot on the rim, not only the via
+     * point - and {@code gate} is how many columns wide the opening there is, or 0 for no gate.
      */
     private static final List<Line> LINES = List.of();
 

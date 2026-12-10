@@ -2,6 +2,7 @@ package com.greatorator.tolkienmobs.faction;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -74,20 +75,23 @@ public final class ContourCommands {
                 .requires(MAY_ARRANGE)
                 .then(Commands.argument("from", BlockPosArgument.blockPos())
                         .then(Commands.argument("to", BlockPosArgument.blockPos())
-                                .executes(context -> wall(context, Integer.MIN_VALUE, 2, 4, 1, null, 0))
+                                .executes(context -> wall(context, Integer.MIN_VALUE, 2, 4, 1, null, 0, null))
                                 .then(Commands.argument("level", IntegerArgumentType.integer(-64, 400))
-                                        .executes(context -> wall(context, level(context), 2, 4, 1, null, 0))
+                                        .executes(context -> wall(context, level(context), 2, 4, 1, null, 0, null))
                                         .then(Commands.argument("inset", IntegerArgumentType.integer(0, 16))
                                                 .executes(context -> wall(context, level(context), inset(context), 4, 1,
-                                                        null, 0))
+                                                        null, 0, null))
                                                 .then(Commands.argument("height", IntegerArgumentType.integer(1, 32))
                                                         .executes(context -> wall(context, level(context), inset(context),
                                                                 IntegerArgumentType.getInteger(context, "height"), 1,
-                                                                null, 0))
+                                                                null, 0, null))
                                                         .then(Commands.argument("thickness",
                                                                         IntegerArgumentType.integer(1, 8))
                                                                 .executes(context -> asGiven(context, false, 0))
                                                                 .then(blocks(event, false, 0))
+                                                                // A gate names the point it stands at, so it can stand
+                                                                // away from the via point - and with no via point at all.
+                                                                .then(gate(event, false))
                                                                 // The via point is how a wall is sent the long way round a
                                                                 // closed rim: the walk must pass it.
                                                                 .then(Commands.literal("via")
@@ -96,19 +100,16 @@ public final class ContourCommands {
                                                                                 .executes(context -> asGiven(context, true,
                                                                                         0))
                                                                                 .then(blocks(event, true, 0))
-                                                                                // A gate stands where the via point stands:
-                                                                                // the wall is left open and the top course
-                                                                                // spans the opening.
-                                                                                .then(Commands.literal("gate")
-                                                                                        .then(Commands.argument("gate",
-                                                                                                        IntegerArgumentType
-                                                                                                                .integer(1,
-                                                                                                                        9))
-                                                                                                .executes(context -> asGiven(
-                                                                                                        context, true,
-                                                                                                        FROM_CONTEXT))
-                                                                                                .then(blocks(event, true,
-                                                                                                        FROM_CONTEXT)))))))))))));
+                                                                                .then(gate(event, true)))))))))));
+    }
+
+    /** The gate: the point it stands at, then its width, hung under the thickness or under the via point. */
+    private static LiteralArgumentBuilder<CommandSourceStack> gate(RegisterCommandsEvent event, boolean via) {
+        return Commands.literal("gate")
+                .then(Commands.argument("gateat", BlockPosArgument.blockPos())
+                        .then(Commands.argument("gate", IntegerArgumentType.integer(1, 9))
+                                .executes(context -> asGiven(context, via, FROM_CONTEXT))
+                                .then(blocks(event, via, FROM_CONTEXT))));
     }
 
     /** The stones of a wall, each an optional block argument hung under the one before it. */
@@ -128,11 +129,13 @@ public final class ContourCommands {
     /** The wall at the point of the command where every argument it needs is named. */
     private static int asGiven(CommandContext<CommandSourceStack> context, boolean via, int gate)
             throws CommandSyntaxException {
+        boolean gated = gate > 0 || gate == FROM_CONTEXT;
         return wall(context, level(context), inset(context),
                 IntegerArgumentType.getInteger(context, "height"),
                 IntegerArgumentType.getInteger(context, "thickness"),
                 via ? BlockPosArgument.getBlockPos(context, "via") : null,
-                gate == FROM_CONTEXT ? IntegerArgumentType.getInteger(context, "gate") : gate);
+                gated ? IntegerArgumentType.getInteger(context, "gate") : 0,
+                gated ? BlockPosArgument.getBlockPos(context, "gateat") : null);
     }
 
     private static int level(CommandContext<CommandSourceStack> context) {
@@ -148,7 +151,8 @@ public final class ContourCommands {
      * under every column of the stretch between the points, through the via point when one is given.
      */
     private static int wall(CommandContext<CommandSourceStack> context, int given, int inset, int height, int thickness,
-                            @Nullable BlockPos via, int gate) throws CommandSyntaxException {
+                            @Nullable BlockPos via, int gate, @Nullable BlockPos gatePoint)
+            throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
         if (!(source.getLevel() instanceof ServerLevel level)) {
             source.sendFailure(Component.literal("A contour is the ground's - ask this in a world."));
@@ -164,7 +168,9 @@ public final class ContourCommands {
             return 0;
         }
         List<BlockState> stones = stonesOf(context);
-        int gateAt = via == null || gate <= 0 ? -1 : Contours.gateAt(trace.stops(), via.getX(), via.getZ());
+        BlockPos gateAtPoint = gatePoint == null ? via : gatePoint;
+        int gateAt = gate <= 0 || gateAtPoint == null
+                ? -1 : Contours.gateAt(trace.stops(), gateAtPoint.getX(), gateAtPoint.getZ());
         int stood = Contours.lay(level, trace.stops(), height, thickness, stones, column -> false, gate, gateAt);
 
         StringBuilder named = new StringBuilder();

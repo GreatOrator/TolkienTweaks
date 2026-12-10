@@ -2,8 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A gate stands where its own point stands, not only at the via point.** The owner asked for a gate away from the point
+          that sends the wall round the shelf, so `gate <point> <width>` names the gate's own spot on the rim, with a via
+          point or without one: the column nearest that point is left open. A recorded line carries the gate's point too.
+          **Not seen in a world:** compiled only.
 - **A contour wall can stand a gate where its via point stands.** The owner asked for a gate to be marked by the point
-          that already sends the wall round the shelf, so one point does both: `/tmwall ... via <point> gate <width>` leaves
+          that already sends the wall round the shelf, so one point does both: `/tmwall ... gate <point> <width>` leaves
           the wall open for that width, empty from the ground to one course below the top, and the top course spans the
           opening as a lintel. A width of 1 to 9 is taken; 3 is the opening a gateway wants. A recorded line carries its
           via point and gate too, so every world stands the same gate. **Not seen in a world:** compiled only.

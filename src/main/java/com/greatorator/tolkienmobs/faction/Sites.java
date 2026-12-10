@@ -2693,7 +2693,10 @@ public final class Sites extends SavedData {
                     : new BlockPos(line.viaX(), line.level() + 1, line.viaZ());
             Contours.Trace trace = Contours.trace(level, from, to, via, line.level(), line.inset(), line.thickness());
             if (trace.problem() != null) continue;
-            int gateAt = via == null || line.gate() <= 0 ? -1 : Contours.gateAt(trace.stops(), via.getX(), via.getZ());
+            BlockPos gateAtPoint = line.gateX() == Contours.NONE ? via
+                    : new BlockPos(line.gateX(), line.level() + 1, line.gateZ());
+            int gateAt = gateAtPoint == null || line.gate() <= 0
+                    ? -1 : Contours.gateAt(trace.stops(), gateAtPoint.getX(), gateAtPoint.getZ());
             Contours.lay(level, trace.stops(), line.height(), line.thickness(), Contours.stonesOf(line),
                     column -> byHand(column.getX(), column.getZ()), line.gate(), gateAt);
         }
