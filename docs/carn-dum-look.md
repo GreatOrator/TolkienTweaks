@@ -190,6 +190,13 @@ wanders both ways outside it, as the draft's did.
 - **Both sheets are drawn by a tool now.** `tools/carn_shelf_sheet.py` draws them from the rules the mod reads, so a
   change to the shape is one command away.
 
+**The apron's edge wanders too, 10 December 2026.** The owner walked the shelf in a world and found one square piece of
+ground at the castle's level in the south-east: the eight-block border was a rectangle, and its corner stood proud of
+the pad's outline where the outline cut inside it. The border's edge reads the map's own hash now - two to fourteen
+blocks out - so it has bays like the outline above it, and the footprint it is measured from is flat whatever the edge
+does, so the seat, the slot's floor and every hand-placed piece still read 152. It is a generation change: the ground a
+world has already made keeps the square corner until those chunks are made again.
+
 ## What arrived
 
 The owner found a castle and dropped it in as

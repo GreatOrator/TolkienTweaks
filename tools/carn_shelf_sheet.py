@@ -41,6 +41,7 @@ PADS = (
 LOBE, EDGE, NUDGE, GRAIN = 0.30, 0.12, 3.0, 1.5
 STEP, TREAD, EASE = 2, 14, 12
 DRY_CLEAR, DRY_FADE, PAD_FLOOR, CELL, APRON = 8, 40, 40, 8, 8
+APRON_WANDER = 6.0
 
 # `ArdaMap`'s crag: the pin is the town's north-west corner, and -z is north.
 CARN_X, CARN_Z = 4264, -8000
@@ -100,10 +101,11 @@ def pad_field(x, z):
             + GRAIN * (2.0 * arda._fractal(x, z, 24, 33) - 1.0))
         height = np.where(out <= 0.0, float(top), top - STEP * np.floor(np.maximum(out, 0.0) / TREAD))
         if keeps:
-            # the town's own footprint and its apron, held at the pad's top; the outline wanders anywhere else
-            town = ((x >= CARN_X - APRON) & (x <= CARN_X + WIDE - 1 + APRON)
-                    & (z >= CARN_Z - APRON) & (z <= CARN_Z + DEPTH - 1 + APRON))
-            height = np.where(town, float(top), height)
+            # the town's own footprint, and an apron round it whose edge wanders; the outline wanders anywhere else
+            outside = np.maximum(np.maximum(CARN_X - x, x - (CARN_X + WIDE - 1)),
+                                 np.maximum(CARN_Z - z, z - (CARN_Z + DEPTH - 1)))
+            apron = APRON + APRON_WANDER * (2.0 * arda._fractal(x, z, 24, 35) - 1.0)
+            height = np.where(outside <= np.maximum(apron, 0.0), float(top), height)
         best = np.maximum(best, height)
     return best
 

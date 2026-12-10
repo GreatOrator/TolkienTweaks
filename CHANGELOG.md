@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The town's apron has a wandering edge, so the castle's pad has no square corner.** The eight-block border was a
+          rectangle, and the owner found its south-east corner standing proud of the pad's outline as a square of flat
+          ground at 152. The edge now reads the map's own hash, two to fourteen blocks out, so it has bays like the
+          outline above it; the footprint it is measured from stays flat, so the seat, the slot and the placed pieces
+          still read 152. Both sheets are redrawn. The ground a world has already made keeps the corner until its
+          chunks are made again.
 - **The shelf's ground is drawn bare, as the base every plan is a copy of.**
           `docs/images/carn-dum-shelf-base.png` is the whole mass at one pixel to the block with the split mountain on
           it and nothing else - no grid, no places, no footprint, no lettering - and `tools/carn_shelf_sheet.py` writes

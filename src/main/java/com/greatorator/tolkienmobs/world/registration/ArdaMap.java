@@ -871,6 +871,15 @@ public final class ArdaMap {
     /** Blocks of the town's own ground held flat around its footprint, so its seat and its drape read one level. */
     private static final int CARN_APRON = 8;
     /**
+     * How far the apron's own edge wanders either side of {@link #CARN_APRON}, in blocks.
+     * <p>
+     * A plain eight-block border is a rectangle, and its south-east corner stood square where the pad's outline cut
+     * inside it, so the owner saw one corner of flat ground at the castle's level. The border's edge reads the map's
+     * own hash instead - two to fourteen blocks out - so it has bays like the outline above it, and the footprint it
+     * is measured from is flat whatever the edge does.
+     */
+    private static final double CARN_APRON_WANDER = 6.0D;
+    /**
      * The shelf's five pads, as x, z, radius, the height the pad's top stands at, how much of the outline's wander the
      * pad takes, and whether it carries the town's apron.
      * <p>
@@ -878,9 +887,10 @@ public final class ArdaMap {
      * is the highest, at {@link #CARN_BASE}, and it is the north of the mass: nothing is raised north of it, it carries
      * the crag's base and the town's plateau, and the rest step down to the south.
      * <p>
-     * The last column marks the pad that carries the town. Its own footprint and {@link #CARN_APRON} blocks round it are
-     * held at its top, because the seat, the crag's slot floor and every piece laid there read that one level; outside
-     * that apron its outline wanders like the rest. Held flat as a plain circle instead - the first try - the pad's
+     * The last column marks the pad that carries the town. Its own footprint, and an apron of {@link #CARN_APRON}
+     * blocks round it that wanders on {@link #CARN_APRON_WANDER}, are held at its top, because the seat, the crag's
+     * slot floor and every piece laid there read that one level; outside that apron its outline wanders like the rest.
+     * Held flat as a plain circle instead - the first try - the pad's
      * ladder drew the whole mass as a disc 1,500 blocks across, which the owner saw at once: the bays are what make it a
      * mountain and not a plateau.
      */
@@ -1101,10 +1111,13 @@ public final class ArdaMap {
         int radius = pad[2];
         int top = pad[3];
         double wander = pad[4] / 100.0D;
-        // The town's own ground: the footprint and the apron round it are the one level its seat and its pieces read.
-        if (pad[5] == 1 && blockX >= CARN_X - CARN_APRON && blockX <= CARN_X + CARN_WIDE - 1 + CARN_APRON
-                && blockZ >= CARN_Z - CARN_APRON && blockZ <= CARN_Z + CARN_DEEP - 1 + CARN_APRON) {
-            return top;
+        // The town's own ground: the footprint, and an apron round it whose edge wanders, are the level its seat reads.
+        if (pad[5] == 1) {
+            double outside = Math.max(Math.max(CARN_X - blockX, blockX - (CARN_X + CARN_WIDE - 1)),
+                    Math.max(CARN_Z - blockZ, blockZ - (CARN_Z + CARN_DEEP - 1)));
+            if (outside <= 0.0D) return top;
+            double apron = CARN_APRON + CARN_APRON_WANDER * (2.0D * fractal(blockX, blockZ, 24, 35) - 1.0D);
+            if (outside <= apron) return top;
         }
         double run = Math.hypot(blockX - centreX, blockZ - centreZ);
         // A pad whose ladder is already under the floor at this distance cannot be the answer, and its noise is not read.
