@@ -124,6 +124,8 @@ public final class Contours {
 
     /** How many columns of wall stand clear between the opening and the foot of a staircase. */
     public static final int STEPS_CLEAR = 2;
+    /** How many columns wide a staircase is, counted out from the wall's own inner face. */
+    public static final int STEPS_WIDE = 2;
 
     /** The tower a wall wears: the Carn Dum copy of the wall tower, its stone the mountain stone, 9 by 21 by 9. */
     public static final String TOWER = "tolkienmobs:carndum/wall_tower";
@@ -485,12 +487,14 @@ public final class Contours {
      * A staircase up the wall's inner face on either side of the gate, two columns clear of the opening.
      * <p>
      * The owner's ask of 10 December 2026: the wall's walk is reached from inside the town, so each side of the gate gets a
-     * stair that climbs from the ground to the top. It stands on the inside face - the side away from the drop, one column
-     * in from the wall's own thickness - and it runs away from the opening, one course higher a column, so a walker turns
-     * off the wall walk at the gate and comes down into the town, and the two flights run in opposite directions.
+     * stair that climbs from the ground to the top. It stands on the inside face, two columns wide out from that face
+     * ({@link #STEPS_WIDE}), and it runs away from the opening, one course higher a column, so a walker turns off the wall
+     * walk at the gate and comes down into the town, and the two flights run in opposite directions.
      * <p>
-     * A column of the rim that does not thicken has no way inward of its own, so it borrows its neighbour's: the flight is
-     * one column a course, and a missing step makes it unclimbable.
+     * The flight's courses are counted from the wall's own foot at the rim, not from the ground under each step, so its top
+     * step meets the wall walk and not a course short of it. Under every step the wall's own stone runs down to the ground,
+     * so nothing floats. A column of the rim that does not thicken has no way inward of its own, so it borrows its
+     * neighbour's: a missing step makes the flight unclimbable.
      */
     private static void steps(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
                               Trim trim, Predicate<BlockPos> skip) {
@@ -503,26 +507,28 @@ public final class Contours {
             if (away < 0 || away >= height) continue;
             int[] inward = inwardAt(stops, index);
             if (inward == null) continue;
-            int bx = stop.x() + inward[0] * thickness;
-            int bz = stop.z() + inward[1] * thickness;
-            cursor.set(bx, 0, bz);
-            if (skip.test(cursor)) continue;
-            if (!level.hasChunkAt(bx, bz)) level.getChunk(bx >> 4, bz >> 4);
-            int foot = made(level, bx, bz);
             Direction climb = along(stops, index, index - trim.gateAt() < 0 ? index + 1 : index - 1);
-            int y = foot + height - away;
-            // The flight is solid: the wall's own stone stands under each step, so nothing floats and the stair reads as
-            // part of the wall's mass.
-            for (int fill = foot + 1; fill < y; fill++) {
-                cursor.set(bx, fill, bz);
-                level.setBlock(cursor, stones.get(level.getRandom().nextInt(stones.size())), 2);
+            int y = made(level, stop.x(), stop.z()) + height - away;
+            for (int out = 0; out < STEPS_WIDE; out++) {
+                int bx = stop.x() + inward[0] * (thickness + out);
+                int bz = stop.z() + inward[1] * (thickness + out);
+                cursor.set(bx, 0, bz);
+                if (skip.test(cursor)) continue;
+                if (!level.hasChunkAt(bx, bz)) level.getChunk(bx >> 4, bz >> 4);
+                // The flight is solid: the wall's own stone stands under each step, down to the ground under it, so
+                // nothing floats and the stair reads as part of the wall's mass.
+                int ground = made(level, bx, bz);
+                for (int fill = ground + 1; fill < y; fill++) {
+                    cursor.set(bx, fill, bz);
+                    level.setBlock(cursor, stones.get(level.getRandom().nextInt(stones.size())), 2);
+                }
+                cursor.set(bx, y, bz);
+                BlockState stair = trim.stairs().get(level.getRandom().nextInt(trim.stairs().size()));
+                // The flight climbs along the rim toward the gate, so each stair faces up the flight: its low side looks
+                // back down the flight and its high side at the next, higher column. Turned out from the wall instead,
+                // every step is a full block higher than the last and cannot be walked up.
+                level.setBlock(cursor, stairState(stair, climb, Half.BOTTOM), 2);
             }
-            cursor.set(bx, y, bz);
-            BlockState stair = trim.stairs().get(level.getRandom().nextInt(trim.stairs().size()));
-            // The flight climbs along the rim toward the gate, so each stair faces up the flight: its low side looks back
-            // down the flight and its high side at the next, higher column. Turned out from the wall instead, every step
-            // is a full block higher than the last and cannot be walked up.
-            level.setBlock(cursor, stairState(stair, climb, Half.BOTTOM), 2);
         }
     }
 

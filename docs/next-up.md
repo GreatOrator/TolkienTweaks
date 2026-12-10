@@ -6,6 +6,13 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**A flight is two wide and meets the walk, 10 December 2026.** The owner stood at his gate and found the flights one
+column against the wall, with steps missing and the top a course under the walk. `Contours.STEPS_WIDE` is 2: a flight is
+two columns wide, standing out from the wall's inner face. Its courses are counted from the wall's own foot at the rim
+(`made` at the stop) and not from the ground under each step, so the top step is level with the walk. The stone under each
+step runs down to the ground under that column, so no stair stands on air. The flight still faces up itself, one course
+a column, toward the gate. **Not seen in a world:** compiled only.
+
 **A tower opens its own door, and the flights come last, 10 December 2026.** The owner found the tower doors sealed after
 the lane fix: the Carn Dum copy carries no air, so the wall's stone from an earlier run stayed in the tunnel. `towers`
 now clears the doorway lane when it places a tower - the two courses of the door, as deep as the wall is thick, the same

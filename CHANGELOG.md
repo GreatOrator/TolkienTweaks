@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A flight is two columns wide and meets the wall walk.** The owner looked at his gate's flights and found one column
+          against the wall, some steps missing and the top short of the walk. A flight is now `STEPS_WIDE` columns wide -
+          two, standing out from the wall's inner face - and its courses are counted from the wall's own foot at the rim
+          rather than from the ground under each step, so its top step is level with the wall walk and not a course under
+          it. The stone under every step runs down to the ground under that step, so no column is a stair on air. **Not
+          seen in a world:** compiled only - a flight has not been walked in a client.
 - **A tower clears its own doorway, and the flights are laid last of all.** The owner found the tower doors still sealed
           after the lane fix: the copy carries no air, so the stone an earlier run had laid in the tunnel stayed there. A
           tower now clears its own doorway lane when it is placed - the lane's two door courses, as deep as the wall is
