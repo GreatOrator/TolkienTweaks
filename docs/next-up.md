@@ -6,6 +6,14 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**A flight comes off the wall's own columns, 10 December 2026.** The steps were counted by rim index and set at an offset
+from the rim, so a bent rim or a stop that could not thicken could leave a step out. Each step is now named by the wall's
+own innermost column at its stop - `stop + inward * (layers - 1)`, where `layers` is the wall's thickness there or 1 when
+it does not thicken - and the run skips a column already stepped and steps the corner of a sideways turn, so no column is
+stepped twice or left out. The top step is `made + height` at the first column clear of the gate, one course under the
+wall's top course, so its full half is the walk's surface; the flight ends at the column whose step would stand at or in
+the ground, laid at `ground + 1`, so the bottom step meets the ground. **Not seen in a world:** compiled only.
+
 **A flight is two wide and meets the walk, 10 December 2026.** The owner stood at his gate and found the flights one
 column against the wall, with steps missing and the top a course under the walk. `Contours.STEPS_WIDE` is 2: a flight is
 two columns wide, standing out from the wall's inner face. Its courses are counted from the wall's own foot at the rim

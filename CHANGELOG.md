@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A flight is worked out from the wall's own columns.** The steps were counted by rim index and placed at an offset
+          from the rim, so a bent rim or a column that could not thicken could leave a step out. Each step is now named by
+          the wall's own innermost column at its stop - however thick that stop is - and a column already stepped is
+          passed over, so no column is stepped twice and none is skipped; a turn that runs sideways gets its corner
+          stepped too. The top step stands one course under the wall's top course, so its full half is the walk's own
+          surface, and the flight ends at the column whose step would stand at or in the ground, laid on the ground
+          instead, so the bottom step meets it. **Not seen in a world:** compiled only - a flight has not been walked in a
+          client.
 - **A flight is two columns wide and meets the wall walk.** The owner looked at his gate's flights and found one column
           against the wall, some steps missing and the top short of the walk. A flight is now `STEPS_WIDE` columns wide -
           two, standing out from the wall's inner face - and its courses are counted from the wall's own foot at the rim

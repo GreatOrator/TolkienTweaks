@@ -484,51 +484,83 @@ public final class Contours {
     }
 
     /**
-     * A staircase up the wall's inner face on either side of the gate, two columns clear of the opening.
+     * A staircase up the wall's inner face on either side of the gate, worked out from the wall's own columns.
      * <p>
      * The owner's ask of 10 December 2026: the wall's walk is reached from inside the town, so each side of the gate gets a
-     * stair that climbs from the ground to the top. It stands on the inside face, two columns wide out from that face
-     * ({@link #STEPS_WIDE}), and it runs away from the opening, one course higher a column, so a walker turns off the wall
-     * walk at the gate and comes down into the town, and the two flights run in opposite directions.
+     * stair that climbs from the ground to the top. Each step is named by a column of the wall itself - the innermost
+     * course the wall lays at that stop, however thick that stop is - so the flight cannot slip off the wall or skip a
+     * column: a column already stepped is passed over, and a turn that runs sideways gets its corner stepped too.
      * <p>
-     * The flight's courses are counted from the wall's own foot at the rim, not from the ground under each step, so its top
-     * step meets the wall walk and not a course short of it. Under every step the wall's own stone runs down to the ground,
-     * so nothing floats. A column of the rim that does not thicken has no way inward of its own, so it borrows its
-     * neighbour's: a missing step makes the flight unclimbable.
+     * The top step stands one course under the wall's top course, so its full half is the walk's own surface. Each step
+     * below is one course lower, and the flight ends at the column whose step would stand at or in the ground: that column
+     * is laid on the ground instead, so the bottom step meets it. Under every step the wall's own stone runs down to the
+     * ground under it, so nothing floats.
      */
     private static void steps(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
                               Trim trim, Predicate<BlockPos> skip) {
         if (trim.gate() <= 0 || trim.gateAt() < 0 || trim.stairs().isEmpty() || height < 2) return;
-        int edge = (trim.gate() - 1) / 2;
+        int clear = (trim.gate() - 1) / 2 + STEPS_CLEAR;
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        for (int index = 0; index < stops.size(); index++) {
-            Stop stop = stops.get(index);
-            int away = Math.abs(index - trim.gateAt()) - edge - STEPS_CLEAR;
-            if (away < 0 || away >= height) continue;
-            int[] inward = inwardAt(stops, index);
-            if (inward == null) continue;
-            Direction climb = along(stops, index, index - trim.gateAt() < 0 ? index + 1 : index - 1);
-            int y = made(level, stop.x(), stop.z()) + height - away;
-            for (int out = 0; out < STEPS_WIDE; out++) {
-                int bx = stop.x() + inward[0] * (thickness + out);
-                int bz = stop.z() + inward[1] * (thickness + out);
-                cursor.set(bx, 0, bz);
-                if (skip.test(cursor)) continue;
-                if (!level.hasChunkAt(bx, bz)) level.getChunk(bx >> 4, bz >> 4);
-                // The flight is solid: the wall's own stone stands under each step, down to the ground under it, so
-                // nothing floats and the stair reads as part of the wall's mass.
-                int ground = made(level, bx, bz);
-                for (int fill = ground + 1; fill < y; fill++) {
-                    cursor.set(bx, fill, bz);
-                    level.setBlock(cursor, stones.get(level.getRandom().nextInt(stones.size())), 2);
+        Set<Long> stepped = new HashSet<>();
+        for (int side = -1; side <= 1; side += 2) {
+            int near = trim.gateAt() + side * clear;
+            if (near < 0 || near >= stops.size()) continue;
+            // One course under the wall's top course: the wall's own stone filled the column above it, so the stair's full
+            // half lies level with the walk.
+            int top = made(level, stops.get(near).x(), stops.get(near).z()) + height;
+            int laid = 0;
+            int faceX = 0;
+            int faceZ = 0;
+            for (int index = near; index >= 0 && index < stops.size() && laid < height; index += side) {
+                Stop stop = stops.get(index);
+                int[] inward = inwardAt(stops, index);
+                if (inward == null) continue;
+                int layers = stop.thick() ? thickness : 1;
+                int x = stop.x() + inward[0] * (layers - 1);
+                int z = stop.z() + inward[1] * (layers - 1);
+                if (!stepped.add(((long) x << 32) ^ (z & 0xFFFFFFFFL))) continue;
+                Direction climb = along(stops, index, index - trim.gateAt() < 0 ? index + 1 : index - 1);
+                int ground = made(level, x, z);
+                int y = top - laid;
+                // The bottom step meets the ground: the column whose step would stand at or in the ground is laid on it,
+                // and the flight ends there.
+                boolean last = y <= ground + 1;
+                if (last) y = ground + 1;
+                // A turn of the rim can be a sideways step as well as a forward one: its corner is stepped too, so no
+                // column of the turn is left out.
+                if (laid > 0 && faceX != x && faceZ != z) {
+                    stepped.add(((long) faceX << 32) ^ (z & 0xFFFFFFFFL));
+                    step(level, cursor, faceX, z, inward, y, stones, trim.stairs(), climb, skip);
                 }
-                cursor.set(bx, y, bz);
-                BlockState stair = trim.stairs().get(level.getRandom().nextInt(trim.stairs().size()));
-                // The flight climbs along the rim toward the gate, so each stair faces up the flight: its low side looks
-                // back down the flight and its high side at the next, higher column. Turned out from the wall instead,
-                // every step is a full block higher than the last and cannot be walked up.
-                level.setBlock(cursor, stairState(stair, climb, Half.BOTTOM), 2);
+                step(level, cursor, x, z, inward, y, stones, trim.stairs(), climb, skip);
+                faceX = x;
+                faceZ = z;
+                laid++;
+                if (last) break;
             }
+        }
+    }
+
+    /**
+     * One step of a flight: its stair and the wall's stone under it, {@link #STEPS_WIDE} columns out from one column of the
+     * wall. The stair faces up the flight, flat part down, so a walker climbs toward the gate.
+     */
+    private static void step(ServerLevel level, BlockPos.MutableBlockPos cursor, int x, int z, int[] inward, int y,
+                             List<BlockState> stones, List<BlockState> stairs, Direction climb, Predicate<BlockPos> skip) {
+        for (int out = 1; out <= STEPS_WIDE; out++) {
+            int bx = x + inward[0] * out;
+            int bz = z + inward[1] * out;
+            cursor.set(bx, 0, bz);
+            if (skip.test(cursor)) continue;
+            if (!level.hasChunkAt(bx, bz)) level.getChunk(bx >> 4, bz >> 4);
+            int ground = made(level, bx, bz);
+            for (int fill = ground + 1; fill < y; fill++) {
+                cursor.set(bx, fill, bz);
+                level.setBlock(cursor, stones.get(level.getRandom().nextInt(stones.size())), 2);
+            }
+            cursor.set(bx, y, bz);
+            BlockState stair = stairs.get(level.getRandom().nextInt(stairs.size()));
+            level.setBlock(cursor, stairState(stair, climb, Half.BOTTOM), 2);
         }
     }
 
