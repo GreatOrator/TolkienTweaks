@@ -3,7 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
-- **The cleared ground now comes back as the new shelf, not the square box.** `ArdaMap.carnDumShelf` reads the shape
+- **The split mountain is drawn on the new shelf, and its ground is Angmar's.** `docs/images/carn-dum-crag-shelf.png`
+          shows the crag from the mod's own heights: slot floor 152, the town's footprint flat at 152 under a crown of 264,
+          the fins 287 and 295 with the 50-wide slot from z -8,110 to -8,001 between them, and the talus out 79 to 84
+          blocks. The shelf takes the drawing's biome - `ArdaBiomeSource.getNoiseBiome` reads the country and never the
+          height - so `angmarSurface()` dresses the raised ground with the plain's own stone, coarse dirt, podzol and snow.
+- **- **The cleared ground now comes back as the new shelf, not the square box.** `ArdaMap.carnDumShelf` reads the shape
           recorded on 10 December 2026: five pads, the castle's at 4,336, -8,010 and 152, and each step two courses down over
           14 blocks of tread. The outline is the pad's radius wandered by 30% at 190 blocks and 12% at 70, and nudged again by
           3 blocks at 48 and 1.5 at 24, all on the map's own hash; the castle's pad takes none of it, so its plain circle of

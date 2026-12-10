@@ -83,7 +83,7 @@ ground pale and its water blue.
 
 The shape's raised ground runs **x 3,564..4,909 by z -8,897..-7,293** - 1,346 by 1,605 blocks - and the box that covers
 it with a chunk of margin is **x 3,536..4,927 by z -8,928..-7,265**, 1,392 by 1,664 blocks and 9,048 chunks. The north
-reach is the long one: the drawn plain there is 71 to 76, so the foot needs some 560 blocks of terraces to come down from
+reach is the long one: the drawn plain there runs 60 to 76, so the foot needs some 560 blocks of terraces to come down from
 152, where the south-east foot meets ground at 150 and stops after a step or two.
 
 **Cleared, 10 December 2026:** 9,069 chunks were taken out of `Chapter 2` inside that box - 60.3 MB of region files down
@@ -95,6 +95,31 @@ castle again on the new ground; that file is copied to `run/chunk-trim-backup/si
 makes the new ground inside the cleared box. The mass's own reach, x 3,564..4,909 by z -8,897..-7,293, stands inside the
 box with some 30 blocks to spare at its nearest edge; the castle's pad grew to 200 and a plain circle, which is what keeps
 the town's whole footprint at 152.
+
+### The split mountain on the new shelf, 10 December 2026
+
+`docs/images/carn-dum-crag-shelf.png` draws the crag standing on the pads above, from the mod's own numbers:
+`crag_build.shape()` for the fins and the talus, the pads for the ground under them, and `ArdaMap`'s absolute levels.
+North is up at two blocks to the pixel, a contour on every ten courses, and two sections under the plan - across the
+fins through the slot's middle, and along the slot.
+
+- **The slot's floor is 152**, the castle's pad, and the town's whole footprint reads 152 under it: the seat now lands at
+  152 where the pre-shelf drawing had it at 100.
+- **The town's crown stands at 264**, 112 over the plateau, and the fins are **287 west and 295 east** - 23 and 31 over
+  the crown - 30 thick, with the 50-wide slot between them from z -8,110 to -8,001.
+- **The south face is the wall the town backs onto**, 143 over the base, and the talus runs out 79 blocks west and 84
+  east and north before it meets the shelf.
+- **It is a drawing of heights, not a picture of the world.** What it cannot show is the dressing below.
+
+### Angmar's own ground
+
+The shelf changes a column's height and nothing else. The biome is the drawing's own country at that column -
+`ArdaBiomeSource.getNoiseBiome` reads `ArdaMap.sample` and never the height - so every column the shelf raises stays
+Angmar's, and `TolkienSurfaceRules.angmarSurface()` dresses it as it dresses the plain: stone above 195, stone where the
+surface noise is over 0.25, coarse dirt down to -0.15, podzol to -0.5 and grass in the hollows, with the biome's own
+freezing laying snow over all of it. The shelf therefore wears the same soil, the same ribs of broken stone and the same
+snow as the country beside it, and only its shape is new. What it does not carry is the drawing's `ragged` noise, which
+the pads' terraces replace.
 
 ## What arrived
 
