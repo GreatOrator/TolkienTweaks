@@ -6,13 +6,20 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**A recorded wall inside the hand box, 10 December 2026.** The owner asked for recorded walls to stand inside the ground
+he lays by hand, and for a note like the roads keep so a laid wall is not tried again. `Sites.contours` no longer asks
+`byHand` and lays its three pieces with the tower room alone skipped. The per-session set is gone: `ContourMarks`, a
+new `SavedData` beside the campaign, holds the line name and dimension of every wall stood, and `stands(level, line)` is
+asked before the trace, `stood(level, line)` written after the laying. A line that stood once is left alone for good,
+and a new world lays it once on the first visit. **Not seen in a world:** compiled only.
+
 **Carn Dûm's curtain recorded, 10 December 2026.** The owner called the wall good enough and asked for it to regenerate.
 The command line he walked is now the first entry in `Contours.LINES`, as `"carndum-curtain"`: 4387, -8137 to 4427,
 -8104, level 152, inset 2, height 7, thickness 3, via 4270, -7816, gate 4319, -7819 seven wide, arched, with steps, a
 crown of stairs, towers, and the four stones bricks, mossy_bricks, smooth and cracked. `Sites.contours` stands a line
 when the owner walks near it, once a session, in every world. **Open:** the whole wall stands inside the ground the
 owner lays by hand (x 3,500 to 4,700, z -8,200 to -6,700), which every pass leaves alone, so the recorded line raises
-nothing there until that box is switched off. **Not seen in a world:** compiled only.
+nothing there until that box is switched off - which the entry below settles. **Not seen in a world:** compiled only.
 
 **A wall on a narrow shoulder, 10 December 2026.** The owner's side and top views of the gate's right side show a single
 column of wall where three belong, with the stair gap still beside it. `inward(...)` demanded that all three columns

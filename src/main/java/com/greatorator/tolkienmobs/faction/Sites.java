@@ -2676,8 +2676,9 @@ public final class Sites extends SavedData {
      * <p>
      * A line is numbers, not blocks: its rim is traced out of the ground this world makes, so a wall recorded once stands
      * in every world and cannot go stale when the country is made again. The pass is asked only when the owner walks near
-     * the line, and a line is stood once a session. Columns inside the box the owner lays by hand are left alone, the way
-     * the curtain pass leaves them, so a recorded wall never stands in his way.
+     * the line, and a line is stood once a world: {@link ContourMarks} keeps the note, so a wall that stood last night is
+     * not laid again on the next visit. A recorded wall is the owner's own design, so it stands inside the ground he lays
+     * by hand as well - nothing there is skipped but the room a tower takes.
      */
     private static void contours(ServerLevel level, ServerPlayer player) {
         for (Contours.Line line : Contours.lines()) {
@@ -2686,7 +2687,7 @@ public final class Sites extends SavedData {
             int north = Math.min(line.fromZ(), line.toZ()) - Contours.REACH;
             int south = Math.max(line.fromZ(), line.toZ()) + Contours.REACH;
             if (!within(player, west, north, east, south)) continue;
-            if (!CONTOURS_LAID.add(level.dimension() + "@" + line.name())) continue;
+            if (ContourMarks.stands(level, line.name())) continue;
             BlockPos from = new BlockPos(line.fromX(), line.level() + 1, line.fromZ());
             BlockPos to = new BlockPos(line.toX(), line.level() + 1, line.toZ());
             BlockPos via = line.viaX() == Contours.NONE ? null
@@ -2707,12 +2708,11 @@ public final class Sites extends SavedData {
                     : List.of();
             Predicate<BlockPos> tower = towers.isEmpty()
                     ? null : Contours.inTowers(trace.stops(), towers, line.thickness());
-            Contours.lay(level, trace.stops(), line.height(), line.thickness(), stones,
-                    column -> byHand(column.getX(), column.getZ()) || (tower != null && tower.test(column)), trim);
-            Contours.towers(level, trace.stops(), towers, line.thickness(),
-                    column -> byHand(column.getX(), column.getZ()));
-            Contours.flights(level, trace.stops(), line.height(), line.thickness(), stones, trim,
-                    column -> byHand(column.getX(), column.getZ()) || (tower != null && tower.test(column)));
+            Predicate<BlockPos> take = tower == null ? column -> false : tower;
+            Contours.lay(level, trace.stops(), line.height(), line.thickness(), stones, take, trim);
+            Contours.towers(level, trace.stops(), towers, line.thickness(), column -> false);
+            Contours.flights(level, trace.stops(), line.height(), line.thickness(), stones, trim, take);
+            ContourMarks.stood(level, line.name());
         }
     }
 
@@ -3232,8 +3232,6 @@ public final class Sites extends SavedData {
     private static final Map<String, Pins.Spot> WALKED = new HashMap<>();
     /** Which walls this session has had their whole-foot toe laid, so a standing wall is stepped once a visit. */
     private static final Set<String> TOED = new HashSet<>();
-    /** Which recorded contour walls this session has already stood, so a wall is laid once a visit. */
-    private static final Set<String> CONTOURS_LAID = new HashSet<>();
 
     /**
      * Carries the ground around a build to the build's own shape, and takes what grows over it.

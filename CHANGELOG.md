@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A recorded wall stands inside the ground the owner lays by hand, once a world.** The contour pass left every column
+          inside that box alone, so a recorded wall raised nothing there. It now stands there too, and `ContourMarks` - a
+          saved note of line name and dimension, kept beside the campaign - writes it down once it has stood, so no later
+          session lays it again. **Not seen in a world:** compiled only.
 - **Carn Dûm's curtain is recorded as a contour line.** The owner called the wall good enough, so its command line is
           now one `Line` in `Contours.lines()`: the rim at 152, two columns in, seven courses high, three thick, the long way
           round past a seven-column arched gate, with a stair up each side, a crown of stairs and a tower on each end, every
