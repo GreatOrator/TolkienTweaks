@@ -141,9 +141,10 @@ public final class ContourCommands {
         int rim = trace.rim();
         int ends = trace.stops().size();
         int laid = stood;
+        String note = trace.note() == null ? "" : " Note: " + trace.note() + ".";
         source.sendSuccess(() -> Component.literal("A wall of " + laid + " columns of " + stone + " stands on the rim at "
                 + rim + ", " + ends + " blocks of rim between the points, " + height + " courses high and " + thickness
-                + " thick."), true);
+                + " thick." + note), true);
         return laid;
     }
 

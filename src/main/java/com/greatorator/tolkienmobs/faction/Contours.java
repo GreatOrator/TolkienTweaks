@@ -78,8 +78,20 @@ public final class Contours {
     public record Stop(int x, int z, int inwardX, int inwardZ, boolean thick) {
     }
 
-    /** What a trace found: its columns, or why there is no line to lay. */
-    public record Trace(List<Stop> stops, int rim, String problem) {
+    /**
+     * What a trace found: its columns, why there is no line to lay, or a note when the line is shorter than the caller
+     * asked for.
+     */
+    public record Trace(List<Stop> stops, int rim, String problem, String note) {
+        /** A trace that answered plainly: no note to give back. */
+        static Trace found(List<Stop> stops, int rim) {
+            return new Trace(stops, rim, null, null);
+        }
+
+        /** A trace that could not find a line, with the reason. */
+        static Trace problem(int rim, String problem) {
+            return new Trace(List.of(), rim, problem, null);
+        }
     }
 
     /**
@@ -95,7 +107,7 @@ public final class Contours {
         int minZ = Math.min(from.getZ(), to.getZ()) - REACH;
         int maxZ = Math.max(from.getZ(), to.getZ()) + REACH;
         if (!level.hasChunksAt(new BlockPos(minX, from.getY(), minZ), new BlockPos(maxX, from.getY(), maxZ))) {
-            return new Trace(List.of(), at, "the ground round those two points is not loaded far enough - walk closer first");
+            return Trace.problem(at, "the ground round those two points is not loaded far enough - walk closer first");
         }
 
         int wide = maxX - minX + 1;
@@ -113,15 +125,38 @@ public final class Contours {
         int start = nearest(line, wide, deep, from.getX() - minX, from.getZ() - minZ);
         int end = nearest(line, wide, deep, to.getX() - minX, to.getZ() - minZ);
         if (start < 0 || end < 0) {
-            return new Trace(List.of(), at, "no rim at " + at + " was found within " + REACH + " blocks of those points");
+            return Trace.problem(at, "no rim at " + at + " was found within " + REACH + " blocks of those points");
+        }
+        // A rim can come in pieces - a build standing on the shelf cuts its level set, and the crag's own foot is a
+        // ring of its own - so the stretch is kept to the piece the first point stands on, and the note says where it
+        // stopped.
+        int[] piece = piece(line, wide, deep, start);
+        String note = null;
+        if (piece[end] == 0) {
+            long shortest = Long.MAX_VALUE;
+            for (int cx = 0; cx < wide; cx++) {
+                for (int cz = 0; cz < deep; cz++) {
+                    int cell = cx * deep + cz;
+                    if (piece[cell] == 0) continue;
+                    long dx = cx - (to.getX() - minX);
+                    long dz = cz - (to.getZ() - minZ);
+                    long away = dx * dx + dz * dz;
+                    if (away < shortest) {
+                        shortest = away;
+                        end = cell;
+                    }
+                }
+            }
+            note = "the second point stands on a piece of the rim at " + at + " that does not join the first point's,"
+                    + " so the wall stops at the nearest cell of the first point's piece";
         }
         int[] path = walk(line, wide, deep, start, end);
         if (path == null) {
-            return new Trace(List.of(), at, "the two points stand on two rims at " + at
-                    + " - they do not meet along one edge");
+            return Trace.problem(at, "the two points stand on two pieces of the rim at " + at
+                    + " with no walk between them");
         }
         if (path.length > MOST) {
-            return new Trace(List.of(), at, "that rim is " + path.length + " columns long - too long for one pass");
+            return Trace.problem(at, "that rim is " + path.length + " columns long - too long for one pass");
         }
 
         List<Stop> stops = new ArrayList<>(path.length);
@@ -131,7 +166,33 @@ public final class Contours {
             int[] inward = inward(inner, wide, deep, path, step, thickness);
             stops.add(inward == null ? new Stop(x, z, 0, 0, false) : new Stop(x, z, inward[0], inward[1], true));
         }
-        return new Trace(stops, at, null);
+        return new Trace(stops, at, null, note);
+    }
+
+    /** Marks the rim cells that join one cell, walking in the same eight directions a rim is walked in. */
+    private static int[] piece(boolean[] line, int wide, int deep, int start) {
+        int[] marks = new int[line.length];
+        Deque<Integer> queue = new ArrayDeque<>();
+        marks[start] = 1;
+        queue.add(start);
+        while (!queue.isEmpty()) {
+            int cell = queue.remove();
+            int x = cell / deep;
+            int z = cell % deep;
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (dx == 0 && dz == 0) continue;
+                    int nx = x + dx;
+                    int nz = z + dz;
+                    if (nx < 0 || nz < 0 || nx >= wide || nz >= deep) continue;
+                    int next = nx * deep + nz;
+                    if (!line[next] || marks[next] != 0) continue;
+                    marks[next] = 1;
+                    queue.add(next);
+                }
+            }
+        }
+        return marks;
     }
 
     /**
