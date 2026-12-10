@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The shelf's shape is recorded before any code: one pad each for five places, the castle's at the north.** The
+          square box of 9 December read too squared where its steps met the drawing, so three outlines were drawn from the
+          drawing's ground and the owner chose the last: the castle's pad at 152 on the north of the mass, Urugarth 138,
+          Himbar 134, Gath Wor 144 and Balchorth 140, each flat to its wobbled outline and then stepped at 2 courses a
+          step over 14 blocks of tread, the foot eased into the drawing over its last 12 blocks and held 8 blocks clear
+          of drawn water with a 40-block fade. 1,145,741 columns raised over 1,334 by 1,420 blocks. Nothing reads it yet:
+          `carnDumShelf` still lays the square box, and the sheet is `docs/images/carn-dum-shelf-plan.png`.
 - **The north of Angmar stands on a stepped shelf at 152, so the castle and its crag are the high ground.** The
           plain under the castle fell from 109 to 85, so the town stood at the edge of its own ground. `ArdaMap.carnDumShelf`
           lifts x 4,090..4,640 by z -8,160..-7,740 to the shelf's own top and climbs to it in terraces - 24 blocks of

@@ -19,6 +19,59 @@ east fin **295**, the two ends **197**, and the stone line **195**. The town's c
 clear it by 23 and 31, and the bridge walks at **272**. The numbers below are the plain's reading, kept as the history
 of how they were chosen.
 
+## The shelf's shape, 10 December 2026
+
+**Decided from three outlines, and drawn before any code.** The square box of 9 December read too squared where its
+steps met the drawing, so three outlines were drawn from the drawing's own ground - the three pads, the ring, and the
+ring with the castle at its north - and the owner chose the third: **one pad for each place, the castle's pad the north
+of the mass, with the ring falling away south of it.** The steps are his numbers: **2 courses high, 14 blocks of tread**,
+so one block of climb takes seven blocks of ground.
+
+### The pads
+
+Every place keeps a pad of its own, and a pad's top is the ground its pieces stand on. The castle's is the shelf's own
+**152**; the rest step down from it, so the high ground begins at the castle and runs south.
+
+| pad | block | radius | top |
+|---|---|---|---|
+| the castle | 4,336, -8,010 | 190 | **152** |
+| Urugarth | 4,170, -7,850 | 145 | 138 |
+| Himbar | 4,520, -7,900 | 155 | 134 |
+| Gath Wor | 4,490, -7,620 | 155 | 144 |
+| Balchorth | 4,150, -7,530 | 145 | 140 |
+
+- **The castle's pad is the north of the mass.** Nothing is raised north of it, so it carries the crag's base at 152 and
+  the town's plateau, and every other pad lies south.
+- **A pad is flat to its outline, then stepped.** The outline is its radius, wobbled by 30% at 190 blocks and 12% at 70,
+  and the distance out is nudged again by 3 blocks at 48 and 1.5 at 24. Both wobbles are read from the map's own hash, so
+  they are the same every visit, and it is what turns five circles into a mass with bays and saddles.
+- **The pads are joined, not five hills.** At 2 courses per 14 blocks one pad's skirt needs about 420 blocks to reach the
+  drawn ground, so pads 200 to 400 apart meet along saddles. Only Balchorth's and Gath Wor's stand far enough south to
+  read as ground of their own.
+
+### The steps and the foot
+
+- **2 courses a step, 14 blocks of tread.** A course every two over eight was the terrace the owner first asked for and
+  read as a ramp; four courses over twenty-four was the first shelf and read as a stack.
+- **The foot eases into the drawing over its last 12 blocks**, so the lowest step meets the ground it stands on without
+  an edge.
+- **No step within 8 blocks of drawn water.** The raise fades out over the next 40 and is full height from 48 blocks out,
+  so a river or lake is never roofed and no slot is cut where the steps would have crossed it.
+- **One mass only.** The water band cuts the skirt in two where the river crosses it, and only the piece the castle's pad
+  stands on is kept, so nothing is left on the far bank.
+
+### What the sheet came to
+
+`docs/images/carn-dum-shelf-plan.png` is the sheet, drawn from `arda_ground` at one pixel to the block: the pads at their
+own blocks, the nine places marked, the castle's footprint and the crag's box, a contour on every course, the drawing's
+ground pale and its water blue.
+
+- **1,145,741 ground columns raised**, over 1,334 by 1,420 blocks, top 152.
+- **70,344 columns the old foot raised are left as drawn**, 47,588 of them within 40 blocks of water; the closest raised
+  ground to water is **18 blocks**.
+- **Not code yet.** Nothing in `ArdaMap` reads any of this - `carnDumShelf` still lays the square box of 9 December, and
+  the next pass replaces it with the pads above.
+
 ## What arrived
 
 The owner found a castle and dropped it in as
