@@ -141,9 +141,11 @@ public final class ContourCommands {
                 .then(stones(event))
                 .then(Commands.literal("slabs")
                         .executes(ContourCommands::asGiven)
+                        .then(towersWord(event))
                         .then(stones(event)))
                 .then(Commands.literal("stairs")
                         .executes(ContourCommands::asGiven)
+                        .then(towersWord(event))
                         .then(stones(event)));
     }
 

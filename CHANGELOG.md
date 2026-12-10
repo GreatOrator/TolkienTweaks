@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The crown reads with the towers after its slabs or stairs.** The owner typed `crown towers stairs` and the word
+          `stairs` turned red, because a crown's slabs and stairs ended the command. `towers` now hangs under both of them,
+          so `crown stairs towers <stone>` and `crown slabs towers <stone>` read, and the wall wears both. **Not seen in a
+          world:** compiled only.
 - **A wall can wear its towers.** The owner saved a wall tower and asked for it in the contour wall, so `/tmwall ... towers`
           stands the tower on each end of the wall, one every hundred columns between them, and one either side of the
           gate three columns past the bottom step of its stair. It is his `wall_tower` structure, 9 by 21 by 9, saved as
