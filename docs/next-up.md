@@ -29,14 +29,17 @@ and the crag's slot floor read one level, and the pad's outline wanders outside 
 **All five pads are flats, and the ground is cleared again for them, 10 December 2026.** The four lower pads are cut into
 the mass at their own tops now - Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140 - each with a bank climbing out
 of it one step every fourteen blocks until it meets the mass; where two banks cross the lower is the ground, and the
-castle's own ground is never cut. `ArdaMap.carnFlat` and `carnBank` read it, and `tools/carn_shelf_sheet.py` draws it.
-The box x 3,536..4,927 by z -8,928..-7,265 is clear again - 6,940 chunks out (`run/chunk-trim-backup/20261209-185101`),
-the castle's record out of `sites.dat` (61 to 60, `sites-before-20261209-185107.dat`), so a client on this build makes
-the new ground and seats the castle on it. `/tmtp carndum` lands on the apron's south at 4,336, 158, -7,823.
-**What to judge, in this order:** that the castle's plateau, apron and slot floor still read 152 and nothing of the
-town moved; that Urugarth, Himbar, Gath Wor and Balchorth each read their own top across a flat, and that the banks
-climbing out of them read as steps and not as walls; and that the foot still joins the plain. **Not seen in a world:**
-compiled and drawn only.
+town's own ground stays at 152. `ArdaMap.carnFlat` and `carnBank` read it, and `tools/carn_shelf_sheet.py` draws it.
+The town's rim is a stair now (`CARN_RIM` 7): the cut may stand no more than a step below the town's ground for every
+seven blocks outside it, so the plateau ends in terraces instead of the 14-course wall the owner found, and the worst
+step on any line out of the town is 2 courses. The box is clear again - 5,449 chunks out
+(`run/chunk-trim-backup/20261209-191118`) - and the castle's record is out of `sites.dat` again (61 to 60,
+`sites-before-20261209-191118.dat`). `/tmtp carndum`
+lands on the apron's south at 4,336, 158, -7,823. **What to judge, in this order:** that every walk out of the town
+down to a pad is a stair and no cliff is left; that the castle's plateau, apron and slot floor still read 152 and
+nothing of the town moved; that Himbar's centre now reads 144 with its 134 flat as the crescent beyond it, and that
+Urugarth, Gath Wor and Balchorth still read their own tops; and that the foot still joins the plain. **Not seen in a
+world:** compiled and drawn only.
 
 **Back at Carn Dum, 9 December 2026: the castle is pinned and raised, and the owner walks it to tune the build.**
 The town on its crag is `Sites.CARN_DUM_CASTLE` at 4,264, -8,000, the corner the build is laid from

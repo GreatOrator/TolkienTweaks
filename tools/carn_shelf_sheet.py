@@ -42,6 +42,7 @@ LOBE, EDGE, NUDGE, GRAIN = 0.30, 0.12, 3.0, 1.5
 STEP, TREAD, EASE = 2, 14, 12
 DRY_CLEAR, DRY_FADE, PAD_FLOOR, CELL, APRON = 8, 40, 40, 8, 8
 APRON_WANDER = 6.0
+RIM = 7
 
 # `ArdaMap`'s crag: the pin is the town's north-west corner, and -z is north.
 CARN_X, CARN_Z = 4264, -8000
@@ -108,6 +109,14 @@ def pad_field(x, z):
             height = np.where(outside <= np.maximum(apron, 0.0), float(top), height)
         best = np.maximum(best, height)
     return best
+
+
+def apron_out(x, z):
+    """How far a column stands outside the town's own ground, as `ArdaMap.carnApronOut` reads it."""
+    outside = np.maximum(np.maximum(CARN_X - x, x - (CARN_X + WIDE - 1)),
+                         np.maximum(CARN_Z - z, z - (CARN_Z + DEPTH - 1)))
+    apron = APRON + APRON_WANDER * (2.0 * arda._fractal(x, z, 24, 35) - 1.0)
+    return np.where(outside <= 0.0, outside, outside - apron)
 
 
 def out_field(x, z, pad):
@@ -207,9 +216,12 @@ def ground(x0, z0, wide, deep):
     risen = np.maximum(lift, 0.0) * smooth((clear - DRY_CLEAR) / DRY_FADE)
     risen = risen * smooth(risen / EASE)
     shelf = np.where((lift > 0) & hold & (clear > DRY_CLEAR), drawn + np.rint(risen), drawn)
-    # the four lower pads are flats of their own, and the castle's own ground is never cut by one of them
-    on_castle = pad_field(XX, ZZ) == BASE
-    shelf = np.where(on_castle, shelf, np.minimum(shelf, flat_field(XX, ZZ)))
+    # the four lower pads are flats of their own, cut into the mass; the town's rim is a stair down to them
+    cut = flat_field(XX, ZZ)
+    ground = np.minimum(shelf, cut)
+    outside = np.maximum(0.0, np.minimum(out_field(XX, ZZ, PADS[0]), apron_out(XX, ZZ)))
+    stair = BASE - STEP * np.floor(outside / RIM)
+    shelf = np.where(cut < shelf, np.maximum(ground, stair), ground)
     return drawn, shelf, crag(XX, ZZ, shelf), water_at(XX, ZZ)
 
 
@@ -293,21 +305,32 @@ def pad_sheet(drawn, height, water):
 
     rows = np.arange(deep) + z0
     cols = np.arange(wide) + x0
+    flats = []
     for index, pad in enumerate(PADS):
         centre_x, centre_z, radius, top = pad[0], pad[1], pad[2], pad[3]
         name, colour = PAD_MARKS[index]
         flat = (height == top) & (np.hypot(cols[None, :] - centre_x, rows[:, None] - centre_z) <= radius * 1.45)
+        flats.append(flat)
         edge = flat & ~ndimage.binary_erosion(flat, iterations=1)
         edge = ndimage.binary_dilation(edge, iterations=1) & ~water
         marked = np.array(canvas.crop((margin, margin + 44, margin + wide, margin + 44 + deep)))
         marked[edge] = colour
         canvas.paste(Image.fromarray(marked), (margin, margin + 44))
 
-    # the castle's own label is stood off its centre, where the crag and the footprint are drawn
-    labels = ((4254, -7798), None, None, None, None)
+    # a label stands on its own flat: at the pad's centre where the flat still covers it, and at the flat's middle
+    # where the town's stair has taken that part of it
+    labels = ((4452, -8038), None, None, None, None)
     for index, pad in enumerate(PADS):
         name, colour = PAD_MARKS[index]
-        where = labels[index] or (pad[0], pad[1])
+        where = labels[index]
+        if where is None:
+            where = (pad[0], pad[1])
+            row, col = pad[1] - z0, pad[0] - x0
+            if not flats[index][row, col]:
+                inside = np.nonzero(flats[index])
+                if inside[0].size:
+                    middle = (int(np.median(inside[0])) + z0, int(np.median(inside[1])) + x0)
+                    where = (middle[1], middle[0])
         px, py = at(*where)
         draw.text((px + 10, py - 34), "%s  %d" % (name, pad[3]), fill=colour, font=small,
                   stroke_width=3, stroke_fill=(250, 249, 245))

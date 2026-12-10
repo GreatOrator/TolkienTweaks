@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The town's rim is a stair, not a wall, and the ground is cleared for it.** The pads' cut met the town's 152 in a
+          14-course wall at Urugarth's side and 18 at Himbar's. The cut may now stand no more than a step below the
+          town's ground for every seven blocks outside it (`CARN_RIM` 7), so the plateau ends in terraces and the worst
+          step on any line out of the town is 2 courses. The stair costs the pads their near edge: Himbar's centre reads
+          144 and its 134 flat is the crescent beyond it. 5,449 chunks are out again
+          (`run/chunk-trim-backup/20261209-191118`), the castle's record is out of `sites.dat`, and every sheet is
+          redrawn.
 - **A marked copy of the base sheet names every pad's flat and its level.** `docs/images/carn-dum-shelf-pads.png` is
           the same ground at one pixel to the block with a 100-block grid, each pad's flat outlined in its own colour
           and named - the castle 152, Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140 - and the town's footprint

@@ -96,6 +96,10 @@ out a second time - 6,940 chunks, 48.7 MB of region files down to 16.5 MB (`run/
 and the castle's record went with them, 61 down to 60 (`run/chunk-trim-backup/sites-before-20261209-185107.dat`), so the
 next load makes all five pads and seats the castle on the new ground.
 
+**Cleared a third time for the town's stair, 10 December 2026:** 5,449 chunks out of the box, 40.1 MB of region files
+down to 16.5 MB (`run/chunk-trim-backup/20261209-191118`), and the castle's record out again, 61 down to 60
+(`run/chunk-trim-backup/sites-before-20261209-191118.dat`), so the next load makes the stair and seats the castle on it.
+
 **The box is cleared, and the shelf now fills it.** `carnDumShelf` lays the pads above, so a world opened on this build
 makes the new ground inside the cleared box. The mass's own reach, x 3,564..4,909 by z -8,897..-7,293, stands inside the
 box with some 30 blocks to spare at its nearest edge; the castle's pad is 200 with an eight-block apron that holds the
@@ -169,9 +173,16 @@ their own, and for the castle's pad to stay exactly as it is.
 - **The castle's own ground is never cut.** Its footprint, its wandering apron and its whole pad read 152 whatever the
   other four banks do, so the town and the crag's slot floor are untouched; 77,812 of the castle pad's 200-block disc
   read 152, the same as before the four were cut.
-- **What the four read now:** Urugarth 138, Himbar 134, Gath Wor 144 and Balchorth 140 at their centres, each with its
-  own flat of 20,000 to 54,000 columns inside its radius. Urugarth and Himbar were ten and sixteen over their tops on
-  the castle's skirt; Gath Wor and Balchorth were under the drawing at 163 and 164, and are cut into it.
+- **What the four read now:** Urugarth 138, Himbar 134, Gath Wor 144 and Balchorth 140, each with its own flat inside
+  its radius. Urugarth and Himbar were ten and sixteen over their tops on the castle's skirt; Gath Wor and Balchorth
+  were under the drawing at 163 and 164, and are cut into it.
+- **The town's rim is a stair, not a wall.** The owner walked it and found the town's level a cliff: at Urugarth's side
+  the ground fell 14 courses in one block, and at Himbar's 18. The cut may now stand no more than a step below the
+  town's ground for every seven blocks outside it (`CARN_RIM` 7), so the plateau ends in terraces. Every walk out of
+  the town down to a pad is a stair of two-course steps; the worst step left on any line out of the town is 2 courses.
+- **What the stair costs the pads.** Its run is 49 blocks for Urugarth's 14 courses and 63 for Himbar's 18, so the near
+  edge of each flat is now that far below the plateau: Urugarth's flat keeps its centre, and Himbar's begins some 63
+  blocks east of the plateau, so the pad's centre reads 144 on the stair and its 134 flat is the crescent beyond it.
 - **The mass still stands inside the cleared box:** the raised ground runs x 3,563..4,912 by z -8,898..-7,300.
 
 ### The fins as ridges, 10 December 2026

@@ -880,6 +880,16 @@ public final class ArdaMap {
      */
     private static final double CARN_APRON_WANDER = 6.0D;
     /**
+     * How many blocks of run one step of the town's rim takes, in blocks.
+     * <p>
+     * The four pads are cut to their own tops and the town's ground is held at 152, so where a pad's flat meets the
+     * town's the two levels met in a wall - 14 courses at Urugarth's side of the town and 18 at Himbar's, in one
+     * block, which the owner found in a world. There is no room for a slope: Urugarth's pieces stand 34 blocks from
+     * the town's wall. The rim is a stair instead, so the cut may never stand more than a step of
+     * {@link #CARN_STEP} below the town's ground for each seven blocks outside it.
+     */
+    private static final int CARN_RIM = 7;
+    /**
      * The shelf's five pads, as x, z, radius, the height the pad's top stands at, how much of the outline's wander the
      * pad takes, and whether it carries the town's apron.
      * <p>
@@ -1108,19 +1118,21 @@ public final class ArdaMap {
     private static int carnPad(int blockX, int blockZ, int[] pad) {
         int top = pad[3];
         // The town's own ground: the footprint, and an apron round it whose edge wanders, are the level its seat reads.
-        if (pad[5] == 1) {
-            double outside = Math.max(Math.max(CARN_X - blockX, blockX - (CARN_X + CARN_WIDE - 1)),
-                    Math.max(CARN_Z - blockZ, blockZ - (CARN_Z + CARN_DEEP - 1)));
-            if (outside <= 0.0D) return top;
-            double apron = CARN_APRON + CARN_APRON_WANDER * (2.0D * fractal(blockX, blockZ, 24, 35) - 1.0D);
-            if (outside <= apron) return top;
-        }
+        if (pad[5] == 1 && carnApronOut(blockX, blockZ) <= 0.0D) return top;
         // A pad whose ladder is already under the floor at this distance cannot be the answer, and its noise is not read.
         double far = pad[2] * 1.42D + 6.0D + CARN_TREAD * ((top - CARN_PAD_FLOOR) / (double) CARN_STEP);
         if (Math.hypot(blockX - pad[0], blockZ - pad[1]) > far) return Integer.MIN_VALUE;
         double out = carnOut(blockX, blockZ, pad);
         if (out <= 0.0D) return top;
         return top - CARN_STEP * (int) Math.floor(out / CARN_TREAD);
+    }
+
+    /** How far a column stands outside the town's own ground: its footprint and the wandering apron round it. */
+    private static double carnApronOut(int blockX, int blockZ) {
+        double outside = Math.max(Math.max(CARN_X - blockX, blockX - (CARN_X + CARN_WIDE - 1)),
+                Math.max(CARN_Z - blockZ, blockZ - (CARN_Z + CARN_DEEP - 1)));
+        if (outside <= 0.0D) return outside;
+        return outside - (CARN_APRON + CARN_APRON_WANDER * (2.0D * fractal(blockX, blockZ, 24, 35) - 1.0D));
     }
 
     /** How far a column stands outside a pad's wandering outline, in blocks: its radius, cut a circle and then wandered. */
@@ -1189,9 +1201,14 @@ public final class ArdaMap {
                 if (added > 0) made = height + added;
             }
         }
-        // The four lower pads are flats of their own, and the castle's own ground is never cut by one of them.
-        if (carnPad(blockX, blockZ, CARN_PADS[0]) == CARN_BASE) return made;
-        return Math.min(made, carnFlat(blockX, blockZ));
+        // The four lower pads are flats of their own, cut into the mass - and the town's rim is a stair down to them,
+        // so a pad's flat never meets the town's ground in a wall.
+        int cut = carnFlat(blockX, blockZ);
+        if (cut >= made) return made;
+        double outside = Math.max(0.0D, Math.min(carnOut(blockX, blockZ, CARN_PADS[0]),
+                carnApronOut(blockX, blockZ)));
+        int stair = CARN_BASE - CARN_STEP * (int) Math.floor(outside / CARN_RIM);
+        return Math.max(Math.min(made, cut), stair);
     }
     /**
      * How fast a fin's top falls from its ridge to its faces, in blocks per block.
