@@ -46,6 +46,7 @@ import static com.greatorator.tolkienmobs.init.TolkienBlocks.COBBLED_MOUNTAIN_ST
  * The trace and the laying both live in {@link Contours}, so this command and the walls every world makes from
  * {@link Contours#lines()} cannot drift apart. A wall the owner settles on here is written down as one line of
  * {@code Contours.LINES} and then stands in every world.
+ * {@code steps} climbs the wall's inside face on either side of the gate, so the wall walk is reached from the town.
  * {@code crown} adds the battlement course: a merlon on every other column above the top, of the wall's stone, of
  * slabs, or of stairs, with the gap beside it left open. It comes after the gate and before the stones.
  * <p>
@@ -87,6 +88,7 @@ public final class ContourCommands {
                                                         .then(Commands.argument("thickness",
                                                                         IntegerArgumentType.integer(1, 8))
                                                                 .executes(ContourCommands::asGiven)
+                                                                .then(stepsWord(event))
                                                                 .then(crown(event))
                                                                 .then(stones(event))
                                                                 // A gate names the point it stands at, so it can stand
@@ -98,6 +100,7 @@ public final class ContourCommands {
                                                                         .then(Commands.argument("via",
                                                                                         BlockPosArgument.blockPos())
                                                                                 .executes(ContourCommands::asGiven)
+                                                                                .then(stepsWord(event))
                                                                                 .then(crown(event))
                                                                                 .then(stones(event))
                                                                                 .then(gate(event)))))))))));
@@ -109,11 +112,13 @@ public final class ContourCommands {
                 .then(Commands.argument("gateat", BlockPosArgument.blockPos())
                         .then(Commands.argument("span", IntegerArgumentType.integer(1, 9))
                                 .executes(ContourCommands::asGiven)
+                                .then(stepsWord(event))
                                 .then(crown(event))
                                 .then(stones(event))
                                 // The arch cuts the opening's top corners: stairs, not a square hole.
                                 .then(Commands.literal("arch")
                                         .executes(ContourCommands::asGiven)
+                                        .then(stepsWord(event))
                                         .then(crown(event))
                                         .then(stones(event)))));
     }
@@ -132,6 +137,16 @@ public final class ContourCommands {
                 .then(Commands.literal("stairs")
                         .executes(ContourCommands::asGiven)
                         .then(stones(event)));
+    }
+
+    /**
+     * The steps: a staircase up the wall's inside face on either side of the gate, two columns clear of the opening and
+     * one course higher a column, so the wall walk is reached from the town.
+     */
+    private static LiteralArgumentBuilder<CommandSourceStack> stepsWord(RegisterCommandsEvent event) {
+        return Commands.literal("steps")
+                .executes(ContourCommands::asGiven)
+                .then(stones(event));
     }
 
     /** The stones of a wall, each an optional block argument hung under the one before it. */
@@ -212,7 +227,8 @@ public final class ContourCommands {
         int gateAt = gate <= 0 || gateAtPoint == null
                 ? -1 : Contours.gateAt(trace.stops(), gateAtPoint.getX(), gateAtPoint.getZ());
         Contours.Crown crown = crownOf(context);
-        Contours.Trim trim = new Contours.Trim(gate, gateAt, arch, crown, Contours.stairsOf(stones),
+        boolean steps = has(context, "steps") && gate > 0 && gateAt >= 0;
+        Contours.Trim trim = new Contours.Trim(gate, gateAt, arch, steps, crown, Contours.stairsOf(stones),
                 crown == Contours.Crown.SLAB ? Contours.slabsOf(stones) : stones);
         int stood = Contours.lay(level, trace.stops(), height, thickness, stones, column -> false, trim);
 
@@ -230,6 +246,7 @@ public final class ContourCommands {
         String round = via == null ? "" : ", by the way of the via point";
         String opening = gate > 0 && gateAt >= 0
                 ? ", left open in a gate " + gate + " columns wide" + (arch ? " under an arch" : "") : "";
+        String climb = steps ? ", with a stair up each side of the gate" : "";
         String top = switch (crown) {
             case NONE -> " and a flat top";
             case BLOCK -> " under a battlement of stone";
@@ -238,7 +255,7 @@ public final class ContourCommands {
         };
         String note = trace.note() == null ? "" : " Note: " + trace.note() + ".";
         source.sendSuccess(() -> Component.literal("A wall of " + laid + " columns of " + stone + " stands on the rim at "
-                + rim + ", " + ends + " blocks of rim between the points" + round + opening + ", " + height
+                + rim + ", " + ends + " blocks of rim between the points" + round + opening + climb + ", " + height
                 + " courses high, "
                 + thickness + " thick" + top + "." + note), true);
         return laid;

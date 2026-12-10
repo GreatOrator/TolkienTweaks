@@ -65,8 +65,8 @@ public final class Contours {
      * a save. The shape is forced, so the numbers are the same everywhere.
      */
     public record Line(String name, int fromX, int fromZ, int toX, int toZ, int level, int inset, int height,
-                       int thickness, int viaX, int viaZ, int gateX, int gateZ, int gate, boolean arch, Crown crown,
-                       List<String> stones) {
+                       int thickness, int viaX, int viaZ, int gateX, int gateZ, int gate, boolean arch, boolean steps,
+                       Crown crown, List<String> stones) {
     }
 
     /**
@@ -77,14 +77,15 @@ public final class Contours {
      * example, the town's south-west rim at 152, two courses in, four courses high, two thick, in two stones, walked the
      * long way round past a gate on the shelf's south front:
      * <pre>{@code
-     * new Line("carndum-south-west", 4330, -7820, 4190, -7950, 152, 2, 4, 2, 4270, -7816, 4270, -7816, 3, true,
+     * new Line("carndum-south-west", 4330, -7820, 4190, -7950, 152, 2, 4, 2, 4270, -7816, 4270, -7816, 3, true, true,
      *         Crown.BLOCK,
      *         List.of("tolkienmobs:cobbled_mountain_stone", "tolkienmobs:mossy_cobbled_mountain_stone"))
      * }</pre>
      * {@code viaX} and {@code viaZ} are the point the wall must pass, or {@link #NONE} for a wall that takes the shorter
      * way round. {@code gateX} and {@code gateZ} are the point the gate stands at - any spot on the rim, not only the via
      * point - {@code gate} is how many columns wide the opening there is, or 0 for no gate, and {@code arch} cuts the
-     * opening's top corners with upside-down stairs so the gate reads as an arch, and {@code crown} is the shape of the
+     * opening's top corners with upside-down stairs so the gate reads as an arch, {@code steps} climbs the wall's inner
+     * face on either side of the gate, and {@code crown} is the shape of the
      * battlement course above the wall's top - {@link Crown#BLOCK}, {@link Crown#SLAB}, {@link Crown#STAIR} or
      * {@link Crown#NONE} for a flat top.
      */
@@ -109,11 +110,14 @@ public final class Contours {
      * {@code merlons} are the blocks a crown of stone or slab is drawn from, one for each of the wall's stones, and
      * {@code stairs} the stairs an arched gate and a crown of stairs are cut from.
      */
-    public record Trim(int gate, int gateAt, boolean arch, Crown crown, List<BlockState> stairs,
+    public record Trim(int gate, int gateAt, boolean arch, boolean steps, Crown crown, List<BlockState> stairs,
                        List<BlockState> merlons) {
-        /** A wall with no gate and a flat top. */
-        public static final Trim NONE = new Trim(0, -1, false, Crown.NONE, List.of(), List.of());
+        /** A wall with no gate or steps, and a flat top. */
+        public static final Trim NONE = new Trim(0, -1, false, false, Crown.NONE, List.of(), List.of());
     }
+
+    /** How many columns of wall stand clear between the opening and the foot of a staircase. */
+    public static final int STEPS_CLEAR = 2;
 
     /** One column of a traced rim: where it stands, and the way the wall thickens there. */
     public record Stop(int x, int z, int inwardX, int inwardZ, boolean thick) {
@@ -317,6 +321,7 @@ public final class Contours {
      */
     public static int lay(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
                           Predicate<BlockPos> skip, Trim trim) {
+        if (trim.steps()) steps(level, stops, height, thickness, stones, trim, skip);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         Set<Long> laid = new HashSet<>();
         int stood = 0;
@@ -415,6 +420,53 @@ public final class Contours {
         return dz >= 0 ? Direction.SOUTH : Direction.NORTH;
     }
 
+    /**
+     * A staircase up the wall's inner face on either side of the gate, two columns clear of the opening.
+     * <p>
+     * The owner's ask of 10 December 2026: the wall's walk is reached from inside the town, so each side of the gate gets a
+     * stair that climbs from the ground to the top. It stands on the inside face - the side away from the drop, one column
+     * in from the wall's own thickness - and it runs away from the opening, one course higher a column, so a walker turns
+     * off the wall walk at the gate and comes down into the town, and the two flights run in opposite directions.
+     * <p>
+     * A column of the rim that does not thicken (a cell with no room inside it) gets no step: a stair needs the inside face
+     * to stand against.
+     */
+    private static void steps(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
+                              Trim trim, Predicate<BlockPos> skip) {
+        if (trim.gate() <= 0 || trim.gateAt() < 0 || trim.stairs().isEmpty() || height < 2) return;
+        int edge = (trim.gate() - 1) / 2;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int index = 0; index < stops.size(); index++) {
+            Stop stop = stops.get(index);
+            if (!stop.thick()) continue;
+            int away = Math.abs(index - trim.gateAt()) - edge - STEPS_CLEAR;
+            if (away < 0 || away >= height) continue;
+            int bx = stop.x() + stop.inwardX() * thickness;
+            int bz = stop.z() + stop.inwardZ() * thickness;
+            cursor.set(bx, 0, bz);
+            if (skip.test(cursor)) continue;
+            if (!level.hasChunkAt(bx, bz)) level.getChunk(bx >> 4, bz >> 4);
+            int foot = made(level, bx, bz);
+            Direction climb = along(stops, index, index - trim.gateAt() < 0 ? index + 1 : index - 1);
+            Direction out = stop.inwardX() == 0 && stop.inwardZ() == 0 ? climb
+                    : Math.abs(stop.inwardX()) >= Math.abs(stop.inwardZ())
+                            ? (stop.inwardX() >= 0 ? Direction.EAST : Direction.WEST)
+                            : (stop.inwardZ() >= 0 ? Direction.SOUTH : Direction.NORTH);
+            int y = foot + height - away;
+            // The flight is solid: the wall's own stone stands under each step, so nothing floats and the stair reads as
+            // part of the wall's mass.
+            for (int fill = foot + 1; fill < y; fill++) {
+                cursor.set(bx, fill, bz);
+                level.setBlock(cursor, stones.get(level.getRandom().nextInt(stones.size())), 2);
+            }
+            cursor.set(bx, y, bz);
+            BlockState stair = trim.stairs().get(level.getRandom().nextInt(trim.stairs().size()));
+            // The tread faces out from the wall's inner face, as a side stair does: the flight climbs along the rim and its
+            // steps stand out from the wall, so the staircase reads as part of the wall and not as a ramp against it.
+            level.setBlock(cursor, stairState(stair, out, Half.BOTTOM), 2);
+        }
+    }
+
     /** One merlon of the crown course: a stone, a slab, or a stair that lies on its back along the wall. */
     private static BlockState crownState(ServerLevel level, Trim trim, List<Stop> stops, int index) {
         List<BlockState> pool = trim.crown() == Crown.STAIR ? trim.stairs() : trim.merlons();
@@ -445,9 +497,14 @@ public final class Contours {
 
     /** An upside-down stair that rises towards {@code rise}, which is what cuts the arch's corner. */
     private static BlockState archState(BlockState stair, Direction rise) {
+        return stairState(stair, rise, Half.TOP);
+    }
+
+    /** A stair of the given stone, facing {@code facing} and standing on {@code half}. */
+    private static BlockState stairState(BlockState stair, Direction facing, Half half) {
         BlockState state = stair;
-        if (state.hasProperty(StairBlock.FACING)) state = state.setValue(StairBlock.FACING, rise);
-        if (state.hasProperty(StairBlock.HALF)) state = state.setValue(StairBlock.HALF, Half.TOP);
+        if (state.hasProperty(StairBlock.FACING)) state = state.setValue(StairBlock.FACING, facing);
+        if (state.hasProperty(StairBlock.HALF)) state = state.setValue(StairBlock.HALF, half);
         return state;
     }
 

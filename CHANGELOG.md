@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A gate can carry a staircase up each side of it.** The owner showed a stair running up a wall's face and asked
+          for the same from the contour wall, so `/tmwall ... gate <point> <width> [arch] steps` puts a flight on the
+          wall's inside face on both sides of the opening: the first step two columns clear of the gate, one course
+          higher a column, running away from the gate down to the ground, so the two flights climb in opposite
+          directions and the wall walk is reached from the town. A step stands one column inside the wall's own
+          thickness and only where the rim thickens, and it is drawn from the wall's own column of rim, so the flight bends with the wall, its tread faces out from the wall's inner face as a side stair's does. A recorded line keeps
+          them. **Not seen in a world:** compiled only - the flights have not been walked in a client.
 - **A wall can wear a battlement on top.** The owner asked for a crown course, so `/tmwall ... crown` lays one merlon
           on every other column one block above the top, with the gap beside it left open, and the wall reads as a
           battlement rather than a flat top. `crown` alone draws the merlons from the wall's own stones, `crown slabs`
