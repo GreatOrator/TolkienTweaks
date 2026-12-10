@@ -153,12 +153,6 @@ public final class Contours {
      * it. The lane along that line is kept clear of the wall however thick the wall is.
      */
     public static final int TOWER_DOOR = 3;
-    /**
-     * How many courses the stone under a tower may run down to meet the ground. The rim steps with the ground, so the
-     * ground under the tower's own 9 blocks can stand lower than the column it is seated on; the skirt closes that gap.
-     */
-    public static final int TOWER_SKIRT = 8;
-
     /** One column of a traced rim: where it stands, and the way the wall thickens there. */
     public record Stop(int x, int z, int inwardX, int inwardZ, boolean thick) {
     }
@@ -761,16 +755,16 @@ public final class Contours {
                     if (!level.hasChunkAt(at, be)) level.getChunk(at >> 4, be >> 4);
                 }
             }
-            // The rim steps, so the ground under the tower's own 9 blocks can stand a course or two below the column the
-            // tower is seated on. The skirt runs the wall's stone down to the ground under every column of the footprint,
-            // so no corner of the tower hangs in the air and no gap shows under it. Past the skirt's depth the ground is
-            // a cliff and the tower stands on its own stone.
+            // The rim steps, so the ground under the tower's own 9 blocks can stand below the column it is seated on, and a
+            // tower on a clifftop rim stood with its outer corner in the air. The skirt runs the wall's stone down to the
+            // ground under every column of the footprint, however far that is - the same way the wall's own columns reach
+            // the ground - so no corner of the tower hangs and no gap shows under it.
             for (int x = 0; x < across; x++) {
                 for (int z = 0; z < deep; z++) {
                     int at = origin.getX() + x;
                     int be = origin.getZ() + z;
                     int ground = made(level, at, be);
-                    for (int y = Math.max(ground + 1, base - TOWER_SKIRT); y < base; y++) {
+                    for (int y = ground + 1; y < base; y++) {
                         cursor.set(at, y, be);
                         if (!level.getBlockState(cursor).isAir()) continue;
                         level.setBlock(cursor, COBBLED_MOUNTAIN_STONE.get().defaultBlockState(), 2);

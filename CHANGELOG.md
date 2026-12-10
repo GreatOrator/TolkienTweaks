@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A tower fills down to the ground under every column.** The stone under a tower stopped eight courses down, so a tower
+          on a clifftop rim stood with its outer corner in the air. The skirt now runs to the ground under each of the tower's
+          columns, however far that is, the way the wall's own columns already reach it. **Not seen in a world:** compiled only.
 - **A recorded wall stands inside the ground the owner lays by hand, once a world.** The contour pass left every column
           inside that box alone, so a recorded wall raised nothing there. It now stands there too, and `ContourMarks` - a
           saved note of line name and dimension, kept beside the campaign - writes it down once it has stood, so no later

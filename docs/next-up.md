@@ -6,6 +6,13 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**A tower fills to the ground, 10 December 2026.** The owner asked whether the placement pass could drop stone under
+anything left floating, and said to wire it up. The one floating thing on a contour wall is a tower: its skirt stopped at
+`TOWER_SKIRT` courses, eight, so where the rim fell away past that the tower hung. The cap and its constant are gone and
+the skirt runs from the tower's base down to `made(...)` under every column of its footprint, as the wall's own columns
+do. Nothing else is capped: a wall column, a step and a flight already fill to the ground. **Not seen in a world:**
+compiled only.
+
 **A recorded wall inside the hand box, 10 December 2026.** The owner asked for recorded walls to stand inside the ground
 he lays by hand, and for a note like the roads keep so a laid wall is not tried again. `Sites.contours` no longer asks
 `byHand` and lays its three pieces with the tower room alone skipped. The per-session set is gone: `ContourMarks`, a
