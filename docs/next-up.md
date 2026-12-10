@@ -12,9 +12,10 @@ recorded shape: five pads (the town's 152, Urugarth 138, Himbar 134, Gath Wor 14
 14 blocks, the outline's wander, the foot eased over its last 12 courses, nothing raised inside 8 blocks of drawn water,
 and the town's rim a stair of one step per seven blocks (`CARN_RIM`). The box was cleared (5,449 chunks,
 `run/chunk-trim-backup/20261209-191118`) and the castle's record taken out of `sites.dat`
-(`sites-before-20261209-191118.dat`), but a client was open on `Chapter 2` and saved at 19:20 and 19:30: it rewrote the
-region files and put the castle's record back, 61 records. **So the box and `sites.dat` must both be done again with the
-client closed before the ground is looked at.**
+(`sites-before-20261209-191118.dat`), but a client was open on `Chapter 2` and saved over both. With the client closed
+on 10 December 2026 they were done again: 2,899 chunks out (`run/chunk-trim-backup/20261210-032003`, 28.9 MB down to
+16.5 MB) and the castle's record out of `sites.dat` (61 to 60, `sites-before-20261210-032007.dat`). **The world holds the
+new ground now:** a dry run reports 0 chunks in the box and 0 castle records, ready for a client to make it.
 
 **To look at it:** `./gradlew runClient` (it runs from the source, so do not use `build/libs`), load `Chapter 2`,
 `/tmtp carndum` onto the apron's south at 4,336, 158, -7,823, then walk out of the town to each pad. **What to judge:**

@@ -7,14 +7,13 @@ All notable changes to this project will be documented in this file.
           where the ground stands, how to walk it, what to judge, the three choices still open, where the numbers and
           the sheets are, and how to clear the ground again; `tools/sites_drop.py` keeps the castle-record drop in the
           repo, so the step no longer has to be written again.
-- **The town's rim is a stair, not a wall, and the ground is cleared for it.** The pads' cut met the town's 152 in a
-          14-course wall at Urugarth's side and 18 at Himbar's. The cut may now stand no more than a step below the
-          town's ground for every seven blocks outside it (`CARN_RIM` 7), so the plateau ends in terraces and the worst
-          step on any line out of the town is 2 courses. The stair costs the pads their near edge: Himbar's centre reads
-          144 and its 134 flat is the crescent beyond it. The box was cleared again (5,449 chunks,
-          (`run/chunk-trim-backup/20261209-191118`) and the castle's record taken out of `sites.dat`, but a client was open
-          on `Chapter 2` and saved over both, so both steps have to be run again with the client closed. Every sheet is
-          redrawn.
+- **The town's rim is a stair, not a wall.** The pads' cut met the town's 152 in a 14-course wall at Urugarth's
+side and 18 at Himbar's. The cut may now stand no more than a step below the town's ground for every seven blocks
+outside it (`CARN_RIM` 7), so the plateau ends in terraces and the worst step on any line out of the town is 2
+courses. The stair costs the pads their near edge: Himbar's centre reads 144 and its 134 flat is the crescent
+beyond it. The box is cleared for it - 2,899 chunks, 28.9 MB of region files down to 16.5 MB
+(`run/chunk-trim-backup/20261210-032003`) - the castle's record is out of `sites.dat` (61 to 60,
+`sites-before-20261210-032007.dat`), and every sheet is redrawn.
 - **A marked copy of the base sheet names every pad's flat and its level.** `docs/images/carn-dum-shelf-pads.png` is
           the same ground at one pixel to the block with a 100-block grid, each pad's flat outlined in its own colour
           and named - the castle 152, Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140 - and the town's footprint
