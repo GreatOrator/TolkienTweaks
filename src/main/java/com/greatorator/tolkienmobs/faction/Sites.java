@@ -2706,12 +2706,12 @@ public final class Sites extends SavedData {
             List<Integer> towers = line.towers()
                     ? Contours.towerSpots(trace.stops().size(), gateAt, line.gate(), line.height(), line.steps())
                     : List.of();
-            Predicate<BlockPos> tower = towers.isEmpty()
-                    ? null : Contours.inTowers(trace.stops(), towers, line.thickness());
-            Predicate<BlockPos> take = tower == null ? column -> false : tower;
-            Contours.lay(level, trace.stops(), line.height(), line.thickness(), stones, take, trim);
+            // The only columns a recorded wall leaves alone are the room its towers take.
+            Predicate<BlockPos> room = towers.isEmpty()
+                    ? column -> false : Contours.inTowers(trace.stops(), towers, line.thickness());
+            Contours.lay(level, trace.stops(), line.height(), line.thickness(), stones, room, trim);
             Contours.towers(level, trace.stops(), towers, line.thickness(), column -> false);
-            Contours.flights(level, trace.stops(), line.height(), line.thickness(), stones, trim, take);
+            Contours.flights(level, trace.stops(), line.height(), line.thickness(), stones, trim, room);
             ContourMarks.stood(level, line.name());
         }
     }
