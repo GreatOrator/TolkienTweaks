@@ -30,7 +30,7 @@ given), takes the set of columns standing exactly at it, steps that set's rim in
 rim that crosses a slope is followed. Up to four stones can be named, each any block state, and they are drawn evenly as
 the wall is laid, one draw a block, so the wall reads as a mixed stone and not as courses; a stone named twice is drawn
 twice as often. With none named it lays the mod's cobbled mountain stone - the stone the curtain pieces round the town are
-made of. The two points are full positions; their y is only used to find the ground. The stretch is the shortest walk along the rim, so two points on two rims are refused.
+made of. The two points are full positions; their y is only used to find the ground. The stretch is the shortest walk along the rim, and it keeps to the piece of rim the first point stands on: a rim comes in pieces where a build stands on the shelf or the crag's foot rings it, so a second point on another piece is snapped to the nearest cell of the first point's piece and the answer says so.
 The thickness is taken into the shelf and never out over the drop: the rim is one cell wide, so a wall thickens to a
 side only when every cell it would take stands inside the inset line, and a cell with no such side stays one column
 thick. **A first try on the town's shelf:** stand over the shelf and run

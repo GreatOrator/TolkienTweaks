@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A contour wall keeps to one piece of rim.** A rim comes in pieces - a build standing on the shelf cuts its level
+          set, and the crag's own foot is a ring of its own - so a second point on another piece stopped the command with
+          "the two points stand on two rims". The stretch now keeps to the piece the first point stands on and ends at
+          that piece's nearest cell to the second point, and the answer says so. Checked on a ring cut in two: four
+          pieces found, the second point snapped to the first point's piece, and the stretch walked without error.
+          **Not seen in a world:** compiled only.
 - **A chosen contour wall can be recorded once and made in every world.** `Contours` holds the trace and the laying
           that `/tmwall` uses, and a list of recorded lines - a name, two points, the level, the inset, the height, the
           thickness and up to four stones - that `Sites` walks beside the terraces and the curtain. A recorded wall is
