@@ -6,6 +6,14 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**A tower opens its own door, and the flights come last, 10 December 2026.** The owner found the tower doors sealed after
+the lane fix: the Carn Dum copy carries no air, so the wall's stone from an earlier run stayed in the tunnel. `towers`
+now clears the doorway lane when it places a tower - the two courses of the door, as deep as the wall is thick, the same
+lane `inTowers` leaves alone - so a second run opens a door the first one sealed. The flights left the wall's own pass
+and are laid by `Contours.flights` after `towers`, so nothing the wall or a tower writes can wall a step over. A watch
+point for the next run: a tower's door sill stands one course above the ground outside it, the tower's own step. **Not
+seen in a world:** compiled only.
+
 **The crown and the flights read from a 3-thick wall, 10 December 2026.** The owner sent a picture of his gate: the crown
 was laid on every course of the wall's thickness, so the middle of the walk was filled with merlons, and the flights up
 the inside face were turned out from the wall, where each step is a full block above the last and cannot be walked up.

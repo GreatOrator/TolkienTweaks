@@ -409,9 +409,6 @@ public final class Contours {
                 stood++;
             }
         }
-        // The flights come last. A bent rim's wall stone can stand in a step's own column - the inner layer of one rim
-        // column is the step column of its neighbour - so a step laid before the wall was walled over and went missing.
-        if (trim.steps()) steps(level, stops, height, thickness, stones, trim, skip);
         return stood;
     }
 
@@ -470,6 +467,18 @@ public final class Contours {
         int dz = stops.get(to).z() - stops.get(from).z();
         if (Math.abs(dx) >= Math.abs(dz)) return dx >= 0 ? Direction.EAST : Direction.WEST;
         return dz >= 0 ? Direction.SOUTH : Direction.NORTH;
+    }
+
+    /**
+     * The flights up the wall's inside face, laid after the wall and after the towers.
+     * <p>
+     * A bent rim's wall stone can stand in a step's own column - the inner layer of one rim column is the step column of
+     * its neighbour - and a tower's own stone can reach the top of a flight, so the flights come last of all and nothing
+     * walls a step over.
+     */
+    public static void flights(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
+                               Trim trim, Predicate<BlockPos> skip) {
+        if (trim.steps()) steps(level, stops, height, thickness, stones, trim, skip);
     }
 
     /**
@@ -663,10 +672,12 @@ public final class Contours {
      * The wall leaves only the tower's room and its doorway alone ({@link #inTowers(List, List, int)}), so the wall runs
      * into the tower's wall, no gap is left between them, and the door still opens.
      *
+     * @param thickness how many columns thick the wall is, so the doorway lane is cleared as deep as the wall is
      * @param held a column the owner lays by hand, where no tower stands
      * @return the towers stood
      */
-    public static int towers(ServerLevel level, List<Stop> stops, List<Integer> spots, Predicate<BlockPos> held) {
+    public static int towers(ServerLevel level, List<Stop> stops, List<Integer> spots, int thickness,
+                              Predicate<BlockPos> held) {
         if (spots.isEmpty()) return 0;
         Identifier id = Identifier.tryParse(TOWER);
         if (id == null) return 0;
@@ -710,6 +721,21 @@ public final class Contours {
                 }
             }
             template.placeInWorld(level, origin, origin, settings, level.getRandom(), 2);
+            // The doorway is the tower's own air, and the copy carries no air, so stone an earlier run put in the tunnel
+            // would stay and seal the door. The lane is cleared here, one course for each of the door's two, as deep as
+            // the wall thickens - the same lane the wall itself leaves alone.
+            if (stop.inwardX() != 0 || stop.inwardZ() != 0) {
+                int lane = Math.max(TOWER_DOOR, thickness - 1);
+                for (int k = 2; k <= lane; k++) {
+                    int at = stop.x() + stop.inwardX() * k;
+                    int be = stop.z() + stop.inwardZ() * k;
+                    for (int y = base + 1; y <= base + 2; y++) {
+                        cursor.set(at, y, be);
+                        if (level.getBlockState(cursor).isAir()) continue;
+                        level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                    }
+                }
+            }
             stood++;
         }
         return stood;

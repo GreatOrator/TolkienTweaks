@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A tower clears its own doorway, and the flights are laid last of all.** The owner found the tower doors still sealed
+          after the lane fix: the copy carries no air, so the stone an earlier run had laid in the tunnel stayed there. A
+          tower now clears its own doorway lane when it is placed - the lane's two door courses, as deep as the wall is
+          thick, the same lane the wall leaves alone - so a re-run opens a sealed door. The flights up the inside face
+          now go after the towers and not inside the wall's own pass, so nothing - not the wall's stone on a bent rim, not
+          a tower's stone - can wall a step over. **Not seen in a world:** compiled only - a cleared doorway and a flight
+          have not been walked in a client.
 - **The crown stands on the wall's two faces, and the flights can be walked.** The owner looked at a 3-thick wall and
           found the crown laid across all three of its courses, so the middle of the walk was blocked; it now stands on the
           two faces only - the outer looking over the drop, the inner looking into the town - with the middle left clear,

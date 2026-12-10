@@ -324,7 +324,9 @@ public final class ContourCommands {
         Predicate<BlockPos> tower = spots.isEmpty() ? null : Contours.inTowers(trace.stops(), spots, thickness);
         int stood = Contours.lay(level, trace.stops(), height, thickness, stones,
                 column -> tower != null && tower.test(column), trim);
-        int raised = Contours.towers(level, trace.stops(), spots, column -> false);
+        int raised = Contours.towers(level, trace.stops(), spots, thickness, column -> false);
+        Contours.flights(level, trace.stops(), height, thickness, stones, trim,
+                column -> tower != null && tower.test(column));
 
         StringBuilder named = new StringBuilder();
         for (BlockState stone : stones) {
