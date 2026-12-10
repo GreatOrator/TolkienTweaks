@@ -2697,8 +2697,10 @@ public final class Sites extends SavedData {
                     : new BlockPos(line.gateX(), line.level() + 1, line.gateZ());
             int gateAt = gateAtPoint == null || line.gate() <= 0
                     ? -1 : Contours.gateAt(trace.stops(), gateAtPoint.getX(), gateAtPoint.getZ());
-            Contours.lay(level, trace.stops(), line.height(), line.thickness(), Contours.stonesOf(line),
-                    column -> byHand(column.getX(), column.getZ()), line.gate(), gateAt);
+            List<BlockState> stones = Contours.stonesOf(line);
+            Contours.lay(level, trace.stops(), line.height(), line.thickness(), stones,
+                    column -> byHand(column.getX(), column.getZ()), line.gate(), gateAt, line.arch(),
+                    Contours.stairsOf(stones));
         }
     }
 

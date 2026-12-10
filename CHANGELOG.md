@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A gate's opening can be an arch, cut with stairs in its top corners.** The owner asked for the square hole to be
+          arched as an option on the gate, so `/tmwall ... gate <point> <width> arch` leaves the same opening and gives
+          its two end columns an upside-down stair one course below the top: the corner between the jamb and the lintel
+          is cut away and the gate reads as an arch. The stair is the wall stone's own - `stairs_cobbled_mountain_stone`
+          for the cobbled stone - and the cobbled mountain stone's stair for any stone the mod has no stair for. The
+          arch is written on a recorded line with the gate, so every world cuts it the same. The word is read from the
+          command itself, which also made the options plain: `via`, `gate` and `arch` are read where they were typed.
+          **Not seen in a world:** compiled only - the stairs' facing has not been looked at in a client.
 - **The northern waste wears a Forodwaith biome of its own.** The owner found a stretch of the north reading as
           `minecraft:frozen_ocean` in a world. `Country.FORODWAITH` had no biome of its own and wore the frozen ocean's as
           a stand-in, so the land north of the Ice Bay took that biome's ground and its name. `tolkienmobs:forodwaith` is

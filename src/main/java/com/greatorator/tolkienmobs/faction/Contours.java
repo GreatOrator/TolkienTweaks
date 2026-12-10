@@ -1,13 +1,16 @@
 package com.greatorator.tolkienmobs.faction;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import javax.annotation.Nullable;
@@ -22,6 +25,7 @@ import java.util.HashSet;
 import java.util.function.Predicate;
 
 import static com.greatorator.tolkienmobs.init.TolkienBlocks.COBBLED_MOUNTAIN_STONE;
+import static com.greatorator.tolkienmobs.init.TolkienBlocks.STAIRS_COBBLED_MOUNTAIN_STONE;
 
 /**
  * Walls drawn along the ground's own contour: the line, the trace that finds it, and the recorded lines every world
@@ -61,7 +65,8 @@ public final class Contours {
      * a save. The shape is forced, so the numbers are the same everywhere.
      */
     public record Line(String name, int fromX, int fromZ, int toX, int toZ, int level, int inset, int height,
-                       int thickness, int viaX, int viaZ, int gateX, int gateZ, int gate, List<String> stones) {
+                       int thickness, int viaX, int viaZ, int gateX, int gateZ, int gate, boolean arch,
+                       List<String> stones) {
     }
 
     /**
@@ -72,12 +77,13 @@ public final class Contours {
      * example, the town's south-west rim at 152, two courses in, four courses high, two thick, in two stones, walked the
      * long way round past a gate on the shelf's south front:
      * <pre>{@code
-     * new Line("carndum-south-west", 4330, -7820, 4190, -7950, 152, 2, 4, 2, 4270, -7816, 4270, -7816, 3,
+     * new Line("carndum-south-west", 4330, -7820, 4190, -7950, 152, 2, 4, 2, 4270, -7816, 4270, -7816, 3, true,
      *         List.of("tolkienmobs:cobbled_mountain_stone", "tolkienmobs:mossy_cobbled_mountain_stone"))
      * }</pre>
      * {@code viaX} and {@code viaZ} are the point the wall must pass, or {@link #NONE} for a wall that takes the shorter
      * way round. {@code gateX} and {@code gateZ} are the point the gate stands at - any spot on the rim, not only the via
-     * point - and {@code gate} is how many columns wide the opening there is, or 0 for no gate.
+     * point - {@code gate} is how many columns wide the opening there is, or 0 for no gate, and {@code arch} cuts the
+     * opening's top corners with upside-down stairs so the gate reads as an arch.
      */
     private static final List<Line> LINES = List.of();
 
@@ -280,7 +286,7 @@ public final class Contours {
      */
     public static int lay(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
                           Predicate<BlockPos> skip) {
-        return lay(level, stops, height, thickness, stones, skip, 0, -1);
+        return lay(level, stops, height, thickness, stones, skip, 0, -1, false, List.of());
     }
 
     /**
@@ -289,14 +295,19 @@ public final class Contours {
      * lintel, so the wall walks through a gate rather than stopping at one. A width of 0 lays no gate.
      */
     public static int lay(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
-                          Predicate<BlockPos> skip, int gate, int gateAt) {
+                          Predicate<BlockPos> skip, int gate, int gateAt, boolean arch, List<BlockState> stairs) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         Set<Long> laid = new HashSet<>();
         int stood = 0;
         int index = -1;
+        int edge = (gate - 1) / 2;
         for (Stop stop : stops) {
             index++;
-            boolean opening = gate > 0 && gateAt >= 0 && Math.abs(index - gateAt) <= (gate - 1) / 2;
+            boolean opening = gate > 0 && gateAt >= 0 && Math.abs(index - gateAt) <= edge;
+            // The arch is the two end columns of the opening: each carries an upside-down stair at the top, so the corner
+            // between the jamb and the lintel is cut away and the opening reads as an arch rather than a square hole.
+            boolean corner = arch && opening && edge > 0 && height >= 2 && !stairs.isEmpty()
+                    && Math.abs(index - gateAt) == edge;
             cursor.set(stop.x(), 0, stop.z());
             boolean held = skip.test(cursor);
             if (!held) broom(level, cursor, stop.x(), stop.z(), height, skip);
@@ -321,6 +332,12 @@ public final class Contours {
                 for (int course = opening ? height : 1; course <= height; course++) {
                     cursor.set(bx, top + course, bz);
                     level.setBlock(cursor, stones.get(level.getRandom().nextInt(stones.size())), 2);
+                }
+                if (corner) {
+                    Direction toward = along(stops, index, index - gateAt < 0 ? index + 1 : index - 1);
+                    cursor.set(bx, top + height - 1, bz);
+                    level.setBlock(cursor, archState(stairs.get(level.getRandom().nextInt(stairs.size())),
+                            toward.getOpposite()), 2);
                 }
                 stood++;
             }
@@ -356,6 +373,43 @@ public final class Contours {
                 }
             }
         }
+    }
+
+    /** The way the rim runs from one column to the next, which is the way an arch's stair turns. */
+    private static Direction along(List<Stop> stops, int from, int to) {
+        if (to < 0 || to >= stops.size()) return Direction.NORTH;
+        int dx = stops.get(to).x() - stops.get(from).x();
+        int dz = stops.get(to).z() - stops.get(from).z();
+        if (Math.abs(dx) >= Math.abs(dz)) return dx >= 0 ? Direction.EAST : Direction.WEST;
+        return dz >= 0 ? Direction.SOUTH : Direction.NORTH;
+    }
+
+    /** An upside-down stair that rises towards {@code rise}, which is what cuts the arch's corner. */
+    private static BlockState archState(BlockState stair, Direction rise) {
+        BlockState state = stair;
+        if (state.hasProperty(StairBlock.FACING)) state = state.setValue(StairBlock.FACING, rise);
+        if (state.hasProperty(StairBlock.HALF)) state = state.setValue(StairBlock.HALF, Half.TOP);
+        return state;
+    }
+
+    /**
+     * The stairs a wall's stones suggest, one for each: the same stone's own stair where the mod has one - cobbled
+     * mountain stone's is {@code stairs_cobbled_mountain_stone} - and the cobbled mountain stone's stair for any stone the
+     * mod has no stair for, so an arch always has something to cut its corners with.
+     */
+    public static List<BlockState> stairsOf(List<BlockState> stones) {
+        List<BlockState> stairs = new ArrayList<>(stones.size());
+        for (BlockState stone : stones) {
+            Identifier key = BuiltInRegistries.BLOCK.getKey(stone.getBlock());
+            Identifier step = Identifier.fromNamespaceAndPath(key.getNamespace(), "stairs_" + key.getPath());
+            Block block = BuiltInRegistries.BLOCK.get(step)
+                    .filter(holder -> holder.value() instanceof StairBlock)
+                    .map(holder -> holder.value())
+                    .orElse(null);
+            stairs.add(block == null ? STAIRS_COBBLED_MOUNTAIN_STONE.get().defaultBlockState()
+                    : block.defaultBlockState());
+        }
+        return stairs;
     }
 
     /** The stop nearest a point: where a gate stands, or -1 when the rim has no stop. */
