@@ -28,7 +28,9 @@ with no commands typed. A player walks the chapter and the world has already bui
 | --- | --- |
 | `faction/Pins.java` | The scouted spots: `SOURCE`, crag pins, the ford marker. "The pin wins, the marker only informs facing." |
 | `faction/Keepers.java` | The bodies the line has stood, by tag, UUID and last ground, so a keeper is found in an unloaded chunk. |
-| `faction/Sites.java` | Seats a build at its pin with no drift, underpins it, sweeps the ground to its roofline, and plans a road for it. |
+| `faction/Sites.java` | Seats a build at its pin with no drift, underpins it, sweeps the ground to its roofline, and plans a road for it. `Sites.contours` stands the recorded contour walls. |
+| `faction/Contours.java` | The contour wall: the trace of a shelf's rim, the wall, gate, arch, crown, stairs, flights and towers, and `LINES` - the walls a world makes. |
+| `faction/ContourMarks.java` | The recorded contour lines each world has already stood, by name and dimension, so a line is laid once a world. |
 | `faction/Roads.java` | `NETWORK`: the eleven roads every world is given, each as its two ends and planned by `RoadPlan` when the class loads; `ROUTES` is what the world actually holds (nothing at load, then a plan is added as it is made or read back); `BENDS`, `KINDS`, `BANDED` and `CUTS` are empty tables the planned roads answer through, and `BUILDS`/`waits` hold a road until its town stands. |
 | `faction/RoadCommands.java` | The road pass: sweep, bridge, pillars, search, grade, lips, and `Progress` (the road's own record). |
 | `faction/Dressing.java` | The city's own drape and the check that plans a road when one is not down. |
@@ -2494,3 +2496,26 @@ is the one reader the sheet and the count share. Both drawn:
 `docs/images/carn-dum-balchorth.png` and `docs/images/carn-dum-fasach-pads.png`. **Not seen in a
 world:** no piece of the thirty has been stood
 anywhere, no camp walked, and none of the districts visited.
+
+## The contour wall: recorded, 10 December 2026
+
+The owner's wall at Carn Dum's gate is good enough, and it is now one recorded contour line rather than a command he has
+to remember. `Contours.LINES` holds `"carndum-curtain"`: 4387, -8137 to 4427, -8104, level 152, inset 2, height 7,
+thickness 3, via 4270, -7816, gate 4319, -7819 seven wide and arched, with steps, a crown of stairs, towers, and the four
+stones bricks, mossy_bricks, smooth and cracked. It is numbers, so each world traces the rim out of its own ground.
+
+**What the pass does now.** `Sites.contours` asks `ContourMarks.stands(level, line)` before the trace and writes
+`ContourMarks.stood(level, line)` after the laying, so a wall stands once a world and not once a session. The hand-built
+box is no longer asked: a recorded wall is the owner's own design and stands inside it, and the only columns skipped are
+the room a tower takes. The marks are a `SavedData` of their own beside the campaign, holding a line name and a
+dimension, so a save copied to another machine carries them.
+
+**Three wall faults were fixed on the way, each compiled only.** A shoulder too narrow for the whole thickness kept one
+column, which left a lone column beside the gate where three belong; the trace now takes the side that holds the most and
+every stop thickens. A flight's top step was read at the rim column the gate is named by instead of the flight's own
+first column, which left the west flight two courses short. And a tower's skirt stopped eight courses under its base,
+which left a tower on a clifftop rim in the air; the skirt now runs to the ground under every column.
+
+**Not seen in a world:** none of this has been looked at. The next act is a walk in a fresh world at 4,300, 152, -7,820,
+then away and back to see that nothing is laid twice. `docs/next-up.md` opens with the same state, and
+`docs/commands.md` carries the grammar of `/tmwall` - a root it did not list before this pass.

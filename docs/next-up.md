@@ -6,6 +6,16 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**Pick up here, 10 December 2026: Carn Dûm's wall is recorded, and no change of that day has been seen in a world.**
+The owner called the wall good enough. His command is now the first recorded contour line, `"carndum-curtain"`, and
+`Sites.contours` stands recorded lines inside the ground he lays by hand as well, once a world, written down in
+`ContourMarks`. Everything compiled that day - the 3-thick shoulder, the west flight's top step, the tower fill to the
+ground, the mark and the hand-box rule - is **not seen in a world**. **The next act is one walk in a fresh world:** stand
+at 4,300, 152, -7,820 and look at the crown, the gate, both flights and the gate's towers; then walk away and back, and
+see that nothing is laid twice. The four open asks recorded in that review stay open: a switch for the hand box, a way to
+forget a stood line, a dry-run report for a line, and a log line per flight. A new wall is one entry in
+`Contours.LINES`; `docs/commands.md` carries the grammar of `/tmwall`.
+
 **A tower fills to the ground, 10 December 2026.** The owner asked whether the placement pass could drop stone under
 anything left floating, and said to wire it up. The one floating thing on a contour wall is a tower: its skirt stopped at
 `TOWER_SKIRT` courses, eight, so where the rim fell away past that the tower hung. The cap and its constant are gone and
@@ -24,9 +34,9 @@ and a new world lays it once on the first visit. **Not seen in a world:** compil
 The command line he walked is now the first entry in `Contours.LINES`, as `"carndum-curtain"`: 4387, -8137 to 4427,
 -8104, level 152, inset 2, height 7, thickness 3, via 4270, -7816, gate 4319, -7819 seven wide, arched, with steps, a
 crown of stairs, towers, and the four stones bricks, mossy_bricks, smooth and cracked. `Sites.contours` stands a line
-when the owner walks near it, once a session, in every world. **Open:** the whole wall stands inside the ground the
-owner lays by hand (x 3,500 to 4,700, z -8,200 to -6,700), which every pass leaves alone, so the recorded line raises
-nothing there until that box is switched off - which the entry below settles. **Not seen in a world:** compiled only.
+when the owner walks near it, once a world, in every world. The whole wall stands inside the ground the owner lays by
+hand (x 3,500 to 4,700, z -8,200 to -6,700), and a recorded line stands there too - see the next entry. **Not seen in a
+world:** compiled only.
 
 **A wall on a narrow shoulder, 10 December 2026.** The owner's side and top views of the gate's right side show a single
 column of wall where three belong, with the stair gap still beside it. `inward(...)` demanded that all three columns
@@ -51,8 +61,8 @@ call and under 32,768 blocks a call; a region file removed is a truer test but c
 
 **A flight comes off the wall's own columns, 10 December 2026.** The steps were counted by rim index and set at an offset
 from the rim, so a bent rim or a stop that could not thicken could leave a step out. Each step is now named by the wall's
-own innermost column at its stop - `stop + inward * (layers - 1)`, where `layers` is the wall's thickness there or 1 when
-it does not thicken - and the run skips a column already stepped and steps the corner of a sideways turn, so no column is
+own innermost column at its stop - `stop + inward * (layers - 1)`, where `layers` is the wall's thickness there -
+and the run skips a column already stepped and steps the corner of a sideways turn, so no column is
 stepped twice or left out. The top step is `made + height` at the first column clear of the gate, one course under the
 wall's top course, so its full half is the walk's surface; the flight ends at the column whose step would stand at or in
 the ground, laid at `ground + 1`, so the bottom step meets the ground. **Not seen in a world:** compiled only.
@@ -111,12 +121,13 @@ compiled only.
 
 **Towers are grounded, and the words are free, 10 December 2026.** A read of the tower code before a rebuild found a
 float: a tower was seated on the ground under its centre column alone, and the town's rim is a stair of one step per
-seven blocks, so a corner of its 9 blocks could stand a course or two over air. `Contours.TOWER_SKIRT` is 8: the wall's
-cobbled mountain stone runs down under every column of the tower's footprint, from its base to the ground there, so no
-corner floats; past eight courses the ground is the crag and the tower stands on its own stone. The base stays the centre
+seven blocks, so a corner of its 9 blocks could stand a course or two over air. `Contours.TOWER_SKIRT` was 8 then: the wall's
+cobbled mountain stone ran down under every column of the tower's footprint, from its base to the ground there or eight
+courses, whichever came first, so past eight the tower stood on its own stone. The cap is gone - see the first entry in
+this file: the skirt runs to the ground however far that is. The base stays the centre
 column's ground, so the door meets the wall walk's foot. Two more faults went with it: a recorded wall passed its
-hand-built check to `lay` and not to `Contours.towers`, so a tower could stand in the owner's box - it takes the check
-now - and the three words `steps`, `crown` and `towers` were chained one way each, which is what turned two of the owner's
+hand-built check to `lay` and not to `Contours.towers`, so a tower could stand in the owner's box - both took the check
+from then on, and since 10 December 2026 a recorded wall no longer asks it at all - and the three words `steps`, `crown` and `towers` were chained one way each, which is what turned two of the owner's
 commands red. They now read in any order, each at most once, and the stones end the command. Three smaller ones went with
 them: the tower beside a gate is now three columns clear of the bottom step counted to its near stone, not from its
 centre, so it no longer stands on the stair; a stop with no way inward no longer clears every column of the wall, which
@@ -161,11 +172,12 @@ open, so the wall reads as a battlement and not as a flat top. `crown` alone lay
 upside-down stairs turned along the wall. The course stands one block above the top, so the wall is a course taller where
 a merlon stands; it runs over a gate as well as along the wall, and the gate's arch is cut under it. A recorded line
 carries its via point, its gate, its arch, its steps and its crown, so the same wall stands in every world.
-`steps` after the arch gives each side of the gate a staircase up the wall's inside face, as the owner asked on 10 December 2026: the first step stands two columns clear of the opening, one course higher a column, and the flight runs away from the gate down to the ground, so a walker turns off the wall walk at the gate and comes down into the town, and the two flights run in opposite directions. A step stands one column inside the wall's own thickness - the side away from the drop - and only a column of rim that thickens gets one, because a stair needs the inside face to stand against. Each step is cut from the wall's own column of rim, so the flight bends with the wall, and its tread faces out from the wall's inner face, as a side stair does. Each step stands on a solid flight of the wall's own stone, so the staircase is part of the wall's mass and nothing floats.
+`steps` after the arch gives each side of the gate a staircase up the wall's inside face, as the owner asked on 10 December 2026: the first step stands two columns clear of the opening, one course higher a column, and the flight runs away from the gate down to the ground, so a walker turns off the wall walk at the gate and comes down into the town, and the two flights run in opposite directions. A step stands one column inside the wall's own thickness - the side away from the drop - and a column of rim with no way inward of its own borrows its neighbour's; every stop thickens since 10 December 2026, so no stop beside a gate is left without a step. Each step is cut from the wall's own column of rim, so the flight bends with the wall, and its tread faces out from the wall's inner face, as a side stair does. Each step stands on a solid flight of the wall's own stone, so the staircase is part of the wall's mass and nothing floats.
 The wall stands on the made ground, not on the top of whatever lies on it: a boulder, a snow layer or a bush under one column used to raise that column's foot and the wall came out with spikes twice the height asked for. Each wall column is emptied two courses above the wall's top, so a re-run clears an old spike, and plants and snow are swept from a circle of five blocks round each column, leaving the ground and any boulder in it. A column reached twice is laid once.
 The thickness is taken into the shelf and never out over the drop: the rim is one cell wide, so a wall thickens to a
-side only when every cell it would take stands inside the inset line, and a cell with no such side stays one column
-thick. **A first try on the town's shelf:** stand over the shelf and run
+side only when every cell it would take stands inside the inset line. Where neither side holds the whole thickness, the
+side that holds the most is taken and the wall's inland columns stand on their own fill over the drop, so a wall never
+falls back to one column - as it did before 10 December 2026. **A first try on the town's shelf:** stand over the shelf and run
 `/tmwall 4330 153 -7820 4190 153 -7950 152 2 4 2 tolkienmobs:cobbled_mountain_stone tolkienmobs:mossy_cobbled_mountain_stone` - the same trace drawn on this build's ground runs 234 columns round
 the shelf's south-west, steps the bay out with the rim, and keeps the second course inside the line at all 234 columns.
 **The owner's own points, drawn 10 December 2026:**
@@ -180,8 +192,9 @@ numbers become one entry in `Contours.LINES` (in `faction/Contours`): a name, th
 height, the thickness and up to four block ids. The commented example there is the town's south-west rim. `Sites` walks
 those lines beside the terraces and the curtain, so every world traces the rim out of its own ground and stands the wall -
 nothing is stored in a save, and a world makes it on the first walk near the line. Two rules: the stone is drawn fresh in
-each world, as the owner chose, so the mix differs from world to world; and columns inside the box he lays by hand are
-left alone, so a recorded wall waits for him there. One line is stood once a session.
+each world, as the owner chose, so the mix differs from world to world; and a line is stood once a world, written down in
+`ContourMarks`. A recorded wall stands inside the box the owner lays by hand as well, since 10 December 2026, and the only
+columns it leaves are the room its towers take.
 
 **To look at it:** `./gradlew runClient` (it runs from the source, so do not use `build/libs`), load `Chapter 2`,
 `/tmtp carndum` onto the apron's south at 4,336, 158, -7,823, then walk out of the town to each pad. **What to judge:**

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The wall's documentation agrees with the code, and says where the work stands.** `/tmwall` was missing from
+          `docs/commands.md` - the file that claims to be the only list of what the pack can be told to do - so it has a row
+          and a section now. `docs/next-up.md` no longer says a line is stood once a session, no longer says a recorded wall
+          waits for the hand box, no longer says a narrow shoulder stays one column thick, and no longer describes the tower
+          skirt as capped at eight; its first paragraph is the state to pick up from. `docs/HANDOFF.md` gains the two wall
+          classes in its table and a handover section. **Not seen in a world:** docs only.
 - **A tower fills down to the ground under every column.** The stone under a tower stopped eight courses down, so a tower
           on a clifftop rim stood with its outer corner in the air. The skirt now runs to the ground under each of the tower's
           columns, however far that is, the way the wall's own columns already reach it. **Not seen in a world:** compiled only.

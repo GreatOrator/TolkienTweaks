@@ -1,6 +1,6 @@
 # The mod's commands
 
-Every command the pack registers. All nineteen roots are for arranging a world rather than for playing in one:
+Every command the pack registers. All twenty roots are for arranging a world rather than for playing in one:
 each asks for **creative, or a gamemaster-level operator (op 2)**, and none of them is how a player plays the
 campaign. Nothing here reaches the world by a menu, so this file is also the only list of what the pack can be
 told to do. The sections after the map take the `tm*` roots one at a time, except the three that have a file of their
@@ -30,6 +30,7 @@ Read this before reaching for one. **Eleven roots touch blocks, and only one of 
 | `/tmcut` | the plain hand for a cut that is not the city: `list`, `table <cut>`, `place <cut> [corner]`, `clear <cut> [corner]`, `drape <cut> [corner]`. It plants no marker, stands nobody and opens no road. | lays, cuts |
 | `/tmriver` | reads the drawing's own river rules back out of the world: `at` under the caller, `along <from> <to>` for a section across a valley or a profile down one. | none |
 | `/tmford` | a bar of stone across a river so the water over it is wadeable: `list` the crossings written into the table, `raise <name>` lays one of those, `here [width] [depth]` lays one under the caller, crossing on the axis they face. | raises the bed |
+| `/tmwall` | the wall along a shelf's own rim: `from`, `to`, `level`, `inset`, `height`, `thickness`, then `via <point>`, `gate <point> <width>`, `arch`, `steps`, `crown [slabs \| stairs]`, `towers` and up to four stones. The recorded lines stand themselves in every world. Detailed below. | lays, fills |
 | `/hobbiton` | the Shire village's own hand: `raise` lays, clears and dresses the village now at the same budget a tick, and `heal` puts back the grass its own folk have worn to dirt. | lays, fills |
 | `/bucklebury` | the second Shire town: `raise` lays it and writes its note, `drape` dresses the ground round a town that already stands and lays nothing of it. | lays, fills |
 | `/bree` | the town east of the Shire: `raise` and `drape` as for the other towns, and `folk` stands its twenty people on the deck - topping up to twenty and counting each by its tag, so a second word stands nobody twice. | lays, fills |
@@ -188,6 +189,33 @@ itself, and what the beryl's survey counts as ground.
 
 The catalogue: `greenway`, `barrows`, `hobbiton`, `bree`, `weathertop`, `forsakeninn`, `ford`, `tharbad`, `rivendell`;
 `thorenhad`, `barachen`, `gloin`, `gundabad`, `vault`, `keystone`, `carndum`, `oldforest`.
+
+## `/tmwall` — a wall along the shelf's own rim
+
+The one root that reads the ground the world's generator makes rather than the ground under the caller's feet. It takes
+the set of columns standing exactly at `level` (or at the first point's own ground when no level is given), steps that
+set's rim in by `inset` blocks, and stands a wall of `height` courses and `thickness` columns along the rim between the
+two points. The thickness is taken into the shelf, never out over the drop; where neither side holds it, the side that
+holds more is taken and the wall's inland columns stand on their own fill. The rim is read from the generator's own
+ground, so the same numbers give the same wall in every world, and a build standing on the shelf cannot change it.
+
+`via <point>` sends the walk past a point, which is how a wall takes the long way round a shelf. `gate <point> <width>`
+opens the wall where that point stands - one to nine columns wide, the top course spanning the opening as a lintel - and
+`arch` cuts its top corners with upside-down stairs of the wall's own stone. `steps` climbs the wall's inside face on
+either side of the gate, one course a column, from the walk down to the ground. Bare `crown` lays merlons of the wall's own stone above its top, one every other
+column; `crown slabs` lays them as slabs and `crown stairs` as upside-down stairs. `towers` stands the wall tower on each
+end, one every hundred columns, and one either side of the gate three columns past the bottom step; a tower fills down to
+the ground under every one of its columns, so none floats.
+
+Up to four stones may be named, each any block id, and they are drawn evenly as the wall is laid. After `towers` the
+short words `stone`, `cobbled`, `mossy_cobbled`, `bricks`, `mossy_bricks`, `cracked` and `smooth` read as the mod's own
+mountain set, so the owner's command fits chat's 256 characters. With no stone named the wall wears the mod's cobbled
+mountain stone.
+
+**A wall that is liked is recorded, not remembered.** Its numbers become one entry in `Contours.LINES`, and
+`Sites.contours` stands every recorded line when a player walks near it - nothing of the wall is stored in the save.
+`ContourMarks` writes a line down once it has stood, by name and dimension, so a world lays it once and not once a
+session. A recorded line stands inside the ground the owner lays by hand too.
 
 ## `/tmfaction` — standing with the three alliances
 
