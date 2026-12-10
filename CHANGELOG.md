@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Carn Dûm's curtain is recorded as a contour line.** The owner called the wall good enough, so its command line is
+          now one `Line` in `Contours.lines()`: the rim at 152, two columns in, seven courses high, three thick, the long way
+          round past a seven-column arched gate, with a stair up each side, a crown of stairs and a tower on each end, every
+          hundred columns, and either side of the gate, in four stones. A line is numbers, so the same wall stands in every
+          world that makes this country. **Not seen in a world:** compiled only.
 - **A wall keeps the thickness you give it on a narrow shoulder.** The owner found one column of wall beside the gate
           where three belong: where the shelf is too narrow for the whole thickness inside the inset line, the trace gave the
           stop no way inward and the wall fell back to one column. It now takes the side that holds the most columns and

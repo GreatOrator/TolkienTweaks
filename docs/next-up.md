@@ -6,6 +6,14 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**Carn Dûm's curtain recorded, 10 December 2026.** The owner called the wall good enough and asked for it to regenerate.
+The command line he walked is now the first entry in `Contours.LINES`, as `"carndum-curtain"`: 4387, -8137 to 4427,
+-8104, level 152, inset 2, height 7, thickness 3, via 4270, -7816, gate 4319, -7819 seven wide, arched, with steps, a
+crown of stairs, towers, and the four stones bricks, mossy_bricks, smooth and cracked. `Sites.contours` stands a line
+when the owner walks near it, once a session, in every world. **Open:** the whole wall stands inside the ground the
+owner lays by hand (x 3,500 to 4,700, z -8,200 to -6,700), which every pass leaves alone, so the recorded line raises
+nothing there until that box is switched off. **Not seen in a world:** compiled only.
+
 **A wall on a narrow shoulder, 10 December 2026.** The owner's side and top views of the gate's right side show a single
 column of wall where three belong, with the stair gap still beside it. `inward(...)` demanded that all three columns
 stand inside the shelf eroded by the inset; on the gate's shoulder only one does, so it returned null, the stop was laid

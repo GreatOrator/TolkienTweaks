@@ -77,7 +77,8 @@ public final class Contours {
     /**
      * The recorded lines every world makes.
      * <p>
-     * Empty until a wall has been walked in a world and the owner likes it: then its command line becomes one entry here,
+     * A wall is added here once it has been walked in a world and the owner likes it: then its command line becomes one
+     * entry here,
      * in the same order - the two points, the level, the inset, the height, the thickness and up to four stones. For
      * example, the town's south-west rim at 152, two courses in, four courses high, two thick, in two stones, walked the
      * long way round past a gate on the shelf's south front:
@@ -95,7 +96,17 @@ public final class Contours {
      * {@link Crown#NONE} for a flat top, and {@code towers} stands the wall tower on each end, every hundred columns,
      * and either side of the gate.
      */
-    private static final List<Line> LINES = List.of();
+    private static final List<Line> LINES = List.of(
+            // Carn Dum's curtain: the rim at 152, two columns in, seven courses high and three thick, walked the long way
+            // round past a gate seven columns wide on the shelf's north front, arched, with a stair up each side, a crown
+            // of stairs and a tower on each end, every hundred columns, and either side of the gate. Walked on 10
+            // December 2026 and called good enough by the owner; its command was
+            // /tmwall 4387 153 -8137 4427 153 -8104 152 2 7 3 via 4270 153 -7816 gate 4319 153 -7819 7 arch steps
+            // crown stairs towers bricks mossy_bricks smooth cracked
+            new Line("carndum-curtain", 4387, -8137, 4427, -8104, 152, 2, 7, 3, 4270, -7816, 4319, -7819, 7, true,
+                    true, true, Crown.STAIR,
+                    List.of("tolkienmobs:mountain_stone_bricks", "tolkienmobs:mossy_mountain_stone_bricks",
+                            "tolkienmobs:smooth_mountain_stone", "tolkienmobs:cracked_mountain_stone_bricks")));
 
     private Contours() {
     }
