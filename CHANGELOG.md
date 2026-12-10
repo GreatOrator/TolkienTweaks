@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A wall keeps the thickness you give it on a narrow shoulder.** The owner found one column of wall beside the gate
+          where three belong: where the shelf is too narrow for the whole thickness inside the inset line, the trace gave the
+          stop no way inward and the wall fell back to one column. It now takes the side that holds the most columns and
+          stands its inland columns on their own fill over the drop, so the wall stays three thick and the flight beside it
+          has a face to climb. **Not seen in a world:** compiled only.
 - **A flight's top step is read from its own column.** The owner's west flight started two courses under the walk, so
           three columns of step were missing over it: the top step took its height from the rim column the gate is named
           by, and on a shoulder that rim stands lower than the wall's inner face, where the steps are laid. The height now

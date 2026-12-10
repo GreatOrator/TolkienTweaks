@@ -249,7 +249,7 @@ public final class Contours {
             int x = minX + path[step] / deep;
             int z = minZ + path[step] % deep;
             int[] inward = inward(inner, wide, deep, path, step, thickness);
-            stops.add(inward == null ? new Stop(x, z, 0, 0, false) : new Stop(x, z, inward[0], inward[1], true));
+            stops.add(new Stop(x, z, inward[0], inward[1], true));
         }
         return new Trace(stops, at, null, note);
     }
@@ -949,7 +949,23 @@ public final class Contours {
         int z = path[step] % deep;
         if (holds(inside, wide, deep, x, z, side[0], side[1], thickness)) return side;
         if (holds(inside, wide, deep, x, z, -side[0], -side[1], thickness)) return new int[]{-side[0], -side[1]};
-        return null;
+        // A shoulder too narrow for the whole thickness still takes the wall: the side that holds the most columns is the
+        // way inward, and the columns past the shelf stand on the wall's own fill over the drop. A wall never thins to a
+        // single column, which is what left the owner a lone column beside the gate where three belong.
+        return reached(inside, wide, deep, x, z, -side[0], -side[1], thickness)
+                > reached(inside, wide, deep, x, z, side[0], side[1], thickness) ? new int[]{-side[0], -side[1]} : side;
+    }
+
+    /** How many of the columns towards one side stand inside the line, up to the wall's own thickness. */
+    private static int reached(boolean[] inside, int wide, int deep, int x, int z, int stepX, int stepZ, int thickness) {
+        int held = 0;
+        for (int away = 0; away < thickness; away++) {
+            int nx = x + stepX * away;
+            int nz = z + stepZ * away;
+            if (nx < 0 || nz < 0 || nx >= wide || nz >= deep || !inside[nx * deep + nz]) break;
+            held++;
+        }
+        return held;
     }
 
     /** Whether every cell the wall would take on one side stands inside the line, the rim's own cell included. */

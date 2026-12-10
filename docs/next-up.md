@@ -6,6 +6,13 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**A wall on a narrow shoulder, 10 December 2026.** The owner's side and top views of the gate's right side show a single
+column of wall where three belong, with the stair gap still beside it. `inward(...)` demanded that all three columns
+stand inside the shelf eroded by the inset; on the gate's shoulder only one does, so it returned null, the stop was laid
+one column thick, and the flight's own base column fell on the rim cell. It now returns the side that holds the most
+columns, and every stop is thick, so the wall is three thick there and the flight climbs the wall's inner face. **Not seen
+in a world:** compiled only.
+
 **A flight's top step, 10 December 2026.** The owner's second picture of the gate flights read off the world file: the
 east flight climbs 153 to 159 in six columns and meets the walk, and the west flight tops out at 157, three columns
 short. The rim column the gate is named by stands at `made` 150 there, while the wall's inner face, where the steps are
