@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A wall can wear its towers.** The owner saved a wall tower and asked for it in the contour wall, so `/tmwall ... towers`
+          stands the tower on each end of the wall, one every hundred columns between them, and one either side of the
+          gate three columns past the bottom step of its stair. It is his `wall_tower` structure, 9 by 21 by 9, saved as
+          `carndum/wall_tower.nbt` with its vanilla stone swapped for the mod's cobbled and mossy cobbled mountain stone,
+          its bricks for the mountain stone bricks, and its door-floor marker for a cobbled mountain stone. That file
+          carried no ammolite block, so the tower is turned by its own door's facing instead: its east-facing door is
+          turned to look into the shelf. The copy carries no air, so a tower writes its own blocks and clears no ground or
+          wall about it, and the wall is laid through the tower's wall of the same stone and leaves only its 3 by 3 room
+          alone, so the two meet with no gap. The tower is 21 courses tall, so it stands well above a four-course wall. A recorded
+          line keeps the flag. **Not seen in a world:** compiled only - no tower has been stood in a client.
 - **A gate can carry a staircase up each side of it.** The owner showed a stair running up a wall's face and asked
           for the same from the contour wall, so `/tmwall ... gate <point> <width> [arch] steps` puts a flight on the
           wall's inside face on both sides of the opening: the first step two columns clear of the gate, one course

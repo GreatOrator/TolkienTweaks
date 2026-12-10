@@ -49,6 +49,9 @@ import static com.greatorator.tolkienmobs.init.TolkienBlocks.COBBLED_MOUNTAIN_ST
  * {@code steps} climbs the wall's inside face on either side of the gate, so the wall walk is reached from the town.
  * {@code crown} adds the battlement course: a merlon on every other column above the top, of the wall's stone, of
  * slabs, or of stairs, with the gap beside it left open. It comes after the gate and before the stones.
+ * {@code towers} stands the wall tower on each end of the wall, one every hundred columns, and one either side of the
+ * gate three columns past the bottom step of its stair. The wall leaves the tower's own footprint alone, so the two meet
+ * with no gap, and the Carn Dum copy of the tower carries no air, so it never clears the ground about it.
  * <p>
  * One root, {@code /tmwall <from> <to> [level] [inset] [height] [thickness] [via <point>] [gate <point> <width> [arch]]
  * [crown [slabs|stairs]]
@@ -90,6 +93,7 @@ public final class ContourCommands {
                                                                 .executes(ContourCommands::asGiven)
                                                                 .then(stepsWord(event))
                                                                 .then(crown(event))
+                                                                .then(towersWord(event))
                                                                 .then(stones(event))
                                                                 // A gate names the point it stands at, so it can stand
                                                                 // away from the via point - and with no via point at all.
@@ -102,6 +106,7 @@ public final class ContourCommands {
                                                                                 .executes(ContourCommands::asGiven)
                                                                                 .then(stepsWord(event))
                                                                                 .then(crown(event))
+                                                                                .then(towersWord(event))
                                                                                 .then(stones(event))
                                                                                 .then(gate(event)))))))))));
     }
@@ -114,12 +119,14 @@ public final class ContourCommands {
                                 .executes(ContourCommands::asGiven)
                                 .then(stepsWord(event))
                                 .then(crown(event))
+                                .then(towersWord(event))
                                 .then(stones(event))
                                 // The arch cuts the opening's top corners: stairs, not a square hole.
                                 .then(Commands.literal("arch")
                                         .executes(ContourCommands::asGiven)
                                         .then(stepsWord(event))
                                         .then(crown(event))
+                                        .then(towersWord(event))
                                         .then(stones(event)))));
     }
 
@@ -130,6 +137,7 @@ public final class ContourCommands {
     private static LiteralArgumentBuilder<CommandSourceStack> crown(RegisterCommandsEvent event) {
         return Commands.literal("crown")
                 .executes(ContourCommands::asGiven)
+                .then(towersWord(event))
                 .then(stones(event))
                 .then(Commands.literal("slabs")
                         .executes(ContourCommands::asGiven)
@@ -145,6 +153,17 @@ public final class ContourCommands {
      */
     private static LiteralArgumentBuilder<CommandSourceStack> stepsWord(RegisterCommandsEvent event) {
         return Commands.literal("steps")
+                .executes(ContourCommands::asGiven)
+                .then(towersWord(event))
+                .then(stones(event));
+    }
+
+    /**
+     * The towers: the wall tower on each end of the wall, one every hundred columns between them, and one either side of
+     * the gate, three columns past the bottom step of its stair.
+     */
+    private static LiteralArgumentBuilder<CommandSourceStack> towersWord(RegisterCommandsEvent event) {
+        return Commands.literal("towers")
                 .executes(ContourCommands::asGiven)
                 .then(stones(event));
     }
@@ -170,7 +189,7 @@ public final class ContourCommands {
         return wall(context, level(context), inset(context),
                 IntegerArgumentType.getInteger(context, "height"),
                 IntegerArgumentType.getInteger(context, "thickness"),
-                via, gate, gateAt, has(context, "arch"));
+                via, gate, gateAt, has(context, "arch"), has(context, "towers"));
     }
 
     /** Whether the command as typed went through a node of this name - a word, or an argument it takes. */
@@ -197,7 +216,7 @@ public final class ContourCommands {
     /** The wall with none of the options typed: no via point, no gate and no arch. */
     private static int wall(CommandContext<CommandSourceStack> context, int given, int inset, int height, int thickness)
             throws CommandSyntaxException {
-        return wall(context, given, inset, height, thickness, null, 0, null, false);
+        return wall(context, given, inset, height, thickness, null, 0, null, false, false);
     }
 
     /**
@@ -206,7 +225,7 @@ public final class ContourCommands {
      * arch where they are asked for.
      */
     private static int wall(CommandContext<CommandSourceStack> context, int given, int inset, int height, int thickness,
-                            @Nullable BlockPos via, int gate, @Nullable BlockPos gatePoint, boolean arch)
+                            @Nullable BlockPos via, int gate, @Nullable BlockPos gatePoint, boolean arch, boolean towers)
             throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
         if (!(source.getLevel() instanceof ServerLevel level)) {
@@ -230,7 +249,11 @@ public final class ContourCommands {
         boolean steps = has(context, "steps") && gate > 0 && gateAt >= 0;
         Contours.Trim trim = new Contours.Trim(gate, gateAt, arch, steps, crown, Contours.stairsOf(stones),
                 crown == Contours.Crown.SLAB ? Contours.slabsOf(stones) : stones);
-        int stood = Contours.lay(level, trace.stops(), height, thickness, stones, column -> false, trim);
+        List<Integer> spots = towers ? Contours.towerSpots(trace.stops().size(), gateAt, gate, height, steps) : List.of();
+        Predicate<BlockPos> tower = spots.isEmpty() ? null : Contours.inTowers(trace.stops(), spots);
+        int stood = Contours.lay(level, trace.stops(), height, thickness, stones,
+                column -> tower != null && tower.test(column), trim);
+        int raised = Contours.towers(level, trace.stops(), spots);
 
         StringBuilder named = new StringBuilder();
         for (BlockState stone : stones) {
@@ -247,6 +270,7 @@ public final class ContourCommands {
         String opening = gate > 0 && gateAt >= 0
                 ? ", left open in a gate " + gate + " columns wide" + (arch ? " under an arch" : "") : "";
         String climb = steps ? ", with a stair up each side of the gate" : "";
+        String worn = raised > 0 ? ", " + raised + " towers worn" : "";
         String top = switch (crown) {
             case NONE -> " and a flat top";
             case BLOCK -> " under a battlement of stone";
@@ -255,7 +279,7 @@ public final class ContourCommands {
         };
         String note = trace.note() == null ? "" : " Note: " + trace.note() + ".";
         source.sendSuccess(() -> Component.literal("A wall of " + laid + " columns of " + stone + " stands on the rim at "
-                + rim + ", " + ends + " blocks of rim between the points" + round + opening + climb + ", " + height
+                + rim + ", " + ends + " blocks of rim between the points" + round + opening + climb + worn + ", " + height
                 + " courses high, "
                 + thickness + " thick" + top + "." + note), true);
         return laid;

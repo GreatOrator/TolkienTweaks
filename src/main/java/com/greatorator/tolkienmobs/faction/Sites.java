@@ -2702,8 +2702,13 @@ public final class Sites extends SavedData {
             Contours.Trim trim = new Contours.Trim(line.gate(), gateAt, line.arch(), line.steps(), crown,
                     Contours.stairsOf(stones),
                     crown == Contours.Crown.SLAB ? Contours.slabsOf(stones) : stones);
+            List<Integer> towers = line.towers()
+                    ? Contours.towerSpots(trace.stops().size(), gateAt, line.gate(), line.height(), line.steps())
+                    : List.of();
+            Predicate<BlockPos> tower = towers.isEmpty() ? null : Contours.inTowers(trace.stops(), towers);
             Contours.lay(level, trace.stops(), line.height(), line.thickness(), stones,
-                    column -> byHand(column.getX(), column.getZ()), trim);
+                    column -> byHand(column.getX(), column.getZ()) || (tower != null && tower.test(column)), trim);
+            Contours.towers(level, trace.stops(), towers);
         }
     }
 

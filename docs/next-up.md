@@ -6,6 +6,19 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**A wall can wear its towers, 10 December 2026.** The owner added a structure, `wall_tower`, and asked for towers in the
+contour wall, so it is scanned, copied and placed. The file is 9 wide, 21 tall and 9 deep, with a door at (5, 1..2, 4)
+facing east and one `smooth_stone_slab` at (7, 0, 4) on the same face, which is the floor outside the door. **That file has
+no ammolite block**, so the tower is turned by its door's facing instead: the door looks into the shelf. The copy is
+`src/main/resources/data/tolkienmobs/structure/carndum/wall_tower.nbt`, its stone swapped to the mod's - cobblestone and
+mossy cobblestone to the cobbled and mossy cobbled mountain stone, their stairs and walls with them, stone bricks to the
+mountain stone bricks, the marker slab to a cobbled mountain stone - and every air block left out, 452 blocks in all, so
+a tower never clears the ground or the wall about it. `/tmwall ... towers` stands one on each end of the wall, one every
+100 columns, and one either side of the gate three columns past the bottom step. The wall is laid through the tower's own
+wall of the same stone and leaves only the tower's 3 by 3 room alone, so the two meet with no gap, and the tower is placed
+after the wall so its own blocks settle where they overlap. A recorded line keeps the flag. **Not seen in a world:**
+compiled only.
+
 **Pick up here, 10 December 2026: the shelf's shape stands, and the owner's walk of the town's stair is the next thing.**
 Nothing is uncommitted; `main` is 66 commits ahead of `origin/main` and none of them is pushed. The build draws the
 recorded shape: five pads (the town's 152, Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140), 2 courses a step over

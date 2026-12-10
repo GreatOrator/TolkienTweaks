@@ -8,10 +8,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import javax.annotation.Nullable;
 
@@ -21,6 +25,7 @@ import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.HashSet;
 import java.util.function.Predicate;
 
@@ -66,7 +71,7 @@ public final class Contours {
      */
     public record Line(String name, int fromX, int fromZ, int toX, int toZ, int level, int inset, int height,
                        int thickness, int viaX, int viaZ, int gateX, int gateZ, int gate, boolean arch, boolean steps,
-                       Crown crown, List<String> stones) {
+                       boolean towers, Crown crown, List<String> stones) {
     }
 
     /**
@@ -87,7 +92,8 @@ public final class Contours {
      * opening's top corners with upside-down stairs so the gate reads as an arch, {@code steps} climbs the wall's inner
      * face on either side of the gate, and {@code crown} is the shape of the
      * battlement course above the wall's top - {@link Crown#BLOCK}, {@link Crown#SLAB}, {@link Crown#STAIR} or
-     * {@link Crown#NONE} for a flat top.
+     * {@link Crown#NONE} for a flat top, and {@code towers} stands the wall tower on each end, every hundred columns,
+     * and either side of the gate.
      */
     private static final List<Line> LINES = List.of();
 
@@ -118,6 +124,17 @@ public final class Contours {
 
     /** How many columns of wall stand clear between the opening and the foot of a staircase. */
     public static final int STEPS_CLEAR = 2;
+
+    /** The tower a wall wears: the Carn Dum copy of the wall tower, its stone the mountain stone, 9 by 21 by 9. */
+    public static final String TOWER = "tolkienmobs:carndum/wall_tower";
+    /** How many columns of wall stand between one tower and the next. */
+    public static final int TOWER_SPACING = 100;
+    /** How many columns stand between a gate's bottom step and the tower beside it. */
+    public static final int TOWER_BESIDE_GATE = 3;
+    /** How far a tower's footprint reaches from its centre: half its 9 blocks, rounded up, for spacing one from another. */
+    public static final int TOWER_REACH = 4;
+    /** How far a tower's own room reaches from its centre: its 3 by 3 inside, which the wall leaves to the tower. */
+    public static final int TOWER_CORE = 1;
 
     /** One column of a traced rim: where it stands, and the way the wall thickens there. */
     public record Stop(int x, int z, int inwardX, int inwardZ, boolean thick) {
@@ -526,6 +543,106 @@ public final class Contours {
                     : block.defaultBlockState());
         }
         return stairs;
+    }
+
+    /**
+     * Where a wall's towers stand: one on each of its two ends, one every {@link #TOWER_SPACING} columns between them,
+     * and one either side of a gate, {@link #TOWER_BESIDE_GATE} columns past the bottom step of its stair.
+     * <p>
+     * A tower is nine blocks across, so one that would stand inside another's footprint is dropped: the wall keeps its
+     * ends and its gate and fills the rest by the hundred.
+     */
+    public static List<Integer> towerSpots(int length, int gateAt, int gate, int height, boolean steps) {
+        if (length <= 0) return List.of();
+        Set<Integer> wanted = new TreeSet<>();
+        wanted.add(0);
+        wanted.add(length - 1);
+        for (int index = TOWER_SPACING; index < length - 1; index += TOWER_SPACING) wanted.add(index);
+        if (gate > 0 && gateAt >= 0) {
+            int beside = (gate - 1) / 2 + STEPS_CLEAR + (steps ? Math.max(height - 1, 0) : 0) + TOWER_BESIDE_GATE;
+            if (gateAt - beside >= 0) wanted.add(gateAt - beside);
+            if (gateAt + beside < length) wanted.add(gateAt + beside);
+        }
+        List<Integer> spots = new ArrayList<>();
+        for (int index : wanted) {
+            boolean clear = true;
+            for (int near : spots) {
+                if (Math.abs(near - index) <= TOWER_REACH * 2) {
+                    clear = false;
+                    break;
+                }
+            }
+            if (clear) spots.add(index);
+        }
+        return spots;
+    }
+
+    /**
+     * Whether a column stands in a tower's own room, which the wall leaves to the tower.
+     * <p>
+     * Only the room is left alone: the wall runs on through the tower's wall, of the same stone, so the two meet and no
+     * gap stands between them. The tower is placed after the wall, so its own blocks settle where the two overlap, and its
+     * door - on the inside face - is left clear.
+     */
+    public static Predicate<BlockPos> inTowers(List<Stop> stops, List<Integer> spots) {
+        List<int[]> centres = new ArrayList<>(spots.size());
+        for (int index : spots) {
+            Stop stop = stops.get(index);
+            centres.add(new int[] {stop.x(), stop.z()});
+        }
+        return column -> {
+            for (int[] centre : centres) {
+                if (Math.abs(column.getX() - centre[0]) <= TOWER_CORE
+                        && Math.abs(column.getZ() - centre[1]) <= TOWER_CORE) {
+                    return true;
+                }
+            }
+            return false;
+        };
+    }
+
+    /**
+     * Stands the towers, each turned so its door looks into the shelf, on the ground the generator makes under the column
+     * the tower stands on.
+     * <p>
+     * The Carn Dum copy carries no air, so a tower writes its own blocks and never clears the ground or the wall about it.
+     * The wall leaves only the tower's room alone ({@link #inTowers(List, List)}), so the wall runs into the tower's wall and no gap
+     * is left between them.
+     *
+     * @return the towers stood
+     */
+    public static int towers(ServerLevel level, List<Stop> stops, List<Integer> spots) {
+        if (spots.isEmpty()) return 0;
+        Identifier id = Identifier.tryParse(TOWER);
+        if (id == null) return 0;
+        StructureTemplate template = level.getStructureManager().get(id).orElse(null);
+        if (template == null) return 0;
+        int stood = 0;
+        for (int index : spots) {
+            Stop stop = stops.get(index);
+            if (!level.hasChunkAt(stop.x(), stop.z())) level.getChunk(stop.x() >> 4, stop.z() >> 4);
+            Rotation turn = turn(stop.inwardX(), stop.inwardZ());
+            BlockPos origin = seat(template, stop.x(), made(level, stop.x(), stop.z()) + 1, stop.z(), turn);
+            template.placeInWorld(level, origin, origin,
+                    new StructurePlaceSettings().setRotation(turn).setIgnoreEntities(true), level.getRandom(), 2);
+            stood++;
+        }
+        return stood;
+    }
+
+    /** The turn that puts a tower's east-facing door towards the inside of the wall. */
+    private static Rotation turn(int inwardX, int inwardZ) {
+        if (Math.abs(inwardX) >= Math.abs(inwardZ)) return inwardX < 0 ? Rotation.CLOCKWISE_180 : Rotation.NONE;
+        return inwardZ > 0 ? Rotation.CLOCKWISE_90 : Rotation.COUNTERCLOCKWISE_90;
+    }
+
+    /** The corner a tower is laid from, so its middle stands on the column and its foot course on the ground. */
+    private static BlockPos seat(StructureTemplate template, int x, int y, int z, Rotation turn) {
+        BoundingBox box = template.getBoundingBox(new StructurePlaceSettings().setRotation(turn), BlockPos.ZERO);
+        int across = box.maxX() - box.minX() + 1;
+        int deep = box.maxZ() - box.minZ() + 1;
+        return new BlockPos(x, y, z)
+                .offset(-(across - 1) / 2 - box.minX(), -box.minY(), -(deep - 1) / 2 - box.minZ());
     }
 
     /** The stop nearest a point: where a gate stands, or -1 when the rim has no stop. */
