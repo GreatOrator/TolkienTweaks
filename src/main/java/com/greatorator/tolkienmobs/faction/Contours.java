@@ -745,11 +745,13 @@ public final class Contours {
             StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(turn).setIgnoreEntities(true);
             int base = made(level, stop.x(), stop.z()) + 1;
             BlockPos origin = seat(template, stop.x(), base, stop.z(), turn);
+            // A turned template's box is not anchored at its corner: its low side reads -8 once the tower is turned, and
+            // the corner the tower is laid from takes that back. Every column of the footprint is therefore read from the
+            // box's own low corner and not from the origin, which on a turn stands eight blocks off the tower - that offset
+            // laid a pad of stone beside every tower instead of under it.
             BoundingBox box = template.getBoundingBox(settings, BlockPos.ZERO);
-            int across = box.maxX() - box.minX() + 1;
-            int deep = box.maxZ() - box.minZ() + 1;
-            for (int x = 0; x < across; x += 8) {
-                for (int z = 0; z < deep; z += 8) {
+            for (int x = box.minX(); x <= box.maxX(); x += 8) {
+                for (int z = box.minZ(); z <= box.maxZ(); z += 8) {
                     int at = origin.getX() + x;
                     int be = origin.getZ() + z;
                     if (!level.hasChunkAt(at, be)) level.getChunk(at >> 4, be >> 4);
@@ -759,8 +761,8 @@ public final class Contours {
             // tower on a clifftop rim stood with its outer corner in the air. The skirt runs the wall's stone down to the
             // ground under every column of the footprint, however far that is - the same way the wall's own columns reach
             // the ground - so no corner of the tower hangs and no gap shows under it.
-            for (int x = 0; x < across; x++) {
-                for (int z = 0; z < deep; z++) {
+            for (int x = box.minX(); x <= box.maxX(); x++) {
+                for (int z = box.minZ(); z <= box.maxZ(); z++) {
                     int at = origin.getX() + x;
                     int be = origin.getZ() + z;
                     int ground = made(level, at, be);

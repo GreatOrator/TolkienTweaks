@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A tower's skirt stands under the tower, not eight blocks beside it.** The owner's world showed a large square of
+          stone on the ground in front of the wall, one for each tower. A turned template's box is not anchored at its corner:
+          its low side reads -8 after the tower's quarter turn, and the fill read the footprint from the corner the tower is
+          laid from, so every column of the skirt stood eight blocks past the tower. The footprint is now read from the box's
+          own low corner, so the skirt fills under the tower only. Stone a world already holds stays: a world laid since the
+          skirt was added keeps its pads until they are cleared. **Not seen in a world:** compiled only.
 - **The wall's documentation agrees with the code, and says where the work stands.** `/tmwall` was missing from
           `docs/commands.md` - the file that claims to be the only list of what the pack can be told to do - so it has a row
           and a section now. `docs/next-up.md` no longer says a line is stood once a session, no longer says a recorded wall
