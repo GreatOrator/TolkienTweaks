@@ -58,6 +58,9 @@ public final class ContourCommands {
         return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source);
     };
 
+    /** A gate width read from the argument the caller named, not from the command where it is built. */
+    private static final int FROM_CONTEXT = -1;
+
     /** The block arguments, in the order the command takes them, so the wall can be built of up to four stones. */
     private static final String[] BLOCK_ARGUMENTS = {"block", "block2", "block3", "block4"};
 
@@ -71,37 +74,51 @@ public final class ContourCommands {
                 .requires(MAY_ARRANGE)
                 .then(Commands.argument("from", BlockPosArgument.blockPos())
                         .then(Commands.argument("to", BlockPosArgument.blockPos())
-                                .executes(context -> wall(context, Integer.MIN_VALUE, 2, 4, 1, null))
+                                .executes(context -> wall(context, Integer.MIN_VALUE, 2, 4, 1, null, 0))
                                 .then(Commands.argument("level", IntegerArgumentType.integer(-64, 400))
-                                        .executes(context -> wall(context, level(context), 2, 4, 1, null))
+                                        .executes(context -> wall(context, level(context), 2, 4, 1, null, 0))
                                         .then(Commands.argument("inset", IntegerArgumentType.integer(0, 16))
                                                 .executes(context -> wall(context, level(context), inset(context), 4, 1,
-                                                        null))
+                                                        null, 0))
                                                 .then(Commands.argument("height", IntegerArgumentType.integer(1, 32))
                                                         .executes(context -> wall(context, level(context), inset(context),
                                                                 IntegerArgumentType.getInteger(context, "height"), 1,
-                                                                null))
+                                                                null, 0))
                                                         .then(Commands.argument("thickness",
                                                                         IntegerArgumentType.integer(1, 8))
-                                                                .executes(context -> asGiven(context, false))
-                                                                .then(blocks(event, false))
+                                                                .executes(context -> asGiven(context, false, 0))
+                                                                .then(blocks(event, false, 0))
                                                                 // The via point is how a wall is sent the long way round a
                                                                 // closed rim: the walk must pass it.
                                                                 .then(Commands.literal("via")
                                                                         .then(Commands.argument("via",
                                                                                         BlockPosArgument.blockPos())
-                                                                                .executes(context -> asGiven(context, true))
-                                                                                .then(blocks(event, true)))))))))));
+                                                                                .executes(context -> asGiven(context, true,
+                                                                                        0))
+                                                                                .then(blocks(event, true, 0))
+                                                                                // A gate stands where the via point stands:
+                                                                                // the wall is left open and the top course
+                                                                                // spans the opening.
+                                                                                .then(Commands.literal("gate")
+                                                                                        .then(Commands.argument("gate",
+                                                                                                        IntegerArgumentType
+                                                                                                                .integer(1,
+                                                                                                                        9))
+                                                                                                .executes(context -> asGiven(
+                                                                                                        context, true,
+                                                                                                        FROM_CONTEXT))
+                                                                                                .then(blocks(event, true,
+                                                                                                        FROM_CONTEXT)))))))))))));
     }
 
     /** The stones of a wall, each an optional block argument hung under the one before it. */
     private static RequiredArgumentBuilder<CommandSourceStack, BlockInput> blocks(RegisterCommandsEvent event,
-                                                                                boolean via) {
+                                                                                boolean via, int gate) {
         RequiredArgumentBuilder<CommandSourceStack, BlockInput> chain = null;
         for (int index = BLOCK_ARGUMENTS.length - 1; index >= 0; index--) {
             RequiredArgumentBuilder<CommandSourceStack, BlockInput> node =
                     Commands.argument(BLOCK_ARGUMENTS[index], BlockStateArgument.block(event.getBuildContext()));
-            node.executes(context -> asGiven(context, via));
+            node.executes(context -> asGiven(context, via, gate));
             if (chain != null) node.then(chain);
             chain = node;
         }
@@ -109,11 +126,13 @@ public final class ContourCommands {
     }
 
     /** The wall at the point of the command where every argument it needs is named. */
-    private static int asGiven(CommandContext<CommandSourceStack> context, boolean via) throws CommandSyntaxException {
+    private static int asGiven(CommandContext<CommandSourceStack> context, boolean via, int gate)
+            throws CommandSyntaxException {
         return wall(context, level(context), inset(context),
                 IntegerArgumentType.getInteger(context, "height"),
                 IntegerArgumentType.getInteger(context, "thickness"),
-                via ? BlockPosArgument.getBlockPos(context, "via") : null);
+                via ? BlockPosArgument.getBlockPos(context, "via") : null,
+                gate == FROM_CONTEXT ? IntegerArgumentType.getInteger(context, "gate") : gate);
     }
 
     private static int level(CommandContext<CommandSourceStack> context) {
@@ -129,7 +148,7 @@ public final class ContourCommands {
      * under every column of the stretch between the points, through the via point when one is given.
      */
     private static int wall(CommandContext<CommandSourceStack> context, int given, int inset, int height, int thickness,
-                            @Nullable BlockPos via) throws CommandSyntaxException {
+                            @Nullable BlockPos via, int gate) throws CommandSyntaxException {
         CommandSourceStack source = context.getSource();
         if (!(source.getLevel() instanceof ServerLevel level)) {
             source.sendFailure(Component.literal("A contour is the ground's - ask this in a world."));
@@ -145,7 +164,8 @@ public final class ContourCommands {
             return 0;
         }
         List<BlockState> stones = stonesOf(context);
-        int stood = Contours.lay(level, trace.stops(), height, thickness, stones, column -> false);
+        int gateAt = via == null || gate <= 0 ? -1 : Contours.gateAt(trace.stops(), via.getX(), via.getZ());
+        int stood = Contours.lay(level, trace.stops(), height, thickness, stones, column -> false, gate, gateAt);
 
         StringBuilder named = new StringBuilder();
         for (BlockState stone : stones) {
@@ -159,9 +179,11 @@ public final class ContourCommands {
         int ends = trace.stops().size();
         int laid = stood;
         String round = via == null ? "" : ", by the way of the via point";
+        String opening = gate > 0 && gateAt >= 0 ? ", left open in a gate " + gate + " columns wide" : "";
         String note = trace.note() == null ? "" : " Note: " + trace.note() + ".";
         source.sendSuccess(() -> Component.literal("A wall of " + laid + " columns of " + stone + " stands on the rim at "
-                + rim + ", " + ends + " blocks of rim between the points" + round + ", " + height + " courses high and "
+                + rim + ", " + ends + " blocks of rim between the points" + round + opening + ", " + height
+                + " courses high and "
                 + thickness + " thick." + note), true);
         return laid;
     }

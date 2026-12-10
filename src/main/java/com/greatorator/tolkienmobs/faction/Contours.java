@@ -47,6 +47,8 @@ public final class Contours {
     public static final int MOST = 4096;
     /** The furthest the ground is read for a shelf's rim, in blocks each way from the two points. */
     private static final int MOST_REACH = 448;
+    /** A line with no via point: it takes the shorter way round the rim. */
+    public static final int NONE = Integer.MIN_VALUE;
 
     /**
      * One recorded contour wall.
@@ -59,7 +61,7 @@ public final class Contours {
      * a save. The shape is forced, so the numbers are the same everywhere.
      */
     public record Line(String name, int fromX, int fromZ, int toX, int toZ, int level, int inset, int height,
-                       int thickness, List<String> stones) {
+                       int thickness, int viaX, int viaZ, int gate, List<String> stones) {
     }
 
     /**
@@ -67,11 +69,14 @@ public final class Contours {
      * <p>
      * Empty until a wall has been walked in a world and the owner likes it: then its command line becomes one entry here,
      * in the same order - the two points, the level, the inset, the height, the thickness and up to four stones. For
-     * example, the town's south-west rim at 152, two courses in, four courses high, two thick, in two stones:
+     * example, the town's south-west rim at 152, two courses in, four courses high, two thick, in two stones, walked the
+     * long way round past a gate on the shelf's south front:
      * <pre>{@code
-     * new Line("carndum-south-west", 4330, -7820, 4190, -7950, 152, 2, 4, 2,
+     * new Line("carndum-south-west", 4330, -7820, 4190, -7950, 152, 2, 4, 2, 4270, -7816, 3,
      *         List.of("tolkienmobs:cobbled_mountain_stone", "tolkienmobs:mossy_cobbled_mountain_stone"))
      * }</pre>
+     * {@code viaX} and {@code viaZ} are the point the wall must pass, or {@link #NONE} for a wall that takes the shorter
+     * way round; {@code gate} is how many columns wide the opening at that point is, or 0 for no gate.
      */
     private static final List<Line> LINES = List.of();
 
@@ -274,10 +279,23 @@ public final class Contours {
      */
     public static int lay(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
                           Predicate<BlockPos> skip) {
+        return lay(level, stops, height, thickness, stones, skip, 0, -1);
+    }
+
+    /**
+     * As {@link #lay(ServerLevel, List, int, int, List, Predicate)}, with a gate: the columns within the gate's width of
+     * {@code gateAt} are left open from the ground to one course below the top, and the top course spans them as a
+     * lintel, so the wall walks through a gate rather than stopping at one. A width of 0 lays no gate.
+     */
+    public static int lay(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
+                          Predicate<BlockPos> skip, int gate, int gateAt) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         Set<Long> laid = new HashSet<>();
         int stood = 0;
+        int index = -1;
         for (Stop stop : stops) {
+            index++;
+            boolean opening = gate > 0 && gateAt >= 0 && Math.abs(index - gateAt) <= (gate - 1) / 2;
             cursor.set(stop.x(), 0, stop.z());
             boolean held = skip.test(cursor);
             if (!held) broom(level, cursor, stop.x(), stop.z(), height, skip);
@@ -299,7 +317,7 @@ public final class Contours {
                     if (level.getBlockState(cursor).isAir()) continue;
                     level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
                 }
-                for (int course = 1; course <= height; course++) {
+                for (int course = opening ? height : 1; course <= height; course++) {
                     cursor.set(bx, top + course, bz);
                     level.setBlock(cursor, stones.get(level.getRandom().nextInt(stones.size())), 2);
                 }
@@ -337,6 +355,22 @@ public final class Contours {
                 }
             }
         }
+    }
+
+    /** The stop nearest a point: where a gate stands, or -1 when the rim has no stop. */
+    public static int gateAt(List<Stop> stops, int x, int z) {
+        int best = -1;
+        long shortest = Long.MAX_VALUE;
+        for (int index = 0; index < stops.size(); index++) {
+            long dx = stops.get(index).x() - x;
+            long dz = stops.get(index).z() - z;
+            long away = dx * dx + dz * dz;
+            if (away < shortest) {
+                shortest = away;
+                best = index;
+            }
+        }
+        return best;
     }
 
     /** The stones a line names, in order: an unknown id is left out, and a line that names none wears the mod's stone. */

@@ -2689,10 +2689,13 @@ public final class Sites extends SavedData {
             if (!CONTOURS_LAID.add(level.dimension() + "@" + line.name())) continue;
             BlockPos from = new BlockPos(line.fromX(), line.level() + 1, line.fromZ());
             BlockPos to = new BlockPos(line.toX(), line.level() + 1, line.toZ());
-            Contours.Trace trace = Contours.trace(level, from, to, null, line.level(), line.inset(), line.thickness());
+            BlockPos via = line.viaX() == Contours.NONE ? null
+                    : new BlockPos(line.viaX(), line.level() + 1, line.viaZ());
+            Contours.Trace trace = Contours.trace(level, from, to, via, line.level(), line.inset(), line.thickness());
             if (trace.problem() != null) continue;
+            int gateAt = via == null || line.gate() <= 0 ? -1 : Contours.gateAt(trace.stops(), via.getX(), via.getZ());
             Contours.lay(level, trace.stops(), line.height(), line.thickness(), Contours.stonesOf(line),
-                    column -> byHand(column.getX(), column.getZ()));
+                    column -> byHand(column.getX(), column.getZ()), line.gate(), gateAt);
         }
     }
 

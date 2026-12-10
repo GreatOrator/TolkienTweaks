@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A contour wall can stand a gate where its via point stands.** The owner asked for a gate to be marked by the point
+          that already sends the wall round the shelf, so one point does both: `/tmwall ... via <point> gate <width>` leaves
+          the wall open for that width, empty from the ground to one course below the top, and the top course spans the
+          opening as a lintel. A width of 1 to 9 is taken; 3 is the opening a gateway wants. A recorded line carries its
+          via point and gate too, so every world stands the same gate. **Not seen in a world:** compiled only.
 - **A contour wall stands on the made ground and sweeps its foot.** The owner's first run stood single columns twice the
           height he asked for. Two causes: the foot was read from the surface, so a boulder, a snow layer or a bush under
           one column raised that column alone, and a column the rim reached twice was laid twice, the second wall on top
