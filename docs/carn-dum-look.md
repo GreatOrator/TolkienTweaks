@@ -34,17 +34,20 @@ Every place keeps a pad of its own, and a pad's top is the ground its pieces sta
 
 | pad | block | radius | top |
 |---|---|---|---|
-| the castle | 4,336, -8,010 | 190 | **152** |
+| the castle | 4,336, -8,010 | 200 | **152** |
 | Urugarth | 4,170, -7,850 | 145 | 138 |
 | Himbar | 4,520, -7,900 | 155 | 134 |
 | Gath Wor | 4,490, -7,620 | 155 | 144 |
 | Balchorth | 4,150, -7,530 | 145 | 140 |
 
 - **The castle's pad is the north of the mass.** Nothing is raised north of it, so it carries the crag's base at 152 and
-  the town's plateau, and every other pad lies south.
+  the town's plateau, and every other pad lies south. It is the one pad that takes no wander: **a plain circle of 200**,
+  because the footprint's far corner stands 193 from its centre and the seat, the town's plateau and the crag's slot floor
+  all read that one level - an outline that wandered could leave a corner of the town a course low.
 - **A pad is flat to its outline, then stepped.** The outline is its radius, wobbled by 30% at 190 blocks and 12% at 70,
   and the distance out is nudged again by 3 blocks at 48 and 1.5 at 24. Both wobbles are read from the map's own hash, so
-  they are the same every visit, and it is what turns five circles into a mass with bays and saddles.
+  they are the same every visit, and it is what turns five circles into a mass with bays and saddles. The castle's pad
+  is the one that reads neither wobble.
 - **The pads are joined, not five hills.** At 2 courses per 14 blocks one pad's skirt needs about 420 blocks to reach the
   drawn ground, so pads 200 to 400 apart meet along saddles. Only Balchorth's and Gath Wor's stand far enough south to
   read as ground of their own.
@@ -69,8 +72,12 @@ ground pale and its water blue.
 - **1,145,741 ground columns raised**, over 1,334 by 1,420 blocks, top 152.
 - **70,344 columns the old foot raised are left as drawn**, 47,588 of them within 40 blocks of water; the closest raised
   ground to water is **18 blocks**.
-- **Not code yet.** Nothing in `ArdaMap` reads any of this - `carnDumShelf` still lays the square box of 9 December, and
-  the next pass replaces it with the pads above.
+- **Built, 10 December 2026.** `ArdaMap.carnDumShelf` reads every rule above: the pads' tops and their ladder, the
+  outline's wander on the drawing's own hash, the foot's ease over its last 12 courses, nothing raised inside 8 blocks of
+  drawn water with the fade to 48, and one mass only. It answers x 3,500..4,970 by z -8,960..-7,230 before it reads any
+  noise, and the water distance and the mass are read once over that box at 8 blocks a cell.
+- **The sheet is one step behind the code.** It was drawn with the castle's pad at 190 and a wandering outline; the built
+  pad is a plain circle of 200, so its edge stands 10 blocks outside the sheet's.
 
 ### The trim box, and the ground it clears
 
@@ -84,9 +91,10 @@ to 16.1 MB - and copied first to `run/chunk-trim-backup/20261209-171753`. None i
 kept outside it. The castle's own record was taken out of `sites.dat`, 61 records down to 60, so the world seats the
 castle again on the new ground; that file is copied to `run/chunk-trim-backup/sites-before-20261209-171817.dat`.
 
-**The box is cleared ahead of the code.** `carnDumShelf` still lays the square box of 9 December, so a world opened now
-would make the old shelf again inside the cleared ground and the trim would have to be done a second time. Open it only
-on a build whose shelf lays the pads above.
+**The box is cleared, and the shelf now fills it.** `carnDumShelf` lays the pads above, so a world opened on this build
+makes the new ground inside the cleared box. The mass's own reach, x 3,564..4,909 by z -8,897..-7,293, stands inside the
+box with some 30 blocks to spare at its nearest edge; the castle's pad grew to 200 and a plain circle, which is what keeps
+the town's whole footprint at 152.
 
 ## What arrived
 

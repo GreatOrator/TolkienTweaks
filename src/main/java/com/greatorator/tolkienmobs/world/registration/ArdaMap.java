@@ -850,10 +850,10 @@ public final class ArdaMap {
     /**
      * The castle's base, which is the shelf's own top course and the slot's floor.
      * <p>
-     * The north of Angmar stands on a shelf at 152 now, read by {@link #carnDumShelf}: the plain under the castle read
-     * 85 to 109, so the town stood at the edge of its own ground and the crag behind it grew out of nothing. The shelf
-     * lifts the whole northern ground - the castle, Urugarth, Himbar, the barrow and the camps - to this level, on
-     * terraces that climb from the plain, and the crag's levels are read over it.
+     * The north of Angmar stands on a shelf whose top is 152, read by {@link #carnDumShelf}: the plain under the castle
+     * read 85 to 109, so the town stood at the edge of its own ground and the crag behind it grew out of nothing. One pad
+     * a place raises it, and this is the highest of them - the castle's, which is the north of the mass - so the crag's
+     * levels and the town's own seat are read over it.
      */
     public static final int CARN_BASE = 152;
     /** The slot between the fins: 50 wide, 110 long, its floor the base and its walls the fins' inner faces. */
@@ -869,30 +869,272 @@ public final class ArdaMap {
      */
     private static final int CARN_FIN = 30;
     /**
-     * The shelf's rim, in blocks: the ground inside it stands at {@link #CARN_BASE}, and the terraces climb to it from
-     * the drawn plain outside.
+     * The shelf's five pads, as x, z, radius, the height the pad's top stands at, and how much of the outline's wander
+     * the pad takes.
      * <p>
-     * The box holds the castle and its apron, the crag and its talus, Urugarth and Himbar - the whole northern
-     * settlement - so no piece of that ground is left on the slope. The barrow and the four camps are inside it too.
+     * One pad a place, from the shape the owner chose on 10 December 2026 ({@code docs/carn-dum-look.md}). The castle's
+     * is the highest, at {@link #CARN_BASE}, and it is the north of the mass: nothing is raised north of it, it carries
+     * the crag's base and the town's plateau, and the rest step down to the south. The castle's pad takes no wander at
+     * all - it is a plain circle of 200, against a footprint whose far corner is 193 from its centre - because the
+     * town's seat, the crag's slot floor and every piece laid on the plateau read that one level, and an outline that
+     * wandered could leave a corner of the footprint a course low. The other four take the full 100.
      */
-    private static final int CARN_SHELF_WEST = 4090;
-    private static final int CARN_SHELF_EAST = 4640;
-    private static final int CARN_SHELF_NORTH = -8160;
-    private static final int CARN_SHELF_SOUTH = -7740;
+    private static final int[][] CARN_PADS = {
+            {4336, -8010, 200, CARN_BASE, 0},
+            {4170, -7850, 145, CARN_BASE - 14, 100},
+            {4520, -7900, 155, CARN_BASE - 18, 100},
+            {4490, -7620, 155, CARN_BASE - 8, 100},
+            {4150, -7530, 145, CARN_BASE - 12, 100},
+    };
     /**
-     * One terrace, in blocks: this much flat, then a ramp that climbs a course every two, four courses to the step.
+     * How far a pad's outline wanders off its radius, as a share of it, on two scales, and how far the field is nudged
+     * after that.
      * <p>
-     * The flat is 24 deep because that is the depth of the small and middle pieces - the wall runs, the houses, the
-     * huts - so each terrace can hold a row of them. The ramp is the owner's own reading of the shape on 9 December
-     * 2026: a course every two blocks over eight, which reads as a built step rather than a slope, and the terraces
-     * repeat outward until the steps meet the drawn ground.
+     * A circle cut to its own radius draws five discs: every contour is concentric and where two pads meet the join is
+     * a crease. Thirty per cent of the radius on a 190-block lattice and twelve on a 70-block one turns a circle into a
+     * bayed outline, and the two nudges - three blocks at 48 and one and a half at 24 - break the steps into spurs and
+     * closed rings. Both are the map's own hash, so the same ground comes back every time a chunk is made.
      */
-    private static final int CARN_STEP_FLAT = 24;
-    private static final int CARN_STEP_RAMP = 8;
-    private static final int CARN_STEP_RUN = CARN_STEP_FLAT + CARN_STEP_RAMP;
-    private static final int CARN_STEP_DROP = CARN_STEP_RAMP / 2;
-    /** How far out the steps are read, in blocks: past this the drawn ground is the ground. */
-    private static final int CARN_STEP_REACH = 640;
+    private static final double CARN_PAD_LOBE = 0.30D;
+    private static final double CARN_PAD_EDGE = 0.12D;
+    private static final double CARN_PAD_NUDGE = 3.0D;
+    private static final double CARN_PAD_GRAIN = 1.5D;
+    /**
+     * The steps: two courses a step over fourteen blocks of tread, the owner's numbers of 10 December 2026.
+     * <p>
+     * At this rate a block of climb needs seven blocks of ground, so a pad's skirt is about 560 blocks long on the
+     * north, where the drawn plain is 71, and a step or two on the south-east, where the ground it meets is 150. Four
+     * courses a step over twenty-four was the first shelf and read as a stack of terraces; a course every two over
+     * eight, the terrace the owner first asked for, read as a ramp.
+     */
+    private static final int CARN_STEP = 2;
+    private static final int CARN_TREAD = 14;
+    /** The last courses of the foot, over which the raise eases into the ground it meets, so the join has no edge. */
+    private static final int CARN_FOOT_EASE = 12;
+    /**
+     * How near the drawing's water the shelf may come, in blocks: nothing raised inside eight of it, and full height
+     * from forty-eight out.
+     * <p>
+     * The shelf is not the water's to fill or to roof. Held back, its foot ends on the drawn ground short of the river,
+     * where before the steps ran into the water and left a slot along the join.
+     */
+    private static final int CARN_DRY_CLEAR = 8;
+    private static final int CARN_DRY_FADE = 40;
+    /**
+     * The box the raised ground falls in, in blocks: the sweep of the shape above, plus a margin.
+     * <p>
+     * Every column outside it is answered before any noise is read, which is what keeps a height chain that runs over
+     * the whole world cheap. The raised ground runs x 3,564..4,909 by z -8,897..-7,293, so this is that box and sixty
+     * blocks, and it is the box the chunks were cleared in.
+     */
+    private static final int CARN_SWEEP_WEST = 3500;
+    private static final int CARN_SWEEP_EAST = 4970;
+    private static final int CARN_SWEEP_NORTH = -8960;
+    private static final int CARN_SWEEP_SOUTH = -7230;
+    /** How many blocks one cell of the shelf's own ground stands for, and the furthest distance from water it holds. */
+    private static final int SHELF_CELL = 8;
+    private static final int SHELF_DRY_MAX = 64;
+    /** The lowest a pad's own height may read and still count as ground: under it the drawing is the ground. */
+    private static final int CARN_PAD_FLOOR = 40;
+
+    /**
+     * The shelf's own ground, read once: the distance from every cell to the drawing's water, and the one piece of the
+     * mass the castle's pad is on.
+     * <p>
+     * The mass is kept apart from the water because the shelf may not come nearer than eight blocks to it, and that
+     * same band cuts the skirt in two where the river crosses it: the far bank then holds a piece of its own, which is
+     * not kept. One mass, as the draft found it.
+     */
+    private record Shelf(short[] dry, byte[] mass, int west, int north, int wide, int deep) {
+        /** The distance to drawn water at a column, in blocks, bilinear between the cells. */
+        double dry(int blockX, int blockZ) {
+            double across = (blockX - west) / (double) SHELF_CELL - 0.5D;
+            double along = (blockZ - north) / (double) SHELF_CELL - 0.5D;
+            int left = (int) Math.floor(across);
+            int top = (int) Math.floor(along);
+            double fx = across - left;
+            double fz = along - top;
+            double northWest = cell(left, top);
+            double northEast = cell(left + 1, top);
+            double southWest = cell(left, top + 1);
+            double southEast = cell(left + 1, top + 1);
+            return (northWest * (1.0D - fx) + northEast * fx) * (1.0D - fz)
+                    + (southWest * (1.0D - fx) + southEast * fx) * fz;
+        }
+
+        private int cell(int across, int along) {
+            if (across < 0 || along < 0 || across >= wide || along >= deep) return SHELF_DRY_MAX;
+            return dry[along * wide + across];
+        }
+
+        /** Whether a column is on the piece of the mass the castle stands on, and not a skirt cut off across water. */
+        boolean kept(int blockX, int blockZ) {
+            int across = Math.floorDiv(blockX - west, SHELF_CELL);
+            int along = Math.floorDiv(blockZ - north, SHELF_CELL);
+            if (across < 0 || along < 0 || across >= wide || along >= deep) return false;
+            return mass[along * wide + across] != 0;
+        }
+    }
+
+    /** The shelf's own ground, built on the first column that asks for it and kept for the rest. */
+    private static volatile Shelf CARN_SHELF;
+
+    private static Shelf carnShelf() {
+        Shelf ready = CARN_SHELF;
+        if (ready != null) return ready;
+        synchronized (ArdaMap.class) {
+            if (CARN_SHELF == null) CARN_SHELF = buildShelf();
+            return CARN_SHELF;
+        }
+    }
+
+    /**
+     * Reads the shelf's own ground: the distance from every cell to the drawing's water, by a two-pass chamfer, and the
+     * piece of the mass the castle's pad stands on, found by walking out from it.
+     */
+    private static Shelf buildShelf() {
+        int west = CARN_SWEEP_WEST - 64;
+        int north = CARN_SWEEP_NORTH - 64;
+        int wide = (CARN_SWEEP_EAST - CARN_SWEEP_WEST + 128) / SHELF_CELL;
+        int deep = (CARN_SWEEP_SOUTH - CARN_SWEEP_NORTH + 128) / SHELF_CELL;
+        short[] dry = new short[wide * deep];
+        for (int along = 0; along < deep; along++) {
+            for (int across = 0; across < wide; across++) {
+                int x = west + across * SHELF_CELL + SHELF_CELL / 2;
+                int z = north + along * SHELF_CELL + SHELF_CELL / 2;
+                boolean water = ArdaMasks.river(x, z) || ArdaMasks.lake(x, z);
+                dry[along * wide + across] = (short) (water ? 0 : SHELF_DRY_MAX);
+            }
+        }
+        // A chamfer: a cell's edge or its corner, twice over, which is the distance to the nearest water to within a
+        // block or two - closer than the fade needs.
+        int edge = SHELF_CELL;
+        int corner = SHELF_CELL * 3 / 2;
+        for (int along = 0; along < deep; along++) {
+            for (int across = 0; across < wide; across++) {
+                int at = along * wide + across;
+                int here = dry[at];
+                if (across > 0) here = Math.min(here, dry[at - 1] + edge);
+                if (along > 0) {
+                    here = Math.min(here, dry[at - wide] + edge);
+                    if (across > 0) here = Math.min(here, dry[at - wide - 1] + corner);
+                    if (across < wide - 1) here = Math.min(here, dry[at - wide + 1] + corner);
+                }
+                dry[at] = (short) Math.min(here, SHELF_DRY_MAX);
+            }
+        }
+        for (int along = deep - 1; along >= 0; along--) {
+            for (int across = wide - 1; across >= 0; across--) {
+                int at = along * wide + across;
+                int here = dry[at];
+                if (across < wide - 1) here = Math.min(here, dry[at + 1] + edge);
+                if (along < deep - 1) {
+                    here = Math.min(here, dry[at + wide] + edge);
+                    if (across < wide - 1) here = Math.min(here, dry[at + wide + 1] + corner);
+                    if (across > 0) here = Math.min(here, dry[at + wide - 1] + corner);
+                }
+                dry[at] = (short) Math.min(here, SHELF_DRY_MAX);
+            }
+        }
+        byte[] mass = new byte[wide * deep];
+        for (int along = 0; along < deep; along++) {
+            for (int across = 0; across < wide; across++) {
+                int at = along * wide + across;
+                if (dry[at] <= CARN_DRY_CLEAR) continue;
+                int x = west + across * SHELF_CELL + SHELF_CELL / 2;
+                int z = north + along * SHELF_CELL + SHELF_CELL / 2;
+                mass[at] = (byte) (carnPad(x, z) > CARN_PAD_FLOOR ? 1 : 0);
+            }
+        }
+        // The castle's own cell is the piece that is kept; any other piece is the skirt across the water.
+        byte[] kept = new byte[wide * deep];
+        int home = Math.floorDiv(CARN_PADS[0][1] - north, SHELF_CELL) * wide
+                + Math.floorDiv(CARN_PADS[0][0] - west, SHELF_CELL);
+        if (home >= 0 && home < mass.length && mass[home] == 1) {
+            int[] queue = new int[wide * deep];
+            int head = 0;
+            int tail = 0;
+            queue[tail++] = home;
+            kept[home] = 1;
+            while (head < tail) {
+                int at = queue[head++];
+                int across = at % wide;
+                int along = at / wide;
+                for (int step = 0; step < 4; step++) {
+                    if (step == 0 && across == 0) continue;
+                    if (step == 1 && across == wide - 1) continue;
+                    if (step == 2 && along == 0) continue;
+                    if (step == 3 && along == deep - 1) continue;
+                    int next = step == 0 ? at - 1 : step == 1 ? at + 1 : step == 2 ? at - wide : at + wide;
+                    if (mass[next] != 1 || kept[next] == 1) continue;
+                    kept[next] = 1;
+                    queue[tail++] = next;
+                }
+            }
+        } else {
+            System.arraycopy(mass, 0, kept, 0, mass.length);
+        }
+        return new Shelf(dry, kept, west, north, wide, deep);
+    }
+
+    /**
+     * The height the pads ask for at a column: the highest pad's own top, less a step for every fourteen blocks it is
+     * outside that pad's outline, or {@link #CARN_PAD_FLOOR} when no pad reaches it.
+     */
+    private static int carnPad(int blockX, int blockZ) {
+        int best = Integer.MIN_VALUE;
+        for (int[] pad : CARN_PADS) {
+            int here = carnPad(blockX, blockZ, pad);
+            if (here > best) best = here;
+        }
+        return best;
+    }
+
+    private static int carnPad(int blockX, int blockZ, int[] pad) {
+        int centreX = pad[0];
+        int centreZ = pad[1];
+        int radius = pad[2];
+        int top = pad[3];
+        double wander = pad[4] / 100.0D;
+        double run = Math.hypot(blockX - centreX, blockZ - centreZ);
+        // A pad whose ladder is already under the floor at this distance cannot be the answer, and its noise is not read.
+        double far = radius * 1.42D + 6.0D + CARN_TREAD * ((top - CARN_PAD_FLOOR) / (double) CARN_STEP);
+        if (run > far) return Integer.MIN_VALUE;
+        double edge = radius * (1.0D + wander * (CARN_PAD_LOBE * (2.0D * fractal(blockX, blockZ, 190, 31) - 1.0D)
+                + CARN_PAD_EDGE * (2.0D * fractal(blockX, blockZ, 70, 34) - 1.0D)));
+        double out = run - edge
+                + wander * (CARN_PAD_NUDGE * (2.0D * fractal(blockX, blockZ, 48, 32) - 1.0D)
+                + CARN_PAD_GRAIN * (2.0D * fractal(blockX, blockZ, 24, 33) - 1.0D));
+        if (out <= 0.0D) return top;
+        return top - CARN_STEP * (int) Math.floor(out / CARN_TREAD);
+    }
+
+    /**
+     * The shelf: the pads' own ground, its foot eased into the drawing, and its ground held back from drawn water.
+     * <p>
+     * A column outside the sweep is answered before any noise is read. Inside it, the pads give the height they ask for,
+     * and the raise over the drawing is cut by two things: how near drawn water the column stands - nothing inside eight
+     * blocks, full height from forty-eight - and the foot's own ease over its last twelve courses, so the lowest step
+     * meets the ground it stands on. The mass is kept whole, so a skirt cut off across the river is not raised at all.
+     */
+    private static int carnDumShelf(int blockX, int blockZ, int height) {
+        if (blockX < CARN_SWEEP_WEST || blockX > CARN_SWEEP_EAST
+                || blockZ < CARN_SWEEP_NORTH || blockZ > CARN_SWEEP_SOUTH) {
+            return height;
+        }
+        int want = carnPad(blockX, blockZ);
+        if (want == Integer.MIN_VALUE) return height;
+        int lift = want - height;
+        if (lift <= 0) return height;
+        Shelf shelf = carnShelf();
+        double clear = shelf.dry(blockX, blockZ);
+        if (clear <= CARN_DRY_CLEAR || !shelf.kept(blockX, blockZ)) return height;
+        double taper = smooth(Math.min(1.0D, (clear - CARN_DRY_CLEAR) / (double) CARN_DRY_FADE));
+        double risen = lift * taper;
+        risen *= smooth(Math.min(1.0D, risen / CARN_FOOT_EASE));
+        int added = (int) Math.round(risen);
+        return added <= 0 ? height : height + added;
+    }
     /**
      * How fast a fin's top falls from its ridge to its faces, in blocks per block.
      * <p>
@@ -964,20 +1206,6 @@ public final class ArdaMap {
      * read as thin blades with summits. The fins are centred on the town's 145, which leaves 17 blocks of plain at
      * either end of the rear wall where the talus falls in.
      */
-    private static int carnDumShelf(int blockX, int blockZ, int height) {
-        // The drawn water is not the shelf's to fill: a terrace laid over a lake stands the lake in a hole.
-        if (ArdaMasks.river(blockX, blockZ) || ArdaMasks.lake(blockX, blockZ)) return height;
-        int across = Math.max(0, Math.max(CARN_SHELF_WEST - blockX, blockX - CARN_SHELF_EAST));
-        int along = Math.max(0, Math.max(CARN_SHELF_NORTH - blockZ, blockZ - CARN_SHELF_SOUTH));
-        int out = Math.max(across, along);
-        if (out >= CARN_STEP_REACH) return height;
-        // A terrace is four courses below the one inside it, and the step between them climbs a course every two.
-        int terrace = out / CARN_STEP_RUN * CARN_STEP_DROP;
-        int within = out % CARN_STEP_RUN;
-        int ramp = within <= CARN_STEP_FLAT ? 0 : Math.min(CARN_STEP_DROP, (within - CARN_STEP_FLAT + 1) / 2);
-        return Math.max(height, CARN_BASE - terrace - ramp);
-    }
-
     private static int carnDumCrag(int blockX, int blockZ, int height) {
         // The footprint and everything south of it is the drawing's own ground, untouched.
         if (blockZ >= CARN_Z) return height;

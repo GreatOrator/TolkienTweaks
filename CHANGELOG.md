@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The cleared ground now comes back as the new shelf, not the square box.** `ArdaMap.carnDumShelf` reads the shape
+          recorded on 10 December 2026: five pads, the castle's at 4,336, -8,010 and 152, and each step two courses down over
+          14 blocks of tread. The outline is the pad's radius wandered by 30% at 190 blocks and 12% at 70, and nudged again by
+          3 blocks at 48 and 1.5 at 24, all on the map's own hash; the castle's pad takes none of it, so its plain circle of
+          200 keeps the 145 by 169 footprint and the crag's slot floor at one level. The foot eases into the drawing over its
+          last 12 courses, nothing is raised inside 8 blocks of drawn water with the fade back to full height at 48, and of
+          the pieces the water cuts apart only the one the castle stands on is kept. Every column outside x 3,500..4,970 by
+          z -8,960..-7,230 is answered before any noise is read, and the mass stands inside the box cleared on 10 December
+          with about 30 blocks to spare.
 - **The ground under the new shelf is cleared, so its steps do not end in a wall where the old plain stands.** The
           shape recorded on 10 December raises ground over x 3,564..4,909 by z -8,897..-7,293, so its box is
           x 3,536..4,927 by z -8,928..-7,265 and 9,069 chunks of `Chapter 2` were taken out of it - 60.3 MB of region

@@ -21,8 +21,9 @@ ground is made again from the seed. The north of Angmar stands on a stepped shel
 x 3,536..4,927 by z -8,928..-7,265: 9,069 chunks were taken out of `Chapter 2` there
 (`run/chunk-trim-backup/20261209-171753`) and the castle's record came out of `sites.dat`
 (`run/chunk-trim-backup/sites-before-20261209-171817.dat`), so the world makes the new ground and seats the castle on it
-again. **Do not open the world for this until `carnDumShelf` lays the recorded shape:** it still lays the square box of
-9 December, so ground made now would be the old shelf and the trim would be wasted.
+again. **The world can be opened on this build:** `carnDumShelf` now lays the recorded shape - the five pads, 2 courses
+a step over 14 blocks, the outline's wander, the foot eased over its last 12 courses, and nothing raised inside 8 blocks
+of drawn water - and the castle's pad is a plain circle of 200, so the town's whole footprint stands at 152.
 
 **What to judge next:** that the world raises nothing in the box but the castle, and
 that the castle's mound still joins the plain. **Not seen in a world:** compiled only.
