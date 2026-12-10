@@ -145,6 +145,25 @@ raises and never lowers. A pad's top is the ground its pieces stand on only wher
 four are to be flats of their own, their tops must be set over the ground they stand on, or the pads moved off the
 castle's skirt.
 
+### The fins as ridges, 10 December 2026
+
+The owner found the fins' tops still too flat: a level crest over the middle thirty blocks and a blunt shoulder at each
+end read as two walls with a slit, not as a mountain split in half. They are ridges now.
+
+- **The crest climbs from the nose to the crown.** It stands at 197 at the spine's front and back and rises on
+  `CARN_CLIMB` 0.8 to the crown over the middle of the spine, so each fin comes to a summit instead of running level and
+  ending in a shoulder.
+- **The shoulders are notched.** The drawing's own folded noise cuts up to `CARN_RIBS` 8 blocks out of them, so a ridge
+  has summits and gaps between them. The cuts are held 30 blocks off the crown, where the bridge's deck has to meet rock:
+  the west ridge stands at 274 where the bridge crosses, 6 over its deck of 268.
+- **287 and 295 are still the most a fin may stand.** The notches only cut, never raise, so the highest course is the
+  crown's: 287 west and 295 east, less a course or two where the noise touches the crown itself.
+- **Nothing else moved.** The slot's floor is 152 and its walls are the fins' inner faces, the talus runs out the same 79
+  to 84 blocks, and the town's ground is flat at 152.
+
+Both sheets are drawn from it: `docs/images/carn-dum-crag-shelf.png` close up with a section across the fins and one
+along the slot, and `docs/images/carn-dum-shelf-now.png` wide with the nine places.
+
 ## What arrived
 
 The owner found a castle and dropped it in as

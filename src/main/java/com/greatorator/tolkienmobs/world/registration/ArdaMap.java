@@ -1173,15 +1173,30 @@ public final class ArdaMap {
      * <p>
      * The owner's look of 9 December 2026 found the fins' two ends flat planes, a sawn block standing on the plain. A
      * mountain split in half has no end face: its ridge comes down to the ground at both ends and the cut is the only
-     * vertical side it has. The fins keep their full height over the middle 30 blocks of the 110-deep spine, where the
-     * slot and the bridge are, and fall from there to this height at the front and the back. The fall is a quarter
-     * sine, so the foot of each end is steep and the summit is flat, and it comes off the talus with the rock so the
-     * whole mass steps down together and no shell of scree stands where the ridge has dropped away.
+     * vertical side it has. On 10 December he found the tops still too flat, and they are a ridge now rather than a
+     * table: the crest climbs from this height at the front and the back to the crown over the middle of the spine,
+     * on {@link #CARN_CLIMB}, with {@link #CARN_RIBS} cutting notches into its shoulders.
      */
     private static final int CARN_NOSE = 197;
 
-    /** How far the flanks' folded noise moves them, in blocks. The fins' own tops are left flat. */
+    /** How far the flanks' folded noise moves them, in blocks. */
     private static final int CARN_BITE = 6;
+    /**
+     * How the crest climbs from the nose at each end of the spine to its crown, as the power of the run along it.
+     * <p>
+     * Under one the climb is steep at the nose and gentle at the crown, so a fin comes to a summit rather than running
+     * level for thirty blocks and ending in a blunt shoulder. Point eight keeps the crown broad enough for the bridge's
+     * springings, which stand at 274 over the slot's 152.
+     */
+    private static final double CARN_CLIMB = 0.8D;
+    /**
+     * How deep the drawing's noise cuts the crest, in blocks, and how far from the crown it starts.
+     * <p>
+     * A ridge with no notches is a dome whatever its profile: these are read as a cut, so no course of a fin stands
+     * over 287 or 295, and they are held off the middle thirty blocks where the bridge's deck meets the rock.
+     */
+    private static final double CARN_RIBS = 8.0D;
+    private static final double CARN_RIBS_OFF = 30.0D;
 
     /**
      * Carn Dum's crag: two rock fins with a slot between them, raised by the heightmap rather than laid as a build.
@@ -1230,20 +1245,30 @@ public final class ArdaMap {
             return Math.max(height, CARN_BASE);
         }
         double shaped = Math.max(CARN_FIN_WEST - CARN_FALL * westOut, CARN_FIN_EAST - CARN_FALL * eastOut);
+        // A ridge, not a table: the crest climbs from the nose at each end of the spine to its crown in the middle, so
+        // each fin comes to a summit instead of running level and ending in a blunt shoulder. The climb is taken off the
+        // talus as well, so the whole mass steps down together rather than leaving a shell of scree round a crest that
+        // has dropped away from it.
+        double toEnd = Mth.clamp(Math.min(blockZ - back, front - blockZ) / (double) (CARN_SLOT_DEEP / 2), 0.0D, 1.0D);
+        double climb = Math.pow(toEnd, CARN_CLIMB);
+        // Notches on the drawing's own folded noise, so the ridge has summits and gaps between them rather than one
+        // smooth dome. Held off the crown, where the bridge's deck has to meet rock.
+        double away = smooth(Mth.clamp(Math.abs(blockZ - (back + front) / 2.0D) / CARN_RIBS_OFF, 0.0D, 1.0D));
+        double rib = 0.0D;
+        if ((blockX >= westFrom && blockX <= westTo) || (blockX >= eastFrom && blockX <= eastTo)) {
+            double grain = 1.0D - Math.abs(fractal(blockX, blockZ, 40, 77));
+            grain += 0.5D * (1.0D - Math.abs(fractal(blockX, blockZ, 13, 79)));
+            rib = CARN_RIBS * Mth.clamp(grain / 1.5D, 0.0D, 1.0D) * climb * away;
+        }
         // A fin stands on its own blade and not on its whole rectangle: its top falls from its two-wide ridge to both
         // faces, so a 30-block fin is a contour and not a pavement.
         if (blockX >= westFrom && blockX <= westTo) {
-            shaped = Math.min(shaped, CARN_FIN_WEST - CARN_CREST * carnCrest(westFrom, westTo, blockX));
+            shaped = Math.min(shaped, CARN_FIN_WEST - CARN_CREST * carnCrest(westFrom, westTo, blockX) - rib);
         }
         if (blockX >= eastFrom && blockX <= eastTo) {
-            shaped = Math.min(shaped, CARN_FIN_EAST - CARN_CREST * carnCrest(eastFrom, eastTo, blockX));
+            shaped = Math.min(shaped, CARN_FIN_EAST - CARN_CREST * carnCrest(eastFrom, eastTo, blockX) - rib);
         }
-        // Half a mountain, not a sawn block: the ridge comes down to the plain at both ends of the crag, so the fins
-        // are seen from the apron as slopes with a foot and the slot is the only vertical face they have. The fall is
-        // a quarter sine - steep at the foot, flat at the summit - and it is taken off the talus as well, so the whole
-        // mass steps down together instead of leaving a shell of scree round a dropped crest.
-        double toEnd = Mth.clamp(Math.min(blockZ - back, front - blockZ) / (double) (CARN_SLOT_DEEP / 2), 0.0D, 1.0D);
-        shaped -= (Math.max(CARN_FIN_WEST, CARN_FIN_EAST) - CARN_NOSE) * (1.0D - Math.sin(Math.PI * 0.5D * toEnd));
+        shaped -= (Math.max(CARN_FIN_WEST, CARN_FIN_EAST) - CARN_NOSE) * (1.0D - climb);
         if (shaped <= height) return height;
         // Broken by the map's own folded noise, faded in off the fins so the join is the fin's own edge.
         double out = Math.min(westOut, eastOut);

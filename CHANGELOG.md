@@ -3,7 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
-- **The shelf as built is drawn, with the split mountain and nothing on it.** `docs/images/carn-dum-shelf-now.png`
+- **The crag's fins are ridges now, so the split mountain reads as a peak and not as two walls.** The crest climbs from
+          the nose's 197 at each end of the spine to the crown on `CARN_CLIMB` 0.8, and the drawing's own folded noise cuts
+          up to 8 blocks of notches into the shoulders, held 30 blocks off the crown where the bridge's deck meets rock at
+          274 against 268. 287 and 295 stay the most a fin may stand. Both sheets are redrawn:
+          `docs/images/carn-dum-crag-shelf.png` and `docs/images/carn-dum-shelf-now.png`.
+- **- **The shelf as built is drawn, with the split mountain and nothing on it.** `docs/images/carn-dum-shelf-now.png`
           covers x 3,320..5,280 by z -9,020..-6,860 at one pixel to the block: a contour on every terrace, the town's
           footprint, the slot, the nine places with the height the world seats them at, and a 100-block grid. It shows
           what the pads come to - the castle's 152 flat, Urugarth at 148 and Himbar at 150 on its skirt, and Gath Wor
