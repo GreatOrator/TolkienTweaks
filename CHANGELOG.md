@@ -3,7 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
-- **The split mountain is drawn on the new shelf, and its ground is Angmar's.** `docs/images/carn-dum-crag-shelf.png`
+- **The shelf as built is drawn, with the split mountain and nothing on it.** `docs/images/carn-dum-shelf-now.png`
+          covers x 3,320..5,280 by z -9,020..-6,860 at one pixel to the block: a contour on every terrace, the town's
+          footprint, the slot, the nine places with the height the world seats them at, and a 100-block grid. It shows
+          what the pads come to - the castle's 152 flat, Urugarth at 148 and Himbar at 150 on its skirt, and Gath Wor
+          and Balchorth left at the drawing's 163 and 164 because the drawing there is over their pads' tops.
+- **- **The split mountain is drawn on the new shelf, and its ground is Angmar's.** `docs/images/carn-dum-crag-shelf.png`
           shows the crag from the mod's own heights: slot floor 152, the town's footprint flat at 152 under a crown of 264,
           the fins 287 and 295 with the 50-wide slot from z -8,110 to -8,001 between them, and the talus out 79 to 84
           blocks. The shelf takes the drawing's biome - `ArdaBiomeSource.getNoiseBiome` reads the country and never the

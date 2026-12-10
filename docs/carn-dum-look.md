@@ -121,6 +121,30 @@ freezing laying snow over all of it. The shelf therefore wears the same soil, th
 snow as the country beside it, and only its shape is new. What it does not carry is the drawing's `ragged` noise, which
 the pads' terraces replace.
 
+### What the built shape comes to, 10 December 2026
+
+`docs/images/carn-dum-shelf-now.png` is the shelf and the crag as the mod makes them, at one pixel to the block over
+x 3,320..5,280 by z -9,020..-6,860, with nothing built on them. A contour runs on every terrace and a heavy one every
+ten courses, the town's footprint and the slot are drawn where they will stand, the nine places carry the height the
+world will seat them at, and a grid every 100 blocks lets a placement be read off the sheet. It is drawn from the same
+rules as `ArdaMap` - the pads, the steps, the eased foot, the hold-off from drawn water and the crag - on
+`arda_ground`'s drawing, so the heights are within a course or two rather than exact.
+
+| place | its pad's top | the drawn ground | the ground now |
+|---|---|---|---|
+| the castle | 152 | 87 | **152** |
+| Urugarth | 138 | 101 | **148** |
+| Himbar | 134 | 99 | **150** |
+| Gath Wor | 144 | 163 | **163**, unchanged |
+| Balchorth | 140 | 164 | **164**, unchanged |
+
+**The castle's pad is the only flat.** Urugarth and Himbar stand on its skirt, ten and sixteen over their own tops,
+because one pad's ladder is read against its neighbour's and the castle's is still 148 at Urugarth's centre. Gath Wor
+and Balchorth are under the drawing - 163 and 164 against pads of 144 and 140 - so the shelf leaves them alone: it
+raises and never lowers. A pad's top is the ground its pieces stand on only where the drawing is under it. If those
+four are to be flats of their own, their tops must be set over the ground they stand on, or the pads moved off the
+castle's skirt.
+
 ## What arrived
 
 The owner found a castle and dropped it in as
