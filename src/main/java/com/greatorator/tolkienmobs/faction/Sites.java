@@ -2698,9 +2698,11 @@ public final class Sites extends SavedData {
             int gateAt = gateAtPoint == null || line.gate() <= 0
                     ? -1 : Contours.gateAt(trace.stops(), gateAtPoint.getX(), gateAtPoint.getZ());
             List<BlockState> stones = Contours.stonesOf(line);
+            Contours.Crown crown = line.crown();
+            Contours.Trim trim = new Contours.Trim(line.gate(), gateAt, line.arch(), crown, Contours.stairsOf(stones),
+                    crown == Contours.Crown.SLAB ? Contours.slabsOf(stones) : stones);
             Contours.lay(level, trace.stops(), line.height(), line.thickness(), stones,
-                    column -> byHand(column.getX(), column.getZ()), line.gate(), gateAt, line.arch(),
-                    Contours.stairsOf(stones));
+                    column -> byHand(column.getX(), column.getZ()), trim);
         }
     }
 

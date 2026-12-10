@@ -46,8 +46,11 @@ import static com.greatorator.tolkienmobs.init.TolkienBlocks.COBBLED_MOUNTAIN_ST
  * The trace and the laying both live in {@link Contours}, so this command and the walls every world makes from
  * {@link Contours#lines()} cannot drift apart. A wall the owner settles on here is written down as one line of
  * {@code Contours.LINES} and then stands in every world.
+ * {@code crown} adds the battlement course: a merlon on every other column above the top, of the wall's stone, of
+ * slabs, or of stairs, with the gap beside it left open. It comes after the gate and before the stones.
  * <p>
  * One root, {@code /tmwall <from> <to> [level] [inset] [height] [thickness] [via <point>] [gate <point> <width> [arch]]
+ * [crown [slabs|stairs]]
  * [block] [block2] [block3] [block4]}: each stone is any block state, up to four are mixed evenly block by block, and
  * the mod's cobbled mountain stone is laid when none is named. It answers to the same caller the other arrangement
  * commands do: a gamemaster-level operator, or a player in creative.
@@ -84,6 +87,7 @@ public final class ContourCommands {
                                                         .then(Commands.argument("thickness",
                                                                         IntegerArgumentType.integer(1, 8))
                                                                 .executes(ContourCommands::asGiven)
+                                                                .then(crown(event))
                                                                 .then(stones(event))
                                                                 // A gate names the point it stands at, so it can stand
                                                                 // away from the via point - and with no via point at all.
@@ -94,6 +98,7 @@ public final class ContourCommands {
                                                                         .then(Commands.argument("via",
                                                                                         BlockPosArgument.blockPos())
                                                                                 .executes(ContourCommands::asGiven)
+                                                                                .then(crown(event))
                                                                                 .then(stones(event))
                                                                                 .then(gate(event)))))))))));
     }
@@ -104,11 +109,29 @@ public final class ContourCommands {
                 .then(Commands.argument("gateat", BlockPosArgument.blockPos())
                         .then(Commands.argument("span", IntegerArgumentType.integer(1, 9))
                                 .executes(ContourCommands::asGiven)
+                                .then(crown(event))
                                 .then(stones(event))
                                 // The arch cuts the opening's top corners: stairs, not a square hole.
                                 .then(Commands.literal("arch")
                                         .executes(ContourCommands::asGiven)
+                                        .then(crown(event))
                                         .then(stones(event)))));
+    }
+
+    /**
+     * The crown: a word on its own for a battlement of the wall's stone, or with {@code slabs} or {@code stairs} after it
+     * for a course of those. One merlon stands on every other column, with the gap beside it left open.
+     */
+    private static LiteralArgumentBuilder<CommandSourceStack> crown(RegisterCommandsEvent event) {
+        return Commands.literal("crown")
+                .executes(ContourCommands::asGiven)
+                .then(stones(event))
+                .then(Commands.literal("slabs")
+                        .executes(ContourCommands::asGiven)
+                        .then(stones(event)))
+                .then(Commands.literal("stairs")
+                        .executes(ContourCommands::asGiven)
+                        .then(stones(event)));
     }
 
     /** The stones of a wall, each an optional block argument hung under the one before it. */
@@ -138,6 +161,14 @@ public final class ContourCommands {
     /** Whether the command as typed went through a node of this name - a word, or an argument it takes. */
     private static boolean has(CommandContext<CommandSourceStack> context, String name) {
         return context.getNodes().stream().anyMatch(node -> node.getNode().getName().equals(name));
+    }
+
+    /** The crown the command asked for: none, stone, slabs or stairs. */
+    private static Contours.Crown crownOf(CommandContext<CommandSourceStack> context) {
+        if (!has(context, "crown")) return Contours.Crown.NONE;
+        if (has(context, "slabs")) return Contours.Crown.SLAB;
+        if (has(context, "stairs")) return Contours.Crown.STAIR;
+        return Contours.Crown.BLOCK;
     }
 
     private static int level(CommandContext<CommandSourceStack> context) {
@@ -180,8 +211,10 @@ public final class ContourCommands {
         BlockPos gateAtPoint = gatePoint == null ? via : gatePoint;
         int gateAt = gate <= 0 || gateAtPoint == null
                 ? -1 : Contours.gateAt(trace.stops(), gateAtPoint.getX(), gateAtPoint.getZ());
-        int stood = Contours.lay(level, trace.stops(), height, thickness, stones, column -> false, gate, gateAt, arch,
-                Contours.stairsOf(stones));
+        Contours.Crown crown = crownOf(context);
+        Contours.Trim trim = new Contours.Trim(gate, gateAt, arch, crown, Contours.stairsOf(stones),
+                crown == Contours.Crown.SLAB ? Contours.slabsOf(stones) : stones);
+        int stood = Contours.lay(level, trace.stops(), height, thickness, stones, column -> false, trim);
 
         StringBuilder named = new StringBuilder();
         for (BlockState stone : stones) {
@@ -197,11 +230,17 @@ public final class ContourCommands {
         String round = via == null ? "" : ", by the way of the via point";
         String opening = gate > 0 && gateAt >= 0
                 ? ", left open in a gate " + gate + " columns wide" + (arch ? " under an arch" : "") : "";
+        String top = switch (crown) {
+            case NONE -> " and a flat top";
+            case BLOCK -> " under a battlement of stone";
+            case SLAB -> " under a battlement of slabs";
+            case STAIR -> " under a battlement of stairs";
+        };
         String note = trace.note() == null ? "" : " Note: " + trace.note() + ".";
         source.sendSuccess(() -> Component.literal("A wall of " + laid + " columns of " + stone + " stands on the rim at "
                 + rim + ", " + ends + " blocks of rim between the points" + round + opening + ", " + height
-                + " courses high and "
-                + thickness + " thick." + note), true);
+                + " courses high, "
+                + thickness + " thick" + top + "." + note), true);
         return laid;
     }
 

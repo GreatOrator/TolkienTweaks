@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A wall can wear a battlement on top.** The owner asked for a crown course, so `/tmwall ... crown` lays one merlon
+          on every other column one block above the top, with the gap beside it left open, and the wall reads as a
+          battlement rather than a flat top. `crown` alone draws the merlons from the wall's own stones, `crown slabs`
+          from the stone's own `slab_` block (the stone itself where the mod has none), and `crown stairs` from
+          upside-down stairs turned along the wall. The word sits after the gate and before the stones; a recorded line
+          keeps the crown with the gate and the arch. **Not seen in a world:** compiled only - the merlon spacing and the
+          stairs' turn have not been looked at in a client.
 - **A gate's opening can be an arch, cut with stairs in its top corners.** The owner asked for the square hole to be
           arched as an option on the gate, so `/tmwall ... gate <point> <width> arch` leaves the same opening and gives
           its two end columns an upside-down stair one course below the top: the corner between the jamb and the lintel

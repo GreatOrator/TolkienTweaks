@@ -65,7 +65,7 @@ public final class Contours {
      * a save. The shape is forced, so the numbers are the same everywhere.
      */
     public record Line(String name, int fromX, int fromZ, int toX, int toZ, int level, int inset, int height,
-                       int thickness, int viaX, int viaZ, int gateX, int gateZ, int gate, boolean arch,
+                       int thickness, int viaX, int viaZ, int gateX, int gateZ, int gate, boolean arch, Crown crown,
                        List<String> stones) {
     }
 
@@ -78,12 +78,15 @@ public final class Contours {
      * long way round past a gate on the shelf's south front:
      * <pre>{@code
      * new Line("carndum-south-west", 4330, -7820, 4190, -7950, 152, 2, 4, 2, 4270, -7816, 4270, -7816, 3, true,
+     *         Crown.BLOCK,
      *         List.of("tolkienmobs:cobbled_mountain_stone", "tolkienmobs:mossy_cobbled_mountain_stone"))
      * }</pre>
      * {@code viaX} and {@code viaZ} are the point the wall must pass, or {@link #NONE} for a wall that takes the shorter
      * way round. {@code gateX} and {@code gateZ} are the point the gate stands at - any spot on the rim, not only the via
      * point - {@code gate} is how many columns wide the opening there is, or 0 for no gate, and {@code arch} cuts the
-     * opening's top corners with upside-down stairs so the gate reads as an arch.
+     * opening's top corners with upside-down stairs so the gate reads as an arch, and {@code crown} is the shape of the
+     * battlement course above the wall's top - {@link Crown#BLOCK}, {@link Crown#SLAB}, {@link Crown#STAIR} or
+     * {@link Crown#NONE} for a flat top.
      */
     private static final List<Line> LINES = List.of();
 
@@ -92,6 +95,24 @@ public final class Contours {
 
     public static List<Line> lines() {
         return LINES;
+    }
+
+    /** The shape of the course above a wall's top: stone, slabs or stairs, with a gap after each merlon. */
+    public enum Crown {
+        NONE, BLOCK, SLAB, STAIR
+    }
+
+    /**
+     * What a wall wears above its own courses: its gate - where the opening stands, how wide, and whether it is arched -
+     * and its crown, the battlement course that runs along the top.
+     * <p>
+     * {@code merlons} are the blocks a crown of stone or slab is drawn from, one for each of the wall's stones, and
+     * {@code stairs} the stairs an arched gate and a crown of stairs are cut from.
+     */
+    public record Trim(int gate, int gateAt, boolean arch, Crown crown, List<BlockState> stairs,
+                       List<BlockState> merlons) {
+        /** A wall with no gate and a flat top. */
+        public static final Trim NONE = new Trim(0, -1, false, Crown.NONE, List.of(), List.of());
     }
 
     /** One column of a traced rim: where it stands, and the way the wall thickens there. */
@@ -286,7 +307,7 @@ public final class Contours {
      */
     public static int lay(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
                           Predicate<BlockPos> skip) {
-        return lay(level, stops, height, thickness, stones, skip, 0, -1, false, List.of());
+        return lay(level, stops, height, thickness, stones, skip, Trim.NONE);
     }
 
     /**
@@ -295,11 +316,15 @@ public final class Contours {
      * lintel, so the wall walks through a gate rather than stopping at one. A width of 0 lays no gate.
      */
     public static int lay(ServerLevel level, List<Stop> stops, int height, int thickness, List<BlockState> stones,
-                          Predicate<BlockPos> skip, int gate, int gateAt, boolean arch, List<BlockState> stairs) {
+                          Predicate<BlockPos> skip, Trim trim) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         Set<Long> laid = new HashSet<>();
         int stood = 0;
         int index = -1;
+        int gate = trim.gate();
+        int gateAt = trim.gateAt();
+        boolean arch = trim.arch();
+        List<BlockState> stairs = trim.stairs();
         int edge = (gate - 1) / 2;
         for (Stop stop : stops) {
             index++;
@@ -338,6 +363,12 @@ public final class Contours {
                     cursor.set(bx, top + height - 1, bz);
                     level.setBlock(cursor, archState(stairs.get(level.getRandom().nextInt(stairs.size())),
                             toward.getOpposite()), 2);
+                }
+                // The crown is one course above the top: a merlon on every other column, a gap between them, so the wall
+                // reads as a battlement and not as a flat top.
+                if (trim.crown() != Crown.NONE && index % 2 == 0) {
+                    cursor.set(bx, top + height + 1, bz);
+                    level.setBlock(cursor, crownState(level, trim, stops, index), 2);
                 }
                 stood++;
             }
@@ -382,6 +413,34 @@ public final class Contours {
         int dz = stops.get(to).z() - stops.get(from).z();
         if (Math.abs(dx) >= Math.abs(dz)) return dx >= 0 ? Direction.EAST : Direction.WEST;
         return dz >= 0 ? Direction.SOUTH : Direction.NORTH;
+    }
+
+    /** One merlon of the crown course: a stone, a slab, or a stair that lies on its back along the wall. */
+    private static BlockState crownState(ServerLevel level, Trim trim, List<Stop> stops, int index) {
+        List<BlockState> pool = trim.crown() == Crown.STAIR ? trim.stairs() : trim.merlons();
+        if (pool.isEmpty()) return Blocks.AIR.defaultBlockState();
+        BlockState state = pool.get(level.getRandom().nextInt(pool.size()));
+        if (trim.crown() != Crown.STAIR) return state;
+        Direction along = along(stops, index, index + 1 < stops.size() ? index + 1 : index - 1);
+        if (state.hasProperty(StairBlock.HALF)) state = state.setValue(StairBlock.HALF, Half.TOP);
+        if (state.hasProperty(StairBlock.FACING)) state = state.setValue(StairBlock.FACING, along);
+        return state;
+    }
+
+    /**
+     * The slabs a wall's stones suggest, one for each: the same stone's own slab where the mod has one - cobbled mountain
+     * stone's is {@code slab_cobbled_mountain_stone} - and the stone itself where it has none, so a crown always has
+     * something to lay.
+     */
+    public static List<BlockState> slabsOf(List<BlockState> stones) {
+        List<BlockState> slabs = new ArrayList<>(stones.size());
+        for (BlockState stone : stones) {
+            Identifier key = BuiltInRegistries.BLOCK.getKey(stone.getBlock());
+            Identifier slab = Identifier.fromNamespaceAndPath(key.getNamespace(), "slab_" + key.getPath());
+            Block block = BuiltInRegistries.BLOCK.get(slab).map(holder -> holder.value()).orElse(null);
+            slabs.add(block == null ? stone : block.defaultBlockState());
+        }
+        return slabs;
     }
 
     /** An upside-down stair that rises towards {@code rise}, which is what cuts the arch's corner. */
