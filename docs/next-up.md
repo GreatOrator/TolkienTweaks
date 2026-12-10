@@ -23,10 +23,20 @@ x 3,536..4,927 by z -8,928..-7,265: 9,069 chunks were taken out of `Chapter 2` t
 (`run/chunk-trim-backup/sites-before-20261209-171817.dat`), so the world makes the new ground and seats the castle on it
 again. **The world can be opened on this build:** `carnDumShelf` now lays the recorded shape - the five pads, 2 courses
 a step over 14 blocks, the outline's wander, the foot eased over its last 12 courses, and nothing raised inside 8 blocks
-of drawn water - and the castle's pad is a plain circle of 200, so the town's whole footprint stands at 152.
+of drawn water - and the town's own 145 by 169 footprint with 8 blocks round it is held at 152, so its seat, its town
+and the crag's slot floor read one level, and the pad's outline wanders outside that apron.
 
-**What to judge next:** that the world raises nothing in the box but the castle, and
-that the castle's mound still joins the plain. **Not seen in a world:** compiled only.
+**Ready for the owner's look, 10 December 2026:** the box is still clear - `tools/chunk_trim.py` reports 0 chunks to
+take out of x 3,536..4,927 by z -8,928..-7,265 - the castle has no record left in `sites.dat`, and
+`./gradlew compileJava -x createMinecraftArtifacts --offline` exits 0, so a client started on this build makes the new
+ground and seats the castle on it. `/tmtp carndum` lands on the apron's south at 4,336, 158, -7,823. **What the four
+lower pads come to, so the look is read against the numbers:** the castle's is the only flat; Urugarth and Himbar
+stand on its skirt at 148 and 150, over their pads' tops of 138 and 134; Gath Wor and Balchorth stand on the drawing
+at 163 and 164, under their tops of 144 and 140 - the shelf raises and never lowers, so a pad is a flat only where
+the drawing is under it. **What to judge, in this order:** the castle's plateau and its apron; whether the mass reads
+as a mountain and not a disc; whether the four places want flats of their own, either by setting their tops over the
+ground they stand on or by moving their pads off the castle's skirt; and that the foot joins the plain and nothing
+else was raised in the box. **Not seen in a world:** compiled only.
 
 **Back at Carn Dum, 9 December 2026: the castle is pinned and raised, and the owner walks it to tune the build.**
 The town on its crag is `Sites.CARN_DUM_CASTLE` at 4,264, -8,000, the corner the build is laid from

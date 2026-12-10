@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The cleared ground is ready for the owner's look, and the docs say what each pad reads.** The box is still
+          clear - 0 chunks to take out of x 3,536..4,927 by z -8,928..-7,265 - the castle keeps no `sites.dat` record,
+          so the world re-seats it on the new shelf, and `/tmtp carndum` lands on the apron's south at 4,336, 158,
+          -7,823. `docs/next-up.md` and `docs/carn-dum-look.md` now say the castle's pad is the only flat: Urugarth and
+          Himbar read 148 and 150 on its skirt, and Gath Wor and Balchorth stay on the drawing at 163 and 164.
 - **The castle's pad wanders both ways again, so the shelf is a mountain and not a disc.** Held as a plain circle of 200
           to keep the town's footprint flat, the pad's ladder drew the whole mass: the shelf came out a circle about 1,500
           blocks across. An eight-block apron round the town's 145 by 169 footprint now holds 152 under it, and the pad's

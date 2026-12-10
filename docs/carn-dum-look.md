@@ -138,6 +138,9 @@ rules as `ArdaMap` - the pads, the steps, the eased foot, the hold-off from draw
 | Gath Wor | 144 | 163 | **163**, unchanged |
 | Balchorth | 140 | 164 | **164**, unchanged |
 
+**Ready to load, 10 December 2026:** the box is still clear of chunks and `/tmtp carndum` lands on the apron's south
+at 4,336, 158, -7,823, so a client on this build makes the ground above and seats the castle on it.
+
 **The castle's pad is the only flat.** Urugarth and Himbar stand on its skirt, ten and sixteen over their own tops,
 because one pad's ladder is read against its neighbour's and the castle's is still 148 at Urugarth's centre. Gath Wor
 and Balchorth are under the drawing - 163 and 164 against pads of 144 and 140 - so the shelf leaves them alone: it
