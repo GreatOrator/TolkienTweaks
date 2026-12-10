@@ -524,7 +524,11 @@ public final class Pins extends SavedData {
                     new Line("himbar", 4542, -8002, 4577, -8002, 18, Rotation.NONE),
                     new Line("himbar", 4446, -7894, 4577, -7894, 18, Rotation.CLOCKWISE_180),
                     new Line("himbar", 4446, -7996, 4446, -7911, 18, Rotation.COUNTERCLOCKWISE_90),
-                    new Line("himbar", 4589, -7996, 4589, -7911, 18, Rotation.CLOCKWISE_90)),
+                    new Line("himbar", 4589, -7996, 4589, -7911, 18, Rotation.CLOCKWISE_90),
+                    // A trial of the drape, 10 December 2026: one run on the shelf's west foot, where the ground falls
+                    // six courses across the footprint. It stands outside the box the owner lays by hand, so the
+                    // curtain pass raises it; remove this line once the drape has been seen.
+                    Line.at("trial", 3582, -8352, Rotation.NONE)),
             "tolkienmobs:carndum/carn_dum_wall_corner", List.of(
                     // The corners of both boxes: Urugarth's two south ones, its two north ones where the returns meet
                     // the crag, and Himbar's four. A bastion is 18 by 18 and swallows the first run of each side it
