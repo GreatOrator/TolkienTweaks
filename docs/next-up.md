@@ -23,6 +23,16 @@ doorway is one level through stone, and a run with a column that would drop more
 sweep. It applies where a curtain is walked, and the box the owner is laying by hand is skipped by that pass, so the walls
 inside it will not change until he places them himself. **Not seen in a world:** compiled only.
 
+**A wall can be drawn along the contour, 10 December 2026.** `/tmwall <from> <to> [level] [inset] [height] [thickness]`
+reads the ground round the two points for the shelf at `level` (or at the first point's own ground when no level is
+given), takes the set of columns standing exactly at it, steps that set's rim in by `inset` blocks, and stands a wall of
+`height` courses and `thickness` blocks along the rim between the two points. Each column stands on its own ground, so a
+rim that crosses a slope is followed. The block is Angmar's grey stone for now. The two points are full positions; their
+y is only used to find the ground. The stretch is the shortest walk along the rim, so two points on two rims are refused.
+**A first try on the town's shelf:** stand over the shelf and run
+`/tmwall 4330 153 -7820 4190 153 -7950 152 2 4 1` - the same trace drawn on this build's ground runs 234 columns round
+the shelf's south-west and steps the bay out with the rim. **Not seen in a world:** compiled and drawn only.
+
 **To look at it:** `./gradlew runClient` (it runs from the source, so do not use `build/libs`), load `Chapter 2`,
 `/tmtp carndum` onto the apron's south at 4,336, 158, -7,823, then walk out of the town to each pad. **What to judge:**
 that each walk down from the town 152 is a stair you can take and no cliff is left on any side; that the plateau, the

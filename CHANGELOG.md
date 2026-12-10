@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A wall can be laid along the ground's own contour.** `/tmwall <from> <to> [level] [inset] [height] [thickness]`
+          reads the shelf at the level between two points, steps its rim in by the inset, and stands a wall of the
+          given height and thickness along the rim between them, every column on its own ground. It lays plain blocks,
+          because a rim bends and an 18-long run does not. **Not seen in a world:** compiled and drawn only.
 - **A curtain wall falls to the ground column by column, so its top follows the contour.** A plain run and a bastion
           stand on their own highest column, then every column of the piece is dropped to the ground under it, so a wall
           crossing a slope steps with the hill and not once every eighteen blocks. A gate is never draped, because its
