@@ -91,6 +91,11 @@ to 16.1 MB - and copied first to `run/chunk-trim-backup/20261209-171753`. None i
 kept outside it. The castle's own record was taken out of `sites.dat`, 61 records down to 60, so the world seats the
 castle again on the new ground; that file is copied to `run/chunk-trim-backup/sites-before-20261209-171817.dat`.
 
+**Cleared again for the four lower pads' cut, 10 December 2026:** the owner walked the shelf and let the box be taken
+out a second time - 6,940 chunks, 48.7 MB of region files down to 16.5 MB (`run/chunk-trim-backup/20261209-185101`) -
+and the castle's record went with them, 61 down to 60 (`run/chunk-trim-backup/sites-before-20261209-185107.dat`), so the
+next load makes all five pads and seats the castle on the new ground.
+
 **The box is cleared, and the shelf now fills it.** `carnDumShelf` lays the pads above, so a world opened on this build
 makes the new ground inside the cleared box. The mass's own reach, x 3,564..4,909 by z -8,897..-7,293, stands inside the
 box with some 30 blocks to spare at its nearest edge; the castle's pad is 200 with an eight-block apron that holds the
@@ -138,20 +143,31 @@ ground.
 | place | its pad's top | the drawn ground | the ground now |
 |---|---|---|---|
 | the castle | 152 | 87 | **152** |
-| Urugarth | 138 | 101 | **148** |
-| Himbar | 134 | 99 | **150** |
-| Gath Wor | 144 | 163 | **163**, unchanged |
-| Balchorth | 140 | 164 | **164**, unchanged |
+| Urugarth | 138 | 101 | **138** |
+| Himbar | 134 | 99 | **134** |
+| Gath Wor | 144 | 163 | **144** |
+| Balchorth | 140 | 164 | **140** |
 
 **Ready to load, 10 December 2026:** the box is still clear of chunks and `/tmtp carndum` lands on the apron's south
 at 4,336, 158, -7,823, so a client on this build makes the ground above and seats the castle on it.
 
-**The castle's pad is the only flat.** Urugarth and Himbar stand on its skirt, ten and sixteen over their own tops,
-because one pad's ladder is read against its neighbour's and the castle's is still 148 at Urugarth's centre. Gath Wor
-and Balchorth are under the drawing - 163 and 164 against pads of 144 and 140 - so the shelf leaves them alone: it
-raises and never lowers. A pad's top is the ground its pieces stand on only where the drawing is under it. If those
-four are to be flats of their own, their tops must be set over the ground they stand on, or the pads moved off the
-castle's skirt.
+### The four lower pads are flats, 10 December 2026
+
+Every pad is a flat now, read as a cut as well as a fill. The owner asked for Urugarth and Himbar to have levels of
+their own, and for the castle's pad to stay exactly as it is.
+
+- **A pad's flat is its own top inside its own outline, and a bank outside it.** The bank climbs one step of two
+  courses every fourteen blocks until it meets the mass, the same rate the shelf's steps fall at, so a pad cut into a
+  hillside has a stepped bank like a bench.
+- **Where two banks cross, the lower is the ground.** A cut leaves the lowest surface, and a bank only ever lowers
+  what it covers, so no bank can raise ground or open a pit beside its flat.
+- **The castle's own ground is never cut.** Its footprint, its wandering apron and its whole pad read 152 whatever the
+  other four banks do, so the town and the crag's slot floor are untouched; 77,812 of the castle pad's 200-block disc
+  read 152, the same as before the four were cut.
+- **What the four read now:** Urugarth 138, Himbar 134, Gath Wor 144 and Balchorth 140 at their centres, each with its
+  own flat of 20,000 to 54,000 columns inside its radius. Urugarth and Himbar were ten and sixteen over their tops on
+  the castle's skirt; Gath Wor and Balchorth were under the drawing at 163 and 164, and are cut into it.
+- **The mass still stands inside the cleared box:** the raised ground runs x 3,563..4,912 by z -8,898..-7,300.
 
 ### The fins as ridges, 10 December 2026
 

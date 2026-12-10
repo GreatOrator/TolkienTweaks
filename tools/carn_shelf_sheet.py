@@ -110,6 +110,31 @@ def pad_field(x, z):
     return best
 
 
+def out_field(x, z, pad):
+    """How far a column stands outside a pad's wandering outline, as `ArdaMap.carnOut` reads it."""
+    centre_x, centre_z, radius, top, wander, keeps = pad
+    run = np.hypot(x - centre_x, z - centre_z)
+    share = wander / 100.0
+    edge = radius * (1.0 + share * (
+        LOBE * (2.0 * arda._fractal(x, z, 190, 31) - 1.0)
+        + EDGE * (2.0 * arda._fractal(x, z, 70, 34) - 1.0)))
+    return run - edge + share * (
+        NUDGE * (2.0 * arda._fractal(x, z, 48, 32) - 1.0)
+        + GRAIN * (2.0 * arda._fractal(x, z, 24, 33) - 1.0))
+
+
+def flat_field(x, z):
+    """The four lower pads read as flats, as `ArdaMap.carnFlat` reads them: the lowest bank, or no cut at all."""
+    best = np.full(x.shape, 1e9)
+    for pad in PADS[1:]:
+        centre_x, centre_z, radius, top = pad[0], pad[1], pad[2], pad[3]
+        out = out_field(x, z, pad)
+        bank = np.where(out <= 0.0, float(top), top + STEP * np.floor(np.maximum(out, 0.0) / TREAD))
+        near = np.hypot(x - centre_x, z - centre_z) <= radius * 1.42 + TREAD * 40.0
+        best = np.minimum(best, np.where(near, bank, 1e9))
+    return best
+
+
 def shelf_grid(x0, z0, wide, deep):
     """The distance to drawn water and the one piece of the mass that is kept, as `Shelf` reads them."""
     xs = x0 + np.arange(wide) * CELL + CELL // 2
@@ -182,6 +207,9 @@ def ground(x0, z0, wide, deep):
     risen = np.maximum(lift, 0.0) * smooth((clear - DRY_CLEAR) / DRY_FADE)
     risen = risen * smooth(risen / EASE)
     shelf = np.where((lift > 0) & hold & (clear > DRY_CLEAR), drawn + np.rint(risen), drawn)
+    # the four lower pads are flats of their own, and the castle's own ground is never cut by one of them
+    on_castle = pad_field(XX, ZZ) == BASE
+    shelf = np.where(on_castle, shelf, np.minimum(shelf, flat_field(XX, ZZ)))
     return drawn, shelf, crag(XX, ZZ, shelf), water_at(XX, ZZ)
 
 

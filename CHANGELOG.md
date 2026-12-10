@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The four lower pads are flats of their own, cut into the mass at their tops.** Urugarth 138, Himbar 134, Gath
+          Wor 144 and Balchorth 140 read their own top inside their outline and a bank climbing out of it one step every
+          fourteen blocks; before, the castle's ladder stood over the first two and the drawing over the last two. Where
+          two banks cross the lower is the ground, and the castle's own ground - footprint, apron and pad - is never
+          cut, so 77,812 of its 200-block disc still read 152. Both sheets are redrawn, the box is cleared again (6,940
+          chunks, `run/chunk-trim-backup/20261209-185101`) and the castle's record is out of `sites.dat` again.
 - **The town's apron has a wandering edge, so the castle's pad has no square corner.** The eight-block border was a
           rectangle, and the owner found its south-east corner standing proud of the pad's outline as a square of flat
           ground at 152. The edge now reads the map's own hash, two to fourteen blocks out, so it has bays like the

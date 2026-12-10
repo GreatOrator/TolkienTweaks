@@ -26,17 +26,17 @@ a step over 14 blocks, the outline's wander, the foot eased over its last 12 cou
 of drawn water - and the town's own 145 by 169 footprint with 8 blocks round it is held at 152, so its seat, its town
 and the crag's slot floor read one level, and the pad's outline wanders outside that apron.
 
-**Ready for the owner's look, 10 December 2026:** the box is still clear - `tools/chunk_trim.py` reports 0 chunks to
-take out of x 3,536..4,927 by z -8,928..-7,265 - the castle has no record left in `sites.dat`, and
-`./gradlew compileJava -x createMinecraftArtifacts --offline` exits 0, so a client started on this build makes the new
-ground and seats the castle on it. `/tmtp carndum` lands on the apron's south at 4,336, 158, -7,823. **What the four
-lower pads come to, so the look is read against the numbers:** the castle's is the only flat; Urugarth and Himbar
-stand on its skirt at 148 and 150, over their pads' tops of 138 and 134; Gath Wor and Balchorth stand on the drawing
-at 163 and 164, under their tops of 144 and 140 - the shelf raises and never lowers, so a pad is a flat only where
-the drawing is under it. **What to judge, in this order:** the castle's plateau and its apron; whether the mass reads
-as a mountain and not a disc; whether the four places want flats of their own, either by setting their tops over the
-ground they stand on or by moving their pads off the castle's skirt; and that the foot joins the plain and nothing
-else was raised in the box. **Not seen in a world:** compiled only.
+**All five pads are flats, and the ground is cleared again for them, 10 December 2026.** The four lower pads are cut into
+the mass at their own tops now - Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140 - each with a bank climbing out
+of it one step every fourteen blocks until it meets the mass; where two banks cross the lower is the ground, and the
+castle's own ground is never cut. `ArdaMap.carnFlat` and `carnBank` read it, and `tools/carn_shelf_sheet.py` draws it.
+The box x 3,536..4,927 by z -8,928..-7,265 is clear again - 6,940 chunks out (`run/chunk-trim-backup/20261209-185101`),
+the castle's record out of `sites.dat` (61 to 60, `sites-before-20261209-185107.dat`), so a client on this build makes
+the new ground and seats the castle on it. `/tmtp carndum` lands on the apron's south at 4,336, 158, -7,823.
+**What to judge, in this order:** that the castle's plateau, apron and slot floor still read 152 and nothing of the
+town moved; that Urugarth, Himbar, Gath Wor and Balchorth each read their own top across a flat, and that the banks
+climbing out of them read as steps and not as walls; and that the foot still joins the plain. **Not seen in a world:**
+compiled and drawn only.
 
 **Back at Carn Dum, 9 December 2026: the castle is pinned and raised, and the owner walks it to tune the build.**
 The town on its crag is `Sites.CARN_DUM_CASTLE` at 4,264, -8,000, the corner the build is laid from

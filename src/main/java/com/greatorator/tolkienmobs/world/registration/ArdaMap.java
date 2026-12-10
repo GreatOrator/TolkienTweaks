@@ -1106,11 +1106,7 @@ public final class ArdaMap {
     }
 
     private static int carnPad(int blockX, int blockZ, int[] pad) {
-        int centreX = pad[0];
-        int centreZ = pad[1];
-        int radius = pad[2];
         int top = pad[3];
-        double wander = pad[4] / 100.0D;
         // The town's own ground: the footprint, and an apron round it whose edge wanders, are the level its seat reads.
         if (pad[5] == 1) {
             double outside = Math.max(Math.max(CARN_X - blockX, blockX - (CARN_X + CARN_WIDE - 1)),
@@ -1119,17 +1115,52 @@ public final class ArdaMap {
             double apron = CARN_APRON + CARN_APRON_WANDER * (2.0D * fractal(blockX, blockZ, 24, 35) - 1.0D);
             if (outside <= apron) return top;
         }
-        double run = Math.hypot(blockX - centreX, blockZ - centreZ);
         // A pad whose ladder is already under the floor at this distance cannot be the answer, and its noise is not read.
-        double far = radius * 1.42D + 6.0D + CARN_TREAD * ((top - CARN_PAD_FLOOR) / (double) CARN_STEP);
-        if (run > far) return Integer.MIN_VALUE;
-        double edge = radius * (1.0D + wander * (CARN_PAD_LOBE * (2.0D * fractal(blockX, blockZ, 190, 31) - 1.0D)
-                + CARN_PAD_EDGE * (2.0D * fractal(blockX, blockZ, 70, 34) - 1.0D)));
-        double out = run - edge
-                + wander * (CARN_PAD_NUDGE * (2.0D * fractal(blockX, blockZ, 48, 32) - 1.0D)
-                + CARN_PAD_GRAIN * (2.0D * fractal(blockX, blockZ, 24, 33) - 1.0D));
+        double far = pad[2] * 1.42D + 6.0D + CARN_TREAD * ((top - CARN_PAD_FLOOR) / (double) CARN_STEP);
+        if (Math.hypot(blockX - pad[0], blockZ - pad[1]) > far) return Integer.MIN_VALUE;
+        double out = carnOut(blockX, blockZ, pad);
         if (out <= 0.0D) return top;
         return top - CARN_STEP * (int) Math.floor(out / CARN_TREAD);
+    }
+
+    /** How far a column stands outside a pad's wandering outline, in blocks: its radius, cut a circle and then wandered. */
+    private static double carnOut(int blockX, int blockZ, int[] pad) {
+        double wander = pad[4] / 100.0D;
+        double run = Math.hypot(blockX - pad[0], blockZ - pad[1]);
+        double edge = pad[2] * (1.0D + wander * (CARN_PAD_LOBE * (2.0D * fractal(blockX, blockZ, 190, 31) - 1.0D)
+                + CARN_PAD_EDGE * (2.0D * fractal(blockX, blockZ, 70, 34) - 1.0D)));
+        return run - edge
+                + wander * (CARN_PAD_NUDGE * (2.0D * fractal(blockX, blockZ, 48, 32) - 1.0D)
+                + CARN_PAD_GRAIN * (2.0D * fractal(blockX, blockZ, 24, 33) - 1.0D));
+    }
+
+    /**
+     * The height the four lower pads' own flats ask for at a column: the lowest of their banks, in absolute height,
+     * or {@link Integer#MAX_VALUE} where none of them reaches it, which cuts nothing. The lowest is the ground a cut
+     * leaves where two banks cross, and a bank can only lower what it covers.
+     * <p>
+     * The pads were read as a raise alone, so the four lower ones did nothing: the castle's own ladder stands over
+     * Urugarth and Himbar, and Gath Wor and Balchorth are under the drawing. A flat is a cut as well as a fill, so
+     * each lower pad asks for its own top inside its outline and a bank climbing out of it at one step every fourteen
+     * blocks, and the shelf takes the lower of that and the mass. A pad's bank only ever lowers the ground it covers,
+     * so the castle's own ground is left alone above it.
+     */
+    private static int carnFlat(int blockX, int blockZ) {
+        int best = Integer.MAX_VALUE;
+        for (int index = 1; index < CARN_PADS.length; index++) {
+            int[] pad = CARN_PADS[index];
+            if (Math.hypot(blockX - pad[0], blockZ - pad[1]) > pad[2] * 1.42D + CARN_TREAD * 40.0D) continue;
+            int here = carnBank(blockX, blockZ, pad);
+            if (here < best) best = here;
+        }
+        return best;
+    }
+
+    /** One lower pad read as a flat: its top inside its outline, and the bank climbing out of it at the shelf's own rate. */
+    private static int carnBank(int blockX, int blockZ, int[] pad) {
+        double out = carnOut(blockX, blockZ, pad);
+        if (out <= 0.0D) return pad[3];
+        return pad[3] + CARN_STEP * (int) Math.floor(out / CARN_TREAD);
     }
 
     /**
@@ -1145,18 +1176,22 @@ public final class ArdaMap {
                 || blockZ < CARN_SWEEP_NORTH || blockZ > CARN_SWEEP_SOUTH) {
             return height;
         }
+        int made = height;
         int want = carnPad(blockX, blockZ);
-        if (want == Integer.MIN_VALUE) return height;
-        int lift = want - height;
-        if (lift <= 0) return height;
-        Shelf shelf = carnShelf();
-        double clear = shelf.dry(blockX, blockZ);
-        if (clear <= CARN_DRY_CLEAR || !shelf.kept(blockX, blockZ)) return height;
-        double taper = smooth(Math.min(1.0D, (clear - CARN_DRY_CLEAR) / (double) CARN_DRY_FADE));
-        double risen = lift * taper;
-        risen *= smooth(Math.min(1.0D, risen / CARN_FOOT_EASE));
-        int added = (int) Math.round(risen);
-        return added <= 0 ? height : height + added;
+        if (want != Integer.MIN_VALUE && want > height) {
+            Shelf shelf = carnShelf();
+            double clear = shelf.dry(blockX, blockZ);
+            if (clear > CARN_DRY_CLEAR && shelf.kept(blockX, blockZ)) {
+                double taper = smooth(Math.min(1.0D, (clear - CARN_DRY_CLEAR) / (double) CARN_DRY_FADE));
+                double risen = (want - height) * taper;
+                risen *= smooth(Math.min(1.0D, risen / CARN_FOOT_EASE));
+                int added = (int) Math.round(risen);
+                if (added > 0) made = height + added;
+            }
+        }
+        // The four lower pads are flats of their own, and the castle's own ground is never cut by one of them.
+        if (carnPad(blockX, blockZ, CARN_PADS[0]) == CARN_BASE) return made;
+        return Math.min(made, carnFlat(blockX, blockZ));
     }
     /**
      * How fast a fin's top falls from its ridge to its faces, in blocks per block.
