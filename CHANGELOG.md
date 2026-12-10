@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The tower's doorway stays open however thick the wall is.** The wall was laid through the tower's wall and only the
+          tower's 3 by 3 room was left alone, so a wall three thick reached the tunnel behind the door - the door stands
+          one block from the tower's centre and its tunnel runs two blocks on to the tower's outer face - and filled it
+          with stone. The doorway lane is now left clear too: the row on the door's side, from the centre out to the
+          tower's own depth and, past that, as deep as the wall thickens, so the way in is open at any thickness. The
+          wall still runs into the tower's wall either side of the door. **Not seen in a world:** compiled only - a
+          doorway has not been walked in a client.
 - **A wall's stones have short names, so four of them fit one command.** The owner's four stone ids ran to 269
           characters and chat cut the fourth off at its 256 cap. `towers` now takes short words after it -
           `stone`, `cobbled`, `mossy_cobbled`, `bricks`, `mossy_bricks`, `cracked`, `smooth` - each the mod's own block of

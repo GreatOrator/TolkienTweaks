@@ -24,6 +24,14 @@ at its 256 cap, so `towers` takes short words after it: `stone`, `cobbled`, `mos
 none is named. The owner's command reads in 154 characters with the same four stones. The words sit under `towers` and
 not beside the block arguments, so `gate` and `crown` still read as themselves. **Not seen in a world:** compiled only.
 
+**The tower's doorway is left clear, 10 December 2026.** The copy's door stands one block from the tower's centre, at
+x 5 of 0..8, and its tunnel runs two more blocks to the tower's outer face - x 6 and 7 are air at the door's two courses,
+and the floor outside is x 7 at the tower's base. A wall three thick lays at the rim, one inward and two inward, so the
+third cell stood in that tunnel and sealed the door. `Contours.TOWER_DOOR` is 3: `inTowers` now leaves the room (3 by 3)
+and the lane on the door's side clear, from the centre out to 3 and, past that, to the wall's own thickness, so the way in
+is open at any thickness. The wall still runs into the tower's wall either side of the door. **Not seen in a world:**
+compiled only.
+
 **Pick up here, 10 December 2026: the shelf's shape stands, and the owner's walk of the town's stair is the next thing.**
 Nothing is uncommitted; `main` is 66 commits ahead of `origin/main` and none of them is pushed. The build draws the
 recorded shape: five pads (the town's 152, Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140), 2 courses a step over

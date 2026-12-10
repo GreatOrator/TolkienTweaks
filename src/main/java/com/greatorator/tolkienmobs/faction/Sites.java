@@ -2705,7 +2705,8 @@ public final class Sites extends SavedData {
             List<Integer> towers = line.towers()
                     ? Contours.towerSpots(trace.stops().size(), gateAt, line.gate(), line.height(), line.steps())
                     : List.of();
-            Predicate<BlockPos> tower = towers.isEmpty() ? null : Contours.inTowers(trace.stops(), towers);
+            Predicate<BlockPos> tower = towers.isEmpty()
+                    ? null : Contours.inTowers(trace.stops(), towers, line.thickness());
             Contours.lay(level, trace.stops(), line.height(), line.thickness(), stones,
                     column -> byHand(column.getX(), column.getZ()) || (tower != null && tower.test(column)), trim);
             Contours.towers(level, trace.stops(), towers);

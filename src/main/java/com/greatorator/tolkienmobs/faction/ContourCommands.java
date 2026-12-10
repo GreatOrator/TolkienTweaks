@@ -58,8 +58,9 @@ import static com.greatorator.tolkienmobs.init.TolkienBlocks.COBBLED_MOUNTAIN_ST
  * {@code crown} adds the battlement course: a merlon on every other column above the top, of the wall's stone, of
  * slabs, or of stairs, with the gap beside it left open. It comes after the gate and before the stones.
  * {@code towers} stands the wall tower on each end of the wall, one every hundred columns, and one either side of the
- * gate three columns past the bottom step of its stair. The wall leaves the tower's own footprint alone, so the two meet
- * with no gap, and the Carn Dum copy of the tower carries no air, so it never clears the ground about it.
+ * gate three columns past the bottom step of its stair. The wall runs into the tower's own wall of the same stone, so
+ * the two meet with no gap, and leaves the tower's room and its doorway lane clear, so the door opens whatever the wall's
+ * thickness. The Carn Dum copy of the tower carries no air, so it never clears the ground about it.
  * <p>
  * One root, {@code /tmwall <from> <to> [level] [inset] [height] [thickness] [via <point>] [gate <point> <width> [arch]]
  * [crown [slabs|stairs]]
@@ -299,7 +300,7 @@ public final class ContourCommands {
         Contours.Trim trim = new Contours.Trim(gate, gateAt, arch, steps, crown, Contours.stairsOf(stones),
                 crown == Contours.Crown.SLAB ? Contours.slabsOf(stones) : stones);
         List<Integer> spots = towers ? Contours.towerSpots(trace.stops().size(), gateAt, gate, height, steps) : List.of();
-        Predicate<BlockPos> tower = spots.isEmpty() ? null : Contours.inTowers(trace.stops(), spots);
+        Predicate<BlockPos> tower = spots.isEmpty() ? null : Contours.inTowers(trace.stops(), spots, thickness);
         int stood = Contours.lay(level, trace.stops(), height, thickness, stones,
                 column -> tower != null && tower.test(column), trim);
         int raised = Contours.towers(level, trace.stops(), spots);

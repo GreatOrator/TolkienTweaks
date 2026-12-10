@@ -135,6 +135,11 @@ public final class Contours {
     public static final int TOWER_REACH = 4;
     /** How far a tower's own room reaches from its centre: its 3 by 3 inside, which the wall leaves to the tower. */
     public static final int TOWER_CORE = 1;
+    /**
+     * How far a tower's doorway runs from its centre: the door, the tunnel through its own wall, and the floor outside
+     * it. The lane along that line is kept clear of the wall however thick the wall is.
+     */
+    public static final int TOWER_DOOR = 3;
 
     /** One column of a traced rim: where it stands, and the way the wall thickens there. */
     public record Stop(int x, int z, int inwardX, int inwardZ, boolean thick) {
@@ -578,24 +583,31 @@ public final class Contours {
     }
 
     /**
-     * Whether a column stands in a tower's own room, which the wall leaves to the tower.
+     * Whether a column stands in a tower's own room or its doorway, which the wall leaves to the tower.
      * <p>
-     * Only the room is left alone: the wall runs on through the tower's wall, of the same stone, so the two meet and no
-     * gap stands between them. The tower is placed after the wall, so its own blocks settle where the two overlap, and its
-     * door - on the inside face - is left clear.
+     * The room is the tower's 3 by 3 inside. The doorway is the lane on the door's side: the tower's door opens into the
+     * shelf, so the wall thickens straight across that lane, and a wall of three courses and three thick reaches the
+     * tunnel the door opens through. The lane is left clear for the tower's own depth and, past that, as deep as the wall
+     * thickens, so the way in through the door is open whatever thickness is asked for.
+     * <p>
+     * Every other column is the wall's, laid through the tower's wall of the same stone, so the two meet and no gap
+     * stands between them. The tower is placed after the wall, so its own blocks settle where the two overlap.
      */
-    public static Predicate<BlockPos> inTowers(List<Stop> stops, List<Integer> spots) {
-        List<int[]> centres = new ArrayList<>(spots.size());
+    public static Predicate<BlockPos> inTowers(List<Stop> stops, List<Integer> spots, int thickness) {
+        List<int[]> towers = new ArrayList<>(spots.size());
         for (int index : spots) {
             Stop stop = stops.get(index);
-            centres.add(new int[] {stop.x(), stop.z()});
+            towers.add(new int[] {stop.x(), stop.z(), stop.inwardX(), stop.inwardZ()});
         }
+        int lane = Math.max(TOWER_DOOR, thickness - 1);
         return column -> {
-            for (int[] centre : centres) {
-                if (Math.abs(column.getX() - centre[0]) <= TOWER_CORE
-                        && Math.abs(column.getZ() - centre[1]) <= TOWER_CORE) {
-                    return true;
-                }
+            for (int[] tower : towers) {
+                int dx = column.getX() - tower[0];
+                int dz = column.getZ() - tower[1];
+                if (Math.abs(dx) <= TOWER_CORE && Math.abs(dz) <= TOWER_CORE) return true;
+                int along = dx * tower[2] + dz * tower[3];
+                int across = dx * tower[3] - dz * tower[2];
+                if (across == 0 && along >= 0 && along <= lane) return true;
             }
             return false;
         };
@@ -606,8 +618,8 @@ public final class Contours {
      * the tower stands on.
      * <p>
      * The Carn Dum copy carries no air, so a tower writes its own blocks and never clears the ground or the wall about it.
-     * The wall leaves only the tower's room alone ({@link #inTowers(List, List)}), so the wall runs into the tower's wall and no gap
-     * is left between them.
+     * The wall leaves only the tower's room and its doorway alone ({@link #inTowers(List, List, int)}), so the wall runs
+     * into the tower's wall, no gap is left between them, and the door still opens.
      *
      * @return the towers stood
      */
