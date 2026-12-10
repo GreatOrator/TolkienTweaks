@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 
 
+- **The shelf's ground is drawn bare, as the base every plan is a copy of.**
+          `docs/images/carn-dum-shelf-base.png` is the whole mass at one pixel to the block with the split mountain on
+          it and nothing else - no grid, no places, no footprint, no lettering - and `tools/carn_shelf_sheet.py` writes
+          it before the marked sheet over the same window, so a copy of it registers with `carn-dum-shelf-now.png`.
 - **The cleared ground is ready for the owner's look, and the docs say what each pad reads.** The box is still
           clear - 0 chunks to take out of x 3,536..4,927 by z -8,928..-7,265 - the castle keeps no `sites.dat` record,
           so the world re-seats it on the new shelf, and `/tmtp carndum` lands on the apron's south at 4,336, 158,

@@ -130,6 +130,11 @@ world will seat them at, and a grid every 100 blocks lets a placement be read of
 rules as `ArdaMap` - the pads, the steps, the eased foot, the hold-off from drawn water and the crag - on
 `arda_ground`'s drawing, so the heights are within a course or two rather than exact.
 
+**The base sheet is the original, 10 December 2026.** `docs/images/carn-dum-shelf-base.png` is the same window with
+nothing drawn on it - no grid, no places, no footprint, no lettering - so a plan is a copy of it and every copy
+registers with the marked sheet. `tools/carn_shelf_sheet.py` writes it first, then draws the marked one over the same
+ground.
+
 | place | its pad's top | the drawn ground | the ground now |
 |---|---|---|---|
 | the castle | 152 | 87 | **152** |

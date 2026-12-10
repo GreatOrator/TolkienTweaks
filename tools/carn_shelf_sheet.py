@@ -3,9 +3,11 @@
 
     python tools/carn_shelf_sheet.py
 
-Writes `docs/images/carn-dum-shelf-now.png` - the whole mass at one pixel to the block, with the nine places, the
-town's footprint, the slot and a grid every 100 blocks to plan a placement against - and
-`docs/images/carn-dum-crag-shelf.png`, the crag close up with a section across the fins and one along the slot.
+Writes `docs/images/carn-dum-shelf-base.png` - the whole mass at one pixel to the block, the shelf and the split
+mountain and nothing drawn on them, which is the sheet a plan is a copy of - and `docs/images/carn-dum-shelf-now.png`,
+the same ground with the nine places, the town's footprint, the slot and a grid every 100 blocks to plan a placement
+against - and `docs/images/carn-dum-crag-shelf.png`, the crag close up with a section across the fins and one along the
+slot.
 
 Both read the rules `ArdaMap` reads: the five pads and their steps, the eased foot, the hold-off from drawn water,
 the one piece of the mass that is kept, and the crag's fins and slot. Nothing here is invented, so a sheet is the
@@ -220,6 +222,14 @@ def font(size):
         return ImageFont.load_default()
 
 
+def base_sheet(drawn, height, water):
+    """The ground alone, with nothing drawn on it: the sheet every plan is a copy of."""
+    picture = paint(height, water, drawn)
+    image = Image.fromarray(np.uint8(np.clip(picture, 0, 255)))
+    image.save(ROOT / "docs/images/carn-dum-shelf-base.png")
+    print("wrote docs/images/carn-dum-shelf-base.png (%d x %d)" % (image.width, image.height))
+
+
 def wide_sheet(drawn, height, water):
     x0, z0, wide, deep = WINDOW
     picture = paint(height, water, drawn)
@@ -322,6 +332,7 @@ def crag_sheet(drawn, height, water):
 
 def main():
     drawn, shelf, height, water = ground(*WINDOW)
+    base_sheet(drawn, height, water)
     wide_sheet(drawn, height, water)
     raised = height > drawn
     rows, cols = np.nonzero(raised)
