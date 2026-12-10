@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+- **A curtain wall falls to the ground column by column, so its top follows the contour.** A plain run and a bastion
+          stand on their own highest column, then every column of the piece is dropped to the ground under it, so a wall
+          crossing a slope steps with the hill and not once every eighteen blocks. A gate is never draped, because its
+          doorway is one level through stone, and a run with a column that would drop more than six courses keeps
+          today's stepped line. **Not seen in a world:** compiled only.
 - **The town's rim is a stair, not a wall.** The pads' cut met the town's 152 in a 14-course wall at Urugarth's
           side and 18 at Himbar's. The cut may now stand no more than a step below the town's ground for every seven blocks
           outside it (`CARN_RIM` 7), so the plateau ends in terraces and the worst step on any line out of the town is 2

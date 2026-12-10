@@ -636,6 +636,22 @@ public final class Sites extends SavedData {
     /** How far the fill is allowed to reach when the ground under a footprint falls away badly. */
     private static final int UNDERPIN_MAX = 24;
     /**
+     * How far one column of a curtain piece may drop to its own ground, in courses.
+     * <p>
+     * The owner asked on 10 December 2026 for a wall to fall to the ground like sand, so its top follows the contour
+     * of the hill and not the run's own seat. Every column of a run and a bastion is dropped to the earth under it; a
+     * column that would drop deeper than this would hang a buttress with a hole beside it, so that run keeps today's
+     * stepped line instead.
+     */
+    private static final int DRAPE_LIMIT = 6;
+    /**
+     * The curtain pieces that are draped: the plain run and the bastion, which carry no way in.
+     * <p>
+     * A gate is never draped. Its doorway is one level through stone, so a column dropped on its own would break the
+     * way in, and a gate stands on the ground it was seated on.
+     */
+    private static final Set<String> DRAPED = Set.of(URUGARTH_RUN, URUGARTH_CORNER);
+    /**
      * How far out the foot of a fill steps, in blocks, and the most courses one step is built down.
      * <p>
      * A fill that stops at the footprint's own edge ends in a square lip of dirt standing off the ground, which is
@@ -2125,6 +2141,11 @@ public final class Sites extends SavedData {
      * lines walks the pin's own block, and then this pass lays it and the pinned path leaves it alone: one path a
      * piece. A quarter-turned piece is measured by its turned footprint, so its own x and z swap, and it is looked for
      * turned as well, which is what keeps a run from being laid twice on the next approach.
+     * <p>
+     * A plain run and a bastion are also draped, on the owner's ask of 10 December 2026: the piece stands on its own
+     * highest column, and every column of it is then dropped to the ground under that column, so the wall follows the
+     * contour of the hill and its top with it rather than stepping once a run. A gate is never draped, and a run with a
+     * column that would drop more than {@link #DRAPE_LIMIT} courses is left as the stepped line lays it.
      */
     private static void curtain(ServerLevel level, ServerPlayer player) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
@@ -2151,10 +2172,25 @@ public final class Sites extends SavedData {
                         if (seated == null) continue;
                         at = seated.corner();
                     }
+                    // A plain run and a bastion are draped: the piece stands on its own highest column, and every
+                    // column of it is then dropped to the ground under that column, so the wall follows the hill and its
+                    // top with it rather than stepping once a run. A run that would drop a column deeper than the limit
+                    // is left as the stepped line lays it.
+                    int[] grounds = null;
+                    if (DRAPED.contains(structure) && !seat.doorway()) {
+                        grounds = columnGrounds(level, corner, piece.size(), ownBlocks(level, structure), cursor);
+                        Integer highest = drapeSeat(grounds);
+                        if (highest == null) {
+                            grounds = null;
+                        } else {
+                            at = new BlockPos(at.getX(), highest, at.getZ());
+                        }
+                    }
                     // A build that brought its own dressing is not swept, here or on the pinned path: the hill over a
                     // hold mouth is the drawing's, and scraping it off the face would cut a shelf where the slope should
                     // be.
-                    lay(level, structure, piece, at, spot.turn(), UNDERPIN_DEPTH, !SELF_DRESSED.contains(structure));
+                    lay(level, structure, piece, at, spot.turn(), grounds == null ? UNDERPIN_DEPTH : 0,
+                            !SELF_DRESSED.contains(structure), grounds);
                     // A wall's toe is laid once round the wall and not around each of its runs: the run's own box is
                     // kept here and handed to {@link #toe} with the rest of its wall.
                     if (TOE_WHOLE.contains(structure)) {
@@ -2519,11 +2555,26 @@ public final class Sites extends SavedData {
     }
 
     /**
+     * {@link #lay} with the ground under every column of the footprint, for a piece that is draped: the piece stands
+     * on its own highest column and each of its columns is then dropped to the earth under that column.
+     */
+    private static boolean lay(ServerLevel level, String structure, Piece piece, BlockPos corner, Rotation turn,
+                               int underpinTo, boolean sweepAfter, int[] grounds) {
+        return lay(level, structure, piece, corner, turn, underpinTo, sweepAfter, Integer.MIN_VALUE, grounds);
+    }
+
+    /** {@link #lay} with no column grounds: the piece keeps the seat it is given. */
+    private static boolean lay(ServerLevel level, String structure, Piece piece, BlockPos corner, Rotation turn,
+                               int underpinTo, boolean sweepAfter, int groundAt) {
+        return lay(level, structure, piece, corner, turn, underpinTo, sweepAfter, groundAt, null);
+    }
+
+    /**
      * {@link #lay} with the lowest ground the caller measured under the footprint. The fill stops there, so a
      * piece's plinth reaches the hill and never a storey of some earlier copy below it.
      */
     private static boolean lay(ServerLevel level, String structure, Piece piece, BlockPos corner, Rotation turn,
-                               int underpinTo, boolean sweepAfter, int groundAt) {
+                               int underpinTo, boolean sweepAfter, int groundAt, @Nullable int[] grounds) {
         Vec3i size = piece.size();
         // The caller gives the box's own low corner; a turn carries the box back from where it is placed, so the
         // placing block is worked out from that corner and the turn.
@@ -2544,9 +2595,79 @@ public final class Sites extends SavedData {
         StructurePlaceSettings settings = laying(structure);
         settings.setRotation(turn);
         piece.template().placeInWorld(level, pivot, pivot, settings, level.getRandom(), 2);
+        if (grounds != null) drape(level, corner, size, corner.getY(), grounds, ownBlocks(level, structure));
         if (sweepAfter) sweep(level, corner, size, structure, true);
         LAID.add(key);
         return true;
+    }
+
+    /**
+     * The base course every column of a piece would stand in at its own ground, read before the piece is laid.
+     * <p>
+     * A column reads {@link Integer#MIN_VALUE} where there is no ground to stand on - water, or a column buried in
+     * stone - and that column keeps the piece's own seat.
+     */
+    private static int[] columnGrounds(ServerLevel level, BlockPos corner, Vec3i size, Set<String> own,
+                                       BlockPos.MutableBlockPos cursor) {
+        int[] grounds = new int[size.getX() * size.getZ()];
+        for (int dx = 0; dx < size.getX(); dx++) {
+            for (int dz = 0; dz < size.getZ(); dz++) {
+                int ground = ground(level, corner.getX() + dx, corner.getZ() + dz, cursor, own);
+                grounds[dx * size.getZ() + dz] = ground == Integer.MIN_VALUE ? Integer.MIN_VALUE : ground - 1;
+            }
+        }
+        return grounds;
+    }
+
+    /**
+     * The seat a draped piece stands on: the base course of its own highest column, or null when one column of it
+     * would drop more than {@link #DRAPE_LIMIT} courses to reach its ground.
+     */
+    @Nullable
+    private static Integer drapeSeat(int[] grounds) {
+        int highest = Integer.MIN_VALUE;
+        for (int base : grounds) {
+            if (base != Integer.MIN_VALUE) highest = Math.max(highest, base);
+        }
+        if (highest == Integer.MIN_VALUE) return null;
+        for (int base : grounds) {
+            if (base != Integer.MIN_VALUE && highest - base > DRAPE_LIMIT) return null;
+        }
+        return highest;
+    }
+
+    /**
+     * Drops every column of a placed piece to the ground under that column, so the wall follows the contour and its
+     * top with it.
+     * <p>
+     * Each column's own blocks are taken out from its foot up and set back down the drop, so the piece's lowest course
+     * stands in that column's top ground block and its highest course follows. Only the piece's own block names move: a
+     * trunk or a boulder standing in the column is left for the sweep that follows. A block entity would not move with
+     * its block, so the pieces this is asked of are the plain run and the bastion, which carry none.
+     */
+    private static void drape(ServerLevel level, BlockPos corner, Vec3i size, int base, int[] grounds,
+                              Set<String> own) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        BlockPos.MutableBlockPos there = new BlockPos.MutableBlockPos();
+        for (int dx = 0; dx < size.getX(); dx++) {
+            for (int dz = 0; dz < size.getZ(); dz++) {
+                int ground = grounds[dx * size.getZ() + dz];
+                if (ground == Integer.MIN_VALUE) continue;
+                int drop = base - ground;
+                if (drop <= 0) continue;
+                int x = corner.getX() + dx;
+                int z = corner.getZ() + dz;
+                for (int dy = 0; dy < size.getY(); dy++) {
+                    cursor.set(x, base + dy, z);
+                    BlockState state = level.getBlockState(cursor);
+                    if (state.isAir()) continue;
+                    if (!own.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString())) continue;
+                    level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                    there.set(x, base + dy - drop, z);
+                    level.setBlock(there, state, 2);
+                }
+            }
+        }
     }
 
     /** The key a piece is remembered under for this session: what it is, where its corner is, and how it is turned. */

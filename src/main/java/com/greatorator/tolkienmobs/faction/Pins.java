@@ -471,7 +471,8 @@ public final class Pins extends SavedData {
      * <p>
      * The y is not here. The ground says it: {@code Sites.curtain} reads the highest ground under each run's own
      * turned footprint, which is what the hand table used to carry, so a run stands on the ground it crosses and no
-     * number can go stale when the country is made again.
+     * number can go stale when the country is made again. A plain run and a bastion are then draped, column by
+     * column, to the ground under each column, so the wall follows the contour and not just its runs.
      */
     public record Line(String wall, int fromX, int fromZ, int toX, int toZ, int step, Rotation turn) {
         /** One piece standing at one spot, turned there. */

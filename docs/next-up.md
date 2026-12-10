@@ -15,6 +15,14 @@ clear took 2,899 chunks and the castle's record out of `sites.dat` (61 to 60, `r
 and `sites-before-20261210-032007.dat`), a dry run reports 0 chunks in the box and 0 castle records, and the four
 clears it took are in `docs/carn-dum-look.md`.
 
+**Walls fall to the ground, 10 December 2026.** On the owner's ask, a plain curtain run and a bastion are draped: the
+piece stands on its own highest column, then each of its columns is dropped to the ground under that column, so the wall
+follows the hill and its top with it instead of stepping once every eighteen blocks. The gate is not draped, because its
+doorway is one level through stone, and a run with a column that would drop more than six courses (`DRAPE_LIMIT`, in
+`Sites`) keeps today's stepped line. The drape moves only a piece's own block names, so a trunk in a column waits for the
+sweep. It applies where a curtain is walked, and the box the owner is laying by hand is skipped by that pass, so the walls
+inside it will not change until he places them himself. **Not seen in a world:** compiled only.
+
 **To look at it:** `./gradlew runClient` (it runs from the source, so do not use `build/libs`), load `Chapter 2`,
 `/tmtp carndum` onto the apron's south at 4,336, 158, -7,823, then walk out of the town to each pad. **What to judge:**
 that each walk down from the town 152 is a stair you can take and no cliff is left on any side; that the plateau, the
