@@ -6,6 +6,52 @@ then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-
 
 ## Still open
 
+**Pick up here, 10 December 2026: the shelf's shape stands, and the owner's walk of the town's stair is the next thing.**
+Nothing is uncommitted; `main` is 66 commits ahead of `origin/main` and none of them is pushed. The build draws the
+recorded shape: five pads (the town's 152, Urugarth 138, Himbar 134, Gath Wor 144, Balchorth 140), 2 courses a step over
+14 blocks, the outline's wander, the foot eased over its last 12 courses, nothing raised inside 8 blocks of drawn water,
+and the town's rim a stair of one step per seven blocks (`CARN_RIM`). The box was cleared (5,449 chunks,
+`run/chunk-trim-backup/20261209-191118`) and the castle's record taken out of `sites.dat`
+(`sites-before-20261209-191118.dat`), but a client was open on `Chapter 2` and saved at 19:20 and 19:30: it rewrote the
+region files and put the castle's record back, 61 records. **So the box and `sites.dat` must both be done again with the
+client closed before the ground is looked at.**
+
+**To look at it:** `./gradlew runClient` (it runs from the source, so do not use `build/libs`), load `Chapter 2`,
+`/tmtp carndum` onto the apron's south at 4,336, 158, -7,823, then walk out of the town to each pad. **What to judge:**
+that each walk down from the town 152 is a stair you can take and no cliff is left on any side; that the plateau, the
+apron and the crag's slot floor still read 152; that Gath Wor reads 144 and Balchorth 140; that Himbar's 134 flat is
+wide enough for the pieces, its centre now reading 144 on the stair; and that the foot still joins the plain.
+
+**Three choices are still the owner's, and each is one change:** if the stair reads wrong, take it from the town's apron
+instead - every pad keeps its whole flat and its centre, but the 152 plateau shrinks to the apron and the rest of the
+200-block disc becomes terraces; if a pad's bank reads as a wall, give the bank its own rate constant, because
+`CARN_STEP` and `CARN_TREAD` are shared with the shelf's ladder; if Himbar's crescent is too small, move Himbar's pad
+some 60 blocks east so its centre is flat again, which moves the pieces pinned there.
+
+**Where the numbers live.** `ArdaMap`: `CARN_BASE` 152, `CARN_X`/`CARN_Z`/`CARN_WIDE`/`CARN_DEEP` (the 145 by 169
+footprint), `CARN_APRON` 8 with `CARN_APRON_WANDER` 6 (noise `fractal(x, z, 24, 35)`), the five `CARN_PADS` rows
+(centre x, centre z, radius, top, apron flag), `CARN_STEP` 2, `CARN_TREAD` 14, `CARN_RIM` 7, `CARN_FOOT_EASE` 12 and the
+`CARN_SWEEP_` set; `carnPad`/`carnApronOut`/`carnOut`/`carnFlat`/`carnBank` read a column's level, and `carnDumShelf`
+makes the ground, with `carnDumCrag` over it. `tools/carn_shelf_sheet.py` mirrors every rule: `py -3 -P
+tools/carn_shelf_sheet.py` redraws `docs/images/carn-dum-shelf-base.png` (the bare original, never mark it),
+`carn-dum-shelf-pads.png` (each flat outlined and named with its level, on a 100-block grid), `carn-dum-shelf-now.png`
+(the nine places, the footprint and the slot) and `carn-dum-crag-shelf.png` (the crag and its two sections).
+
+**To clear the ground again after a shape change:** close the client and check that the region files' times have
+stopped (`run/saves/Chapter 2/dimensions/tolkienmobs/arda/region`; if the trim prints `runs off its own end`, the client
+is still writing - close it and run the trim again), then `py -3 -P tools/chunk_trim.py --world
+"run/saves/Chapter 2" --box 3536,4927,-8928,-7265 --apply`, then `py -3 -P tools/sites_drop.py
+"run/saves/Chapter 2/dimensions/minecraft/overworld/data/tolkienmobs/sites.dat"
+run/chunk-trim-backup/sites-before-<time>.dat` to take the castle's record out; `--dry` on either shows what it would
+take. Both tools back up what they rewrite.
+
+**How this repo is worked.** The repo is `TolkienTweaks/`; `G:\GitHub\MC1_21_x` itself is not one. Commit to `main`,
+never push, one CHANGELOG bullet per change, and never `git add .` - the Argonath schematic under `Templates/schematics`
+is the owner's and stays untracked. "Verified" means `./gradlew compileJava -x createMinecraftArtifacts --offline -q`
+exits 0, and a look in a world is always written as **Not seen in a world:** until the owner has seen it. `CHANGELOG.md`
+and the Java files are CRLF, so patch them with a written Python script in `.build/tmp` and delete the script after; the
+owner's templates and art are not edited without asking.
+
 **Carn Dum is being laid by hand, 9 December 2026: the area is cleared and only the castle is raised there.** The owner
 has seen the castle and is rebuilding Angmar's layout piece by piece in a world with structure blocks. `Sites.byHand`
 holds the box x 3,500..4,700 by z -8,200..-6,700, and every pass that would stand something there asks it first: a pinned
