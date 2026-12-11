@@ -160,9 +160,9 @@ at 4,336, 158, -7,823, so a client on this build makes the ground above and seat
 Every pad is a flat now, read as a cut as well as a fill. The owner asked for Urugarth and Himbar to have levels of
 their own, and for the castle's pad to stay exactly as it is.
 
-- **A pad's flat is its own top inside its own outline, and a bank outside it.** The bank climbs one step of two
-  courses every fourteen blocks until it meets the mass, the same rate the shelf's steps fall at, so a pad cut into a
-  hillside has a stepped bank like a bench.
+- **A pad's flat is its own top inside its own outline, and a bank outside it.** The bank climbed one step of two
+  courses every fourteen blocks until it met the mass, the same rate the shelf's steps fall at. It is a six-course
+  face since 10 December 2026, and the old rate beyond that: see *The pads stand on a hard edge* below.
 - **Where two banks cross, the lower is the ground.** A cut leaves the lowest surface, and a bank only ever lowers
   what it covers, so no bank can raise ground or open a pit beside its flat.
 - **The castle's own ground is never cut.** Its footprint, its wandering apron and its whole pad read 152 whatever the
@@ -179,6 +179,33 @@ their own, and for the castle's pad to stay exactly as it is.
   edge of each flat is now that far below the plateau: Urugarth's flat keeps its centre, and Himbar's begins some 63
   blocks east of the plateau, so the pad's centre reads 144 on the stair and its 134 flat is the crescent beyond it.
 - **The mass still stands inside the cleared box:** the raised ground runs x 3,563..4,912 by z -8,898..-7,300.
+
+### The pads stand on a hard edge, and the gate has its way, 10 December 2026
+
+The owner asked for the four lower pads to be hard-topped - a flat that ends in a short cliff instead of a bank
+smoothed down into the hillside - and for the ground in front of the gate to come down to the next pad's level as a
+way he can walk.
+
+- **A pad's edge is a six-course face now.** The bank rose one step of two courses every fourteen blocks, so the cut
+  planed the hill down into a long shallow bowl and no pad read as a shelf. It now stands two courses a block for three
+  blocks at the outline - a six-course face - and climbs at the old rate beyond it.
+- **The face is six courses, not the height of the hill.** A bank that climbed until it met the mass read as a quarry
+  where a pad is cut into high ground: at Gath Wor it left a face fifty-eight courses tall, with the ground under it at
+  206. At six the pad keeps its shelf, and the hill above it stays the hill.
+- **What it changes:** 38,132 columns of ground, none of them by more than six courses, and each flat a little smaller -
+  Urugarth 38,004 columns to 36,632, Himbar 27,494 to 24,551, Gath Wor 59,986 to 58,416, Balchorth 33,625 to 32,211.
+- **The gate has a way, and it is ground.** A corridor five blocks wide runs south from the recorded wall's gate at
+  4,319, -7,819, one course down every six blocks - steps of one course, so it walks up as well as down - from the
+  town's 152 to Urugarth's 138 in 84 blocks, then level for eight more, where the hillside has come down to meet it. It
+  cuts at most two courses and stands at most four proud, all of it read by `ArdaMap.carnWay`, and nothing laid as
+  blocks.
+- **The way is keyed to the gate.** The corridor's column and its level are the two numbers the recorded contour
+  line's gate names (`Contours.LINES`), so a gate that moves takes its way with it; it is the first thing
+  `carnDumShelf` answers inside its sweep, and a column off the corridor reads the shelf's own ground.
+- **The sheets are drawn again** from the same rules - `docs/images/carn-dum-shelf-pads.png` and its three siblings -
+  so the marked flat edges are the new pad edges.
+
+**Not seen in a world:** the ground here is the drawing's, read through the rules; no chunk has made it.
 
 ### The fins as ridges, 10 December 2026
 

@@ -890,6 +890,19 @@ public final class ArdaMap {
      */
     private static final int CARN_RIM = 7;
     /**
+     * How fast the short cliff at a pad's own edge climbs, in courses for each block of run, and how tall the face is.
+     * <p>
+     * A pad's edge was a bank rising one step of {@link #CARN_STEP} every {@link #CARN_TREAD} blocks - a course of
+     * climb every seven blocks - so the cut planed the hillside down into a long shallow bowl and no pad read as a
+     * shelf. The owner asked for hard-topped pads with a short cliff at each edge. The bank now stands a
+     * {@link #CARN_LIP} face at the outline, two courses a block over three blocks, and climbs at the old rate beyond
+     * it. A face as tall as the hill is not the answer: Gath Wor is cut into ground that stands sixty courses over it,
+     * and a bank that climbed to the mass there left a quarry wall, so the face is a fixed six courses and the hill
+     * above it is the hill.
+     */
+    private static final int CARN_CLIFF = 2;
+    private static final int CARN_LIP = 6;
+    /**
      * The shelf's five pads, as x, z, radius, the height the pad's top stands at, how much of the outline's wander the
      * pad takes, and whether it carries the town's apron.
      * <p>
@@ -1168,11 +1181,49 @@ public final class ArdaMap {
         return best;
     }
 
-    /** One lower pad read as a flat: its top inside its outline, and the bank climbing out of it at the shelf's own rate. */
+    /**
+     * One lower pad read as a flat: its top inside its outline, a short cliff at its edge, and the old bank beyond it.
+     */
     private static int carnBank(int blockX, int blockZ, int[] pad) {
         double out = carnOut(blockX, blockZ, pad);
         if (out <= 0.0D) return pad[3];
-        return pad[3] + CARN_STEP * (int) Math.floor(out / CARN_TREAD);
+        double face = CARN_LIP / (double) CARN_CLIFF;
+        int lip = Math.min(CARN_LIP, CARN_CLIFF * (int) Math.floor(out));
+        int beyond = CARN_STEP * (int) Math.floor(Math.max(0.0D, out - face) / CARN_TREAD);
+        return pad[3] + lip + beyond;
+    }
+
+    /**
+     * The way out of Carn Dum's gate: a five-block road off the wall's own gate, one course down for every six blocks
+     * of run, to the first pad below it.
+     * <p>
+     * The gate is the one the recorded contour wall wears, 4,319, -7,819 on the shelf's south front, and the ground
+     * off it falls by the town's rim stair - two courses every seven blocks, which a player cannot walk up. The way is
+     * the gate's own road: a corridor five blocks wide that leaves the wall at the town's own {@link #CARN_BASE} and
+     * steps down one course every six blocks, level at Urugarth's flat for its last eight, so the walk in and out needs
+     * no jump. It is ground and not blocks - the shelf's heights carry it - so it cuts the terraces where it stands
+     * under them and stands a course or two proud where the ground falls away, and nothing is laid.
+     * <p>
+     * The corridor runs south, the way the wall's gate opens, and ends where the ground has come down to the pad's own
+     * top, so its foot meets the hillside with no step. A column off the corridor answers
+     * {@link Integer#MIN_VALUE}, which leaves the ground as the shelf makes it.
+     */
+    private static final int CARN_WAY_X = 4319;
+    private static final int CARN_WAY_Z = -7819;
+    private static final int CARN_WAY_WIDE = 5;
+    private static final int CARN_WAY_TREAD = 6;
+    /** How many blocks the way runs level at the pad's top before it ends and gives the ground back. */
+    private static final int CARN_WAY_LEVEL = 8;
+
+    private static int carnWay(int blockX, int blockZ) {
+        if (Math.abs(blockX - CARN_WAY_X) > CARN_WAY_WIDE / 2) return Integer.MIN_VALUE;
+        int run = blockZ - CARN_WAY_Z;
+        if (run < 0) return Integer.MIN_VALUE;
+        int foot = CARN_PADS[1][3];
+        int far = (CARN_BASE - foot) * CARN_WAY_TREAD;
+        if (run >= far + CARN_WAY_LEVEL) return Integer.MIN_VALUE;
+        if (run >= far) return foot;
+        return CARN_BASE - run / CARN_WAY_TREAD;
     }
 
     /**
@@ -1188,6 +1239,9 @@ public final class ArdaMap {
                 || blockZ < CARN_SWEEP_NORTH || blockZ > CARN_SWEEP_SOUTH) {
             return height;
         }
+        // The way out of the gate is ground of its own: it cuts the terraces under it and fills the hollows over it.
+        int way = carnWay(blockX, blockZ);
+        if (way != Integer.MIN_VALUE) return way;
         int made = height;
         int want = carnPad(blockX, blockZ);
         if (want != Integer.MIN_VALUE && want > height) {

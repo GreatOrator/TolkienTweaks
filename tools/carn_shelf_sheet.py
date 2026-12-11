@@ -40,6 +40,8 @@ PADS = (
 )
 LOBE, EDGE, NUDGE, GRAIN = 0.30, 0.12, 3.0, 1.5
 STEP, TREAD, EASE = 2, 14, 12
+CLIFF, LIP = 2, 6  # the short cliff at a pad's edge: courses a block, and the face's height
+WAY_X, WAY_Z, WAY_WIDE, WAY_TREAD, WAY_LEVEL = 4319, -7819, 5, 6, 8
 DRY_CLEAR, DRY_FADE, PAD_FLOOR, CELL, APRON = 8, 40, 40, 8, 8
 APRON_WANDER = 6.0
 RIM = 7
@@ -138,7 +140,9 @@ def flat_field(x, z):
     for pad in PADS[1:]:
         centre_x, centre_z, radius, top = pad[0], pad[1], pad[2], pad[3]
         out = out_field(x, z, pad)
-        bank = np.where(out <= 0.0, float(top), top + STEP * np.floor(np.maximum(out, 0.0) / TREAD))
+        lip = np.minimum(LIP, CLIFF * np.floor(np.maximum(out, 0.0)))
+        beyond = STEP * np.floor(np.maximum(0.0, out - LIP / CLIFF) / TREAD)
+        bank = np.where(out <= 0.0, float(top), top + lip + beyond)
         near = np.hypot(x - centre_x, z - centre_z) <= radius * 1.42 + TREAD * 40.0
         best = np.minimum(best, np.where(near, bank, 1e9))
     return best
@@ -222,6 +226,13 @@ def ground(x0, z0, wide, deep):
     outside = np.maximum(0.0, np.minimum(out_field(XX, ZZ, PADS[0]), apron_out(XX, ZZ)))
     stair = BASE - STEP * np.floor(outside / RIM)
     shelf = np.where(cut < shelf, np.maximum(ground, stair), ground)
+    # the way out of the gate: ground of its own, one course down every six blocks, cut and filled
+    foot = PADS[1][3]
+    far = (BASE - foot) * WAY_TREAD
+    along = ZZ - WAY_Z
+    way = np.where(along < far, BASE - np.floor(np.maximum(along, 0) / WAY_TREAD), foot)
+    on = (along >= 0) & (along < far + WAY_LEVEL) & (np.abs(XX - WAY_X) <= WAY_WIDE // 2)
+    shelf = np.where(on, way, shelf)
     return drawn, shelf, crag(XX, ZZ, shelf), water_at(XX, ZZ)
 
 

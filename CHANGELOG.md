@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The four lower pads stand on a hard edge.** Their bank planed the hillside down at one course in seven, so a
+          pad's flat ran into the ground as a long shallow bowl. Each outline now wears a six-course face - two courses a
+          block for three blocks - and the old rate beyond it, so a shelf ends where its outline does. A face as tall as the
+          hill was tried and dropped: at Gath Wor, where a pad is cut into high ground, it stood fifty-eight courses.
+          38,132 columns of ground change, none by more than six courses. **Not seen in a world:** compiled only.
+- **The gate has a way down to the first pad, and it is ground.** `ArdaMap.carnWay` carries a five-block corridor
+          south from the recorded wall's gate at 4,319, -7,819, one course down every six blocks from the town's 152 to
+          Urugarth's 138, then eight blocks level where the hillside meets it. Its floor never steps more than one course,
+          so it walks both ways; it cuts at most two courses and stands at most four proud. Nothing is laid as blocks.
+          **Not seen in a world:** compiled only.
 - **A world keeps the old tower pads until they are cleared, so there is a script for them.**
           `tools/clear_tower_pads.py` finds the stray stone by what it is - cobbled mountain stone with no wood over it,
           outside every tower's own 9 by 9 - prints every patch it would take out, and writes nothing without `--apply`.
