@@ -101,6 +101,14 @@ public final class Sites extends SavedData {
     private static final Logger LOGGER = LoggerFactory.getLogger(Sites.class);
 
     /**
+     * Whether the chapter's builds are raised at all. The owner asked on 11 December 2026 to see the drawing's own
+     * ground on its own, so this stands the whole building pass down: the terraces, the curtain, the contour walls and
+     * rings, the plots, the scenery and the stones are all skipped, and a cleared box grows back as terrain and nothing
+     * else. Set it back to true to raise the chapter again.
+     */
+    public static final boolean BUILDS = false;
+
+    /**
      * The tent a camp errand pitches: the world generator's own canvas, cut as a piece of its own and
      * raised where the errand is taken. The campaign's own camp is {@link #BARACHENS_CAMP}.
      */
@@ -1630,6 +1638,7 @@ public final class Sites extends SavedData {
     private static void scenery(ServerPlayer player) {
         if (!(player.level() instanceof ServerLevel level)) return;
         if (!TolkienDimensions.ARDA.equals(level.dimension())) return;
+        if (!BUILDS) return;
         terraces(level, player);
         curtain(level, player);
         contours(level, player);

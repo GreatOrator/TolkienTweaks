@@ -245,6 +245,7 @@ public final class Dressing {
 
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
+        if (!Sites.BUILDS) return;
         ServerLevel level = event.getServer().getLevel(TolkienDimensions.ARDA);
         if (level == null) return;
         // A city the world has not raised for itself is raised from its pin as a player comes to the valley, the same

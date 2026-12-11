@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The builds stand down, so the ground can be seen on its own.** The owner asked on 11 December 2026 for Carn Dum to be
+          reset to terrain only. `Sites.BUILDS` is false now, and the whole building pass returns early: the terraces, the
+          curtain, the contour lines and rings, the plots, the scenery and the standing stones are all skipped. The roads
+          that begin on a chunk load and on the server tick wait too, and so does the city dressing. The box is cleared
+          again: 5,690 chunks out of x 3,536..4,927 by z -8,928..-7,265, 40.4 to 17.6 MB,
+          `run/chunk-trim-backup/20261211-085425/`, and `contour_marks.dat` is out
+          (`contour_marks-before-20261211-085425.dat`) so the walls lay again once the flag is set back. **Not seen in a
+          world:** compiled only; walking the cleared box is what shows it.
 - **A ring keeps no leg where its rim has a finger.** The owner saw the Himbar ring throw a short leg out and back at
           4,539, -8,034: the level's edge carries fingers, and a finger wide enough to survive the inset leaves a loop of
           rim out and back, which a wall laid on it reads as a branch. `Contours.spurs` now cuts such a stretch off: where a

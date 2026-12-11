@@ -55,6 +55,7 @@ public final class RoadCorridor {
     public static void onChunkLoad(ChunkEvent.Load event) {
         if (!(event.getLevel() instanceof ServerLevel level)) return;
         if (!level.dimension().equals(TolkienDimensions.ARDA)) return;
+        if (!Sites.BUILDS) return;
         if (!RoadPaint.LINES.isEmpty()) RoadPaint.clear(level, event.getChunk());
         Plaza.clear(level, event.getChunk());
         start(level, event.getChunk());
@@ -140,6 +141,7 @@ public final class RoadCorridor {
      */
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
+        if (!Sites.BUILDS) return;
         look(event);
         for (RoadCommands.RoadJob job : List.copyOf(RoadCommands.passes())) {
             Route route = job.route();

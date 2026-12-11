@@ -4,6 +4,15 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 11 December 2026: the builds stand down, and the box holds plain ground.** The owner asked to see the terrain
+on its own before anything is raised again. `Sites.BUILDS` is false, so the whole building pass returns early - the
+terraces, the curtain, the contour lines and rings, the plots, the scenery and the standing stones - and the roads that
+begin on a chunk load and on the server tick wait with it, and so does the city dressing. The box is cleared again: 5,690
+chunks out of x 3,536..4,927 by z -8,928..-7,265, 40.4 to 17.6 MB, `run/chunk-trim-backup/20261211-085425/`, and
+`contour_marks.dat` is out (`contour_marks-before-20261211-085425.dat`) so the walls lay again on the day the flag goes
+back. Walk in and the ground is the drawing's own: no walls, no gates, no towers, no camps, no roads. **Not seen in a
+world:** compiled only.
+
 **Carn Dum, 11 December 2026: the ring round Himbar is recorded, and the world is cleared to make it.** The owner laid
 the wall round the 148 rim with `/tmwall round` and called it good, so its numbers are now the first entry in
 `Contours.RINGS`, `"carndum-himbar-ring"`: the point 4,424, -7,809, level 148, inset 2, seven courses high and three
