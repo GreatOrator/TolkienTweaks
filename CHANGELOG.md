@@ -2,7 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
-- **The gate's way is a half-round apron, not a slot.** Walked in a world, the five-wide corridor cut through the
+- **The gate's way cuts the ground down to one-course steps instead of holding a grade.** The apron held a level of its
+          own, so it stood up to four courses proud at its rim where the hill fell away sideways, and the town's two-course
+          terraces still stood either side of it. `ArdaMap.carnWay` now cuts the shelf's own ground (`carnShelfGround`): it
+          takes one course off the lower half of each two-course terrace the column stands on, reading the terrace from the
+          term that made the ground - the rim stair, a lower pad's bank, or the ladder the column is raised to - and it never
+          raises ground, so nothing can stand proud. The fan is the gate's five blocks at the wall, widening on a half-ellipse
+          to 49 at its foot 96 blocks out. 1,984 of its 3,684 columns are cut by a single course and 1,700 are left as the
+          shelf makes them; steps down of two courses fall from 234 to 8 and steps of one rise from 1 to 469. **Not seen in a
+          world:** compiled only.
+- **The gate's way was a half-round apron, not a slot.** Walked in a world, the five-wide corridor cut through the
           town's rim terraces left the two-course stair standing either side of it, so the way out of the gate read as a slot.
           `ArdaMap.carnWay` now leaves the wall at the gate's own five blocks and widens on a half-ellipse to 47 blocks at its
           foot 93 blocks out, on the same one-course-in-six floor. It changes 2,606 columns, cuts at most three courses, stands

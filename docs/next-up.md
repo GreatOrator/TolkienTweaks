@@ -31,13 +31,14 @@ stands on a shelf with a rim.
 hard-topped with a short cliff at each edge, and for the ground in front of the gate to come down to the next pad's level
 as a way rather than as blocks. A pad's bank now stands a six-course face at its outline - two courses a block for three
 blocks - and climbs at the old rate beyond it; the face is not as tall as the hill, because at Gath Wor that came to
-fifty-eight courses. `ArdaMap.carnWay` carries a half-round apron south from the recorded wall's gate at 4,319,
--7,819 - its column and level read from `Contours.gate("carndum-curtain")`, not copied - five blocks wide at the wall
-and 47 at its foot 93 blocks out, one course down every six blocks from 152 to Urugarth's 138, cut and filled by the
-heightmap alone. The owner walked the first try, a five-wide corridor, and it read as a slot between the town's
-terraces; the apron replaces it on 10 December 2026. **A world already made keeps its old ground:** the shelf is a generation change, so the chunks inside the trim box
-have to be cleared again before either can be walked. **Not seen in a world:** compiled only; the sheet is drawn from the
-same rules.
+fifty-eight courses. `ArdaMap.carnWay` carries a half-round fan south from the recorded wall's gate at 4,319,
+-7,819 - its column read from `Contours.gate("carndum-curtain")`, not copied - five blocks wide at the wall and 49 at
+its foot 96 blocks out. The owner walked the first try, a five-wide corridor, and it read as a slot between the town's
+terraces; the second, a guided apron, stood four courses proud where the hill fell away sideways. On 11 December 2026
+it is a cut of the ground and no level of its own: one course off the lower half of each two-course terrace, so a step
+of two becomes two steps of one, 1,984 of its 3,684 columns cut by a course and nothing raised. **The chunks inside the
+trim box still have to be cleared again before it can be walked** - the shelf is a generation change, and a world
+already made keeps its old ground. **Not seen in a world:** compiled only; the sheet is drawn from the same rules.
 
 **A tower fills to the ground, 10 December 2026.** The owner asked whether the placement pass could drop stone under
 anything left floating, and said to wire it up. The one floating thing on a contour wall is a tower: its skirt stopped at

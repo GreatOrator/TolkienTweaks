@@ -1208,40 +1208,77 @@ public final class ArdaMap {
             "Contours.LINES' carndum-curtain, which the way out of Carn Dum's gate is read from");
 
     /**
-     * The way out of Carn Dum's gate: a half-round apron off the wall's own gate, one course down for every six blocks
-     * of run, to the first pad below it.
+     * The way out of Carn Dum's gate: a half-round fan that takes one course off the lower half of every two-course
+     * terrace it stands on, so the ground in front of the gate walks in steps of one and nothing is raised.
      * <p>
-     * The ground off the gate falls by the town's rim stair - two courses every seven blocks, which a player cannot walk
-     * up - and the first try at this was a corridor five blocks wide cut through those terraces, which read as a slot
-     * with the stair still standing either side of it. The way is an apron instead: it leaves the wall at the gate's own
-     * width and widens on a half-ellipse to {@link #CARN_WAY_SIDE} blocks either side at its foot, so the whole slope in
-     * front of the gate is one smooth walk down and not a path between two banks. Its floor is the level the recorded
-     * line is laid at, less a course for every six blocks out, and it is ground and not blocks: the shelf's heights carry
-     * it, so it cuts the terraces where it stands under them and stands a course or two proud where the ground falls
-     * away, and nothing is laid.
+     * The ground off the gate is two-course terraces - the town's rim stair and the pads' own ladders - which a player
+     * cannot walk up. The first two tries were a corridor and then an apron on a fixed grade; both cut and filled against
+     * the ground, so the apron stood up to four courses proud at its own rim and left the terraces standing either side
+     * of it. The way is the ground now: it never holds a level of its own, so it cannot stand proud, and it cuts one
+     * course off the lower half of each terrace, which turns a step of two into two steps of one. The fan is the width of
+     * the slope the cut is made over - the gate's own five blocks at the wall, widening on a half-ellipse to
+     * {@link #CARN_WAY_SIDE} blocks either side at its foot 96 blocks out - and it cuts at most one course anywhere.
      * <p>
-     * The apron runs south, the way the wall's gate opens, and comes to the pad's own top well before its outer edge, so
-     * its foot meets the hillside with no step. A column off the apron answers {@link Integer#MIN_VALUE}, which leaves
-     * the ground as the shelf makes it.
+     * Only the terrace that made the column is halved, read off the risers of that one terrace and not off another's: the
+     * taller of the town's rim stair and the lowest lower-pad bank, or the pad ladder the ground is raised to. The cut is
+     * ground and not blocks: the shelf's own height carries it, so nothing is laid.
      */
     private static final int CARN_WAY_WIDE = 5;
-    private static final int CARN_WAY_TREAD = 6;
     private static final int CARN_WAY_REACH = 96;
-    /** How far either side of the gate's column the apron reaches at its foot, in blocks. */
+    /** How far either side of the gate's column the fan reaches at its foot, in blocks. */
     private static final int CARN_WAY_SIDE = 24;
 
-    private static int carnWay(int blockX, int blockZ) {
+    /**
+     * The way's own floor at a column: the shelf's ground, one course lower where the column stands on the lower half of
+     * a two-course terrace, and the shelf's ground unchanged elsewhere. {@link Integer#MAX_VALUE} is off the fan, which
+     * leaves the column as the shelf makes it.
+     */
+    private static int carnWay(int blockX, int blockZ, int made) {
         int run = blockZ - CARN_WAY_GATE.z();
-        if (run < 0 || run >= CARN_WAY_REACH) return Integer.MIN_VALUE;
-        int top = CARN_WAY_GATE.level();
-        int foot = CARN_PADS[1][3];
+        if (run < 0 || run >= CARN_WAY_REACH) return Integer.MAX_VALUE;
         // A gate at or under the first pad's own top has nothing to come down to.
-        if (top <= foot) return Integer.MIN_VALUE;
+        if (CARN_WAY_GATE.level() <= CARN_PADS[1][3]) return Integer.MAX_VALUE;
         double left = 1.0D - run / (double) CARN_WAY_REACH;
         double half = CARN_WAY_WIDE / 2.0D
                 + (CARN_WAY_SIDE - CARN_WAY_WIDE / 2.0D) * Math.sqrt(Math.max(0.0D, 1.0D - left * left));
-        if (Math.abs(blockX - CARN_WAY_GATE.x()) > half) return Integer.MIN_VALUE;
-        return top - Math.min(top - foot, run / CARN_WAY_TREAD);
+        if (Math.abs(blockX - CARN_WAY_GATE.x()) > half) return Integer.MAX_VALUE;
+        return carnOnLowerHalf(blockX, blockZ, made) ? made - 1 : made;
+    }
+
+    /**
+     * Whether a column stands on the lower half of the two-course terrace that made its ground: half a tread past the
+     * step it stands on, so that one course off it leaves two steps of one where there was one of two.
+     * <p>
+     * The terrace is read only where its own level is the ground, because a tread is halved off its own risers: the
+     * taller of the town's rim stair and the lowest lower-pad bank - the two terms {@code carnShelfGround} takes the
+     * maximum of - or, past the raise's own taper, the ladder of the pad the column is raised to. A flat is never cut,
+     * so a pad's ladder is read only past its first tread.
+     */
+    private static boolean carnOnLowerHalf(int blockX, int blockZ, int made) {
+        double outside = Math.max(0.0D, Math.min(carnOut(blockX, blockZ, CARN_PADS[0]),
+                carnApronOut(blockX, blockZ)));
+        int stair = CARN_BASE - CARN_STEP * (int) Math.floor(outside / CARN_RIM);
+        int cut = carnFlat(blockX, blockZ);
+        boolean halve;
+        if (stair >= Math.min(made, cut)) {
+            halve = outside - CARN_RIM * Math.floor(outside / CARN_RIM) >= CARN_RIM / 2.0D;
+        } else {
+            halve = false;
+            double face = CARN_LIP / (double) CARN_CLIFF;
+            for (int index = 1; index < CARN_PADS.length; index++) {
+                int[] pad = CARN_PADS[index];
+                if (carnBank(blockX, blockZ, pad) != Math.min(made, cut)) continue;
+                double out = Math.max(0.0D, carnOut(blockX, blockZ, pad) - face);
+                halve |= out - CARN_TREAD * Math.floor(out / CARN_TREAD) >= CARN_TREAD / 2.0D;
+            }
+        }
+        for (int[] pad : CARN_PADS) {
+            if (carnPad(blockX, blockZ, pad) != made) continue;
+            double out = carnOut(blockX, blockZ, pad);
+            if (out < CARN_TREAD) continue;
+            halve |= out - CARN_TREAD * Math.floor(out / CARN_TREAD) >= CARN_TREAD / 2.0D;
+        }
+        return halve;
     }
 
     /**
@@ -1257,9 +1294,13 @@ public final class ArdaMap {
                 || blockZ < CARN_SWEEP_NORTH || blockZ > CARN_SWEEP_SOUTH) {
             return height;
         }
-        // The way out of the gate is ground of its own: it cuts the terraces under it and fills the hollows over it.
-        int way = carnWay(blockX, blockZ);
-        if (way != Integer.MIN_VALUE) return way;
+        int made = carnShelfGround(blockX, blockZ, height);
+        // The way out of the gate is a cut of that ground and never a level of its own, so it cannot stand proud.
+        return Math.min(made, carnWay(blockX, blockZ, made));
+    }
+
+    /** The shelf's own ground at a column, before the gate's way cuts it: the raise, the flats and the town's rim. */
+    private static int carnShelfGround(int blockX, int blockZ, int height) {
         int made = height;
         int want = carnPad(blockX, blockZ);
         if (want != Integer.MIN_VALUE && want > height) {

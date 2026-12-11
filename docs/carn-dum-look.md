@@ -194,20 +194,26 @@ way he can walk.
   206. At six the pad keeps its shelf, and the hill above it stays the hill.
 - **What it changes:** 38,132 columns of ground, none of them by more than six courses, and each flat a little smaller -
   Urugarth 38,004 columns to 36,632, Himbar 27,494 to 24,551, Gath Wor 59,986 to 58,416, Balchorth 33,625 to 32,211.
-- **The gate has a way, and it is ground.** A half-round apron runs south from the recorded wall's gate at 4,319,
-  -7,819. It leaves the wall at the gate's own five blocks and widens on a half-ellipse to 47 blocks at its foot 93
-  blocks out, so the whole slope in front of the gate is one walk down and not a path between two banks. Its floor is
-  the wall's level less a course every six blocks - steps of one course, so it walks up as well as down - and it reaches
-  Urugarth's 138 with 12 blocks still to run, where the hillside has come down to meet it. It cuts at most three courses
-  and stands at most four proud, all of it read by `ArdaMap.carnWay`, and nothing laid as blocks.
-- **A corridor was the first try, and the owner saw it in a world.** Five blocks wide, cut through the town's rim
-  terraces, it left the two-course stair still standing either side, so the way read as a slot. The apron is the
-  answer: on 10 December 2026 it changes 2,606 columns, and the biggest step down its middle is one course.
+- **The gate has a way, and it is the ground itself, cut down to steps of one.** A half-round fan runs south from the
+  recorded wall's gate at 4,319, -7,819: the gate's own five blocks at the wall, widening on a half-ellipse to 49
+  blocks at its foot 96 blocks out. Its floor is not a level of its own - a fixed grade stood four courses proud at its
+  rim, because the hill falls away sideways under it - so it never raises ground and cannot stand proud. It takes one
+  course off the lower half of each two-course terrace it stands on, which turns a step of two into two steps of one.
+  The terrace is read off the term that made the column: the taller of the town's rim stair and the lowest lower-pad
+  bank, or the ladder of the pad the column is raised to, each halved off its own risers and no other's.
+- **What it changes, read from the rules:** 1,984 of its 3,684 columns are cut, every one by a single course, and
+  1,700 are left as the shelf makes them. Steps down of two courses fall from 234 to 8; steps of one rise from 1 to 469.
+  Upward steps go from 12 to 38, the worst of them three courses, where the ground itself steps up and the cut ends
+  just under it. Nothing is laid as blocks.
+- **A corridor and then an apron were the two tries, and the owner saw both.** Five blocks wide, cut through the town's
+  rim terraces, the corridor left the two-course stair still standing either side of it, so the way read as a slot. The
+  apron cut and filled against the ground instead, and stood up to four courses proud at its own rim. Both are gone on
+  11 December 2026.
 - **The way is read from the gate, not copied beside it.** The corridor's column and its level come from
   `Contours.gate("carndum-curtain")`, which reads the recorded line's gate numbers, so a gate that moves takes its way
   with it and the two cannot drift apart; a line that is missing stops `ArdaMap` loading rather than guessing. The way
-  is the first thing `carnDumShelf` answers inside its sweep, and a column off the corridor reads the shelf's own
-  ground.
+  is a cut of the shelf's own ground (`carnShelfGround`), so a column off the fan reads the shelf's own ground, and a
+  column on it reads that ground one course lower where its terrace asks for it.
 - **The sheets are drawn again** from the same rules - `docs/images/carn-dum-shelf-pads.png` and its three siblings -
   so the marked flat edges are the new pad edges.
 

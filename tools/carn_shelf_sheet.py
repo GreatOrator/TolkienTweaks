@@ -42,7 +42,7 @@ LOBE, EDGE, NUDGE, GRAIN = 0.30, 0.12, 3.0, 1.5
 STEP, TREAD, EASE = 2, 14, 12
 CLIFF, LIP = 2, 6  # the short cliff at a pad's edge: courses a block, and the face's height
 # the way's gate is `Contours.LINES`' "carndum-curtain" gate, 4,319, -7,819, at its level of 152
-WAY_X, WAY_Z, WAY_WIDE, WAY_TREAD, WAY_REACH, WAY_SIDE = 4319, -7819, 5, 6, 96, 24
+WAY_X, WAY_Z, WAY_WIDE, WAY_REACH, WAY_SIDE = 4319, -7819, 5, 96, 24
 DRY_CLEAR, DRY_FADE, PAD_FLOOR, CELL, APRON = 8, 40, 40, 8, 8
 APRON_WANDER = 6.0
 RIM = 7
@@ -91,26 +91,26 @@ def water_at(x, z):
     return (read_raster(view.RIVERS, x, z) >= view.WATER) | (read_raster(view.LAKES, x, z) >= view.WATER)
 
 
+def pad_height(x, z, pad):
+    """One pad's ladder, as `ArdaMap.carnPad` reads it: its level and how far the column stands outside its outline."""
+    centre_x, centre_z, radius, top, wander, keeps = pad
+    out = out_field(x, z, pad)
+    level = np.where(out <= 0.0, float(top), top - STEP * np.floor(np.maximum(out, 0.0) / TREAD))
+    if keeps:
+        # the town's own footprint, and an apron round it whose edge wanders; the outline wanders anywhere else
+        outside = np.maximum(np.maximum(CARN_X - x, x - (CARN_X + WIDE - 1)),
+                             np.maximum(CARN_Z - z, z - (CARN_Z + DEPTH - 1)))
+        apron = APRON + APRON_WANDER * (2.0 * arda._fractal(x, z, 24, 35) - 1.0)
+        level = np.where(outside <= np.maximum(apron, 0.0), float(top), level)
+    return level, out
+
+
 def pad_field(x, z):
     """The height the pads ask for, the highest of them, as `ArdaMap.carnPad` reads it."""
     best = np.full(x.shape, -10_000.0)
-    for centre_x, centre_z, radius, top, wander, keeps in PADS:
-        run = np.hypot(x - centre_x, z - centre_z)
-        share = wander / 100.0
-        edge = radius * (1.0 + share * (
-            LOBE * (2.0 * arda._fractal(x, z, 190, 31) - 1.0)
-            + EDGE * (2.0 * arda._fractal(x, z, 70, 34) - 1.0)))
-        out = run - edge + share * (
-            NUDGE * (2.0 * arda._fractal(x, z, 48, 32) - 1.0)
-            + GRAIN * (2.0 * arda._fractal(x, z, 24, 33) - 1.0))
-        height = np.where(out <= 0.0, float(top), top - STEP * np.floor(np.maximum(out, 0.0) / TREAD))
-        if keeps:
-            # the town's own footprint, and an apron round it whose edge wanders; the outline wanders anywhere else
-            outside = np.maximum(np.maximum(CARN_X - x, x - (CARN_X + WIDE - 1)),
-                                 np.maximum(CARN_Z - z, z - (CARN_Z + DEPTH - 1)))
-            apron = APRON + APRON_WANDER * (2.0 * arda._fractal(x, z, 24, 35) - 1.0)
-            height = np.where(outside <= np.maximum(apron, 0.0), float(top), height)
-        best = np.maximum(best, height)
+    for pad in PADS:
+        level, _ = pad_height(x, z, pad)
+        best = np.maximum(best, level)
     return best
 
 
@@ -209,6 +209,72 @@ def crag(x, z, height):
     return np.where(slot, np.maximum(height, BASE), made)
 
 
+def halve_field(x, z, made, cut):
+    """One course where the ground stands on the lower half of its own two-course terrace, none elsewhere.
+
+    The ground in front of the gate is two-course terraces, and the one that made a column is the taller of the
+    town's rim stair and the lowest lower-pad bank - the two terms `ground` takes the maximum of. That term's own
+    tread is the phase: seven blocks for the stair, fourteen for a pad's bank, counted from its outline. A column
+    stands on the lower half of a tread when it is half a tread past the step it stands on, so cutting one course
+    there turns the step of two into two steps of one. Only the governing term is read, because a terrace is
+    halved off its own risers and not off another's.
+    """
+    outer = np.maximum(0.0, np.minimum(out_field(x, z, PADS[0]), apron_out(x, z)))
+    stair = BASE - STEP * np.floor(outer / RIM)
+    phase = outer - RIM * np.floor(outer / RIM)
+    beneath = np.minimum(made, cut)
+    governed = stair >= beneath
+    halve = governed & (phase >= RIM / 2.0)
+    # the raise: whichever pad's ladder stands at this ground, and only past its first tread, so no flat is cut
+    for pad in PADS:
+        level, out = pad_height(x, z, pad)
+        run = np.floor(np.maximum(out, 0.0) / TREAD) * TREAD
+        phase = np.maximum(out, 0.0) - run
+        halve |= (np.abs(level - made) < 0.5) & (out >= TREAD) & (phase >= TREAD / 2.0)
+    for pad in PADS[1:]:
+        out = out_field(x, z, pad)
+        lip = np.minimum(LIP, CLIFF * np.floor(np.maximum(out, 0.0)))
+        beyond = STEP * np.floor(np.maximum(0.0, out - LIP / CLIFF) / TREAD)
+        bank = np.where(out <= 0.0, float(pad[3]), pad[3] + lip + beyond)
+        run = np.maximum(0.0, out - LIP / CLIFF)
+        phase = run - TREAD * np.floor(run / TREAD)
+        halve |= ~governed & (np.abs(bank - beneath) < 0.5) & (phase >= TREAD / 2.0)
+    return halve.astype(float)
+
+
+def way_report(made, shelf):
+    """Prints the fan's cut depths and its steps: the numbers the owner reads before any chunk is cleared."""
+    x0, z0, wide, deep = WINDOW
+    xs, zs = np.arange(x0, x0 + wide), np.arange(z0, z0 + deep)
+    XX, ZZ = np.meshgrid(xs, zs)
+    along = ZZ - WAY_Z
+    left = 1.0 - along / float(WAY_REACH)
+    half = WAY_WIDE / 2.0 + (WAY_SIDE - WAY_WIDE / 2.0) * np.sqrt(np.maximum(0.0, 1.0 - left * left))
+    on = (along >= 0) & (along < WAY_REACH) & (np.abs(XX - WAY_X) <= half)
+    cut = np.where(on, made - shelf, 0)
+    print("the fan: %s columns, %d wide at its foot, %d blocks of run"
+          % (format(int(on.sum()), ","), 2 * WAY_SIDE + 1, WAY_REACH))
+    print("  cut: at most %d courses; %s columns cut and %s left as the shelf makes them"
+          % (int(cut.max()), format(int((cut > 0).sum()), ","), format(int((cut == 0).sum()), ",")))
+    for depth in range(int(cut.max()) + 1):
+        print("    %d course%s: %s columns"
+              % (depth, "" if depth == 1 else "s", format(int((cut == depth).sum()), ",")))
+    for name, field in (("before", made), ("after", shelf)):
+        drop = (field[1:, :] - field[:-1, :])
+        down = drop[on[1:, :] & on[:-1, :]]
+        up = down[down > 0]
+        print("  %s: steps down %s (1 course %s, 2 or more %s, most %d), steps up %s, most %d"
+              % (name, format(int((down < 0).sum()), ","), format(int((down == -1).sum()), ","),
+                 format(int((down <= -2).sum()), ","), int(-down.min()) if down.size else 0,
+                 format(int(up.size), ","), int(up.max()) if up.size else 0))
+    print("  the gate's own line, x %d, run to the south:" % WAY_X)
+    column = WAY_X - x0
+    row = WAY_Z - z0
+    for run in (0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80, 88, 95):
+        print("    run %2d: the shelf makes %d, the way lays %d"
+              % (run, int(made[row + run, column]), int(shelf[row + run, column])))
+
+
 def ground(x0, z0, wide, deep):
     """The ground the world answers: the drawing, then the shelf, then the crag."""
     xs, zs = np.arange(x0, x0 + wide), np.arange(z0, z0 + deep)
@@ -227,15 +293,15 @@ def ground(x0, z0, wide, deep):
     outside = np.maximum(0.0, np.minimum(out_field(XX, ZZ, PADS[0]), apron_out(XX, ZZ)))
     stair = BASE - STEP * np.floor(outside / RIM)
     shelf = np.where(cut < shelf, np.maximum(ground, stair), ground)
-    # the way out of the gate: a half-round apron, one course down every six blocks, cut and filled
-    foot = PADS[1][3]
+    made = shelf
+    # the way out of the gate: a fan that cuts each two-course terrace it stands on down to one-course steps, and
+    # never stands over the ground under it
     along = ZZ - WAY_Z
     left = 1.0 - along / float(WAY_REACH)
     half = WAY_WIDE / 2.0 + (WAY_SIDE - WAY_WIDE / 2.0) * np.sqrt(np.maximum(0.0, 1.0 - left * left))
-    way = BASE - np.minimum(BASE - foot, np.maximum(along, 0) // WAY_TREAD)
     on = (along >= 0) & (along < WAY_REACH) & (np.abs(XX - WAY_X) <= half)
-    shelf = np.where(on, way, shelf)
-    return drawn, shelf, crag(XX, ZZ, shelf), water_at(XX, ZZ)
+    shelf = np.where(on, made - halve_field(XX, ZZ, made, cut), made)
+    return drawn, made, shelf, crag(XX, ZZ, shelf), water_at(XX, ZZ)
 
 
 def tint(height):
@@ -466,10 +532,11 @@ def crag_sheet(drawn, height, water):
 
 
 def main():
-    drawn, shelf, height, water = ground(*WINDOW)
+    drawn, made, shelf, height, water = ground(*WINDOW)
     base_sheet(drawn, height, water)
     pad_sheet(drawn, height, water)
     wide_sheet(drawn, height, water)
+    way_report(made, shelf)
     raised = height > drawn
     rows, cols = np.nonzero(raised)
     x0, z0 = WINDOW[0], WINDOW[1]
