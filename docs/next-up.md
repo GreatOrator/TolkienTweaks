@@ -4,6 +4,10 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 11 December 2026: the builds are back on, and the box holds plain ground.** `Sites.BUILDS` is true again, so
+walking into the cleared box lays the chapter from its records: the curtain, the ring, the plots, the scenery, the roads
+and the city dressing. The switch stays for the next time the ground is wanted on its own.
+
 **Carn Dum, 11 December 2026: the builds stand down, and the box holds plain ground.** The owner asked to see the terrain
 on its own before anything is raised again. `Sites.BUILDS` is false, so the whole building pass returns early - the
 terraces, the curtain, the contour lines and rings, the plots, the scenery and the standing stones - and the roads that

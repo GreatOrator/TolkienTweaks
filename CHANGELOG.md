@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The builds are back on.** `Sites.BUILDS` is true again, so the same pass raises the terraces, the curtain, the contour
+          walls and rings, the plots, the scenery and the stones, and the roads and the city dressing run as they did. The
+          switch stays, because the owner asked for the ground on its own once and may ask again. The box holds plain
+          ground from the clear at 08:54; walking in lays the chapter again from its records. **Not seen in a world:**
+          compiled only.
 - **The builds stand down, so the ground can be seen on its own.** The owner asked on 11 December 2026 for Carn Dum to be
           reset to terrain only. `Sites.BUILDS` is false now, and the whole building pass returns early: the terraces, the
           curtain, the contour lines and rings, the plots, the scenery and the standing stones are all skipped. The roads
