@@ -4,6 +4,14 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 11 December 2026: a ring no longer cuts its own side for a hole's loop.** The new note came back from the
+run: "58 columns of rim were cut off as a leg". The rim east of Urugarth also runs round a raised rock in the 144 shelf,
+so the walk leaves the ring, walks the hole's loop and jumps back, and the jump's two ends stand three blocks apart. The
+leg test took that for a leg's mouth, and the cut took the ring's own east line with the loop - the 37 column gap the
+owner sees. `Contours.spur` now cuts only where the walk steps from the mouth to the far side one column at a time. On the
+probe dump the ring keeps all 774 rim columns where it cut 56. **Not seen in a world:** compiled only; lay the ring once
+more and check the east side stands all the way.
+
 **Carn Dum, 11 December 2026: a ring says how far its walk got.** The 144 ring round Urugarth left a stretch of its own rim
 unwalled - 37 columns on the east side, read from the save - and the chat still said the rim "walked and closed on itself",
 because that phrase only echoed the word `round`. The message and the trace now report the walk: how many of the rim's columns

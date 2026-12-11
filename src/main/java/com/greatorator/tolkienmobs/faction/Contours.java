@@ -574,7 +574,9 @@ public final class Contours {
      * ring, so such a stretch is found where the rim comes back to within {@link #SPUR_MOUTH} blocks of a column
      * {@link #SPUR_SHORT} or more before it and stands {@link #SPUR_OUT} blocks or more from the middle of that mouth. The
      * mouth's two columns are kept and the few between them added, so the ring closes across the finger instead of running
-     * down it. A ring carries more than one such finger, so the cut is made again until none is left.
+     * down it. A ring carries more than one such finger, so the cut is made again until none is left. A mouth the walk
+     * only reaches by a jump is not a mouth: that is how a rim round a hole is walked, and cutting there takes the ring's
+     * own side away.
      */
     private static List<Stop> spurs(List<Stop> stops) {
         List<Stop> ring = stops;
@@ -602,10 +604,27 @@ public final class Contours {
                     out = Math.max(out, Math.hypot(between.x() - midX, between.z() - midZ));
                 }
                 if (out < SPUR_OUT) continue;
+                // A rim that runs round a hole - a rock standing in the shelf, say - is walked as the ring and then as
+                // the hole's loop, and the walk jumps from one to the other. The jump's two ends stand close, so the
+                // test above took it for a leg's mouth and cut the ring's own side with it: the 144 ring round Urugarth
+                // lost 37 columns of its east wall that way on 11 December 2026. A leg is only a leg when the walk steps
+                // from the mouth round to the other side, so the cut is made only when every step of the stretch joins.
+                if (!joined(stops, at, span)) continue;
                 return cutSpur(stops, at, span);
             }
         }
         return stops;
+    }
+
+    /** True when the walk goes from {@code at} over {@code span} columns to the other side one column at a time. */
+    private static boolean joined(List<Stop> stops, int at, int span) {
+        int size = stops.size();
+        for (int step = 0; step <= span; step++) {
+            Stop here = stops.get((at + step) % size);
+            Stop next = stops.get((at + step + 1) % size);
+            if (Math.abs(here.x() - next.x()) > 1 || Math.abs(here.z() - next.z()) > 1) return false;
+        }
+        return true;
     }
 
     /** A ring with one stretch cut away and its mouth joined, so the ring stays closed. */

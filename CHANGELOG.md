@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A ring no longer cuts its own side for a hole's loop.** The 144 ring round Urugarth still stopped short on its east
+          side after the last run: the trace said 58 columns of rim "were cut off as a leg", and the wall stood nowhere over
+          a 37 column stretch of its own east line. The rim there also runs round a raised rock in the shelf, so the walk
+          leaves the ring, walks the hole's loop and jumps back; the jump's two ends stand three blocks apart and the leg
+          test took them for a leg's mouth, so the cut took the ring's own side with the loop. `Contours.spur` cuts only
+          where the walk steps from the mouth to the far side one column at a time, which a jump never does, so a hole's
+          loop is not cut. Replayed on the probe dump, the ring keeps all 774 rim columns where it cut 56. **Not seen in a
+          world:** compiled only; the ring has to be laid again.
 - **A ring says how far its walk got.** The 144 ring round Urugarth left 37 columns of its east side unwalled on 11 December
           2026, and the chat still said "the whole rim walked and closed on itself" - the message only echoed the word `round`
           and never asked the walk. A ring that falls short of its own piece now says how many columns it reached and where it
