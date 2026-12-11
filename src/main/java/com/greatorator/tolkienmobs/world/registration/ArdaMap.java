@@ -910,7 +910,8 @@ public final class ArdaMap {
      * <p>
      * One pad a place, from the shape the owner chose on 10 December 2026 ({@code docs/carn-dum-look.md}). The castle's
      * is the highest, at {@link #CARN_BASE}, and it is the north of the mass: nothing is raised north of it, it carries
-     * the crag's base and the town's plateau, and the rest step down to the south.
+     * the crag's base and the town's plateau, and the rest step down to the south. The four lower ones are four courses
+     * apart, the owner's ask of the same day for walls to run round: Urugarth 144, Himbar 148, Balchorth 140, Gath Wor 136.
      * <p>
      * The last column marks the pad that carries the town. Its own footprint, and an apron of {@link #CARN_APRON}
      * blocks round it that wanders on {@link #CARN_APRON_WANDER}, are held at its top, because the seat, the crag's
@@ -921,9 +922,9 @@ public final class ArdaMap {
      */
     private static final int[][] CARN_PADS = {
             {4336, -8010, 200, CARN_BASE, 100, 1},
-            {4170, -7850, 145, CARN_BASE - 14, 100, 0},
-            {4520, -7900, 155, CARN_BASE - 18, 100, 0},
-            {4490, -7620, 155, CARN_BASE - 8, 100, 0},
+            {4170, -7850, 145, CARN_BASE - 8, 100, 0},
+            {4520, -7900, 155, CARN_BASE - 4, 100, 0},
+            {4490, -7620, 155, CARN_BASE - 16, 100, 0},
             {4150, -7530, 145, CARN_BASE - 12, 100, 0},
     };
     /**
@@ -1156,6 +1157,10 @@ public final class ArdaMap {
         double run = Math.hypot(blockX - pad[0], blockZ - pad[1]);
         double edge = pad[2] * (1.0D + wander * (CARN_PAD_LOBE * (2.0D * fractal(blockX, blockZ, 190, 31) - 1.0D)
                 + CARN_PAD_EDGE * (2.0D * fractal(blockX, blockZ, 70, 34) - 1.0D)));
+        // A lower pad keeps to its own radius outward: the bays the wander cuts into it are kept, and the long arms it
+        // throws out are not, so a flat is one compact shelf to lay a wall round. The castle's pad is not capped: its
+        // outline is the town's own rim, and the rim stair round it is read from it.
+        if (pad[5] == 0) edge = Math.min(edge, pad[2]);
         return run - edge
                 + wander * (CARN_PAD_NUDGE * (2.0D * fractal(blockX, blockZ, 48, 32) - 1.0D)
                 + CARN_PAD_GRAIN * (2.0D * fractal(blockX, blockZ, 24, 33) - 1.0D));
@@ -1173,6 +1178,10 @@ public final class ArdaMap {
      * so the castle's own ground is left alone above it.
      */
     private static int carnFlat(int blockX, int blockZ) {
+        // The town's own ground is the castle's pad, held at its 152: a lower pad's bank reaches under it and used to cut
+        // it, and only the rim stair kept the town whole. With the lower pads four courses apart the stair alone no longer
+        // reaches, and the gate's own threshold dropped two courses - so the town is not a lower pad's to cut.
+        if (carnApronOut(blockX, blockZ) <= 0.0D) return Integer.MAX_VALUE;
         int best = Integer.MAX_VALUE;
         for (int index = 1; index < CARN_PADS.length; index++) {
             int[] pad = CARN_PADS[index];
@@ -1181,6 +1190,23 @@ public final class ArdaMap {
             if (here < best) best = here;
         }
         return best;
+    }
+
+    /**
+     * The lowest top of the pads whose own outlines cover a column, or {@link Integer#MIN_VALUE} where none does.
+     * <p>
+     * The lowest is what two outlines that overlap agree on, the same way {@link #carnFlat} takes the lowest bank: a pad
+     * is one height, so a column standing on two of them stands on the lower one's floor.
+     */
+    private static int carnFlatTop(int blockX, int blockZ) {
+        int lowest = Integer.MIN_VALUE;
+        for (int index = 1; index < CARN_PADS.length; index++) {
+            int[] pad = CARN_PADS[index];
+            if (Math.hypot(blockX - pad[0], blockZ - pad[1]) > pad[2] + CARN_PAD_NUDGE) continue;
+            if (carnOut(blockX, blockZ, pad) > 0.0D) continue;
+            if (lowest == Integer.MIN_VALUE || pad[3] < lowest) lowest = pad[3];
+        }
+        return lowest;
     }
 
     /**
@@ -1324,10 +1350,16 @@ public final class ArdaMap {
                 if (added > 0) made = height + added;
             }
         }
+        // A pad's own flat is one height: the ground is filled to the pad's top where the drawing is lower and cut to it
+        // where the drawing is higher, so a shelf is a level floor to lay a wall round and not the hill it was cut from.
+        int flat = carnFlatTop(blockX, blockZ);
+        if (flat != Integer.MIN_VALUE && flat > made) {
+            Shelf shelf = carnShelf();
+            if (shelf.dry(blockX, blockZ) > CARN_DRY_CLEAR && shelf.kept(blockX, blockZ)) made = flat;
+        }
         // The four lower pads are flats of their own, cut into the mass - and the town's rim is a stair down to them,
         // so a pad's flat never meets the town's ground in a wall.
         int cut = carnFlat(blockX, blockZ);
-        if (cut >= made) return made;
         double outside = Math.max(0.0D, Math.min(carnOut(blockX, blockZ, CARN_PADS[0]),
                 carnApronOut(blockX, blockZ)));
         int stair = CARN_BASE - CARN_STEP * (int) Math.floor(outside / CARN_RIM);

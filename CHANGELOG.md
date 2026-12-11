@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The four lower pads are one height each, four courses apart, and ready for a wall round each.** The owner asked for a
+          single height on each pad - the castle 152, Himbar 148, Urugarth 144, Balchorth 140, Gath Wor 136 - with each shelf
+          one uniform height and the long trailing arms of the lower pads gone. `ArdaMap.carnFlatTop` fills a pad's own
+          outline to its top where the drawing is lower, so a shelf is a floor and not the hill it was cut from; a lower pad's
+          outline keeps to its own radius outward, so the bays stay and the arms go; and the castle's rim is not capped,
+          because the rim stair is read from it. Two faults that the new heights exposed are fixed with it: a lower pad's bank
+          reached under the town and cut the gate's threshold, so `carnFlat` leaves the town's ground alone; and the rim stair
+          was skipped when no cut applied, so it is a floor everywhere now. 1,306,050 columns are raised, and the sheets name
+          the new levels. **Not seen in a world:** compiled only; the box is cleared for the owner to walk.
 - **The gate's way leaves the first four blocks at the gate alone, and that is a wall fix.** The curtain wall's rim is the
           edge of the ground standing at 152, and the wall stands two columns inside it and three thick, read off that rim. The
           way's cut reached the nose of 152 ground at the gate's own column and lowered it a course, which notched the rim; the

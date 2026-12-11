@@ -4,6 +4,48 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 10 December 2026: where the day left it.** Three things changed in one day, and the world holds all of
+it in the clear below. **The gate's way** is a cut of the shelf's own ground: one course off the lower half of each
+two-course terrace, the gate's five blocks at the wall fanning to 49 at its foot 96 blocks out, never raising ground.
+It leaves the first four blocks at the gate alone. 1,968 of its 3,684 columns are cut by a course, and the steps down
+of two courses fall from 223 to 8. **The curtain wall's gate came out crooked** and the owner saw it: the way's cut
+notched the rim at 152 that the wall is traced along, the trace erodes that rim by two, the notch grew, and the wall
+bent round it. With the four clear blocks the rim the wall walks is 218 columns before and after the way and none of
+them moved. **The four lower pads are one height each and four courses apart** - see the section below.
+
+**What the world holds now.** 6,810 chunks are out of the trim box x 3,536..4,927 by z -8,928..-7,265 (44.5 to 17.6 MB,
+`run/chunk-trim-backup/20261210-193530/`), the castle's record is out of `sites.dat` (61 to 60,
+`sites-before-20261210-193530.dat`), and there is no `contour_marks.dat`, so the curtain wall and every site lays
+again on the new ground when the owner walks to it. The cleared chunks make the new ground from the seed: the world
+must not be opened on a build older than this one.
+
+**To pick it up.** Walk out of the gate and look at three things: the wall and its gate arch (straight rim, 7 courses,
+3 thick), the way's steps (one course each, the gate's threshold still 152), and the four pads' flats (152, 148, 144,
+140, 136, each one level). Anything the owner calls wrong is fixed from the rules and then the box is cleared again:
+`py -3 -P tools/chunk_trim.py --world "run/saves/Chapter 2" --box 3536,4927,-8928,-7265 --dimension tolkienmobs/arda
+--apply`, then `tools/sites_drop.py` for the castle and the wall's mark moved out.
+
+**The pads a wall can be run round, 10 December 2026.** The owner asked for one height on each pad so a wall can stand
+round each, four courses apart down the line: the castle 152 as it is, Himbar 148, Urugarth 144, Balchorth 140,
+Gath Wor 136. He asked for two more things with it: each shelf is one uniform height, and the long trailing arms of
+the lower pads go - the bits he circled on `carn-dum-shelf-pads.png`.
+
+- **One height a shelf.** A lower pad's own outline is filled to its top where the drawing is lower and cut to it where
+  the drawing is higher: `ArdaMap.carnFlatTop` answers the pad's top where its outline covers a column, and
+  `carnShelfGround` fills to it. The tool mirrors it as `flat_top_field`. Balchorth and Gath Wor read 100% of their
+  outline at their top, Urugarth and Himbar about two thirds - the rest is the town's own 152 and the rim stair down
+  from it, which has to stay.
+- **The trailing arms are gone.** A lower pad's outline keeps to its own radius outward: the bays the wander cuts into
+  it stay, the arms it throws out do not. The castle's pad is not capped, because its outline is the town's own rim and
+  the rim stair is read from it.
+- **The town is not a lower pad's to cut.** With the pads four apart, a bank reaching under the town cut the gate's
+  threshold by two courses; `carnFlat` leaves the town's own ground alone now.
+- **The rim stair is a floor everywhere.** `carnShelfGround` used to skip the stair when no cut applied, and that is how
+  the gate's threshold fell. It is `max(min(made, cut), stair)` now, so the join from 152 down to a pad is never a wall.
+- **What it raises:** 1,306,050 columns, x 3,563..4,951 by z -8,898..-7,300. The sheets are drawn again from the rules
+  and name the new levels: `docs/images/carn-dum-shelf-pads.png` and its three siblings.
+- **Still parked, not built:** walls along each pad's own rim. The flats are ready for them; nothing is recorded yet.
+
 ## Still open
 
 **Pick up here, 10 December 2026: Carn Dûm's wall is recorded, and no change of that day has been seen in a world.**

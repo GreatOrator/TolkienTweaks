@@ -33,9 +33,9 @@ ROOT = HERE.parent
 # `ArdaMap.CARN_PADS`: x, z, radius, top, the share of the outline's wander, and whether the flat keeps its radius.
 PADS = (
     (4336, -8010, 200, 152, 100, 1),
-    (4170, -7850, 145, 138, 100, 0),
-    (4520, -7900, 155, 134, 100, 0),
-    (4490, -7620, 155, 144, 100, 0),
+    (4170, -7850, 145, 144, 100, 0),
+    (4520, -7900, 155, 148, 100, 0),
+    (4490, -7620, 155, 136, 100, 0),
     (4150, -7530, 145, 140, 100, 0),
 )
 LOBE, EDGE, NUDGE, GRAIN = 0.30, 0.12, 3.0, 1.5
@@ -132,6 +132,9 @@ def out_field(x, z, pad):
     edge = radius * (1.0 + share * (
         LOBE * (2.0 * arda._fractal(x, z, 190, 31) - 1.0)
         + EDGE * (2.0 * arda._fractal(x, z, 70, 34) - 1.0)))
+    # a lower pad keeps to its own radius outward: the bays are kept, the arms are not; the castle's rim is not capped
+    if not keeps:
+        edge = np.minimum(edge, radius)
     return run - edge + share * (
         NUDGE * (2.0 * arda._fractal(x, z, 48, 32) - 1.0)
         + GRAIN * (2.0 * arda._fractal(x, z, 24, 33) - 1.0))
@@ -148,7 +151,17 @@ def flat_field(x, z):
         bank = np.where(out <= 0.0, float(top), top + lip + beyond)
         near = np.hypot(x - centre_x, z - centre_z) <= radius * 1.42 + TREAD * 40.0
         best = np.minimum(best, np.where(near, bank, 1e9))
-    return best
+    # the town's own ground is the castle's pad, held at its 152: no lower pad's bank cuts it
+    return np.where(apron_out(x, z) <= 0.0, 1e9, best)
+
+
+def flat_top_field(x, z):
+    """The lowest pad top whose own outline covers a column, as `ArdaMap.carnFlatTop` reads it."""
+    lowest = np.full(x.shape, 1e9)
+    for pad in PADS[1:]:
+        out = out_field(x, z, pad)
+        lowest = np.where(out <= 0.0, np.minimum(lowest, float(pad[3])), lowest)
+    return lowest
 
 
 def shelf_grid(x0, z0, wide, deep):
@@ -289,12 +302,16 @@ def ground(x0, z0, wide, deep):
     risen = np.maximum(lift, 0.0) * smooth((clear - DRY_CLEAR) / DRY_FADE)
     risen = risen * smooth(risen / EASE)
     shelf = np.where((lift > 0) & hold & (clear > DRY_CLEAR), drawn + np.rint(risen), drawn)
+    # a pad's own flat is one height: filled to its top where the drawing is lower, cut to it where it is higher
+    flat = flat_top_field(XX, ZZ)
+    shelf = np.where((flat < 1e9) & hold & (clear > DRY_CLEAR) & (flat > shelf), flat, shelf)
     # the four lower pads are flats of their own, cut into the mass; the town's rim is a stair down to them
     cut = flat_field(XX, ZZ)
     ground = np.minimum(shelf, cut)
     outside = np.maximum(0.0, np.minimum(out_field(XX, ZZ, PADS[0]), apron_out(XX, ZZ)))
     stair = BASE - STEP * np.floor(outside / RIM)
-    shelf = np.where(cut < shelf, np.maximum(ground, stair), ground)
+    # the town's rim stair is a floor wherever the ground stands: the join from 152 down to a pad is never a wall
+    shelf = np.maximum(ground, stair)
     made = shelf
     # the way out of the gate: a fan that cuts each two-course terrace it stands on down to one-course steps, and
     # never stands over the ground under it
