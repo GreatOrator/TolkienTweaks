@@ -2699,7 +2699,7 @@ public final class Sites extends SavedData {
                     : new BlockPos(line.gateX(), line.level() + 1, line.gateZ());
             int gateAt = gateAtPoint == null || line.gate() <= 0
                     ? -1 : Contours.gateAt(trace.stops(), gateAtPoint.getX(), gateAtPoint.getZ());
-            List<BlockState> stones = Contours.stonesOf(line);
+            List<BlockState> stones = Contours.stonesOf(line.stones());
             Contours.Crown crown = line.crown();
             Contours.Trim trim = new Contours.Trim(line.gate(), gateAt, line.arch(), line.steps(), crown,
                     Contours.stairsOf(stones),
@@ -2735,14 +2735,13 @@ public final class Sites extends SavedData {
                     ring.thickness(), true);
             if (trace.problem() != null) continue;
             int gateAt = ring.gate() <= 0 ? -1 : Contours.gateAt(trace.stops(), ring.gateX(), ring.gateZ());
-            List<BlockState> stones = Contours.stonesOf(ring);
+            List<BlockState> stones = Contours.stonesOf(ring.stones());
             Contours.Crown crown = ring.crown();
-            boolean steps = ring.steps() && gateAt >= 0;
-            Contours.Trim trim = new Contours.Trim(ring.gate(), gateAt, ring.arch(), steps, crown,
+            Contours.Trim trim = new Contours.Trim(ring.gate(), gateAt, ring.arch(), ring.steps(), crown,
                     Contours.stairsOf(stones),
                     crown == Contours.Crown.SLAB ? Contours.slabsOf(stones) : stones);
             List<Integer> towers = ring.towers()
-                    ? Contours.towerSpots(trace.stops().size(), gateAt, ring.gate(), ring.height(), steps, true)
+                    ? Contours.towerSpots(trace.stops().size(), gateAt, ring.gate(), ring.height(), ring.steps(), true)
                     : List.of();
             Predicate<BlockPos> room = towers.isEmpty()
                     ? column -> false : Contours.inTowers(trace.stops(), towers, ring.thickness());

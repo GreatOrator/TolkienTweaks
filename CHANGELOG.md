@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A ring is now one line to record, and the stones are named once.** The four stones both walked walls wear are one list,
+          `Contours.STONES`, and `stonesOf` reads a record's own list instead of having a copy for lines and another for
+          rings. No wall changes: the same numbers stand, written once. **Not seen in a world:** compiled only.
 - **The wall round Himbar is recorded, so a fresh world makes it again.** The owner laid it with `/tmwall round` and called
           it good enough, so its numbers are now the first entry in `Contours.RINGS`, `"carndum-himbar-ring"`: the point
           4,424, -7,809, level 148, inset 2, seven courses high and three thick, a gate seven columns wide at 4,501, -7,824

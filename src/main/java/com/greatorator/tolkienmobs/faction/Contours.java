@@ -56,7 +56,10 @@ public final class Contours {
     public static final int MOST = 4096;
     /** The furthest the ground is read for a shelf's rim, in blocks each way from the two points. */
     private static final int MOST_REACH = 448;
-    /** The furthest the ground is read for a ring's rim, in blocks from its one point: past this a ring is refused. */
+    /**
+     * How far a ring is read from its one point, in blocks: a rim that runs past this is refused, and a player who walks
+     * this near the point sets the ring off.
+     */
     public static final int RING_REACH = 1024;
     /** A line with no via point: it takes the shorter way round the rim. */
     public static final int NONE = Integer.MIN_VALUE;
@@ -89,6 +92,14 @@ public final class Contours {
     }
 
     /**
+     * The mix of stones the owner walked both walls with on 10 and 11 December 2026: mountain bricks, mossy bricks, smooth
+     * stone and cracked bricks. A record names these four, so a record is its numbers and nothing else.
+     */
+    private static final List<String> STONES = List.of("tolkienmobs:mountain_stone_bricks",
+            "tolkienmobs:mossy_mountain_stone_bricks", "tolkienmobs:smooth_mountain_stone",
+            "tolkienmobs:cracked_mountain_stone_bricks");
+
+    /**
      * The recorded lines every world makes.
      * <p>
      * A wall is added here once it has been walked in a world and the owner likes it: then its command line becomes one
@@ -118,9 +129,7 @@ public final class Contours {
             // /tmwall 4387 153 -8137 4427 153 -8104 152 2 7 3 via 4270 153 -7816 gate 4319 153 -7819 7 arch steps
             // crown stairs towers bricks mossy_bricks smooth cracked
             new Line("carndum-curtain", 4387, -8137, 4427, -8104, 152, 2, 7, 3, 4270, -7816, 4319, -7819, 7, true,
-                    true, true, Crown.STAIR,
-                    List.of("tolkienmobs:mountain_stone_bricks", "tolkienmobs:mossy_mountain_stone_bricks",
-                            "tolkienmobs:smooth_mountain_stone", "tolkienmobs:cracked_mountain_stone_bricks")));
+                    true, true, Crown.STAIR, STONES));
 
     /**
      * The recorded rings every world makes: walls that close on themselves.
@@ -136,8 +145,7 @@ public final class Contours {
             // seven columns wide on its north front, arched, a stair up each side, a crown of stairs and its towers by the
             // hundred and either side of the gate.
             new Ring("carndum-himbar-ring", 4424, -7809, 148, 2, 7, 3, 4501, -7824, 7, true, true, true, Crown.STAIR,
-                    List.of("tolkienmobs:mountain_stone_bricks", "tolkienmobs:mossy_mountain_stone_bricks",
-                            "tolkienmobs:smooth_mountain_stone", "tolkienmobs:cracked_mountain_stone_bricks")));
+                    STONES));
 
     private Contours() {
     }
@@ -1042,18 +1050,8 @@ public final class Contours {
         return best;
     }
 
-    /** The stones a ring names, in order: an unknown id is left out, and a ring that names none wears the mod's stone. */
-    public static List<BlockState> stonesOf(Ring ring) {
-        return stonesOf(ring.stones());
-    }
-
-    /** The stones a line names, in order: an unknown id is left out, and a line that names none wears the mod's stone. */
-    public static List<BlockState> stonesOf(Line line) {
-        return stonesOf(line.stones());
-    }
-
-    /** The stones a record names, in order: an unknown id is left out, and a record that names none wears the mod's stone. */
-    private static List<BlockState> stonesOf(List<String> named) {
+    /** The stones a recorded wall names, in order: an unknown id is left out, and none named wears the mod's stone. */
+    public static List<BlockState> stonesOf(List<String> named) {
         List<BlockState> stones = new ArrayList<>(named.size());
         for (String id : named) {
             Identifier key = Identifier.tryParse(id);
