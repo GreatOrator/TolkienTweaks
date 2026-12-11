@@ -4,6 +4,17 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 11 December 2026: the ring round Himbar is recorded, and the world is cleared to make it.** The owner laid
+the wall round the 148 rim with `/tmwall round` and called it good, so its numbers are now the first entry in
+`Contours.RINGS`, `"carndum-himbar-ring"`: the point 4,424, -7,809, level 148, inset 2, seven courses high and three
+thick, a gate seven columns wide at 4,501, -7,824 under an arch with a stair up each side, a crown of stairs, towers, and
+four stones. `Sites.rings` stands a recorded ring in one pass when the owner walks into the 1,024-block window its point
+is read in, once a world by `ContourMarks`, and finds its towers for a wall that closes. The ground under it is cleared
+again - 6,308 chunks out of the same box, 42.9 to 17.6 MB, `run/chunk-trim-backup/20261211-042035/` - `contour_marks.dat`
+is out (`contour_marks-before-20261211-042035.dat`), and the castle is out of `sites.dat` again (61 to 60,
+`sites-before-20261211-042035.dat`), so the curtain, the ring and every site stand from the record on the ground the seed
+makes. **Not seen in a world:** the ring is compiled, not walked.
+
 **Carn Dum, 10 December 2026: where the day left it.** Three things changed in one day, and the world holds all of
 it in the clear below. **The gate's way** is a cut of the shelf's own ground: one course off the lower half of each
 two-course terrace, the gate's five blocks at the wall fanning to 49 at its foot 96 blocks out, never raising ground.
@@ -13,11 +24,10 @@ notched the rim at 152 that the wall is traced along, the trace erodes that rim 
 bent round it. With the four clear blocks the rim the wall walks is 218 columns before and after the way and none of
 them moved. **The four lower pads are one height each and four courses apart** - see the section below.
 
-**What the world holds now.** 6,810 chunks are out of the trim box x 3,536..4,927 by z -8,928..-7,265 (44.5 to 17.6 MB,
-`run/chunk-trim-backup/20261210-193530/`), the castle's record is out of `sites.dat` (61 to 60,
-`sites-before-20261210-193530.dat`), and there is no `contour_marks.dat`, so the curtain wall and every site lays
-again on the new ground when the owner walks to it. The cleared chunks make the new ground from the seed: the world
-must not be opened on a build older than this one.
+**What the world holds now.** The box is clear as of 11 December, and the numbers are above: 6,308 chunks out of
+x 3,536..4,927 by z -8,928..-7,265, no `contour_marks.dat`, and 60 records in `sites.dat` with the castle's gone. The
+cleared chunks make the new ground from the seed, so the curtain, the ring and every site lay again from their numbers
+when the owner walks to them. The world must not be opened on a build older than the one that holds the ring.
 
 **To pick it up.** Walk out of the gate and look at three things: the wall and its gate arch (straight rim, 7 courses,
 3 thick), the way's steps (one course each, the gate's threshold still 152), and the four pads' flats (152, 148, 144,
@@ -53,19 +63,22 @@ the lower pads go - the bits he circled on `carn-dum-shelf-pads.png`.
   on its ends, which stand side by side: its towers keep to the hundred from the first column and either side of the
   gate. On Himbar's 148 rim that is the 2,109-column ring that two arcs could only close with two commands. The second
   point and the via point are then not read. Checked against the sheet's own ground, not in a world.
-- **Still parked, not built:** walls along each pad's own rim. The flats are ready for them; nothing is recorded yet.
+- **Still parked, not built:** walls along each pad's own rim. Himbar's ring is recorded now; the other pads' walls are
+  still to walk.
 
 ## Still open
 
-**Pick up here, 10 December 2026: Carn Dûm's wall is recorded, and no change of that day has been seen in a world.**
-The owner called the wall good enough. His command is now the first recorded contour line, `"carndum-curtain"`, and
-`Sites.contours` stands recorded lines inside the ground he lays by hand as well, once a world, written down in
-`ContourMarks`. Everything compiled that day - the 3-thick shoulder, the west flight's top step, the tower fill to the
-ground, the mark and the hand-box rule - is **not seen in a world**. **The next act is one walk in a fresh world:** stand
-at 4,300, 152, -7,820 and look at the crown, the gate, both flights and the gate's towers; then walk away and back, and
-see that nothing is laid twice. The four open asks recorded in that review stay open: a switch for the hand box, a way to
-forget a stood line, a dry-run report for a line, and a log line per flight. A new wall is one entry in
-`Contours.LINES`; `docs/commands.md` carries the grammar of `/tmwall`.
+**Pick up here, 11 December 2026: the ring is recorded and the world is clear, and nothing has been seen laid from a
+record.** The owner called the wall round Himbar good enough, so its command is the first recorded ring,
+`"carndum-himbar-ring"` in `Contours.RINGS`, and the curtain stays the first recorded line, `"carndum-curtain"` in
+`Contours.LINES`. `Sites.contours` and `Sites.rings` stand these in the world's own ground, inside the ground the owner
+lays by hand as well, once a world, written down in `ContourMarks`. Nothing compiled on 10 or 11 December is **seen in a
+world**. **The next act is one walk in a fresh world:** stand at 4,300, 152, -7,820 and look at the crown, the gate, both
+flights and the gate's towers; then walk into the ground under Himbar's rim and see the ring stand in one pass, with no
+tower on its first column; then walk away and back, and see that nothing is laid twice. The open asks recorded in that
+review stay open: a switch for the hand box, a way to forget a stood line, a dry-run report for a line, and a log line
+per flight. A new wall is one entry in `Contours.LINES` or, for a ring, `Contours.RINGS`; `docs/commands.md` carries the
+grammar of `/tmwall`.
 
 **Parked, not to be built: two ways to use the contour wall elsewhere, 10 December 2026.** The owner asked whether the
 wall code could serve Bucklebury and Michel Delving, with the gate placed as a structure and the line following a tree

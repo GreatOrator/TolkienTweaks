@@ -220,8 +220,10 @@ mountain stone.
 
 **A wall that is liked is recorded, not remembered.** Its numbers become one entry in `Contours.LINES`, and
 `Sites.contours` stands every recorded line when a player walks near it - nothing of the wall is stored in the save.
-`ContourMarks` writes a line down once it has stood, by name and dimension, so a world lays it once and not once a
-session. A recorded line stands inside the ground the owner lays by hand too.
+A ring is recorded the same way, as one entry in `Contours.RINGS`, and `Sites.rings` stands it in one pass when a player
+walks into the window its one point is read in. `ContourMarks` writes a line or a ring down once it has stood, by name and
+dimension, so a world lays it once and not once a session. A recorded wall stands inside the ground the owner lays by hand
+too.
 
 ## `/tmfaction` — standing with the three alliances
 

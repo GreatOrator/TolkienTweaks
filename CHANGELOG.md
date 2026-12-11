@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The wall round Himbar is recorded, so a fresh world makes it again.** The owner laid it with `/tmwall round` and called
+          it good enough, so its numbers are now the first entry in `Contours.RINGS`, `"carndum-himbar-ring"`: the point
+          4,424, -7,809, level 148, inset 2, seven courses high and three thick, a gate seven columns wide at 4,501, -7,824
+          under an arch with a stair up each side, a crown of stairs, towers, and four stones. `Sites.rings` stands a recorded
+          ring in any world where the owner walks into the window its point is read in, once a world by `ContourMarks`, and
+          finds its towers for a wall that closes, so none stands on its first and last columns. The world's ground is cleared
+          under it again, so the ring stands from the record rather than from the hand-laid copy. **Not seen in a world:**
+          compiled only.
 - **One command rings a shelf: `/tmwall round <from>`.** The owner laid the wall round Himbar's rim at 148 and asked for
           one command that closes the ring as it stands, with no larger footprint, and then for `round` to take one point only.
           It now stands first, before the point, and there is no second point to type: `/tmwall round <from> <level> <inset>

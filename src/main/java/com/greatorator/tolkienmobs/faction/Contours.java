@@ -45,9 +45,9 @@ import static com.greatorator.tolkienmobs.init.TolkienBlocks.STAIRS_COBBLED_MOUN
  * The stone is drawn block by block into a mixed wall. A recorded line draws its own mix in each world, as the owner
  * chose on 10 December 2026, so two worlds lay the same line in different stones.
  * <p>
- * {@link #LINES} is the record. A line added there is laid in every world that walks near it, by the pass in
- * {@link Sites}, with the ground the world itself makes - and columns inside the box the owner lays by hand are left
- * alone, the way the curtain pass leaves them.
+ * {@link #LINES} is the record, and {@link #RINGS} the walls that close on themselves. A line or a ring added there is
+ * laid in every world that walks near it, by the pass in {@link Sites}, with the ground the world itself makes - and
+ * columns inside the box the owner lays by hand are left alone, the way the curtain pass leaves them.
  */
 public final class Contours {
     /** How far round the two points the ground is read for the level's edge, in blocks. */
@@ -57,7 +57,7 @@ public final class Contours {
     /** The furthest the ground is read for a shelf's rim, in blocks each way from the two points. */
     private static final int MOST_REACH = 448;
     /** The furthest the ground is read for a ring's rim, in blocks from its one point: past this a ring is refused. */
-    private static final int RING_REACH = 1024;
+    public static final int RING_REACH = 1024;
     /** A line with no via point: it takes the shorter way round the rim. */
     public static final int NONE = Integer.MIN_VALUE;
 
@@ -74,6 +74,18 @@ public final class Contours {
     public record Line(String name, int fromX, int fromZ, int toX, int toZ, int level, int inset, int height,
                        int thickness, int viaX, int viaZ, int gateX, int gateZ, int gate, boolean arch, boolean steps,
                        boolean towers, Crown crown, List<String> stones) {
+    }
+
+    /**
+     * One recorded contour ring: a wall that closes on itself.
+     * <p>
+     * A ring names one point, the way {@code /tmwall round} does, so it holds no second point and no via point: it walks
+     * every column of the rim that point stands on. The numbers are the command's own - the level, the inset, the height,
+     * the thickness, the gate's point and width, whether the opening is arched, whether the gate is climbed by a stair,
+     * whether towers stand on the hundred, the crown and the stones.
+     */
+    public record Ring(String name, int x, int z, int level, int inset, int height, int thickness, int gateX, int gateZ,
+                       int gate, boolean arch, boolean steps, boolean towers, Crown crown, List<String> stones) {
     }
 
     /**
@@ -110,11 +122,32 @@ public final class Contours {
                     List.of("tolkienmobs:mountain_stone_bricks", "tolkienmobs:mossy_mountain_stone_bricks",
                             "tolkienmobs:smooth_mountain_stone", "tolkienmobs:cracked_mountain_stone_bricks")));
 
+    /**
+     * The recorded rings every world makes: walls that close on themselves.
+     * <p>
+     * A ring is added here the way a line is: once it has been walked in a world and the owner likes it, its command line
+     * becomes one entry in the same order. The first is the wall the owner walked round Himbar's rim at 148 on 11 December
+     * 2026 - the 2,109 columns the two-arc commands left short - and its command was
+     * {@code /tmwall round 4424 149 -7809 148 2 7 3 gate 4501 149 -7824 7 arch steps crown stairs towers bricks
+     * mossy_bricks smooth cracked}.
+     */
+    private static final List<Ring> RINGS = List.of(
+            // Himbar's rim at 148: every column of it, two columns in, seven courses high and three thick, with a gate
+            // seven columns wide on its north front, arched, a stair up each side, a crown of stairs and its towers by the
+            // hundred and either side of the gate.
+            new Ring("carndum-himbar-ring", 4424, -7809, 148, 2, 7, 3, 4501, -7824, 7, true, true, true, Crown.STAIR,
+                    List.of("tolkienmobs:mountain_stone_bricks", "tolkienmobs:mossy_mountain_stone_bricks",
+                            "tolkienmobs:smooth_mountain_stone", "tolkienmobs:cracked_mountain_stone_bricks")));
+
     private Contours() {
     }
 
     public static List<Line> lines() {
         return LINES;
+    }
+
+    public static List<Ring> rings() {
+        return RINGS;
     }
 
     /** The recorded line a name stands for, or {@code null} when no line has that name. */
@@ -1009,10 +1042,20 @@ public final class Contours {
         return best;
     }
 
+    /** The stones a ring names, in order: an unknown id is left out, and a ring that names none wears the mod's stone. */
+    public static List<BlockState> stonesOf(Ring ring) {
+        return stonesOf(ring.stones());
+    }
+
     /** The stones a line names, in order: an unknown id is left out, and a line that names none wears the mod's stone. */
     public static List<BlockState> stonesOf(Line line) {
-        List<BlockState> stones = new ArrayList<>(line.stones().size());
-        for (String id : line.stones()) {
+        return stonesOf(line.stones());
+    }
+
+    /** The stones a record names, in order: an unknown id is left out, and a record that names none wears the mod's stone. */
+    private static List<BlockState> stonesOf(List<String> named) {
+        List<BlockState> stones = new ArrayList<>(named.size());
+        for (String id : named) {
             Identifier key = Identifier.tryParse(id);
             if (key == null) continue;
             Block block = BuiltInRegistries.BLOCK.get(key).map(holder -> holder.value()).orElse(null);

@@ -1633,6 +1633,7 @@ public final class Sites extends SavedData {
         terraces(level, player);
         curtain(level, player);
         contours(level, player);
+        rings(level, player);
         plots(level, player);
         for (Scenery raised : sceneryFor(level)) {
             String structure = raised.structure();
@@ -2713,6 +2714,42 @@ public final class Sites extends SavedData {
             Contours.towers(level, trace.stops(), towers, line.thickness(), column -> false);
             Contours.flights(level, trace.stops(), line.height(), line.thickness(), stones, trim, room);
             ContourMarks.stood(level, line.name());
+        }
+    }
+
+    /**
+     * Lays the rings written down as contours in {@link Contours#rings()}: walls that close on themselves.
+     * <p>
+     * A ring is read from its one point, so the whole window that point is read in counts as near: the ring stands in one
+     * pass when the owner walks into it, not column by column as he walks round it. Like a line it is numbers, not blocks,
+     * and it is stood once a world, by the mark {@link ContourMarks} keeps. Its towers are found for a wall that closes, so
+     * none stands on its first and last columns, which stand side by side.
+     */
+    private static void rings(ServerLevel level, ServerPlayer player) {
+        for (Contours.Ring ring : Contours.rings()) {
+            if (!within(player, ring.x() - Contours.RING_REACH, ring.z() - Contours.RING_REACH,
+                    ring.x() + Contours.RING_REACH, ring.z() + Contours.RING_REACH)) continue;
+            if (ContourMarks.stands(level, ring.name())) continue;
+            BlockPos point = new BlockPos(ring.x(), ring.level() + 1, ring.z());
+            Contours.Trace trace = Contours.trace(level, point, point, null, ring.level(), ring.inset(),
+                    ring.thickness(), true);
+            if (trace.problem() != null) continue;
+            int gateAt = ring.gate() <= 0 ? -1 : Contours.gateAt(trace.stops(), ring.gateX(), ring.gateZ());
+            List<BlockState> stones = Contours.stonesOf(ring);
+            Contours.Crown crown = ring.crown();
+            boolean steps = ring.steps() && gateAt >= 0;
+            Contours.Trim trim = new Contours.Trim(ring.gate(), gateAt, ring.arch(), steps, crown,
+                    Contours.stairsOf(stones),
+                    crown == Contours.Crown.SLAB ? Contours.slabsOf(stones) : stones);
+            List<Integer> towers = ring.towers()
+                    ? Contours.towerSpots(trace.stops().size(), gateAt, ring.gate(), ring.height(), steps, true)
+                    : List.of();
+            Predicate<BlockPos> room = towers.isEmpty()
+                    ? column -> false : Contours.inTowers(trace.stops(), towers, ring.thickness());
+            Contours.lay(level, trace.stops(), ring.height(), ring.thickness(), stones, room, trim);
+            Contours.towers(level, trace.stops(), towers, ring.thickness(), column -> false);
+            Contours.flights(level, trace.stops(), ring.height(), ring.thickness(), stones, trim, room);
+            ContourMarks.stood(level, ring.name());
         }
     }
 
