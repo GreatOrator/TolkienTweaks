@@ -4,6 +4,15 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 11 December 2026: Urugarth's second leg is cut, and the castle's wall has a reason in the log.** The ring the
+owner laid at 144 east of Urugarth walked a band ten to fourteen blocks wide twice over, because east of x 4,300 the 144
+ground is not a flat but a wandering contour band three hundred blocks long. A third row in `ArdaMap.CARN_LEG_CUTS` holds
+that 144 ground two courses down inside x 4,300..4,760 by z -8,350..-7,600, and the probe says 0 columns at 144 are left
+there. The shelf sheets carry the row and are drawn again. The castle's curtain did not stand after the box was cleared
+and said nothing: a recorded line the ground will not give a rim to was skipped in silence. `Sites.contours` now logs the
+line's name, its level and the trace's reason, so the next login says what is wrong. **Not seen in a world:** compiled,
+probed and drawn only.
+
 **Carn Dum, 11 December 2026: Urugarth's leg is cut too, and the shelf sheets carry both.** The owner walked the cut
 Himbar shelf and the ring closed at the neck, so the same cut went in for Urugarth's 144 shelf, whose arm runs 11 to 19
 blocks wide from z -7,958 north to -8,140. Both are one table now, `ArdaMap.CARN_LEG_CUTS`, read by `carnLegCut`: a

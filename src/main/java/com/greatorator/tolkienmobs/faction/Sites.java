@@ -2703,7 +2703,12 @@ public final class Sites extends SavedData {
             BlockPos via = line.viaX() == Contours.NONE ? null
                     : new BlockPos(line.viaX(), line.level() + 1, line.viaZ());
             Contours.Trace trace = Contours.trace(level, from, to, via, line.level(), line.inset(), line.thickness());
-            if (trace.problem() != null) continue;
+            if (trace.problem() != null) {
+                // A recorded wall the ground will not give a rim to is a wall that never appears and a player who cannot
+                // tell why, so the reason is said once a pass rather than swallowed here.
+                LOGGER.warn("Wall {} is not traced at {}: {}", line.name(), line.level(), trace.problem());
+                continue;
+            }
             BlockPos gateAtPoint = line.gateX() == Contours.NONE ? via
                     : new BlockPos(line.gateX(), line.level() + 1, line.gateZ());
             int gateAt = gateAtPoint == null || line.gate() <= 0

@@ -17,6 +17,9 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import javax.annotation.Nullable;
 
 import java.util.ArrayDeque;
@@ -63,6 +66,12 @@ public final class Contours {
     public static final int RING_REACH = 1024;
     /** A line with no via point: it takes the shorter way round the rim. */
     public static final int NONE = Integer.MIN_VALUE;
+
+    /**
+     * What a recorded wall says when the ground gives it no rim, so a wall that never appears has a reason in the log
+     * instead of being a wall nobody can explain.
+     */
+    private static final Logger LOGGER = LoggerFactory.getLogger(Contours.class);
 
     /**
      * One recorded contour wall.

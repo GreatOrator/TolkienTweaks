@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Urugarth's second leg is cut, and a wall the ground refuses now says why.** East of x 4,300 the 144 ground is not a
+          flat but a band ten to fourteen blocks wide that wanders three hundred blocks, so the ring the owner laid at 144
+          walked it twice over that whole run. `ArdaMap.CARN_LEG_CUTS` has a third row: 144 ground inside x 4,300..4,760
+          by z -8,350..-7,600 is held two courses down, and the probe says 0 columns at 144 are left in it.
+          `tools/carn_shelf_sheet.py` carries the row and the three shelf sheets and the crag sheet are drawn again. A
+          recorded contour line whose trace fails used to be skipped without a word, which is why the castle's curtain
+          never appeared once the box was cleared; `Sites.contours` now logs the line's name, its level and the reason.
+          **Not seen in a world:** compiled, probed and drawn only.
 - **Urugarth's leg is cut the same way, and the shelf sheets carry both.** The cuts are one table now,
           `ArdaMap.CARN_LEG_CUTS`: Himbar's 148 shelf north of z -8,032 and Urugarth's 144 shelf north of z -7,958, each
           taken two courses down inside its own bounds. `carnLegCut` reads the table, so a third leg is a row and not a

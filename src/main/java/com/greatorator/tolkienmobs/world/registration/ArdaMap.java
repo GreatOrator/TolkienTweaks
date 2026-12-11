@@ -933,12 +933,15 @@ public final class ArdaMap {
      * <p>
      * Himbar's is the 148 shelf's arm north of z -8,032, and Urugarth's the 144 shelf's arm north of z -7,958: both are
      * ten to sixty blocks wide over two hundred or more, and a ring walked round either runs up one side and back the
-     * other. The bounds are set off the probe's dump of the ground on 11 December 2026 and hold every column of each
-     * arm; nothing else at those levels lies inside them.
+     * other. Urugarth's second is the 144 level east of x 4,300: there the 144 ground is not a flat at all but a band ten
+     * to fourteen blocks wide that wanders three hundred blocks east of the fort, so a ring at 144 walks it twice over
+     * the whole of that run. The bounds are set off the probe's dump of the ground on 11 December 2026 and hold every
+     * column of each arm; nothing else at those levels lies inside them.
      */
     private static final int[][] CARN_LEG_CUTS = {
             {4100, 4620, -8330, -8032, CARN_BASE - 4},
             {4070, 4170, -8200, -7958, CARN_BASE - 8},
+            {4300, 4760, -8350, -7600, CARN_BASE - 8},
     };
     /**
      * How far a pad's outline wanders off its radius, as a share of it, on two scales, and how far the field is nudged
