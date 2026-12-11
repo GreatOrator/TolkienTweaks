@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A ring keeps no leg where its rim has a finger.** The owner saw the Himbar ring throw a short leg out and back at
+          4,539, -8,034: the level's edge carries fingers, and a finger wide enough to survive the inset leaves a loop of
+          rim out and back, which a wall laid on it reads as a branch. `Contours.spurs` now cuts such a stretch off: where a
+          ring comes back to within 4 blocks of a column 8 or more before it and stands 6 or more from the middle of that
+          mouth, the mouth's two columns are kept and joined, so the ring closes across the finger and stays whole. A plain
+          ring is left alone. **Not seen in a world:** the cut is checked on a drawn rim in a scratch script, not in a world.
+- **No tower stands in a gate's opening.** `towerSpots` keeps the gate's own front clear to the same distance as the two
+          towers beside it, so a tower found by the hundred can no longer land between them. On a wall that closes the
+          distance is read round the wall, because its first and last columns stand side by side. The owner saw a third
+          tower partly across the Himbar gate on 11 December 2026. **Not seen in a world:** compiled only.
 - **A ring is now one line to record, and the stones are named once.** The four stones both walked walls wear are one list,
           `Contours.STONES`, and `stonesOf` reads a record's own list instead of having a copy for lines and another for
           rings. No wall changes: the same numbers stand, written once. **Not seen in a world:** compiled only.

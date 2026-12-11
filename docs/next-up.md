@@ -15,6 +15,16 @@ is out (`contour_marks-before-20261211-042035.dat`), and the castle is out of `s
 `sites-before-20261211-042035.dat`), so the curtain, the ring and every site stand from the record on the ground the seed
 makes. **Not seen in a world:** the ring is compiled, not walked.
 
+**Carn Dum, 11 December 2026: the ring's leg and its third tower are fixed from the rules.** The owner walked the ring
+and saw two things wrong. **A leg branched off it** near 4,539, -8,034: the 148 edge carries fingers, and a finger wide
+enough to survive the inset leaves a loop of rim out and back, so the wall ran down it and back and read as a leg.
+`Contours.spurs` cuts such a stretch: where the ring comes back to within 4 blocks of a column 8 or more before it and
+stands 6 or more from the middle of that mouth, the mouth's two columns are kept and the few between them laid, so the
+ring closes across the finger. **A third tower stood partly across the gate**, found by the hundred and landing between
+the two beside it: `towerSpots` now keeps the gate's front clear to that same distance, read round a wall that closes.
+A plain ring is cut by nothing, checked on a drawn rim in a scratch script. **The ring must be laid again to see both:**
+clear the box and the mark as below, then walk to the ring. **Not seen in a world:** compiled only.
+
 **Carn Dum, 10 December 2026: where the day left it.** Three things changed in one day, and the world holds all of
 it in the clear below. **The gate's way** is a cut of the shelf's own ground: one course off the lower half of each
 two-course terrace, the gate's five blocks at the wall fanning to 49 at its foot 96 blocks out, never raising ground.

@@ -222,6 +222,13 @@ public final class Contours {
      * it. The lane along that line is kept clear of the wall however thick the wall is.
      */
     public static final int TOWER_DOOR = 3;
+    /** How near a ring's stretch must come to itself before the stretch counts as a spur, in blocks. */
+    private static final int SPUR_MOUTH = 4;
+    /** How many columns the shortest spur of a ring is, and the longest, before the cut is worth making. */
+    private static final int SPUR_SHORT = 8;
+    private static final int SPUR_LONG = 64;
+    /** How far from its own mouth a stretch must stand to count as a spur, in blocks. */
+    private static final int SPUR_OUT = 6;
     /** One column of a traced rim: where it stands, and the way the wall thickens there. */
     public record Stop(int x, int z, int inwardX, int inwardZ, boolean thick) {
     }
@@ -342,7 +349,7 @@ public final class Contours {
                 int[] inward = inward(inner, wide, deep, loop, step, thickness);
                 stops.add(new Stop(x, z, inward[0], inward[1], true));
             }
-            return new Trace(stops, at, null, null);
+            return new Trace(spurs(stops), at, null, null);
         }
         String note = null;
         if (piece[end] == 0) {
@@ -534,6 +541,71 @@ public final class Contours {
             path[length++] = next;
         }
         return length == held ? path : Arrays.copyOf(path, length);
+    }
+
+    /**
+     * Cuts a ring's spurs off: a stretch of the rim that walks out along a finger of ground and comes back beside itself.
+     * <p>
+     * The level a ring stands on is not a circle: a pad's outline wanders, and its edge carries fingers and bays. A finger
+     * wide enough to survive the inset leaves a loop of rim out and back, and a wall laid on it reads as a leg branching
+     * off the ring, its two sides a block or two apart. The owner's ask of 11 December 2026 was that no leg hangs off a
+     * ring, so such a stretch is found where the rim comes back to within {@link #SPUR_MOUTH} blocks of a column
+     * {@link #SPUR_SHORT} or more before it and stands {@link #SPUR_OUT} blocks or more from the middle of that mouth. The
+     * mouth's two columns are kept and the few between them added, so the ring closes across the finger instead of running
+     * down it. A ring carries more than one such finger, so the cut is made again until none is left.
+     */
+    private static List<Stop> spurs(List<Stop> stops) {
+        List<Stop> ring = stops;
+        for (int pass = 0; pass < 16; pass++) {
+            List<Stop> cut = spur(ring);
+            if (cut == ring) break;
+            ring = cut;
+        }
+        return ring;
+    }
+
+    /** One spur of a ring cut away, or the ring itself when it carries none. */
+    private static List<Stop> spur(List<Stop> stops) {
+        int size = stops.size();
+        for (int at = 0; at < size; at++) {
+            Stop mouth = stops.get(at);
+            for (int span = SPUR_SHORT; span <= Math.min(SPUR_LONG, size / 2); span++) {
+                Stop back = stops.get((at + span) % size);
+                if (Math.hypot(mouth.x() - back.x(), mouth.z() - back.z()) > SPUR_MOUTH) continue;
+                double midX = (mouth.x() + back.x()) / 2.0D;
+                double midZ = (mouth.z() + back.z()) / 2.0D;
+                double out = 0.0D;
+                for (int step = 1; step < span; step++) {
+                    Stop between = stops.get((at + step) % size);
+                    out = Math.max(out, Math.hypot(between.x() - midX, between.z() - midZ));
+                }
+                if (out < SPUR_OUT) continue;
+                return cutSpur(stops, at, span);
+            }
+        }
+        return stops;
+    }
+
+    /** A ring with one stretch cut away and its mouth joined, so the ring stays closed. */
+    private static List<Stop> cutSpur(List<Stop> stops, int at, int span) {
+        int size = stops.size();
+        List<Stop> kept = new ArrayList<>(size - span + SPUR_MOUTH);
+        Stop mouth = stops.get(at);
+        Stop back = stops.get((at + span) % size);
+        int runX = back.x() - mouth.x();
+        int runZ = back.z() - mouth.z();
+        int across = Math.max(Math.abs(runX), Math.abs(runZ));
+        for (int step = 0; step < size; step++) {
+            int seen = Math.floorMod(step - at, size);
+            if (seen > 0 && seen < span) continue;
+            kept.add(stops.get(step));
+            if (seen != 0) continue;
+            for (int join = 1; join < across; join++) {
+                kept.add(new Stop(mouth.x() + Math.round(runX * (float) join / across),
+                        mouth.z() + Math.round(runZ * (float) join / across), mouth.inwardX(), mouth.inwardZ(), true));
+            }
+        }
+        return kept.size() >= 3 ? kept : stops;
     }
 
     /** How far round each wall column the plants and the snow are swept away from the ground. */
@@ -865,7 +937,8 @@ public final class Contours {
      * and one either side of a gate, {@link #TOWER_BESIDE_GATE} columns past the bottom step of its stair.
      * <p>
      * A tower is nine blocks across, so one that would stand inside another's footprint is dropped: the wall keeps its
-     * ends and its gate and fills the rest by the hundred.
+     * ends and its gate and fills the rest by the hundred. No tower stands between the two beside the gate, because one
+     * there would stand in the opening: the owner saw a third tower partly across his gate on 11 December 2026.
      */
     public static List<Integer> towerSpots(int length, int gateAt, int gate, int height, boolean steps) {
         return towerSpots(length, gateAt, gate, height, steps, false);
@@ -886,15 +959,21 @@ public final class Contours {
             wanted.add(length - 1);
             for (int index = TOWER_SPACING; index < length - 1; index += TOWER_SPACING) wanted.add(index);
         }
-        if (gate > 0 && gateAt >= 0) {
-            int bottom = (gate - 1) / 2 + STEPS_CLEAR + (steps ? Math.max(height - 1, 0) : 0);
-            // Three columns clear of the bottom step, then the tower's own half, so its near stone stands three from it.
-            int beside = bottom + TOWER_BESIDE_GATE + TOWER_REACH;
+        // Three columns clear of the bottom step, then the tower's own half, so its near stone stands three from it. The
+        // same distance is the gate's own front: no other tower stands nearer it than the two beside it.
+        int beside = gate > 0 && gateAt >= 0
+                ? (gate - 1) / 2 + STEPS_CLEAR + (steps ? Math.max(height - 1, 0) : 0) + TOWER_BESIDE_GATE + TOWER_REACH
+                : 0;
+        if (beside > 0) {
             if (gateAt - beside >= 0) wanted.add(gateAt - beside);
             if (gateAt + beside < length) wanted.add(gateAt + beside);
         }
         List<Integer> spots = new ArrayList<>();
         for (int index : wanted) {
+            // A tower between the two beside the gate stood in the opening, so the gate's own front is kept clear: the
+            // owner saw a third tower partly across his gate on 11 December 2026. On a ring the distance is read round the
+            // wall, because its first and last columns stand side by side.
+            if (beside > 0 && away(index, gateAt, length, closed) < beside) continue;
             boolean clear = true;
             for (int near : spots) {
                 if (Math.abs(near - index) <= TOWER_REACH * 2) {
@@ -905,6 +984,12 @@ public final class Contours {
             if (clear) spots.add(index);
         }
         return spots;
+    }
+
+    /** How far one column of a wall stands from another, read round the wall when it closes. */
+    private static int away(int index, int other, int length, boolean closed) {
+        int far = Math.abs(index - other);
+        return closed ? Math.min(far, length - far) : far;
     }
 
     /**
