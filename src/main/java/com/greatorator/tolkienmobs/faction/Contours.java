@@ -651,6 +651,7 @@ public final class Contours {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         Set<Long> laid = new HashSet<>();
         int stood = 0;
+        int gone = 0;
         int index = -1;
         int gate = trim.gate();
         int gateAt = trim.gateAt();
@@ -679,10 +680,15 @@ public final class Contours {
                 if (!laid.add(((long) bx << 32) ^ (bz & 0xFFFFFFFFL))) continue;
                 int top = made(level, bx, bz);
                 // A wall never stands in the air. The rim is read from the drawing's own base height and not from the
-                // world's blocks, so ground taken away leaves the rim where it was; a column whose own foot has nothing
-                // under it is left alone, and a notch in the shelf stays a notch in the wall instead of a span over it.
-                cursor.set(bx, top, bz);
-                if (level.getBlockState(cursor).isAir()) {
+                // world's blocks, so ground taken away leaves the rim where it was; a column whose ground is gone is left
+                // alone, and a notch in the shelf stays a notch in the wall instead of a span over it.
+                //
+                // The world's own surface is what is read, and not the block at the foot: a build standing on the shelf,
+                // a fill under one, or the ground a doorway was swept clear of is ground the wall still stands on. Read
+                // as the one block, the rule took the wall's columns out of Urugarth's ring wherever the fort had cleared
+                // its own doors, and the circle stopped short of closing.
+                if (level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz) - 1 < top) {
+                    gone++;
                     // The ground is gone, so the stone the wall put in the air above it goes too - and only the wall's
                     // own stone, so what the owner has built there is left alone.
                     for (int y = top + 1; y <= top + height; y++) {
@@ -724,6 +730,9 @@ public final class Contours {
                 stood++;
             }
         }
+        // A wall that leaves columns out of its own length is a wall with a gap in it, and a gap nobody is told about is
+        // a fault nobody can find, so the count is said rather than swallowed.
+        if (gone > 0) LOGGER.warn("Wall: {} columns left alone where the ground under them is gone", gone);
         return stood;
     }
 

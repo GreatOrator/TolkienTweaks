@@ -4,6 +4,14 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 11 December 2026: a wall stands on the world's ground, not one block of it.** The 144 ring round Urugarth
+did not close; its trace walked the whole rim and closed on itself, and the wall still stopped short. The cause was the rule
+added that morning: a column whose ground was taken away is left alone, and it read the single block at the traced foot.
+Where the fort had swept its own doorways and yard clear, that block was air, so those columns were left out. `Contours.lay`
+reads the world's surface height at the column now, so a build, a fill or a swept doorway is ground the wall stands on, and
+only a column whose ground really is gone is left alone. A lay that still leaves columns out says how many in the log.
+**Not seen in a world:** compiled only; the ring has to be laid again.
+
 **Carn Dum, 11 December 2026: Urugarth's second leg is cut, and the castle's wall has a reason in the log.** The ring the
 owner laid at 144 east of Urugarth walked a band ten to fourteen blocks wide twice over, because east of x 4,300 the 144
 ground is not a flat but a wandering contour band three hundred blocks long. A third row in `ArdaMap.CARN_LEG_CUTS` holds

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A wall's foot is the world's ground, not one block of it.** The 144 ring round Urugarth did not close on 11 December
+          2026: its trace walked the whole rim and closed on itself, and the wall still stopped short. The cause was the
+          rule added that morning - a column whose ground was taken away is left alone - which read the single block at the
+          traced foot. Where the fort had swept its own doorways and yard clear, that block was air, so the ring left those
+          columns out. `Contours.lay` reads the world's own surface height at the column now, so a build, a fill or a swept
+          doorway is ground the wall stands on, and only a column whose ground really is gone is left alone. A lay that
+          still leaves columns out says how many in the log. **Not seen in a world:** compiled only.
 - **Urugarth's second leg is cut, and a wall the ground refuses now says why.** East of x 4,300 the 144 ground is not a
           flat but a band ten to fourteen blocks wide that wanders three hundred blocks, so the ring the owner laid at 144
           walked it twice over that whole run. `ArdaMap.CARN_LEG_CUTS` has a third row: 144 ground inside x 4,300..4,760
