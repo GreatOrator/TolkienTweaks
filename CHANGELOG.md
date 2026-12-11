@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Himbar leg's ground is taken away where the code reads it.** The owner cut a notch in the shelf's northern arm on
+          11 December 2026 and the ring laid a span over it, because the rim comes from the ground the drawing makes and
+          not from the world's blocks. That arm is the leg: 148 runs from 4,526..4,588 at z -8,030 up to 4,199..4,222 at
+          z -8,260, and the ring walks the whole of it and comes back. `ArdaMap.carnLegCut` now holds the shelf's top two
+          courses down - 146 - north of z -8,032 inside x 4,100..4,620, so the shelf ends at the neck and there is no rim
+          to lay a wall on. A column the shelf does not stand at keeps its own ground, and a floor of 146 is not a bank,
+          so nothing climbs back through 148 and draws a fresh rim round the cut. The probe's dump of the ground says 0
+          columns at 148 remain north of -8,032; the shelf had 55,141 columns and its rim 2,700 in x 4,050..4,760 by
+          z -8,350..-7,700, and now 44,216 and 1,554. **Not seen in a world:** compiled and probed only, and the box is
+          cleared for new ground.
 - **A wall stands only on ground.** The owner took a 4 to 8 block notch out of the Himbar shelf on 11 December 2026 and
           found the ring laid a span across the gap, with stone hanging in the air. The rim is read from the drawing's base
           height, not from the world's blocks, so a notch dug in the world leaves the rim where it was; and the foot of

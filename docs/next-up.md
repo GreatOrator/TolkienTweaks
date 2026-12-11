@@ -4,6 +4,14 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 11 December 2026: the Himbar leg's ground is taken away where the code reads it.** The owner cut a notch in
+the shelf's northern arm and the ring laid a span across it, because the rim is read from the ground the drawing makes
+and never from the world's blocks. The arm is the leg: 148 runs from 4,526..4,588 at z -8,030 to 4,199..4,222 at
+z -8,260, and the ring walks up it and back. `ArdaMap.carnLegCut` holds the shelf's own top two courses down at 146
+north of z -8,032 inside x 4,100..4,620. The probe says 0 columns at 148 remain north of -8,032, where the arm was; the
+shelf went from 55,141 columns and a 2,700-column rim to 44,216 and 1,554. The box is cleared again so the new ground is
+made. **Not seen in a world:** compiled and probed only.
+
 **Carn Dum, 11 December 2026: a wall stands only on ground.** The owner took a 4 to 8 block notch out of the Himbar shelf to
 test the ring, and the ring laid a span across it with stone hanging in the air. The rim is read from the drawing's own
 base height and never from the world's blocks, and the wall's foot is set to that same height, so a notch dug in the

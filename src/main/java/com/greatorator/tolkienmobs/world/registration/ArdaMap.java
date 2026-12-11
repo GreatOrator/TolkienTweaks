@@ -928,6 +928,14 @@ public final class ArdaMap {
             {4150, -7530, 145, CARN_BASE - 12, 100, 0},
     };
     /**
+     * The leg's cut, in blocks: north of {@link #CARN_LEG_END}, inside this west and east edge, the shelf's own top is
+     * taken two courses down. See {@link #carnLegCut}.
+     */
+    private static final int CARN_LEG_END = -8032;
+    private static final int CARN_LEG_START = -8330;
+    private static final int CARN_LEG_WEST = 4100;
+    private static final int CARN_LEG_EAST = 4620;
+    /**
      * How far a pad's outline wanders off its radius, as a share of it, on two scales, and how far the field is nudged
      * after that.
      * <p>
@@ -1363,7 +1371,28 @@ public final class ArdaMap {
         double outside = Math.max(0.0D, Math.min(carnOut(blockX, blockZ, CARN_PADS[0]),
                 carnApronOut(blockX, blockZ)));
         int stair = CARN_BASE - CARN_STEP * (int) Math.floor(outside / CARN_RIM);
-        return Math.max(Math.min(made, cut), stair);
+        return carnLegCut(blockX, blockZ, Math.max(Math.min(made, cut), stair));
+    }
+
+    /**
+     * The leg's cut: the shelf's northern arm, taken two courses down so it is not the ring's shelf.
+     * <p>
+     * On 11 December 2026 the owner cut a notch in that arm in a world, to see whether the ring would turn at the open
+     * ground, and it laid a span across the notch instead - because the rim is read from the ground the drawing makes
+     * and never from the world's blocks. His ask is the same change made where the code reads it: take the arm's
+     * terrain away, so the shelf ends at the neck and no rim runs up the arm for a wall to stand on.
+     * <p>
+     * The arm is the shelf north of z {@code -8032}, inside x 4,150..4,620, measured off the probe's dump of the ground
+     * on that day: 148 runs there from 4,526..4,588 at -8,030 to 4,199..4,222 at -8,260, and nothing else at 148 lies
+     * inside those bounds. Its floor is 146, two courses under the shelf and the owner's own number. A floor is not a
+     * bank, so nothing climbs out of it through 148 and draws a fresh rim round the cut: the ground it meets is the
+     * pads' own 150 and 152, and a column the shelf does not stand at keeps its ground untouched.
+     */
+    private static int carnLegCut(int blockX, int blockZ, int ground) {
+        if (ground != CARN_BASE - 4) return ground;
+        if (blockZ > CARN_LEG_END || blockZ < CARN_LEG_START) return ground;
+        if (blockX < CARN_LEG_WEST || blockX > CARN_LEG_EAST) return ground;
+        return CARN_BASE - 6;
     }
     /**
      * How fast a fin's top falls from its ridge to its faces, in blocks per block.
