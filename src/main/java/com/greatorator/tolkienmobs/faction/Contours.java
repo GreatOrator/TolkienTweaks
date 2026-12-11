@@ -669,6 +669,21 @@ public final class Contours {
                 if (skip.test(cursor)) break;
                 if (!laid.add(((long) bx << 32) ^ (bz & 0xFFFFFFFFL))) continue;
                 int top = made(level, bx, bz);
+                // A wall never stands in the air. The rim is read from the drawing's own base height and not from the
+                // world's blocks, so ground taken away leaves the rim where it was; a column whose own foot has nothing
+                // under it is left alone, and a notch in the shelf stays a notch in the wall instead of a span over it.
+                cursor.set(bx, top, bz);
+                if (level.getBlockState(cursor).isAir()) {
+                    // The ground is gone, so the stone the wall put in the air above it goes too - and only the wall's
+                    // own stone, so what the owner has built there is left alone.
+                    for (int y = top + 1; y <= top + height; y++) {
+                        cursor.set(bx, y, bz);
+                        if (stones.contains(level.getBlockState(cursor))) {
+                            level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                        }
+                    }
+                    continue;
+                }
                 // Two courses of headroom are emptied above the foot as well as the courses the wall takes: a wall laid
                 // before the spikes were fixed leaves a column standing twice the height, and a second run clears it.
                 for (int y = top + 1; y <= top + height + height; y++) {

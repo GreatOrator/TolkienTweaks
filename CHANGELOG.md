@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A wall stands only on ground.** The owner took a 4 to 8 block notch out of the Himbar shelf on 11 December 2026 and
+          found the ring laid a span across the gap, with stone hanging in the air. The rim is read from the drawing's base
+          height, not from the world's blocks, so a notch dug in the world leaves the rim where it was; and the foot of
+          each column is set to that same height. `Contours.lay` now leaves a column alone when the block under its foot
+          is air, and takes the wall's own stone back out of the air above it, so a notch in the shelf stays a notch in
+          the wall instead of a span over it. **Not seen in a world:** compiled only.
 - **The builds are back on.** `Sites.BUILDS` is true again, so the same pass raises the terraces, the curtain, the contour
           walls and rings, the plots, the scenery and the stones, and the roads and the city dressing run as they did. The
           switch stays, because the owner asked for the ground on its own once and may ask again. The box holds plain

@@ -4,6 +4,12 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 11 December 2026: a wall stands only on ground.** The owner took a 4 to 8 block notch out of the Himbar shelf to
+test the ring, and the ring laid a span across it with stone hanging in the air. The rim is read from the drawing's own
+base height and never from the world's blocks, and the wall's foot is set to that same height, so a notch dug in the
+world moves neither. `Contours.lay` now leaves a column alone when the block under its foot is air, and takes the wall's
+own stone back out of the air above it, so a notch in the shelf stays a notch in the wall. **Not seen in a world:** compiled only.
+
 **Carn Dum, 11 December 2026: the builds are back on, and the box holds plain ground.** `Sites.BUILDS` is true again, so
 walking into the cleared box lays the chapter from its records: the curtain, the ring, the plots, the scenery, the roads
 and the city dressing. The switch stays for the next time the ground is wanted on its own.
