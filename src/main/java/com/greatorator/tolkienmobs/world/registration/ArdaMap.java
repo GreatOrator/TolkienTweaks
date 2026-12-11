@@ -1,5 +1,6 @@
 package com.greatorator.tolkienmobs.world.registration;
 
+import com.greatorator.tolkienmobs.faction.Contours;
 import com.greatorator.tolkienmobs.init.TolkienBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.DensityFunction;
 
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Arda, as the Middle-earth maps draw it.
@@ -1194,36 +1196,48 @@ public final class ArdaMap {
     }
 
     /**
+     * The gate the way out of Carn Dum leaves by: the recorded wall's own.
+     * <p>
+     * The wall is laid by {@link Contours} and the ground is shaped here, so the gate's column and the level its wall
+     * stands at are read from the recorded line - `"carndum-curtain"` in {@code Contours.LINES} - rather than written
+     * down a second time. A gate that moves takes its way with it. A line that cannot be found is a broken build and not
+     * a world to guess at, so the class refuses to load without it.
+     */
+    private static final Contours.Gate CARN_WAY_GATE = Objects.requireNonNull(
+            Contours.gate("carndum-curtain"),
+            "Contours.LINES' carndum-curtain, which the way out of Carn Dum's gate is read from");
+
+    /**
      * The way out of Carn Dum's gate: a five-block road off the wall's own gate, one course down for every six blocks
      * of run, to the first pad below it.
      * <p>
-     * The gate is the one the recorded contour wall wears, 4,319, -7,819 on the shelf's south front, and the ground
-     * off it falls by the town's rim stair - two courses every seven blocks, which a player cannot walk up. The way is
-     * the gate's own road: a corridor five blocks wide that leaves the wall at the town's own {@link #CARN_BASE} and
-     * steps down one course every six blocks, level at Urugarth's flat for its last eight, so the walk in and out needs
-     * no jump. It is ground and not blocks - the shelf's heights carry it - so it cuts the terraces where it stands
-     * under them and stands a course or two proud where the ground falls away, and nothing is laid.
+     * The ground off the gate falls by the town's rim stair - two courses every seven blocks, which a player cannot walk
+     * up. The way is the gate's own road: a corridor five blocks wide that leaves the wall at the level the recorded line
+     * is laid at and steps down one course every six blocks, level at Urugarth's flat for its last eight, so the walk in
+     * and out needs no jump. It is ground and not blocks - the shelf's heights carry it - so it cuts the terraces where
+     * it stands under them and stands a course or two proud where the ground falls away, and nothing is laid.
      * <p>
      * The corridor runs south, the way the wall's gate opens, and ends where the ground has come down to the pad's own
      * top, so its foot meets the hillside with no step. A column off the corridor answers
      * {@link Integer#MIN_VALUE}, which leaves the ground as the shelf makes it.
      */
-    private static final int CARN_WAY_X = 4319;
-    private static final int CARN_WAY_Z = -7819;
     private static final int CARN_WAY_WIDE = 5;
     private static final int CARN_WAY_TREAD = 6;
     /** How many blocks the way runs level at the pad's top before it ends and gives the ground back. */
     private static final int CARN_WAY_LEVEL = 8;
 
     private static int carnWay(int blockX, int blockZ) {
-        if (Math.abs(blockX - CARN_WAY_X) > CARN_WAY_WIDE / 2) return Integer.MIN_VALUE;
-        int run = blockZ - CARN_WAY_Z;
+        if (Math.abs(blockX - CARN_WAY_GATE.x()) > CARN_WAY_WIDE / 2) return Integer.MIN_VALUE;
+        int run = blockZ - CARN_WAY_GATE.z();
         if (run < 0) return Integer.MIN_VALUE;
         int foot = CARN_PADS[1][3];
-        int far = (CARN_BASE - foot) * CARN_WAY_TREAD;
+        int top = CARN_WAY_GATE.level();
+        // A gate at or under the first pad's own top has nothing to come down to.
+        if (top <= foot) return Integer.MIN_VALUE;
+        int far = (top - foot) * CARN_WAY_TREAD;
         if (run >= far + CARN_WAY_LEVEL) return Integer.MIN_VALUE;
         if (run >= far) return foot;
-        return CARN_BASE - run / CARN_WAY_TREAD;
+        return top - run / CARN_WAY_TREAD;
     }
 
     /**

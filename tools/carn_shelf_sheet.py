@@ -41,6 +41,7 @@ PADS = (
 LOBE, EDGE, NUDGE, GRAIN = 0.30, 0.12, 3.0, 1.5
 STEP, TREAD, EASE = 2, 14, 12
 CLIFF, LIP = 2, 6  # the short cliff at a pad's edge: courses a block, and the face's height
+# the way's gate is `Contours.LINES`' "carndum-curtain" gate, 4,319, -7,819, at its level of 152
 WAY_X, WAY_Z, WAY_WIDE, WAY_TREAD, WAY_LEVEL = 4319, -7819, 5, 6, 8
 DRY_CLEAR, DRY_FADE, PAD_FLOOR, CELL, APRON = 8, 40, 40, 8, 8
 APRON_WANDER = 6.0

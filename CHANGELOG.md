@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The gate's way reads its gate from the recorded line.** The way's column and level stood in `ArdaMap` beside the
+          wall's gate in `Contours.LINES`, so the two could drift apart. `Contours.line(name)` and `Contours.gate(name)` find
+          a recorded line, and `ArdaMap` reads `"carndum-curtain"` through them at class load, so a moved gate moves the
+          way; a missing line stops the class loading instead of guessing. The numbers are the same, so no ground moves.
+          **Not seen in a world:** compiled only.
 - **The four lower pads stand on a hard edge.** Their bank planed the hillside down at one course in seven, so a
           pad's flat ran into the ground as a long shallow bowl. Each outline now wears a six-course face - two courses a
           block for three blocks - and the old rate beyond it, so a shelf ends where its outline does. A face as tall as the

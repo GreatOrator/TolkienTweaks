@@ -32,8 +32,8 @@ hard-topped with a short cliff at each edge, and for the ground in front of the 
 as a way rather than as blocks. A pad's bank now stands a six-course face at its outline - two courses a block for three
 blocks - and climbs at the old rate beyond it; the face is not as tall as the hill, because at Gath Wor that came to
 fifty-eight courses. `ArdaMap.carnWay` carries a five-block corridor south from the recorded wall's gate at 4,319,
--7,819, one course down every six blocks from 152 to Urugarth's 138 and level for eight, cut and filled by the heightmap
-alone. **A world already made keeps its old ground:** the shelf is a generation change, so the chunks inside the trim box
+-7,819 - its column and level read from `Contours.gate("carndum-curtain")`, not copied - one course down every six
+blocks from 152 to Urugarth's 138 and level for eight, cut and filled by the heightmap alone. **A world already made keeps its old ground:** the shelf is a generation change, so the chunks inside the trim box
 have to be cleared again before either can be walked. **Not seen in a world:** compiled only; the sheet is drawn from the
 same rules.
 

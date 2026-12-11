@@ -199,9 +199,11 @@ way he can walk.
   town's 152 to Urugarth's 138 in 84 blocks, then level for eight more, where the hillside has come down to meet it. It
   cuts at most two courses and stands at most four proud, all of it read by `ArdaMap.carnWay`, and nothing laid as
   blocks.
-- **The way is keyed to the gate.** The corridor's column and its level are the two numbers the recorded contour
-  line's gate names (`Contours.LINES`), so a gate that moves takes its way with it; it is the first thing
-  `carnDumShelf` answers inside its sweep, and a column off the corridor reads the shelf's own ground.
+- **The way is read from the gate, not copied beside it.** The corridor's column and its level come from
+  `Contours.gate("carndum-curtain")`, which reads the recorded line's gate numbers, so a gate that moves takes its way
+  with it and the two cannot drift apart; a line that is missing stops `ArdaMap` loading rather than guessing. The way
+  is the first thing `carnDumShelf` answers inside its sweep, and a column off the corridor reads the shelf's own
+  ground.
 - **The sheets are drawn again** from the same rules - `docs/images/carn-dum-shelf-pads.png` and its three siblings -
   so the marked flat edges are the new pad edges.
 

@@ -115,6 +115,32 @@ public final class Contours {
         return LINES;
     }
 
+    /** The recorded line a name stands for, or {@code null} when no line has that name. */
+    @Nullable
+    public static Line line(String name) {
+        for (Line line : LINES) {
+            if (line.name().equals(name)) return line;
+        }
+        return null;
+    }
+
+    /**
+     * A wall's gate as the ground can read it: the column the gate stands at, and the level the wall is laid at.
+     * <p>
+     * The wall is laid from here and the ground is shaped in {@code ArdaMap}, so the one thing both need to agree on is
+     * the gate. It is read from the recorded line and never written down twice, so a gate that moves takes the ground
+     * shaped to meet it with it.
+     */
+    public record Gate(int x, int z, int level) {
+    }
+
+    /** The gate of the recorded line a name stands for, or {@code null} when no line has that name. */
+    @Nullable
+    public static Gate gate(String name) {
+        Line found = line(name);
+        return found == null ? null : new Gate(found.gateX(), found.gateZ(), found.level());
+    }
+
     /** The shape of the course above a wall's top: stone, slabs or stairs, with a gap after each merlon. */
     public enum Crown {
         NONE, BLOCK, SLAB, STAIR
