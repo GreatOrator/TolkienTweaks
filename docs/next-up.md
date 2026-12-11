@@ -16,6 +16,17 @@ see that nothing is laid twice. The four open asks recorded in that review stay 
 forget a stood line, a dry-run report for a line, and a log line per flight. A new wall is one entry in
 `Contours.LINES`; `docs/commands.md` carries the grammar of `/tmwall`.
 
+**Parked, not to be built: two ways to use the contour wall elsewhere, 10 December 2026.** The owner asked whether the
+wall code could serve Bucklebury and Michel Delving, with the gate placed as a structure and the line following a tree
+line or a drawn edge. The answer is recorded here so the idea is not lost, and **nothing is to be built from it until he
+asks**. What the code does now: the stones are any block ids (an arch or a stair crown needs `stairs_<block>`, a slab
+crown needs `slab_<block>`, and a block without them falls back to the mountain stone forms); a gate is an opening of a
+given width with an arched top, not a template; and the line is always the edge of the ground standing at one level, so
+it cannot see a tree line and cannot run straight. What it would take: a second front end that walks a line of points -
+the roads already walk waypoints - and a gate hook that places a template at the gate point, as `towers` already does.
+Bucklebury and Michel Delving are not the place to start: both lay their own pieces and gates from a plan, and neither
+stands on a shelf with a rim.
+
 **Hard-topped pads, and a way down from the gate, 10 December 2026.** The owner asked for the four lower pads to be
 hard-topped with a short cliff at each edge, and for the ground in front of the gate to come down to the next pad's level
 as a way rather than as blocks. A pad's bank now stands a six-course face at its outline - two courses a block for three
