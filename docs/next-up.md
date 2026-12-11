@@ -22,8 +22,11 @@ enough to survive the inset leaves a loop of rim out and back, so the wall ran d
 stands 6 or more from the middle of that mouth, the mouth's two columns are kept and the few between them laid, so the
 ring closes across the finger. **A third tower stood partly across the gate**, found by the hundred and landing between
 the two beside it: `towerSpots` now keeps the gate's front clear to that same distance, read round a wall that closes.
-A plain ring is cut by nothing, checked on a drawn rim in a scratch script. **The ring must be laid again to see both:**
-clear the box and the mark as below, then walk to the ring. **Not seen in a world:** compiled only.
+A plain ring is cut by nothing, checked on a drawn rim in a scratch script. **The box and the mark are cleared again** so
+both are laid from the record: 4,572 chunks out of the same box, 35.8 to 17.6 MB, `run/chunk-trim-backup/20261211-061456/`,
+and `contour_marks.dat` is out (`contour_marks-before-20261211-061456.dat`). The castle was already out of `sites.dat` on
+the 04:21 clear and the ground rules did not change, so it was not dropped again. Walk out of the gate to see both.
+**Not seen in a world:** the cut and the gate's tower spacing are compiled and checked on a drawn rim, not in a world.
 
 **Carn Dum, 10 December 2026: where the day left it.** Three things changed in one day, and the world holds all of
 it in the clear below. **The gate's way** is a cut of the shelf's own ground: one course off the lower half of each
