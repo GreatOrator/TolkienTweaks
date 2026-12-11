@@ -201,14 +201,20 @@ way he can walk.
   course off the lower half of each two-course terrace it stands on, which turns a step of two into two steps of one.
   The terrace is read off the term that made the column: the taller of the town's rim stair and the lowest lower-pad
   bank, or the ladder of the pad the column is raised to, each halved off its own risers and no other's.
-- **What it changes, read from the rules:** 1,984 of its 3,684 columns are cut, every one by a single course, and
-  1,700 are left as the shelf makes them. Steps down of two courses fall from 234 to 8; steps of one rise from 1 to 469.
+- **What it changes, read from the rules:** 1,968 of its 3,684 columns are cut, every one by a single course, and
+  1,716 are left as the shelf makes them. Steps down of two courses fall from 223 to 8; steps of one rise from 1 to 458.
   Upward steps go from 12 to 38, the worst of them three courses, where the ground itself steps up and the cut ends
   just under it. Nothing is laid as blocks.
+- **The way leaves the first four blocks at the gate alone, and that is a wall fix.** The curtain wall's rim is the
+  edge of the ground standing at 152, and every column of the wall - two inside that edge and three thick - is read
+  off it. The first cut reached the nose of 152 ground at the gate's own column and lowered it a course, which notched
+  the rim; the trace erodes the rim by two, so the notch grew and the wall bent round it at the gate. **Seen in a
+  world:** the gate came out crooked. Four blocks clear of the gate keep the rim exactly as it was before the way - 220
+  columns of rim line, none of them moved - and the way starts at the shelf's own step four blocks out.
 - **A corridor and then an apron were the two tries, and the owner saw both.** Five blocks wide, cut through the town's
   rim terraces, the corridor left the two-course stair still standing either side of it, so the way read as a slot. The
   apron cut and filled against the ground instead, and stood up to four courses proud at its own rim. Both are gone on
-  11 December 2026.
+  10 December 2026.
 - **The way is read from the gate, not copied beside it.** The corridor's column and its level come from
   `Contours.gate("carndum-curtain")`, which reads the recorded line's gate numbers, so a gate that moves takes its way
   with it and the two cannot drift apart; a line that is missing stops `ArdaMap` loading rather than guessing. The way

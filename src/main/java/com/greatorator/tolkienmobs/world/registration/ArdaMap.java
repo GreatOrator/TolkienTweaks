@@ -1225,6 +1225,16 @@ public final class ArdaMap {
      */
     private static final int CARN_WAY_WIDE = 5;
     private static final int CARN_WAY_REACH = 96;
+    /**
+     * How far south of the gate's own line the way leaves the ground alone, in blocks.
+     * <p>
+     * The curtain wall's rim is the edge of the ground standing at its own 152, and the wall's stones are read off that
+     * rim: it stands two columns inside it and three thick. A cut that reaches the rim notches it, and the notch is what
+     * the wall then follows - the line dives round it and the gate comes out bent. Eight blocks clear the wall's own
+     * four rows and the two-course erosion the trace reads them through, so the rim at the gate is the one the wall was
+     * first laid on, and the way's own first step is the shelf's at four blocks out.
+     */
+    private static final int CARN_WAY_CLEAR = 4;
     /** How far either side of the gate's column the fan reaches at its foot, in blocks. */
     private static final int CARN_WAY_SIDE = 24;
 
@@ -1235,7 +1245,7 @@ public final class ArdaMap {
      */
     private static int carnWay(int blockX, int blockZ, int made) {
         int run = blockZ - CARN_WAY_GATE.z();
-        if (run < 0 || run >= CARN_WAY_REACH) return Integer.MAX_VALUE;
+        if (run < CARN_WAY_CLEAR || run >= CARN_WAY_REACH) return Integer.MAX_VALUE;
         // A gate at or under the first pad's own top has nothing to come down to.
         if (CARN_WAY_GATE.level() <= CARN_PADS[1][3]) return Integer.MAX_VALUE;
         double left = 1.0D - run / (double) CARN_WAY_REACH;

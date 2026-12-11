@@ -34,9 +34,11 @@ blocks - and climbs at the old rate beyond it; the face is not as tall as the hi
 fifty-eight courses. `ArdaMap.carnWay` carries a half-round fan south from the recorded wall's gate at 4,319,
 -7,819 - its column read from `Contours.gate("carndum-curtain")`, not copied - five blocks wide at the wall and 49 at
 its foot 96 blocks out. The owner walked the first try, a five-wide corridor, and it read as a slot between the town's
-terraces; the second, a guided apron, stood four courses proud where the hill fell away sideways. On 11 December 2026
+terraces; the second, a guided apron, stood four courses proud where the hill fell away sideways. On 10 December 2026
 it is a cut of the ground and no level of its own: one course off the lower half of each two-course terrace, so a step
-of two becomes two steps of one, 1,984 of its 3,684 columns cut by a course and nothing raised. **The chunks inside the
+of two becomes two steps of one, 1,968 of its 3,684 columns cut by a course and nothing raised. The first four blocks
+at the gate are left alone: the curtain wall's rim is read off the ground at 152, and a cut on the gate's own nose of
+it notched the rim, so the wall bent round the notch and the gate came out crooked in a world. **The chunks inside the
 trim box still have to be cleared again before it can be walked** - the shelf is a generation change, and a world
 already made keeps its old ground. **Not seen in a world:** compiled only; the sheet is drawn from the same rules.
 

@@ -2,14 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The gate's way leaves the first four blocks at the gate alone, and that is a wall fix.** The curtain wall's rim is the
+          edge of the ground standing at 152, and the wall stands two columns inside it and three thick, read off that rim. The
+          way's cut reached the nose of 152 ground at the gate's own column and lowered it a course, which notched the rim; the
+          trace erodes the rim by two, so the notch grew and the wall bent round it - the gate came out crooked where the owner
+          saw it. `ArdaMap.carnWay` now starts at four blocks out. The rim line the wall walks is unchanged: 220 columns before
+          and after, none of them moved. **Not seen in a world:** the rim is read from the rules tool; the gate's crooked look
+          was seen in the owner's world, and this change is compiled only.
 - **The gate's way cuts the ground down to one-course steps instead of holding a grade.** The apron held a level of its
           own, so it stood up to four courses proud at its rim where the hill fell away sideways, and the town's two-course
           terraces still stood either side of it. `ArdaMap.carnWay` now cuts the shelf's own ground (`carnShelfGround`): it
           takes one course off the lower half of each two-course terrace the column stands on, reading the terrace from the
           term that made the ground - the rim stair, a lower pad's bank, or the ladder the column is raised to - and it never
           raises ground, so nothing can stand proud. The fan is the gate's five blocks at the wall, widening on a half-ellipse
-          to 49 at its foot 96 blocks out. 1,984 of its 3,684 columns are cut by a single course and 1,700 are left as the
-          shelf makes them; steps down of two courses fall from 234 to 8 and steps of one rise from 1 to 469. **Not seen in a
+          to 49 at its foot 96 blocks out. 1,968 of its 3,684 columns are cut by a single course and 1,716 are left as the
+          shelf makes them; steps down of two courses fall from 223 to 8 and steps of one rise from 1 to 458. **Not seen in a
           world:** compiled only.
 - **The gate's way was a half-round apron, not a slot.** Walked in a world, the five-wide corridor cut through the
           town's rim terraces left the two-course stair standing either side of it, so the way out of the gate read as a slot.

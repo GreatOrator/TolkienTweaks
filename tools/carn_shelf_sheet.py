@@ -43,6 +43,8 @@ STEP, TREAD, EASE = 2, 14, 12
 CLIFF, LIP = 2, 6  # the short cliff at a pad's edge: courses a block, and the face's height
 # the way's gate is `Contours.LINES`' "carndum-curtain" gate, 4,319, -7,819, at its level of 152
 WAY_X, WAY_Z, WAY_WIDE, WAY_REACH, WAY_SIDE = 4319, -7819, 5, 96, 24
+# the curtain wall's rim is read off the ground at 152, so the way leaves the first blocks at the gate alone
+WAY_CLEAR = 4
 DRY_CLEAR, DRY_FADE, PAD_FLOOR, CELL, APRON = 8, 40, 40, 8, 8
 APRON_WANDER = 6.0
 RIM = 7
@@ -250,7 +252,7 @@ def way_report(made, shelf):
     along = ZZ - WAY_Z
     left = 1.0 - along / float(WAY_REACH)
     half = WAY_WIDE / 2.0 + (WAY_SIDE - WAY_WIDE / 2.0) * np.sqrt(np.maximum(0.0, 1.0 - left * left))
-    on = (along >= 0) & (along < WAY_REACH) & (np.abs(XX - WAY_X) <= half)
+    on = (along >= WAY_CLEAR) & (along < WAY_REACH) & (np.abs(XX - WAY_X) <= half)
     cut = np.where(on, made - shelf, 0)
     print("the fan: %s columns, %d wide at its foot, %d blocks of run"
           % (format(int(on.sum()), ","), 2 * WAY_SIDE + 1, WAY_REACH))
@@ -299,7 +301,7 @@ def ground(x0, z0, wide, deep):
     along = ZZ - WAY_Z
     left = 1.0 - along / float(WAY_REACH)
     half = WAY_WIDE / 2.0 + (WAY_SIDE - WAY_WIDE / 2.0) * np.sqrt(np.maximum(0.0, 1.0 - left * left))
-    on = (along >= 0) & (along < WAY_REACH) & (np.abs(XX - WAY_X) <= half)
+    on = (along >= WAY_CLEAR) & (along < WAY_REACH) & (np.abs(XX - WAY_X) <= half)
     shelf = np.where(on, made - halve_field(XX, ZZ, made, cut), made)
     return drawn, made, shelf, crag(XX, ZZ, shelf), water_at(XX, ZZ)
 
