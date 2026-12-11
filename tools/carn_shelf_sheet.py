@@ -42,7 +42,7 @@ LOBE, EDGE, NUDGE, GRAIN = 0.30, 0.12, 3.0, 1.5
 STEP, TREAD, EASE = 2, 14, 12
 CLIFF, LIP = 2, 6  # the short cliff at a pad's edge: courses a block, and the face's height
 # the way's gate is `Contours.LINES`' "carndum-curtain" gate, 4,319, -7,819, at its level of 152
-WAY_X, WAY_Z, WAY_WIDE, WAY_TREAD, WAY_LEVEL = 4319, -7819, 5, 6, 8
+WAY_X, WAY_Z, WAY_WIDE, WAY_TREAD, WAY_REACH, WAY_SIDE = 4319, -7819, 5, 6, 96, 24
 DRY_CLEAR, DRY_FADE, PAD_FLOOR, CELL, APRON = 8, 40, 40, 8, 8
 APRON_WANDER = 6.0
 RIM = 7
@@ -227,12 +227,13 @@ def ground(x0, z0, wide, deep):
     outside = np.maximum(0.0, np.minimum(out_field(XX, ZZ, PADS[0]), apron_out(XX, ZZ)))
     stair = BASE - STEP * np.floor(outside / RIM)
     shelf = np.where(cut < shelf, np.maximum(ground, stair), ground)
-    # the way out of the gate: ground of its own, one course down every six blocks, cut and filled
+    # the way out of the gate: a half-round apron, one course down every six blocks, cut and filled
     foot = PADS[1][3]
-    far = (BASE - foot) * WAY_TREAD
     along = ZZ - WAY_Z
-    way = np.where(along < far, BASE - np.floor(np.maximum(along, 0) / WAY_TREAD), foot)
-    on = (along >= 0) & (along < far + WAY_LEVEL) & (np.abs(XX - WAY_X) <= WAY_WIDE // 2)
+    left = 1.0 - along / float(WAY_REACH)
+    half = WAY_WIDE / 2.0 + (WAY_SIDE - WAY_WIDE / 2.0) * np.sqrt(np.maximum(0.0, 1.0 - left * left))
+    way = BASE - np.minimum(BASE - foot, np.maximum(along, 0) // WAY_TREAD)
+    on = (along >= 0) & (along < WAY_REACH) & (np.abs(XX - WAY_X) <= half)
     shelf = np.where(on, way, shelf)
     return drawn, shelf, crag(XX, ZZ, shelf), water_at(XX, ZZ)
 

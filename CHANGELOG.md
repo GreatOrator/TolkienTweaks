@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The gate's way is a half-round apron, not a slot.** Walked in a world, the five-wide corridor cut through the
+          town's rim terraces left the two-course stair standing either side of it, so the way out of the gate read as a slot.
+          `ArdaMap.carnWay` now leaves the wall at the gate's own five blocks and widens on a half-ellipse to 47 blocks at its
+          foot 93 blocks out, on the same one-course-in-six floor. It changes 2,606 columns, cuts at most three courses, stands
+          at most four proud, and never steps more than one course down its middle. **Not seen in a world:** compiled only.
 - **The gate's way reads its gate from the recorded line.** The way's column and level stood in `ArdaMap` beside the
           wall's gate in `Contours.LINES`, so the two could drift apart. `Contours.line(name)` and `Contours.gate(name)` find
           a recorded line, and `ArdaMap` reads `"carndum-curtain"` through them at class load, so a moved gate moves the

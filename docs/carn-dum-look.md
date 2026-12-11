@@ -194,11 +194,15 @@ way he can walk.
   206. At six the pad keeps its shelf, and the hill above it stays the hill.
 - **What it changes:** 38,132 columns of ground, none of them by more than six courses, and each flat a little smaller -
   Urugarth 38,004 columns to 36,632, Himbar 27,494 to 24,551, Gath Wor 59,986 to 58,416, Balchorth 33,625 to 32,211.
-- **The gate has a way, and it is ground.** A corridor five blocks wide runs south from the recorded wall's gate at
-  4,319, -7,819, one course down every six blocks - steps of one course, so it walks up as well as down - from the
-  town's 152 to Urugarth's 138 in 84 blocks, then level for eight more, where the hillside has come down to meet it. It
-  cuts at most two courses and stands at most four proud, all of it read by `ArdaMap.carnWay`, and nothing laid as
-  blocks.
+- **The gate has a way, and it is ground.** A half-round apron runs south from the recorded wall's gate at 4,319,
+  -7,819. It leaves the wall at the gate's own five blocks and widens on a half-ellipse to 47 blocks at its foot 93
+  blocks out, so the whole slope in front of the gate is one walk down and not a path between two banks. Its floor is
+  the wall's level less a course every six blocks - steps of one course, so it walks up as well as down - and it reaches
+  Urugarth's 138 with 12 blocks still to run, where the hillside has come down to meet it. It cuts at most three courses
+  and stands at most four proud, all of it read by `ArdaMap.carnWay`, and nothing laid as blocks.
+- **A corridor was the first try, and the owner saw it in a world.** Five blocks wide, cut through the town's rim
+  terraces, it left the two-course stair still standing either side, so the way read as a slot. The apron is the
+  answer: on 10 December 2026 it changes 2,606 columns, and the biggest step down its middle is one course.
 - **The way is read from the gate, not copied beside it.** The corridor's column and its level come from
   `Contours.gate("carndum-curtain")`, which reads the recorded line's gate numbers, so a gate that moves takes its way
   with it and the two cannot drift apart; a line that is missing stops `ArdaMap` loading rather than guessing. The way
