@@ -2,9 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-- **One command rings a shelf: `/tmwall ... round`.** The owner laid the wall round Himbar's rim at 148 and asked for
-          one command that closes the ring as it stands, with no larger footprint. `round` walks every column of the rim the first
-          point stands on, so the wall stands all the way round and meets itself with no gap. The walk keeps to the way the rim runs and turns into a part of it two cells thick and back out, so
+- **One command rings a shelf: `/tmwall round <from>`.** The owner laid the wall round Himbar's rim at 148 and asked for
+          one command that closes the ring as it stands, with no larger footprint, and then for `round` to take one point only.
+          It now stands first, before the point, and there is no second point to type: `/tmwall round <from> <level> <inset>
+          <height> <thickness> ...`. It walks every column of the rim the point stands on, so the wall stands all the way round
+          and meets itself with no gap. The ground is read round that point, and the window grows until the ring is closed
+          inside it rather than until the whole shelf is, which a ring's own shelf is far too large for; a rim that runs past
+          1,024 blocks from the point is refused instead of being cut off at the window's edge. The walk keeps to the way the rim runs and turns into a part of it two cells thick and back out, so
           no column is left out and none stands twice. A ring has no ends, so `towers` stands none on its first and last
           columns and keeps them by the hundred from the first and either side of the gate. On Himbar's rim that is the
           2,109-column ring the two-arc commands left 1,417 columns short. **Not seen in a world:** compiled only.

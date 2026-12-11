@@ -56,6 +56,8 @@ public final class Contours {
     public static final int MOST = 4096;
     /** The furthest the ground is read for a shelf's rim, in blocks each way from the two points. */
     private static final int MOST_REACH = 448;
+    /** The furthest the ground is read for a ring's rim, in blocks from its one point: past this a ring is refused. */
+    private static final int RING_REACH = 1024;
     /** A line with no via point: it takes the shorter way round the rim. */
     public static final int NONE = Integer.MIN_VALUE;
 
@@ -203,7 +205,8 @@ public final class Contours {
      * The rim at a level, stepped in by an inset: the line a wall is laid along.
      * <p>
      * Every column whose ground is exactly the level is the shelf, and the edge of that set is its rim. The window the
-     * ground is read in grows until the shelf is closed inside it, because a window smaller than the shelf cuts its rim
+     * ground is read in grows until the shelf - or, for a ring, the rim its one point stands on - is closed inside it,
+     * because a window smaller than the shelf cuts its rim
      * into pieces that do not join - which is what made two points on one rim read as two rims. The rim is then walked
      * between the cells nearest the two points, in eight directions because a rim drawn on the block grid steps
      * diagonally as often as straight.
@@ -218,42 +221,64 @@ public final class Contours {
 
     /**
      * As {@link #trace(ServerLevel, BlockPos, BlockPos, BlockPos, int, int, int)}, and a wall that closes: with
-     * {@code round} every column of the piece of the rim the first point stands on is walked, so the wall stands all the way
-     * round and meets itself with no gap. The second point and the via point are then not read - they are
-     * only there because the command names them - and the walk takes no shorter way, because a ring has none.
+     * {@code round} every column of the piece of the rim the one point stands on is walked, so the wall stands all the way
+     * round and meets itself with no gap, and the walk takes no shorter way, because a ring has none. A ring names one
+     * point, so it reads that one and never {@code to}: the window grows until the rim the point stands on is closed inside
+     * it, and a rim that runs past {@link #RING_REACH} is refused rather than cut straight at the window's own edge.
      */
     public static Trace trace(ServerLevel level, BlockPos from, BlockPos to, @Nullable BlockPos via, int at, int inset,
                               int thickness, boolean round) {
-        int reach = Math.max(REACH, Math.max(Math.abs(to.getX() - from.getX()),
+        int reach = Math.max(REACH, round ? REACH : Math.max(Math.abs(to.getX() - from.getX()),
                 Math.abs(to.getZ() - from.getZ())) + REACH);
-        int minX = Math.min(from.getX(), to.getX()) - reach;
-        int minZ = Math.min(from.getZ(), to.getZ()) - reach;
+        int minX;
+        int minZ;
         int wide;
         int deep;
-        boolean[] shelf;
+        boolean[] inner;
+        boolean[] line;
+        int start;
         while (true) {
-            minX = Math.min(from.getX(), to.getX()) - reach;
-            minZ = Math.min(from.getZ(), to.getZ()) - reach;
-            wide = Math.abs(to.getX() - from.getX()) + 2 * reach + 1;
-            deep = Math.abs(to.getZ() - from.getZ()) + 2 * reach + 1;
-            shelf = new boolean[wide * deep];
+            if (round) {
+                // A ring is measured from its one point: the window stands round it, reaching the same way each way.
+                minX = from.getX() - reach;
+                minZ = from.getZ() - reach;
+                wide = 2 * reach + 1;
+                deep = 2 * reach + 1;
+            } else {
+                minX = Math.min(from.getX(), to.getX()) - reach;
+                minZ = Math.min(from.getZ(), to.getZ()) - reach;
+                wide = Math.abs(to.getX() - from.getX()) + 2 * reach + 1;
+                deep = Math.abs(to.getZ() - from.getZ()) + 2 * reach + 1;
+            }
+            boolean[] shelf = new boolean[wide * deep];
             for (int x = 0; x < wide; x++) {
                 for (int z = 0; z < deep; z++) {
                     shelf[x * deep + z] = made(level, minX + x, minZ + z) == at;
                 }
             }
-            if (!open(shelf, wide, deep) || reach >= MOST_REACH) break;
+            inner = shelf.clone();
+            for (int step = 0; step < inset; step++) inner = erode(inner, wide, deep);
+            line = edge(inner, wide, deep);
+            start = nearest(line, wide, deep, from.getX() - minX, from.getZ() - minZ);
+            if (round) {
+                // The part of the shelf the point stands on is what has to be closed inside the window, not the whole
+                // shelf: a ring stands on a part of a shelf far larger than the ring, and reading all of that would cost
+                // more than the wall is worth.
+                if (!reachesBorder(inner, wide, deep, from.getX() - minX, from.getZ() - minZ, inset)) break;
+                if (reach >= RING_REACH) break;
+            } else if (!open(shelf, wide, deep) || reach >= MOST_REACH) {
+                break;
+            }
             reach += REACH;
         }
+        if (round && reachesBorder(inner, wide, deep, from.getX() - minX, from.getZ() - minZ, inset)) {
+            return Trace.problem(at, "the rim that point stands on runs past " + RING_REACH
+                    + " blocks from it - name a point nearer the middle of it");
+        }
 
-        boolean[] inner = shelf.clone();
-        for (int step = 0; step < inset; step++) inner = erode(inner, wide, deep);
-        boolean[] line = edge(inner, wide, deep);
-
-        int start = nearest(line, wide, deep, from.getX() - minX, from.getZ() - minZ);
         int end = round ? -1 : nearest(line, wide, deep, to.getX() - minX, to.getZ() - minZ);
         if (start < 0 || (!round && end < 0)) {
-            return Trace.problem(at, "no rim at " + at + " was found near those points");
+            return Trace.problem(at, "no rim at " + at + " was found near " + (round ? "that point" : "those points"));
         }
         // A rim can come in pieces - a build standing on the shelf cuts its level set, and the crag's own foot is a ring
         // of its own - so the stretch is kept to the piece the first point stands on, and the note says where it stopped.
@@ -314,6 +339,42 @@ public final class Contours {
             stops.add(new Stop(x, z, inward[0], inward[1], true));
         }
         return new Trace(stops, at, null, note);
+    }
+
+    /**
+     * Whether the part of a set one point stands on runs to the window's own border, so the window is too small for it.
+     * <p>
+     * A ring is read from the set stepped in by the inset and not from its rim: the rim stands that far inside the set, so
+     * it can never touch the border itself, and a set that runs past the window leaves its stepped-in part that far from
+     * the edge. Only the part the point stands on is followed, because a shelf holds other parts of the same level that
+     * have nothing to do with this ring.
+     */
+    private static boolean reachesBorder(boolean[] inside, int wide, int deep, int x, int z, int inset) {
+        int start = nearest(inside, wide, deep, x, z);
+        if (start < 0) return true;
+        boolean[] marks = new boolean[inside.length];
+        Deque<Integer> queue = new ArrayDeque<>();
+        marks[start] = true;
+        queue.add(start);
+        while (!queue.isEmpty()) {
+            int cell = queue.remove();
+            int cx = cell / deep;
+            int cz = cell % deep;
+            if (cx <= inset || cz <= inset || cx >= wide - 1 - inset || cz >= deep - 1 - inset) return true;
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (dx == 0 && dz == 0) continue;
+                    int nx = cx + dx;
+                    int nz = cz + dz;
+                    if (nx < 0 || nz < 0 || nx >= wide || nz >= deep) continue;
+                    int next = nx * deep + nz;
+                    if (!inside[next] || marks[next]) continue;
+                    marks[next] = true;
+                    queue.add(next);
+                }
+            }
+        }
+        return false;
     }
 
     /** Whether any cell of the shelf stands on the window's own border, so the window is too small for it. */
