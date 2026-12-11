@@ -358,7 +358,20 @@ public final class Contours {
                 int[] inward = inward(inner, wide, deep, loop, step, thickness);
                 stops.add(new Stop(x, z, inward[0], inward[1], true));
             }
-            return new Trace(spurs(stops), at, null, null);
+            List<Stop> cut = spurs(stops);
+            // A ring that leaves columns out is a ring with a gap in it, and a gap nobody is told about is a fault
+            // nobody can find: the walk says how many columns of the rim it reached, and a cut says how many it took.
+            // The cast of a ring was reported as closed on 11 December 2026 while 37 columns of it stood unwalled,
+            // because the message only echoed the word typed and never asked the walk.
+            String note = null;
+            if (loop.length < held) {
+                Stop last = stops.get(stops.size() - 1);
+                note = "the rim's walk reached " + loop.length + " of its " + held + " columns and met itself at "
+                        + last.x() + "," + last.z();
+            } else if (cut.size() < stops.size()) {
+                note = (stops.size() - cut.size()) + " columns of rim were cut off as a leg";
+            }
+            return new Trace(cut, at, null, note);
         }
         String note = null;
         if (piece[end] == 0) {

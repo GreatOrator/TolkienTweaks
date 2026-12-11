@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A ring says how far its walk got.** The 144 ring round Urugarth left 37 columns of its east side unwalled on 11 December
+          2026, and the chat still said "the whole rim walked and closed on itself" - the message only echoed the word `round`
+          and never asked the walk. A ring that falls short of its own piece now says how many columns it reached and where it
+          met itself, a ring with a leg cut off says how many columns the cut took, and the phrase "closed on itself" is used
+          only when the trace has nothing to report. **Not seen in a world:** compiled only.
 - **A wall's foot is the world's ground, not one block of it.** The 144 ring round Urugarth did not close on 11 December
           2026: its trace walked the whole rim and closed on itself, and the wall still stopped short. The cause was the
           rule added that morning - a column whose ground was taken away is left alone - which read the single block at the

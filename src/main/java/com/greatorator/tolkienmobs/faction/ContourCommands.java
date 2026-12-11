@@ -357,8 +357,10 @@ public final class ContourCommands {
         int ends = trace.stops().size();
         int laid = stood;
         String round = via == null || closes ? "" : ", by the way of the via point";
-        String stretch = closes ? ", the whole rim walked and closed on itself"
-                : ", " + ends + " blocks of rim between the points";
+        // A ring's message says it closed only when the trace had nothing to report: the word `round` on its own is not
+        // the walk, and the walk is what decides whether the wall goes all the way round.
+        String stretch = closes ? (trace.note() == null ? ", the whole rim walked and closed on itself"
+                : ", the rim walked from the point") : ", " + ends + " blocks of rim between the points";
         String opening = gate > 0 && gateAt >= 0
                 ? ", left open in a gate " + gate + " columns wide" + (arch ? " under an arch" : "") : "";
         String climb = steps ? ", with a stair up each side of the gate" : "";

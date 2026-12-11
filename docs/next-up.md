@@ -4,6 +4,12 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 11 December 2026: a ring says how far its walk got.** The 144 ring round Urugarth left a stretch of its own rim
+unwalled - 37 columns on the east side, read from the save - and the chat still said the rim "walked and closed on itself",
+because that phrase only echoed the word `round`. The message and the trace now report the walk: how many of the rim's columns
+it reached, where it met itself, or how many columns a leg's cut took. Read the note on the next run before changing the walk.
+**Not seen in a world:** compiled only.
+
 **Carn Dum, 11 December 2026: a wall stands on the world's ground, not one block of it.** The 144 ring round Urugarth
 did not close; its trace walked the whole rim and closed on itself, and the wall still stopped short. The cause was the rule
 added that morning: a column whose ground was taken away is left alone, and it read the single block at the traced foot.
