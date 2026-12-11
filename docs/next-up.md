@@ -9,14 +9,16 @@ run: "58 columns of rim were cut off as a leg". The rim east of Urugarth also ru
 so the walk leaves the ring, walks the hole's loop and jumps back, and the jump's two ends stand three blocks apart. The
 leg test took that for a leg's mouth, and the cut took the ring's own east line with the loop - the 37 column gap the
 owner sees. `Contours.spur` now cuts only where the walk steps from the mouth to the far side one column at a time. On the
-probe dump the ring keeps all 774 rim columns where it cut 56. **Not seen in a world:** compiled only; lay the ring once
-more and check the east side stands all the way.
+probe dump the ring keeps all 774 rim columns where it cut 56. **Seen in a world, 11 December 2026:** the owner laid the
+ring again at 144 and called it closed in. The chat read 2,130 columns and "the whole rim walked and closed on itself",
+with no note of a cut; the old run cut 58 columns and built 1,993. The one warning was 15 columns left alone where the
+ground under them is gone, which is the rule from the same morning.
 
 **Carn Dum, 11 December 2026: a ring says how far its walk got.** The 144 ring round Urugarth left a stretch of its own rim
 unwalled - 37 columns on the east side, read from the save - and the chat still said the rim "walked and closed on itself",
 because that phrase only echoed the word `round`. The message and the trace now report the walk: how many of the rim's columns
 it reached, where it met itself, or how many columns a leg's cut took. Read the note on the next run before changing the walk.
-**Not seen in a world:** compiled only.
+**Seen in a world, 11 December 2026:** the note printed on the owner's run and said the whole rim was walked and closed.
 
 **Carn Dum, 11 December 2026: a wall stands on the world's ground, not one block of it.** The 144 ring round Urugarth
 did not close; its trace walked the whole rim and closed on itself, and the wall still stopped short. The cause was the rule
