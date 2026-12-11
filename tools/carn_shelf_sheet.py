@@ -45,6 +45,12 @@ CLIFF, LIP = 2, 6  # the short cliff at a pad's edge: courses a block, and the f
 WAY_X, WAY_Z, WAY_WIDE, WAY_REACH, WAY_SIDE = 4319, -7819, 5, 96, 24
 # the curtain wall's rim is read off the ground at 152, so the way leaves the first blocks at the gate alone
 WAY_CLEAR = 4
+# `ArdaMap.CARN_LEG_CUTS`: west, east, the far end's z, the neck's z, and the level whose shelf is taken down. Each
+# arm is two courses down, so the shelf ends at its neck and a wall traced on it cannot run up the arm and back.
+LEG_CUTS = (
+    (4100, 4620, -8330, -8032, 148),
+    (4070, 4170, -8200, -7958, 144),
+)
 DRY_CLEAR, DRY_FADE, PAD_FLOOR, CELL, APRON = 8, 40, 40, 8, 8
 APRON_WANDER = 6.0
 RIM = 7
@@ -312,6 +318,10 @@ def ground(x0, z0, wide, deep):
     stair = BASE - STEP * np.floor(outside / RIM)
     # the town's rim stair is a floor wherever the ground stands: the join from 152 down to a pad is never a wall
     shelf = np.maximum(ground, stair)
+    # the legs' cuts, as `ArdaMap.carnLegCut` takes them: each shelf's narrow arm, two courses down
+    for west, east, far, neck, level in LEG_CUTS:
+        arm = (shelf == level) & (ZZ <= neck) & (ZZ >= far) & (XX >= west) & (XX <= east)
+        shelf = np.where(arm, shelf - 2, shelf)
     made = shelf
     # the way out of the gate: a fan that cuts each two-course terrace it stands on down to one-course steps, and
     # never stands over the ground under it

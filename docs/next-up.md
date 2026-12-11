@@ -4,6 +4,14 @@ The working state of the campaign, written so a session picking this up cold doe
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.
 
+**Carn Dum, 11 December 2026: Urugarth's leg is cut too, and the shelf sheets carry both.** The owner walked the cut
+Himbar shelf and the ring closed at the neck, so the same cut went in for Urugarth's 144 shelf, whose arm runs 11 to 19
+blocks wide from z -7,958 north to -8,140. Both are one table now, `ArdaMap.CARN_LEG_CUTS`, read by `carnLegCut`: a
+column standing at the arm's own level inside the bounds is held two courses down, and every other column is left alone.
+The probe says 0 columns at either level remain inside either arm. `tools/carn_shelf_sheet.py` carries the same table, so
+the base, pads and now sheets and the crag sheet show both cuts; the box is cleared again. **Not seen in a world:**
+compiled, probed and drawn only; the Urugarth cut has not been walked.
+
 **Carn Dum, 11 December 2026: the Himbar leg's ground is taken away where the code reads it.** The owner cut a notch in
 the shelf's northern arm and the ring laid a span across it, because the rim is read from the ground the drawing makes
 and never from the world's blocks. The arm is the leg: 148 runs from 4,526..4,588 at z -8,030 to 4,199..4,222 at

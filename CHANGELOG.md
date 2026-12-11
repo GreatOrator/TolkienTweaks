@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Urugarth's leg is cut the same way, and the shelf sheets carry both.** The cuts are one table now,
+          `ArdaMap.CARN_LEG_CUTS`: Himbar's 148 shelf north of z -8,032 and Urugarth's 144 shelf north of z -7,958, each
+          taken two courses down inside its own bounds. `carnLegCut` reads the table, so a third leg is a row and not a
+          method. The probe says 0 columns at either level are left inside either arm. `tools/carn_shelf_sheet.py`
+          carries the same table and the three shelf sheets and the crag sheet are drawn again from it, so
+          `carn-dum-shelf-base.png`, `-pads.png`, `-now.png` and `carn-dum-crag-shelf.png` show both cuts. The box is
+          cleared again for new ground. **Not seen in a world:** compiled, probed and drawn only.
 - **The Himbar leg's ground is taken away where the code reads it.** The owner cut a notch in the shelf's northern arm on
           11 December 2026 and the ring laid a span over it, because the rim comes from the ground the drawing makes and
           not from the world's blocks. That arm is the leg: 148 runs from 4,526..4,588 at z -8,030 up to 4,199..4,222 at

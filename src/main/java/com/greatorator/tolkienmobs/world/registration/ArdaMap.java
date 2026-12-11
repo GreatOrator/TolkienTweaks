@@ -928,13 +928,18 @@ public final class ArdaMap {
             {4150, -7530, 145, CARN_BASE - 12, 100, 0},
     };
     /**
-     * The leg's cut, in blocks: north of {@link #CARN_LEG_END}, inside this west and east edge, the shelf's own top is
-     * taken two courses down. See {@link #carnLegCut}.
+     * The legs' cuts, each as the west edge, the east edge, the far end's z, the neck's z, and the level whose shelf is
+     * taken two courses down there. See {@link #carnLegCut}.
+     * <p>
+     * Himbar's is the 148 shelf's arm north of z -8,032, and Urugarth's the 144 shelf's arm north of z -7,958: both are
+     * ten to sixty blocks wide over two hundred or more, and a ring walked round either runs up one side and back the
+     * other. The bounds are set off the probe's dump of the ground on 11 December 2026 and hold every column of each
+     * arm; nothing else at those levels lies inside them.
      */
-    private static final int CARN_LEG_END = -8032;
-    private static final int CARN_LEG_START = -8330;
-    private static final int CARN_LEG_WEST = 4100;
-    private static final int CARN_LEG_EAST = 4620;
+    private static final int[][] CARN_LEG_CUTS = {
+            {4100, 4620, -8330, -8032, CARN_BASE - 4},
+            {4070, 4170, -8200, -7958, CARN_BASE - 8},
+    };
     /**
      * How far a pad's outline wanders off its radius, as a share of it, on two scales, and how far the field is nudged
      * after that.
@@ -1389,10 +1394,12 @@ public final class ArdaMap {
      * pads' own 150 and 152, and a column the shelf does not stand at keeps its ground untouched.
      */
     private static int carnLegCut(int blockX, int blockZ, int ground) {
-        if (ground != CARN_BASE - 4) return ground;
-        if (blockZ > CARN_LEG_END || blockZ < CARN_LEG_START) return ground;
-        if (blockX < CARN_LEG_WEST || blockX > CARN_LEG_EAST) return ground;
-        return CARN_BASE - 6;
+        for (int[] cut : CARN_LEG_CUTS) {
+            if (ground != cut[4] || blockZ > cut[3] || blockZ < cut[2]) continue;
+            if (blockX < cut[0] || blockX > cut[1]) continue;
+            return ground - 2;
+        }
+        return ground;
     }
     /**
      * How fast a fin's top falls from its ridge to its faces, in blocks per block.
