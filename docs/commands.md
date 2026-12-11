@@ -30,7 +30,7 @@ Read this before reaching for one. **Eleven roots touch blocks, and only one of 
 | `/tmcut` | the plain hand for a cut that is not the city: `list`, `table <cut>`, `place <cut> [corner]`, `clear <cut> [corner]`, `drape <cut> [corner]`. It plants no marker, stands nobody and opens no road. | lays, cuts |
 | `/tmriver` | reads the drawing's own river rules back out of the world: `at` under the caller, `along <from> <to>` for a section across a valley or a profile down one. | none |
 | `/tmford` | a bar of stone across a river so the water over it is wadeable: `list` the crossings written into the table, `raise <name>` lays one of those, `here [width] [depth]` lays one under the caller, crossing on the axis they face. | raises the bed |
-| `/tmwall` | the wall along a shelf's own rim: `from`, `to`, `level`, `inset`, `height`, `thickness`, then `via <point>`, `gate <point> <width>`, `arch`, `steps`, `crown [slabs \| stairs]`, `towers` and up to four stones. The recorded lines stand themselves in every world. Detailed below. | lays, fills |
+| `/tmwall` | the wall along a shelf's own rim: `from`, `to`, `level`, `inset`, `height`, `thickness`, then `via <point>`, `gate <point> <width>`, `arch`, `steps`, `crown [slabs \| stairs]`, `towers`, `round` and up to four stones. The recorded lines stand themselves in every world. Detailed below. | lays, fills |
 | `/hobbiton` | the Shire village's own hand: `raise` lays, clears and dresses the village now at the same budget a tick, and `heal` puts back the grass its own folk have worn to dirt. | lays, fills |
 | `/bucklebury` | the second Shire town: `raise` lays it and writes its note, `drape` dresses the ground round a town that already stands and lays nothing of it. | lays, fills |
 | `/bree` | the town east of the Shire: `raise` and `drape` as for the other towns, and `folk` stands its twenty people on the deck - topping up to twenty and counting each by its tag, so a second word stands nobody twice. | lays, fills |
@@ -201,7 +201,11 @@ ground, so the same numbers give the same wall in every world, and a build stand
 
 `via <point>` sends the walk past a point, which is how a wall takes the long way round a shelf. `gate <point> <width>`
 opens the wall where that point stands - one to nine columns wide, the top course spanning the opening as a lintel - and
-`arch` cuts its top corners with upside-down stairs of the wall's own stone. `steps` climbs the wall's inside face on
+`arch` cuts its top corners with upside-down stairs of the wall's own stone. `round` walks every column of the rim the first point
+stands on, so the wall stands all the way round and meets itself, and one command rings a shelf instead of covering one
+stretch of it: the second point and the via point are then not read. A ring
+has no ends, so `towers` stands none on its first and last columns - those stand side by side - and keeps them by the
+hundred from the first column and either side of its gate. `steps` climbs the wall's inside face on
 either side of the gate, one course a column, from the walk down to the ground. Bare `crown` lays merlons of the wall's own stone above its top, one every other
 column; `crown slabs` lays them as slabs and `crown stairs` as upside-down stairs. `towers` stands the wall tower on each
 end, one every hundred columns, and one either side of the gate three columns past the bottom step; a tower fills down to

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **One command rings a shelf: `/tmwall ... round`.** The owner laid the wall round Himbar's rim at 148 and asked for
+          one command that closes the ring as it stands, with no larger footprint. `round` walks every column of the rim the first
+          point stands on, so the wall stands all the way round and meets itself with no gap. The walk keeps to the way the rim runs and turns into a part of it two cells thick and back out, so
+          no column is left out and none stands twice. A ring has no ends, so `towers` stands none on its first and last
+          columns and keeps them by the hundred from the first and either side of the gate. On Himbar's rim that is the
+          2,109-column ring the two-arc commands left 1,417 columns short. **Not seen in a world:** compiled only.
 - **The four lower pads are one height each, four courses apart, and ready for a wall round each.** The owner asked for a
           single height on each pad - the castle 152, Himbar 148, Urugarth 144, Balchorth 140, Gath Wor 136 - with each shelf
           one uniform height and the long trailing arms of the lower pads gone. `ArdaMap.carnFlatTop` fills a pad's own

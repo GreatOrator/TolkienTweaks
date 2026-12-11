@@ -213,6 +213,17 @@ public final class Contours {
      */
     public static Trace trace(ServerLevel level, BlockPos from, BlockPos to, @Nullable BlockPos via, int at, int inset,
                               int thickness) {
+        return trace(level, from, to, via, at, inset, thickness, false);
+    }
+
+    /**
+     * As {@link #trace(ServerLevel, BlockPos, BlockPos, BlockPos, int, int, int)}, and a wall that closes: with
+     * {@code round} every column of the piece of the rim the first point stands on is walked, so the wall stands all the way
+     * round and meets itself with no gap. The second point and the via point are then not read - they are
+     * only there because the command names them - and the walk takes no shorter way, because a ring has none.
+     */
+    public static Trace trace(ServerLevel level, BlockPos from, BlockPos to, @Nullable BlockPos via, int at, int inset,
+                              int thickness, boolean round) {
         int reach = Math.max(REACH, Math.max(Math.abs(to.getX() - from.getX()),
                 Math.abs(to.getZ() - from.getZ())) + REACH);
         int minX = Math.min(from.getX(), to.getX()) - reach;
@@ -240,13 +251,33 @@ public final class Contours {
         boolean[] line = edge(inner, wide, deep);
 
         int start = nearest(line, wide, deep, from.getX() - minX, from.getZ() - minZ);
-        int end = nearest(line, wide, deep, to.getX() - minX, to.getZ() - minZ);
-        if (start < 0 || end < 0) {
+        int end = round ? -1 : nearest(line, wide, deep, to.getX() - minX, to.getZ() - minZ);
+        if (start < 0 || (!round && end < 0)) {
             return Trace.problem(at, "no rim at " + at + " was found near those points");
         }
         // A rim can come in pieces - a build standing on the shelf cuts its level set, and the crag's own foot is a ring
         // of its own - so the stretch is kept to the piece the first point stands on, and the note says where it stopped.
         int[] piece = piece(line, wide, deep, start);
+        // A wall that closes walks its whole piece: every column of the rim the first point stands on, once, in the order
+        // the rim runs. Its last column stands beside its first, so the wall meets itself with no gap.
+        if (round) {
+            int held = 0;
+            for (int marked : piece) {
+                if (marked != 0) held++;
+            }
+            if (held > MOST) {
+                return Trace.problem(at, "that rim is " + held + " columns long - too long for one pass");
+            }
+            int[] loop = ring(piece, wide, deep, start, held);
+            List<Stop> stops = new ArrayList<>(loop.length);
+            for (int step = 0; step < loop.length; step++) {
+                int x = minX + loop[step] / deep;
+                int z = minZ + loop[step] % deep;
+                int[] inward = inward(inner, wide, deep, loop, step, thickness);
+                stops.add(new Stop(x, z, inward[0], inward[1], true));
+            }
+            return new Trace(stops, at, null, null);
+        }
         String note = null;
         if (piece[end] == 0) {
             end = closest(piece, wide, deep, to.getX() - minX, to.getZ() - minZ);
@@ -348,6 +379,59 @@ public final class Contours {
             }
         }
         return marks;
+    }
+
+    /**
+     * Every cell of one piece of the rim, in the order a wall walks them, starting at {@code start}.
+     * <p>
+     * The walk keeps to the way the rim is running: of the neighbours not yet walked it takes the one that turns least,
+     * so it follows the rim and never cuts across a bay. A part of the rim two cells thick, which an inside corner of the
+     * shelf makes, is walked into and back out of - the way back is already laid, so nothing stands twice and no column is
+     * missed. The answer holds every cell of the piece once, so a wall laid on it stands all the way round.
+     */
+    private static int[] ring(int[] piece, int wide, int deep, int start, int held) {
+        boolean[] walked = new boolean[piece.length];
+        int[] path = new int[held];
+        int[] stack = new int[held];
+        int[] runX = new int[held + 1];
+        int[] runZ = new int[held + 1];
+        int top = 0;
+        int length = 0;
+        stack[0] = start;
+        walked[start] = true;
+        path[length++] = start;
+        while (top >= 0) {
+            int cell = stack[top];
+            int x = cell / deep;
+            int z = cell % deep;
+            int next = -1;
+            int bestTurn = Integer.MIN_VALUE;
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (dx == 0 && dz == 0) continue;
+                    int nx = x + dx;
+                    int nz = z + dz;
+                    if (nx < 0 || nz < 0 || nx >= wide || nz >= deep) continue;
+                    int candidate = nx * deep + nz;
+                    if (piece[candidate] == 0 || walked[candidate]) continue;
+                    int turn = dx * runX[top] + dz * runZ[top];
+                    if (turn > bestTurn) {
+                        bestTurn = turn;
+                        next = candidate;
+                    }
+                }
+            }
+            if (next < 0) {
+                top--;
+                continue;
+            }
+            walked[next] = true;
+            runX[top + 1] = next / deep - x;
+            runZ[top + 1] = next % deep - z;
+            stack[++top] = next;
+            path[length++] = next;
+        }
+        return length == held ? path : Arrays.copyOf(path, length);
     }
 
     /** How far round each wall column the plants and the snow are swept away from the ground. */
@@ -682,11 +766,24 @@ public final class Contours {
      * ends and its gate and fills the rest by the hundred.
      */
     public static List<Integer> towerSpots(int length, int gateAt, int gate, int height, boolean steps) {
+        return towerSpots(length, gateAt, gate, height, steps, false);
+    }
+
+    /**
+     * As {@link #towerSpots(int, int, int, int, boolean)}, for a wall that closes: a ring has no ends, and its first and
+     * last columns stand side by side, so a tower on each of them would be one tower laid on another. A ring keeps its
+     * towers by the hundred from its first column, with no end tower, and one either side of its gate as before.
+     */
+    public static List<Integer> towerSpots(int length, int gateAt, int gate, int height, boolean steps, boolean closed) {
         if (length <= 0) return List.of();
         Set<Integer> wanted = new TreeSet<>();
-        wanted.add(0);
-        wanted.add(length - 1);
-        for (int index = TOWER_SPACING; index < length - 1; index += TOWER_SPACING) wanted.add(index);
+        if (closed) {
+            for (int index = 0; index < length; index += TOWER_SPACING) wanted.add(index);
+        } else {
+            wanted.add(0);
+            wanted.add(length - 1);
+            for (int index = TOWER_SPACING; index < length - 1; index += TOWER_SPACING) wanted.add(index);
+        }
         if (gate > 0 && gateAt >= 0) {
             int bottom = (gate - 1) / 2 + STEPS_CLEAR + (steps ? Math.max(height - 1, 0) : 0);
             // Three columns clear of the bottom step, then the tower's own half, so its near stone stands three from it.

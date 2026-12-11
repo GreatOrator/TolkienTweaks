@@ -44,6 +44,12 @@ the lower pads go - the bits he circled on `carn-dum-shelf-pads.png`.
   the gate's threshold fell. It is `max(min(made, cut), stair)` now, so the join from 152 down to a pad is never a wall.
 - **What it raises:** 1,306,050 columns, x 3,563..4,951 by z -8,898..-7,300. The sheets are drawn again from the rules
   and name the new levels: `docs/images/carn-dum-shelf-pads.png` and its three siblings.
+- **One command rings a shelf.** `/tmwall ... round` closes the wall on itself: it walks every column of the rim the
+  first point stands on, in the order the rim runs, so the wall is unbroken all the way round. The walk turns into a
+  part of the rim two cells thick and back out, so no column is left out and none stands twice. A ring stands no towers
+  on its ends, which stand side by side: its towers keep to the hundred from the first column and either side of the
+  gate. On Himbar's 148 rim that is the 2,109-column ring that two arcs could only close with two commands. The second
+  point and the via point are then not read. Checked against the sheet's own ground, not in a world.
 - **Still parked, not built:** walls along each pad's own rim. The flats are ready for them; nothing is recorded yet.
 
 ## Still open

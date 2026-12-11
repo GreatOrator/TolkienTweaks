@@ -62,6 +62,9 @@ import static com.greatorator.tolkienmobs.init.TolkienBlocks.COBBLED_MOUNTAIN_ST
  * gate three columns past the bottom step of its stair. The wall runs into the tower's own wall of the same stone, so
  * the two meet with no gap, and leaves the tower's room and its doorway lane clear, so the door opens whatever the wall's
  * thickness. The Carn Dum copy of the tower carries no air, so it never clears the ground about it.
+ * {@code round} walks the whole rim the first point stands on and closes the wall on itself, so one command rings a shelf
+ * and not just one stretch of it; the second point is then not read, and a ring keeps its towers by the hundred with none
+ * on its ends, which stand side by side.
  * <p>
  * One root, {@code /tmwall <from> <to> [level] [inset] [height] [thickness] [via <point>] [gate <point> <width>
  * [arch]] [steps] [crown [slabs|stairs]] [towers] [block..block4 | stone..stone4]}: {@code via} and {@code gate} stand
@@ -144,12 +147,14 @@ public final class ContourCommands {
     private static final int STEPS = 1;
     private static final int CROWN = 2;
     private static final int TOWERS = 4;
+    private static final int ROUND = 8;
 
     /** The words still to come after one of them: every word the wall does not carry yet, in any order. */
     private static void rest(ArgumentBuilder<CommandSourceStack, ?> node, RegisterCommandsEvent event, int used) {
         if ((used & STEPS) == 0) node.then(stepsWord(event, used | STEPS));
         if ((used & CROWN) == 0) node.then(crown(event, used | CROWN));
         if ((used & TOWERS) == 0) node.then(towersWord(event, used | TOWERS));
+        if ((used & ROUND) == 0) node.then(roundWord(event, used | ROUND));
     }
 
     /** The stones at the end of a wall: short names first, then blocks, each up to four. */
@@ -212,6 +217,18 @@ public final class ContourCommands {
      */
     private static LiteralArgumentBuilder<CommandSourceStack> towersWord(RegisterCommandsEvent event, int used) {
         LiteralArgumentBuilder<CommandSourceStack> node = Commands.literal("towers")
+                .executes(ContourCommands::asGiven);
+        rest(node, event, used);
+        stonesAndNames(node, event);
+        return node;
+    }
+
+    /**
+     * The ring: the wall walks the whole rim the first point stands on and closes on itself, so the wall stands all the way
+     * round. The second point then only has to stand on the same rim; the via point is not read.
+     */
+    private static LiteralArgumentBuilder<CommandSourceStack> roundWord(RegisterCommandsEvent event, int used) {
+        LiteralArgumentBuilder<CommandSourceStack> node = Commands.literal("round")
                 .executes(ContourCommands::asGiven);
         rest(node, event, used);
         stonesAndNames(node, event);
@@ -307,7 +324,8 @@ public final class ContourCommands {
         BlockPos to = BlockPosArgument.getBlockPos(context, "to");
         int at = given == Integer.MIN_VALUE ? Contours.made(level, from.getX(), from.getZ()) : given;
 
-        Contours.Trace trace = Contours.trace(level, from, to, via, at, inset, thickness);
+        boolean closes = has(context, "round");
+        Contours.Trace trace = Contours.trace(level, from, to, via, at, inset, thickness, closes);
         if (trace.problem() != null) {
             source.sendFailure(Component.literal("A contour at " + at + ": " + trace.problem() + "."));
             return 0;
@@ -320,7 +338,8 @@ public final class ContourCommands {
         boolean steps = has(context, "steps") && gate > 0 && gateAt >= 0;
         Contours.Trim trim = new Contours.Trim(gate, gateAt, arch, steps, crown, Contours.stairsOf(stones),
                 crown == Contours.Crown.SLAB ? Contours.slabsOf(stones) : stones);
-        List<Integer> spots = towers ? Contours.towerSpots(trace.stops().size(), gateAt, gate, height, steps) : List.of();
+        List<Integer> spots = towers
+                ? Contours.towerSpots(trace.stops().size(), gateAt, gate, height, steps, closes) : List.of();
         Predicate<BlockPos> tower = spots.isEmpty() ? null : Contours.inTowers(trace.stops(), spots, thickness);
         int stood = Contours.lay(level, trace.stops(), height, thickness, stones,
                 column -> tower != null && tower.test(column), trim);
@@ -339,7 +358,9 @@ public final class ContourCommands {
         int rim = trace.rim();
         int ends = trace.stops().size();
         int laid = stood;
-        String round = via == null ? "" : ", by the way of the via point";
+        String round = via == null || closes ? "" : ", by the way of the via point";
+        String stretch = closes ? ", the whole rim walked and closed on itself"
+                : ", " + ends + " blocks of rim between the points";
         String opening = gate > 0 && gateAt >= 0
                 ? ", left open in a gate " + gate + " columns wide" + (arch ? " under an arch" : "") : "";
         String climb = steps ? ", with a stair up each side of the gate" : "";
@@ -352,7 +373,7 @@ public final class ContourCommands {
         };
         String note = trace.note() == null ? "" : " Note: " + trace.note() + ".";
         source.sendSuccess(() -> Component.literal("A wall of " + laid + " columns of " + stone + " stands on the rim at "
-                + rim + ", " + ends + " blocks of rim between the points" + round + opening + climb + worn + ", " + height
+                + rim + stretch + round + opening + climb + worn + ", " + height
                 + " courses high, "
                 + thickness + " thick" + top + "." + note), true);
         return laid;
