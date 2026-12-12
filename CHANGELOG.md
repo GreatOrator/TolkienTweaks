@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Row 8 is closed: the dragon standard is rows 15 and 16 together.** The small post and the owner's six-pattern
+          banner are what a player sees, 7 high in a world, and the wings of the photo were only its reading. The row
+          stays in the table with `closed: rows 15 and 16 carry it`, and it joins the rows that left the list.
+
+- **The dragon banner gets a small stand of its own, `carn_banner_post`.** A 3 by 3 plinth of cobbled dark stone
+          round a dark stone brick floor, a four-course pole with a chiseled band and a smooth dark stone cap, and the
+          banner on the cap: 14 blocks, 3 by 6 by 3 in the file and 7 high in a world, because the cloth draws two
+          blocks from its one. `tools/carn_banner_post.py` builds it, reads the six patterns straight out of
+          `tools/carn_dragon_banner.py` so the cloth cannot drift, and writes `carndum/carn_banner_post.nbt` with all
+          six read back. Row 16 is recorded; row 8's pole and red wings are still to build. **Not seen in a world:** the
+          template is written and no block is placed.
+
+- **The tower crown is cut as `carn_tower_crown`, and its floor border is drawn again so the tiles show.** The
+          owner's 41 commands lay a 9 by 9 by 4 crown: a 49-cell dark stone brick floor inside a 32-cell border, 16
+          merlons with 12 slab caps, a cobbled dark stone wall on each corner and a morguliron bar above each, 117
+          blocks. The floor border was one `outline` fill on a one-course box, which takes the whole plate, so the border
+          is four runs here and the tile field shows. `tools/carn_tower_crown.py` runs the owner's commands as its
+          source, swaps the palette to `dark_stone_bricks`, `slab_dark_stone_bricks`, `smooth_dark_stone`,
+          `wall_cobbled_dark_stone` and `morguliron_bars`, checks each against `TolkienBlocks`, writes
+          `carndum/carn_tower_crown.nbt` and draws `docs/images/carn-tower-crown.png`. Row 5 is built, and the crown
+          is the choice over row 14's roof. **Not seen in a world:** the template is written and no block is placed.
+
+- **The dragon banner is written from the owner's six patterns, and two of them cancel.** `carn_dragon_banner` is
+          one `minecraft:red_banner` with a yellow straight cross, red bricks, a blue flower, a yellow flower, a yellow
+          border and a red triangle top under the block entity's `patterns` key, read back all six. The second flower
+          is the same pattern as the first, so the yellow covers the blue whole and no cell is left blue; the red
+          bricks and the red triangle draw in the cloth's own red, so they show only on the yellow cross and border.
+          `tools/carn_dragon_banner.py` writes the block and draws `docs/images/carn-dragon-banner.png`. Row 15 is
+          recorded, and row 8's pole and wings are still to build. **Not seen in a world:** the template is written and
+          no block is placed.
+
 - **Six Carn Dum pieces are built for approval, each with its tool and its sheet.** The **street gallery** is
           34 by 12 by 5 with the deck 5 wide, a middle opening 12 clear and its walk at y 9 to meet a house's first
           floor. The **green gate** is 14 by 16 by 3, 436 blocks, with 60 morguliron bars carried to the point and four

@@ -82,16 +82,18 @@ that is built takes `built` and its file name and stays. A photo that shows some
 | 2 | `carn_street_gallery` | 34 long, 5 wide, 12 high, walk at y 9, middle opening 12 clear | `lower-city`, `road` | built: `carndum/carn_street_gallery` |
 | 3 | `carn_gate_green` | 14 wide, 16 high, 3 deep, bars and fire to the point | `main-plaza`, `south-ridge-entrance` | built: `carndum/carn_gate_green` |
 | 4 | `carn_plaza_spire`, stood as the tower spike | 7 by 7, 24 high, one on each 9 by 9 tower top | `lower-city`, `road`, `main-plaza` | built: `carndum/carn_plaza_spire` |
-| 5 | `carn_tower_crown` | 9 by 9, 3 high, a spike on each corner | `lower-city`, `road` | needed |
+| 5 | `carn_tower_crown` | 9 by 9 by 4, 16 merlons and a bar on each corner | `lower-city`, `road` | built: `carndum/carn_tower_crown` |
 | 6 | `carn_wall_arch` | 16 wide, 12 high, 4 thick, joins two wall runs | `bridges` | needed |
 | 7 | `carn_banner` | 1 wide, 2 high, one banner block | `road`, `bridges`, `main-plaza` | built: `carndum/carn_banner` |
-| 8 | `carn_dragon_standard` | 5 by 5, 14 high, red wings on a pole | `south-ridge-entrance` | needed |
+| 8 | `carn_dragon_standard` | 5 by 5, 14 high, red wings on a pole | `south-ridge-entrance` | closed: rows 15 and 16 carry it |
 | 9 | `carn_brazier_post` | 1 by 1, 4 high, fire on top and smoke above | `main-plaza`, `west` | needed |
 | 10 | `carn_chain_post` | 1 by 1, 2 high, a chain slung to its neighbour | `west`, `road` | needed |
 | 11 | `carn_siege_tower` | 9 by 28 by 19, timber on wheels | `west`, `lower-city` | built: `carndum/carn_siege_tower` |
 | 12 | `carn_bone_row` | 1 by 1 by 4, small bone spikes along a wall's foot | `archways` | needed |
 | 13 | `carn_trebuchet` | 11 by 17 by 21, timber with an iron chain | `west`, `lower-city` | built: `carndum/carn_trebuchet` |
 | 14 | `carn_tower_roof` | 9 by 9 by 9, a pitched roof with a spire | `west`, `lower-city` | built: `carndum/carn_tower_roof` |
+| 15 | `carn_dragon_banner` | 1 wide, 2 high, one banner block | `south-ridge-entrance`, `road` | built: `carndum/carn_dragon_banner` |
+| 16 | `carn_banner_post` | 3 by 3, 6 high, a plinth and a pole under the cloth | `south-ridge-entrance`, `road`, `west` | built: `carndum/carn_banner_post` |
 
 **Row 4 changed on 12 December: the spike is `carn_plaza_spire`, the owner's own piece.** The row asked for 3 by 3
 and 8 to 12 high. The piece is 7 by 7 and 24 high, so the placement changes with it: the foot needs a 9 by 9 tower top
@@ -189,6 +191,43 @@ stone brick is iron stone brick, cobble is cobbled mountain stone, and the torch
 crown of row 5 closes a tower flat, and this roof closes it pointed; both sit on the same 9 by 9 top and only one is
 needed. **Not seen in a world:** the template is written and no block is placed.
 
+**Row 15 is the cloth for row 8, drawn from the owner's second command on 12 December.** The six patterns are
+a yellow straight cross, red bricks, a blue flower, a yellow flower, a yellow border and a red triangle top, and they
+sit in `carndum/carn_dragon_banner.nbt` as one `minecraft:red_banner` with the list under the block entity's
+`patterns` key, read back all six. **The second flower hides the first:** both are the same pattern, so the yellow
+flower is laid over every cell the blue one covers and no cell is left blue in a world. **Two of the six also sit on
+red:** the red bricks and the red triangle top draw in the cloth's own red, so they show only where they fall on the
+yellow cross and the yellow border. `tools/carn_dragon_banner.py` writes the block and draws
+`docs/images/carn-dragon-banner.png`, a 20 by 40 reading of the six names and not the game's own textures. **Row 8 is
+still the pole and the wings**, 5 by 5 and 14 high, and this banner hangs on it or stands beside it. **Not seen in a
+world:** the template is written and no block is placed.
+
+**Row 16 is the small stand the dragon banner goes on, built on 12 December, and the cloth is the row above it
+untouched.** A banner on a wall needs a wall; a standard at a gate or beside a road needs none, so the stand is its own
+footing: a 3 by 3 plinth of cobbled dark stone round a dark stone brick floor, a four-course pole - a chiseled band, two
+courses of brick and a smooth dark stone cap - and the banner on the cap, 14 blocks in all. `tools/carn_banner_post.py`
+builds it, takes the six patterns straight out of `tools/carn_dragon_banner.py` so the two cannot drift, and writes
+`carndum/carn_banner_post.nbt`, read back with all six patterns on the banner. **It works inside the game's own banner
+code**, as the first banner does: the cloth draws two blocks tall from its one block, so the piece is 3 wide, 6 high and
+3 deep in its file and stands 7 high in a world. `docs/images/carn-banner-post.png` draws the front, the side and the
+post from above. **Row 8 is still the pole with the red wings**, 5 by 5 and 14 high, and it is a bigger piece than this
+one. **Not seen in a world:** the template is written and no block is placed.
+
+**Row 5 is cut from the owner's command block on 12 December, and the crown is the choice over row 14.**
+`tools/carn_tower_crown.py` carries the owner's 41 commands as its source and runs them in order on a 9 by 9 by 4 box:
+a floor of dark stone bricks, a 32-cell border, 16 merlons one course above it - one every other cell on all four
+sides, corners included - a dark stone brick slab capping each of the 12 side merlons, a cobbled dark stone wall on each
+of the four corners, and a morguliron bar above each wall. That is 117 blocks in `carndum/carn_tower_crown.nbt`.
+**One command is drawn a second way.** The floor border was `fill ~1 ~-2 ~1 ~9 ~-2 ~9 polished_blackstone_bricks
+outline`, and on a box one course tall every cell is on the edge, so `outline` took the whole plate and the tile floor
+never showed. The border is four runs here - two long sides and two short ones - so the tiles show inside it, 49 of the
+81 floor cells. **The corner is a post and a bar, 2 above the deck, and not the 24-high spike:** a 7 by 7
+`carn_plaza_spire` would cover the merlons, so the two do not go together. The palette is the mod's own: deepslate tiles
+are `dark_stone_bricks`, the slab `slab_dark_stone_bricks`, polished blackstone bricks `smooth_dark_stone`, the wall
+`wall_cobbled_dark_stone`, and the bars `morguliron_bars`, all checked against `TolkienBlocks` before the file is
+written. `docs/images/carn-tower-crown.png` draws the front, the side and the crown from above. **Not seen in a world:**
+the template is written and no block is placed.
+
 It is placed as `/place template tolkienmobs:carndum/carn_street_gallery`,
 `tools/carn_street_gallery.py` holds the commands, and `docs/images/carn-street-gallery.png` draws it.
 
@@ -198,6 +237,9 @@ It is placed as `/place template tolkienmobs:carndum/carn_street_gallery`,
 - **The tall stone house** of `west` is `carndum/carn_town_house_a` and `_b` for the body, with row 5 for its top.
 - **`carn_house_timber`** is cut: `carndum/carn_house_timber_a`, `_b` and `_c`, three storeys.
 - **`carn_plaza_spire`** is built: `carndum/carn_plaza_spire`, 7 by 7 and 24 high.
+- **`carn_dragon_standard`** is closed on 12 December, and rows 15 and 16 carry it: the standard a player sees is the
+  owner's six-pattern banner on `carn_banner_post`, 7 high in a world. The wings were a reading of the gallery photo,
+  and the banner block draws its own cloth, so there is no second piece to cut.
 - **`carn_dum_boardwalk`** is the owner's own file, piece 15 of the old list, and needs nothing.
 - **The six road pieces** are the owner's own cut files in `carndum/`, and `carn_road_arch` is gone.
 - **Three of the old nine are cuts, not builds:** `carn_dum_bridge` is the long span, `carn_dum_wall_gate` is the plain
