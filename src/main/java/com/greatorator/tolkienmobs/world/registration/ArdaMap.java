@@ -1390,7 +1390,111 @@ public final class ArdaMap {
         double outside = Math.max(0.0D, Math.min(carnOut(blockX, blockZ, CARN_PADS[0]),
                 carnApronOut(blockX, blockZ)));
         int stair = CARN_BASE - CARN_STEP * (int) Math.floor(outside / CARN_RIM);
-        return carnLegCut(blockX, blockZ, Math.max(Math.min(made, cut), stair));
+        int ground = carnLegCut(blockX, blockZ, Math.max(Math.min(made, cut), stair));
+        // The two built hills come last, so no pad rule cuts them back to the flat they stand in.
+        return carnBank(blockX, blockZ, carnMound(blockX, blockZ, ground));
+    }
+
+    /**
+     * Balchorth's mound: the ground the town's five terraces were drawn for, raised out of the pad they were cut into.
+     * <p>
+     * The pad was made one flat at 140 on 10 December 2026, and the five fronts and their nine buildings were laid out
+     * on the valley's flank at 144, 150, 156, 162 and 168. Each wall's base is its level less eight, so with the ground
+     * at 140 the first front showed four courses and the four above it stood on air. This is the flank read back out of
+     * a flat: 27 rows of platform at each level, the wall's own three rows standing in the level below it, so each
+     * front shows its six courses with its plinth sunk two; the last platform runs 35 rows for the hall's own 35.
+     * <p>
+     * The sides and the south end fall to the pad seven courses in nine, so the mound reads as a hill standing in the
+     * town. Every course of it is a raise: nothing is cut, so the pad's 140 level set keeps its own outline and the ring
+     * already recorded round it walks the same rim.
+     */
+    private static final int CARN_MOUND_WEST = 4134;
+    private static final int CARN_MOUND_EAST = 4257;
+    private static final int CARN_MOUND_NORTH = -7604;
+    private static final int CARN_MOUND_SOUTH = -7422;
+    /** The flat the five terraces were cut into, and the first platform's north row. */
+    private static final int CARN_MOUND_FOOT = 140;
+    private static final int CARN_MOUND_ROW = -7601;
+    /** The terraces' own 52 columns, x 4,170..4,221. */
+    private static final int CARN_MOUND_STEP_WEST = 4170;
+    private static final int CARN_MOUND_STEP_EAST = 4221;
+
+    private static int carnMound(int blockX, int blockZ, int ground) {
+        if (blockX < CARN_MOUND_WEST || blockX > CARN_MOUND_EAST
+                || blockZ < CARN_MOUND_NORTH || blockZ > CARN_MOUND_SOUTH) {
+            return ground;
+        }
+        int row = blockZ - CARN_MOUND_ROW;
+        int level;
+        if (row < 0) {
+            level = CARN_MOUND_FOOT;
+        } else if (row < 27) {
+            level = 144;
+        } else if (row < 54) {
+            level = 150;
+        } else if (row < 81) {
+            level = 156;
+        } else if (row < 108) {
+            level = 162;
+        } else if (row < 143) {
+            level = 168;
+        } else {
+            // the south end falls back to the pad past the hall's own 35 rows
+            level = 168 - (row - 142) * 7 / 9;
+        }
+        // the two flanks fall at the same rate, out to 36 blocks either side of the terraces
+        int out = Math.max(CARN_MOUND_STEP_WEST - blockX, blockX - CARN_MOUND_STEP_EAST);
+        if (out > 0) level -= out * 7 / 9;
+        return Math.max(ground, Math.max(level, CARN_MOUND_FOOT));
+    }
+
+    /**
+     * Gath Wor's bank: the hill the hold's face is cut into, raised out of its pad.
+     * <p>
+     * The pad is one flat at 136 under the hold's 34 by 30 footprint, and the drawn ground there was 184 to 195 - so the
+     * face, 13 to 18 courses above its base, would have stood on a plain with its yard on the same plain and no rise
+     * behind it. This is that rise: a shelf at the pad behind the yard's back wall at -7,531, then a bank to 146 four
+     * rows later, its crest 148 at -7,510 and its fall back to the pad by -7,450. The hold's own back wall is seven to
+     * ten courses high, so the bank takes the hill over it and the face still stands four to eight above the crest.
+     * <p>
+     * The floor in front of the gate is left at the pad's own 136 rather than cut into a hollow: a cut 8 deep inside the
+     * 136 flat would be a hole in its level set, and the ring already recorded round this shelf would walk that loop as
+     * well as the rim. Every course of the bank is a raise, so the ring walks the rim it was walked on.
+     */
+    private static final int CARN_BANK_WEST = 4444;
+    private static final int CARN_BANK_EAST = 4548;
+    private static final int CARN_BANK_NORTH = -7531;
+    private static final int CARN_BANK_SOUTH = -7450;
+    private static final int CARN_BANK_MIDDLE = 4496;
+    private static final int CARN_BANK_FOOT = 136;
+    /** The bank's own section, north to south: the row, the height it stands at and half its width there. */
+    private static final int[][] CARN_BANK_ROWS = {
+            {-7531, 136, 17},
+            {-7527, 146, 35},
+            {-7510, 148, 52},
+            {-7450, 136, 35}};
+
+    private static int carnBank(int blockX, int blockZ, int ground) {
+        if (blockX < CARN_BANK_WEST || blockX > CARN_BANK_EAST
+                || blockZ < CARN_BANK_NORTH || blockZ > CARN_BANK_SOUTH) {
+            return ground;
+        }
+        int level = CARN_BANK_FOOT;
+        int half = 17;
+        for (int row = 0; row < CARN_BANK_ROWS.length - 1; row++) {
+            int[] near = CARN_BANK_ROWS[row];
+            int[] far = CARN_BANK_ROWS[row + 1];
+            if (blockZ < near[0] || blockZ > far[0]) continue;
+            int span = far[0] - near[0];
+            int along = blockZ - near[0];
+            level = near[1] + (far[1] - near[1]) * along / span;
+            half = near[2] + (far[2] - near[2]) * along / span;
+            break;
+        }
+        // the bank falls to the pad either side, so its own edge is the flat and not a wall
+        int out = Math.abs(blockX - CARN_BANK_MIDDLE);
+        if (out >= half) return ground;
+        return CARN_BANK_FOOT + (level - CARN_BANK_FOOT) * (half - out) / half;
     }
 
     /**

@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The two hills the towns stand on are ground now: Balchorth's mound and Gath Wor's bank.** Both pads were made
+          one flat on 10 December, and the pieces laid out for them were drawn on the flanks they replaced. `ArdaMap`
+          now raises Balchorth's mound: the five terraces' 27 rows at 144, 150, 156, 162 and 168, the last 35 for the
+          hall, x 4,170..4,221, with the flanks and the south end falling to the pad seven courses in nine, so each
+          front shows its six courses and no building stands on air. It raises Gath Wor's bank too: a shelf at the pad
+          behind the yard's back wall, 146 four rows later, a crest of 148 at z -7,510, and back to 136 by -7,450,
+          104 wide at the crest. Neither cuts ground: a hollow in the flat would be a hole in its level set, and each
+          shell's recorded ring would walk that loop as well as the rim. **Not seen in a world:** compiled only.
+
 - **Urugarth's gatehouse is turned so its passage opens south.** The gate stands on the fort's north front at 4,156,
           -7,820, and unturned its 6-wide passage opens north, away from the pad's ring gate at 4,189, -7,696 - the way a
           walker comes in. It is a turned line on its own key now, half about, so the curtain lays it and the pinned path
