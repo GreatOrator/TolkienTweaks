@@ -2473,11 +2473,16 @@ stood.
 
 **Carn Dum's pieces are in `carndum/`, and the country's districts are grown.** Thirty files stand in
 Angmar's materials: the castle, the bridge, the tower, the hold mouth that serves Gath Wor and Dan Gurch,
-Urugarth's gate, run, corner and wall tower, five town pieces, two village pieces and the barrow, the
+Urugarth's gate, run, corner and wall tower, five town pieces, two village pieces and the barrow (`carn_barrow`), the
 farmhouse, the barn at 19 by 18 by 17, the palisade `tools/carn_palisade.py` draws, and the owner's
 six later builds `tools/carn_dum_builds.py` swaps - Aughaire's house, Larran's second farmhouse,
 Urugarth's barracks and storehouse, and the second steading's cottage and barn. Page 33's camp
-is sited too, on pad 1 at 4,168, -7,912. The three jobs the sheet called ground are not files at all:
+is sited too, on pad 1 at 4,168, -7,912. **The pieces added since 12 December 2026 stand there too:** the six
+road pieces the owner changed in the Mod Test world, the boardwalk, the three timber houses and the plaza spire,
+so a road piece is placed as `/place template tolkienmobs:carndum/carn_road_straight` and the spire as
+`tolkienmobs:carndum/carn_plaza_spire`. The wight's mound on the plain west of the town is the Downs' own
+`ttmbarrow` copied block for block to `carndum/carn_wight_barrow`, which `Sites.CARN_BARROW` names, so the town
+no longer reads the piece the Downs generate. The three jobs the sheet called ground are not files at all:
 `ArdaDistricts` holds the five rectangles over the pins, `FieldFeature` lays the two Fasachs' fields,
 `angmar_pines` plants Gorochlad's and Maechad's belts - on vanilla spruce trunks under the mod's pine needles,
 which is the base game's own pine and needs no wood of its own - and `malenhad` is a new biome the map answers

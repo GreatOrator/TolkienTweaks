@@ -568,7 +568,8 @@ its piece's base. The sheet's pad blocks above are still the survey's; the four 
    After that the drawn road's end is at 5,578, -6,769, **1,647 away**: the road to Carn Dum is its own build
    and its own chapter of work, not a corner of this one.
 8. **The wight's ground (page 36).** 2-11 is a `HUNT` on `tolkienmobs:entityttmbarrow`, so the page needs a
-   body and a place to meet it, not a circle. The mound is the Downs' own, `tolkienmobs:ttmbarrow`: 16 by 8 by
+   body and a place to meet it, not a circle. The mound is the Downs' own, copied as
+   `tolkienmobs:carndum/carn_wight_barrow`: 16 by 8 by
    16, a dome of grass and dirt round a stone-brick chamber, cobwebs in it and a small stone cap on the crown.
    The chamber is sealed - its 169 air cells touch no outside face - so the wight is met at the mound, not
    inside it. It stands on the plain west of the town at 4,126, 87, -8,028, its base one below its pin at 86, on

@@ -20,7 +20,8 @@ All notable changes to this project will be documented in this file.
           `data/tolkienmobs/structure/` into `data/tolkienmobs/structure/carndum/`, the folder the city's pieces keep,
           so they are placed as `tolkienmobs:carndum/carn_plaza_spire` and the like. `tools/carn_plaza_spire.py` writes
           there now, and `tools/carn_houses.py` and `tools/carn_houses_view.py` read and write there. The six road
-          pieces keep their leaf names, so `/place template tolkienmobs:carn_road_straight` still reads them. **The
+          pieces keep their leaf names, so a piece is still placed by leaf name; since the top entry they are in
+          `carndum/`, so the command is `/place template tolkienmobs:carndum/carn_road_straight`. **The
           crossing is settled:** it is the same 10 by 10 box as the tile it replaced, at 104 cells, and the owner says
           that footprint is the one he meant - the change is the kerb carried round all four corners - so no bigger
           crossing is coming. **Not seen in a world:** this is a move of files and of the paths that read them.
@@ -84,7 +85,8 @@ All notable changes to this project will be documented in this file.
           `carn_road_arch`, `carn_road_arch_point`, `carn_road_straight`, `carn_road_corner`, `carn_road_t`,
           `carn_road_cross` and `carn_road_steps` moved out of `data/tolkienmobs/structure/carndum/` and into
           `data/tolkienmobs/structure/`, where the pack's loose templates already stand, and both builders write there
-          now. A structure block, or `/place template tolkienmobs:carn_road_straight`, reads each one by its leaf name,
+          now. A structure block, or `/place template tolkienmobs:carndum/carn_road_straight`, reads each one by its
+          leaf name,
           so a piece can be put in a world, looked at and changed there. Nothing in the code names them and nothing lays
           them. **Not seen in a world:** read back from the files, not placed in one.
 
@@ -944,7 +946,9 @@ All notable changes to this project will be documented in this file.
           holds the whole plan - the nine places off the owner's sheet, the pieces each one takes, the terrace ladder
           at imlad Balchorth and the five Fasach pads - and ten sheets in `docs/images` draw those pieces. Nothing in
           it is placed: `carndum` is the only site with a row. Its Carn Dum entry still named `carn_barrow` as the
-          wight's mound, so it now names `tolkienmobs:ttmbarrow` and the bridge. **Not seen in a world:** unchanged.
+          wight's mound, so it now names the Downs' `ttmbarrow` and the bridge; the id is
+          `tolkienmobs:carndum/carn_wight_barrow` since the copy of 12 December 2026. **Not seen in a world:**
+          unchanged.
 - **The barrow comes up one, and the crag's two ends come down to the plain.** The owner's look of 9 December
           2026 found the barrow sitting a course low, so its pin is 4,126, 87, -8,028 and its base 86. It also found
           the fins' two ends flat planes standing on the plain like sawn blocks. A mountain split in half has no end
@@ -956,12 +960,14 @@ All notable changes to this project will be documented in this file.
 - **Carn Dum's wight barrow is the Downs' own mound, stood on the plain west of the town.** Page 36's errand is a
           HUNT on a barrow wight, so it wants a mound to meet the wight at and not a circle; `carndum/carn_barrow` was
           not it, since that piece is the pack's `tombom` recoloured and `tombom` is Tom Bombadil's house. What stands
-          at Carn Dum now is `tolkienmobs:ttmbarrow`, the Downs' piece as they generate it - 16 by 8 by 16, 2,048
+          at Carn Dum now is `tolkienmobs:carndum/carn_wight_barrow`, the Downs' piece as they generate it - 16 by 8
+          by 16, 2,048
           cells, a dome of grass and dirt round a stone-brick chamber, cobwebs in it and a small stone cap on the crown;
           the chamber is sealed, its 169 air cells touching no outside face, so a wight is met at the mound and not
           inside it. Its pin is the block a walker stands on, 4,126, 86, -8,028, and its base course is one below it at 85, on ground
           that reads 85 to 86 across the whole footprint: the nearest level, dry ground clear of the crag, the town
-          and the four camps, 141 west of the town's pin. Its id carries no folder, so it is named in `SCENERY` as
+          and the four camps, 141 west of the town's pin. Its id names Carn Dum's own copy,
+          `carndum/carn_wight_barrow`, so it is named in `SCENERY` as
           well as pinned, and the Downs' own generated barrows are untouched. **Not seen in a world:** nothing raised.
           The piece is `CARN_BARROW` in `Sites` and `Pins.SOURCE`.
 - **The bridge over Carn Dum's slot is stood at a fixed height.** `carndum/carn_dum_bridge.nbt` is 50 by
