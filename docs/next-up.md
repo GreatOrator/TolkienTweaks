@@ -108,6 +108,23 @@ frame hangs is guessed - it reads as the owner's does. `StructurePlaceSettings` 
 `tools/carn_bone_pile.py` writes the file, reads the nine cells and both frames back, holds it against the world box and
 draws `docs/images/carn-bone-pile.png`. **Not seen in a world:** the piece is a file and nothing is placed.
 
+**Carn Dum, 12 December 2026: all 15 piece files stand in the Mod Test world, and a read-back of every block found two
+flaws in the files.** The pieces stand in the table's own order along one avenue at z -335, from x -520 (the street arch)
+to x -332 (the banner post), on the flat grass at y -32. **Thirteen pieces read back cell for cell.** Two do not: **the
+plaza spire's four copper lanterns are gone**, because each stands on a stair and a lantern needs a full block under it,
+and **the chain post's two chains are gone**, because a chain needs a full block above it. Both are faults in the piece
+files and not in the placing code, and neither is fixed yet. **The bone pile's frames are right:** both invisible item
+frames stand in the world with their bones, the way the file saved them. **Seen in a world:** the 15 pieces, the two
+frames, and the read-back that found the two flaws.
+
+**The campfire crashed a world on 12 December 2026, and the fix is that the block carries no block entity.** A hopper
+beside the placed brazier asked for the campfire's block entity on its first tick. The game's campfire block entity is
+typed to the game's own two campfires, so the request failed with `Invalid block entity minecraft:campfire` and the
+server stopped - three times, once per start. `TolkienCampfireBlock` now answers no block entity, which keeps the lit
+state, the shape, the water, the light and the green flame, and **gives up cooking**, because cooking is that block
+entity's work. Copying `CampfireBlockEntity` into the pack with its own type is the way to get cooking back. **Seen in a
+world:** the world that crashed now loads and ticks a hopper beside the fire with no error.
+
 **Row 4 changed on 12 December: the spike is `carn_plaza_spire`, the owner's own piece.** The row asked for 3 by 3
 and 8 to 12 high. The piece is 7 by 7 and 24 high, so the placement changes with it: the foot needs a 9 by 9 tower top
 with its crown left clear, because the base covers 49 columns instead of 9; its point stands 23 above the foot, so a
@@ -243,7 +260,8 @@ green textures.** The flame a player sees is a texture on the model, so the mod'
 model and swaps only its fire texture, its lit log texture and its item icon - the three files are the owner's, from
 `Reference/soul fire green`. The one thing the game does in code is the ember a lit campfire throws up, and
 `TolkienCampfireBlock` throws the mod's `mirkwood_flame` particle there instead of the game's lava, so the embers are
-green too; the cooking, the water, the shape and the crackle are the game's and are unchanged. It burns at light 10, the
+green too; the water, the shape and the crackle are the game's and are unchanged - **but not the cooking, which the block
+entity does and this block no longer carries** (the crash note below says why). It burns at light 10, the
 same as the mirkwood torch, drops itself, and sits in the mod's tab beside the fireplace. **The brazier post now uses
 it** in place of the soul campfire: `cobbled_dark_stone`, `morguliron_bars`, a `hopper`, then `campfire_mirkwood` with
 `lit=true`. **Row 9 is built on 12 December at `carndum/carn_brazier_post`**, and the owner keeps the template as it is:

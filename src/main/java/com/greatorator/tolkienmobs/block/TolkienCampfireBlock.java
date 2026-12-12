@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.function.Supplier;
@@ -28,6 +29,24 @@ public class TolkienCampfireBlock extends CampfireBlock {
                                 Properties properties) {
         super(spawnParticles, fireDamage, properties);
         this.flameParticle = flameParticle;
+    }
+
+    /**
+     * No block entity of its own, and that is on purpose.
+     *
+     * <p>The game's campfire block entity is typed to the game's own two campfires - `minecraft:campfire` and
+     * `minecraft:soul_campfire` - and its type is not something a mod block can join. A block entity of that type under
+     * this block therefore fails the game's own check the moment anything asks for it, and a hopper beside the fire asks
+     * on its first tick: the world crashed on 12 December 2026 with "Invalid block entity minecraft:campfire" at a placed
+     * brazier. The flame needs no block entity - it is the model's texture and the ember is drawn below - so this block
+     * keeps the game's lit state, shape, waterlogging and light and carries no block entity at all.
+     *
+     * <p>What that costs: the game's campfire cooking is the block entity's work, so nothing can be cooked on this one.
+     * Copying `CampfireBlockEntity` into the pack with its own type is the way to get it back, if it is wanted.
+     */
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return null;
     }
 
     @Override

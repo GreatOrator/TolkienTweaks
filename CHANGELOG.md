@@ -11,6 +11,20 @@ All notable changes to this project will be documented in this file.
           reads it back and checks all nine cells against the world box, and draws `docs/images/carn-bone-pile.png`.
           **Not seen in a world:** no frame has been laid by this project, and the drawing is from the world's data.
 
+- **The campfire block crashed a world, and it now carries no block entity.** A hopper beside the placed brazier asked for
+          the campfire's block entity, and the game's campfire block entity is typed to the game's own two campfires, so the
+          request threw `Invalid block entity minecraft:campfire` and the server stopped on each start. `newBlockEntity`
+          now answers nothing: the lit state, the shape, the water, the light and the green flame stay, and **cooking goes**,
+          because cooking is the block entity's work. Making a copy of `CampfireBlockEntity` with its own type is the way
+          back, if cooking is wanted. **Seen in a world:** the world that crashed now loads and ticks a hopper beside the
+          fire with no error.
+
+- **The piece yard found two faults in the files, and proved the frames.** All 15 Carn Dum piece files stand in one avenue
+          in the Mod Test world at z -335, and a read-back found 13 exact: the plaza spire's four copper lanterns fall off
+          (a lantern needs a full block under it, and each stands on a stair) and the chain post's two chains fall off (a
+          chain needs a full block above it). The bone pile's two invisible frames do stand with their bones. Neither flaw
+          is fixed yet. **Seen in a world:** the pieces, the frames and the read-back.
+
 - **Row 9 is built: `carn_brazier_post` is the owner's own brazier, and he keeps it as it is.** One `cobbled_dark_stone`
           foot, one `morguliron_bars` shaft, a `hopper` for the bowl and the pack's own `campfire_mirkwood` on top; the row
           now names the file and the template is not changed again. **Not seen in a world:** the template is written and no
