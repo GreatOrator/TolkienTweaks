@@ -399,6 +399,19 @@ public class TolkienRecipeProvider extends TolkienRecipeHelper {
                 .define('I', Items.IRON_BARS)
                 .unlockedBy("has_brick", has(Items.BRICK))
                 .save(pRecipeOutput);
+        // The campfire's own shape, as the game builds its campfire and soul campfire: a stick arch over a log
+        // bed, with the one block that decides the flame in the middle. Here that is the mirkwood torch, so the
+        // fire is the pack's green one and not the game's coal fire.
+        shaped(RecipeCategory.DECORATIONS, TolkienBlocks.CAMPFIRE_MIRKWOOD, 1)
+                .pattern(" S ")
+                .pattern("STS")
+                .pattern("LLL")
+                .define('S', Items.STICK)
+                .define('T', TolkienItems.MIRKWOOD_TORCH_ITEM.get())
+                .define('L', ItemTags.LOGS)
+                .unlockedBy("has_torch", has(TolkienItems.MIRKWOOD_TORCH_ITEM.get()))
+                .save(pRecipeOutput);
+
         shaped(RecipeCategory.DECORATIONS, TolkienBlocks.PIGGYBANK, 1)
                 .pattern("SSS")
                 .pattern("BIB")

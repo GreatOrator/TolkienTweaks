@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The mirkwood campfire is craftable, and it is the game's own campfire recipe with one item swapped.** Same
+          shape as the campfire and the soul campfire - a stick arch over a log bed, the three rows `" S "`, `"STS"`,
+          `"LLL"` - with a `torch_mirkwood` where the coal or the soul soil sits, so one torch decides the green flame.
+          `minecraft:stick` and `#minecraft:logs` are the other two keys. `runData` writes the recipe, its advancement,
+          the block's loot table and the item definition; the hand-written loot file from the last commit is gone,
+          because loot in this pack is datagen's. **Verified:** `runData` and `compileJava` exit 0. **Not seen in a
+          world:** no crafting grid has been tried on it.
+
 - **The mod has its own green campfire: `campfire_mirkwood`.** The owner's green fire textures (from the soul fire
           green pack) go on the game's campfire model, and `TolkienCampfireBlock` swaps the game's lava ember for the
           `mirkwood_flame` particle, so the flame and the embers are both green. It lights at 10, drops itself, has its

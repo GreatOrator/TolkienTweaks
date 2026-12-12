@@ -233,8 +233,10 @@ model and swaps only its fire texture, its lit log texture and its item icon - t
 green too; the cooking, the water, the shape and the crackle are the game's and are unchanged. It burns at light 10, the
 same as the mirkwood torch, drops itself, and sits in the mod's tab beside the fireplace. **The brazier post now uses
 it** in place of the soul campfire: `cobbled_dark_stone`, `morguliron_bars`, a `hopper`, then `campfire_mirkwood` with
-`lit=true`. **Not seen in a world:** the block compiles and its files are in place, but no client has drawn it, so the
-green flame on a lit campfire is the first thing to look at.
+`lit=true`. **It is made the way the game makes its own campfire:** a stick arch over a log bed with a `torch_mirkwood`
+where the coal sits, so the recipe is `" S "`, `"STS"`, `"LLL"` with `minecraft:stick` and `#minecraft:logs` beside it.
+**Not seen in a world:** the block compiles and its files are in place, but no client has drawn it, so the green flame on
+a lit campfire is the first thing to look at.
 
 **Row 6, the wall arch, is built on 12 December: 16 wide, 12 high and 4 thick, 468 blocks.** It is the last big
 piece on the list, and it was checked against `carn_dum_wall_run` before it was drawn, by reading that template rather
