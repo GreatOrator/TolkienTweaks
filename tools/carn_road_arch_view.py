@@ -29,7 +29,7 @@ sys.path.insert(0, str(HERE / 'tools'))
 
 import grab_build as gb  # noqa: E402
 
-FOLDER = HERE / 'src/main/resources/data/tolkienmobs/structure'
+FOLDER = HERE / 'src/main/resources/data/tolkienmobs/structure/carndum'
 OUT = HERE / 'docs/images/carn-road-arch.png'
 
 PAGE = (250, 246, 238)
@@ -176,7 +176,7 @@ def main():
          'iron bars fill the spandrel; a lantern hangs each side at y 8', 11, False, MUTED)
 
     text(draw, (30, H - 34),
-         'Place it with /place template tolkienmobs:carn_road_arch_point. The kit\'s other arch is not used: '
+         'Place it with /place template tolkienmobs:carndum/carn_road_arch_point. The kit\'s other arch is not used: '
          'the owner kept this one. Not seen in a world.', 11, False, MUTED)
 
     img.save(OUT)

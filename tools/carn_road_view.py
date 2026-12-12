@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE / 'tools'))
 
 import grab_build as gb  # noqa: E402
 
-FOLDER = HERE / 'src/main/resources/data/tolkienmobs/structure'
+FOLDER = HERE / 'src/main/resources/data/tolkienmobs/structure/carndum'
 OUT = HERE / 'docs/images/carn-road-tiles.png'
 
 TILES = [
@@ -142,7 +142,7 @@ def main():
     draw = ImageDraw.Draw(img)
     text(draw, (30, 22), "Carn Dum - the road tiles, the owner's version", 26, True)
     text(draw, (30, 56),
-         'Drawn from the five files in the structure folder. They are the owner\'s, cut back out of the Mod Test '
+         'Drawn from the five files in Carn Dum\'s folder. They are the owner\'s, cut back out of the Mod Test '
          'world on 12 December 2026. One course of road at row 0, the kerb at row 1. A dashed edge is a side '
          'the road runs on through.', 12, False, MUTED)
 

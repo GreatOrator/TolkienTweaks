@@ -42,7 +42,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import grab_build as gb
 
-STRUCTURES = HERE.parent / 'src/main/resources/data/tolkienmobs/structure'
+STRUCTURES = HERE.parent / 'src/main/resources/data/tolkienmobs/structure/carndum'
 TALL = 2
 FORCE = False  # --force: write over the owner's files
 

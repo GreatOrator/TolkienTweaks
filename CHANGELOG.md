@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Every piece Carn Dum raises stands in `carndum/`, and the road kit moves in with the rest.** The owner asked for
+          one folder a city: a piece made for Carn Dum lives in `data/tolkienmobs/structure/carndum/`, and a piece made
+          elsewhere but used at Carn Dum gets its own copy there. So the six road pieces - `carn_road_straight`,
+          `carn_road_corner`, `carn_road_t`, `carn_road_cross`, `carn_road_steps` and `carn_road_arch_point` - moved out
+          of `data/tolkienmobs/structure/` into that folder with the town kit, and a piece is placed as
+          `/place template tolkienmobs:carndum/carn_road_straight`. `tools/carn_road.py`, `tools/carn_road_arch.py`,
+          `tools/carn_road_view.py` and `tools/carn_road_arch_view.py` read and write there, and both sheets are drawn
+          again from the new paths. **The wight's barrow is a copy now:** the pack's `ttmbarrow` is also the structure
+          the Barrow Downs generate, so that file stays where it is and `carndum/carn_wight_barrow.nbt` is a
+          byte-identical copy that `Sites.CARN_BARROW` names, so the town's mound no longer changes with the Downs'
+          piece. **Not seen in a world:** the copies hold the same blocks as before, and no template was placed.
+
 - **The city's other pieces go back into `carndum/`, and the road kit stays loose where it can be read.** The owner
           wanted the six road pieces where he can put them in a world, see them and change them, and the rest with the
           city. `carn_dum_boardwalk.nbt`, `carn_house_timber_a.nbt`, `_b`, `_c` and `carn_plaza_spire.nbt` moved from

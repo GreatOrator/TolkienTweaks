@@ -175,8 +175,8 @@ public final class Sites extends SavedData {
      */
     public static final String CARN_DUM_BRIDGE = "tolkienmobs:carndum/carn_dum_bridge";
     /**
-     * The barrow on the plain west of the crag, for the wight's page: the pack's own Barrow Downs piece,
-     * {@code ttmbarrow}, exactly as the Downs generate it - 16 by 8 by 16, 2,048 cells, a dome of grass and dirt
+     * The barrow on the plain west of the crag, for the wight's page: a copy of the pack's own Barrow Downs piece,
+     * {@code ttmbarrow}, block for block as the Downs generate it - 16 by 8 by 16, 2,048 cells, a dome of grass and dirt
      * round a stone-brick chamber, cobwebs in the corners and a small stone cap and grass on the crown. The
      * chamber is sealed: its 169 air cells touch no outside face, so the wight is met at the mound, not inside it.
      *
@@ -185,11 +185,12 @@ public final class Sites extends SavedData {
      * course so the mound's own skirt meets the plain. Its pin is the block a walker stands on, 86, and its base
      * course is one below it at 85.
      *
-     * <p>Its id carries no folder, so like the Shire's village it is named in {@link #SCENERY} as well as pinned.
-     * Pinning it here leaves the Downs' own generated barrows alone: this is one mound in Angmar, not a change to the
-     * structure the Downs are seeded with.
+     * <p>The copy stands in Carn Dum's own folder, {@code carndum/carn_wight_barrow}, so the town keeps its mound
+     * whatever changes at the Downs' piece: the generators place {@code ttmbarrow} itself, and nothing here touches
+     * them - this is one mound in Angmar, not a change to the structure the Downs are seeded with. It is still named
+     * in {@link #SCENERY}, which a folder no longer decides on its own.
      */
-    public static final String CARN_BARROW = "tolkienmobs:ttmbarrow";
+    public static final String CARN_BARROW = "tolkienmobs:carndum/carn_wight_barrow";
     /**
      * Barad Gularan's tower, 23 by 71 by 23 - the piece nothing else could stand in for, and the one build on the
      * sheet read from a kilometre. It is pinned on 234 to 235 of drawn ground, the highest in Angmar, and its own seat
@@ -485,9 +486,9 @@ public final class Sites extends SavedData {
             // raises rather than a page's build pass, so a player sent to Carn Dum finds it standing. It keeps no
             // keeper, animal or stone, so a page's needle reads the name's own pin rather than a stone nobody laid.
             new Scenery(CARN_DUM_CASTLE, Body.NONE),
-            // The wight's barrow on the plain west of the town: the Downs' own `ttmbarrow`, raised from its pin so a
-            // player sent to meet the wight finds a mound with a chamber in it. Its id has no folder, so it is named
-            // here rather than arriving through its pin alone; it carries no keeper, animal or stone.
+            // The wight's barrow on the plain west of the town: Carn Dum's own copy of the Downs' `ttmbarrow`, raised
+            // from its pin so a player sent to meet the wight finds a mound with a chamber in it. It carries no
+            // keeper, animal or stone.
             new Scenery(CARN_BARROW, Body.NONE),
             // The Small Medieval Village, which is ground the world raises rather than ground a page builds: the
             // owner walked it, gave its corner, and expects to find it standing there in a world he starts. It

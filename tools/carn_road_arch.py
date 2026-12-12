@@ -30,9 +30,9 @@ The wood is the mod's own - `log_fangornoak` for the members, `stripped_log_fang
 `cobbled_mountain_stone` with a `slab_cobbled_mountain_stone` cap, the same stone as the shelf and the walls.
 There is no vanilla block in either piece.
 
-Both pieces stand loose in `data/tolkienmobs/structure/`, not in Carn Dum's own folder, so a template can be
-placed by hand in a test world - `/place template tolkienmobs:carn_road_arch` - and changed there. No key in
-the code names either of them.
+Both pieces stand in Carn Dum's own folder, `data/tolkienmobs/structure/carndum/`, so a template can be
+placed by hand in a test world - `/place template tolkienmobs:carndum/carn_road_arch_point` - and changed
+there. No key in the code names either of them.
 
     python tools/carn_road_arch.py                 # draw both, say what they are, write them, read them back
     python tools/carn_road_arch.py --kind point    # only the rebuilt one
@@ -47,7 +47,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import grab_build as gb
 
-STRUCTURES = HERE.parent / 'src/main/resources/data/tolkienmobs/structure'
+STRUCTURES = HERE.parent / 'src/main/resources/data/tolkienmobs/structure/carndum'
 PLAIN = 'carn_road_arch'
 POINT = 'carn_road_arch_point'
 
