@@ -372,7 +372,7 @@ public final class Pins extends SavedData {
             // below it. It stands 141 west of the town's pin, on the shelf and clear of the crag, the town and the
             // four camps.
             Map.entry(Sites.CARN_BARROW, new BlockPos(4126, ArdaMap.CARN_BASE, -8028)),
-            // Urugarth, the fort on the pass road below the castle. Its north front runs east to west along z -8,020
+            // Urugarth, the fort on the pass road below the castle. Its north front runs east to west along z -7,820
             // on the knoll's shelf: the corner bastion, the wall run, the 56-wide gatehouse and the 19-wide corner
             // tower, end to end, x 4,120 to 4,230. The yard behind it holds the barracks and the stores, and the
             // palisade's run, gate and corner close a timber annex east of the tower, x 4,231 to 4,270. Every pin is
@@ -503,8 +503,9 @@ public final class Pins extends SavedData {
      * shrinks grows by itself. The heights were the hand table's work and are now the world's: each run stands on the
      * highest ground under its own footprint, before {@link #stepped} brings a side into one line.
      * <p>
-     * Two curtains and two single pieces. Urugarth's front is the corner, the run, the gate and the tower at z -8,020,
-     * and this is its yard behind: the west and east returns and the south line. Himbar's wall closes a 143 by 108 box
+     * Two curtains and two single pieces. Urugarth's front is the corner, the run, the gate and the tower at z -7,820,
+     * and this is its yard behind: the west and east returns, which start on the front's own row and run south to the
+     * line at z -7,750. Himbar's wall closes a 143 by 108 box
      * behind its gate, its north side in two stretches with the seventy-four block gate between them. The hold mouth
      * is here because it is a template whose key already holds Urugarth's own gate pin, turned half about because its
      * slope falls the other way; a turned piece is laid by this table and not by {@link #at}, which carries no turn.
@@ -515,8 +516,8 @@ public final class Pins extends SavedData {
                     // other - a quarter turn one way faces east, the same quarter the other way faces west - so the
                     // long face that looks out of one side looks out of the other. The sixth run of each side stands
                     // on the line's far end without a stride to spare.
-                    new Line("urugarth", 4114, -8001, 4114, -7768, 12, Rotation.COUNTERCLOCKWISE_90),
-                    new Line("urugarth", 4225, -8001, 4225, -7768, 12, Rotation.CLOCKWISE_90),
+                    new Line("urugarth", 4114, -7820, 4114, -7768, 12, Rotation.COUNTERCLOCKWISE_90),
+                    new Line("urugarth", 4225, -7820, 4225, -7768, 12, Rotation.CLOCKWISE_90),
                     new Line("urugarth", 4114, -7750, 4213, -7750, 12, Rotation.NONE),
                     // Himbar's box: the north side either side of its gate, the south side in one line, and the two
                     // returns. Opposite sides are turned half about from each other, so both show a face outward.
@@ -530,13 +531,12 @@ public final class Pins extends SavedData {
                     // curtain pass raises it; remove this line once the drape has been seen.
                     Line.at("trial", 3582, -8352, Rotation.NONE)),
             "tolkienmobs:carndum/carn_dum_wall_corner", List.of(
-                    // The corners of both boxes: Urugarth's two south ones, its two north ones where the returns meet
-                    // the crag, and Himbar's four. A bastion is 18 by 18 and swallows the first run of each side it
-                    // joins, so the runs need no moving.
+                    // The corners of both boxes: Urugarth's two south ones and Himbar's four. A bastion is 18 by 18
+                    // and swallows the first run of each side it joins, so the runs need no moving. Urugarth's north
+                    // corners take no bastion: its front row closes them with the corner bastion at 4,120 and the tower
+                    // at 4,212, and the returns start on that row.
                     Line.at("urugarth", 4114, -7750, Rotation.NONE),
                     Line.at("urugarth", 4213, -7750, Rotation.NONE),
-                    Line.at("urugarth", 4114, -8001, Rotation.NONE),
-                    Line.at("urugarth", 4213, -8001, Rotation.NONE),
                     Line.at("himbar", 4446, -8002, Rotation.NONE),
                     Line.at("himbar", 4577, -8002, Rotation.NONE),
                     Line.at("himbar", 4446, -7905, Rotation.NONE),

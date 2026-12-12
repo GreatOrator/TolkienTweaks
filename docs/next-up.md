@@ -1,5 +1,14 @@
 # Next up
 
+**Carn Dum, 12 December 2026: Urugarth's front row is settled, and its yard is 70 deep.** The pins at z -7,820 are
+right and the curtain moved to them. At -8,001 the row stands 151 blocks from the pad's centre against a radius of
+145, on the ring wall's line; and the returns' own columns meet the front only there - 4,114..4,119 against the corner
+bastion at 4,120, and 4,225..4,230 against the tower's east face at 4,230. Both returns now start at 4,114, -7,820 and
+4,225, -7,820; the two north corner bastions are gone, because the front row closes those corners; and the -8,020 in
+the comments is -7,820. The yard is 116 by 70, x 4,114..4,230 by -7,820..-7,750, and the barracks and stores fit it.
+One thing still to set when the pieces are placed: the gatehouse's passage should face south, toward the ring's gate
+at 4,189, -7,696. **Not seen in a world:** compiled only.
+
 **Carn Dum, 12 December 2026: all four walls round the pads are walked and recorded.** The owner laid the rim at 144 round
 Urugarth, the rim at 140 round Balchorth and the rim at 136 round Gath Wor, and called each one closed in. `Contours.RINGS`
 holds all four now: `"carndum-himbar-ring"`, `"carndum-urugarth-ring"` (point 4,284, -7,751, gate 4,189, -7,696),

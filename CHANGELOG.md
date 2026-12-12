@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Urugarth's front row is settled at z -7,820, and the yard's returns start there.** The pins put the corner bastion,
+          the run, the 56-wide gatehouse and the tower on -7,820; the curtain's west and east returns started 181 blocks
+          north at -8,001, and two comments said -8,020. The front row cannot move north: at -8,001 it stands 151 blocks
+          from the pad's centre against a radius of 145, on the ring wall's line. The returns' own columns settle it the
+          other way - 4,114..4,119 meets the front's corner bastion at 4,120, and 4,225..4,230 ends on the tower's east
+          face at 4,230, on -7,820 only. So both returns start at -7,820, the two north corner bastions are dropped (the
+          front row closes those corners), and the comments read -7,820. The yard is 116 by 70, x 4,114..4,230 by
+          -7,820..-7,750, which holds the barracks at 4,130, -7,783 and the stores at 4,185, -7,792. **Not seen in a
+          world:** compiled only.
+
 - **All four contour walls are recorded, so a fresh world stands each one again.** The owner walked the 144 rim round
           Urugarth, the 140 rim round Balchorth and the 136 rim round Gath Wor, and called each one closed in. The log read
           2,130 columns at 144, 2,182 at 140 and 2,315 at 136, and each line said "the whole rim walked and closed on
