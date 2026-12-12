@@ -1,5 +1,15 @@
 # Next up
 
+**Carn Dum, 12 December 2026: Balchorth's 140 shelf ends at its pad, and Gath Wor's is already a pad.** Checked before
+either wall was walked. Balchorth's flat joins a 140 contour band at its north tip, and the band runs six hundred blocks
+north and east past the town's north side: a ring at 140 would walk the band (1,639 rim columns in the probe, and more
+outside the window). `ArdaMap.CARN_LEG_CUTS` has a fourth row, a barrier across the band's neck, x 4,080..4,143 by
+z -7,700..-7,673, held two courses down; the box stops short of the pad's floor east of x 4,143. On the cut dump the pad's
+rim is 822 columns, closed, no cut, none of its disc left out. Gath Wor's 136 shelf needs no cut: 850 rim columns, closed,
+and one 15-column finger at 4,400..4,407 by z -7,714..-7,709, which the leg test takes. **Not seen in a world:** compiled,
+probed and drawn only. The chunks under Balchorth must be cleared before its wall is laid, because the world holds the old
+ground.
+
 The working state of the campaign, written so a session picking this up cold does not have to guess. **Read this first**,
 then `docs/chapter-two-state.md` for the chapter being walked and `docs/chapter-three.md` for the one after.
 `docs/HANDOFF.md` is the long history - how each thing came to be - and `docs/arda-roads.md` the road design.

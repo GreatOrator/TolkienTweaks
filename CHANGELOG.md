@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Balchorth's shelf ends at its pad, and Gath Wor's is already a pad.** The probe on Balchorth's ground on 12 December
+          2026 found the 140 flat at 4,150, -7,530 joined at its north tip to a 140 contour band that runs six hundred blocks
+          north and then east past the town's north side, so a ring at 140 would walk the band with the pad - 1,639 rim
+          columns in the window, and the band runs on outside it. `ArdaMap.CARN_LEG_CUTS` has a fourth row, a barrier across
+          the band's neck: the 140 ground inside x 4,080..4,143 by z -7,700..-7,673 is held two courses down, and the box
+          stops short of the pad's floor east of x 4,143. Probed on the cut dump, the pad's rim is 822 columns, closed, with
+          no cut and none of its disc left out. Gath Wor's 136 shelf is a pad already: 850 rim columns, closed, and its one
+          leg is a 15-column finger at 4,400..4,407 by z -7,714..-7,709, which the leg test takes. `tools/carn_shelf_sheet.py`
+          carries the row and the sheets are drawn again. **Not seen in a world:** compiled, probed and drawn only; the
+          chunks under Balchorth must be cleared before its wall is laid.
 - **A ring no longer cuts its own side for a hole's loop.** The 144 ring round Urugarth still stopped short on its east
           side after the last run: the trace said 58 columns of rim "were cut off as a leg", and the wall stood nowhere over
           a 37 column stretch of its own east line. The rim there also runs round a raised rock in the shelf, so the walk

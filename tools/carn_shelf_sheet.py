@@ -51,6 +51,8 @@ LEG_CUTS = (
     (4100, 4620, -8330, -8032, 148),
     (4070, 4170, -8200, -7958, 144),
     (4300, 4760, -8350, -7600, 144),
+    # Balchorth's, 12 December 2026: a barrier across the 140 band's neck at the pad's north, not an arm's cut
+    (4080, 4143, -7700, -7673, 140),
 )
 DRY_CLEAR, DRY_FADE, PAD_FLOOR, CELL, APRON = 8, 40, 40, 8, 8
 APRON_WANDER = 6.0

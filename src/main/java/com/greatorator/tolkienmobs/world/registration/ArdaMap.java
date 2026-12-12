@@ -937,11 +937,22 @@ public final class ArdaMap {
      * to fourteen blocks wide that wanders three hundred blocks east of the fort, so a ring at 144 walks it twice over
      * the whole of that run. The bounds are set off the probe's dump of the ground on 11 December 2026 and hold every
      * column of each arm; nothing else at those levels lies inside them.
+     * <p>
+     * Balchorth's, added on 12 December 2026 before its wall was walked, is a barrier rather than an arm: the pad's
+     * 140 flat at 4,150, -7,530 meets a 140 contour band at its north tip, and the band runs six hundred blocks north
+     * and then east past the town's north side, so a ring at 140 walks the band as well as the pad - 1,639 rim columns
+     * in the probe, and the band runs on outside the window. The row holds down the 140 ground in a short box across
+     * the band's neck, so the pad's own rim is what is walked; the band north of the box keeps its ground and is a piece
+     * of its own. The box stops short of the pad's flat east of x 4,143, so the pad keeps its whole floor. Probed on the
+     * dump: 445 columns are held down and the pad's rim is 822 columns, closed, with no cut and none of its disc left
+     * out. Gath Wor's 136 shelf needs no cut: its rim is 850 columns with one 15-column finger, which the leg test
+     * takes.
      */
     private static final int[][] CARN_LEG_CUTS = {
             {4100, 4620, -8330, -8032, CARN_BASE - 4},
             {4070, 4170, -8200, -7958, CARN_BASE - 8},
             {4300, 4760, -8350, -7600, CARN_BASE - 8},
+            {4080, 4143, -7700, -7673, CARN_BASE - 12},
     };
     /**
      * How far a pad's outline wanders off its radius, as a share of it, on two scales, and how far the field is nudged
