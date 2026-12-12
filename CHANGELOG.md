@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Urugarth's gatehouse is turned so its passage opens south.** The gate stands on the fort's north front at 4,156,
+          -7,820, and unturned its 6-wide passage opens north, away from the pad's ring gate at 4,189, -7,696 - the way a
+          walker comes in. It is a turned line on its own key now, half about, so the curtain lays it and the pinned path
+          leaves it alone; it also takes its height from the ground under it rather than the pin's old 104. **Not seen in
+          a world:** compiled only.
+
+- **The Angmar map is the plan of record for Malenhad, the road and the counts.** `docs/next-up.md` now records what
+          the wiki's topographic map shows: Malenhad at 550 by 550 instead of 181 by 161, with its river down the fen's
+          east side and four pools a chunk; the road spine from the curtain's gate through Urugarth to Balchorth, and the
+          Iron Pass road to Himbar, both 10 wide; and the weighted counts - castle 45, Himbar 35, Urugarth 18, Balchorth
+          22, Gath Wor 12, 132 pieces up from about 60. **Not seen in a world:** nothing of it is built.
+
 - **Urugarth's front row is settled at z -7,820, and the yard's returns start there.** The pins put the corner bastion,
           the run, the 56-wide gatehouse and the tower on -7,820; the curtain's west and east returns started 181 blocks
           north at -8,001, and two comments said -8,020. The front row cannot move north: at -8,001 it stands 151 blocks

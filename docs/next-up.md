@@ -1,5 +1,40 @@
 # Next up
 
+**Carn Dum, 12 December 2026: Urugarth's gatehouse opens south, toward the ring's gate.** The gate's own file draws
+its passage on its low-z face, so unturned it opens north, away from the pad's ring gate at 4,189, -7,696 - the way a
+walker comes onto the pad. It is a line of its own on the gate key now, at 4,156, -7,820 turned half about, so
+`Sites.curtain` lays it and the pinned path leaves it alone: the turn keeps the same 56 by 19 box on the front row,
+and the passage opens on the box's south face. It also takes its height from the ground under it now, where the pin
+still read the old drawing's 104. **Not seen in a world:** compiled only.
+
+**Angmar, 12 December 2026: the map sets the plan of record for Malenhad, the road and the counts.** Read off
+`Angmar_topographic_map.png` from the wiki, not from a world. Three things follow from it.
+
+**Malenhad is ten times its rectangle.** The fen is `ArdaDistricts`' one rectangle of 181 by 161 round the two pins.
+The map draws it as the largest place in Angmar: from Fasach-Larran in the west to Gorothlad in the east, and from
+the valley under Balchorth down to Ram Duach. That is about **550 by 550**, `x 3,500..4,050` by `z -7,450..-6,900`,
+**302,500 columns** against today's 29,141. It carries a river: the map's own line enters the fen at its north-east,
+under Balchorth's valley, runs south down the fen's east side at about `x 3,980..4,020`, and leaves at the south-east.
+The pools want to be denser too - four a chunk, 8 to 16 across, with dry ridges between them, where the fen digs two.
+The dark basin the map leaves dry between Fasach-Falroid and the fen stays dry. The river's exact columns are read
+off the sheet when the district is drawn, so no number above is a surveyed line.
+
+**The road is the spine.** The map shows one road from Carn Dum, through Urugarth, on to imlad Balchorth, and a
+second north-east through the Iron Pass to Himbar. Nothing in the tables lays either one. The first runs from the
+curtain's gate at 4,319, -7,819 west to Urugarth's front at 4,183, -7,820, then south-west to Balchorth's ring gate
+at 4,150, -7,405. The second leaves the same gate north-east for Himbar's gate at 4,513, -8,002. Both are **10 wide**,
+not 6, because the map's streets carry 3 to 4 storey walls either side, and both carry the timber arch the gallery
+draws over the road. A road is ground and a piece: the roadbed is terrain, the arches are templates.
+
+**The counts are weighted, not even.** The map is dense at the castle and at Himbar and thin at the holds, so the
+building count follows it. The rule is 45% of the flat as building ground, 20% streets, 35% yards, at an average
+piece of 450 columns: **the castle town 45, Himbar 35, Urugarth 18, Balchorth 22 and Gath Wor 12 - 132 pieces**, up
+from about 60. Houses stand in touching rows of 4 to 8 with 2-wide alleys between them, which is what the gallery's
+lower city shows, so the same ground holds more than a plot list of separate houses would.
+
+**Not seen in a world:** nothing of the fen, the roads or the counts is built; the map is a drawing of the game's
+Angmar, and the shelf's own numbers still decide the ground.
+
 **Carn Dum, 12 December 2026: Urugarth's front row is settled, and its yard is 70 deep.** The pins at z -7,820 are
 right and the curtain moved to them. At -8,001 the row stands 151 blocks from the pad's centre against a radius of
 145, on the ring wall's line; and the returns' own columns meet the front only there - 4,114..4,119 against the corner

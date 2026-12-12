@@ -543,7 +543,11 @@ public final class Pins extends SavedData {
                     Line.at("himbar", 4577, -7905, Rotation.NONE)),
             "tolkienmobs:carndum/carn_dum_wall_gate", List.of(
                     // Himbar's gate, in the gap the north side leaves for it.
-                    Line.at("himbar", 4486, -8002, Rotation.NONE)),
+                    Line.at("himbar", 4486, -8002, Rotation.NONE),
+                    // Urugarth's gate on its north front, turned half about so its passage opens south, toward the ring's
+                    // gate at 4,189, -7,696: that is the way a walker comes onto the pad, and unturned the passage opens
+                    // north onto the open shelf away from it.
+                    Line.at("urugarth", 4156, -7820, Rotation.CLOCKWISE_180)),
             "tolkienmobs:carndum/carn_hold_mouth", List.of(
                     // Dan Gurch's hold mouth, the second place for a template whose key already holds Gath Wor's: the
                     // face points south, so the gate is at the far end of the box from this corner, and the seat reads

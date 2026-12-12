@@ -1756,8 +1756,8 @@ public final class Sites extends SavedData {
      * A key can hold a pin and lines, and both ways of laying the same piece were walked: the pinned path raised the
      * pin, and the curtain walked the lines, so a pin standing on its own line was stonework laid twice by two paths. A
      * key whose pin one of its lines already walks is left to the curtain here, which lays it on the ground it stands on
-     * and turned the way its side runs. A pin that stands off its lines - Urugarth's front run, its corner and its gate
-     * - is raised from its pin as it always was.
+     * and turned the way its side runs. A pin that stands off its lines - Urugarth's front run and its corner - is
+     * raised from its pin as it always was.
      */
     private static Set<String> pinnedStructures(Level level) {
         Set<String> structures = new LinkedHashSet<>();
