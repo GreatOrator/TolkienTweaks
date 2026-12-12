@@ -86,7 +86,7 @@ that is built takes `built` and its file name and stays. A photo that shows some
 | 6 | `carn_wall_arch` | 16 wide, 12 high, 4 thick, joins two wall runs | `bridges` | built: `carndum/carn_wall_arch` |
 | 7 | `carn_banner` | 1 wide, 2 high, one banner block | `road`, `bridges`, `main-plaza` | built: `carndum/carn_banner` |
 | 8 | `carn_dragon_standard` | 5 by 5, 14 high, red wings on a pole | `south-ridge-entrance` | closed: rows 15 and 16 carry it |
-| 9 | `carn_brazier_post` | 1 by 1, 4 high, fire on top and smoke above | `main-plaza`, `west` | needed |
+| 9 | `carn_brazier_post` | 1 by 1, 4 high, fire on top and smoke above | `main-plaza`, `west` | built: `carndum/carn_brazier_post` |
 | 10 | `carn_chain_post` | 1 by 2 by 4, two morguliron walls and two chains | `west`, `road` | built: `carndum/carn_chain_post` |
 | 11 | `carn_siege_tower` | 9 by 28 by 19, timber on wheels | `west`, `lower-city` | built: `carndum/carn_siege_tower` |
 | 12 | `carn_bone_row` | 1 by 1 by 4, small bone spikes along a wall's foot | `archways` | needed |
@@ -233,7 +233,8 @@ model and swaps only its fire texture, its lit log texture and its item icon - t
 green too; the cooking, the water, the shape and the crackle are the game's and are unchanged. It burns at light 10, the
 same as the mirkwood torch, drops itself, and sits in the mod's tab beside the fireplace. **The brazier post now uses
 it** in place of the soul campfire: `cobbled_dark_stone`, `morguliron_bars`, a `hopper`, then `campfire_mirkwood` with
-`lit=true`. **It is made the way the game makes its own campfire:** a stick arch over a log bed with a `torch_mirkwood`
+`lit=true`. **Row 9 is built on 12 December at `carndum/carn_brazier_post`**, and the owner keeps the template as it is:
+nothing in it was changed again. **It is made the way the game makes its own campfire:** a stick arch over a log bed with a `torch_mirkwood`
 where the coal sits, so the recipe is `" S "`, `"STS"`, `"LLL"` with `minecraft:stick` and `#minecraft:logs` beside it.
 **Not seen in a world:** the block compiles and its files are in place, but no client has drawn it, so the green flame on
 a lit campfire is the first thing to look at.

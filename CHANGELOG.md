@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Row 9 is built: `carn_brazier_post` is the owner's own brazier, and he keeps it as it is.** One `cobbled_dark_stone`
+          foot, one `morguliron_bars` shaft, a `hopper` for the bowl and the pack's own `campfire_mirkwood` on top; the row
+          now names the file and the template is not changed again. **Not seen in a world:** the template is written and no
+          block is placed.
+
 - **The mirkwood campfire is craftable, and it is the game's own campfire recipe with one item swapped.** Same
           shape as the campfire and the soul campfire - a stick arch over a log bed, the three rows `" S "`, `"STS"`,
           `"LLL"` - with a `torch_mirkwood` where the coal or the soul soil sits, so one torch decides the green flame.
