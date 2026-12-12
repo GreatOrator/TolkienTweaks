@@ -273,6 +273,7 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
         this.add("itemgroup.tolkienmobs.function", "TolkienTweaks: Functional Blocks");
             this.addBlock(TolkienBlocks.TRINKET_TABLE, "Trinket Table");
             this.add(TolkienBlocks.FIREPLACE.get(), "Fireplace");
+            this.addBlock(TolkienBlocks.CAMPFIRE_MIRKWOOD, "Mirkwood Campfire");
             this.add(TolkienBlocks.PIGGYBANK.get(), "Piggy Bank");
             this.add(TolkienBlocks.BACKPACK.get(), "Adventurer's Backpack");
             this.addItem(TolkienBlocks.BACKPACK_ITEM, "Adventurer's Backpack");

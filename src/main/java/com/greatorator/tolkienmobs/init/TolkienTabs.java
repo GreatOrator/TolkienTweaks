@@ -191,6 +191,7 @@ public class TolkienTabs {
                         output.accept(TolkienBlocks.ANCIENT_DEAD_WATCHER);
                         output.accept(TolkienBlocks.TRINKET_TABLE);
                         output.accept(TolkienBlocks.FIREPLACE);
+                        output.accept(TolkienBlocks.CAMPFIRE_MIRKWOOD);
                         output.accept(TolkienBlocks.PIGGYBANK);
                         output.accept(TolkienBlocks.BACKPACK);
                         output.accept(TolkienBlocks.CHAMELEON_BLOCK);

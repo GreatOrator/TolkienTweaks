@@ -2083,6 +2083,12 @@ public class TolkienBlocks {
             BlockBehaviour.Properties.of().noCollision().instabreak().sound(SoundType.GRASS).strength(0.2F).dynamicShape());
     public static final DeferredBlock<Block> TRINKET_TABLE = registerBlock("trinket_table", properties -> new TrinketTableBlock(properties),
             BlockBehaviour.Properties.of().strength(3.5F, 3.5F).requiresCorrectToolForDrops().noOcclusion().sound(SoundType.STONE));
+    public static final DeferredBlock<Block> CAMPFIRE_MIRKWOOD = registerBlock("campfire_mirkwood",
+            properties -> new TolkienCampfireBlock(true, 1,
+                    () -> TolkienParticleTypes.MIRKWOOD_FLAME.get(), properties),
+            BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.WOOD).noOcclusion()
+                    .lightLevel((state) -> state.hasProperty(TolkienCampfireBlock.LIT)
+                            && state.getValue(TolkienCampfireBlock.LIT) ? 10 : 0));
     public static final DeferredBlock<Block> FIREPLACE = registerBlock("fireplace", properties -> new FireplaceBlock(true, properties),
             BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().sound(SoundType.STONE).strength(5f, 6f).lightLevel((state) -> state.getValue(LIT) ? 15:0));
     public static final DeferredBlock<Block> PIGGYBANK = registerBlock("block_piggybank", properties -> new PiggyBankBlock(properties),

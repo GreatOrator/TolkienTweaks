@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The mod has its own green campfire: `campfire_mirkwood`.** The owner's green fire textures (from the soul fire
+          green pack) go on the game's campfire model, and `TolkienCampfireBlock` swaps the game's lava ember for the
+          `mirkwood_flame` particle, so the flame and the embers are both green. It lights at 10, drops itself, has its
+          name and sits in the tab beside the fireplace. The brazier post now uses it instead of a soul campfire.
+          **Verified:** `compileJava` exits 0 and the block's state, model, item model and loot files are in place.
+          **Not seen in a world:** no client has drawn the lit block yet.
+
 - **The wall arch is cut, and it was checked against the wall run first.** `carn_wall_arch` is 16 by 12 by 4 at 468
           blocks, and it is built in the gate's courses - cobbled footing, chiseled impost, a point closing a column a
           course, chiseled capstone - in the wall's own mountain stone. Read from `carn_dum_wall_run`: its dressed line is

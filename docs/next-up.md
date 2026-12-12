@@ -225,6 +225,17 @@ apart with three chains**, and the owner's design replaces it: stacked walls sto
 piece small. **Not seen in a world by me:** the piece is the owner's own test, and the template is written and not
 placed by this project.
 
+**The city now has its own green fire: `tolkienmobs:campfire_mirkwood`, built on 12 December from the owner's
+green textures.** The flame a player sees is a texture on the model, so the mod's campfire keeps the game's own campfire
+model and swaps only its fire texture, its lit log texture and its item icon - the three files are the owner's, from
+`Reference/soul fire green`. The one thing the game does in code is the ember a lit campfire throws up, and
+`TolkienCampfireBlock` throws the mod's `mirkwood_flame` particle there instead of the game's lava, so the embers are
+green too; the cooking, the water, the shape and the crackle are the game's and are unchanged. It burns at light 10, the
+same as the mirkwood torch, drops itself, and sits in the mod's tab beside the fireplace. **The brazier post now uses
+it** in place of the soul campfire: `cobbled_dark_stone`, `morguliron_bars`, a `hopper`, then `campfire_mirkwood` with
+`lit=true`. **Not seen in a world:** the block compiles and its files are in place, but no client has drawn it, so the
+green flame on a lit campfire is the first thing to look at.
+
 **Row 6, the wall arch, is built on 12 December: 16 wide, 12 high and 4 thick, 468 blocks.** It is the last big
 piece on the list, and it was checked against `carn_dum_wall_run` before it was drawn, by reading that template rather
 than by eye. **The depth:** the run is 6 deep in its file, but its dressed line is 4 - the outer string course at z 1 and
