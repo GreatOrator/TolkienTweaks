@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Six Carn Dum pieces are built for approval, each with its tool and its sheet.** The **street gallery** is
+          34 by 12 by 5 with the deck 5 wide, a middle opening 12 clear and its walk at y 9 to meet a house's first
+          floor. The **green gate** is 14 by 16 by 3, 436 blocks, with 60 morguliron bars carried to the point and four
+          mirkwood wall torches; a cosmetic green fire would fill the screen instead, and that is Java work put to the
+          owner. The **banner** is one red banner, 1 by 1 by 1, with the owner's six patterns in the block entity. The
+          **siege tower** is 9 by 28 by 19 and 1,636 blocks, and the **trebuchet** 11 by 17 by 21 and 321 blocks, both
+          cut from the Medieval Siege Weapons Pack and repainted as they are cut. The **tower roof** is 9 by 9 by 9 and
+          80 blocks, cut from the 9 wide tower of the Medieval Tower Pack; its four towers all end in a pitched roof, so
+          none of them replaces the flat crown of row 5. Every block of every piece is checked against `TolkienBlocks`
+          before its template is written, the tools are `carn_street_gallery.py`, `carn_gate_arch.py`, `carn_banner.py`,
+          `carn_siege.py` and `carn_tower_roof.py`, the sheets are in `docs/images/`, and `docs/next-up.md` carries rows
+          1 to 14 with the pack worlds read. **Not seen in a world:** every template is written and no block is placed.
+
 - **Every piece Carn Dum raises stands in `carndum/`, and the road kit moves in with the rest.** The owner asked for
           one folder a city: a piece made for Carn Dum lives in `data/tolkienmobs/structure/carndum/`, and a piece made
           elsewhere but used at Carn Dum gets its own copy there. So the six road pieces - `carn_road_straight`,

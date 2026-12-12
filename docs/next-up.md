@@ -17,7 +17,9 @@ over the street; and red banners and green flame on everything that marks a way.
   each drawn in `docs/images/carn-houses.png`. They are three storeys and not two because the gallery's streets are
   four and five, so the 16 by 12 in this line is the plan's smallest house and not the one cut.
 - **`carn_street_arch`** - the pointed timber frame over the road: a post on each wall face, a pair of braces, an apex
-  14 up. 12 wide inside, for the 10-wide road, one every 30 blocks along it.
+  14 up. 12 wide inside, for the 10-wide road, one every 30 blocks along it. **It is the owner's keeper point arch:**
+  `carndum/carn_road_arch_point`, 16 wide and 16 high with 12 clear at the foot, and row 1 of the table below carries
+  its placement.
 - **`carn_watch_tower`** - square, crenellated, a spike finial on each corner, with the thorn crown on the gate's
   tower. 9 by 9, 28 high.
 - **`carn_gate_green`** - the pointed gate arch with green flame in its opening, for the south ridge, the west and Gath
@@ -27,7 +29,9 @@ over the street; and red banners and green flame on everything that marks a way.
   street level, so the bigger one is the piece and each stand takes 49 columns. The green light is four oxidized copper
   lanterns at y 2, where the four ways into the plaza meet; the point is a needle of iron bars. It is in
   `data/tolkienmobs/structure/carndum/` for placing: `/place template tolkienmobs:carndum/carn_plaza_spire`.
-- **`carn_banner`** - the red banner with a gold device, hung from a bar on a wall. 1 wide, 12 high.
+  **It is the tower's spike too:** the table's row 4 stands it on every tower top, 7 by 7 on a 9 by 9 crown.
+- **`carn_banner`** - the red banner, hung from a bar on a wall. 1 wide and 2 high, one banner block, and the cloth is
+the owner's own pattern list (row 7 of the table below).
 - **`carn_brazier_post`** - the iron post with a fire on top and smoke above it. 1 by 1, 4 high.
 - **`carn_chain_post`** - the short iron post with a chain slung to its neighbour, for the road's edge and the plaza's
   islands. 1 by 1, 2 high.
@@ -63,6 +67,143 @@ its east side - so the crossings are the wet runs of the road from the castle to
 
 **Not seen in a world:** none of the nine is built, and nothing in the eight photos has been set against the pads'
 ground.
+
+## The pieces needed, 12 December 2026
+
+**This table is the list, and it is kept as pieces are found, cut or built.** It comes from a second read of the eight
+gallery photos. **Check the pack and the owner's own files before a piece is cut or drawn:** the boardwalk was cut,
+drawn and written up before it turned out to be the owner's own file, so a piece is found before it is built. **A row is
+never deleted.** A piece that is replaced by a cut or a repaint takes `cut from <file>` in its state and stays. A piece
+that is built takes `built` and its file name and stays. A photo that shows something new adds a row at the end.
+
+| # | Piece | Size, proposed | Where the photos show it | State |
+|---|-------|----------------|--------------------------|-------|
+| 1 | `carn_road_arch_point`, stood as the street arch | 16 wide, 16 high, 2 deep, clear 12 at the foot, one every 30 | `archways`, `lower-city`, `road` | built: `carndum/carn_road_arch_point` |
+| 2 | `carn_street_gallery` | 34 long, 5 wide, 12 high, walk at y 9, middle opening 12 clear | `lower-city`, `road` | built: `carndum/carn_street_gallery` |
+| 3 | `carn_gate_green` | 14 wide, 16 high, 3 deep, bars and fire to the point | `main-plaza`, `south-ridge-entrance` | built: `carndum/carn_gate_green` |
+| 4 | `carn_plaza_spire`, stood as the tower spike | 7 by 7, 24 high, one on each 9 by 9 tower top | `lower-city`, `road`, `main-plaza` | built: `carndum/carn_plaza_spire` |
+| 5 | `carn_tower_crown` | 9 by 9, 3 high, a spike on each corner | `lower-city`, `road` | needed |
+| 6 | `carn_wall_arch` | 16 wide, 12 high, 4 thick, joins two wall runs | `bridges` | needed |
+| 7 | `carn_banner` | 1 wide, 2 high, one banner block | `road`, `bridges`, `main-plaza` | built: `carndum/carn_banner` |
+| 8 | `carn_dragon_standard` | 5 by 5, 14 high, red wings on a pole | `south-ridge-entrance` | needed |
+| 9 | `carn_brazier_post` | 1 by 1, 4 high, fire on top and smoke above | `main-plaza`, `west` | needed |
+| 10 | `carn_chain_post` | 1 by 1, 2 high, a chain slung to its neighbour | `west`, `road` | needed |
+| 11 | `carn_siege_tower` | 9 by 28 by 19, timber on wheels | `west`, `lower-city` | built: `carndum/carn_siege_tower` |
+| 12 | `carn_bone_row` | 1 by 1 by 4, small bone spikes along a wall's foot | `archways` | needed |
+| 13 | `carn_trebuchet` | 11 by 17 by 21, timber with an iron chain | `west`, `lower-city` | built: `carndum/carn_trebuchet` |
+| 14 | `carn_tower_roof` | 9 by 9 by 9, a pitched roof with a spire | `west`, `lower-city` | built: `carndum/carn_tower_roof` |
+
+**Row 4 changed on 12 December: the spike is `carn_plaza_spire`, the owner's own piece.** The row asked for 3 by 3
+and 8 to 12 high. The piece is 7 by 7 and 24 high, so the placement changes with it: the foot needs a 9 by 9 tower top
+with its crown left clear, because the base covers 49 columns instead of 9; its point stands 23 above the foot, so a
+spike on a 21-course tower rises well over the wall, which is what `lower-city` and `road` show; and the 1 by 1 version
+for a wall end is dropped, because a 7 by 7 foot does not sit on a wall three blocks thick. The plaza keeps its own
+copy at the four ways in, and `carn_thorn_spike` is closed by this row.
+
+**Row 7's cloth is set on 12 December by the owner's own command, and the crown and cup I read from the photo are
+dropped.** The command is `give @p minecraft:red_banner[banner_patterns=[...]]` with six patterns in this order:
+`rhombus` yellow, `creeper` yellow, `circle` red, `triangle_bottom` yellow, `stripe_bottom` red and `border` yellow.
+The game applies the list in order, so the last one stands on top. What it reads as: a yellow border round the cloth, a
+yellow diamond with a creeper face in it, a red roundel through the middle of the face, a yellow triangle standing on
+the bottom edge and a red stripe across its foot. **The piece is one banner block, 1 wide and 2 high.** The 12 of the first plan is dropped: a banner block draws two
+blocks tall, the owner says that is the size the game gives and it is enough, so the city hangs short banners and one
+block carries the whole pattern list.
+
+**The banner is written: one `minecraft:red_banner` at rotation 0, with the owner's six patterns under its block
+entity's `patterns` key.** That is where a placed banner keeps them - the command's `banner_patterns` component is the
+item's form of the same list - and the template is 1 by 1 by 1 at `carndum/carn_banner.nbt`, read back with all six.
+`tools/carn_banner.py` holds the list and draws the cloth. **A standing banner needs a solid block under it**, so the
+piece goes on a wall's top or a ledge; a wall banner is the same cloth with a facing, and one line in the game.
+**What the order gives:** the red roundel takes the middle of the yellow diamond and of the creeper face, so the cloth
+reads as a yellow border, a small yellow mark near the top and the yellow triangle at the bottom. If the creeper should
+show, the `circle` comes earlier in the list or goes.
+
+**Row 1 changed on 12 December: the street arch is `carn_road_arch_point`, the keeper the owner approved, and
+`carn_street_arch` is closed by it.** The row asked for 12 wide inside and an apex 14 up. The keeper is 16 wide and 16
+high in a 2-deep frame at 160 blocks, and its clear width at the foot is 12, so the 10-wide road passes with one block
+to spare each side. The placement follows: the two legs stand where the walls are, on cracked stone feet, the point
+closes 15 courses above the road, the iron bars fill the spandrel, and a `morgul_lantern` hangs on each side at y 8, so
+the light faces along the street. One stands every 30 blocks. It is placed as
+`/place template tolkienmobs:carndum/carn_road_arch_point`, and `docs/images/carn-road-arch.png` draws it.
+
+**Row 2 is built on 12 December from the owner's own commands, adjusted to the road and the houses: a bridge of two
+pillars and three arches, and a deck 5 wide.** The row asked for a 12-wide walkway that joins two houses. The owner
+kept the width at 5, so it reads as a gallery over a street and not a room across it, and left the length and the
+height to the build. **Three numbers changed:** the middle opening is 12 wide, not 8, so the 10-wide road passes with
+one block to spare each side, which is the same 12 clear the street arch gives it; that makes the piece 34 long -
+8 + 3 + 12 + 3 + 8, where it was 28; and the walk is y 9, not y 13, to meet a house's first floor, which our three
+storey houses carry at about y 7 to 9, so the piece is 12 high and not 16. The rest is the owner's: a stair footing on each
+side of each pillar, a 3 by 5 pillar banded with dark stone brick at y 3, arches springing at y 6 with a stair at the
+shoulder and a lintel at y 7, a chiseled deck at y 8, a stone brick walk at y 9 with a 3-wide mountain stone strip, a
+parapet at y 10 with a raised post at each pillar line, and six torches at y 11.
+**The commands are vanilla and the piece is stood in the mod's own stone**, the way the wall kit and the barn do
+it: stone brick is `iron_stone_bricks` with its stairs, wall and chiseled form, deepslate brick is
+`dark_stone_bricks`, andesite is `mountain_stone`, and the torches are the mod's fangorn oak ones. The owner's
+own tools carry no mod blocks, so the swap is the one hand that repaints them.
+The fit: **the walk is y 9**, so it meets a house floor at that course, and **the middle opening is 12 clear**, so the
+road passes without narrowing; the two end openings are 8 wide and stand over the footings. The piece spans 34 blocks
+of street, one gallery to a bay between two houses.
+**Row 3 is drawn for approval on 12 December: a pointed gate arch 14 wide, 16 high and 3 deep, and the green fire
+hangs in the head of the opening.** The shape is read off `archways` and `main-plaza`: the city's dark stone, a
+`cobbled_dark_stone` footing, a `chiseled_dark_stone_bricks` impost at y 10, two 3-wide piers, and a point that closes
+in five courses - 8 wide clear to y 11, 6 at y 12, 4 at y 13, 2 at y 14 and closed at y 15 under a chiseled capstone.
+**The flame sits in two places:** a plane of `morguliron_bars` at z 1, x 3..10 by y 6..11, one course behind the face,
+which the fire burns on; and four `wall_torch_mirkwood` on the inner faces at y 3 and y 5, two a side. **The way stays
+open:** nothing stands below y 6 in the opening, so a walker and a road pass under the fire - which is what the plaza
+photo shows, a green glow hanging in the arch and not a burning floor. `tools/carn_gate_arch.py` draws it, and
+`docs/images/carn-gate-green.png` is the sheet: the face, a section on x 6, a plan on y 1 and the flame's two parts.
+**Two ways to make the fire, and the arch is the same either way:** the pack already has `torch_mirkwood` and
+`wall_torch_mirkwood`, which burn `TolkienParticleTypes.MIRKWOOD_FLAME` - a green flame - at light 10, and the piece as
+drawn uses them; or a cosmetic fire block, a copy of `minecraft:fire` carrying the same green particle, that never
+spreads and never hurts, which would fill the screen as a sheet of flame instead of a lattice and needs Java work. **No
+template is written yet:** the owner picks the fire first. **The owner settled it on 12 December:** carry the bars
+to the top to fill the gap above the screen, and call it good. So the screen now runs to the point - 8 wide at
+y 11, 6 at y 12, 4 at y 13 and 2 at y 14, 60 bars in all - and the piece is written: 436 blocks in
+`carndum/carn_gate_green.nbt`, every one of them a block the mod registers. The fire itself is still the mirkwood
+torches and the light they throw on the bars; the cosmetic green fire block stays an option for later.
+
+**Rows 11 and 13 are cut from the Medieval Siege Weapons Pack on 12 December.** The pack world is
+`run/saves/Medieval Siege Weapons Pack`: its builds stand on a stone floor at y -61, and there are 20 of them in
+pairs. **The owner picked a tower for the engine, and two fit:** `carn_siege_tower`, 9 by 28 by 19 at 80, -60, -29 -
+a ladder face, a body on wheels and a hoist arm with a platform at the top, 1,636 blocks; and `carn_trebuchet`, 11 by
+17 by 21 at -14, -60, -29 - the throwing arm, its counterweight and its frame, 321 blocks. **Both are repainted as they
+are cut**, as the wall kit and the barn do it: every spruce, oak, jungle and dark oak part is fangorn oak, stone is
+mountain stone, cobble is cobbled mountain stone, stone brick is iron stone brick, andesite is mountain stone, deepslate
+is dark stone, mud brick is mountain stone brick, iron bars are morguliron bars, and the ladders are fangorn oak too.
+The one block with no stand-in is the waxed lightning rod the hoist's axle is made of, eight of them, and it stays as
+it is. `tools/carn_siege.py` cuts, repaints and draws both into `docs/images/carn-siege.png`.
+**One build is left in the pack:** 11 by 12 by 24 at -69, -60, -30, which carries an anvil, a grindstone and a
+tripwire - so it reads as a field workshop and not as an engine, and it has no name yet. The rest of the pack is ladders,
+planks, gates and small frames, and none of them is a piece the city needs. **Not seen in a world:** both templates are
+written and no block is placed.
+
+**Row 14 is cut from the Medieval Tower Pack on 12 December.** The pack world is
+`run/saves/Medieval Tower Pack (Templario)`, and it holds four towers within z -151 to -202: 11 by 32 by 11 at -126, 64,
+-151; 13 by 32 by 13 at -127, 63, -202; 9 by 25 by 9 at -125, 64, -183; and 9 by 22 by 9 at -125, 64, -167. **All four
+end the same way:** a stone body, an open stage with windows, a small eave that overhangs, and a pitched wooden roof with
+a spire and a torch at its point. **None of them is a flat crenellated crown**, so none of them replaces row 5. The 9 wide
+one is the size of `carndum/wall_tower`, and its top 9 courses are cut as `carn_tower_roof`: 9 by 9 by 9, 80 blocks - the
+eave, the four slopes, the spire and the torch. **It is repainted as it is cut:** spruce and oak parts are fangorn oak,
+stone brick is iron stone brick, cobble is cobbled mountain stone, and the torch at the point is a mirkwood torch.
+`tools/carn_tower_roof.py` cuts, repaints and draws it into `docs/images/carn-tower-roof.png`. **The owner's choice:** the
+crown of row 5 closes a tower flat, and this roof closes it pointed; both sit on the same 9 by 9 top and only one is
+needed. **Not seen in a world:** the template is written and no block is placed.
+
+It is placed as `/place template tolkienmobs:carndum/carn_street_gallery`,
+`tools/carn_street_gallery.py` holds the commands, and `docs/images/carn-street-gallery.png` draws it.
+
+**Rows that left the list, and why:**
+
+- **`carn_watch_tower`** is not a piece of its own: `carndum/wall_tower` gives the 9 by 9 shaft and row 5 gives the crown.
+- **The tall stone house** of `west` is `carndum/carn_town_house_a` and `_b` for the body, with row 5 for its top.
+- **`carn_house_timber`** is cut: `carndum/carn_house_timber_a`, `_b` and `_c`, three storeys.
+- **`carn_plaza_spire`** is built: `carndum/carn_plaza_spire`, 7 by 7 and 24 high.
+- **`carn_dum_boardwalk`** is the owner's own file, piece 15 of the old list, and needs nothing.
+- **The six road pieces** are the owner's own cut files in `carndum/`, and `carn_road_arch` is gone.
+- **Three of the old nine are cuts, not builds:** `carn_dum_bridge` is the long span, `carn_dum_wall_gate` is the plain
+  arch piece 3 stands in, and `orcs/orc_battle_ram` is the near piece for row 11.
+
+**Not seen in a world:** none of the twelve is built, and no photo has been set against the pads' ground.
 
 **Carn Dum, 12 December 2026: Urugarth's gatehouse opens south, toward the ring's gate.** The gate's own file draws
 its passage on its low-z face, so unturned it opens north, away from the pad's ring gate at 4,189, -7,696 - the way a
