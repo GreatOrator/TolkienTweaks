@@ -144,16 +144,29 @@ public final class Contours {
      * The recorded rings every world makes: walls that close on themselves.
      * <p>
      * A ring is added here the way a line is: once it has been walked in a world and the owner likes it, its command line
-     * becomes one entry in the same order. The first is the wall the owner walked round Himbar's rim at 148 on 11 December
-     * 2026 - the 2,109 columns the two-arc commands left short - and its command was
+     * becomes one entry in the same order. There are four. The wall round Himbar's 148 rim was walked on 11 December 2026
+     * - the 2,109 columns the two-arc commands left short - and its command was
      * {@code /tmwall round 4424 149 -7809 148 2 7 3 gate 4501 149 -7824 7 arch steps crown stairs towers bricks
-     * mossy_bricks smooth cracked}.
+     * mossy_bricks smooth cracked}. The rims round Urugarth's 144, Balchorth's 140 and Gath Wor's 136 were walked after
+     * it, in the same words with their own point and gate, and the owner called all four closed in.
      */
     private static final List<Ring> RINGS = List.of(
             // Himbar's rim at 148: every column of it, two columns in, seven courses high and three thick, with a gate
             // seven columns wide on its north front, arched, a stair up each side, a crown of stairs and its towers by the
             // hundred and either side of the gate.
             new Ring("carndum-himbar-ring", 4424, -7809, 148, 2, 7, 3, 4501, -7824, 7, true, true, true, Crown.STAIR,
+                    STONES),
+            // Urugarth's rim at 144, east of the fort, its gate seven columns wide at 4,189, -7,696. Walked and called
+            // closed in: the chat read 2,130 columns, 9 towers and no note of a cut.
+            new Ring("carndum-urugarth-ring", 4284, -7751, 144, 2, 7, 3, 4189, -7696, 7, true, true, true, Crown.STAIR,
+                    STONES),
+            // Balchorth's rim at 140, its gate at 4,150, -7,405. Walked and called closed in: 2,182 columns, 10 towers,
+            // no cut - the band's neck is cut in the ground, so the ring keeps to the pad.
+            new Ring("carndum-balchorth-ring", 4280, -7580, 140, 2, 7, 3, 4150, -7405, 7, true, true, true, Crown.STAIR,
+                    STONES),
+            // Gath Wor's rim at 136, its gate at 4,515, -7,470. Walked and called closed in: 2,315 columns, 10 towers,
+            // no cut, so the 15-column finger the probe found never showed in the laid wall.
+            new Ring("carndum-gath-wor-ring", 4620, -7660, 136, 2, 7, 3, 4515, -7470, 7, true, true, true, Crown.STAIR,
                     STONES));
 
     private Contours() {

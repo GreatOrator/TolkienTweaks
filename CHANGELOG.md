@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+- **All four contour walls are recorded, so a fresh world stands each one again.** The owner walked the 144 rim round
+          Urugarth, the 140 rim round Balchorth and the 136 rim round Gath Wor, and called each one closed in. The log read
+          2,130 columns at 144, 2,182 at 140 and 2,315 at 136, and each line said "the whole rim walked and closed on
+          itself" with no note of a cut - so Gath Wor's 15-column finger never showed in the laid wall. `Contours.RINGS`
+          now holds three entries beside Himbar's: `"carndum-urugarth-ring"` (point 4,284, -7,751, gate 4,189, -7,696),
+          `"carndum-balchorth-ring"` (4,280, -7,580, gate 4,150, -7,405) and `"carndum-gath-wor-ring"` (4,620, -7,660,
+          gate 4,515, -7,470). Each is inset 2, seven courses high and three thick, arched, with a stair up each side, a
+          crown of stairs, towers and the four stones. No world is cleared for them: a recorded ring stands its stone on
+          the generator's own ground, so walking in lays the same wall over the hand-laid copy and clears the courses above
+          it first instead of stacking a second wall. **Not seen in a world:** compiled only; no ring has been laid from
+          the three new records.
 - **Balchorth's shelf ends at its pad, and Gath Wor's is already a pad.** The probe on Balchorth's ground on 12 December
           2026 found the 140 flat at 4,150, -7,530 joined at its north tip to a 140 contour band that runs six hundred blocks
           north and then east past the town's north side, so a ring at 140 would walk the band with the pad - 1,639 rim

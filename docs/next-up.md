@@ -1,5 +1,17 @@
 # Next up
 
+**Carn Dum, 12 December 2026: all four walls round the pads are walked and recorded.** The owner laid the rim at 144 round
+Urugarth, the rim at 140 round Balchorth and the rim at 136 round Gath Wor, and called each one closed in. `Contours.RINGS`
+holds all four now: `"carndum-himbar-ring"`, `"carndum-urugarth-ring"` (point 4,284, -7,751, gate 4,189, -7,696),
+`"carndum-balchorth-ring"` (4,280, -7,580, gate 4,150, -7,405) and `"carndum-gath-wor-ring"` (4,620, -7,660, gate
+4,515, -7,470), each inset 2, seven courses high and three thick, arched, with a stair up each side, a crown of stairs,
+towers and the four stones. What the log said: 2,130 columns at 144 with 9 towers, 2,182 at 140 with 10, and 2,315 at 136
+with 10, and each line closed on itself with no cut. Gath Wor's 15-column finger at 4,400..4,407 by z -7,714..-7,709 did
+not show in the laid wall, so the leg rule had nothing to take there. **The three new records have not been laid from the
+code yet** - the walls in the world stand from the owner's own commands. No chunk clear was made for them: a recorded ring
+reads the generator's own ground for its foot, so walking into its window lays the same courses over the hand-laid copy.
+**Not seen in a world:** compiled only; no ring has stood from the three new records.
+
 **Carn Dum, 12 December 2026: Balchorth's 140 shelf ends at its pad, and Gath Wor's is already a pad.** Checked before
 either wall was walked. Balchorth's flat joins a 140 contour band at its north tip, and the band runs six hundred blocks
 north and east past the town's north side: a ring at 140 would walk the band (1,639 rim columns in the probe, and more
@@ -159,17 +171,16 @@ the lower pads go - the bits he circled on `carn-dum-shelf-pads.png`.
 
 ## Still open
 
-**Pick up here, 11 December 2026: the ring is recorded and the world is clear, and nothing has been seen laid from a
-record.** The owner called the wall round Himbar good enough, so its command is the first recorded ring,
-`"carndum-himbar-ring"` in `Contours.RINGS`, and the curtain stays the first recorded line, `"carndum-curtain"` in
-`Contours.LINES`. `Sites.contours` and `Sites.rings` stand these in the world's own ground, inside the ground the owner
-lays by hand as well, once a world, written down in `ContourMarks`. Nothing compiled on 10 or 11 December is **seen in a
-world**. **The next act is one walk in a fresh world:** stand at 4,300, 152, -7,820 and look at the crown, the gate, both
-flights and the gate's towers; then walk into the ground under Himbar's rim and see the ring stand in one pass, with no
-tower on its first column; then walk away and back, and see that nothing is laid twice. The open asks recorded in that
-review stay open: a switch for the hand box, a way to forget a stood line, a dry-run report for a line, and a log line
-per flight. A new wall is one entry in `Contours.LINES` or, for a ring, `Contours.RINGS`; `docs/commands.md` carries the
-grammar of `/tmwall`.
+**Pick up here, 12 December 2026: the four pad walls are walked and recorded, and the next parts of these places come
+next.** Each wall is one entry in `Contours.RINGS` and stands in the world from the owner's own `/tmwall round` command;
+none has been **seen in a world** laid from its record. `Sites.rings` stands a record when a player walks into the window
+of its point, once a world, written down in `ContourMarks`, and the curtain stays the first recorded line,
+`"carndum-curtain"` in `Contours.LINES`. **The first act of the next session is one walk:** walk into the window of one
+pad's point and see its ring stand in one pass, with no tower on its first column; then walk away and back, and see that
+nothing is laid twice. After that come the next parts of the four places, which the owner will name when he picks the work
+up. The open asks recorded in the 11 December review stay open: a switch for the hand box, a way to forget a stood line, a
+dry-run report for a line, and a log line per flight. A new wall is one entry in `Contours.LINES` or, for a ring,
+`Contours.RINGS`; `docs/commands.md` carries the grammar of `/tmwall`.
 
 **Parked, not to be built: two ways to use the contour wall elsewhere, 10 December 2026.** The owner asked whether the
 wall code could serve Bucklebury and Michel Delving, with the gate placed as a structure and the line following a tree
