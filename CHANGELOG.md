@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Row 12 is the owner's own bone pile: `carn_bone_pile`, 3 by 2 and 3 high at 9 blocks.** Read out of the mod test
+          world at x -382..-380, y -31..-29, z -201..-200: five `bone_block` stood on end, a `skeleton_skull` at each foot
+          and one on the heap's top, and the owner's `wither_skeleton_skull` in its middle. **Two of its bones are items,
+          not blocks:** each is a `minecraft:bone` held by an invisible `item_frame`, so a piece carries them in its own
+          `entities` list; `grab_build.write_tile` now writes that list. Both `/place template` and `/tmplace build` lay
+          them, because `StructurePlaceSettings` keeps entities by default. `tools/carn_bone_pile.py` writes the file,
+          reads it back and checks all nine cells against the world box, and draws `docs/images/carn-bone-pile.png`.
+          **Not seen in a world:** no frame has been laid by this project, and the drawing is from the world's data.
+
 - **Row 9 is built: `carn_brazier_post` is the owner's own brazier, and he keeps it as it is.** One `cobbled_dark_stone`
           foot, one `morguliron_bars` shaft, a `hopper` for the bowl and the pack's own `campfire_mirkwood` on top; the row
           now names the file and the template is not changed again. **Not seen in a world:** the template is written and no

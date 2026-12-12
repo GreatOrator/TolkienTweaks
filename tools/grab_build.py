@@ -349,11 +349,16 @@ def blocks_from_world(world, dimension, low, high):
 
 # ---- cutting and writing -----------------------------------------------------------------------
 
-def write_tile(blocks, origin, size, path, keep_air, nbt=None):
+def write_tile(blocks, origin, size, path, keep_air, nbt=None, entities=None):
     """size and each block pos must be lists of ints, as vanilla writes them.
 
     `nbt` is a {pos: compound} map in the same frame as `blocks`, or nothing; a block whose position is
     in it carries the compound as its own `nbt`, which is where vanilla keeps a block entity.
+
+    `entities` is the file's own entity list, or nothing. Vanilla writes each one as a compound of `pos`
+    (doubles, in the piece's own frame), `blockPos` (ints) and `nbt` (the entity as the game saves it). An
+    item frame lives there and not in a block, so a piece that wants one carries it here; the game lays
+    the list when `StructurePlaceSettings` has entities left on, which is its default.
     """
     palette = []
     indices = {}
@@ -383,7 +388,7 @@ def write_tile(blocks, origin, size, path, keep_air, nbt=None):
         "size": NbtList(3, size),
         "palette": NbtList(10, palette),
         "blocks": NbtList(10, listed),
-        "entities": NbtList(10, []),
+        "entities": NbtList(10, entities or []),
         "DataVersion": 4790,  # the version this pack's own structures are saved at
     }
     path.write_bytes(write_nbt(root))

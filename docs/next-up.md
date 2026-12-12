@@ -89,11 +89,24 @@ that is built takes `built` and its file name and stays. A photo that shows some
 | 9 | `carn_brazier_post` | 1 by 1, 4 high, fire on top and smoke above | `main-plaza`, `west` | built: `carndum/carn_brazier_post` |
 | 10 | `carn_chain_post` | 1 by 2 by 4, two morguliron walls and two chains | `west`, `road` | built: `carndum/carn_chain_post` |
 | 11 | `carn_siege_tower` | 9 by 28 by 19, timber on wheels | `west`, `lower-city` | built: `carndum/carn_siege_tower` |
-| 12 | `carn_bone_row` | 1 by 1 by 4, small bone spikes along a wall's foot | `archways` | needed |
+| 12 | `carn_bone_pile` | 3 by 2, 3 high, a heap of bones with a wither skull and two held bones | `archways` | built: `carndum/carn_bone_pile` |
 | 13 | `carn_trebuchet` | 11 by 17 by 21, timber with an iron chain | `west`, `lower-city` | built: `carndum/carn_trebuchet` |
 | 14 | `carn_tower_roof` | 9 by 9 by 9, a pitched roof with a spire | `west`, `lower-city` | built: `carndum/carn_tower_roof` |
 | 15 | `carn_dragon_banner` | 1 wide, 2 high, one banner block | `south-ridge-entrance`, `road` | built: `carndum/carn_dragon_banner` |
 | 16 | `carn_banner_post` | 3 by 3, 6 high, a plinth and a pole under the cloth | `south-ridge-entrance`, `road`, `west` | built: `carndum/carn_banner_post` |
+
+**Row 12 is the owner's own bone pile, built on 12 December: `carn_bone_pile`, 3 by 2 and 3 high at 9 blocks.** The
+row asked for a 1 by 1 by 4 run of spikes along a wall's foot. The owner built the heap himself in the mod test world at
+x -382..-380, y -31..-29, z -201..-200 and asked for that instead, so the 1 by 1 by 4 plan is dropped. Read back cell
+for cell, it is five `bone_block` stood on end (`axis=y`), a `skeleton_skull` at each foot and one on the heap's top, and
+his `wither_skeleton_skull` set in the middle course, at rotations 15, 2 and 15. **Two of its bones are items and not
+blocks:** each is a `minecraft:bone` held by an invisible `item_frame`, which is how a bone sticks out where no block can
+stand - and a frame is an entity, so it is in the piece's own `entities` list and not in a cell. **The piece keeps the
+world's own numbers for both**: `Facing` 1, `ItemRotation` 0 and 2, `Invisible` 1 and `Fixed` 0, so nothing about how a
+frame hangs is guessed - it reads as the owner's does. `StructurePlaceSettings` keeps entities on by default, so both
+`/place template tolkienmobs:carndum/carn_bone_pile` and `/tmplace build` lay the frames with the bones.
+`tools/carn_bone_pile.py` writes the file, reads the nine cells and both frames back, holds it against the world box and
+draws `docs/images/carn-bone-pile.png`. **Not seen in a world:** the piece is a file and nothing is placed.
 
 **Row 4 changed on 12 December: the spike is `carn_plaza_spire`, the owner's own piece.** The row asked for 3 by 3
 and 8 to 12 high. The piece is 7 by 7 and 24 high, so the placement changes with it: the foot needs a 9 by 9 tower top
