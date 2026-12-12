@@ -1,5 +1,69 @@
 # Next up
 
+**Carn Dum, 12 December 2026: the gallery's eight photos are in the repo, and they name the pieces the city needs.**
+The eight pictures from the wiki's Carn Dum gallery are saved at 1,200 wide in `docs/images`:
+`carn-dum-gallery-archways.jpg`, `-bridges`, `-lower-city`, `-main-plaza`, `-mountain-pass`, `-road`,
+`-south-ridge-entrance` and `-west`. They are screenshots of the game's Carn Dum, so they show what the city looks
+like, not what the pack can build. Four things repeat in all eight: stone walls four and five storeys high with a
+narrow crenellated top and a spike or a thorn crown on each tower; a cobbled street between them; dark timber frames
+over the street; and red banners and green flame on everything that marks a way.
+
+**The nine pieces.** In the order the city repeats them:
+
+- **`carn_house_timber`** - a stone base, a jettied half-timbered upper floor, a steep dark roof and a dormer. 16 by 12,
+  two storeys of 4 courses each. The piece the lower city is made of, and the one the counts lean on.
+  **Cut from the owner's catalogue on 12 December:** `carn_house_timber_a` 16 by 24 by 17, `_b` 20 by 23 by 16 and
+  `_c` 18 by 27 by 18, in `data/tolkienmobs/structure/carndum/` with the city's other pieces, with the four faces of
+  each drawn in `docs/images/carn-houses.png`. They are three storeys and not two because the gallery's streets are
+  four and five, so the 16 by 12 in this line is the plan's smallest house and not the one cut.
+- **`carn_street_arch`** - the pointed timber frame over the road: a post on each wall face, a pair of braces, an apex
+  14 up. 12 wide inside, for the 10-wide road, one every 30 blocks along it.
+- **`carn_watch_tower`** - square, crenellated, a spike finial on each corner, with the thorn crown on the gate's
+  tower. 9 by 9, 28 high.
+- **`carn_gate_green`** - the pointed gate arch with green flame in its opening, for the south ridge, the west and Gath
+  Wor. 14 wide, 16 high.
+- **`carn_plaza_spire`** - the black spire with a green light on its pedestal. **Built on 12 December from the owner's own
+  command sequence: 7 by 7 and 24 high**, not the 3 by 3 and 14 set here. A 3-wide spire carried no shape to read at
+  street level, so the bigger one is the piece and each stand takes 49 columns. The green light is four oxidized copper
+  lanterns at y 2, where the four ways into the plaza meet; the point is a needle of iron bars. It is in
+  `data/tolkienmobs/structure/carndum/` for placing: `/place template tolkienmobs:carndum/carn_plaza_spire`.
+- **`carn_banner`** - the red banner with a gold device, hung from a bar on a wall. 1 wide, 12 high.
+- **`carn_brazier_post`** - the iron post with a fire on top and smoke above it. 1 by 1, 4 high.
+- **`carn_chain_post`** - the short iron post with a chain slung to its neighbour, for the road's edge and the plaza's
+  islands. 1 by 1, 2 high.
+- **`carn_siege_engine`** - the timber catapult of the lower city and the west. 9 by 5, 7 high.
+
+**Three of the nine are a cut, not a build.** `carn_dum_bridge` is the span between the two pierced walls,
+`carn_dum_wall_gate` is the arch `carn_gate_green` needs, and `orcs/orc_ram` is close to the engine. The other six
+have no piece in the pack, and the street arch is the one that carries the city's look - the walls could be any
+hold's, and the arches are what the photos say Carn Dum.
+
+**The road kit is the owner's now: six pieces cut back out of the Mod Test world, 12 December 2026.** The owner placed
+the five tiles and the point arch in the Mod Test world and changed them there. `tools/find_pieces.py` found the six at
+y -31 and cut each one out of its own box: the straight 10 by 2 by 16 at 192 cells, the corner 10 by 2 by 10 at 120, the T
+16 by 2 by 16 at 254, the crossing 10 by 2 by 10 at 104, the steps 10 by 7 by 6 at 222 and the arch 16 by 16 by 2 at 160.
+They replace the five tiles and the arch under the same names. The changes: the kerb is a slab with a smooth stair inside
+it where it was a slab beside a drain, the paving is mottled with mossy cobble, the crossing carries its kerb round all
+four corners where the corners were cut away, the steps carry stair risers, and the arch gained iron bars in the spandrel,
+cracked-brick stair feet and a lantern on each side at row 8. `carn_road_arch` is deleted: the owner kept the point. Both
+sheets are drawn again from the new files. The six stay loose in `data/tolkienmobs/structure/` on purpose, so the
+owner can place them, see them and change them, and the city's other pieces are in `carndum/`. **The crossing is the
+same box as the tile it replaced, 10 by 10, and the owner says that is right:** its change is the kerb carried round
+all four corners, so no bigger crossing is coming. **Not seen in a world:** nothing has been placed from the new
+files.
+
+**Piece 15 of the list of pieces needed is `carn_boardwalk`, for the fen's crossings, and the owner's own file is the
+piece.** `carn_dum_boardwalk.nbt` is 3 long by 5 wide by 6 high at 31 blocks: a 3 by 3 deck of unlit campfires between
+two low walls of spruce trapdoors, and over every section an arch of spruce fence, fence gates and five unlit campfires,
+with a hanging `morgul_lantern` for light. The posts stand on the two sides and the walk passes under them. **The five
+is on purpose - an odd width reads better - and the three-long section is short on purpose, so the ends butt and the
+walk repeats easily.** The fen is Malenhad - 550 by 331, 8.8% water in pools about 30 apart, and a 30-wide river down
+its east side - so the crossings are the wet runs of the road from the castle to Balchorth's ring gate. It is in
+`data/tolkienmobs/structure/carndum/` with the city's other pieces, and `docs/images/carn-boardwalk.png` draws it.
+
+**Not seen in a world:** none of the nine is built, and nothing in the eight photos has been set against the pads'
+ground.
+
 **Carn Dum, 12 December 2026: Urugarth's gatehouse opens south, toward the ring's gate.** The gate's own file draws
 its passage on its low-z face, so unturned it opens north, away from the pad's ring gate at 4,189, -7,696 - the way a
 walker comes onto the pad. It is a line of its own on the gate key now, at 4,156, -7,820 turned half about, so
@@ -10,14 +74,11 @@ still read the old drawing's 104. **Not seen in a world:** compiled only.
 **Angmar, 12 December 2026: the map sets the plan of record for Malenhad, the road and the counts.** Read off
 `Angmar_topographic_map.png` from the wiki, not from a world. Three things follow from it.
 
-**Malenhad is ten times its rectangle.** The fen is `ArdaDistricts`' one rectangle of 181 by 161 round the two pins.
-The map draws it as the largest place in Angmar: from Fasach-Larran in the west to Gorothlad in the east, and from
-the valley under Balchorth down to Ram Duach. That is about **550 by 550**, `x 3,500..4,050` by `z -7,450..-6,900`,
-**302,500 columns** against today's 29,141. It carries a river: the map's own line enters the fen at its north-east,
-under Balchorth's valley, runs south down the fen's east side at about `x 3,980..4,020`, and leaves at the south-east.
-The pools want to be denser too - four a chunk, 8 to 16 across, with dry ridges between them, where the fen digs two.
-The dark basin the map leaves dry between Fasach-Falroid and the fen stays dry. The river's exact columns are read
-off the sheet when the district is drawn, so no number above is a surveyed line.
+**Malenhad is six times its rectangle, and 331 deep, not 600.** The fen is `ArdaDistricts`' one rectangle of 181 by 161 round the two pins, and the map draws it far larger: 550 by 600, from Fasach-Larran in the west to Gorothlad in the east, and from the valley under Balchorth down to Ram Duach. Only **550 by 331 fits**: `x 3,500..4,049` by `z -7,290..-6,960`, **181,500 columns** against today's 29,141, **6.2 times**. Two things set that. The shelf's south foot is at z -7,293, and north of it the ground is the pads' 140 and not the fen's 82 to 86. Aughaire's north edge is at z -6,938, and the district is one rectangle with no notch. A fen 600 deep would take Aughaire's ground and climb the shelf.
+
+**The water is 8.8%, one or two pools a chunk.** Measured on the image: in a 480 by 270 pixel sample of the fen, 8.8% of the pixels are water, in 121 pools. The median pool is 5 across, one in ten reaches 16, and the largest is 60. The pools stand about 30 blocks apart, so the dry ridges are about 25 blocks. That is **one pool every four chunks**, and no rule of two or four matches it by itself. The rule to set is **one or two pools a chunk of radius 2**: one is 10% water and two are 20%, against the map's 8.8%. The fen digs two of radius 3 to 8 today, which is up to 78% water where every pool finds a hollow.
+
+**The river runs down the east side.** About 30 wide at `x 3,950..3,980`, from the shelf's foot at 3,980, -7,290 south to the fen's edge, **9,900 columns**, 5% of the fen. It enters under Balchorth's valley and leaves at the south-east, as the map draws it. The dark basin between Fasach-Falroid and the fen stays dry. Every column here is read off the image at eight blocks to the pixel, so none of it is a surveyed line.
 
 **The road is the spine.** The map shows one road from Carn Dum, through Urugarth, on to imlad Balchorth, and a
 second north-east through the Iron Pass to Himbar. Nothing in the tables lays either one. The first runs from the

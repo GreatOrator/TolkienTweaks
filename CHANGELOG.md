@@ -2,6 +2,117 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The city's other pieces go back into `carndum/`, and the road kit stays loose where it can be read.** The owner
+          wanted the six road pieces where he can put them in a world, see them and change them, and the rest with the
+          city. `carn_dum_boardwalk.nbt`, `carn_house_timber_a.nbt`, `_b`, `_c` and `carn_plaza_spire.nbt` moved from
+          `data/tolkienmobs/structure/` into `data/tolkienmobs/structure/carndum/`, the folder the city's pieces keep,
+          so they are placed as `tolkienmobs:carndum/carn_plaza_spire` and the like. `tools/carn_plaza_spire.py` writes
+          there now, and `tools/carn_houses.py` and `tools/carn_houses_view.py` read and write there. The six road
+          pieces keep their leaf names, so `/place template tolkienmobs:carn_road_straight` still reads them. **The
+          crossing is settled:** it is the same 10 by 10 box as the tile it replaced, at 104 cells, and the owner says
+          that footprint is the one he meant - the change is the kerb carried round all four corners - so no bigger
+          crossing is coming. **Not seen in a world:** this is a move of files and of the paths that read them.
+
+- **The road kit is the owner's now: six pieces cut back out of the Mod Test world.** `tools/find_pieces.py` reads every
+          chunk of a save that carries the pack's own blocks, groups the cells that touch into pieces and prints a box for
+          each; `--cut` writes one template a piece, and the whole box is cut, not only the pack's cells, so a vanilla block
+          set into a piece comes with it. It found six at y -31 in `run/saves/Mod Test`: the straight (10 by 2 by 16, 192
+          cells), the corner (10 by 2 by 10, 120), the T (16 by 2 by 16, 254), the crossing (10 by 2 by 10, 104), the steps
+          (10 by 7 by 6, 222) and the point arch (16 by 16 by 2, 160). They replace the five tiles and the point arch under
+          the same names in `data/tolkienmobs/structure/`. What the owner changed: the kerb is a `slab_cobbled_mountain_stone`
+          with a `stairs_smooth_mountain_stone` inside it, where it was a slab beside a drain; the paving is mottled with
+          `mossy_cobbled_mountain_stone`; the crossing carries its kerb round all four corners, where the corners were cut
+          away; the steps carry stair risers; and the arch gained 26 `morguliron_bars` in the spandrel, cracked-brick stair
+          feet and a `morgul_lantern` on each side at row 8. **`carn_road_arch` is deleted: the owner kept the point.** Every
+          block in the six is the mod's own and every name is registered. Both sheets are drawn again from the new files,
+          `docs/images/carn-road-arch.png` and `carn-road-tiles.png`, and `tools/carn_road.py` and `tools/carn_road_arch.py`
+          now refuse to write over the owner's files without `--force`. **Not seen in a world:** the pieces are a world's
+          own cut, but nothing has been placed from the new files.
+
+- **The boardwalk is piece 15 of the list of pieces needed, for the fen's crossings, and it is the owner's own file as it
+          stands.** `carn_dum_boardwalk.nbt` (3 long by 5 wide by 6 high, 31 blocks) moved from `carndum/` to
+          `data/tolkienmobs/structure/` beside the other loose pieces: a 3 by 3 deck of unlit campfires between two walls of
+          spruce trapdoors, an arch of spruce fence, fence gates and five unlit campfires over every section, and a hanging
+          `morgul_lantern` for light. The posts stand on the two sides, so the walk passes under them, and the first reading
+          of the file took that line for a rail down the middle - it is the arch. The five is on purpose, because an odd
+          width reads better, and the three-long section is short on purpose, so the ends butt and the walk repeats easily:
+          the plan's "6 wide" is dropped. The fen is Malenhad, so its crossings are the wet runs of the road to Balchorth's
+          ring gate. `docs/images/carn-boardwalk.png` draws it. **Not seen in a world:** nothing placed.
+
+- **The plaza spire is built from the owner's own command sequence, in the mod's stone, with a green light at its foot.**
+          `tools/carn_plaza_spire.py` holds the owner's 38 `fill` and 50 `setblock` commands as they were written and runs
+          them the way the game would, later commands over earlier ones, so the file and the drawing come from one list.
+          The stone is then stood in the mod's own: `dark_stone_bricks`, `stairs_dark_stone_bricks`, `smooth_dark_stone`,
+          `cobbled_dark_stone` and `wall_dark_stone_bricks`. The four soul lanterns become **oxidized copper lanterns**,
+          which burn green, and they stay on the pedestal at y 2 where the four ways into the plaza meet, not at the top
+          the first plan named. `carn_plaza_spire.nbt` is **7 by 7 and 24 high, 268 blocks**, in the pack's structure
+          folder for placing, and `docs/images/carn-plaza-spire.png` draws the north face, the section on the middle
+          plane and the plans at y 0, 2, 8 and 16. The plan's 3 by 3 and 14 is gone: a 3-wide spire carried no silhouette,
+          and the owner chose the bigger one. Iron bars and the torches stay vanilla, and the **four torches are wall torches**
+          on the shaft's arm ends: as the sequence set them, two cells out with air under them, they would have dropped
+          the first time the world updated. Same cells, same light. **Not seen in a world:** read back and drawn, not
+          placed.
+
+- **Three timber houses are cut out of the owner's catalogue and repainted in the mod's own blocks: `carn_house_timber_a`,
+          `_b` and `_c`.** `tools/carn_houses.py` reads `Templates/nbtstructures/Houses-bloxelizer.nbt` - 284 by 64 by 136
+          of plate with 26 houses standing on it - and finds each house as its own mass of blocks, so a house can be
+          taken without its plot outline or a neighbour's wall. Three were kept: A is **16 by 24 by 17**, B **20 by 23 by
+          16** and C **18 by 27 by 18**; the other 23 come out the same way with `--pick`. **What the repaint does:** every
+          timber becomes fangorn oak, the dark oak roofs become `slab_dark_stone` and `stairs_dark_stone`, the stone
+          becomes `cobbled_mountain_stone` with `smooth_mountain_stone` for trim, and the windows stay vanilla glass panes,
+          the one vanilla block in the pieces. A block keeps its state where the shape stays the same, so stairs keep
+          their facing and slabs their half. A cut starts one course above the plate's grass, so the template's own
+          bottom is flat, and a column whose foot stood within five courses of it gets stone under it, so a house sits on
+          flat ground with no gap under a wall. The plate's clutter - command blocks, barriers, bedrock, cake, note blocks,
+          carpets and the rest - is dropped. `tools/carn_houses_view.py` draws the four faces of each into
+          `docs/images/carn-houses.png`. Nothing places them and no key names them. **Not seen in a world:** read back from
+          the files, not built.
+
+- **The seven road pieces sit loose in the pack's structure folder, so a test world can place them by hand.**
+          `carn_road_arch`, `carn_road_arch_point`, `carn_road_straight`, `carn_road_corner`, `carn_road_t`,
+          `carn_road_cross` and `carn_road_steps` moved out of `data/tolkienmobs/structure/carndum/` and into
+          `data/tolkienmobs/structure/`, where the pack's loose templates already stand, and both builders write there
+          now. A structure block, or `/place template tolkienmobs:carn_road_straight`, reads each one by its leaf name,
+          so a piece can be put in a world, looked at and changed there. Nothing in the code names them and nothing lays
+          them. **Not seen in a world:** read back from the files, not placed in one.
+
+- **The road arch is rebuilt with the three changes the reference sheet offered: a one-block point, a knee brace
+          either side, and a stair at either shoulder.** `tools/carn_road_arch.py` draws two pieces now, the arch as it
+          stood and `carn_road_arch_point.nbt` beside it: 16 wide, 16 tall, 2 deep, 12 clear, the legs straight
+          to row 8, then the curve one cell inward a row up to the point. At 16 wide with 2-block legs and 12 clear the
+          middle of the frame falls on the joint between x 7 and x 8, so no single block can stand on the centre: two
+          `stairs_fangornoak` whose high sides face each other make one block of point, and the stripped-log keystone
+          moves to the two cells under it. A stair at each shoulder slopes the two-block step the curve left over the
+          leg, and a stair one cell out from each leg with one under the curve above it fills the haunch. Each stair's
+          facing is turned so its low side meets the road. `tools/carn_road_arch_view.py` draws both frames on one
+          sheet, `docs/images/carn-road-arch.png`, side by side on the same ground line, with the crown, the haunch and
+          the shoulder at a larger scale in each pair. Nothing places either piece and no key names them. **Not seen in
+          a world:** read back from the files, not built.
+
+- **The road is five pieces now: straight, corner, T, crossing and steps, all built for approval.**
+          `tools/carn_road.py` draws `carn_road_straight.nbt` 10 by 16, `_corner` 10 by 10, `_t` 16 by 16,
+          `_cross` 10 by 10 and `_steps` 10 by 6 by 7. Each flat tile is two courses: `cobbled_mountain_stone` at
+          row 0, the worn track `mountain_stone` down the straight, a `smooth_mountain_stone` drain inside every kerb,
+          and a `slab_cobbled_mountain_stone` cap at row 1. A kerb is worked out from the tile's open sides, so the
+          five join with no kerb across a join. `tools/carn_road_view.py` draws all five from the files into
+          `docs/images/carn-road-tiles.png`. Nothing places them and no key names them. **Not seen in a world:** read
+          back from the files, not built.
+
+- **A timber road arch is built for approval: 16 wide, 12 clear, the crown 15 up.** `tools/carn_road_arch.py`
+          draws `carn_road_arch.nbt` - `log_fangornoak` members 2 cells thick, a stripped-log keystone, and
+          stone corbels with slab caps - and `tools/carn_road_arch_view.py` draws it from the file itself into
+          `docs/images/carn-road-arch.png`, as an elevation, a plan and a three-quarter view. Nothing places it and no
+          key names it: the shape is for the owner to approve before it goes any further. **Not seen in a world:**
+          drawn from the file, not built.
+
+- **Carn Dum's eight gallery photos are in the repo, and the pieces they ask for are listed.** The wiki's eight
+          screenshots are saved at 1,200 wide in `docs/images` as `carn-dum-gallery-archways.jpg`, `-bridges`,
+          `-lower-city`, `-main-plaza`, `-mountain-pass`, `-road`, `-south-ridge-entrance` and `-west`, 1.2 MB together.
+          `docs/next-up.md` now lists the nine pieces they show, with a size for each: the timber house, the timber
+          street arch, the watch tower, the green gate, the plaza spire, the banner, the brazier post, the chain post
+          and the siege engine. Three of the nine are cuts of pieces the pack already has, and the street arch is the
+          piece the photos say Carn Dum. **Not seen in a world:** nothing is built.
+
 - **The two hills the towns stand on are ground now: Balchorth's mound and Gath Wor's bank.** Both pads were made
           one flat on 10 December, and the pieces laid out for them were drawn on the flanks they replaced. `ArdaMap`
           now raises Balchorth's mound: the five terraces' 27 rows at 144, 150, 156, 162 and 168, the last 35 for the
