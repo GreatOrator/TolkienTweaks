@@ -87,7 +87,7 @@ that is built takes `built` and its file name and stays. A photo that shows some
 | 7 | `carn_banner` | 1 wide, 2 high, one banner block | `road`, `bridges`, `main-plaza` | built: `carndum/carn_banner` |
 | 8 | `carn_dragon_standard` | 5 by 5, 14 high, red wings on a pole | `south-ridge-entrance` | closed: rows 15 and 16 carry it |
 | 9 | `carn_brazier_post` | 1 by 1, 4 high, fire on top and smoke above | `main-plaza`, `west` | needed |
-| 10 | `carn_chain_post` | 1 by 1, 2 high, a chain slung to its neighbour | `west`, `road` | needed |
+| 10 | `carn_chain_post` | 1 by 2 by 4, two morguliron walls and two chains | `west`, `road` | built: `carndum/carn_chain_post` |
 | 11 | `carn_siege_tower` | 9 by 28 by 19, timber on wheels | `west`, `lower-city` | built: `carndum/carn_siege_tower` |
 | 12 | `carn_bone_row` | 1 by 1 by 4, small bone spikes along a wall's foot | `archways` | needed |
 | 13 | `carn_trebuchet` | 11 by 17 by 21, timber with an iron chain | `west`, `lower-city` | built: `carndum/carn_trebuchet` |
@@ -212,6 +212,18 @@ code**, as the first banner does: the cloth draws two blocks tall from its one b
 3 deep in its file and stands 7 high in a world. `docs/images/carn-banner-post.png` draws the front, the side and the
 post from above. **Row 8 is still the pole with the red wings**, 5 by 5 and 14 high, and it is a bigger piece than this
 one. **Not seen in a world:** the template is written and no block is placed.
+
+**Row 10 is the owner's own chain post, built in a world on 12 December and cut from it the same day: 1 by 2 by 4,
+6 blocks.** Each end is two `wall_morguliron` stacked, so the post stands 2.5 blocks and reads as 3, and two flat
+`minecraft:chain` blocks run between the ends at y 1. The height is the point: a walker is 1.8 tall, so a chain at 1.5
+between walls of 2.5 is a barrier that cannot be walked through and cannot be stepped over, and the chains are
+decoration as well as a fence. It lays along a road edge and repeats end to end, so a longer barrier is more of the
+same piece. **The states are written, not left to the game:** each lower wall carries `up=true`, so it draws as a column
+and not as a capped post under the wall above it, and each chain carries `axis=z`, so it lies flat along the run.
+`tools/carn_chain_post.py` builds it and draws `docs/images/carn-chain-post.png`. **The first cut was two posts five
+apart with three chains**, and the owner's design replaces it: stacked walls stop a walker, and one flat span keeps the
+piece small. **Not seen in a world by me:** the piece is the owner's own test, and the template is written and not
+placed by this project.
 
 **Row 6, the wall arch, is built on 12 December: 16 wide, 12 high and 4 thick, 468 blocks.** It is the last big
 piece on the list, and it was checked against `carn_dum_wall_run` before it was drawn, by reading that template rather

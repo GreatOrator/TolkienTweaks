@@ -9,6 +9,13 @@ All notable changes to this project will be documented in this file.
           at y 7, caps at y 11, sits on z 1..z 4 and leaves the 8-wide way the gate opens. Row 6 is recorded.
           **Not seen in a world:** the template is written and no block is placed.
 
+- **The chain post is the owner's own: `carn_chain_post`, 1 by 2 by 4 at 6 blocks.** Each end is two stacked
+          `wall_morguliron` and two flat chains run between them at y 1, so the piece is a barrier that cannot be walked
+          through or stepped over, and decoration as well. The lower walls carry `up=true` and the chains `axis=z`, so
+          each draws as it should. `tools/carn_chain_post.py` writes it and draws `docs/images/carn-chain-post.png`;
+          row 10 is recorded. The earlier two-post cut is replaced. **Not seen in a world by this project:** the piece
+          comes from the owner's own test.
+
 - **Row 8 is closed: the dragon standard is rows 15 and 16 together.** The small post and the owner's six-pattern
           banner are what a player sees, 7 high in a world, and the wings of the photo were only its reading. The row
           stays in the table with `closed: rows 15 and 16 carry it`, and it joins the rows that left the list.
