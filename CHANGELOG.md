@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The wall arch is cut, and it was checked against the wall run first.** `carn_wall_arch` is 16 by 12 by 4 at 468
+          blocks, and it is built in the gate's courses - cobbled footing, chiseled impost, a point closing a column a
+          course, chiseled capstone - in the wall's own mountain stone. Read from `carn_dum_wall_run`: its dressed line is
+          z 1..z 4 inside its 6, its top course is y 11, its band is y 7 and its bays are 6 columns, and the arch springs
+          at y 7, caps at y 11, sits on z 1..z 4 and leaves the 8-wide way the gate opens. Row 6 is recorded.
+          **Not seen in a world:** the template is written and no block is placed.
+
 - **Row 8 is closed: the dragon standard is rows 15 and 16 together.** The small post and the owner's six-pattern
           banner are what a player sees, 7 high in a world, and the wings of the photo were only its reading. The row
           stays in the table with `closed: rows 15 and 16 carry it`, and it joins the rows that left the list.

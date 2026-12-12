@@ -83,7 +83,7 @@ that is built takes `built` and its file name and stays. A photo that shows some
 | 3 | `carn_gate_green` | 14 wide, 16 high, 3 deep, bars and fire to the point | `main-plaza`, `south-ridge-entrance` | built: `carndum/carn_gate_green` |
 | 4 | `carn_plaza_spire`, stood as the tower spike | 7 by 7, 24 high, one on each 9 by 9 tower top | `lower-city`, `road`, `main-plaza` | built: `carndum/carn_plaza_spire` |
 | 5 | `carn_tower_crown` | 9 by 9 by 4, 16 merlons and a bar on each corner | `lower-city`, `road` | built: `carndum/carn_tower_crown` |
-| 6 | `carn_wall_arch` | 16 wide, 12 high, 4 thick, joins two wall runs | `bridges` | needed |
+| 6 | `carn_wall_arch` | 16 wide, 12 high, 4 thick, joins two wall runs | `bridges` | built: `carndum/carn_wall_arch` |
 | 7 | `carn_banner` | 1 wide, 2 high, one banner block | `road`, `bridges`, `main-plaza` | built: `carndum/carn_banner` |
 | 8 | `carn_dragon_standard` | 5 by 5, 14 high, red wings on a pole | `south-ridge-entrance` | closed: rows 15 and 16 carry it |
 | 9 | `carn_brazier_post` | 1 by 1, 4 high, fire on top and smoke above | `main-plaza`, `west` | needed |
@@ -212,6 +212,26 @@ code**, as the first banner does: the cloth draws two blocks tall from its one b
 3 deep in its file and stands 7 high in a world. `docs/images/carn-banner-post.png` draws the front, the side and the
 post from above. **Row 8 is still the pole with the red wings**, 5 by 5 and 14 high, and it is a bigger piece than this
 one. **Not seen in a world:** the template is written and no block is placed.
+
+**Row 6, the wall arch, is built on 12 December: 16 wide, 12 high and 4 thick, 468 blocks.** It is the last big
+piece on the list, and it was checked against `carn_dum_wall_run` before it was drawn, by reading that template rather
+than by eye. **The depth:** the run is 6 deep in its file, but its dressed line is 4 - the outer string course at z 1 and
+the shell at z 2 and z 4 - so the arch's four courses sit on the run's z 1..z 4 and its faces meet that line. **The top:**
+the run's continuous top course is y 11, with its merlons standing 2 and 3 courses above it, so the arch's capstone is at
+y 11 and a wall walk passes over it without a step. **The spring:** the run carries a full-depth band at y 7, and the arch
+springs there on a chiseled impost, as the green gate springs on its own band. **The span:** the run's bay is 6 columns -
+a merlon at x 0, 6 and 12, so its 18 columns are three bays - and 16 is two bays and 4, so the arch is a span between two
+runs and not a repeat of one; its 4-wide piers leave an 8-wide way, the same 8 the green gate opens.
+
+**The style is the arches already built, in the wall's stone.** `carn_gate_green` gives the courses: a cobbled footing, a
+chiseled impost where the arch springs, a point that closes one column a course, and a chiseled capstone over the whole
+width; the `archways` photo is why those arches are tall and pointed. The stone here is `mountain_stone_bricks` with
+`cobbled_mountain_stone` and `chiseled_mountain_stone_bricks`, because the wall runs are mountain stone - the gate's
+courses in the wall's own colour - and the four `wall_torch_fangornoak` match the torches the runs already carry.
+`tools/carn_wall_arch.py` builds it, runs the four checks, and draws `docs/images/carn-wall-arch.png`: the face, a section
+on a pier, the plan, and the run's own section with y 7 and y 11 marked. **Not seen in a world:** the template is written
+and no block is placed, so the join at a real run's end is the first placement's to say.
+
 
 **Row 5 is cut from the owner's command block on 12 December, and the crown is the choice over row 14.**
 `tools/carn_tower_crown.py` carries the owner's 41 commands as its source and runs them in order on a 9 by 9 by 4 box:
