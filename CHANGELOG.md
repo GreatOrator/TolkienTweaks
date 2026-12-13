@@ -5,7 +5,9 @@ All notable changes to this project will be documented in this file.
 - **The chain fence's chain vanished at eye level, so its chain is a band on two crossed planes now.** The first side
           model turned two flat bars 45 degrees about the run, and from a level view the bars were seen edge on and drew
           nothing. The chain is one upright plane and one flat plane across the rail now, both from the game's chain
-          texture, so one of them faces the viewer from any side. **Verified:** `compileJava` and `runData` exit 0.
+          texture, so one of them faces the viewer from any side, and its texture coordinates stay inside one 16 by 16 tile,
+          because the game refuses to bake a cut out model that asks for more (`Cannot compute translucency out of
+          bounds`), and such a model draws as a pink cube. **Verified:** `compileJava` and `runData` exit 0.
           **Not seen in a world:** the owner's screenshots showed the fault; this shape has not been drawn yet.
 
 - **The chain fence drew magenta where its chain should be, and its item showed one post; both now draw.** The game

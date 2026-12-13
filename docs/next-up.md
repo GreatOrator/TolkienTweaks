@@ -544,7 +544,9 @@ stay the owner's own walls. **Drawn on 13 December, and the chain was missing it
 bars, because this version's chain texture is `minecraft:block/iron_chain` and the model asked for `minecraft:block/chain`.
 The side model asks for the right texture now, and the item is a small fence of two posts and the same chain, so the hot
 bar shows a fence and not a post. The chain is a band on two crossed planes, one upright and one flat: the first crossed
-bars were turned 45 degrees about the run, and at eye level they were seen edge on and drew nothing. **Not seen in a world:** the fix has not been drawn yet.
+bars were turned 45 degrees about the run, and at eye level they were seen edge on and drew nothing. Its texture
+coordinates must stay inside one 16 by 16 tile: a cut out model that asks for more fails to bake, and the game draws
+it as a pink cube. **Not seen in a world:** the fix has not been drawn yet.
 
 **Pick up here, 12 December 2026: the four pad walls are walked and recorded, and the next parts of these places come
 next.** Each wall is one entry in `Contours.RINGS` and stands in the world from the owner's own `/tmwall round` command;
