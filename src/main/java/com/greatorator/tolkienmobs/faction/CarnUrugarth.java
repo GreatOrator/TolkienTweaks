@@ -23,8 +23,17 @@ import net.minecraft.world.level.block.Rotation;
  */
 public final class CarnUrugarth {
 
-    /** One piece of the compound: its template, the west and north block of its box, and the turn it takes. */
-    public record Lot(String structure, int west, int north, Rotation turn) {}
+    /**
+     * One piece of the compound: its template, the west and north block of its box, the turn it takes, and the
+     * courses it is lifted by hand - nought for every lot but the barrow, which the owner walked and asked for one
+     * course up.
+     */
+    public record Lot(String structure, int west, int north, Rotation turn, int lift) {
+        /** A piece that stands on its own ground, which is every lot the owner has not lifted. */
+        public Lot(String structure, int west, int north, Rotation turn) {
+            this(structure, west, north, turn, 0);
+        }
+    }
 
     /** The compound's 92 pieces, streets first and the fittings last, so a fitting stands on a finished street. */
     public static final List<Lot> LOTS = List.of(
@@ -108,7 +117,7 @@ public final class CarnUrugarth {
             new Lot("tolkienmobs:carndum/carn_banner_post", 4138, -7897, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_banner_post", 4174, -7708, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_banner_post", 4194, -7708, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_wight_barrow", 4197, -7736, Rotation.NONE),
+            new Lot("tolkienmobs:carndum/carn_wight_barrow", 4197, -7736, Rotation.NONE, 1),
             new Lot("tolkienmobs:carndum/carn_bone_pile", 4199, -7710, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_bone_pile", 4211, -7710, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_brazier_post", 4121, -7892, Rotation.NONE),

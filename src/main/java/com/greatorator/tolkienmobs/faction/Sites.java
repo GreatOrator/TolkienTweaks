@@ -2483,6 +2483,10 @@ public final class Sites extends SavedData {
      * itself and not a course under it. A street piece that already stands under that level is laid again on it, with
      * the old copy under the new one and out of sight.
      * <p>
+     * One lot carries its own lift: the barrow stands one course above its ground because the owner walked the
+     * compound and asked for it there. A lifted lot is looked at on every approach rather than once, and a copy
+     * that stands under the course the table asks for is laid again on it with the fill closing the gap.
+     * <p>
      * This is the one pass that ignores {@link #byHand}: the box round Angmar keeps every other pass out while the
      * layout is the owner's, and his layout is now this table, so the compound is what the world raises there. The
      * pins and the plots inside the box stay as they are - the fort the pins name is the same fort, and standing both
@@ -2500,10 +2504,13 @@ public final class Sites extends SavedData {
             boolean onStreet = streetPiece(lot.structure());
             Site laid = SITES.get(lotRecord(lot));
             if (laid != null) {
-                // A building is laid once and is done. A street piece is done when it stands on the street's level:
-                // one under it was laid against the fill of a neighbour, and it is put right in the laying below.
-                if (!onStreet || !level.dimension().equals(laid.dimension())) continue;
-                if (street != Integer.MIN_VALUE && laid.centre().getY() >= street) continue;
+                // A building is laid once and is done, unless the table lifts it: a lifted lot is looked at until
+                // it stands on the course the table asks for, which the laying below settles. A street piece is
+                // done when it stands on the street's level: one under it was laid against the fill of a neighbour,
+                // and it is put right in the laying below.
+                if (!level.dimension().equals(laid.dimension())) continue;
+                if (!onStreet && lot.lift() == 0) continue;
+                if (onStreet && street != Integer.MIN_VALUE && laid.centre().getY() >= street) continue;
             }
             Piece piece = measure(level, lot.structure(), lot.turn());
             if (piece == null) continue;
@@ -2524,10 +2531,12 @@ public final class Sites extends SavedData {
         for (LotSeat seat : waiting) {
             CarnUrugarth.Lot lot = seat.lot();
             boolean onStreet = streetPiece(lot.structure());
-            boolean down = SITES.containsKey(lotRecord(lot));
-            int base = onStreet && street != Integer.MIN_VALUE ? street : seat.low();
+            int base = (onStreet && street != Integer.MIN_VALUE ? street : seat.low()) + lot.lift();
+            Site old = SITES.get(lotRecord(lot));
             BlockPos corner = new BlockPos(lot.west(), base, lot.north());
-            boolean put = down && onStreet
+            // A copy that stands under the course this look asks for is laid again on it: a street piece found a
+            // course low at a join, or a lot the owner has lifted in the table.
+            boolean put = old != null && old.centre().getY() < base
                     ? relay(level, lot.structure(), seat.piece(), corner, lot.turn(), seat.low())
                     : lay(level, lot.structure(), seat.piece(), corner, lot.turn(), UNDERPIN_MAX, false, seat.low());
             if (put) {
@@ -2592,7 +2601,7 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * Lays a street piece on the street's level when a copy of it stands a course under that level.
+     * Lays a piece again when a copy of it stands under the course this look asks for.
      * <p>
      * {@link #lay} asks {@link #standsAt} whether the piece is there, and that question is answered over a band of
      * courses either way, so a road laid a course low reads as standing and the level could not be put right. The

@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Urugarth's barrow stands one course higher, and a lot can be lifted by hand.** `CarnUrugarth.Lot` carries a fifth
+          number, the courses the owner has lifted the piece by, and the barrow at 4,197, -7,736 is the one lot set to one.
+          `Sites.compound` adds it to the course the piece is seated on, and a lifted lot is looked at again on each approach:
+          a copy that stands under the course the table asks for is laid again on it, with the fill closing the gap. A
+          building with no lift is still laid once and left. `tools/carn_compound_java.py` keeps the lift, so a run from the
+          PSD writes it back. **Verified:** `./gradlew compileJava -x createMinecraftArtifacts` exits 0, and the table tool
+          rewrote the file with the barrow at 1. **Not seen in a world:** the raised barrow is the next walk's to say.
+
+- **Urugarth's compound is closed, and Himbar has a dense layout drawn from the same pieces.** `docs/carn-dum-urugarth-build.md`,
+          `docs/carn-dum-shelves.md` and `docs/next-up.md` mark the shelf done: the table raises it, the street stands on one
+          course, and the owner has walked it. `tools/carn_himbar_dense.py` draws Himbar inside the same 149 by 115 wall as
+          **58 pieces of the same kit** - 21 bodies in three touching rows, 30 street pieces of the road kit, the gate, four
+          bastions and two farms outside the south wall - and writes `docs/images/carn-dum-himbar-dense.png`. It measures
+          every piece from its own `.nbt` and refuses the sheet if two bodies meet, a body stands in the wall or a street
+          piece leaves its street. The bodies cover 45% of the ground inside the wall; with the streets and the wall the town
+          uses 77%. **Verified:** the tool ran, its checks passed, and it wrote a 1486 by 1406 pixel sheet. **Not seen in a
+          world:** nothing is placed, and no Himbar row is in the code.
+
 - **Urugarth's compound raises itself: 92 pieces in a table that the world lays as a player walks in.** `tools/carn_compound_java.py`
           reads the layout he saved and the fittings pass, and writes `faction/CarnUrugarth.java` - each piece's template, the block
           of its west and north corner, and its turn. `Sites.compound` stands each one within 160 blocks, seats it on the lowest

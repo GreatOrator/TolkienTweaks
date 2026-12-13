@@ -186,3 +186,34 @@ the east wall's inner face at 4,589.
 
 **Not seen in a world:** nothing is placed, and the plan has not been walked. The heights are `arda_ground`'s
 and the crag's own arithmetic; the ground in a world can differ by the crag's noise and the masks.
+
+## A dense layout from the same pieces, 13 December 2026
+
+The owner asked for Himbar at the density he laid Urugarth at, from the same kit.
+`docs/images/carn-dum-himbar-dense.png` is that sheet, drawn by `tools/carn_himbar_dense.py`, six pixels to the
+block, on the same drawn ground and with the crag laid over it as the plan sheet is.
+
+| what | ground | pieces |
+| --- | --- | --- |
+| row 1, its front on the first cross street | 4,452..4,588 by -7,983..-7,963 | 7 |
+| row 2, the market court on its west end | 4,452..4,588 by -7,952..-7,932 | 8 |
+| row 3, the hall and the workshops on the lane | 4,452..4,588 by -7,921..-7,900 | 6 |
+| main street, 10 wide | 4,508..4,517 by -7,983..-7,900 | 6 `carn_road_straight` and 2 arches |
+| cross 1, 10 wide | 4,452..4,588 by -7,962..-7,953 | 11 `carn_road_straight`, turned |
+| cross 2, 10 wide | 4,452..4,588 by -7,931..-7,922 | 11 `carn_road_straight`, turned |
+| the gate | 4,486..4,541 by -8,002..-7,984 | 1 `carn_dum_wall_gate` |
+| four bastions | the wall's corners | 4 `carn_dum_wall_corner` |
+| two farms | south of the south wall | 2 `carn_village_farm` |
+
+**58 pieces, and 21 of them are bodies.** The houses touch wall to wall, as they do in his compound, and the street
+pieces are stepped 13 blocks apart, so neighbours overlap by three or four and read as one road. The bodies cover
+**6,328 of the 13,974 columns inside the wall, 45%**; with the streets, the wall and the bastions the town fills 77%.
+
+**What the tool checks.** Every piece's footprint comes from its own `.nbt` and is turned in its own frame. The sheet
+is refused if two bodies meet, if a body stands outside the wall's inner face, if a street piece leaves its street, or
+if a farm stands inside the wall. The 21 bodies are `carn_dum_house` 4, `carn_town_house_a` 2, `carn_town_house_b` 1,
+`carn_house_timber_a` 3, `carn_house_timber_b` 1, `carn_house_timber_c` 2, `carn_town_hut` 3,
+`carn_dum_storehouse` 1, `carn_barn` 1, `carn_village_tower` 1, `carn_town_well` 1, `carn_plaza_spire` 1 and the
+`carn_town_hall`.
+
+**Not seen in a world:** nothing is placed, and no row of this layout is in the code.

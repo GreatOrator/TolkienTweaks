@@ -62,6 +62,14 @@ and the well make **27**. The shelf needs **8 more**: 2 farms, 2 barns, 2 towers
 **What the sizes say about the rows:** a band is 21 deep, so a barn fits one, a farmhouse at 27 deep and a farm at 28
 deep do not, and the eight pieces outside the wall are what the bands cannot take.
 
+**A denser layout, 13 December 2026.** `docs/images/carn-dum-himbar-dense.png`, from
+`tools/carn_himbar_dense.py`, fills the same wall with **58 pieces of the same kit**, not the 27 above: three rows of
+houses that touch wall to wall, a ten-wide main street of the road kit with two arches over it, two ten-wide cross
+streets of the same kit, the hall, the barn and the stores closing the rows, the gate, four bastions and two farms
+outside the south wall. The bodies cover 45% of the ground inside the wall; with the streets and the wall the town uses
+77%. Nothing of it is in the code.
+
+
 ## Urugarth - 18 pieces
 
 The shelf is 30,795 blocks inside its wall, x 4,038..4,280 by z -7,947..-7,702, and its gate is at 4,189, -7,696.
@@ -145,6 +153,10 @@ above replaces the rows, and the shelf's 18 pieces still stand.
 **Not placed.** Nothing is placed, and no block is cut for it.
 
 
+**Done, 13 December 2026.** The owner walked the compound and closed the shelf. The table in
+`CarnUrugarth` raises it, the street stands on one course, and the one fault he named - the barrow a course low - is
+the table's own: `Lot` carries the courses a piece is lifted by and the barrow's says one.
+
 ## Balchorth - 22 pieces
 
 A hold in a valley, thinner than Urugarth and with barrows outside it.
@@ -196,9 +208,9 @@ The arches are not part of the 132: a road is laid as ground, and only its arche
 
 ## What is still open
 
-- **Rows for three shelves.** Himbar has its plots and Urugarth has its rows. The castle town, Balchorth and Gath Wor
-  have their ground, their pieces and their footprints, and not yet their rows: which piece stands where, and how it
-  is turned.
+- **Rows for two shelves, and Himbar's second plan.** Urugarth is closed and Himbar has a dense layout as a drawing,
+  not as rows. The castle town, Balchorth and Gath Wor have their ground, their pieces and their footprints, and not yet
+  their rows: which piece stands where, and how it is turned.
 - **The order of build.** The roads and the curtain first, then the castle town, then Himbar, then the holds, because
   the roads are what the pieces stand against.
 - **Nothing is placed.** No piece of this card has been laid in a world. Himbar's plots and the walls stand as

@@ -5,6 +5,11 @@
 plan a builder can follow: every piece, its ground, and the order to build it in. Then it says what
 the last pass added and what still does not fit.
 
+**Done, 13 December 2026.** The owner walked the compound and closed the shelf. The table in
+`CarnUrugarth` raises it, the street stands on one course, and the one fault he named - the barrow a course low - is
+the table's own now: `Lot` carries the courses a piece is lifted by, and the barrow's lot says one.
+
+
 **How it was read.** `tools/carn_compound_read.py` opens the file, drops the two map layers, and
 matches each of the other 80 layers to a piece of the kit: its pixels against the piece's blocks, in
 four turns and their four mirrors. Every layer matched. The lowest fit is 70%, on the three road

@@ -32,6 +32,9 @@ ALIAS = {"carn_barrow": "carn_wight_barrow"}
 # No piece is moved: the table is his drawing, and a piece that stands into the wall is a fault the world shows and
 # the owner trims, not one this tool guesses at.
 SHIFT = {}
+# The courses the owner has lifted a piece by hand, keyed by the tile's name and its corner. He walked the compound
+# on 13 December 2026 and asked for the barrow one course up, so its lot says so and the pass stands it there.
+LIFT = {("carn_barrow", 4197, -7736): 1}
 ORDER = ("street", "building", "fitting")
 
 
@@ -55,13 +58,14 @@ def lots():
         moved = SHIFT.get((west, north))
         rows.append(dict(name=name, kind=row["kind"], west=west + (moved or 0), north=north,
                          wide=row["wide"], deep=row["deep"], turn=row["turn"],
-                         moved=moved, about="his layout"))
+                         moved=moved, about="his layout",
+                         lift=LIFT.get((name, west + (moved or 0), north), 0)))
     for row in decor.ADDITIONS:
         if row.get("on"):
             continue
         rows.append(dict(name=row["name"], kind=read.kind_of(row["name"]), west=row["west"],
                          north=row["north"], wide=0, deep=0, turn=row["turn"], moved=0,
-                         about=row["about"]))
+                         about=row["about"], lift=LIFT.get((row["name"], row["west"], row["north"]), 0)))
     return rows
 
 
@@ -107,8 +111,9 @@ def main(check_only):
     rows.sort(key=lambda row: (ORDER.index(row["kind"]), row["name"], row["west"], row["north"]))
     lines = []
     for row in rows:
-        lines.append('            new Lot("%s", %d, %d, Rotation.%s),'
-                     % (id_of(row["name"]), row["west"], row["north"], TURN[row["turn"]]))
+        lifted = ", %d" % row["lift"] if row["lift"] else ""
+        lines.append('            new Lot("%s", %d, %d, Rotation.%s%s),'
+                     % (id_of(row["name"]), row["west"], row["north"], TURN[row["turn"]], lifted))
     # The last line closes the list as well as its own call.
     lines[-1] = lines[-1].rstrip(",") + ");"
     table = "\r\n".join(lines)
@@ -151,8 +156,17 @@ import net.minecraft.world.level.block.Rotation;
  */
 public final class CarnUrugarth {
 
-    /** One piece of the compound: its template, the west and north block of its box, and the turn it takes. */
-    public record Lot(String structure, int west, int north, Rotation turn) {}
+    /**
+     * One piece of the compound: its template, the west and north block of its box, the turn it takes, and the
+     * courses it is lifted by hand - nought for every lot but the barrow, which the owner walked and asked for one
+     * course up.
+     */
+    public record Lot(String structure, int west, int north, Rotation turn, int lift) {
+        /** A piece that stands on its own ground, which is every lot the owner has not lifted. */
+        public Lot(String structure, int west, int north, Rotation turn) {
+            this(structure, west, north, turn, 0);
+        }
+    }
 
     /** The compound's @COUNT@ pieces, streets first and the fittings last, so a fitting stands on a finished street. */
     public static final List<Lot> LOTS = List.of(
