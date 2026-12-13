@@ -540,7 +540,10 @@ the lower pads go - the bits he circled on `carn-dum-shelf-pads.png`.
 chain in place of the slats.** It stands alone as a post and draws a chain to each neighbour it connects to, so a run of
 it keeps a template's connection states and needs no `minecraft:chain` blocks. **The chain post can be recut from it when
 the owner says:** the two chains that fell out of `carn_chain_post` become one chain fence in their place, and its posts
-stay the owner's own walls. **Not seen in a world:** no client has drawn it.
+stay the owner's own walls. **Drawn on 13 December, and the chain was missing its texture:** the owner's screenshot showed the chain as magenta
+bars, because this version's chain texture is `minecraft:block/iron_chain` and the model asked for `minecraft:block/chain`.
+The side model asks for the right texture now, and the item is a small fence of two posts and the same chain, so the hot
+bar shows a fence and not a post. **Not seen in a world:** the fix has not been drawn yet.
 
 **Pick up here, 12 December 2026: the four pad walls are walked and recorded, and the next parts of these places come
 next.** Each wall is one entry in `Contours.RINGS` and stands in the world from the owner's own `/tmwall round` command;

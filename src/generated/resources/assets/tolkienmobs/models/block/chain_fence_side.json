@@ -90,7 +90,7 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
-    "chain": "minecraft:block/chain",
-    "particle": "minecraft:block/chain"
+    "chain": "minecraft:block/iron_chain",
+    "particle": "minecraft:block/iron_chain"
   }
 }

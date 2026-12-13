@@ -2,8 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The chain fence drew magenta where its chain should be, and its item showed one post; both now draw.** The game
+          renamed the chain texture to `minecraft:block/iron_chain` in this version, and the side model still asked for
+          `minecraft:block/chain`, so it found no texture. Its item is a small fence now: two posts joined by the same
+          crossed chain, so the hot bar shows a fence and not a post. **Verified:** `compileJava` and `runData` exit 0.
+          **Not seen in a world:** the owner's screenshot showed the fault; this fix has not been drawn yet.
+
 - **A chain fence: a morguliron post, and the game's own chain where a wooden fence's slats go.** `tolkienmobs:chain_fence`
-          is a fence block, so it connects and collides like one, but its side model puts the game's `minecraft:block/chain`
+          is a fence block, so it connects and collides like one, but its side model puts the game's `minecraft:block/iron_chain`
           texture on two crossed bars at the top rail's height: standing alone it is a post, and on a run the chain draws
           from post to post. It joins `minecraft:fences` but not `wooden_fences`, so it joins itself and the nether brick
           fence, and its chain is cut out, so the holes between the links stay open. The recipe is four morguliron nuggets
