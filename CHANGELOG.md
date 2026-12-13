@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The compound he saved comes back as a build plan, and the road arches stand on it.**
+          `tools/carn_compound_read.py` reads the file he saved, matches all 80 layers to pieces (four turns and their
+          mirrors; lowest fit 70%, on the three road T's), and writes `docs/carn-dum-urugarth-build.md`: 80 pieces over
+          20,448 blocks, 66% of the shelf, with buildings at 39%, streets at 25% and a third open. `tools/carn_compound_decor.py`
+          keeps his picture and stands 16 fittings on it - a `carn_road_arch_point` over each of the two ways in, four
+          braziers, four banner posts with a banner on each, and two bone piles at the barrow - as layers in
+          `docs/images/carn-dum-compound-decorated.psd`, with `carn-dum-compound-decorated.png` showing them in green.
+          **Verified:** both tools ran and the new PSD read back as 17 layers in their places; none of the additions crosses
+          the wall or touches a building. **Not seen in a world:** nothing is placed, and neither new PSD is opened in his
+          editor yet.
+
 - **The owner's compound comes back as a layered PSD he can open and go on editing.** `tools/carn_compound_psd.py` reads
           his shelf PSD, matches the 39 tiles to their pieces, and puts each real piece on the slot he drew, scaled by three
           about the west and north corner: `docs/images/carn-dum-compound-true-size.psd` holds the map at the bottom and 39

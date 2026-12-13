@@ -133,6 +133,11 @@ at three pixels a block and on the map's grid. `tools/carn_compound_psd.py` matc
 reads it back to check every layer's place and the merged picture. A flat copy sits beside it as
 `carn-dum-compound-true-size.png`.
 
+**His own layout, as a plan.** He saved that file back with 80 pieces on it, and
+`docs/carn-dum-urugarth-build.md` reads it and writes the rows in build order, with the ground each kind
+takes and the fittings the last pass added. `tools/carn_compound_read.py` reads and names the pieces,
+and `tools/carn_compound_decor.py` adds the fittings.
+
 **Superseded.** The earlier rows put the fort's yard at 116 by 70 with its front at z -7,820. They were drawn before the
 shelf was loaded: the wall's east side leaves a bay outside it, so those rectangles do not lie on this ground. The plan
 above replaces the rows, and the shelf's 18 pieces still stand.
