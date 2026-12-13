@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Every build record on Carn Dum's cleared ground came out, the castle's with them.** 39 records left `sites.dat`: the
+          castle, the bridge, the barracks, the storehouse, the tower, the hold mouth, Himbar's 23 plot houses and 2 farms, the
+          palisade pieces, the orc pieces and the barrow. 15 are left, all outside Carn Dum. **Verified:** the file was read
+          back - no record's centre lies inside x 3,584..5,119 by z -8,704..-7,169 - and the file before the clear is kept as
+          `sites-before-the-build-clear.dat`. **Not seen in a world:** the ground has not been loaded since. The castle is
+          scenery the world raises near its pin, so it will stand again on the first approach; keeping it away is a code
+          change, not a file. Nothing is placed.
+
 - **Carn Dum's whole ground is cleared, and this clear is not copied.** The wall's run crosses the region's own edges,
           so sections of it stood on in the files next door when five regions came out. The clear takes twelve now -
           `r.7.-17` to `r.9.-14` with their `entities` and `poi` twins, 33 files, x 3,584..5,119 by z -8,704..-7,169 - and

@@ -576,9 +576,20 @@ castle.
 already stood - the curtain, the south-west run and the four rings - and a line written there is never laid again,
 which is why the walls did not come back on the cleared ground. Those five notes came out, and with them the seven
 wall records in `sites.dat`: the three palisade pieces, the wall gate, the wall run, the wall corner and the tower.
-Both files are copied into `run/carn-dum-region-backup-2026-12-13` first. The castle's record was left in place and
-its own check found it gone, so it was raised again at 03:46 that morning. **In the world:** walk near each ring and
+Both files are copied into `run/carn-dum-region-backup-2026-12-13` first. **In the world:** walk near each ring and
 the pass stands it again; nothing is laid from this desk.
+
+**Every other record of a build on that ground came out too, 13 December 2026.** 39 records left `sites.dat`, which
+is every record whose centre is inside the cleared box: the castle, the bridge, the barracks, the storehouse, the
+tower, the hold mouth, Himbar's 23 plot houses and its 2 farms, the palisade pieces, the orc pieces and the barrow.
+15 records are left and all of them stand outside Carn Dum: the three camps, the troll caves, Weathertop, the
+village, the wood's two and Gundabad. The file before the clear is `sites-before-the-build-clear.dat` in the same
+backup folder.
+
+**The castle is scenery, so a cleared record does not keep it away.** `Sites.scenery` raises each building of the
+world's own list when a player comes near its pin, with or without a record, and Carn Dum's castle is on that list.
+Himbar's plots are laid by the same pass (`plots`). A base that has neither means a change to that list, not a file
+deleted from the save.
 
 **Walk the pins again before the first row.** Every height in this file and in `docs/carn-dum-shelves.md` was read
 from the old chunks. The regen gives the same hills back only if the seed and the mod's terrain code are unchanged,
