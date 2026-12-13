@@ -164,12 +164,12 @@ def main():
     base, font, small, tiny = draw_map(grid)
 
     order = street + bodies
-    caption(ImageDraw.Draw(base), font, small, bodies, street, int(dense.FLAT.sum()))
     layers = []
-    for piece in order:
+    for i, piece in enumerate(order):
         img = art(piece, SCALE)
-        layers.append(dict(name="%s %d,%d" % (piece["name"], piece["west"], piece["north"]), piece=piece,
-                           art=img, left=LEFT + (piece["west"] - X0) * SCALE,
+        # Named as the compound's file is: the piece's place in the order first, so the stack reads as a build order.
+        layers.append(dict(name="%02d %s %d,%d" % (i + 1, piece["name"], piece["west"], piece["north"]),
+                           piece=piece, art=img, left=LEFT + (piece["west"] - X0) * SCALE,
                            top=TOP + (piece["north"] - Z0) * SCALE))
 
     merge = base.copy()
@@ -177,12 +177,14 @@ def main():
         merge.paste(row["art"], (row["left"], row["top"]), row["art"])
 
     doc = PSDImage.new("RGB", merge.size, color=(250, 250, 248))
-    doc.create_pixel_layer(base, name="Himbar map", top=0, left=0)
+    doc.create_pixel_layer(base, name="Himbar's shelf, as the save has it", top=0, left=0)
     for row in layers:
         doc.create_pixel_layer(row["art"], name=row["name"], top=row["top"], left=row["left"])
     doc.save(OUT)
     print("wrote", OUT)
-    merge.save(FLAT)
+    flat = merge.copy()
+    caption(ImageDraw.Draw(flat), font, small, bodies, street, int(dense.FLAT.sum()))
+    flat.save(FLAT)
     print("wrote", FLAT)
 
     overlay = Image.new("RGBA", merge.size, (0, 0, 0, 0))

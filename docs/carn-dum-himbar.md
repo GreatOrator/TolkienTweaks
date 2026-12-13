@@ -55,7 +55,8 @@ in a world, so it is not done here.
 `docs/images/carn-dum-himbar-true-size.png` is the same layout at the pieces' real size on the shelf: the save's
 own columns, three pixels a block, north up, the ring wall and all, then every piece cut to its tight box and laid
 on its block. `docs/images/carn-dum-himbar-true-size.psd` is the layered file beside it - the map as the bottom
-layer and one see-through layer for each of the 159 pieces, named after it with its west and north block, so a
-piece can be dragged. `docs/images/carn-dum-himbar-plan-overlay.png` is the boxes alone on the same canvas,
+layer and one see-through layer for each of the 159 pieces, named as the compound's file names them -
+`01 carn_road_straight 4530,-8020` - so the stack reads as a build order and any piece can be dragged. The base
+layer is the map alone, so no caption sits under the pieces. `docs/images/carn-dum-himbar-plan-overlay.png` is the boxes alone on the same canvas,
 see-through, to paste over a map as the compound's overlay is. `tools/carn_himbar_psd.py` writes all three, and it
 reads the layered file back to check every layer's place and the merged picture.
