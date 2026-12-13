@@ -66,28 +66,26 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         ModelFile barrelMorgulironOpen = models().cubeBottomTop("barrel_morguliron_open", modLoc("block/barrel/barrel_morguliron_side"), modLoc("block/barrel/barrel_morguliron_bottom"), modLoc("block/barrel/barrel_morguliron_top_open"));
         directionalBlock(TolkienBlocks.BARREL_MORGULIRON.get(), state -> state.getValue(BarrelBlock.OPEN) ? barrelMorgulironOpen : barrelMorguliron, 180);
         paneBlockWithRenderType(TolkienBlocks.MORGULIRON_BARS.get(), modLoc("block/morguliron_bars"), modLoc("block/morguliron_bars"), "cutout");
-        // The chain fence keeps a fence's post and drops the two wooden rails for the game's chain. The chain is two
-        // crossed bars at the top rail's height, turned 45 degrees around the run so it reads as links from any side,
-        // and it uses the game's own chain texture so the holes between the links stay open (cutout, not solid).
+        // The chain fence keeps a fence's post and drops the two wooden rails for the game's chain. The chain is a band
+        // of the game's own chain texture on two crossed planes, one upright and one flat, so one of them faces the
+        // viewer from any side, and it is cut out, so the holes between the links stay open.
         ModelFile chainFencePost = models().withExistingParent("chain_fence_post", "block/fence_post")
                 .texture("texture", modLoc("block/block_morguliron"));
         ModelFile chainFenceSide = models().withExistingParent("chain_fence_side", "block/block")
                 .renderType(CUTOUT)
                 .texture("particle", mcLoc("block/iron_chain"))
                 .texture("chain", mcLoc("block/iron_chain"))
-                .element().from(6.5F, 13.0F, 0.0F).to(9.5F, 14.0F, 9.0F)
-                .rotation().origin(8.0F, 13.5F, 0.0F).axis(Direction.Axis.Z).angle(45.0F).rescale(false).end()
+                .element().from(8.0F, 12.0F, 0.0F).to(8.0F, 15.0F, 9.0F)
                 .shade(false)
-                .face(Direction.UP).uvs(6.0F, 0.0F, 10.0F, 16.0F).texture("#chain").end()
-                .face(Direction.DOWN).uvs(6.0F, 0.0F, 10.0F, 16.0F).texture("#chain").end().end()
-                .element().from(6.5F, 13.0F, 0.0F).to(9.5F, 14.0F, 9.0F)
-                .rotation().origin(8.0F, 13.5F, 0.0F).axis(Direction.Axis.Z).angle(-45.0F).rescale(false).end()
+                .face(Direction.WEST).uvs(0.0F, 0.0F, 32.0F, 16.0F).texture("#chain").end()
+                .face(Direction.EAST).uvs(0.0F, 0.0F, 32.0F, 16.0F).texture("#chain").end().end()
+                .element().from(6.5F, 13.5F, 0.0F).to(9.5F, 13.5F, 9.0F)
                 .shade(false)
-                .face(Direction.UP).uvs(6.0F, 0.0F, 10.0F, 16.0F).texture("#chain").end()
-                .face(Direction.DOWN).uvs(6.0F, 0.0F, 10.0F, 16.0F).texture("#chain").end().end();
+                .face(Direction.UP).uvs(0.0F, 0.0F, 16.0F, 32.0F).texture("#chain").end()
+                .face(Direction.DOWN).uvs(0.0F, 0.0F, 16.0F, 32.0F).texture("#chain").end().end();
         fourWayBlock((FenceBlock) TolkienBlocks.CHAIN_FENCE.get(), chainFencePost, chainFenceSide);
-        // The item icon is a small fence: two posts like the game's fence icon, joined by the same crossed chain, so
-        // it reads as a fence in the hot bar and not as a lone post.
+        // The item icon is a small fence: two posts like the game's fence icon, joined by the same chain band, so it
+        // reads as a fence in the hot bar and not as a lone post.
         simpleBlockItem(TolkienBlocks.CHAIN_FENCE.get(), models().withExistingParent("chain_fence_inventory", "block/block")
                 .renderType(CUTOUT)
                 .texture("particle", modLoc("block/block_morguliron"))
@@ -107,17 +105,14 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
                 .face(Direction.SOUTH).uvs(6.0F, 0.0F, 10.0F, 16.0F).texture("#post").end()
                 .face(Direction.WEST).uvs(12.0F, 0.0F, 16.0F, 16.0F).texture("#post").end()
                 .face(Direction.EAST).uvs(12.0F, 0.0F, 16.0F, 16.0F).texture("#post").end().end()
-                .element().from(6.5F, 13.0F, 0.0F).to(9.5F, 14.0F, 16.0F)
-                .rotation().origin(8.0F, 13.5F, 0.0F).axis(Direction.Axis.Z).angle(45.0F).rescale(false).end()
+                .element().from(8.0F, 12.0F, 0.0F).to(8.0F, 15.0F, 16.0F)
                 .shade(false)
-                .face(Direction.UP).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#chain").end()
-                .face(Direction.DOWN).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#chain").end().end()
-                .element().from(6.5F, 13.0F, 0.0F).to(9.5F, 14.0F, 16.0F)
-                .rotation().origin(8.0F, 13.5F, 0.0F).axis(Direction.Axis.Z).angle(-45.0F).rescale(false).end()
+                .face(Direction.WEST).uvs(0.0F, 0.0F, 64.0F, 16.0F).texture("#chain").end()
+                .face(Direction.EAST).uvs(0.0F, 0.0F, 64.0F, 16.0F).texture("#chain").end().end()
+                .element().from(6.5F, 13.5F, 0.0F).to(9.5F, 13.5F, 16.0F)
                 .shade(false)
-                .face(Direction.UP).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#chain").end()
-                .face(Direction.DOWN).uvs(0.0F, 0.0F, 16.0F, 16.0F).texture("#chain").end().end());
-
+                .face(Direction.UP).uvs(0.0F, 0.0F, 16.0F, 64.0F).texture("#chain").end()
+                .face(Direction.DOWN).uvs(0.0F, 0.0F, 16.0F, 64.0F).texture("#chain").end().end());
         blockItem(TolkienBlocks.STAIRS_MORGULIRON);
         blockItem(TolkienBlocks.SLAB_MORGULIRON);
         blockItem(TolkienBlocks.PRESSURE_PLATE_MORGULIRON);

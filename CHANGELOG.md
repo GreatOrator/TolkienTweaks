@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The chain fence's chain vanished at eye level, so its chain is a band on two crossed planes now.** The first side
+          model turned two flat bars 45 degrees about the run, and from a level view the bars were seen edge on and drew
+          nothing. The chain is one upright plane and one flat plane across the rail now, both from the game's chain
+          texture, so one of them faces the viewer from any side. **Verified:** `compileJava` and `runData` exit 0.
+          **Not seen in a world:** the owner's screenshots showed the fault; this shape has not been drawn yet.
+
 - **The chain fence drew magenta where its chain should be, and its item showed one post; both now draw.** The game
           renamed the chain texture to `minecraft:block/iron_chain` in this version, and the side model still asked for
           `minecraft:block/chain`, so it found no texture. Its item is a small fence now: two posts joined by the same
