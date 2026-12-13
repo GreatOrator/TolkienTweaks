@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Half of the chain fence's boxes had no top or bottom. A fence part turn of 180 degrees locked its texture to the
+          world, so that half read another corner of the chain tile, where only the sides are drawn.** The states are
+          written without that lock now and every part reads the same part of the tile, so both halves of a box draw all
+          six faces. **Verified:** `compileJava` and `runData` exit 0. **Not seen in a world:** the owner's screenshot
+          showed the missing faces.
+
 - **The chain fence's links are small boxes now, so they draw from every side.** A flat strip of chain vanished when the
           owner looked along the fence, and its back face read the texture the other way round, so the two sides did not
           match. Each connection draws a 3 by 3 by 8 box of the game's chain texture from the post's middle to the block's

@@ -5,6 +5,8 @@ import com.greatorator.tolkienmobs.block.custom.*;
 import com.greatorator.tolkienmobs.datagen.helpers.BlockModelBuilders;
 import com.greatorator.tolkienmobs.init.TolkienBlocks;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.PipeBlock;
+import com.greatorator.tolkienmobs.datagen.modelgen.MultiPartBlockStateBuilder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.*;
@@ -79,11 +81,24 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
                 .element().from(6.5F, 12.0F, 0.0F).to(9.5F, 15.0F, 8.0F)
                 .face(Direction.WEST).uvs(0.0F, 1.0F, 6.0F, 4.0F).texture("#chain").end()
                 .face(Direction.EAST).uvs(6.0F, 1.0F, 0.0F, 4.0F).texture("#chain").end()
-                .face(Direction.UP).uvs(0.0F, 0.0F, 3.0F, 6.0F).texture("#chain").end()
-                .face(Direction.DOWN).uvs(0.0F, 6.0F, 3.0F, 0.0F).texture("#chain").end()
+                .face(Direction.UP).uvs(0.0F, 1.0F, 6.0F, 4.0F).texture("#chain").end()
+                .face(Direction.DOWN).uvs(6.0F, 1.0F, 0.0F, 4.0F).texture("#chain").end()
                 .face(Direction.NORTH).uvs(0.0F, 1.0F, 3.0F, 4.0F).texture("#chain").end()
                 .face(Direction.SOUTH).uvs(0.0F, 1.0F, 3.0F, 4.0F).texture("#chain").end().end();
-        fourWayBlock((FenceBlock) TolkienBlocks.CHAIN_FENCE.get(), chainFencePost, chainFenceSide);
+        // The fence's states are written here and not with fourWayBlock, because fourWayBlock locks a part's texture
+        // coordinates to the world. A part turned 180 degrees then reads another corner of the chain texture, so half
+        // the chain lost its top and bottom faces. Without the lock every part reads the same part of the tile.
+        MultiPartBlockStateBuilder chainFenceStates = getMultipartBuilder(TolkienBlocks.CHAIN_FENCE.get());
+        chainFenceStates.part().modelFile(chainFencePost).addModel().end();
+        PipeBlock.PROPERTY_BY_DIRECTION.forEach((direction, property) -> {
+            if (direction.getAxis().isHorizontal()) {
+                chainFenceStates.part()
+                        .modelFile(chainFenceSide)
+                        .rotationY((((int) direction.toYRot()) + 180) % 360)
+                        .addModel()
+                        .condition(property, true);
+            }
+        });
         // The item icon is a small fence: two posts like the game's fence icon, joined by one link of the same chain
         // between them, so it reads as a fence in the hot bar and not as a lone post.
         simpleBlockItem(TolkienBlocks.CHAIN_FENCE.get(), models().withExistingParent("chain_fence_inventory", "block/block")
@@ -108,8 +123,8 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
                 .element().from(6.5F, 12.0F, 4.0F).to(9.5F, 15.0F, 12.0F)
                 .face(Direction.WEST).uvs(0.0F, 1.0F, 6.0F, 4.0F).texture("#chain").end()
                 .face(Direction.EAST).uvs(6.0F, 1.0F, 0.0F, 4.0F).texture("#chain").end()
-                .face(Direction.UP).uvs(0.0F, 0.0F, 3.0F, 6.0F).texture("#chain").end()
-                .face(Direction.DOWN).uvs(0.0F, 6.0F, 3.0F, 0.0F).texture("#chain").end()
+                .face(Direction.UP).uvs(0.0F, 1.0F, 6.0F, 4.0F).texture("#chain").end()
+                .face(Direction.DOWN).uvs(6.0F, 1.0F, 0.0F, 4.0F).texture("#chain").end()
                 .face(Direction.NORTH).uvs(0.0F, 1.0F, 3.0F, 4.0F).texture("#chain").end()
                 .face(Direction.SOUTH).uvs(0.0F, 1.0F, 3.0F, 4.0F).texture("#chain").end().end());
         blockItem(TolkienBlocks.STAIRS_MORGULIRON);
