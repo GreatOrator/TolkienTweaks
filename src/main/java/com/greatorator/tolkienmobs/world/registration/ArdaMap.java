@@ -1498,7 +1498,10 @@ public final class ArdaMap {
     // The south edge came in from -7,450 on 13 December 2026: the 136 shelf's rim runs at z -7,472 to -7,476 over
     // the bank's width, so the bank's foot stood 25 blocks past the rim and the ring's walk went in along its face
     // to reach it. At -7,480 the whole foot stands inside the flat.
-    private static final int CARN_BANK_SOUTH = -7480;
+    // The south edge came in further, from -7,480 to -7,492, on the owner's look at it in a world on 13 December
+    // 2026: at -7,480 the foot still lay on the path that runs round the shelf's rim at -7,472 to -7,476 and the
+    // ring's turn was cut off there. At -7,492 the edge path keeps sixteen blocks of flat to itself.
+    private static final int CARN_BANK_SOUTH = -7492;
     private static final int CARN_BANK_MIDDLE = 4496;
     private static final int CARN_BANK_FOOT = 136;
     /**
@@ -1512,7 +1515,7 @@ public final class ArdaMap {
     private static final int[][] CARN_BANK_ROWS = {
             {-7521, 137, 14},
             {-7510, 147, 52},
-            {-7480, 137, 32}};
+            {-7492, 137, 32}};
 
     private static int carnBank(int blockX, int blockZ, int ground) {
         if (blockX < CARN_BANK_WEST || blockX > CARN_BANK_EAST

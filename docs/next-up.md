@@ -605,6 +605,12 @@ and the shelf's water are left alone, and `carnMound`'s terraces still come last
 mound's east flank also came in from 4,257 to 4,235, because Balchorth's rim wanders in to about 4,251 and the
 flank's foot met it.
 
+**Gath Wor's bank's south edge comes in to -7,492, 13 December 2026.** The owner's look in a world showed the bank's
+foot still on the path round the shelf's rim at z -7,472 to -7,476, with the ring's turn cut off there. The south
+edge came in twelve, from -7,480 to -7,492, so the edge path keeps sixteen blocks of flat to itself. **Verified:**
+`compileJava` exits 0, and `ardaSample` at x 4,496 reads 137 at -7,520, the 147 crest at -7,510, and 136 again from
+-7,490 out to the rim. **Not seen in a world yet.**
+
 **Balchorth's mound moves ten blocks north at its first length, 13 December 2026.** The owner saw the hill's south
 end come in ten blocks as the wrong end: the ring still walked round the mound's own face on the side the wall needs,
 so the hill stands ten north of where it was drawn and has its first 183 rows back - the box runs -7,614 to -7,432,

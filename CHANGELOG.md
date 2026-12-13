@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Gath Wor's bank's south edge comes in to -7,492.** The owner saw the foot still on the path round the shelf's rim at
+          z -7,472 to -7,476, with the ring's turn cut off. The edge path now keeps sixteen blocks of flat. **Verified:**
+          `compileJava` exits 0, and `ardaSample` at x 4,496 reads 137 at -7,520, 147 at the -7,510 crest and 136 from
+          -7,490 out to the rim. **Not seen in a world yet.**
+
 - **Balchorth's mound moves ten blocks north at its first length.** The owner called the south end coming in the wrong
           end: the ring still walked round the mound's own face on the side the wall needs. The box now runs -7,614 to
           -7,432 - the 183 rows it had from -7,604 to -7,422 - so the south end's ten rows are back and the north end takes
