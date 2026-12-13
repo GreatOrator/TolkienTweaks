@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The chain fence's two halves met on a thin row of the chain texture, so each gap looked broken; they meet on a solid
+          link row now.** The chain texture is a zigzag whose first row holds two pixels, so the seam between two neighbours
+          drew almost nothing and the pattern did not read as one chain. Both ends of a link sit on a solid row now, so the
+          halves meet as a link joint. **Verified:** `compileJava` and `runData` exit 0. **Not seen in a world:** the
+          owner's screenshots showed the seam.
+
 - **The chain fence's chain showed on the far side of its post and stopped half way across a gap, so each connection
           draws one link now.** The block drew the chain across its whole width, so the half that belongs to the far side
           of the post showed too, two neighbours put their halves on the same side, and a line of three doubled one link.

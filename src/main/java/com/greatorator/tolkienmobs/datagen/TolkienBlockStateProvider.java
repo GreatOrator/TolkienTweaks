@@ -81,8 +81,8 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
                 .element().from(5.0F, 12.0F, 0.0F).to(11.0F, 12.0F, 8.0F)
                 .rotation().origin(8.0F, 12.0F, 8.0F).axis(Direction.Axis.Z).angle(90.0F).rescale(false).end()
                 .shade(false)
-                .face(Direction.UP).uvs(0.0F, 0.0F, 6.0F, 8.0F).texture("#chain").end()
-                .face(Direction.DOWN).uvs(6.0F, 0.0F, 0.0F, 8.0F).texture("#chain").end().end();
+                .face(Direction.UP).uvs(0.0F, 9.0F, 6.0F, 1.0F).texture("#chain").end()
+                .face(Direction.DOWN).uvs(6.0F, 9.0F, 0.0F, 1.0F).texture("#chain").end().end();
         fourWayBlock((FenceBlock) TolkienBlocks.CHAIN_FENCE.get(), chainFencePost, chainFenceSide);
         // The item icon is a small fence: two posts like the game's fence icon, joined by one link of the same chain
         // between them, so it reads as a fence in the hot bar and not as a lone post. The chain runs from the inner face
@@ -109,8 +109,8 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
                 .element().from(5.0F, 12.0F, 4.0F).to(11.0F, 12.0F, 12.0F)
                 .rotation().origin(8.0F, 12.0F, 8.0F).axis(Direction.Axis.Z).angle(90.0F).rescale(false).end()
                 .shade(false)
-                .face(Direction.UP).uvs(0.0F, 0.0F, 6.0F, 8.0F).texture("#chain").end()
-                .face(Direction.DOWN).uvs(6.0F, 0.0F, 0.0F, 8.0F).texture("#chain").end().end());
+                .face(Direction.UP).uvs(0.0F, 9.0F, 6.0F, 1.0F).texture("#chain").end()
+                .face(Direction.DOWN).uvs(6.0F, 9.0F, 0.0F, 1.0F).texture("#chain").end().end());
         blockItem(TolkienBlocks.STAIRS_MORGULIRON);
         blockItem(TolkienBlocks.SLAB_MORGULIRON);
         blockItem(TolkienBlocks.PRESSURE_PLATE_MORGULIRON);
