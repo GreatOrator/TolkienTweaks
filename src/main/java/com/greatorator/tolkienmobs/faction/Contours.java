@@ -57,7 +57,7 @@ public final class Contours {
     public static final int REACH = 48;
     /** The most columns a rim may have and still be laid in one call. */
     public static final int MOST = 4096;
-    /** The furthest the ground is read for a shelf's rim, in blocks each way from the two points. */
+    /** Furthest the ground is read for a shelf's rim, in blocks each way from the two points. */
     private static final int MOST_REACH = 448;
     /**
      * How far a ring is read from its one point, in blocks: a rim that runs past this is refused, and a player who walks
@@ -953,7 +953,7 @@ public final class Contours {
         return state;
     }
 
-    /** The way one face of a wall looks: its outside when {@code side} is -1, its inside when it is 1. */
+    /** The way one face of a wall looks: it's outside when {@code side} is -1, it's inside when it is 1. */
     private static Direction face(Stop stop, int side) {
         int x = stop.inwardX() * side;
         int z = stop.inwardZ() * side;
