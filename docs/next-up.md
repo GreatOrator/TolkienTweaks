@@ -572,12 +572,16 @@ between them and the wall's own run over the region's edges, which the first cle
 **The second clear is not copied,** by the owner's ask: the only thing that had generated between the two was the
 castle.
 
-**The wall flags came out with the ground, 13 December 2026.** `contour_marks.dat` held the five Carn Dum lines as
-already stood - the curtain, the south-west run and the four rings - and a line written there is never laid again,
-which is why the walls did not come back on the cleared ground. Those five notes came out, and with them the seven
-wall records in `sites.dat`: the three palisade pieces, the wall gate, the wall run, the wall corner and the tower.
-Both files are copied into `run/carn-dum-region-backup-2026-12-13` first. **In the world:** walk near each ring and
-the pass stands it again; nothing is laid from this desk.
+**The wall flags came out with the ground, 13 December 2026, and the five that a run wrote back are out again.**
+`contour_marks.dat` held the five Carn Dum lines as already stood - the curtain and the four rings - and a line written
+there is never laid again, which is why the walls do not come back on cleared ground. Those notes came out at 03:31,
+and with them the seven wall records in `sites.dat`: the three palisade pieces, the wall gate, the wall run, the wall
+corner and the tower. The run that ended at 04:11 then stood the rings on the old ground - `Contours` logged a wall
+five times, 33 to 103 columns left alone where the ground under them was gone - and wrote all five lines back, and the
+clear that followed took those chunks. So the ground is new and the marks were not: the 04:23 run loaded it and laid no
+wall. The five lines came out again at 04:40, and the file before that write is
+`run/carn-dum-region-backup-2026-12-13/contour_marks-before-20261213-0440.dat`. `sites.dat` still holds no wall
+record. **In the world:** walk near each ring and the pass stands it again; nothing is laid from this desk.
 
 **Every other record of a build on that ground came out too, 13 December 2026.** 39 records left `sites.dat`, which
 is every record whose centre is inside the cleared box: the castle, the bridge, the barracks, the storehouse, the

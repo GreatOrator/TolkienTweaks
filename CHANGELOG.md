@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Carn Dum wall flags are out again, after a run wrote them back.** `contour_marks.dat` was cleared at 03:31, and
+          the run that ended at 04:11 stood the rings on the old ground and wrote all five lines back - the curtain and the
+          four rings. The region clear that followed took those chunks, so the 04:23 run loaded the new ground and laid no
+          wall, because a line written there is never laid again. The five lines came out again at 04:40; the file before
+          that write is `run/carn-dum-region-backup-2026-12-13/contour_marks-before-20261213-0440.dat`, and the read-back
+          says 5 rows, 5 dropped, 0 left. `sites.dat` still holds no wall record, and no other line was touched. **Not seen
+          in a world:** no pass has run since, so the walls standing again is not seen yet.
+
 - **Each shelf is a level floor to its rim now, so the wall keeps to the ring.** `carnShelfGround` filled a lower pad's
           flat where the drawing was lower and cut it only where the shelf's own mass was kept and dry, so a hill the fill
           never reached stood inside the shelf as an island of the wall's own level, and `Contours.trace` read that island's
