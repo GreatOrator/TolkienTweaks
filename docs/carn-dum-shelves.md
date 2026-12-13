@@ -112,6 +112,10 @@ hold must keep a street of 20%,** one barracks moves outside the ring and the sh
 **The third storehouse has no ground in the yard.** Two stand in the back block's east side, and the third stands
 beside the gate, outside the front row, which is where a store for the road's goods belongs.
 
+**The sheet.** `docs/images/carn-dum-urugarth-rows.png` draws the rows on the yard's ground, 8 pixels to the block,
+north up: `python tools/carn_urugarth_plan.py` writes it. The tool holds the rectangles above and checks each piece
+against its footprint, so the sheet cannot drift from this page.
+
 **Not placed.** No block of these rows has been laid, and the rectangles are the yard's own numbers, not a walk of the
 ground.
 

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Urugarth's rows have a sheet: `docs/images/carn-dum-urugarth-rows.png`.** It draws the yard at 8 pixels to the block,
+          north up: the front row's gatehouse and two towers on the wall's line, six houses touching behind it, the street,
+          three turned barracks in the back block with two storehouses beside them, the third storehouse by the gate, and the
+          walkway. `python tools/carn_urugarth_plan.py` writes it, and the tool checks every rectangle against its piece's
+          footprint so the sheet cannot drift from the page. **Verified:** the tool's checks pass and the picture is looked
+          at. **Not seen in a world:** nothing is placed.
+
 - **The place to pick the work up is written at the top of `docs/next-up.md`.** It says what is done - the chain fence block
           and the cut piece, the five-shelf plan with every footprint, Himbar's plots and Urugarth's rows - what comes next
           (rows for the castle town, Balchorth and Gath Wor, the two roads, then placement one row at a time), and the two

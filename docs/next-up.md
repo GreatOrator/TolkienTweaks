@@ -558,8 +558,10 @@ the rule's 45%, because a hold is a walled yard and takes none of the rule's 35%
 beside the gate, outside the front row. If a hold must keep a street of 20%, one barracks moves outside the ring and its
 count falls by three units.
 
-**Where the work is.** `docs/carn-dum-shelves.md` holds the plan and Urugarth's rows. `tools/carn_himbar_plan.py` and
-`tools/carn_himbar_plots.py` are the Himbar pass the rows follow. The yard's own numbers and the ring's gates are in
+**Where the work is.** `docs/carn-dum-shelves.md` holds the plan and Urugarth's rows, and
+`docs/images/carn-dum-urugarth-rows.png` draws those rows on the yard's ground. `tools/carn_himbar_plan.py` and
+`tools/carn_himbar_plots.py` are the Himbar pass the rows follow, and `tools/carn_urugarth_plan.py` draws
+Urugarth's sheet. The yard's own numbers and the ring's gates are in
 this file's 12 December entries. **All of it is committed and nothing is pushed.**
 
 **Carn Dum's five shelves have a plan, 13 December 2026: `docs/carn-dum-shelves.md`.** It divides the 132 pieces by
