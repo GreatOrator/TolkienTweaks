@@ -112,6 +112,14 @@ and the block space its line holds. `docs/images/carn-dum-pieces.png` is every o
 labelled. `docs/images/carn-dum-urugarth-plan.png` is the plan on the shelf. `tools/carn_urugarth_shelf.py` draws the
 first and third from the save, and `tools/carn_dum_pieces.py` the second from the files.
 
+**Placing the pieces in an image editor.** `python tools/carn_dum_pieces.py --tiles 3` writes one PNG for each
+piece into `docs/images/carn-dum-tiles/`. Each file is the template's own frame at three pixels a block, with a
+see-through background and no border, so the file pasted at 100% on the shelf map puts one block on one 3-pixel
+square. The file's top-left corner is the piece's west and north block. `tiles.txt` in the same folder gives each
+frame's width by depth, where its solid part starts in the frame, its filled columns and its height.
+`docs/images/carn-dum-urugarth-plan-overlay.png` is the plan's boxes alone, see-through, on the map's own canvas,
+so it can be pasted over the map to mark the 18 places.
+
 **Superseded.** The earlier rows put the fort's yard at 116 by 70 with its front at z -7,820. They were drawn before the
 shelf was loaded: the wall's east side leaves a bay outside it, so those rectangles do not lie on this ground. The plan
 above replaces the rows, and the shelf's 18 pieces still stand.

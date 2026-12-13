@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""One image of every Carn Dum template's footprint, labelled.
+"""One image of every Carn Dum template's footprint, and a tile for each piece.
 
-    python tools/carn_dum_pieces.py
+    python tools/carn_dum_pieces.py                # the sheet, one pixel a block
+    python tools/carn_dum_pieces.py --tiles 3      # one file for each piece, three pixels a block
 
 Each tile draws the tight box of the piece's solid blocks from above, north up, coloured by its top
 course. Every piece is drawn at one pixel a block, so the tiles compare by eye; the caption gives the
 width by depth, the filled columns and the height.
+
+--tiles writes the pieces for an image editor, into docs/images/carn-dum-tiles/. A file is the piece's
+width by depth in blocks times the scale, with no border or margin, so a tile pasted at 100% on the
+shelf map (three pixels a block) sits on the map's grid.
 """
+import argparse
 import pathlib
 import sys
 
@@ -18,6 +24,7 @@ import grab_build  # noqa: E402
 
 BASE = ROOT / "src/main/resources/data/tolkienmobs/structure/carndum"
 OUT = ROOT / "docs/images/carn-dum-pieces.png"
+TILES = ROOT / "docs/images/carn-dum-tiles"
 TILE_W, TILE_H = 196, 214
 COLS = 8
 HEAD = 84
@@ -29,7 +36,7 @@ def read_pieces():
     pieces = []
     for path in sorted(BASE.glob("*.nbt")):
         root = grab_build.read_nbt(path.read_bytes())
-        blocks, _ = grab_build.blocks_from_template(root)
+        blocks, size = grab_build.blocks_from_template(root)
         solid = {p: state for p, state in blocks.items() if "air" not in state[0]}
         if not solid:
             continue
@@ -42,7 +49,7 @@ def read_pieces():
         ys = list(columns.values())
         pieces.append(dict(name=path.stem, cols=columns, w=max(xs) - min(xs) + 1,
                            d=max(zs) - min(zs) + 1, low=min(ys), high=max(ys), filled=len(columns),
-                           minx=min(xs), minz=min(zs)))
+                           minx=min(xs), minz=min(zs), wide=size[0], deep=size[2]))
     return pieces
 
 
@@ -53,8 +60,7 @@ def shade(level, low, high):
     return RAMP[max(0, min(len(RAMP) - 1, int(round(step))))]
 
 
-def main():
-    pieces = read_pieces()
+def sheet(pieces):
     rows = (len(pieces) + COLS - 1) // COLS
     path = "C:/Windows/Fonts/consola.ttf"
     font = ImageFont.truetype(path, 12)
@@ -75,15 +81,13 @@ def main():
         ox = (index % COLS) * TILE_W
         oy = HEAD + (index // COLS) * TILE_H
         draw.rectangle([ox + 2, oy + 2, ox + TILE_W - 3, oy + TILE_H - 3], outline=(222, 222, 218))
-        scale = 1
         wide, deep = piece["w"], piece["d"]
         left = ox + (TILE_W - wide) // 2
         top = oy + 10 + (BOX - deep) // 2
         for (x, z), y in piece["cols"].items():
-            px = left + (x - piece["minx"]) * scale
-            py = top + (z - piece["minz"]) * scale
-            draw.rectangle([px, py, px + scale - 1, py + scale - 1],
-                           fill=shade(y, piece["low"], piece["high"]))
+            px = left + (x - piece["minx"])
+            py = top + (z - piece["minz"])
+            draw.rectangle([px, py, px, py], fill=shade(y, piece["low"], piece["high"]))
         draw.rectangle([left - 1, top - 1, left + wide, top + deep], outline=(70, 70, 70))
         draw.text((ox + 6, oy + BOX + 14), piece["name"], font=font, fill=(15, 15, 15))
         draw.text((ox + 6, oy + BOX + 30),
@@ -96,6 +100,41 @@ def main():
               font=small, fill=(60, 60, 60))
     img.save(OUT)
     print("wrote", OUT, img.size, "pieces", len(pieces))
+
+
+def tiles(pieces, scale):
+    """One file for each piece, the template's own frame, so a corner pasted on a block is exact."""
+    TILES.mkdir(parents=True, exist_ok=True)
+    largest = (0, 0)
+    lines = ["%s  %d by %d blocks, footprint at %d, %d in the frame, %d columns, %d high"
+             % (piece["name"], piece["wide"], piece["deep"], piece["minx"], piece["minz"],
+                piece["filled"], piece["high"] - piece["low"] + 1) for piece in pieces]
+    for piece in pieces:
+        img = Image.new("RGBA", (piece["wide"] * scale, piece["deep"] * scale), (0, 0, 0, 0))
+        paint = ImageDraw.Draw(img)
+        for (x, z), y in piece["cols"].items():
+            px = x * scale
+            py = z * scale
+            paint.rectangle([px, py, px + scale - 1, py + scale - 1], fill=shade(y, piece["low"], piece["high"]))
+        img.save(TILES / (piece["name"] + ".png"))
+        largest = max(largest, img.size)
+    (TILES / "tiles.txt").write_text("\n".join(lines) + "\n")
+    print("wrote %d files to %s, %d pixels a block, largest %d by %d"
+          % (len(pieces), TILES, scale, largest[0], largest[1]))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--tiles", type=int, default=0, metavar="SCALE",
+                        help="also write one PNG for each piece at this many pixels a block")
+    parser.add_argument("--no-sheet", action="store_true", help="skip the sheet")
+    args = parser.parse_args()
+
+    pieces = read_pieces()
+    if not args.no_sheet:
+        sheet(pieces)
+    if args.tiles:
+        tiles(pieces, args.tiles)
 
 
 if __name__ == "__main__":

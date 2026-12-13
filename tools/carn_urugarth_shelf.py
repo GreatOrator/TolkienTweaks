@@ -289,25 +289,26 @@ def draw_base(grid, wall, inside):
     return img
 
 
+def plan_box(west, east, north, south):
+    px = LEFT + (west - X0) * SCALE
+    py = TOP + (north - Z0) * SCALE
+    return [px, py, px + (east - west + 1) * SCALE - 1, py + (south - north + 1) * SCALE - 1]
+
+
 def draw_plan(base):
     font, small, big = fonts()
     wide, deep = X1 - X0 + 1, Z1 - Z0 + 1
 
-    def rect(west, east, north, south):
-        px = LEFT + (west - X0) * SCALE
-        py = TOP + (north - Z0) * SCALE
-        return [px, py, px + (east - west + 1) * SCALE - 1, py + (south - north + 1) * SCALE - 1]
-
     overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
     paint = ImageDraw.Draw(overlay)
-    paint.rectangle(rect(4185, 4194, -7860, -7702), fill=(250, 248, 236, 170))
+    paint.rectangle(plan_box(4185, 4194, -7860, -7702), fill=(250, 248, 236, 170))
     for label, west, east, north, south, colour in PLAN:
-        paint.rectangle(rect(west, east, north, south), fill=colour + (120,),
+        paint.rectangle(plan_box(west, east, north, south), fill=colour + (120,),
                         outline=colour + (255,), width=2)
     img = Image.alpha_composite(base.convert("RGBA"), overlay).convert("RGB")
     draw = ImageDraw.Draw(img)
     for label, west, east, north, south, colour in PLAN:
-        box = rect(west, east, north, south)
+        box = plan_box(west, east, north, south)
         width = box[2] - box[0]
         face = small if width < 90 else font
         text = label
@@ -350,6 +351,25 @@ def draw_plan(base):
     return img
 
 
+def draw_overlay():
+    """The plan's boxes alone, transparent, on the map's own canvas, to drop on the map."""
+    font, small, _ = fonts()
+    wide, deep = X1 - X0 + 1, Z1 - Z0 + 1
+    img = Image.new("RGBA", (LEFT + wide * SCALE + RIGHT, TOP + deep * SCALE + BOTTOM), (0, 0, 0, 0))
+    paint = ImageDraw.Draw(img)
+    for label, west, east, north, south, colour in PLAN:
+        box = plan_box(west, east, north, south)
+        paint.rectangle(box, fill=colour + (110,), outline=colour + (255,), width=2)
+        width = box[2] - box[0]
+        face = small if width < 90 else font
+        tx = box[0] + 3
+        ty = box[1] + 3
+        paint.text((tx, ty), label, font=face, fill=(255, 255, 255, 255))
+        paint.text((tx + 1, ty + 1), label, font=face, fill=(20, 20, 20, 255))
+        paint.text((tx + 2, ty + 2), label, font=face, fill=(255, 255, 255, 200))
+    return img
+
+
 def main():
     grid = read_tops()
     wall, inside = inside_of(grid)
@@ -359,8 +379,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     base.save(OUT / "carn-dum-urugarth-shelf.png")
     draw_plan(base).save(OUT / "carn-dum-urugarth-plan.png")
+    draw_overlay().save(OUT / "carn-dum-urugarth-plan-overlay.png")
     print("wrote", OUT / "carn-dum-urugarth-shelf.png")
     print("wrote", OUT / "carn-dum-urugarth-plan.png")
+    print("wrote", OUT / "carn-dum-urugarth-plan-overlay.png")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Carn Dum pieces come as tiles that sit on the shelf map.** `tools/carn_dum_pieces.py --tiles 3` writes one
+          file for each of the 55 pieces into `docs/images/carn-dum-tiles/`, at the map's three pixels a block, in the
+          template's own frame and with a see-through background, so a file pasted at 100% lands on the map's grid; the
+          two padded frames, the tower roof and the trebuchet, are listed in `tiles.txt`. `carn_urugarth_shelf.py` also
+          writes `carn-dum-urugarth-plan-overlay.png`, the plan's boxes alone on the map's canvas, to paste over the map.
+          **Verified:** both tools ran, the plan check reports 0 problems, and a test paste of four tiles plus the overlay
+          on the shelf map lined the tiles up with the boxes. **Not seen in a world:** nothing is placed.
+
 - **Carn Dum's piece sheet is one pixel a block for every piece.** The first sheet scaled each piece to fit its tile, so a
           house and a barracks could not be compared by eye. Every one of the 55 templates is now at the same one-pixel scale,
           with its width by depth, filled columns and height under it. **Verified:** `tools/carn_dum_pieces.py` wrote the
