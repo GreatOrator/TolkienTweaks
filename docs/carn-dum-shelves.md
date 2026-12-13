@@ -127,6 +127,12 @@ the shelf's 30,795. Two things go wrong at true size. If his gaps stay as drawn,
 overlap. And **12 pieces cross the wall**, the east column and the north-west corner. `docs/images/carn-dum-compound-rebuilt.png`
 shows the rebuild, and `tools/carn_compound_rebuild.py` reads the PSD, matches each tile to its piece, and draws it.
 
+**The same compound as a layered file.** `docs/images/carn-dum-compound-true-size.psd` is that rebuild written as a PSD he can
+open: the shelf map at the bottom, then one see-through layer for each of the 39 pieces, named after the piece, its tight box
+at three pixels a block and on the map's grid. `tools/carn_compound_psd.py` matches the tiles again, writes the file, then
+reads it back to check every layer's place and the merged picture. A flat copy sits beside it as
+`carn-dum-compound-true-size.png`.
+
 **Superseded.** The earlier rows put the fort's yard at 116 by 70 with its front at z -7,820. They were drawn before the
 shelf was loaded: the wall's east side leaves a bay outside it, so those rectangles do not lie on this ground. The plan
 above replaces the rows, and the shelf's 18 pieces still stand.

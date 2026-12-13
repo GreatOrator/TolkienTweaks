@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The owner's compound comes back as a layered PSD he can open and go on editing.** `tools/carn_compound_psd.py` reads
+          his shelf PSD, matches the 39 tiles to their pieces, and puts each real piece on the slot he drew, scaled by three
+          about the west and north corner: `docs/images/carn-dum-compound-true-size.psd` holds the map at the bottom and 39
+          see-through layers, each named after its piece and on the map's grid, and a flat copy is
+          `carn-dum-compound-true-size.png`. **Verified:** the tool ran, read the file back and found 40 layers in their
+          places, with every pixel of the merged picture equal. **Not seen in a world:** nothing is placed, and the file has
+          not been opened in the owner's editor.
+
 - **The owner's compound is drawn at the pieces' true size.** His PSD tiles are one pixel a block on a map of three, so
           his picture of 39 pieces is a third of the true size. `tools/carn_compound_rebuild.py` reads the PSD, matches
           every tile to a piece by pixels (all 39 fit at 100%), and draws the arrangement at three times the size:
