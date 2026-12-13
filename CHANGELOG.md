@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar's layout moves onto its shelf, and off the box the wall was pinned round.** The first sheet filled
+          4,446..4,594 by -8,002..-7,888 and only **66% of that ground is the 148 flat**, so a third of the town stood on the
+          bank. `tools/carn_himbar_dense.py` now reads the shelf from `carn_shelf_sheet.ground` - the same field the pads
+          make - and refuses any piece that stands off the 148 flat: the wall's outer faces are 4,511..4,620 by
+          -8,006..-7,894 and the ground inside it is 100% at 148. The layout is **49 pieces, 16 of them bodies**, covering
+          53% of the 9,898 columns inside the wall and 83% with the streets and the wall. Both sheets are redrawn,
+          `docs/images/carn-dum-himbar-dense.png` and `docs/images/carn-dum-himbar-true-size.png`, and the PSD with them.
+          **Verified:** both tools ran, every box and shelf check passed, and the layered file read back with 0 pixels
+          different. **Not seen in a world:** nothing is placed, and `Pins.LINES` still holds the old wall box until the
+          owner moves it.
+
 - **Himbar's dense layout stands at its true size on the town's own ground, as a layered file.**
           `tools/carn_himbar_psd.py` reads the save's own columns and writes `docs/images/carn-dum-himbar-true-size.png` -
           Himbar at three pixels a block, north up, with the 58 pieces cut to their tight boxes on their blocks - plus

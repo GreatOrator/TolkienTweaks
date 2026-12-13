@@ -189,44 +189,54 @@ and the crag's own arithmetic; the ground in a world can differ by the crag's no
 
 ## A dense layout from the same pieces, 13 December 2026
 
-The owner asked for Himbar at the density he laid Urugarth at, from the same kit.
-`docs/images/carn-dum-himbar-dense.png` is that sheet, drawn by `tools/carn_himbar_dense.py`, six pixels to the
-block, on the same drawn ground and with the crag laid over it as the plan sheet is.
+The owner asked for Himbar at the density he laid Urugarth at, from the same kit - and then for it to stay inside
+Himbar's shelf, which the first try did not. `tools/carn_himbar_dense.py` now reads the shelf itself, from the same
+field the pads make (`carn_shelf_sheet.ground`), and refuses any piece that stands off the 148 flat.
+
+**What the shelf gives.** The flat at 148 is a lobe, not the box the wall was pinned round. Where the town stands it
+runs about 4,510..4,620 by -8,006..-7,894, and it narrows to the north. The box the wall's pins hold,
+4,446..4,594 by -8,002..-7,888, is **66% on the flat**: its western third stands on the bank, which is the ground
+the first try put pieces on. The town and its wall now sit on the flat - the wall's outer faces **4,511..4,620 by
+-8,006..-7,894**, six thick, and the ground inside it **4,517..4,614 by -8,000..-7,900** is 100% at 148.
 
 | what | ground | pieces |
 | --- | --- | --- |
-| row 1, its front on the first cross street | 4,452..4,588 by -7,983..-7,963 | 7 |
-| row 2, the market court on its west end | 4,452..4,588 by -7,952..-7,932 | 8 |
-| row 3, the hall and the workshops on the lane | 4,452..4,588 by -7,921..-7,900 | 6 |
-| main street, 10 wide | 4,508..4,517 by -7,983..-7,900 | 6 `carn_road_straight` and 2 arches |
-| cross 1, 10 wide | 4,452..4,588 by -7,962..-7,953 | 11 `carn_road_straight`, turned |
-| cross 2, 10 wide | 4,452..4,588 by -7,931..-7,922 | 11 `carn_road_straight`, turned |
-| the gate | 4,486..4,541 by -8,002..-7,984 | 1 `carn_dum_wall_gate` |
+| row 1, its front on the first cross street | 4,517..4,614 by -8,000..-7,980 | 4 |
+| row 2, the well and the spire in its east court | 4,517..4,614 by -7,969..-7,949 | 5 |
+| row 3, the shops and the barn | 4,517..4,614 by -7,938..-7,922 | 4 |
+| row 4, the hall and a house on the lane | 4,517..4,614 by -7,921..-7,900 | 3 |
+| main street, 10 wide | 4,561..4,570 by -8,000..-7,900 | 8 `carn_road_straight` and 2 arches |
+| cross 1, 10 wide | 4,517..4,614 by -7,979..-7,970 | 8 `carn_road_straight`, turned |
+| cross 2, 10 wide | 4,517..4,614 by -7,948..-7,939 | 8 `carn_road_straight`, turned |
+| the gate | 4,538..4,593 by -8,006..-7,988 | 1 `carn_dum_wall_gate` |
 | four bastions | the wall's corners | 4 `carn_dum_wall_corner` |
 | two farms | south of the south wall | 2 `carn_village_farm` |
 
-**58 pieces, and 21 of them are bodies.** The houses touch wall to wall, as they do in his compound, and the street
-pieces are stepped 13 blocks apart, so neighbours overlap by three or four and read as one road. The bodies cover
-**6,328 of the 13,974 columns inside the wall, 45%**; with the streets, the wall and the bastions the town fills 77%.
-
-**What the tool checks.** Every piece's footprint comes from its own `.nbt` and is turned in its own frame. The sheet
-is refused if two bodies meet, if a body stands outside the wall's inner face, if a street piece leaves its street, or
-if a farm stands inside the wall. The 21 bodies are `carn_dum_house` 4, `carn_town_house_a` 2, `carn_town_house_b` 1,
-`carn_house_timber_a` 3, `carn_house_timber_b` 1, `carn_house_timber_c` 2, `carn_town_hut` 3,
-`carn_dum_storehouse` 1, `carn_barn` 1, `carn_village_tower` 1, `carn_town_well` 1, `carn_plaza_spire` 1 and the
+**49 pieces, and 16 of them are bodies.** The ground inside a wall that stands on the shelf is 98 by 101, smaller
+than the first try's 137 by 103, so the town holds fewer pieces. The bodies cover **5,227 of the 9,898 columns,
+53%**; with the streets, the wall and the bastions the town fills 83%. The bodies are `carn_dum_house` 4,
+`carn_town_house_a` 1, `carn_town_house_b` 1, `carn_house_timber_a` 3, `carn_house_timber_b` 2,
+`carn_house_timber_c` 3, `carn_dum_storehouse` 1, `carn_barn` 1, `carn_town_well` 1, `carn_plaza_spire` 1 and the
 `carn_town_hall`.
 
-**Not seen in a world:** nothing is placed, and no row of this layout is in the code.
+**What the tool checks.** Every piece's footprint comes from its own `.nbt` and is turned in its own frame, and every
+foot of it must stand on the 148 flat. The sheet is refused if two bodies meet, if a body leaves the wall's inner
+face, if a street piece leaves its street, if a farm stands inside the wall, or if any piece stands off the shelf.
+
+**The wall's pins still hold the old box.** `Pins.LINES` has Himbar's north and south sides at z -8,002 and -7,894,
+its returns at x 4,446 and 4,589, and its gate at 4,486; this sheet stands the wall at the new box above. Moving the
+pins moves stone in a world, so it is not done here: the numbers to change are those five lines, the four corners
+and the gate.
 
 ### At true size, on the town's own ground
 
 `docs/images/carn-dum-himbar-true-size.png` is the same layout at the pieces' real size on Himbar's ground: the
 save's own columns, three pixels a block, north up, then every piece cut to its tight box and laid on its block.
 `docs/images/carn-dum-himbar-true-size.psd` is the layered file beside it - the map as the bottom layer and one
-see-through layer for each of the 58 pieces, named after it with its west and north block, so a piece can be
+see-through layer for each of the 49 pieces, named after it with its west and north block, so a piece can be
 dragged. `docs/images/carn-dum-himbar-plan-overlay.png` is the boxes alone on the same canvas, see-through, to
-paste over a map as the compound's overlay is. The dark band is the wall's line the pins already hold, six thick;
-the gate and the four bastions stand on it and are layers of their own. `tools/carn_himbar_psd.py` writes all
-three, and it reads the layered file back to check every layer's place and the merged picture.
+paste over a map as the compound's overlay is. The dark band is the wall this layout stands on the shelf; the gate
+and the four bastions are layers of their own. `tools/carn_himbar_psd.py` writes all three, and it reads the
+layered file back to check every layer's place and the merged picture.
 
 **Not seen in a world:** nothing is placed, and the ground is the save's columns, not a fresh walk.

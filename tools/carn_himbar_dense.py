@@ -25,41 +25,43 @@ import carn_himbar_plan as plan  # noqa: E402
 OUT = ROOT / "docs/images/carn-dum-himbar-dense.png"
 
 # The sheet's ground, six pixels to the block.
-X0, X1, Z0, Z1 = 4375, 4615, -8045, -7840
-SCALE = 6
-# The wall `Pins.EXTRA` holds: outer faces, six thick, and the ground a piece may stand on inside it.
-WALL = (4446, 4594, -8002, -7888)
+X0, X1, Z0, Z1 = 4420, 4700, -8050, -7845
+SCALE = 5
+# Himbar's shelf: the 148 flat its pad makes. The wall stands on the flat and the whole town inside it, so the
+# two are measured, not copied: `carn_shelf_sheet.ground` is the field the mod's pads read.
+SHELF = (4490, -8030, 180, 180)   # the window the shelf is read over, and the level it stands at
+SHELF_LEVEL = 148
+# The wall: outer faces, six thick, and the ground a piece may stand on inside it.
+WALL = (4511, 4620, -8006, -7894)
 THICK = 6
-INNER = (4452, 4588, -7996, -7895)
-GATE = (4486, -8002)
-BASTIONS = [(4446, -8002), (4577, -8002), (4446, -7905), (4577, -7905)]
+INNER = (4517, 4614, -8000, -7900)
+GATE = (4538, -8006)
+BASTIONS = [(4511, -8006), (4603, -8006), (4511, -7911), (4603, -7911)]
 # The streets: a name, and the ground it holds. The main street is ten wide, which is the road kit's width.
-STREETS = {"main street": (4508, 4517, -7983, -7900),
-           "cross 1": (4452, 4588, -7962, -7953),
-           "cross 2": (4452, 4588, -7931, -7922),
-           "lane": (4452, 4588, -7900, -7895)}
+STREETS = {"main street": (4561, 4570, -8000, -7900),
+           "cross 1": (4517, 4614, -7979, -7970),
+           "cross 2": (4517, 4614, -7948, -7939)}
 CROSS = ["cross 1", "cross 2"]
-CROSS_NORTH = -7962
+CROSS_NORTH = -7979
 
-# The rows, north to south: three bands 21 deep with a ten-wide street between each pair, and the lane.
+# The rows, north to south, on the ground the shelf really gives: four bands with a ten-wide street between each
+# pair of the first three, the hall closing the south row. The main street is ten wide down the middle.
 BODIES = [
     # row 1, its front on the first cross street
-    ("carn_dum_house", 4452, -7983, 90), ("carn_house_timber_a", 4474, -7983, 0),
-    ("carn_house_timber_a", 4490, -7983, 0),
-    ("carn_town_house_a", 4518, -7983, 0), ("carn_town_house_b", 4538, -7983, 0),
-    ("carn_house_timber_c", 4553, -7983, 0), ("carn_town_hut", 4571, -7983, 0),
-    # row 2, the market court on its west end
-    ("carn_dum_house", 4452, -7952, 0), ("carn_town_well", 4472, -7952, 0),
-    ("carn_plaza_spire", 4486, -7952, 0), ("carn_town_hut", 4493, -7952, 0),
-    ("carn_house_timber_b", 4518, -7952, 0), ("carn_dum_house", 4538, -7952, 90),
-    ("carn_house_timber_a", 4559, -7952, 0), ("carn_village_tower", 4575, -7952, 0),
-    # row 3, the hall and the workshops on the lane
-    ("carn_dum_house", 4452, -7921, 0), ("carn_house_timber_c", 4471, -7921, 0),
-    ("carn_dum_storehouse", 4489, -7921, 0),
-    ("carn_town_hall", 4518, -7921, 0), ("carn_barn", 4553, -7921, 0),
-    ("carn_town_hut", 4572, -7921, 0),
+    ("carn_dum_house", 4517, -8000, 0), ("carn_house_timber_b", 4536, -8000, 0),
+    ("carn_town_house_a", 4571, -8000, 0), ("carn_house_timber_c", 4591, -8000, 0),
+    # row 2, the well and the spire in the east end's court
+    ("carn_house_timber_a", 4517, -7969, 0), ("carn_dum_house", 4533, -7969, 0),
+    ("carn_town_house_b", 4571, -7969, 0), ("carn_town_well", 4587, -7969, 0),
+    ("carn_plaza_spire", 4600, -7969, 0),
+    # row 3, shops, and a barn on its east end
+    ("carn_house_timber_a", 4517, -7938, 0), ("carn_dum_storehouse", 4534, -7938, 0),
+    ("carn_house_timber_a", 4571, -7938, 0), ("carn_barn", 4587, -7938, 0),
+    # row 4, the hall and a house on the lane
+    ("carn_town_hall", 4517, -7921, 0),
+    ("carn_dum_house", 4571, -7921, 0), ("carn_house_timber_c", 4590, -7921, 0),
 ]
-OUTSIDE = [("carn_village_farm", 4460, -7878, 0), ("carn_village_farm", 4540, -7878, 0)]
+OUTSIDE = [("carn_village_farm", 4520, -7878, 0), ("carn_village_farm", 4590, -7878, 0)]
 
 
 def pieces():
@@ -100,12 +102,13 @@ def place(name, west, north, turn):
 
 def streets():
     """The street pieces: the road kit the compound uses, stepped so neighbours overlap by three or four blocks."""
-    rows = [("carn_road_straight", STREETS["main street"][0], north, 0) for north in range(-7983, -7910, 13)]
+    rows = [("carn_road_straight", STREETS["main street"][0], north, 0)
+            for north in [-8000, -7987, -7974, -7961, -7948, -7935, -7922, -7915]]
     for name in CROSS:
-        for west in list(range(4452, 4574, 13)) + [4573]:
+        for west in list(range(4517, 4600, 13)) + [4599]:
             rows.append(("carn_road_straight", west, STREETS[name][2], 90))
-    rows.append(("carn_road_arch_point", STREETS["main street"][0] - 3, CROSS_NORTH + 2, 0))
-    rows.append(("carn_road_arch_point", STREETS["main street"][0] - 3, CROSS_NORTH + 30, 0))
+    rows.append(("carn_road_arch_point", STREETS["main street"][0] - 3, CROSS_NORTH + 5, 0))
+    rows.append(("carn_road_arch_point", STREETS["main street"][0] - 3, CROSS_NORTH + 34, 0))
     return rows
 
 
@@ -117,8 +120,36 @@ def inside(box, rect):
     return rect[0] <= box[0] and box[1] <= rect[1] and rect[2] <= box[2] and box[3] <= rect[3]
 
 
+def shelf_heights():
+    """The ground the mod's pads make, as `carn_shelf_sheet` reads it: the level every foot of the town must stand on."""
+    import carn_shelf_sheet as field
+    x0, z0, wide, deep = SHELF
+    drawn, made, shelf, height, water = field.ground(x0, z0, wide, deep)
+    return x0, z0, height
+
+
 def check(bodies, street, farms):
     faults = 0
+    x0, z0, height = shelf_heights()
+
+    def on_shelf(piece):
+        off = 0
+        for (x, z) in piece["cols"]:
+            wx, wz = piece["west"] + x, piece["north"] + z
+            if not (x0 <= wx < x0 + height.shape[1] and z0 <= wz < z0 + height.shape[0]):
+                off += 1
+            elif height[wz - z0, wx - x0] != SHELF_LEVEL:
+                off += 1
+        return off
+
+    for piece in bodies + street:
+        if "arch" in piece["name"]:
+            continue
+        off = on_shelf(piece)
+        if off:
+            print("fault: %s at %d, %d stands off the shelf on %d columns"
+                  % (piece["name"], piece["west"], piece["north"], off))
+            faults += 1
     for body in bodies:
         if not inside(body["box"], INNER):
             print("fault: %s at %d, %d stands outside the wall: %s" % (body["name"], body["west"], body["north"],
@@ -278,26 +309,25 @@ def main():
     def label(text, x, z, fill=(34, 26, 20), face=None):
         d.text(px(x, z), text, font=face or tiny, fill=fill)
 
-    label("gate", 4506, -7994, (250, 240, 228), font)
-    label("main street", 4509, -7976)
-    label("cross 1", 4455, -7961)
-    label("cross 2", 4455, -7930)
-    label("market", 4472, -7949)
-    label("hall", 4522, -7916)
-    label("lane", 4455, -7899)
-    label("farm", 4461, -7877)
-    label("farm", 4541, -7877)
+    label("gate", 4543, -8001, (250, 240, 228), font)
+    label("main street", 4561, -7976)
+    label("cross 1", 4520, -7976)
+    label("cross 2", 4520, -7945)
+    label("market", 4589, -7964)
+    label("hall", 4522, -7917)
+    label("farm", 4522, -7874)
+    label("farm", 4592, -7874)
 
     total = len(bodies) + len(street) + len(farms) + 1 + len(BASTIONS)
     covered = sum(p["wide"] * p["deep"] for p in bodies)
     ground = (INNER[1] - INNER[0] + 1) * (INNER[3] - INNER[2] + 1)
-    d.text((20, 12), "Himbar - a dense layout from Urugarth's own pieces, six pixels to the block",
+    d.text((20, 12), "Himbar - a dense layout from Urugarth's own pieces, five pixels to the block",
            font=big, fill=(38, 30, 24))
     d.text((20, 38), "wall x %d..%d by z %d..%d, 149 by 115 | gate at %d in the north wall | %d pieces: %d bodies, "
                      "%d street pieces of the road kit, the gate and 4 bastions"
            % (x0, x1, z0, z1, GATE[0], total, len(bodies), len(street)), font=small, fill=(78, 68, 62))
-    rows = ["Three rows of houses touch wall to wall, 21 deep, with two ten-wide cross streets of the same road kit "
-            "and a lane behind the hall.",
+    rows = ["Four rows of houses touch wall to wall, 21 and 22 deep, with two ten-wide cross streets of the same road "
+            "kit and the hall closing the south row.",
             "The bodies cover %d of the %d columns inside the wall, %d%%; with the streets, the wall and the "
             "bastions the town uses %d%%." % (covered, ground, round(100 * covered / ground),
                                               round(100 * (covered + sum((r[1] - r[0] + 1) * (r[3] - r[2] + 1)

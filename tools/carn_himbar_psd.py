@@ -31,7 +31,7 @@ OUT = ROOT / "docs/images/carn-dum-himbar-true-size.psd"
 FLAT = ROOT / "docs/images/carn-dum-himbar-true-size.png"
 OVERLAY = ROOT / "docs/images/carn-dum-himbar-plan-overlay.png"
 
-WINDOW = (4405, 4640, -8050, -7835)
+WINDOW = (4460, 4705, -8055, -7830)
 SCALE = 3
 LEFT, TOP, RIGHT, BOTTOM = 56, 104, 46, 140
 MISSING = (206, 204, 198)
@@ -133,7 +133,7 @@ def draw_map(grid):
 
     d.text((LEFT, 10), "Himbar, 13 December 2026 - the dense layout at the pieces' true size",
            font=big, fill=(15, 15, 15))
-    d.text((LEFT, 32), "three pixels a block, north up | 58 pieces of Urugarth's own kit, each on its own layer",
+    d.text((LEFT, 32), "three pixels a block, north up | Urugarth's own kit, each piece on its own layer",
            font=small, fill=(50, 50, 50))
     legend = [("snow", (240, 244, 250)), ("water", (47, 111, 179)), ("grass", (127, 174, 85)),
               ("rock", (139, 139, 139)), ("wall", shelf.WALL), ("timber", (176, 122, 63))]
