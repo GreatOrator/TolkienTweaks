@@ -6,8 +6,9 @@ barrow a course low, is lifted in the table now: `CarnUrugarth.Lot` carries the 
 lifted lot is laid again on the course it asks for. Himbar is next. `docs/carn-dum-himbar.md` has the town on its drawn ground and on the shelf, and
 `docs/images/carn-dum-himbar-dense.png` is the layout asked for, at his compound's density and **packed onto the
 shelf the world raises**: the 148 flat is a round lobe, the ring wall the save shows stands on its rim with its gate
-in the south, and every foot of every piece is kept two blocks clear of that stone. It is 129 pieces - 39 bodies and
-90 street pieces - in six rows either side of a main street that runs down to the gate. It is a drawing: no Himbar
+in the south, and every foot of every piece is kept two blocks clear of that stone. It is 159 pieces - 39 bodies and
+120 street pieces - in six rows either side of a main street that runs down to the gate, with a cross where the
+streets meet and a T in front of the gate. It is a drawing: no Himbar
 lot, plot or pin has changed, and the wall's pinned box, 66% on the flat, stays as it is until the owner moves or
 drops it. The same layout is at true size on the shelf in `docs/images/carn-dum-himbar-true-size.png`, with one
 see-through layer for each piece in the PSD beside it.

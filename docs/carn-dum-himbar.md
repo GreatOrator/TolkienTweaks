@@ -25,12 +25,16 @@ blocks clear of it.
 | row 4 | 4,502..4,648 by -7,927..-7,907 | 7 |
 | row 5 | 4,487..4,667 by -7,896..-7,876 | 9 |
 | row 6, the widest, on the south side | 4,452..4,663 by -7,865..-7,845 | 11 |
-| main street, 10 wide, north to south | 4,530..4,539 by -8,020..-7,835 | 15 `carn_road_straight` and 2 arches |
-| six cross streets, 10 wide | one after each row | 73 `carn_road_straight`, turned |
+| main street, 10 wide, north to south | 4,530..4,539 by -8,020..-7,835 | `carn_road_straight`, two arch points |
+| six cross streets, 10 wide | one after each row | straights, with a `carn_road_cross` at each meeting |
+| the T in front of the gate | 4,524..4,539 by -7,844..-7,829 | one `carn_road_t`, bar on the forecourt, stem at the gate |
 | the forecourt at the ring's gate | 4,430..4,668 by -7,844..-7,835 | paving only |
 
-**129 pieces, and 39 of them are bodies.** The rows touch wall to wall, as they do in his compound, and the street
-pieces are stepped 13 blocks apart, so neighbours overlap by three and read as one road. The bodies cover **11,810
+**159 pieces, and 39 of them are bodies.** The rows touch wall to wall, as they do in his compound, and the road
+pieces overlap on purpose, as his do: the straights are 16 long and step 10 apart, so neighbours share six blocks
+and read as one road. A `carn_road_cross` sits over each meeting of the main street and a cross street, and a
+`carn_road_t` closes the roads off in front of the gate, its bar on the forecourt and its stem pointed at the gate.
+The road is 111 straights, 6 crosses, 1 T and 2 arch points. The bodies cover **11,810
 of the 40,275 columns the flat holds in this window, 29%** - less of the flat because the flat reaches outside the
 ring, and every foot of the town is inside it.
 
@@ -51,7 +55,7 @@ in a world, so it is not done here.
 `docs/images/carn-dum-himbar-true-size.png` is the same layout at the pieces' real size on the shelf: the save's
 own columns, three pixels a block, north up, the ring wall and all, then every piece cut to its tight box and laid
 on its block. `docs/images/carn-dum-himbar-true-size.psd` is the layered file beside it - the map as the bottom
-layer and one see-through layer for each of the 129 pieces, named after it with its west and north block, so a
+layer and one see-through layer for each of the 159 pieces, named after it with its west and north block, so a
 piece can be dragged. `docs/images/carn-dum-himbar-plan-overlay.png` is the boxes alone on the same canvas,
 see-through, to paste over a map as the compound's overlay is. `tools/carn_himbar_psd.py` writes all three, and it
 reads the layered file back to check every layer's place and the merged picture.

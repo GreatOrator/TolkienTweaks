@@ -63,9 +63,10 @@ and the well make **27**. The shelf needs **8 more**: 2 farms, 2 barns, 2 towers
 deep do not, and the eight pieces outside the wall are what the bands cannot take.
 
 **A denser layout, 13 December 2026.** `docs/images/carn-dum-himbar-dense.png`, from
-`tools/carn_himbar_dense.py`, packs the shelf itself with **129 pieces of the same kit** - 39 bodies and 90 street
+`tools/carn_himbar_dense.py`, packs the shelf itself with **159 pieces of the same kit** - 39 bodies and 120 street
 pieces: six rows that touch wall to wall, a ten-wide main street from the north down to the ring's south gate, six
-ten-wide cross streets of the road kit, and the forecourt at the gate. **The shelf decides where it stands:** the
+ten-wide cross streets of the road kit with a cross at every meeting, a T in front of the gate, and the
+forecourt at the gate. **The shelf decides where it stands:** the
 148 flat is a round lobe, the ring wall the save shows stands on its rim with its gate in the south, and the tool
 keeps every foot of every piece two blocks clear of that stone. The bodies cover 29% of the flat in the window. The
 wall's pinned box 4,446..4,594 by -8,002..-7,888 is 66% on the flat and is not used by the layout.

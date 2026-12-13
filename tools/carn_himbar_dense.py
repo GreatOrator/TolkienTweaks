@@ -161,14 +161,20 @@ def rows():
 
 
 def streets():
-    """The road kit: the main street and every cross street, stepped so neighbours overlap."""
+    """The road kit, laid the way the compound's streets are: straights that overlap, a cross at every meeting."""
     rows_ = [("carn_road_straight", MAIN_STREET[0], north, 0)
-             for north in list(range(-8020, -7840, 13)) + [-7846]]
+             for north in list(range(-8020, -7840, 10)) + [-7846]]
     for north, deep, kind in STREET_BANDS:
         for west, east in band_runs(north, deep):
-            for x in range(west, east - 15, 13):
+            for x in range(west, east - 15, 10):
                 rows_.append(("carn_road_straight", x, north, 90))
-            rows_.append(("carn_road_straight", east - 15, north, 90))
+            if east - 15 >= west:
+                rows_.append(("carn_road_straight", east - 15, north, 90))
+            # The cross sits over the meeting with the main street, as the compound's street does at its crossing.
+            if west <= MAIN_STREET[0] and east >= MAIN_STREET[1]:
+                rows_.append(("carn_road_cross", MAIN_STREET[0], north, 0))
+    # The T closes the roads off in front of the gate: its bar runs across the forecourt, its stem points at the gate.
+    rows_.append(("carn_road_t", MAIN_STREET[0] - 5, SOUTH_GATE - 9, 90))
     rows_.append(("carn_road_arch_point", MAIN_STREET[0] - 3, -7967, 0))
     rows_.append(("carn_road_arch_point", MAIN_STREET[0] - 3, -7905, 0))
     return rows_
