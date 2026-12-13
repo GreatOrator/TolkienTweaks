@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Each shelf is a level floor to its rim now, so the wall keeps to the ring.** `carnShelfGround` filled a lower pad's
+          flat where the drawing was lower and cut it only where the shelf's own mass was kept and dry, so a hill the fill
+          never reached stood inside the shelf as an island of the wall's own level, and `Contours.trace` read that island's
+          edge: on Gath Wor the wall ran about a hundred blocks inside the shelf round one. The pad's flat is the ground
+          inside its outline now - fill where the drawing is lower, cut where it is higher - with the town's own ground and
+          the water held back, and `carnMound`'s terraces still applied last. The mound's east flank came in from 4,257 to
+          4,235, because Balchorth's rim wanders in to about 4,251. **Verified:** `compileJava` exits 0. **Not seen in a
+          world:** no world has generated this ground, so whether the wall keeps to the ring is not seen yet.
+
 - **Every build record on Carn Dum's cleared ground came out, the castle's with them.** 39 records left `sites.dat`: the
           castle, the bridge, the barracks, the storehouse, the tower, the hold mouth, Himbar's 23 plot houses and 2 farms, the
           palisade pieces, the orc pieces and the barrow. 15 are left, all outside Carn Dum. **Verified:** the file was read

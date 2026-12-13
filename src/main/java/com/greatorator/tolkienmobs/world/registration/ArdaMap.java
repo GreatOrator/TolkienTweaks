@@ -1379,10 +1379,18 @@ public final class ArdaMap {
         }
         // A pad's own flat is one height: the ground is filled to the pad's top where the drawing is lower and cut to it
         // where the drawing is higher, so a shelf is a level floor to lay a wall round and not the hill it was cut from.
+        // The cut is the same rule as the fill, 13 December 2026: a hill left standing inside a lower pad's outline is
+        // an island of its own level, and the wall reads that island's edge instead of the shelf's rim - which is what
+        // the owner met on Gath Wor's 136 and Balchorth's 140, where the wall ran a hundred blocks inside the shelf
+        // round a hill the fill alone never touched. The town's own ground is not a lower pad's to cut, and neither is
+        // the shelf's water.
         int flat = carnFlatTop(blockX, blockZ);
-        if (flat != Integer.MIN_VALUE && flat > made) {
+        if (flat != Integer.MIN_VALUE) {
             Shelf shelf = carnShelf();
-            if (shelf.dry(blockX, blockZ) > CARN_DRY_CLEAR && shelf.kept(blockX, blockZ)) made = flat;
+            if (shelf.dry(blockX, blockZ) > CARN_DRY_CLEAR && shelf.kept(blockX, blockZ)
+                    && carnApronOut(blockX, blockZ) > 0.0D) {
+                made = flat;
+            }
         }
         // The four lower pads are flats of their own, cut into the mass - and the town's rim is a stair down to them,
         // so a pad's flat never meets the town's ground in a wall.
@@ -1409,7 +1417,10 @@ public final class ArdaMap {
      * already recorded round it walks the same rim.
      */
     private static final int CARN_MOUND_WEST = 4134;
-    private static final int CARN_MOUND_EAST = 4257;
+    // The mound's east flank was pulled in from 4,257 on 13 December 2026: Balchorth's rim wanders as far in as about
+    // 4,251 at its worst, so the flank's foot met the rim and the wall wrapped it. The terraces themselves end at the
+    // step's own 4,221 and are untouched.
+    private static final int CARN_MOUND_EAST = 4235;
     private static final int CARN_MOUND_NORTH = -7604;
     private static final int CARN_MOUND_SOUTH = -7422;
     /** The flat the five terraces were cut into, and the first platform's north row. */

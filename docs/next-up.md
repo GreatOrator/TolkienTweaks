@@ -591,6 +591,16 @@ world's own list when a player comes near its pin, with or without a record, and
 Himbar's plots are laid by the same pass (`plots`). A base that has neither means a change to that list, not a file
 deleted from the save.
 
+**The shelf floors are cut to their pads, 13 December 2026.** The wall is laid on the edge of the ground at its own
+exact level (`Contours.trace`), so a hill left standing inside a pad is an island of that level, and the wall reads
+the island's edge and runs inside the shelf instead of round its rim - what the owner met on Gath Wor's 136 and
+Balchorth's 140. `ArdaMap.carnShelfGround` filled a lower pad's flat where the drawing was lower but only cut it
+where the shelf's own mass was kept and dry, so a hill the fill never reached stood on. The pad's flat is now the
+ground itself inside its outline: fill where the drawing is lower, cut where it is higher. The town's own ground
+and the shelf's water are left alone, and `carnMound`'s terraces still come last, so the terrace build stands. The
+mound's east flank also came in from 4,257 to 4,235, because Balchorth's rim wanders in to about 4,251 and the
+flank's foot met it.
+
 **Walk the pins again before the first row.** Every height in this file and in `docs/carn-dum-shelves.md` was read
 from the old chunks. The regen gives the same hills back only if the seed and the mod's terrain code are unchanged,
 so the first act of the next session is a walk of the pins with F3 on screen, not a placement.
