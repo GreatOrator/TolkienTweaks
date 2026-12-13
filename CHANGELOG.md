@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Carn Dum's whole ground is cleared, and this clear is not copied.** The wall's run crosses the region's own edges,
+          so sections of it stood on in the files next door when five regions came out. The clear takes twelve now -
+          `r.7.-17` to `r.9.-14` with their `entities` and `poi` twins, 33 files, x 3,584..5,119 by z -8,704..-7,169 - and
+          the owner asked for no copy this time, because the only thing that had generated since was the castle. **Checked:**
+          no file of those twelve is left, and the wall flags are still out - no contour line and no wall record in the save.
+          **Not seen in a world:** the ground has not been loaded since the clear. Nothing is placed.
+
 - **The Carn Dum wall flags are cleared too, so the rings can stand again on the new ground.** `contour_marks.dat` held
           the five lines as already stood - `carndum-curtain`, `carndum-south-west` and the four rings - and a line written
           there is never laid again. Those five notes came out, and the seven wall records in `sites.dat` with them: the

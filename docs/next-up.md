@@ -564,11 +564,13 @@ count falls by three units.
 Urugarth's sheet. The yard's own numbers and the ring's gates are in
 this file's 12 December entries. **All of it is committed and nothing is pushed.**
 
-**The Carn Dum ground was cleared on 13 December 2026, so it generates again from the same seed.** Five region
-files came out of `run/saves/Chapter 2/dimensions/tolkienmobs/arda` - `r.7.-16`, `r.8.-16`, `r.8.-15`, `r.9.-16`
-and `r.9.-15` - each with its `entities` and `poi` twin. That is x 3,584..5,119 by z -8,192..-7,169, the whole of
-the five shelves and the roads between them, 15 files. **A copy stands at `run/carn-dum-region-backup-2026-12-13`**
-(23 MB); put a file back where it came from to undo its part. `r.7.-15` was left alone, west of the plan's ground.
+**The Carn Dum ground was cleared on 13 December 2026, so it generates again from the same seed.** Twelve region
+files came out of `run/saves/Chapter 2/dimensions/tolkienmobs/arda` - `r.7.-17` to `r.9.-14` - each with its
+`entities` and `poi` twin: 33 files, x 3,584..5,119 by z -8,704..-7,169. That is the five shelves, the roads
+between them and the wall's own run over the region's edges, which the first clear of five regions left standing.
+**The first clear is copied to `run/carn-dum-region-backup-2026-12-13`** (its 15 files and the two flag files, 23 MB).
+**The second clear is not copied,** by the owner's ask: the only thing that had generated between the two was the
+castle.
 
 **The wall flags came out with the ground, 13 December 2026.** `contour_marks.dat` held the five Carn Dum lines as
 already stood - the curtain, the south-west run and the four rings - and a line written there is never laid again,
