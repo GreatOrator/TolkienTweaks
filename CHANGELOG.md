@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Carn Dum's piece sheet is one pixel a block for every piece.** The first sheet scaled each piece to fit its tile, so a
+          house and a barracks could not be compared by eye. Every one of the 55 templates is now at the same one-pixel scale,
+          with its width by depth, filled columns and height under it. **Verified:** `tools/carn_dum_pieces.py` wrote the
+          sheet from the files, and it was read back at 1,568 by 1,616. **Not seen in a world:** nothing is placed.
+
 - **Urugarth's whole shelf is drawn, every Carn Dum piece has a footprint sheet, and the shelf has a new layout.** The
           wall's line inside the loaded 144 shelf holds 30,795 blocks, 243 by 246, of which 30,057 are the flat at 144-145.
           The plan fits all 18 pieces: the shelf's own gate takes the 56-wide wall gate, the rock keep stands on the north

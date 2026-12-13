@@ -108,7 +108,7 @@ and the two farmhouses hold the road outside the gate. The pieces take **10,240 
 leaving two thirds for the street, the drill yard and the alleys - a fort's share, not a town's.
 
 **The sheets.** `docs/images/carn-dum-urugarth-shelf.png` is the shelf as it stands, three pixels a block, with the wall
-and the block space its line holds. `docs/images/carn-dum-pieces.png` is every one of the kit's 55 templates' footprint,
+and the block space its line holds. `docs/images/carn-dum-pieces.png` is every one of the kit's 55 templates' footprint at one pixel a block,
 labelled. `docs/images/carn-dum-urugarth-plan.png` is the plan on the shelf. `tools/carn_urugarth_shelf.py` draws the
 first and third from the save, and `tools/carn_dum_pieces.py` the second from the files.
 
