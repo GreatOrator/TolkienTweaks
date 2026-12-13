@@ -61,7 +61,8 @@ public final class Contours {
     private static final int MOST_REACH = 448;
     /**
      * How far a ring is read from its one point, in blocks: a rim that runs past this is refused, and a player who walks
-     * this near the point sets the ring off.
+     * this near the point sets the ring off. A line is set off from its own middle at this same reach, so the whole wall
+     * stands in one pass rather than when the player walks to one end of it.
      */
     public static final int RING_REACH = 1024;
     /** A line with no via point: it takes the shorter way round the rim. */

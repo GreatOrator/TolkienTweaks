@@ -605,6 +605,16 @@ and the shelf's water are left alone, and `carnMound`'s terraces still come last
 mound's east flank also came in from 4,257 to 4,235, because Balchorth's rim wanders in to about 4,251 and the
 flank's foot met it.
 
+**The curtain is set off from its own middle now, 13 December 2026, so the whole wall stands in one pass.** The four
+rings are asked for from the point each one stands on, at a reach of 1,024 blocks, so a player who walks onto a pad
+sets its ring off. The curtain was asked for from the two points its line is walked between, inside the pass's own 64
+blocks: a 136 by 130 box on the crag's north side at 4,339..4,475 by -8,185..-8,056. So its wall waited for a walk to
+that one side, and the owner walked the rim's whole perimeter before it appeared. `Sites.contours` reads the line's
+middle now and asks the same 1,024 blocks a ring is asked, so any approach to the crag sets the wall off and it stands
+in one pass. `Contours.lay` already makes each column's chunk as it lays, so no column waits on the player's loaded
+ground. **Verified:** `compileJava` exits 0. **Not seen in a world:** no pass has run since, so the wall standing on
+one approach is not seen yet.
+
 **Walk the pins again before the first row.** Every height in this file and in `docs/carn-dum-shelves.md` was read
 from the old chunks. The regen gives the same hills back only if the seed and the mod's terrain code are unchanged,
 so the first act of the next session is a walk of the pins with F3 on screen, not a placement.

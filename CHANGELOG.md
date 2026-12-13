@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The curtain wall is set off from its own middle, so it stands in one pass.** The four rings are asked for from the
+          point each one stands on, at 1,024 blocks, so walking onto a pad sets its ring off. The curtain was asked for from
+          the two points its line is walked between, inside the pass's own 64 blocks - a 136 by 130 box on the crag's north
+          side at 4,339..4,475 by -8,185..-8,056 - so its wall waited for a walk to that one side, and the owner walked the
+          whole perimeter before it appeared. `Sites.contours` reads the line's middle now and asks the same 1,024 blocks a
+          ring is asked. `Contours.lay` already makes each column's chunk as it lays, so no column waits on the player's
+          loaded ground. **Verified:** `compileJava` exits 0. **Not seen in a world:** no pass has run since, so the wall
+          standing on one approach is not seen yet.
+
 - **The Carn Dum wall flags are out again, after a run wrote them back.** `contour_marks.dat` was cleared at 03:31, and
           the run that ended at 04:11 stood the rings on the old ground and wrote all five lines back - the curtain and the
           four rings. The region clear that followed took those chunks, so the 04:23 run loaded the new ground and laid no

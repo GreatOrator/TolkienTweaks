@@ -2687,17 +2687,22 @@ public final class Sites extends SavedData {
      * <p>
      * A line is numbers, not blocks: its rim is traced out of the ground this world makes, so a wall recorded once stands
      * in every world and cannot go stale when the country is made again. The pass is asked only when the owner walks near
-     * the line, and a line is stood once a world: {@link ContourMarks} keeps the note, so a wall that stood last night is
-     * not laid again on the next visit. A recorded wall is the owner's own design, so it stands inside the ground he lays
-     * by hand as well - nothing there is skipped but the room a tower takes.
+     * the line - near its middle, at the reach a ring is asked from - and a line is stood once a world: {@link
+     * ContourMarks} keeps the note, so a wall that stood last night is not laid again on the next visit. A recorded wall
+     * is the owner's own design, so it stands inside the ground he lays by hand as well - nothing there is skipped but the
+     * room a tower takes.
      */
     private static void contours(ServerLevel level, ServerPlayer player) {
         for (Contours.Line line : Contours.lines()) {
-            int west = Math.min(line.fromX(), line.toX()) - Contours.REACH;
-            int east = Math.max(line.fromX(), line.toX()) + Contours.REACH;
-            int north = Math.min(line.fromZ(), line.toZ()) - Contours.REACH;
-            int south = Math.max(line.fromZ(), line.toZ()) + Contours.REACH;
-            if (!within(player, west, north, east, south)) continue;
+            // A line stands as one wall, so it is set off from its own middle and at the reach a ring is set off from, and
+            // not from the two points it is walked between. Read from the points, the curtain's window was a 136 by 130 box
+            // on the crag's north side at 4,339..4,475 by -8,185..-8,056: the wall waited for a walk to that one side, and
+            // the owner walked the whole perimeter before it appeared. A ring was never like this, because its one point
+            // stands for the whole rim.
+            int middleX = (line.fromX() + line.toX()) / 2;
+            int middleZ = (line.fromZ() + line.toZ()) / 2;
+            if (!within(player, middleX - Contours.RING_REACH, middleZ - Contours.RING_REACH,
+                    middleX + Contours.RING_REACH, middleZ + Contours.RING_REACH)) continue;
             if (ContourMarks.stands(level, line.name())) continue;
             BlockPos from = new BlockPos(line.fromX(), line.level() + 1, line.fromZ());
             BlockPos to = new BlockPos(line.toX(), line.level() + 1, line.toZ());
