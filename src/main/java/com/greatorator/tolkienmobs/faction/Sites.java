@@ -1644,6 +1644,7 @@ public final class Sites extends SavedData {
         curtain(level, player);
         contours(level, player);
         rings(level, player);
+        compound(level, player);
         plots(level, player);
         for (Scenery raised : sceneryFor(level)) {
             String structure = raised.structure();
@@ -2463,6 +2464,54 @@ public final class Sites extends SavedData {
             streets.put(town.getKey(), lows.get((lows.size() - 1) / 2));
         }
         return streets;
+    }
+
+    /**
+     * Lays Urugarth's compound: the table in {@link CarnUrugarth} that the owner drew on the shelf map, raised piece
+     * by piece as a player comes near it.
+     * <p>
+     * A town is laid from a list of plots and this is the same idea with one difference: his drawing already says
+     * where every piece stands, so the table names the block of each piece's west and north corner and there is no
+     * rectangle to centre a piece in. The height is still the ground's - each piece stands on the lowest ground under
+     * its own footprint, and the fill under it stops there - because the shelf's flat is not perfectly level and a
+     * written height would be a cliff on the day it is not.
+     * <p>
+     * This is the one pass that ignores {@link #byHand}: the box round Angmar keeps every other pass out while the
+     * layout is the owner's, and his layout is now this table, so the compound is what the world raises there. The
+     * pins and the plots inside the box stay as they are - the fort the pins name is the same fort, and standing both
+     * would be two of it.
+     * <p>
+     * A piece goes down once: its record is written when it is laid, so a later pass reads the record and passes by,
+     * and a piece whose ground is not loaded waits for a look that can see it. Nothing is moved and nothing is
+     * skipped for standing into something else - the drawing is the answer, and a fault in it is the owner's to trim.
+     */
+    private static void compound(ServerLevel level, ServerPlayer player) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (CarnUrugarth.Lot lot : CarnUrugarth.LOTS) {
+            UUID record = lotRecord(lot);
+            if (SITES.containsKey(record)) continue;
+            Piece piece = measure(level, lot.structure(), lot.turn());
+            if (piece == null) continue;
+            Vec3i size = piece.size();
+            if (!within(player, lot.west(), lot.north(),
+                    lot.west() + size.getX() - 1, lot.north() + size.getZ() - 1)) continue;
+            // The ground is read past the piece's own blocks, so a copy of the piece is not taken for the ground.
+            Set<String> own = ownBlocks(level, lot.structure());
+            int[] span = groundSpan(level, lot.west(), lot.north(), size, own, cursor);
+            if (span == null) continue;
+            BlockPos corner = new BlockPos(lot.west(), span[0], lot.north());
+            if (lay(level, lot.structure(), piece, corner, lot.turn(), UNDERPIN_MAX, false, span[0])) {
+                SITES.put(record, new Site(record, level.dimension(), corner, lot.structure(),
+                        false, true, false, "", false, true, lot.turn().name()));
+                instance(level).setDirty();
+            }
+        }
+    }
+
+    /** The record key of one lot: the piece, the block of its west and north corner, and its turn. */
+    private static UUID lotRecord(CarnUrugarth.Lot lot) {
+        return UUID.nameUUIDFromBytes(("lot:" + lot.structure() + ":" + lot.west() + "," + lot.north()
+                + ":" + lot.turn()).getBytes(StandardCharsets.UTF_8));
     }
 
     /** The plot that stands for a town: the first plot of the list within {@link #TOWN_SPREAD} of this one. */

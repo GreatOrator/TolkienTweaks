@@ -127,4 +127,24 @@ wait for the roads outside the compound.
 **The total.** The 16 additions take 116 blocks, so the compound goes from 20,448 to 20,564, still
 67% of the shelf. None of them crosses the wall and none touches a building.
 
-**Not placed.** No block is laid. The pieces come from the files, not from a world.
+## The world raises it
+
+**The compound is a table now, and the world lays it.** `tools/carn_compound_java.py` reads the same file,
+adds the fittings, and writes the 92 pieces into `CarnUrugarth.LOTS`: the 80 he placed and 12 fittings -
+two `carn_road_arch_point`, four `carn_brazier_post`, four `carn_banner_post` and two `carn_bone_pile`.
+`Sites.compound` stands each one when a player comes within 160 blocks, so the compound fills in as it is
+walked and no command is typed. The four `carn_banner` layers are not in the table, because
+`carn_banner_post` already carries its banner: the cloth comes with the post.
+
+**A lot is a corner, not a plot.** Each line gives the piece, the block of its west and north corner, and
+its turn. The height is not written down: a piece stands on the lowest ground under its own footprint, the
+way every other build in the world does. A piece is laid once and its record is kept, so a second approach
+finds it standing.
+
+**The table is his drawing, unchanged.** The two farmhouses at 4,199 and 4,227 by -7,790 put 2 and 4 blocks
+into the shelf's wall. The gate street's 2 blocks at x 4,190 are the gate passage, not a fault. The tool
+names both on the run that writes the table.
+
+**Verified:** `./gradlew compileJava -x createMinecraftArtifacts` exits 0, and the tool's checks pass -
+every template the table names is in the pack. **Not seen in a world:** no piece is raised yet, so the seat
+under each piece, the turns and the two farmhouses in the wall are the first look's to say.

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Urugarth's compound raises itself: 92 pieces in a table that the world lays as a player walks in.** `tools/carn_compound_java.py`
+          reads the layout he saved and the fittings pass, and writes `faction/CarnUrugarth.java` - each piece's template, the block
+          of its west and north corner, and its turn. `Sites.compound` stands each one within 160 blocks, seats it on the lowest
+          ground under its own footprint and keeps a record so no piece goes down twice, and it is the one pass that ignores the
+          hand box round Angmar, because the layout is now the table. **Verified:** `./gradlew compileJava -x
+          createMinecraftArtifacts` exits 0, and the tool's own checks pass. **Not seen in a world:** nothing is raised yet, so the
+          seat under each piece, the turns and the two farmhouses that stand into the shelf's wall are the first look's to say.
+
 - **The compound he saved comes back as a build plan, and the road arches stand on it.**
           `tools/carn_compound_read.py` reads the file he saved, matches all 80 layers to pieces (four turns and their
           mirrors; lowest fit 70%, on the three road T's), and writes `docs/carn-dum-urugarth-build.md`: 80 pieces over
