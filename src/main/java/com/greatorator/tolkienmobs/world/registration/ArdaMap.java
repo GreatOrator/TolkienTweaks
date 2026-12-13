@@ -1422,7 +1422,9 @@ public final class ArdaMap {
     // step's own 4,221 and are untouched.
     private static final int CARN_MOUND_EAST = 4235;
     private static final int CARN_MOUND_NORTH = -7604;
-    private static final int CARN_MOUND_SOUTH = -7422;
+    // The south end came in from -7,422 on 13 December 2026: Balchorth's rim wanders in to about -7,429 at the
+    // mound's east end, so its foot crossed the rim there and the ring's walk went round the mound's face.
+    private static final int CARN_MOUND_SOUTH = -7432;
     /** The flat the five terraces were cut into, and the first platform's north row. */
     private static final int CARN_MOUND_FOOT = 140;
     private static final int CARN_MOUND_ROW = -7601;
@@ -1436,9 +1438,10 @@ public final class ArdaMap {
             return ground;
         }
         int row = blockZ - CARN_MOUND_ROW;
+        int floor = CARN_MOUND_FOOT;
         int level;
         if (row < 0) {
-            level = CARN_MOUND_FOOT;
+            level = floor;
         } else if (row < 27) {
             level = 144;
         } else if (row < 54) {
@@ -1450,13 +1453,24 @@ public final class ArdaMap {
         } else if (row < 143) {
             level = 168;
         } else {
-            // the south end falls back to the pad past the hall's own 35 rows
-            level = 168 - (row - 142) * 7 / 9;
+            // The south end falls back to the pad past the hall's own 35 rows, eased over the rows the box has left,
+            // so it meets the pad at the box's own last row and the hill ends in a slope rather than a sawn face.
+            int run = CARN_MOUND_SOUTH - (CARN_MOUND_ROW + 142);
+            level = 168 - (int) Math.round((168 - floor)
+                    * smooth(Math.min(1.0D, (row - 142) / (double) run)));
         }
-        // the two flanks fall at the same rate, out to 36 blocks either side of the terraces
+        // The two flanks fall from the terraces to the pad, each over its own width - 36 blocks on the west and 14 on
+        // the east, since it was pulled in - so both reach the pad's own ground at the box's edge. A fall the box cuts
+        // off is the flat cliff the owner saw on the hill's sides on 13 December 2026; the ease starts the fall gently
+        // under the terraces, so it reads as a hill and not as a sawn block.
+        int westRun = CARN_MOUND_STEP_WEST - CARN_MOUND_WEST;
+        int eastRun = CARN_MOUND_EAST - CARN_MOUND_STEP_EAST;
+        int run = blockX < CARN_MOUND_STEP_WEST ? westRun : eastRun;
         int out = Math.max(CARN_MOUND_STEP_WEST - blockX, blockX - CARN_MOUND_STEP_EAST);
-        if (out > 0) level -= out * 7 / 9;
-        return Math.max(ground, Math.max(level, CARN_MOUND_FOOT));
+        if (out > 0 && run > 0) {
+            level -= (int) Math.round((level - floor) * smooth(Math.min(1.0D, out / (double) run)));
+        }
+        return Math.max(ground, Math.max(level, floor));
     }
 
     /**
@@ -1475,7 +1489,10 @@ public final class ArdaMap {
     private static final int CARN_BANK_WEST = 4444;
     private static final int CARN_BANK_EAST = 4548;
     private static final int CARN_BANK_NORTH = -7531;
-    private static final int CARN_BANK_SOUTH = -7450;
+    // The south edge came in from -7,450 on 13 December 2026: the 136 shelf's rim runs at z -7,472 to -7,476 over
+    // the bank's width, so the bank's foot stood 25 blocks past the rim and the ring's walk went in along its face
+    // to reach it. At -7,480 the whole foot stands inside the flat.
+    private static final int CARN_BANK_SOUTH = -7480;
     private static final int CARN_BANK_MIDDLE = 4496;
     private static final int CARN_BANK_FOOT = 136;
     /** The bank's own section, north to south: the row, the height it stands at and half its width there. */
@@ -1483,7 +1500,7 @@ public final class ArdaMap {
             {-7531, 136, 17},
             {-7527, 146, 35},
             {-7510, 148, 52},
-            {-7450, 136, 35}};
+            {-7480, 136, 35}};
 
     private static int carnBank(int blockX, int blockZ, int ground) {
         if (blockX < CARN_BANK_WEST || blockX > CARN_BANK_EAST

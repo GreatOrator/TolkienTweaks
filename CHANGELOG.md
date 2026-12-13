@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The two hills come in off the shelves' rims, and the terraced mound's sides are slopes now.** The wall's own columns,
+          read out of the save, stood on Gath Wor's bank at radius 84 from the pad's centre where the ring runs at 145 to 155,
+          and round Balchorth's mound foot: both feet met the pad's rim, so the ring's walk followed them. `CARN_BANK_SOUTH`
+          came in from -7,450 to -7,480, and `CARN_MOUND_SOUTH` from -7,422 to -7,432, where Balchorth's rim wanders in to
+          about -7,429. The mound's sides fall over their own widths - 36 blocks west, 14 east - and meet the pad at the
+          box's edge, eased, so no side is a cut face; the south end eases over the rows it has left. **Verified:**
+          `compileJava` exits 0, and `ardaSample` reads 136 at 4,496,-7,470 and 140 at 4,235,-7,530. **Not seen in a
+          world:** the ground has not been made again, so the wall's line is not seen yet.
+
 - **The curtain wall is set off from its own middle, so it stands in one pass.** The four rings are asked for from the
           point each one stands on, at 1,024 blocks, so walking onto a pad sets its ring off. The curtain was asked for from
           the two points its line is walked between, inside the pass's own 64 blocks - a 136 by 130 box on the crag's north

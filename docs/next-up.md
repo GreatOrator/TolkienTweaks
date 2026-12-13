@@ -605,6 +605,17 @@ and the shelf's water are left alone, and `carnMound`'s terraces still come last
 mound's east flank also came in from 4,257 to 4,235, because Balchorth's rim wanders in to about 4,251 and the
 flank's foot met it.
 
+**The two hills come in off the shelves' rims, and the mound's sides are slopes now, 13 December 2026.** The wall's own
+columns, read out of the save, stood on Gath Wor's bank at radius 84 from the pad's centre where the ring runs at 145 to
+155, and round Balchorth's mound's foot: both hills' feet met the pad's rim, so the ring's walk followed them. The
+owner's move, tried before the rings are changed: **`CARN_BANK_SOUTH` came in from -7,450 to -7,480**, so the bank's
+whole foot stands inside the 136 flat, and **`CARN_MOUND_SOUTH` from -7,422 to -7,432**, because Balchorth's rim
+wanders in to about -7,429 at the mound's east end. **The mound's sides are no longer a sawn block:** each falls from
+the terraces to the pad over its own width - 36 blocks west, 14 east - and meets the pad at the box's edge, eased, so
+it reads as a hill; the south end eases to the pad over the rows it has left. **Verified:** `compileJava` exits 0, and
+`ardaSample` reads 136 at 4,496,-7,470 and 140 at 4,235,-7,530 where the east flank meets the pad. **Not seen in a
+world:** the ground has not been made again, so the wall's line is not seen yet.
+
 **The curtain is set off from its own middle now, 13 December 2026, so the whole wall stands in one pass.** The four
 rings are asked for from the point each one stands on, at a reach of 1,024 blocks, so a player who walks onto a pad
 sets its ring off. The curtain was asked for from the two points its line is walked between, inside the pass's own 64
