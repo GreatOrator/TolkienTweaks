@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Every Carn Dum shelf piece has a measured footprint now, so a shelf's rows can be divided without waste.** The barn is
+          19 by 17, the village tower 12 by 13, the farmhouse 20 by 27, the barracks 41 by 32 and the wall gate 56 by 19. Each
+          number is the tight box of the piece's solid blocks, read from its own `.nbt`, so a row divides by the space a
+          piece fills and not by the air the file pads around it. **Verified:** the sizes are read out of the files by a
+          script. **Not seen in a world:** nothing is placed.
+
 - **The five shelves of Carn Dum have a piece plan each: `docs/carn-dum-shelves.md`.** The 132 pieces divide by the
           rule already written - 45% building ground, 20% streets, 35% yards, 1,000 columns of flat to a piece - into
           45,000 columns for the castle town, 35,000 for Himbar, 18,000 for Urugarth, 22,000 for Balchorth and 12,000 for
