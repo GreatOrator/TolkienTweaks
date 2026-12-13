@@ -178,3 +178,6 @@ The arches are not part of the 132: a road is laid as ground, and only its arche
   the roads are what the pieces stand against.
 - **Nothing is placed.** No piece of this card has been laid in a world. Himbar's plots and the walls stand as
   drawings and as records, not as laid rows.
+- **The ground is cleared.** On 13 December 2026 the Carn Dum region files came out of the save, so the shelves
+  generate again from the same seed (`docs/next-up.md` says which). The heights this card and the rows were read
+  from are the old chunks: walk the pins once more before the first row.

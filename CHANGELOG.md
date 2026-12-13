@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Carn Dum's ground is cleared so it generates again from the same seed.** Five region files came out of the Arda
+          dimension of `run/saves/Chapter 2` - `r.7.-16`, `r.8.-16`, `r.8.-15`, `r.9.-16` and `r.9.-15`, with their `entities`
+          and `poi` twins - which is x 3,584..5,119 by z -8,192..-7,169: the five shelves and the roads between them. A copy
+          of all 15 files stands at `run/carn-dum-region-backup-2026-12-13`. `r.7.-15` was left alone, west of the plan's
+          ground. **Verified:** the files are gone from the save and the backup holds 15 files of 23 MB. **Not checked:** no
+          world has been opened since, so the regenerated ground and its heights are not seen yet. Nothing is placed.
+
 - **Urugarth's rows have a sheet: `docs/images/carn-dum-urugarth-rows.png`.** It draws the yard at 8 pixels to the block,
           north up: the front row's gatehouse and two towers on the wall's line, six houses touching behind it, the street,
           three turned barracks in the back block with two storehouses beside them, the third storehouse by the gate, and the

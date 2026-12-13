@@ -564,6 +564,16 @@ count falls by three units.
 Urugarth's sheet. The yard's own numbers and the ring's gates are in
 this file's 12 December entries. **All of it is committed and nothing is pushed.**
 
+**The Carn Dum ground was cleared on 13 December 2026, so it generates again from the same seed.** Five region
+files came out of `run/saves/Chapter 2/dimensions/tolkienmobs/arda` - `r.7.-16`, `r.8.-16`, `r.8.-15`, `r.9.-16`
+and `r.9.-15` - each with its `entities` and `poi` twin. That is x 3,584..5,119 by z -8,192..-7,169, the whole of
+the five shelves and the roads between them, 15 files. **A copy stands at `run/carn-dum-region-backup-2026-12-13`**
+(23 MB); put a file back where it came from to undo its part. `r.7.-15` was left alone, west of the plan's ground.
+
+**Walk the pins again before the first row.** Every height in this file and in `docs/carn-dum-shelves.md` was read
+from the old chunks. The regen gives the same hills back only if the seed and the mod's terrain code are unchanged,
+so the first act of the next session is a walk of the pins with F3 on screen, not a placement.
+
 **Carn Dum's five shelves have a plan, 13 December 2026: `docs/carn-dum-shelves.md`.** It divides the 132 pieces by
 the rule already here - 45% building ground, 20% streets, 35% yards, and 1,000 columns of flat to each piece - and
 gives each shelf its ground, its streets, its yards and the pieces it stands. Himbar's rows are already planned; the
