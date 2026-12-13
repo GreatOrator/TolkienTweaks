@@ -2,7 +2,7 @@
 """Draws the brazier post in isometric, so it can be judged before it is committed.
 
 **The bone row that was here is gone:** row 12 is the owner's own pile now, drawn by `tools/carn_bone_pile.py`. The
-chain post is not here either: the owner built that one by hand and it is cut and drawn by `tools/carn_chain_post.py`.
+chain post is gone too: `tolkienmobs:chain_fence` is a block now, so there is no piece to draw.
 
 Read from the template in `carndum/`, one cell a block, from above and to one side. A light plate is drawn under the
 piece so it can be read standing on the ground; the plate is not part of any piece. The campfire is drawn as a low

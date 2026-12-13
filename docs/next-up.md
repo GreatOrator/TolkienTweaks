@@ -34,7 +34,8 @@ over the street; and red banners and green flame on everything that marks a way.
 the owner's own pattern list (row 7 of the table below).
 - **`carn_brazier_post`** - the iron post with a fire on top and smoke above it. 1 by 1, 4 high.
 - **`carn_chain_post`** - the short iron post with a chain slung to its neighbour, for the road's edge and the plaza's
-  islands. 1 by 1, 2 high.
+  islands. 1 by 1, 2 high. **Cut on 13 December 2026, and `tolkienmobs:chain_fence` is the piece now:** the block is a
+  post on its own that draws the chain to each neighbour, so no template is kept.
 - **`carn_siege_engine`** - the timber catapult of the lower city and the west. 9 by 5, 7 high.
 
 **Three of the nine are a cut, not a build.** `carn_dum_bridge` is the span between the two pierced walls,
@@ -87,7 +88,7 @@ that is built takes `built` and its file name and stays. A photo that shows some
 | 7 | `carn_banner` | 1 wide, 2 high, one banner block | `road`, `bridges`, `main-plaza` | built: `carndum/carn_banner` |
 | 8 | `carn_dragon_standard` | 5 by 5, 14 high, red wings on a pole | `south-ridge-entrance` | closed: rows 15 and 16 carry it |
 | 9 | `carn_brazier_post` | 1 by 1, 4 high, fire on top and smoke above | `main-plaza`, `west` | built: `carndum/carn_brazier_post` |
-| 10 | `carn_chain_post` | 1 by 2 by 4, two morguliron walls and two chains | `west`, `road` | built: `carndum/carn_chain_post` |
+| 10 | `carn_chain_post` | replaced by `tolkienmobs:chain_fence`, a post that draws its own chain | `west`, `road` | replaced: the block, no template |
 | 11 | `carn_siege_tower` | 9 by 28 by 19, timber on wheels | `west`, `lower-city` | built: `carndum/carn_siege_tower` |
 | 12 | `carn_bone_pile` | 3 by 2, 3 high, a heap of bones with a wither skull and two held bones | `archways` | built: `carndum/carn_bone_pile` |
 | 13 | `carn_trebuchet` | 11 by 17 by 21, timber with an iron chain | `west`, `lower-city` | built: `carndum/carn_trebuchet` |
@@ -243,14 +244,15 @@ code**, as the first banner does: the cloth draws two blocks tall from its one b
 post from above. **Row 8 is still the pole with the red wings**, 5 by 5 and 14 high, and it is a bigger piece than this
 one. **Not seen in a world:** the template is written and no block is placed.
 
-**Row 10 is the owner's own chain post, built in a world on 12 December and cut from it the same day: 1 by 2 by 4,
-6 blocks.** Each end is two `wall_morguliron` stacked, so the post stands 2.5 blocks and reads as 3, and two flat
+**Row 10 was the owner's own chain post, built in a world on 12 December and cut from it the same day: 1 by 2 by 4,
+6 blocks. It is cut again on 13 December, and `tolkienmobs:chain_fence` is the piece now.** Each end is two `wall_morguliron` stacked, so the post stands 2.5 blocks and reads as 3, and two flat
 `minecraft:chain` blocks run between the ends at y 1. The height is the point: a walker is 1.8 tall, so a chain at 1.5
 between walls of 2.5 is a barrier that cannot be walked through and cannot be stepped over, and the chains are
 decoration as well as a fence. It lays along a road edge and repeats end to end, so a longer barrier is more of the
 same piece. **The states are written, not left to the game:** each lower wall carries `up=true`, so it draws as a column
 and not as a capped post under the wall above it, and each chain carries `axis=z`, so it lies flat along the run.
-`tools/carn_chain_post.py` builds it and draws `docs/images/carn-chain-post.png`. **The first cut was two posts five
+The piece file, `tools/carn_chain_post.py` and `docs/images/carn-chain-post.png` are removed, because the block needs
+no template. **The first cut was two posts five
 apart with three chains**, and the owner's design replaces it: stacked walls stop a walker, and one flat span keeps the
 piece small. **Not seen in a world by me:** the piece is the owner's own test, and the template is written and not
 placed by this project.
@@ -538,19 +540,19 @@ the lower pads go - the bits he circled on `carn-dum-shelf-pads.png`.
 
 **The chain fence is a block now, 13 December 2026: `tolkienmobs:chain_fence` is a morguliron post with the game's own
 chain in place of the slats.** It stands alone as a post and draws a chain to each neighbour it connects to, so a run of
-it keeps a template's connection states and needs no `minecraft:chain` blocks. **The chain post can be recut from it when
-the owner says:** the two chains that fell out of `carn_chain_post` become one chain fence in their place, and its posts
-stay the owner's own walls. **Drawn on 13 December, and the chain was missing its texture:** the owner's screenshot showed the chain as magenta
+it keeps a template's connection states and needs no `minecraft:chain` blocks. **The chain post is cut, 13 December 2026:** its two chains became one chain fence in their place, its posts stay the
+owner's own walls, and row 10 of the table carries the block now. **Drawn on 13 December, and the chain was missing its texture:** the owner's screenshot showed the chain as magenta
 bars, because this version's chain texture is `minecraft:block/iron_chain` and the model asked for `minecraft:block/chain`.
 The side model asks for the right texture now, and the item is a small fence of two posts and the same chain, so the hot
-bar shows a fence and not a post. The chain is a band on two crossed planes, one upright and one flat: the first crossed
-bars were turned 45 degrees about the run, and at eye level they were seen edge on and drew nothing. Its texture
+bar shows a fence and not a post. The chain was a band on two crossed planes before the box: the first crossed bars were turned 45 degrees about the
+run, and at eye level they were seen edge on and drew nothing. Its texture
 coordinates must stay inside one 16 by 16 tile: a cut out model that asks for more fails to bake, and the game draws
 it as a pink cube. Each connection draws one link of that texture at the size of a chain block's links, from the
 post's middle to the block's edge, the same reach as a wooden fence's bar, so two neighbours meet in the middle of
 the gap and nothing shows behind a post. The link is a small box, 3 by 3 by 8, because a flat strip vanished when
 it was seen along the fence and its back face read the texture the other way round, so the two sides did not match.
-The owner asked for the box after seeing rope fences that are drawn the same way. **Not seen in a world:** the fix has not been drawn yet.
+The owner asked for the box after seeing rope fences that are drawn the same way. **Seen in a world:** the owner
+walked round a pair and a line of posts on 13 December and said the block works well enough.
 
 **Pick up here, 12 December 2026: the four pad walls are walked and recorded, and the next parts of these places come
 next.** Each wall is one entry in `Contours.RINGS` and stands in the world from the owner's own `/tmwall round` command;

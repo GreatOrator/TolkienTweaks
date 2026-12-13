@@ -8,8 +8,7 @@ it is a hopper, the owner's change, which reads as a brazier's pan. Every stone 
     carn_brazier_post   1 by 4 by 1    foot, an iron shaft, a stone bowl, the fire on top
 
 **The bone row that was here is gone: row 12 is the owner's own pile now, cut in `tools/carn_bone_pile.py`.** **The chain
-post is not here either.** The owner built that one by hand - two stacked morguliron walls and two chains - and it is cut
-in `tools/carn_chain_post.py`.
+post is gone too:** `tolkienmobs:chain_fence` is a block now, so no template is kept.
 
     python tools/carn_small_pieces.py            # build and draw into docs/images/carn-small-pieces.png
     python tools/carn_small_pieces.py --write    # also write the template into carndum/

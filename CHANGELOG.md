@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The chain post piece is cut, and `tolkienmobs:chain_fence` is the piece now.** The block is a post on its own that
+          draws the chain to each neighbour, so `carndum/carn_chain_post.nbt`, its tool `tools/carn_chain_post.py` and its
+          drawing `docs/images/carn-chain-post.png` are removed, and row 10 of the build table carries the block in their
+          place. **Verified:** the owner walked round a pair and a line of posts on 13 December and said the block works
+          well enough.
+
 - **Half of the chain fence's boxes had no top or bottom. A fence part turn of 180 degrees locked its texture to the
           world, so that half read another corner of the chain tile, where only the sides are drawn.** The states are
           written without that lock now and every part reads the same part of the tile, so both halves of a box draw all
