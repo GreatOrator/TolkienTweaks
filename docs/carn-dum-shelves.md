@@ -120,6 +120,13 @@ frame's width by depth, where its solid part starts in the frame, its filled col
 `docs/images/carn-dum-urugarth-plan-overlay.png` is the plan's boxes alone, see-through, on the map's own canvas,
 so it can be pasted over the map to mark the 18 places.
 
+**His first compound, at true size.** He pasted 39 tiles on the shelf map in the PSD. The tiles are one pixel a block
+and the map is three, so his picture, 56 by 44 blocks, is a third of the true size in both directions. With the pieces
+at their real size the same arrangement spans **163 by 127 blocks**: the pieces need **11,374 blocks of ground**, 37% of
+the shelf's 30,795. Two things go wrong at true size. If his gaps stay as drawn, 281 of the 741 pairs of pieces
+overlap. And **12 pieces cross the wall**, the east column and the north-west corner. `docs/images/carn-dum-compound-rebuilt.png`
+shows the rebuild, and `tools/carn_compound_rebuild.py` reads the PSD, matches each tile to its piece, and draws it.
+
 **Superseded.** The earlier rows put the fort's yard at 116 by 70 with its front at z -7,820. They were drawn before the
 shelf was loaded: the wall's east side leaves a bay outside it, so those rectangles do not lie on this ground. The plan
 above replaces the rows, and the shelf's 18 pieces still stand.

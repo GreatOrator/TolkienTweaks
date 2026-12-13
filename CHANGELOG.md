@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The owner's compound is drawn at the pieces' true size.** His PSD tiles are one pixel a block on a map of three, so
+          his picture of 39 pieces is a third of the true size. `tools/carn_compound_rebuild.py` reads the PSD, matches
+          every tile to a piece by pixels (all 39 fit at 100%), and draws the arrangement at three times the size:
+          `docs/images/carn-dum-compound-rebuilt.png`. At true size it spans 163 by 127 blocks and needs 11,374 blocks of
+          ground, 37% of the shelf; if his gaps stay as drawn, 281 of 741 pairs overlap, and 12 pieces cross the wall.
+          **Verified:** the tool ran, its fit and its wall count come from the files and the save. **Not seen in a world:**
+          nothing is placed.
+
 - **The Carn Dum pieces come as tiles that sit on the shelf map.** `tools/carn_dum_pieces.py --tiles 3` writes one
           file for each of the 55 pieces into `docs/images/carn-dum-tiles/`, at the map's three pixels a block, in the
           template's own frame and with a see-through background, so a file pasted at 100% lands on the map's grid; the
