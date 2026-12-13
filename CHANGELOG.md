@@ -10,6 +10,15 @@ All notable changes to this project will be documented in this file.
           createMinecraftArtifacts` exits 0, and the tool's own checks pass. **Not seen in a world:** nothing is raised yet, so the
           seat under each piece, the turns and the two farmhouses that stand into the shelf's wall are the first look's to say.
 
+- **The compound's street stands on one course, so its overlapping pieces no longer step at the joins.** `Sites.compound`
+          reads the course most of the street's laid pieces stand on and lays every street piece there; a street piece that
+          stands a course under it - laid against the fill of the piece beside it on 13 December 2026 - is laid again on
+          the course, with the old copy under the new one and out of sight. On a first look the course is the highest
+          ground under the street pieces in reach, because a column beside a join can hold the fill of a piece already
+          down. Buildings keep the lowest ground under their own footprint. **Verified:** `./gradlew compileJava -x
+          createMinecraftArtifacts` exits 0. **Not seen in a world:** the level and the mend of an old low join are the
+          next walk's to say.
+
 - **The compound he saved comes back as a build plan, and the road arches stand on it.**
           `tools/carn_compound_read.py` reads the file he saved, matches all 80 layers to pieces (four turns and their
           mirrors; lowest fit 70%, on the three road T's), and writes `docs/carn-dum-urugarth-build.md`: 80 pieces over

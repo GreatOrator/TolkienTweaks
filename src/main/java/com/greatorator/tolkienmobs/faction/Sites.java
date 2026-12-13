@@ -2472,9 +2472,16 @@ public final class Sites extends SavedData {
      * <p>
      * A town is laid from a list of plots and this is the same idea with one difference: his drawing already says
      * where every piece stands, so the table names the block of each piece's west and north corner and there is no
-     * rectangle to centre a piece in. The height is still the ground's - each piece stands on the lowest ground under
-     * its own footprint, and the fill under it stops there - because the shelf's flat is not perfectly level and a
+     * rectangle to centre a piece in. A building's height is the ground's - it stands on the lowest ground under its
+     * own footprint, and the fill under it stops there - because the shelf's flat is not perfectly level and a
      * written height would be a cliff on the day it is not.
+     * <p>
+     * The street is the one thing that is not seated on its own ground. He drew it as pieces that overlap, so that it
+     * reads as one road, and a piece measured on the ground under an overlap is measured partly on the fill of the
+     * piece beside it: it reads a course low, and the street came out stepped at several joins on 13 December 2026.
+     * Every street piece stands on the street's one level instead - {@link #streetLevel} - so an overlap stands on
+     * itself and not a course under it. A street piece that already stands under that level is laid again on it, with
+     * the old copy under the new one and out of sight.
      * <p>
      * This is the one pass that ignores {@link #byHand}: the box round Angmar keeps every other pass out while the
      * layout is the owner's, and his layout is now this table, so the compound is what the world raises there. The
@@ -2487,9 +2494,17 @@ public final class Sites extends SavedData {
      */
     private static void compound(ServerLevel level, ServerPlayer player) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int street = streetLevel(level);
+        List<LotSeat> waiting = new ArrayList<>();
         for (CarnUrugarth.Lot lot : CarnUrugarth.LOTS) {
-            UUID record = lotRecord(lot);
-            if (SITES.containsKey(record)) continue;
+            boolean onStreet = streetPiece(lot.structure());
+            Site laid = SITES.get(lotRecord(lot));
+            if (laid != null) {
+                // A building is laid once and is done. A street piece is done when it stands on the street's level:
+                // one under it was laid against the fill of a neighbour, and it is put right in the laying below.
+                if (!onStreet || !level.dimension().equals(laid.dimension())) continue;
+                if (street != Integer.MIN_VALUE && laid.centre().getY() >= street) continue;
+            }
             Piece piece = measure(level, lot.structure(), lot.turn());
             if (piece == null) continue;
             Vec3i size = piece.size();
@@ -2499,14 +2514,107 @@ public final class Sites extends SavedData {
             Set<String> own = ownBlocks(level, lot.structure());
             int[] span = groundSpan(level, lot.west(), lot.north(), size, own, cursor);
             if (span == null) continue;
-            BlockPos corner = new BlockPos(lot.west(), span[0], lot.north());
-            if (lay(level, lot.structure(), piece, corner, lot.turn(), UNDERPIN_MAX, false, span[0])) {
-                SITES.put(record, new Site(record, level.dimension(), corner, lot.structure(),
+            waiting.add(new LotSeat(lot, piece, span[0], span[1]));
+        }
+        if (waiting.isEmpty()) return;
+        // The level comes from the street's own laid pieces. On the first look there are none, so it is the highest
+        // ground under the street pieces this look can reach: the top of a step is the side a street can stand on,
+        // and the fill reaches the low side.
+        if (street == Integer.MIN_VALUE) street = firstStreet(waiting);
+        for (LotSeat seat : waiting) {
+            CarnUrugarth.Lot lot = seat.lot();
+            boolean onStreet = streetPiece(lot.structure());
+            boolean down = SITES.containsKey(lotRecord(lot));
+            int base = onStreet && street != Integer.MIN_VALUE ? street : seat.low();
+            BlockPos corner = new BlockPos(lot.west(), base, lot.north());
+            boolean put = down && onStreet
+                    ? relay(level, lot.structure(), seat.piece(), corner, lot.turn(), seat.low())
+                    : lay(level, lot.structure(), seat.piece(), corner, lot.turn(), UNDERPIN_MAX, false, seat.low());
+            if (put) {
+                SITES.put(lotRecord(lot), new Site(lotRecord(lot), level.dimension(), corner, lot.structure(),
                         false, true, false, "", false, true, lot.turn().name()));
                 instance(level).setDirty();
             }
         }
     }
+
+    /**
+     * Whether a lot is a piece of the street: the straight runs, the corners, the T's, the crossing and the gate
+     * street, and the arches that stand over them. Every one of them is laid on the street's one level.
+     */
+    private static boolean streetPiece(String structure) {
+        return structure.contains("/carn_road_");
+    }
+
+    /**
+     * The course most of the street's laid pieces stand on, or {@link Integer#MIN_VALUE} when none of them stands.
+     * <p>
+     * The street is one road and one level, so the level is taken from the pieces already down rather than measured
+     * again: a piece beside a join would answer from its neighbour's fill and the street would step down a course on
+     * every look. The commonest course is the street's own; a tie goes to the higher of the two, so a street split
+     * between two courses is lifted rather than sunk.
+     */
+    private static int streetLevel(ServerLevel level) {
+        Map<Integer, Integer> courses = new HashMap<>();
+        for (CarnUrugarth.Lot lot : CarnUrugarth.LOTS) {
+            if (!streetPiece(lot.structure())) continue;
+            Site laid = SITES.get(lotRecord(lot));
+            if (laid == null || !level.dimension().equals(laid.dimension())) continue;
+            courses.merge(laid.centre().getY(), 1, Integer::sum);
+        }
+        int course = Integer.MIN_VALUE;
+        int most = 0;
+        for (Map.Entry<Integer, Integer> stood : courses.entrySet()) {
+            int count = stood.getValue();
+            if (count > most || (count == most && stood.getKey() > course)) {
+                most = count;
+                course = stood.getKey();
+            }
+        }
+        return course;
+    }
+
+    /**
+     * The street's course on a first look, when no street piece stands yet: the highest ground under the street
+     * pieces this look can reach, or {@link Integer#MIN_VALUE} when none of them is in reach.
+     * <p>
+     * The highest and not the lowest, because a column read under a street piece can hold the fill of a piece already
+     * laid beside it, and that answers a course low. A column of true ground is never under a laid piece, so the
+     * highest column is the one the street can trust, and the fill under the piece reaches its own ground.
+     */
+    private static int firstStreet(List<LotSeat> waiting) {
+        int high = Integer.MIN_VALUE;
+        for (LotSeat seat : waiting) {
+            if (!streetPiece(seat.lot().structure())) continue;
+            high = Math.max(high, seat.high());
+        }
+        return high;
+    }
+
+    /**
+     * Lays a street piece on the street's level when a copy of it stands a course under that level.
+     * <p>
+     * {@link #lay} asks {@link #standsAt} whether the piece is there, and that question is answered over a band of
+     * courses either way, so a road laid a course low reads as standing and the level could not be put right. The
+     * piece is placed again here, by the same settings, and the ground under it is filled up to the old copy: the
+     * fill closes the course between the two, and the old copy is under the new one and out of sight.
+     */
+    private static boolean relay(ServerLevel level, String structure, Piece piece, BlockPos corner, Rotation turn,
+                                 int groundAt) {
+        Vec3i size = piece.size();
+        if (!chunksLoaded(level, corner, size.getX(), size.getZ())) return false;
+        int layers = Math.min(UNDERPIN_MAX, Math.max(0, corner.getY() - groundAt));
+        if (layers > 0) underpin(level, corner, size.getX(), size.getZ(), layers, true);
+        StructurePlaceSettings settings = laying(structure);
+        settings.setRotation(turn);
+        BlockPos pivot = placedAt(corner, piece.template().getSize(), turn);
+        piece.template().placeInWorld(level, pivot, pivot, settings, level.getRandom(), 2);
+        LAID.add(laidKey(structure, corner, turn));
+        return true;
+    }
+
+    /** One lot measured in a pass: its line in the table, its piece, and the lowest and highest ground under it. */
+    private record LotSeat(CarnUrugarth.Lot lot, Piece piece, int low, int high) {}
 
     /** The record key of one lot: the piece, the block of its west and north corner, and its turn. */
     private static UUID lotRecord(CarnUrugarth.Lot lot) {

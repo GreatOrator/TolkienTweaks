@@ -141,6 +141,14 @@ its turn. The height is not written down: a piece stands on the lowest ground un
 way every other build in the world does. A piece is laid once and its record is kept, so a second approach
 finds it standing.
 
+**The street is one course, not a step per piece.** He drew the streets as pieces that overlap, and a piece
+measured on the ground under an overlap is measured partly on the fill of the piece beside it: it reads a
+course low, and several joins came out stepped on 13 December 2026. Every street piece stands on the
+street's one level now - the course most of the street's laid pieces stand on, or on a first look the
+highest ground under the street pieces in reach. A street piece found a course under that level is laid
+again on it, and the old copy stays under the new one and out of sight. Buildings keep the lowest ground
+under their own footprint.
+
 **The table is his drawing, unchanged.** The two farmhouses at 4,199 and 4,227 by -7,790 put 2 and 4 blocks
 into the shelf's wall. The gate street's 2 blocks at x 4,190 are the gate passage, not a fault. The tool
 names both on the run that writes the table.

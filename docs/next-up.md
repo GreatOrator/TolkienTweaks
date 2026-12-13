@@ -6,10 +6,14 @@ compound on the shelf map, so the layout is written into the code rather than pl
 each as a template, the block of its west and north corner, and its turn. `tools/carn_compound_java.py`
 writes that file from his saved PSD and checks it. `Sites.compound` runs with the other build passes: a
 piece within 160 blocks is seated on the lowest ground under its footprint, laid once, and recorded, so
-the compound fills in as it is walked. It is the one pass that ignores the hand box round Angmar, and the
-box stays for every other pass because the fort those pins name is this same fort. **Not seen in a world:**
-compiled only; the seats, the turns and the two farmhouses that stand into the shelf's wall are the first
-walk's to say.
+the compound fills in as it is walked. **The street stands on one course, 13 December 2026:** a piece
+measured on the ground under an overlap read a course low from the fill of the piece beside it, so several
+joins came out stepped. Every street piece now stands on the course most of the street's laid pieces share,
+and a street piece found a course under it is laid again on that course, with the old copy under the new
+one. It is the one pass that ignores the hand box round Angmar, and the box stays for every other pass
+because the fort those pins name is this same fort. **Not seen in a world:** compiled only; the seats, the
+turns, the mended joins and the two farmhouses that stand into the shelf's wall are the first walk's to
+say.
 
 **Carn Dum, 12 December 2026: the gallery's eight photos are in the repo, and they name the pieces the city needs.**
 The eight pictures from the wiki's Carn Dum gallery are saved at 1,200 wide in `docs/images`:
