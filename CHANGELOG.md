@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Urugarth's whole shelf is drawn, every Carn Dum piece has a footprint sheet, and the shelf has a new layout.** The
+          wall's line inside the loaded 144 shelf holds 30,795 blocks, 243 by 246, of which 30,057 are the flat at 144-145.
+          The plan fits all 18 pieces: the shelf's own gate takes the 56-wide wall gate, the rock keep stands on the north
+          tip, three barracks close the back, six houses line the street, three stores stand beside it, two towers hold the
+          gate court and two farmhouses stand outside. Each rectangle was checked against the wall column by column: none
+          crosses it but the gate. **Verified:** the counts and the check come from the save through
+          `tools/carn_urugarth_shelf.py`; the sheet comes from the 55 files through `tools/carn_dum_pieces.py`. **Not seen
+          in a world:** the plan places nothing.
+
 - **Balchorth's mound moves four more north and comes thirty blocks further west.** The owner saw the ring's walk take
           the hill's south-east corner - its columns stand at x 4,235 to 4,243 by z -7,432 to -7,441 - so the wall closed
           round the mound and left it walled in, and the hill read as a small ridge. The box now runs -7,622 to -7,440 for

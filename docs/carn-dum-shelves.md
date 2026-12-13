@@ -19,8 +19,8 @@ blocks, not the file's `size` field, which pads the air around the piece. A row 
 | Gath Wor | 12 | 12,000 | 2,400 | 4,200 | 5,400 |
 | **All five** | **132** | **132,000** | **26,400** | **46,200** | **59,400** |
 
-**One check.** Urugarth's yard is 116 by 70 inside its front row, **8,120 columns**, against the 8,100 this card gives
-it. The rule and the walked wall agree to 20 columns.
+**One check.** Urugarth's shelf is **30,795 columns inside its wall**, against the 18,000 this card gives its 18 pieces
+at 1,000 a piece. The pieces take 10,240, a third, so the shelf holds them with room for the street and the drill yard.
 
 ## The castle town - 45 pieces
 
@@ -64,60 +64,59 @@ deep do not, and the eight pieces outside the wall are what the bands cannot tak
 
 ## Urugarth - 18 pieces
 
-The yard is 116 by 70 inside the front row at z -7,820, and the gatehouse opens south, toward the ring's gate.
+The shelf is 30,795 blocks inside its wall, x 4,038..4,280 by z -7,947..-7,702, and its gate is at 4,189, -7,696.
 
 | Piece | Footprint | Count | Where |
 | --- | --- | --- | --- |
-| `carn_dum_house` | 19 by 21 | 6 | the yard, in two rows against the side walls |
-| `carn_dum_barracks` | 41 by 32 | 3 | the yard's north side |
-| `carn_dum_storehouse` | 16 by 16 | 3 | the yard's north side, beside the barracks |
-| `carn_dum_tower` | 23 by 23 | 2 | the front row's corners |
-| `carn_dum_farmhouse` | 20 by 27 | 2 | outside the ring |
-| `carn_hold_mouth` | 34 by 30 | 1 | the gate |
-| `carn_dum_wall_gate` | 56 by 19 | 1 | the ring's gate at 4,189, -7,696 |
+| `carn_dum_house` | 19 by 21 | 6 | the street's two sides |
+| `carn_dum_barracks` | 41 by 32 | 3 | the back |
+| `carn_dum_storehouse` | 16 by 16 | 3 | beside the street |
+| `carn_dum_tower` | 23 by 23 | 2 | the gate court |
+| `carn_dum_farmhouse` | 20 by 27 | 2 | outside the gate |
+| `carn_hold_mouth` | 34 by 30 | 1 | the north tip, the keep |
+| `carn_dum_wall_gate` | 56 by 19 | 1 | the shelf's gate at 4,189, -7,696 |
 | **Total** | | **18** | |
 
-**What the sizes say about the yard:** three barracks at 41 by 32 in one line are 123 wide, and the yard is 116, so no
-three stand in one line: one is turned, or one stands against the north wall.
+**What the sizes say about the shelf:** three barracks at 41 by 32 in one line are 123 wide; the shelf's back narrows
+to about 143, so the three stand as a row of two with the third across their north.
 
-### Urugarth's rows
+### Urugarth on its shelf
 
-**The yard is the plan's ground:** **x 4,114..4,229 (116 wide) by z -7,819..-7,750 (70 deep)**, with the front row on
-its south side at z -7,820 and the gatehouse's passage facing south. A row works the way Himbar's plots do: a
-rectangle of ground, the piece that stands in it, and the way that piece is turned. The pass centres each piece in
-its rectangle and sets it on the highest earth under its footprint.
+**The shelf is the ground now.** The whole 144 shelf is loaded and its wall is walked and closed: the wall's line holds
+**30,795 blocks, 243 by 246**, and **30,057 of them are the flat at 144-145**. The recorded gate is at **4,189, -7,696**
+on the south side. That is nearly four times the old 116 by 70 yard's 8,120.
+
+**The plan.** A pass fort fills the shelf, entered through the shelf's own gate. All 18 pieces fit. Every rectangle was
+checked column by column against the wall's inside: none crosses the wall but the gate, and none overlaps another.
 
 | Ground | Rectangle (x by z) | Piece | Turn |
 | --- | --- | --- | --- |
-| The front band | 4,115..4,228 by -7,818..-7,798 (114 by 21) | 6 `carn_dum_house`, touching in one row | none |
-| The yard's street | 4,114..4,229 by -7,797..-7,795 (116 by 3) | ground only, no piece | |
-| The back block | 4,114..4,209 by -7,794..-7,754 (96 by 41) | 3 `carn_dum_barracks`, 32 wide each | one quarter turn |
-| The back block's east side | 4,211..4,226 by -7,794..-7,779 and -7,777..-7,762 | 2 `carn_dum_storehouse` | none |
-| The back of the yard | 4,114..4,229 by -7,753..-7,750 (116 by 4) | a walkway behind the back block | |
-| The front row | x 4,170..4,203 on the wall's line | 1 `carn_hold_mouth`, its passage south | none |
-| The front row's two corners | the wall's line, one on each corner | 2 `carn_dum_tower` | none |
-| Beside the gate, outside the front row | one plot, 16 by 16 | 1 `carn_dum_storehouse` | none |
-| Outside the ring, west and east | two plots, 20 by 27 each | 2 `carn_dum_farmhouse` | none |
-| The ring's gate at 4,189, -7,696 | on the ring | 1 `carn_dum_wall_gate` | none |
+| The shelf's gate | 4,161..4,216 by -7,705..-7,687 (56 by 19) | 1 `carn_dum_wall_gate` | none; the passage south |
+| The north tip | 4,121..4,154 by -7,938..-7,909 (34 by 30) | 1 `carn_hold_mouth` | half about; the gate south |
+| The back | 4,080..4,120 by -7,905..-7,874 | 1 `carn_dum_barracks` | none |
+| The back | 4,054..4,094 and 4,098..4,138 by -7,872..-7,841 | 2 `carn_dum_barracks` | none |
+| The street's west side | 4,150..4,168 by -7,834..-7,814, -7,812..-7,792, -7,790..-7,770 and -7,768..-7,748 | 4 `carn_dum_house` | none |
+| The street's east side | 4,225..4,243 by -7,784..-7,764 and -7,762..-7,742 | 2 `carn_dum_house` | none |
+| The gate court | 4,148..4,170 and 4,198..4,220 by -7,742..-7,720 | 2 `carn_dum_tower` | none |
+| Beside the street | 4,070..4,085 by -7,823..-7,808 and -7,798..-7,783; 4,196..4,211 by -7,766..-7,751 | 3 `carn_dum_storehouse` | none |
+| Outside the gate | 4,140..4,159 and 4,218..4,237 by -7,684..-7,658 | 2 `carn_dum_farmhouse` | none |
+| **Total** | | **18** | |
 
-**Totals:** 6 houses, 3 barracks, 3 storehouses, 2 towers, 2 farmhouses, 1 hold mouth and 1 wall gate, **18 pieces** as
-the shelf's table says.
+**What it reads as.** The gate court and its two towers first; then the street climbs between four houses on the west and
+two on the east; three stores stand by the street; three barracks close the back; the rock keep sits on the north tip;
+and the two farmhouses hold the road outside the gate. The pieces take **10,240 of the shelf's 30,795 columns, 33%**,
+leaving two thirds for the street, the drill yard and the alleys - a fort's share, not a town's.
 
-**What the fit says.** The pieces inside the yard take **6,842 of its 8,120 columns**, 84%, and leave 1,278 for the
-street, the back walkway and the alleys. The rule's shares for a town are 45% building, 20% streets and 35% yards;
-a hold is a walled yard, so it takes none of the last. **The counts still stand:** the rule's 450-column unit is a
-house, and a barracks at 41 by 32 is nearly three of them, so 18 pieces of a hold weigh more than 18 houses. **If the
-hold must keep a street of 20%,** one barracks moves outside the ring and the shelf's count falls by three units.
+**The sheets.** `docs/images/carn-dum-urugarth-shelf.png` is the shelf as it stands, three pixels a block, with the wall
+and the block space its line holds. `docs/images/carn-dum-pieces.png` is every one of the kit's 55 templates' footprint,
+labelled. `docs/images/carn-dum-urugarth-plan.png` is the plan on the shelf. `tools/carn_urugarth_shelf.py` draws the
+first and third from the save, and `tools/carn_dum_pieces.py` the second from the files.
 
-**The third storehouse has no ground in the yard.** Two stand in the back block's east side, and the third stands
-beside the gate, outside the front row, which is where a store for the road's goods belongs.
+**Superseded.** The earlier rows put the fort's yard at 116 by 70 with its front at z -7,820. They were drawn before the
+shelf was loaded: the wall's east side leaves a bay outside it, so those rectangles do not lie on this ground. The plan
+above replaces the rows, and the shelf's 18 pieces still stand.
 
-**The sheet.** `docs/images/carn-dum-urugarth-rows.png` draws the rows on the yard's ground, 8 pixels to the block,
-north up: `python tools/carn_urugarth_plan.py` writes it. The tool holds the rectangles above and checks each piece
-against its footprint, so the sheet cannot drift from this page.
-
-**Not placed.** No block of these rows has been laid, and the rectangles are the yard's own numbers, not a walk of the
-ground.
+**Not placed.** Nothing is placed, and no block is cut for it.
 
 
 ## Balchorth - 22 pieces
