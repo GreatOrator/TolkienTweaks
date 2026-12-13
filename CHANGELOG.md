@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The chain fence's chain was bunched and it flipped between the two sides, so it is one tile of the chain now.** The
+          first chain stretched one tile over the run on two planes, which squashed the links, and the two planes showed
+          the tile at two sizes, so the chain changed as the owner walked round it. The chain is one tile at the size of
+          a chain block's links now, running the block's whole width at the rail, so two neighbours join at the seam, and
+          its back face takes the tile the other way round, so both sides read the same. Its middle sits inside the post,
+          so no piece of it shows on the post's face. **Verified:** `compileJava` and `runData` exit 0.
+          **Not seen in a world:** this shape has not been drawn yet.
+
 - **The chain fence's chain vanished at eye level, so its chain is a band on two crossed planes now.** The first side
           model turned two flat bars 45 degrees about the run, and from a level view the bars were seen edge on and drew
           nothing. The chain is one upright plane and one flat plane across the rail now, both from the game's chain

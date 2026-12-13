@@ -546,7 +546,10 @@ The side model asks for the right texture now, and the item is a small fence of 
 bar shows a fence and not a post. The chain is a band on two crossed planes, one upright and one flat: the first crossed
 bars were turned 45 degrees about the run, and at eye level they were seen edge on and drew nothing. Its texture
 coordinates must stay inside one 16 by 16 tile: a cut out model that asks for more fails to bake, and the game draws
-it as a pink cube. **Not seen in a world:** the fix has not been drawn yet.
+it as a pink cube. The chain is one tile of that texture at the size of a chain block's links, run along the whole
+width of the block at the rail, and it is a flat quad turned up on edge: only a turned quad keeps the links running
+along the fence and not up it. The back face takes the tile the other way round, so both sides read the same, and
+the middle of the tile hides inside the post. **Not seen in a world:** the fix has not been drawn yet.
 
 **Pick up here, 12 December 2026: the four pad walls are walked and recorded, and the next parts of these places come
 next.** Each wall is one entry in `Contours.RINGS` and stands in the world from the owner's own `/tmwall round` command;
