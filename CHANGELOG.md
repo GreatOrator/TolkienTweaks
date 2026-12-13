@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Balchorth's mound moves four more north and comes thirty blocks further west.** The owner saw the ring's walk take
+          the hill's south-east corner - its columns stand at x 4,235 to 4,243 by z -7,432 to -7,441 - so the wall closed
+          round the mound and left it walled in, and the hill read as a small ridge. The box now runs -7,622 to -7,440 for
+          the same 183 rows, so the corner stands four more out, and `CARN_MOUND_WEST` came out from 4,134 to 4,104: the
+          west flank falls over 66 blocks and the hill is 30 wider, since the ring runs at x 4,237 to 4,251 down its east
+          side and leaves no room there. **Verified:** `compileJava` exits 0, and `ardaSample` reads 144 at -7,619, 150 at
+          -7,592, 156 at -7,565, 162 at -7,538 and the 168 crest at -7,511, with 152 on the west flank at 4,134 and 140
+          again at 4,104. **Not seen in a world yet.**
+
 - **Gath Wor's bank's south edge comes in to -7,492.** The owner saw the foot still on the path round the shelf's rim at
           z -7,472 to -7,476, with the ring's turn cut off. The edge path now keeps sixteen blocks of flat. **Verified:**
           `compileJava` exits 0, and `ardaSample` at x 4,496 reads 137 at -7,520, 147 at the -7,510 crest and 136 from

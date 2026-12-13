@@ -639,6 +639,16 @@ it reads as a hill; the south end eases to the pad over the rows it has left. **
 `ardaSample` reads 136 at 4,496,-7,470 and 140 at 4,235,-7,530 where the east flank meets the pad. **Not seen in a
 world:** the ground has not been made again, so the wall's line is not seen yet.
 
+**Balchorth's mound moves four more north and comes thirty blocks further west, 13 December 2026.** The owner saw the
+ring's walk take the hill's south-east corner - the wall's own columns stand at x 4,235 to 4,243 by z -7,432 to -7,441,
+four of them within two blocks of the box - so the wall closed round the mound and left it walled in, and the hill read as
+a small ridge he called unusable. The box runs -7,622 to -7,440 for the same 183 rows, and `CARN_MOUND_WEST` came out
+from 4,134 to 4,104, so the hill is 30 wider and its west flank falls over 66 blocks. The east gained nothing: the ring
+runs at x 4,237 to 4,251 down that side, so its foot stands four blocks off the box as it is. **Verified:** `compileJava`
+exits 0, and `ardaSample` at x 4,195 reads 144 at -7,619, 150 at -7,592, 156 at -7,565, 162 at -7,538 and the 168 crest
+at -7,511, with 152 at 4,134 and 140 at 4,104 on the west. **Not seen in a world:** the ground has not been made again
+since, so the wall's line past the new corner is not seen yet.
+
 **The curtain is set off from its own middle now, 13 December 2026, so the whole wall stands in one pass.** The four
 rings are asked for from the point each one stands on, at a reach of 1,024 blocks, so a player who walks onto a pad
 sets its ring off. The curtain was asked for from the two points its line is walked between, inside the pass's own 64

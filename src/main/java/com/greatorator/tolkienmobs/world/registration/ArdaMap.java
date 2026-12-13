@@ -1416,21 +1416,25 @@ public final class ArdaMap {
      * town. Every course of it is a raise: nothing is cut, so the pad's 140 level set keeps its own outline and the ring
      * already recorded round it walks the same rim.
      */
-    private static final int CARN_MOUND_WEST = 4134;
+    // The west flank went out from 4,134 to 4,104 on 13 December 2026: with the hill moved north the ring still runs
+    // at x 4,237 to 4,251 down its east side, so the east has no room and the hill's width has to come west, where the
+    // pad's flat is open.
+    private static final int CARN_MOUND_WEST = 4104;
     // The mound's east flank was pulled in from 4,257 on 13 December 2026: Balchorth's rim wanders as far in as about
     // 4,251 at its worst, so the flank's foot met the rim and the wall wrapped it. The terraces themselves end at the
     // step's own 4,221 and are untouched.
     private static final int CARN_MOUND_EAST = 4235;
     // The mound stands ten blocks north of where it was drawn, at its first length, by the owner's move on
-    // 13 December 2026: the south end's ten rows are back, taken off the north end instead, so the box runs
-    // -7,614 to -7,432 for the 183 rows it had from -7,604 to -7,422 and the ring has the room it needs.
-    private static final int CARN_MOUND_NORTH = -7614;
+    // 13 December 2026, and four blocks north again on his look at it in a world: at -7,614 the ring's walk still took
+    // the hill's south-east corner, where its own columns stand at x 4,235 to 4,243 by z -7,432 to -7,441, and the wall
+    // closed round the hill instead of running past it. The box runs -7,622 to -7,440 for the same 183 rows.
+    private static final int CARN_MOUND_NORTH = -7622;
     // Kept at the length it was: the south end stands one course above the rim's own walking line, and it was the
     // south end's ten rows coming in that pulled the hill away from the ring.
-    private static final int CARN_MOUND_SOUTH = -7432;
+    private static final int CARN_MOUND_SOUTH = -7440;
     /** The flat the five terraces were cut into, and the first platform's north row. */
     private static final int CARN_MOUND_FOOT = 140;
-    private static final int CARN_MOUND_ROW = -7611;
+    private static final int CARN_MOUND_ROW = -7619;
     /** The terraces' own 52 columns, x 4,170..4,221. */
     private static final int CARN_MOUND_STEP_WEST = 4170;
     private static final int CARN_MOUND_STEP_EAST = 4221;
@@ -1462,7 +1466,7 @@ public final class ArdaMap {
             level = 168 - (int) Math.round((168 - floor)
                     * smooth(Math.min(1.0D, (row - 142) / (double) run)));
         }
-        // The two flanks fall from the terraces to the pad, each over its own width - 36 blocks on the west and 14 on
+        // The two flanks fall from the terraces to the pad, each over its own width - 66 blocks on the west and 14 on
         // the east, since it was pulled in - so both reach the pad's own ground at the box's edge. A fall the box cuts
         // off is the flat cliff the owner saw on the hill's sides on 13 December 2026; the ease starts the fall gently
         // under the terraces, so it reads as a hill and not as a sawn block.
