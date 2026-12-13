@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The chain fence's chain showed on the far side of its post and stopped half way across a gap, so each connection
+          draws one link now.** The block drew the chain across its whole width, so the half that belongs to the far side
+          of the post showed too, two neighbours put their halves on the same side, and a line of three doubled one link.
+          Each connection draws one link from the post's middle to the block's edge, the same reach as a wooden fence's
+          bar, so the two halves of a gap meet at the seam and nothing shows behind a post. **Verified:** `compileJava` and
+          `runData` exit 0. **Not seen in a world:** the owner's screenshots showed the fault.
+
 - **The chain fence's hot bar icon hung the chain through the posts, and it hangs between them now.** The icon's chain
           ran the whole width of the block, so the two posts took a piece of it. It runs from the inner face of one post to
           the inner face of the other now, one link at the size of a chain block's, and the block's own chain is unchanged.

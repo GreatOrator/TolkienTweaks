@@ -66,22 +66,23 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         ModelFile barrelMorgulironOpen = models().cubeBottomTop("barrel_morguliron_open", modLoc("block/barrel/barrel_morguliron_side"), modLoc("block/barrel/barrel_morguliron_bottom"), modLoc("block/barrel/barrel_morguliron_top_open"));
         directionalBlock(TolkienBlocks.BARREL_MORGULIRON.get(), state -> state.getValue(BarrelBlock.OPEN) ? barrelMorgulironOpen : barrelMorguliron, 180);
         paneBlockWithRenderType(TolkienBlocks.MORGULIRON_BARS.get(), modLoc("block/morguliron_bars"), modLoc("block/morguliron_bars"), "cutout");
-        // The chain fence keeps a fence's post and drops the two wooden rails for the game's chain. The chain is one
-        // tile of the game's chain texture, at the same size as a chain block's links, and it runs the block's whole
-        // width so the halves of two neighbours join at the seam. The tile is a flat quad turned up on edge, because
-        // only a turned quad keeps the links running along the fence instead of up it, and the back face takes the
-        // tile the other way round, so both sides read the same. The middle of the tile is hidden inside the post.
+        // The chain fence keeps a fence's post and drops the two wooden rails for the game's chain. Each connection draws
+        // one link of the game's chain from the post's middle to the block's edge, the same reach as a wooden fence's bar,
+        // so two neighbours meet in the middle of the gap and no chain shows on the far side of a post. The link is a
+        // flat quad turned up on edge, because only a turned quad keeps the links running along the fence instead of up
+        // it, and the back face takes the tile the other way round, so both sides read the same. The link's first two
+        // pixels sit inside the post, out of sight.
         ModelFile chainFencePost = models().withExistingParent("chain_fence_post", "block/fence_post")
                 .texture("texture", modLoc("block/block_morguliron"));
         ModelFile chainFenceSide = models().withExistingParent("chain_fence_side", "block/block")
                 .renderType(CUTOUT)
                 .texture("particle", mcLoc("block/iron_chain"))
                 .texture("chain", mcLoc("block/iron_chain"))
-                .element().from(5.0F, 12.0F, 0.0F).to(11.0F, 12.0F, 16.0F)
+                .element().from(5.0F, 12.0F, 0.0F).to(11.0F, 12.0F, 8.0F)
                 .rotation().origin(8.0F, 12.0F, 8.0F).axis(Direction.Axis.Z).angle(90.0F).rescale(false).end()
                 .shade(false)
-                .face(Direction.UP).uvs(0.0F, 0.0F, 6.0F, 16.0F).texture("#chain").end()
-                .face(Direction.DOWN).uvs(6.0F, 0.0F, 0.0F, 16.0F).texture("#chain").end().end();
+                .face(Direction.UP).uvs(0.0F, 0.0F, 6.0F, 8.0F).texture("#chain").end()
+                .face(Direction.DOWN).uvs(6.0F, 0.0F, 0.0F, 8.0F).texture("#chain").end().end();
         fourWayBlock((FenceBlock) TolkienBlocks.CHAIN_FENCE.get(), chainFencePost, chainFenceSide);
         // The item icon is a small fence: two posts like the game's fence icon, joined by one link of the same chain
         // between them, so it reads as a fence in the hot bar and not as a lone post. The chain runs from the inner face
