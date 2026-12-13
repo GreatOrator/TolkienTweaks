@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Balchorth's mound moves ten blocks north at its first length.** The owner called the south end coming in the wrong
+          end: the ring still walked round the mound's own face on the side the wall needs. The box now runs -7,614 to
+          -7,432 - the 183 rows it had from -7,604 to -7,422 - so the south end's ten rows are back and the north end takes
+          them, and the five terraces' bands move with it. **Verified:** `compileJava` exits 0, and `ardaSample` reads 144
+          at -7,610, 150 at -7,580, 156 at -7,550, 162 at -7,530, the 168 crest from -7,500 and 140 again by -7,430.
+          **Not seen in a world:** no ground made since, and a front built on an old band row sits ten rows off.
+
 - **Gath Wor's bank gets Balchorth's treatment: its north end comes in and its sides are eased.** The ring's own columns
           stood on the bank's north foot at radius 85 from the pad's centre, where the rim runs at 145 to 155 - the bay the
           mound gave at its south end, which the owner called fixed. `CARN_BANK_NORTH` came in from -7,531 to -7,521, its

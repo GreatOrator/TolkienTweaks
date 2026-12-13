@@ -605,6 +605,14 @@ and the shelf's water are left alone, and `carnMound`'s terraces still come last
 mound's east flank also came in from 4,257 to 4,235, because Balchorth's rim wanders in to about 4,251 and the
 flank's foot met it.
 
+**Balchorth's mound moves ten blocks north at its first length, 13 December 2026.** The owner saw the hill's south
+end come in ten blocks as the wrong end: the ring still walked round the mound's own face on the side the wall needs,
+so the hill stands ten north of where it was drawn and has its first 183 rows back - the box runs -7,614 to -7,432,
+where it ran -7,604 to -7,422 - and the five terraces' bands move with it. **Verified:** `compileJava` exits 0, and
+`ardaSample` reads the four bands at -7,610, -7,580, -7,550 and -7,530 at 144, 150, 156 and 162, the 168 crest from
+-7,500 and the fall back to 140 by -7,430. **Not seen in a world:** the ground has not been made again since, and
+any front the owner built on the old band rows will sit ten rows off the new ones.
+
 **Gath Wor's bank gets the mound's treatment, 13 December 2026: its north end comes in and its sides are eased.** The
 wall's own columns stood on the bank's north foot at radius 85 from the pad's centre, where the rim runs at 145 to 155 -
 the same bay the mound gave at its south end, which the owner called fixed after the ground was made again. So

@@ -1421,13 +1421,16 @@ public final class ArdaMap {
     // 4,251 at its worst, so the flank's foot met the rim and the wall wrapped it. The terraces themselves end at the
     // step's own 4,221 and are untouched.
     private static final int CARN_MOUND_EAST = 4235;
-    private static final int CARN_MOUND_NORTH = -7604;
-    // The south end came in from -7,422 on 13 December 2026: Balchorth's rim wanders in to about -7,429 at the
-    // mound's east end, so its foot crossed the rim there and the ring's walk went round the mound's face.
+    // The mound stands ten blocks north of where it was drawn, at its first length, by the owner's move on
+    // 13 December 2026: the south end's ten rows are back, taken off the north end instead, so the box runs
+    // -7,614 to -7,432 for the 183 rows it had from -7,604 to -7,422 and the ring has the room it needs.
+    private static final int CARN_MOUND_NORTH = -7614;
+    // Kept at the length it was: the south end stands one course above the rim's own walking line, and it was the
+    // south end's ten rows coming in that pulled the hill away from the ring.
     private static final int CARN_MOUND_SOUTH = -7432;
     /** The flat the five terraces were cut into, and the first platform's north row. */
     private static final int CARN_MOUND_FOOT = 140;
-    private static final int CARN_MOUND_ROW = -7601;
+    private static final int CARN_MOUND_ROW = -7611;
     /** The terraces' own 52 columns, x 4,170..4,221. */
     private static final int CARN_MOUND_STEP_WEST = 4170;
     private static final int CARN_MOUND_STEP_EAST = 4221;
