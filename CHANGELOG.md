@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar fills its shelf, inside the ring wall, with its gate in the south.** The 49-piece plan left the north end on the ring and the whole south end empty. `tools/carn_himbar_dense.py` now takes the flat the pads make, keeps every foot of every piece two blocks clear of the ring wall the save shows, and packs **129 pieces - 39 bodies and 90 street pieces** - in six rows that touch wall to wall either side of a ten-wide main street from the north down to the gate at -7,821..-7,800, six ten-wide cross streets of the road kit, and the forecourt at the gate. The bodies cover 11,810 of the 40,275 columns the flat holds in this window, 29%. `tools/carn_himbar_psd.py` was rewritten for it and writes the true-size PNG, the overlay and the layered file with one layer for each piece; it reads the layered file back and reports 0 pixels different. Both sheets redrawn, docs and `next-up.md` follow. **Verified:** both tools exited 0, every flat, wall-clearance, overlap and shelf check passed. The wall's pinned box, 66% on the flat, is untouched.
+
 - **Himbar's layout moves onto its shelf, and off the box the wall was pinned round.** The first sheet filled
           4,446..4,594 by -8,002..-7,888 and only **66% of that ground is the 148 flat**, so a third of the town stood on the
           bank. `tools/carn_himbar_dense.py` now reads the shelf from `carn_shelf_sheet.ground` - the same field the pads

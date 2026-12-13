@@ -1,16 +1,16 @@
 # Next up
 
-**Carn Dum, 13 December 2026: Urugarth is done, and Himbar has its first dense layout.** The owner walked the
+**Carn Dum, 13 December 2026: Urugarth is done, and Himbar's layout is packed onto its shelf.** The owner walked the
 compound and closed the shelf - the pieces fit, the street stands on one course, and the one fault he named, the
 barrow a course low, is lifted in the table now: `CarnUrugarth.Lot` carries the courses a piece is lifted by, and a
-lifted lot is laid again on the course it asks for. Himbar is next. `docs/carn-dum-himbar.md` has the town on its drawn ground, and
-`docs/images/carn-dum-himbar-dense.png` is a second layout, drawn to the density of his compound from the same
-pieces and **standing on the shelf the pads make, not on the box the wall was pinned round**: the flat at 148 is a
-lobe, and the old box is only 66% on it, so the town and its wall move onto the flat - 4,511..4,620 by
--8,006..-7,894. It is 49 pieces, 16 of them bodies, covering 53% of the ground inside the wall. It is a drawing: no
-Himbar lot, plot or pin has changed, and the wall's pinned box stays as it is until the owner moves it. The same
-layout is on the town's own ground at true size in `docs/images/carn-dum-himbar-true-size.png`, with one see-through
-layer for each piece in the PSD beside it.
+lifted lot is laid again on the course it asks for. Himbar is next. `docs/carn-dum-himbar.md` has the town on its drawn ground and on the shelf, and
+`docs/images/carn-dum-himbar-dense.png` is the layout asked for, at his compound's density and **packed onto the
+shelf the world raises**: the 148 flat is a round lobe, the ring wall the save shows stands on its rim with its gate
+in the south, and every foot of every piece is kept two blocks clear of that stone. It is 129 pieces - 39 bodies and
+90 street pieces - in six rows either side of a main street that runs down to the gate. It is a drawing: no Himbar
+lot, plot or pin has changed, and the wall's pinned box, 66% on the flat, stays as it is until the owner moves or
+drops it. The same layout is at true size on the shelf in `docs/images/carn-dum-himbar-true-size.png`, with one
+see-through layer for each piece in the PSD beside it.
 
 **Carn Dum, 13 December 2026: Urugarth's compound raises itself as a player walks in.** The owner laid the
 compound on the shelf map, so the layout is written into the code rather than placed by hand:

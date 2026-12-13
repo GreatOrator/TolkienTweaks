@@ -63,13 +63,12 @@ and the well make **27**. The shelf needs **8 more**: 2 farms, 2 barns, 2 towers
 deep do not, and the eight pieces outside the wall are what the bands cannot take.
 
 **A denser layout, 13 December 2026.** `docs/images/carn-dum-himbar-dense.png`, from
-`tools/carn_himbar_dense.py`, fills the shelf with **49 pieces of the same kit**: four rows of houses that touch wall
-to wall, a ten-wide main street of the road kit with two arches over it, two ten-wide cross streets of the same kit,
-the hall, the barn and the stores, the gate, four bastions and two farms outside the south wall. **The shelf decides
-where it stands:** the flat at 148 is a lobe, and the wall's pinned box 4,446..4,594 by -8,002..-7,888 is 66% on it,
-so the town and its wall move onto the flat - 4,511..4,620 by -8,006..-7,894, 100% at 148. The bodies cover 53% of
-the 9,898 columns inside the wall, and the town fills 83% with its streets and its wall. Nothing of it is in the
-code, and `Pins.LINES` still holds the old wall box.
+`tools/carn_himbar_dense.py`, packs the shelf itself with **129 pieces of the same kit** - 39 bodies and 90 street
+pieces: six rows that touch wall to wall, a ten-wide main street from the north down to the ring's south gate, six
+ten-wide cross streets of the road kit, and the forecourt at the gate. **The shelf decides where it stands:** the
+148 flat is a round lobe, the ring wall the save shows stands on its rim with its gate in the south, and the tool
+keeps every foot of every piece two blocks clear of that stone. The bodies cover 29% of the flat in the window. The
+wall's pinned box 4,446..4,594 by -8,002..-7,888 is 66% on the flat and is not used by the layout.
 
 ## Urugarth - 18 pieces
 
