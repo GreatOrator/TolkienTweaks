@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The Carn Dum wall flags are cleared too, so the rings can stand again on the new ground.** `contour_marks.dat` held
+          the five lines as already stood - `carndum-curtain`, `carndum-south-west` and the four rings - and a line written
+          there is never laid again. Those five notes came out, and the seven wall records in `sites.dat` with them: the
+          palisade run, corner and gate, the wall gate, wall run, wall corner and the tower. Both files are copied into
+          `run/carn-dum-region-backup-2026-12-13` before the write, and the write was read back: no Carn Dum line and no wall
+          record is left, and the other 54 site records are untouched. **Not seen in a world:** no pass has run since, so the
+          walls standing again is not seen yet.
+
 - **Carn Dum's ground is cleared so it generates again from the same seed.** Five region files came out of the Arda
           dimension of `run/saves/Chapter 2` - `r.7.-16`, `r.8.-16`, `r.8.-15`, `r.9.-16` and `r.9.-15`, with their `entities`
           and `poi` twins - which is x 3,584..5,119 by z -8,192..-7,169: the five shelves and the roads between them. A copy

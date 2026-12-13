@@ -570,6 +570,14 @@ and `r.9.-15` - each with its `entities` and `poi` twin. That is x 3,584..5,119 
 the five shelves and the roads between them, 15 files. **A copy stands at `run/carn-dum-region-backup-2026-12-13`**
 (23 MB); put a file back where it came from to undo its part. `r.7.-15` was left alone, west of the plan's ground.
 
+**The wall flags came out with the ground, 13 December 2026.** `contour_marks.dat` held the five Carn Dum lines as
+already stood - the curtain, the south-west run and the four rings - and a line written there is never laid again,
+which is why the walls did not come back on the cleared ground. Those five notes came out, and with them the seven
+wall records in `sites.dat`: the three palisade pieces, the wall gate, the wall run, the wall corner and the tower.
+Both files are copied into `run/carn-dum-region-backup-2026-12-13` first. The castle's record was left in place and
+its own check found it gone, so it was raised again at 03:46 that morning. **In the world:** walk near each ring and
+the pass stands it again; nothing is laid from this desk.
+
 **Walk the pins again before the first row.** Every height in this file and in `docs/carn-dum-shelves.md` was read
 from the old chunks. The regen gives the same hills back only if the seed and the mod's terrain code are unchanged,
 so the first act of the next session is a walk of the pins with F3 on screen, not a placement.
