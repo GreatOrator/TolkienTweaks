@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Urugarth has its rows: 18 pieces in a 116 by 70 yard, and the fit is written down.** The plan works the way Himbar's
+          plots do - a rectangle, a piece, a turn - with six houses touching along the front band, three barracks turned in the
+          back block, two storehouses beside them and the third outside the front row, and the towers and the gate on the wall.
+          The pieces inside the yard take 6,842 of its 8,120 columns, 84%, so the shelf's 18 pieces weigh more than 18 houses: a
+          barracks is nearly three of the rule's 450-column units. **Verified:** the rectangles are the yard's own walked
+          numbers and the footprints are read from the files. **Not seen in a world:** nothing is placed.
+
 - **Every Carn Dum shelf piece has a measured footprint now, so a shelf's rows can be divided without waste.** The barn is
           19 by 17, the village tower 12 by 13, the farmhouse 20 by 27, the barracks 41 by 32 and the wall gate 56 by 19. Each
           number is the tight box of the piece's solid blocks, read from its own `.nbt`, so a row divides by the space a

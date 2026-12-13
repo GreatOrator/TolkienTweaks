@@ -80,6 +80,42 @@ The yard is 116 by 70 inside the front row at z -7,820, and the gatehouse opens 
 **What the sizes say about the yard:** three barracks at 41 by 32 in one line are 123 wide, and the yard is 116, so no
 three stand in one line: one is turned, or one stands against the north wall.
 
+### Urugarth's rows
+
+**The yard is the plan's ground:** **x 4,114..4,229 (116 wide) by z -7,819..-7,750 (70 deep)**, with the front row on
+its south side at z -7,820 and the gatehouse's passage facing south. A row works the way Himbar's plots do: a
+rectangle of ground, the piece that stands in it, and the way that piece is turned. The pass centres each piece in
+its rectangle and sets it on the highest earth under its footprint.
+
+| Ground | Rectangle (x by z) | Piece | Turn |
+| --- | --- | --- | --- |
+| The front band | 4,115..4,228 by -7,818..-7,798 (114 by 21) | 6 `carn_dum_house`, touching in one row | none |
+| The yard's street | 4,114..4,229 by -7,797..-7,795 (116 by 3) | ground only, no piece | |
+| The back block | 4,114..4,209 by -7,794..-7,754 (96 by 41) | 3 `carn_dum_barracks`, 32 wide each | one quarter turn |
+| The back block's east side | 4,211..4,226 by -7,794..-7,779 and -7,777..-7,762 | 2 `carn_dum_storehouse` | none |
+| The back of the yard | 4,114..4,229 by -7,753..-7,750 (116 by 4) | a walkway behind the back block | |
+| The front row | x 4,170..4,203 on the wall's line | 1 `carn_hold_mouth`, its passage south | none |
+| The front row's two corners | the wall's line, one on each corner | 2 `carn_dum_tower` | none |
+| Beside the gate, outside the front row | one plot, 16 by 16 | 1 `carn_dum_storehouse` | none |
+| Outside the ring, west and east | two plots, 20 by 27 each | 2 `carn_dum_farmhouse` | none |
+| The ring's gate at 4,189, -7,696 | on the ring | 1 `carn_dum_wall_gate` | none |
+
+**Totals:** 6 houses, 3 barracks, 3 storehouses, 2 towers, 2 farmhouses, 1 hold mouth and 1 wall gate, **18 pieces** as
+the shelf's table says.
+
+**What the fit says.** The pieces inside the yard take **6,842 of its 8,120 columns**, 84%, and leave 1,278 for the
+street, the back walkway and the alleys. The rule's shares for a town are 45% building, 20% streets and 35% yards;
+a hold is a walled yard, so it takes none of the last. **The counts still stand:** the rule's 450-column unit is a
+house, and a barracks at 41 by 32 is nearly three of them, so 18 pieces of a hold weigh more than 18 houses. **If the
+hold must keep a street of 20%,** one barracks moves outside the ring and the shelf's count falls by three units.
+
+**The third storehouse has no ground in the yard.** Two stand in the back block's east side, and the third stands
+beside the gate, outside the front row, which is where a store for the road's goods belongs.
+
+**Not placed.** No block of these rows has been laid, and the rectangles are the yard's own numbers, not a walk of the
+ground.
+
+
 ## Balchorth - 22 pieces
 
 A hold in a valley, thinner than Urugarth and with barrows outside it.
@@ -131,8 +167,9 @@ The arches are not part of the 132: a road is laid as ground, and only its arche
 
 ## What is still open
 
-- **Rows for four shelves.** Himbar has its rows. The castle town, Urugarth, Balchorth and Gath Wor have their ground,
-  their pieces and now their footprints, and not yet their rows: which piece stands where, and how it is turned.
+- **Rows for three shelves.** Himbar has its plots and Urugarth has its rows. The castle town, Balchorth and Gath Wor
+  have their ground, their pieces and their footprints, and not yet their rows: which piece stands where, and how it
+  is turned.
 - **The order of build.** The roads and the curtain first, then the castle town, then Himbar, then the holds, because
   the roads are what the pieces stand against.
 - **Nothing is placed.** No piece of this card has been laid in a world. Himbar's plots and the walls stand as
