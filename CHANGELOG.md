@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The five shelves of Carn Dum have a piece plan each: `docs/carn-dum-shelves.md`.** The 132 pieces divide by the
+          rule already written - 45% building ground, 20% streets, 35% yards, 1,000 columns of flat to a piece - into
+          45,000 columns for the castle town, 35,000 for Himbar, 18,000 for Urugarth, 22,000 for Balchorth and 12,000 for
+          Gath Wor. Each shelf's table names the pieces it stands and how many, and Urugarth's 8,120-column yard agrees
+          with the rule's 8,100. Himbar has its rows; the other four have their ground and their counts. **Verified:**
+          the numbers are arithmetic on the counts already in `docs/next-up.md`. **Not seen in a world:** nothing is
+          placed.
+
 - **The chain post piece is cut, and `tolkienmobs:chain_fence` is the piece now.** The block is a post on its own that
           draws the chain to each neighbour, so `carndum/carn_chain_post.nbt`, its tool `tools/carn_chain_post.py` and its
           drawing `docs/images/carn-chain-post.png` are removed, and row 10 of the build table carries the block in their

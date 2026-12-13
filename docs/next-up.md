@@ -538,6 +538,12 @@ the lower pads go - the bits he circled on `carn-dum-shelf-pads.png`.
 
 ## Still open
 
+**Carn Dum's five shelves have a plan, 13 December 2026: `docs/carn-dum-shelves.md`.** It divides the 132 pieces by
+the rule already here - 45% building ground, 20% streets, 35% yards, and 1,000 columns of flat to each piece - and
+gives each shelf its ground, its streets, its yards and the pieces it stands. Himbar's rows are already planned; the
+other four shelves have their ground and their counts, and not yet their rows. **Not seen in a world:** the plan is
+counts on paper, and no piece of it has been laid.
+
 **The chain fence is a block now, 13 December 2026: `tolkienmobs:chain_fence` is a morguliron post with the game's own
 chain in place of the slats.** It stands alone as a post and draws a chain to each neighbour it connects to, so a run of
 it keeps a template's connection states and needs no `minecraft:chain` blocks. **The chain post is cut, 13 December 2026:** its two chains became one chain fence in their place, its posts stay the
