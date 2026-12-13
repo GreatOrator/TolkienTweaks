@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The chain fence's hot bar icon hung the chain through the posts, and it hangs between them now.** The icon's chain
+          ran the whole width of the block, so the two posts took a piece of it. It runs from the inner face of one post to
+          the inner face of the other now, one link at the size of a chain block's, and the block's own chain is unchanged.
+          **Verified:** `compileJava` and `runData` exit 0. **Not seen in a world:** the owner looked at the old icon.
+
 - **The chain fence's chain was bunched and it flipped between the two sides, so it is one tile of the chain now.** The
           first chain stretched one tile over the run on two planes, which squashed the links, and the two planes showed
           the tile at two sizes, so the chain changed as the owner walked round it. The chain is one tile at the size of
