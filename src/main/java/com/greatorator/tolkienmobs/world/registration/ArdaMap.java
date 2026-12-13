@@ -1488,19 +1488,28 @@ public final class ArdaMap {
      */
     private static final int CARN_BANK_WEST = 4444;
     private static final int CARN_BANK_EAST = 4548;
-    private static final int CARN_BANK_NORTH = -7531;
+    // The north end came in from -7,531 on 13 December 2026, the move Balchorth's mound got at its south end: the
+    // ring's own columns stood on the bank's north foot at radius 85 from the pad's centre, where the rim runs at 145
+    // to 155, so the wall walked in along the bank's face and back out.
+    private static final int CARN_BANK_NORTH = -7521;
     // The south edge came in from -7,450 on 13 December 2026: the 136 shelf's rim runs at z -7,472 to -7,476 over
     // the bank's width, so the bank's foot stood 25 blocks past the rim and the ring's walk went in along its face
     // to reach it. At -7,480 the whole foot stands inside the flat.
     private static final int CARN_BANK_SOUTH = -7480;
     private static final int CARN_BANK_MIDDLE = 4496;
     private static final int CARN_BANK_FOOT = 136;
-    /** The bank's own section, north to south: the row, the height it stands at and half its width there. */
+    /**
+     * The bank's own section, north to south: the row, the height it stands at and half its width there.
+     * <p>
+     * No row stands at the pad's own 136: a foot at the flat's level joins the flat's level set, and the ring's walk
+     * follows it, which is the bay the owner met on this hill on 13 December 2026. The bank's foot is one course
+     * above the pad, and its north face is a slope over the ten rows from -7,521 to the crest rather than the four
+     * it had.
+     */
     private static final int[][] CARN_BANK_ROWS = {
-            {-7531, 136, 17},
-            {-7527, 146, 35},
-            {-7510, 148, 52},
-            {-7480, 136, 35}};
+            {-7521, 137, 14},
+            {-7510, 147, 52},
+            {-7480, 137, 32}};
 
     private static int carnBank(int blockX, int blockZ, int ground) {
         if (blockX < CARN_BANK_WEST || blockX > CARN_BANK_EAST
@@ -1519,10 +1528,13 @@ public final class ArdaMap {
             half = near[2] + (far[2] - near[2]) * along / span;
             break;
         }
-        // the bank falls to the pad either side, so its own edge is the flat and not a wall
+        // The bank falls to the pad either side, eased over its own width, the way Balchorth's mound's sides do: a
+        // straight fall cut off at the plan's edge is a sawn face, and the foot stands one course above the pad so
+        // that it is not part of the flat's level set at all.
         int out = Math.abs(blockX - CARN_BANK_MIDDLE);
         if (out >= half) return ground;
-        return CARN_BANK_FOOT + (level - CARN_BANK_FOOT) * (half - out) / half;
+        double fall = 1.0D - smooth(out / (double) half);
+        return CARN_BANK_FOOT + 1 + (int) Math.round((level - CARN_BANK_FOOT - 1) * fall);
     }
 
     /**

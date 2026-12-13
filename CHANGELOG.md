@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Gath Wor's bank gets Balchorth's treatment: its north end comes in and its sides are eased.** The ring's own columns
+          stood on the bank's north foot at radius 85 from the pad's centre, where the rim runs at 145 to 155 - the bay the
+          mound gave at its south end, which the owner called fixed. `CARN_BANK_NORTH` came in from -7,531 to -7,521, its
+          north face is a slope over the ten rows to the crest instead of four, no row stands at the pad's own 136 (its foot
+          is one course up), and its sides fall eased over their own width. **Verified:** `compileJava` exits 0, and
+          `ardaSample` reads 136 at 4,496,-7,530, 137 at -7,520 and 147 at -7,510, with 136 either side at 4,440 and 4,550.
+          **Not seen in a world:** the ground has not been made again since.
+
 - **The two hills come in off the shelves' rims, and the terraced mound's sides are slopes now.** The wall's own columns,
           read out of the save, stood on Gath Wor's bank at radius 84 from the pad's centre where the ring runs at 145 to 155,
           and round Balchorth's mound foot: both feet met the pad's rim, so the ring's walk followed them. `CARN_BANK_SOUTH`
