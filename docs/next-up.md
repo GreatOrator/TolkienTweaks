@@ -548,9 +548,9 @@ bars were turned 45 degrees about the run, and at eye level they were seen edge 
 coordinates must stay inside one 16 by 16 tile: a cut out model that asks for more fails to bake, and the game draws
 it as a pink cube. Each connection draws one link of that texture at the size of a chain block's links, from the
 post's middle to the block's edge, the same reach as a wooden fence's bar, so two neighbours meet in the middle of
-the gap and nothing shows behind a post. The link is a flat quad turned up on edge: only a turned quad keeps the
-links running along the fence and not up it. The back face takes the tile the other way round, so both sides read
-the same. **Not seen in a world:** the fix has not been drawn yet.
+the gap and nothing shows behind a post. The link is a small box, 3 by 3 by 8, because a flat strip vanished when
+it was seen along the fence and its back face read the texture the other way round, so the two sides did not match.
+The owner asked for the box after seeing rope fences that are drawn the same way. **Not seen in a world:** the fix has not been drawn yet.
 
 **Pick up here, 12 December 2026: the four pad walls are walked and recorded, and the next parts of these places come
 next.** Each wall is one entry in `Contours.RINGS` and stands in the world from the owner's own `/tmwall round` command;

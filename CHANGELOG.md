@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The chain fence's links are small boxes now, so they draw from every side.** A flat strip of chain vanished when the
+          owner looked along the fence, and its back face read the texture the other way round, so the two sides did not
+          match. Each connection draws a 3 by 3 by 8 box of the game's chain texture from the post's middle to the block's
+          edge, the reach of a wooden fence's bar, so a pair meets in the middle of the gap. **Verified:** `compileJava` and
+          `runData` exit 0. **Not seen in a world:** the owner asked for the box; no client has drawn it.
+
 - **The chain fence's two halves met on a thin row of the chain texture, so each gap looked broken; they meet on a solid
           link row now.** The chain texture is a zigzag whose first row holds two pixels, so the seam between two neighbours
           drew almost nothing and the pattern did not read as one chain. Both ends of a link sit on a solid row now, so the
