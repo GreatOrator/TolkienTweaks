@@ -538,6 +538,30 @@ the lower pads go - the bits he circled on `carn-dum-shelf-pads.png`.
 
 ## Still open
 
+**Pick up here, 13 December 2026: the chain fence is finished and cut, and Carn Dum's shelves have a plan.**
+`tolkienmobs:chain_fence` is a block now, and the owner walked round a pair and a line of posts: the piece, its tool and
+its drawing are gone and row 10 of the build table carries the block. **The five shelves have a plan in
+`docs/carn-dum-shelves.md`:** 132 pieces over five shelves, 1,000 columns of flat to each piece, and every piece's
+footprint read from its own `.nbt`. **Himbar has its plots and Urugarth has its rows.** The castle town, Balchorth and
+Gath Wor have their ground, their pieces and their footprints, and no rows. **Nothing is placed:** no piece of the plan
+has been laid in a world.
+
+**The next acts, in this order:**
+
+1. Rows for the castle town - 45 pieces, the densest shelf, with its 6 street galleries and 4 point arches.
+2. Rows for Balchorth (22 pieces) and Gath Wor (12). Gath Wor's wall gate at 56 by 19 is what sets its only row.
+3. The two roads laid as ground, 10 wide, with their 28 point arches, and then the curtain.
+4. A shelf placed one row at a time, from its rectangles, and looked at before the next row.
+
+**Two things to settle when the rows are written.** Urugarth's yard takes 84% of its ground as building ground, against
+the rule's 45%, because a hold is a walled yard and takes none of the rule's 35% yards. And its third storehouse stands
+beside the gate, outside the front row. If a hold must keep a street of 20%, one barracks moves outside the ring and its
+count falls by three units.
+
+**Where the work is.** `docs/carn-dum-shelves.md` holds the plan and Urugarth's rows. `tools/carn_himbar_plan.py` and
+`tools/carn_himbar_plots.py` are the Himbar pass the rows follow. The yard's own numbers and the ring's gates are in
+this file's 12 December entries. **All of it is committed and nothing is pushed.**
+
 **Carn Dum's five shelves have a plan, 13 December 2026: `docs/carn-dum-shelves.md`.** It divides the 132 pieces by
 the rule already here - 45% building ground, 20% streets, 35% yards, and 1,000 columns of flat to each piece - and
 gives each shelf its ground, its streets, its yards and the pieces it stands. Himbar's rows are already planned; the
@@ -559,6 +583,8 @@ the gap and nothing shows behind a post. The link is a small box, 3 by 3 by 8, b
 it was seen along the fence and its back face read the texture the other way round, so the two sides did not match.
 The owner asked for the box after seeing rope fences that are drawn the same way. **Seen in a world:** the owner
 walked round a pair and a line of posts on 13 December and said the block works well enough.
+**This work is closed:** the block is the piece, and the piece, its tool and its drawing are
+removed.
 
 **Pick up here, 12 December 2026: the four pad walls are walked and recorded, and the next parts of these places come
 next.** Each wall is one entry in `Contours.RINGS` and stands in the world from the owner's own `/tmwall round` command;

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The place to pick the work up is written at the top of `docs/next-up.md`.** It says what is done - the chain fence block
+          and the cut piece, the five-shelf plan with every footprint, Himbar's plots and Urugarth's rows - what comes next
+          (rows for the castle town, Balchorth and Gath Wor, the two roads, then placement one row at a time), and the two
+          things to settle: Urugarth's 84% building ground and its third storehouse beside the gate. **Verified:** the entry
+          names each file it points at. **Not seen in a world:** nothing is placed.
+
 - **Urugarth has its rows: 18 pieces in a 116 by 70 yard, and the fit is written down.** The plan works the way Himbar's
           plots do - a rectangle, a piece, a turn - with six houses touching along the front band, three barracks turned in the
           back block, two storehouses beside them and the third outside the front row, and the towers and the gate on the wall.
