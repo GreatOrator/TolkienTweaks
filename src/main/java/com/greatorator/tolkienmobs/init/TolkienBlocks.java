@@ -146,6 +146,10 @@ public class TolkienBlocks {
     public static final DeferredBlock<IronBarsBlock> MORGULIRON_BARS = registerBlock("morguliron_bars", properties ->
             new IronBarsBlock(properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS));
+    public static final DeferredBlock<Block> CHAIN_FENCE = registerBlock("chain_fence",
+            properties -> new FenceBlock(properties),
+            BlockBehaviour.Properties.of()
+                    .strength(4F).requiresCorrectToolForDrops().sound(SoundType.METAL));
     public static final DeferredBlock<Block> WALL_MORGULIRON = registerBlock("wall_morguliron",
             properties -> new WallBlock(properties),
             BlockBehaviour.Properties.of().strength(4f).requiresCorrectToolForDrops());

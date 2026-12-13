@@ -399,6 +399,7 @@ public class TolkienTabs {
                         output.accept(TolkienBlocks.SLAB_MORGULIRON);
                         output.accept(TolkienBlocks.WALL_MORGULIRON);
                         output.accept(TolkienBlocks.MORGULIRON_BARS);
+                        output.accept(TolkienBlocks.CHAIN_FENCE);
                         output.accept(TolkienBlocks.DOOR_MORGULIRON);
                         output.accept(TolkienBlocks.TRAPDOOR_MORGULIRON);
                         output.accept(TolkienBlocks.PRESSURE_PLATE_MORGULIRON);

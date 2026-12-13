@@ -536,6 +536,12 @@ the lower pads go - the bits he circled on `carn-dum-shelf-pads.png`.
 
 ## Still open
 
+**The chain fence is a block now, 13 December 2026: `tolkienmobs:chain_fence` is a morguliron post with the game's own
+chain in place of the slats.** It stands alone as a post and draws a chain to each neighbour it connects to, so a run of
+it keeps a template's connection states and needs no `minecraft:chain` blocks. **The chain post can be recut from it when
+the owner says:** the two chains that fell out of `carn_chain_post` become one chain fence in their place, and its posts
+stay the owner's own walls. **Not seen in a world:** no client has drawn it.
+
 **Pick up here, 12 December 2026: the four pad walls are walked and recorded, and the next parts of these places come
 next.** Each wall is one entry in `Contours.RINGS` and stands in the world from the owner's own `/tmwall round` command;
 none has been **seen in a world** laid from its record. `Sites.rings` stands a record when a player walks into the window

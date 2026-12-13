@@ -95,6 +95,7 @@ public class TolkienBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(TolkienBlocks.PRESSURE_PLATE_MORGULIRON.get());
         dropSelf(TolkienBlocks.MORGULIRON_BUTTON.get());
         dropSelf(TolkienBlocks.MORGULIRON_BARS.get());
+        dropSelf(TolkienBlocks.CHAIN_FENCE.get());
         dropSelf(TolkienBlocks.WALL_MORGULIRON.get());
         dropSelf(TolkienBlocks.TRAPDOOR_MORGULIRON.get());
         this.add(TolkienBlocks.DOOR_MORGULIRON.get(),

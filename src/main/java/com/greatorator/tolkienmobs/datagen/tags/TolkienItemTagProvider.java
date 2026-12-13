@@ -536,7 +536,8 @@ public class TolkienItemTagProvider extends ItemTagsProvider {
                 .add(TolkienBlocks.FENCE_FANGORNOAK.get().asItem())
                 .add(TolkienBlocks.FENCE_LEBETHRON.get().asItem())
                 .add(TolkienBlocks.FENCE_MALLORN.get().asItem())
-                .add(TolkienBlocks.FENCE_MIRKWOOD.get().asItem());
+                .add(TolkienBlocks.FENCE_MIRKWOOD.get().asItem())
+                .add(TolkienBlocks.CHAIN_FENCE.get().asItem());
 
         tag(ItemTags.FENCE_GATES)
                 .add(TolkienBlocks.FENCE_GATE_CULUMALDA.get().asItem())

@@ -66,6 +66,27 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         ModelFile barrelMorgulironOpen = models().cubeBottomTop("barrel_morguliron_open", modLoc("block/barrel/barrel_morguliron_side"), modLoc("block/barrel/barrel_morguliron_bottom"), modLoc("block/barrel/barrel_morguliron_top_open"));
         directionalBlock(TolkienBlocks.BARREL_MORGULIRON.get(), state -> state.getValue(BarrelBlock.OPEN) ? barrelMorgulironOpen : barrelMorguliron, 180);
         paneBlockWithRenderType(TolkienBlocks.MORGULIRON_BARS.get(), modLoc("block/morguliron_bars"), modLoc("block/morguliron_bars"), "cutout");
+        // The chain fence keeps a fence's post and drops the two wooden rails for the game's chain. The chain is two
+        // crossed bars at the top rail's height, turned 45 degrees around the run so it reads as links from any side,
+        // and it uses the game's own chain texture so the holes between the links stay open (cutout, not solid).
+        ModelFile chainFencePost = models().withExistingParent("chain_fence_post", "block/fence_post")
+                .texture("texture", modLoc("block/block_morguliron"));
+        fourWayBlock((FenceBlock) TolkienBlocks.CHAIN_FENCE.get(), chainFencePost,
+                models().withExistingParent("chain_fence_side", "block/block")
+                        .renderType(CUTOUT)
+                        .texture("particle", mcLoc("block/chain"))
+                        .texture("chain", mcLoc("block/chain"))
+                        .element().from(6.5F, 13.0F, 0.0F).to(9.5F, 14.0F, 9.0F)
+                        .rotation().origin(8.0F, 13.5F, 0.0F).axis(Direction.Axis.Z).angle(45.0F).rescale(false).end()
+                        .shade(false)
+                        .face(Direction.UP).uvs(6.0F, 0.0F, 10.0F, 16.0F).texture("#chain").end()
+                        .face(Direction.DOWN).uvs(6.0F, 0.0F, 10.0F, 16.0F).texture("#chain").end().end()
+                        .element().from(6.5F, 13.0F, 0.0F).to(9.5F, 14.0F, 9.0F)
+                        .rotation().origin(8.0F, 13.5F, 0.0F).axis(Direction.Axis.Z).angle(-45.0F).rescale(false).end()
+                        .shade(false)
+                        .face(Direction.UP).uvs(6.0F, 0.0F, 10.0F, 16.0F).texture("#chain").end()
+                        .face(Direction.DOWN).uvs(6.0F, 0.0F, 10.0F, 16.0F).texture("#chain").end().end());
+        simpleBlockItem(TolkienBlocks.CHAIN_FENCE.get(), chainFencePost);
 
         blockItem(TolkienBlocks.STAIRS_MORGULIRON);
         blockItem(TolkienBlocks.SLAB_MORGULIRON);

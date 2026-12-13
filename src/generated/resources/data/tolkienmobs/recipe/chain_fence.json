@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:iron_chain",
+    "N": "tolkienmobs:nugget_morguliron"
+  },
+  "pattern": [
+    "N N",
+    "NCN"
+  ],
+  "result": {
+    "count": 3,
+    "id": "tolkienmobs:chain_fence"
+  }
+}

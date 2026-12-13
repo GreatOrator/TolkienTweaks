@@ -412,6 +412,15 @@ public class TolkienRecipeProvider extends TolkienRecipeHelper {
                 .unlockedBy("has_torch", has(TolkienItems.MIRKWOOD_TORCH_ITEM.get()))
                 .save(pRecipeOutput);
 
+        // A chain slung between short morguliron posts: four nuggets hold the chain, and three fences come back.
+        shaped(RecipeCategory.DECORATIONS, TolkienBlocks.CHAIN_FENCE, 3)
+                .pattern("N N")
+                .pattern("NCN")
+                .define('N', TolkienItems.NUGGET_MORGULIRON.get())
+                .define('C', Items.IRON_CHAIN)
+                .unlockedBy("has_chain", has(Items.IRON_CHAIN))
+                .save(pRecipeOutput);
+
         shaped(RecipeCategory.DECORATIONS, TolkienBlocks.PIGGYBANK, 1)
                 .pattern("SSS")
                 .pattern("BIB")

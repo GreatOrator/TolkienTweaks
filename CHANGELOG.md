@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A chain fence: a morguliron post, and the game's own chain where a wooden fence's slats go.** `tolkienmobs:chain_fence`
+          is a fence block, so it connects and collides like one, but its side model puts the game's `minecraft:block/chain`
+          texture on two crossed bars at the top rail's height: standing alone it is a post, and on a run the chain draws
+          from post to post. It joins `minecraft:fences` but not `wooden_fences`, so it joins itself and the nether brick
+          fence, and its chain is cut out, so the holes between the links stay open. The recipe is four morguliron nuggets
+          and a chain for three fences. **Verified:** `compileJava` and `runData` exit 0. **Not seen in a world:** the model
+          is written and no client has drawn it.
+
 - **Row 12 is the owner's own bone pile: `carn_bone_pile`, 3 by 2 and 3 high at 9 blocks.** Read out of the mod test
           world at x -382..-380, y -31..-29, z -201..-200: five `bone_block` stood on end, a `skeleton_skull` at each foot
           and one on the heap's top, and the owner's `wither_skeleton_skull` in its middle. **Two of its bones are items,

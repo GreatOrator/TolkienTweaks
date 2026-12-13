@@ -149,6 +149,9 @@ public class TolkienBlockTagProvider extends BlockTagsProvider {
                 .add(TolkienBlocks.FENCE_FANGORNOAK.get())
                 .add(TolkienBlocks.FENCE_DEADWOOD.get())
                 .add(TolkienBlocks.FENCE_DWARVEN_MAPLE.get());
+        // Not a wooden fence, so it joins itself and the nether brick fence and not the wooden ones.
+        tag(BlockTags.FENCES)
+                .add(TolkienBlocks.CHAIN_FENCE.get());
         tag(BlockTags.DOORS)
                 .add(TolkienBlocks.DOOR_MITHRIL.get())
                 .add(TolkienBlocks.DOOR_MORGULIRON.get())
@@ -651,6 +654,7 @@ public class TolkienBlockTagProvider extends BlockTagsProvider {
                 .add(TolkienBlocks.LEAVES_FANGORNOAK.get())
                 .add(TolkienBlocks.LEAVES_DWARVEN_MAPLE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(TolkienBlocks.CHAIN_FENCE.get())
                 .addTag(TolkienTags.Blocks.MITHRIL_ORES)
                 .addTag(TolkienTags.Blocks.MORGULIRON_ORES)
                 .addTag(TolkienTags.Blocks.AMMOLITE_ORES)

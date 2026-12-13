@@ -294,6 +294,7 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
             this.addBlock(TolkienBlocks.SILMARIL_LANTERN, "Light of Elendil");
             this.addBlock(TolkienBlocks.ELVEN_LANTERN, "Elven Lantern");
             this.addBlock(TolkienBlocks.MORGUL_LANTERN, "Morgul Lantern");
+            this.addBlock(TolkienBlocks.CHAIN_FENCE, "Chain Fence");
             this.addTorch(TolkienItems.MALLORN_TORCH_ITEM.get(), TolkienBlocks.TORCH_MALLORN.get(), TolkienBlocks.WALL_TORCH_MALLORN.get(), "Mallorn Torch");
             this.addTorch(TolkienItems.MIRKWOOD_TORCH_ITEM.get(), TolkienBlocks.TORCH_MIRKWOOD.get(), TolkienBlocks.WALL_TORCH_MIRKWOOD.get(), "Mirkwood Torch");
             this.addTorch(TolkienItems.CULUMALDA_TORCH_ITEM.get(), TolkienBlocks.TORCH_CULUMALDA.get(), TolkienBlocks.WALL_TORCH_CULUMALDA.get(), "Culumalda Torch");
