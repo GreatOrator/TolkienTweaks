@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar's dense layout stands at its true size on the town's own ground, as a layered file.**
+          `tools/carn_himbar_psd.py` reads the save's own columns and writes `docs/images/carn-dum-himbar-true-size.png` -
+          Himbar at three pixels a block, north up, with the 58 pieces cut to their tight boxes on their blocks - plus
+          `docs/images/carn-dum-himbar-true-size.psd`, the map and one see-through layer for each piece, named after it with
+          its west and north block, and `docs/images/carn-dum-himbar-plan-overlay.png`, the boxes alone on the same canvas.
+          The layout is not written twice: the pieces and their places come from `carn_himbar_dense`. The wall's line the
+          pins hold is ground here, six thick, with the gate and the four bastions as layers on it. **Verified:** the tool
+          ran, read the file back, and every layer's place and the merged picture matched - 0 pixels differ of 722,520.
+          **Not seen in a world:** nothing is placed.
+
 - **Urugarth's barrow stands one course higher, and a lot can be lifted by hand.** `CarnUrugarth.Lot` carries a fifth
           number, the courses the owner has lifted the piece by, and the barrow at 4,197, -7,736 is the one lot set to one.
           `Sites.compound` adds it to the course the piece is seated on, and a lifted lot is looked at again on each approach:

@@ -67,7 +67,7 @@ deep do not, and the eight pieces outside the wall are what the bands cannot tak
 houses that touch wall to wall, a ten-wide main street of the road kit with two arches over it, two ten-wide cross
 streets of the same kit, the hall, the barn and the stores closing the rows, the gate, four bastions and two farms
 outside the south wall. The bodies cover 45% of the ground inside the wall; with the streets and the wall the town uses
-77%. Nothing of it is in the code.
+77%. Nothing of it is in the code. `docs/images/carn-dum-himbar-true-size.png` is the same plan at the pieces' true size on the town's ground, and the PSD beside it holds one layer for each piece.
 
 
 ## Urugarth - 18 pieces

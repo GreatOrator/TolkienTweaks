@@ -217,3 +217,16 @@ if a farm stands inside the wall. The 21 bodies are `carn_dum_house` 4, `carn_to
 `carn_town_hall`.
 
 **Not seen in a world:** nothing is placed, and no row of this layout is in the code.
+
+### At true size, on the town's own ground
+
+`docs/images/carn-dum-himbar-true-size.png` is the same layout at the pieces' real size on Himbar's ground: the
+save's own columns, three pixels a block, north up, then every piece cut to its tight box and laid on its block.
+`docs/images/carn-dum-himbar-true-size.psd` is the layered file beside it - the map as the bottom layer and one
+see-through layer for each of the 58 pieces, named after it with its west and north block, so a piece can be
+dragged. `docs/images/carn-dum-himbar-plan-overlay.png` is the boxes alone on the same canvas, see-through, to
+paste over a map as the compound's overlay is. The dark band is the wall's line the pins already hold, six thick;
+the gate and the four bastions stand on it and are layers of their own. `tools/carn_himbar_psd.py` writes all
+three, and it reads the layered file back to check every layer's place and the merged picture.
+
+**Not seen in a world:** nothing is placed, and the ground is the save's columns, not a fresh walk.

@@ -8,7 +8,8 @@ drawn ground, and `docs/images/carn-dum-himbar-dense.png` is a second layout, dr
 from the same pieces: 58 of them inside the same 149 by 115 wall - three rows of houses that touch wall to wall, a
 ten-wide street of the road kit down the middle with two arches over it, two ten-wide cross streets of the same kit,
 the hall, the barn and the stores closing the rows, the gate, four bastions and two farms outside the south wall. It
-is a drawing: no Himbar lot, plot or pin has changed, and the town still needs its rows before anything stands.
+is a drawing: no Himbar lot, plot or pin has changed, and the town still needs its rows before anything stands. The same layout is on the town's own ground at true
+size in `docs/images/carn-dum-himbar-true-size.png`, with one see-through layer for each piece in the PSD beside it.
 
 **Carn Dum, 13 December 2026: Urugarth's compound raises itself as a player walks in.** The owner laid the
 compound on the shelf map, so the layout is written into the code rather than placed by hand:
