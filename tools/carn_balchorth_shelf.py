@@ -8,6 +8,11 @@ The picture is top-down, north up, three pixels a block - the same scale as the 
 three-pixel square. The ground is coloured by its top block, the ring wall and the terraces'
 stone in near black, the streets in pale grey, grid lines every 32 blocks and the numbers every 64.
 
+The stepped mound is drawn over the ground from `ArdaMap.carnMound`'s own numbers: the five
+platforms under the terraces and the 20-block fall on the west, the east and the back, 92 wide and
+x 4,150..4,241 by z -7,622..-7,457. The save still holds the old, unbalanced mound, so the mound
+in this picture is the code's, not the save's.
+
 The window is the shelf and its gate: the pad's rim, 145 round 4,150, -7,530 as `Sites` reads it, so
 the 140 contour the ring is laid on fits with room to spare - x 3,990..4,380 by z -7,750..-7,345. Its
 west side is x 4,020 and its east x 4,340, which is why the window keeps more than a rim's margin.
@@ -35,7 +40,7 @@ OUT = ROOT / "docs/images"
 X0, Z0, X1, Z1 = 3990, -7750, 4380, -7345
 GATE_X, GATE_Z = 4150, -7405
 SCALE = 3
-LEFT, TOP, RIGHT, BOTTOM = 76, 84, 40, 150
+LEFT, TOP, RIGHT, BOTTOM = 76, 84, 40, 196
 
 COLOURS = {
     "minecraft:snow": (240, 244, 250),
@@ -66,10 +71,19 @@ CACHE = {}
 TERRACES = [(144, -7604), (150, -7577), (156, -7550), (162, -7523), (168, -7496)]
 TERRACE_X, TERRACE_LONG, TERRACE_DEEP = 4170, 52, 27
 STAIR_X, STAIR_WIDE = 4179, 7
-DECK = (246, 242, 228, 74)
+DECK = (246, 242, 228)
 FRONT = (52, 66, 116)
 # The pin of Balchorth, on the shelf at 171 north of the hall: `docs/carn-dum-region.md`'s own point.
 PIN_X, PIN_Z = 4190, -7458
+
+# `ArdaMap.carnMound`, 14 December 2026: the platforms start at z -7,619 and run 27 rows each at 144, 150, 156
+# and 162 and 35 rows at 168 for the hall; the back then falls to the pad over 20 rows. The flanks fall from the
+# terraces' own columns, x 4,170..4,221, to the pad over the same 20 blocks, so the mound is 92 wide.
+MOUND_STEP_WEST, MOUND_STEP_EAST = 4170, 4221
+MOUND_NORTH, MOUND_ROW0, MOUND_SOUTH = -7622, -7619, -7457
+MOUND_FOOT, MOUND_FALL = 140, 20
+MOUND_WEST = MOUND_STEP_WEST - MOUND_FALL
+MOUND_EAST = MOUND_STEP_EAST + MOUND_FALL
 
 
 def chunk_body(cx, cz):
@@ -135,6 +149,36 @@ def read_tops():
                 if pos not in out:
                     out[pos] = (held[0], held[1], held[2], held[3])
     return out
+
+
+def smooth(value):
+    value = max(0.0, min(1.0, value))
+    return value * value * (3.0 - 2.0 * value)
+
+
+def mound(x, z):
+    """The mound's height at a column, as `ArdaMap.carnMound` makes it; None outside its box."""
+    if x < MOUND_WEST or x > MOUND_EAST or z < MOUND_NORTH or z > MOUND_SOUTH:
+        return None
+    row = z - MOUND_ROW0
+    if row < 0:
+        level = MOUND_FOOT
+    elif row < 27:
+        level = 144
+    elif row < 54:
+        level = 150
+    elif row < 81:
+        level = 156
+    elif row < 108:
+        level = 162
+    elif row < 143:
+        level = 168
+    else:
+        level = 168 - int((168 - MOUND_FOOT) * smooth((row - 142) / MOUND_FALL) + 0.5)
+    out = max(MOUND_STEP_WEST - x, x - MOUND_STEP_EAST)
+    if out > 0:
+        level -= int((level - MOUND_FOOT) * smooth(out / MOUND_FALL) + 0.5)
+    return max(level, MOUND_FOOT)
 
 
 def built(cell):
@@ -210,14 +254,48 @@ def draw(grid, wall, inside):
             py = TOP + (z - Z0) * SCALE
             draw.rectangle([px, py, px + SCALE - 1, py + SCALE - 1], fill=colour(cell))
 
-    # the five terraces, from their own numbers: the deck tinted, and the front wall drawn where it stands
+    # the stepped mound, from `ArdaMap.carnMound`'s own numbers: the five platforms and the 20-block fall on the
+    # west, the east and the back. A higher course is tinted stronger, so the steps read, and the foot is outlined.
     overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
     paint = ImageDraw.Draw(overlay)
+    raised = {}
+    for x in range(MOUND_WEST, MOUND_EAST + 1):
+        for z in range(MOUND_NORTH, MOUND_SOUTH + 1):
+            h = mound(x, z)
+            if h is not None and h > MOUND_FOOT:
+                raised[(x, z)] = h
+    for (x, z), h in raised.items():
+        px = LEFT + (x - X0) * SCALE
+        py = TOP + (z - Z0) * SCALE
+        paint.rectangle([px, py, px + SCALE - 1, py + SCALE - 1], fill=DECK + (int(30 + (h - MOUND_FOOT) * 3.5),))
+    edge = FRONT + (255,)
+    step = (150, 116, 64, 190)
+    for (x, z), h in raised.items():
+        px = LEFT + (x - X0) * SCALE
+        py = TOP + (z - Z0) * SCALE
+        north = raised.get((x, z - 1))
+        south = raised.get((x, z + 1))
+        west = raised.get((x - 1, z))
+        east = raised.get((x + 1, z))
+        if north is None:
+            paint.rectangle([px, py, px + SCALE - 1, py + 1], fill=edge)
+        elif abs(north - h) >= 4:
+            paint.line([px, py, px + SCALE - 1, py], fill=step)
+        if south is None:
+            paint.rectangle([px, py + SCALE - 2, px + SCALE - 1, py + SCALE - 1], fill=edge)
+        elif abs(south - h) >= 4:
+            paint.line([px, py + SCALE - 1, px + SCALE - 1, py + SCALE - 1], fill=step)
+        if west is None:
+            paint.rectangle([px, py, px + 1, py + SCALE - 1], fill=edge)
+        elif abs(west - h) >= 4:
+            paint.line([px, py, px, py + SCALE - 1], fill=step)
+        if east is None:
+            paint.rectangle([px + SCALE - 2, py, px + SCALE - 1, py + SCALE - 1], fill=edge)
+        elif abs(east - h) >= 4:
+            paint.line([px + SCALE - 1, py, px + SCALE - 1, py + SCALE - 1], fill=step)
+    # the five terrace fronts, where `Sites.TERRACES` stands them, with the stair's 7 left open
     for level, zk in TERRACES:
-        x0 = LEFT + (TERRACE_X - X0) * SCALE
         z0 = TOP + (zk - Z0) * SCALE
-        paint.rectangle([x0, z0, x0 + TERRACE_LONG * SCALE - 1, z0 + TERRACE_DEEP * SCALE - 1],
-                        fill=DECK, outline=FRONT + (150,), width=1)
         for a, b in ((TERRACE_X, STAIR_X), (STAIR_X + STAIR_WIDE, TERRACE_X + TERRACE_LONG)):
             paint.rectangle([LEFT + (a - X0) * SCALE, z0 - 1, LEFT + (b - X0) * SCALE - 1, z0 + 1],
                             fill=FRONT + (255,))
@@ -242,7 +320,7 @@ def draw(grid, wall, inside):
     draw.text((LEFT, 12), "imlad Balchorth's walled shelf, 14 December 2026: what stands, "
               "%d pixels a block, north up" % SCALE, font=big, fill=(15, 15, 15))
     legend = [("snow", (240, 244, 250)), ("water", (47, 111, 179)), ("grass", (127, 174, 85)),
-              ("rock", (139, 139, 139)), ("wall and terrace", WALL), ("timber", (176, 122, 63))]
+              ("rock", (139, 139, 139)), ("wall", WALL), ("mound", DECK), ("timber", (176, 122, 63))]
     lx = LEFT
     for label, swatch in legend:
         draw.rectangle([lx, 40, lx + 12, 50], fill=swatch, outline=(0, 0, 0))
@@ -261,11 +339,15 @@ def draw(grid, wall, inside):
         draw.text((LEFT + (TERRACE_X - X0) * SCALE + 4, tz), "%d" % level, font=small, fill=(40, 50, 90))
     tx = LEFT + (TERRACE_X - X0) * SCALE
     draw.text((tx, TOP + (-7597 - Z0) * SCALE), "the stair town", font=small, fill=(40, 50, 90))
+    for i, line in enumerate(("the mound, 92 wide,", "20-block fall on", "west, east and back")):
+        draw.text((LEFT + (4062 - X0) * SCALE, TOP + (-7568 + i * 10 - Z0) * SCALE), line, font=small,
+                  fill=(40, 50, 90), stroke_width=2, stroke_fill=(250, 250, 248))
 
     pxx = LEFT + (PIN_X - X0) * SCALE
     pzz = TOP + (PIN_Z - Z0) * SCALE
     draw.ellipse([pxx - 5, pzz - 5, pxx + 5, pzz + 5], outline=(20, 60, 140), width=2)
-    draw.text((pxx + 9, pzz + 4), "the pin, shelf 171", font=small, fill=(20, 60, 140))
+    draw.text((pxx + 9, pzz + 4), "the pin, shelf 171", font=small, fill=(20, 60, 140),
+              stroke_width=2, stroke_fill=(250, 250, 248))
 
     nx, ny = LEFT + wide * SCALE + 12, TOP + 14
     draw.polygon([(nx, ny), (nx - 7, ny + 18), (nx, ny + 12), (nx + 7, ny + 18)], fill=(20, 20, 20))
@@ -285,8 +367,16 @@ def draw(grid, wall, inside):
               "The count shuts the gate: the wall is grown five blocks so a seven-wide opening closes. The two rings "
               "meet at the north,", font=small, fill=(60, 60, 60))
     draw.text((LEFT, TOP + deep * SCALE + 88),
-              "so the count runs to Urugarth's south wall there. White is a chunk this save has not made.",
-              font=small, fill=(60, 60, 60))
+              "so the count runs to Urugarth's south wall there.", font=small, fill=(60, 60, 60))
+    draw.text((LEFT, TOP + deep * SCALE + 142),
+              "Every column of the window is made in the save: %s of %d read."
+              % (format(len(grid), ","), wide * deep), font=small, fill=(60, 60, 60))
+    draw.text((LEFT, TOP + deep * SCALE + 106),
+              "The mound is drawn from ArdaMap.carnMound's numbers, not from the save: x 4,150..4,241 by z -7,622..-7,457,",
+              font=small, fill=(40, 50, 90))
+    draw.text((LEFT, TOP + deep * SCALE + 124),
+              "the terraces' platforms and a 20-block fall on the west, the east and the back - the same on all three.",
+              font=small, fill=(40, 50, 90))
     return img
 
 

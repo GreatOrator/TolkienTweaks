@@ -6,7 +6,10 @@ low end to the top and saw one flank run down short and the other long: the west
 same from either side. It is 92 wide, and the west flank comes in from 4,104 to 4,150 because the ring leaves the
 east no more room. **Verified:** `compileJava` exits 0, and `ardaSample` reads the same heights at the same distance
 from the terraces on the west and the east, and the back falling from 168 to 140 over 20 rows. **Not seen in a
-world:** the ground has not been made again since.
+world:** the ground has not been made again since. The shelf sheet is drawn again with it:
+`docs/images/carn-dum-balchorth-shelf.png`, from `tools/carn_balchorth_shelf.py`, draws the mound from the same code
+numbers - 92 wide, x 4,150..4,241 by z -7,622..-7,457, the 20-block fall on the west, the east and the back - with
+the platforms tinted, the steps lined and the foot outlined. Every column of its window is made in the save now.
 
 **Carn Dum, 14 December 2026: Himbar loads correctly, and the plan for imlad Balchorth begins.** The owner walked
 the town on build `ef193941` and found it all loaded correctly - the ground, the ring, its gate, the streets and their

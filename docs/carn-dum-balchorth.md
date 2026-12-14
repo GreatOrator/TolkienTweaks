@@ -27,21 +27,24 @@ tiles are written at - so a tile from `carn_dum_pieces.py --tiles 3` pasted at 1
 three-pixel square and the build icons come out at their true size against the wall.
 
 The window is x 3,990..4,380 by z -7,750..-7,345: the pad's rim, 145 round 4,150, -7,530 as `Sites` reads it, so
-the 140 contour the ring is laid on fits with ground to spare. **157,818 columns** were read. **4,069** of them are
-the mountain stone the wall, its towers and the crag are made of. The wall's line holds **53,417 blocks**, and
-**38,969** of those stand at 140 to 145, the shelf's own floor. The ground it holds runs x 4,026..4,282 by z
--7,741..-7,412.
+the 140 contour the ring is laid on fits with ground to spare. **158,746 columns** were read - every column of the
+window. **4,069** of them are the mountain stone the wall, its towers and the crag are made of. The wall's line holds
+**53,417 blocks**, and **38,969** of those stand at 140 to 145, the shelf's own floor. The ground it holds runs
+x 4,026..4,282 by z -7,741..-7,412.
 
 - **The ring is a closed loop, 270 by 285, not a circle.** It follows the 140 contour of the pad's rim, so its west
   side is x 4,030, its east x 4,290 and its south z -7,405. Its gate is the red mark at 4,150, -7,405.
 - **The wall's top reads as a dotted line.** The crown is a stair course, so seen from straight above its merlons
   and the gaps between them alternate a column at a time. The wall is continuous; only its top is dotted.
-- **The five terraces stand where `Sites.TERRACES` puts them**, each 52 by 27, tinted and fronted by a blue line, with
-  144 to 168 named at the row's west end. Their deck is stone, so from above they read as ground.
-- **The pin 4,190, -7,458** is the ringed mark under the 168 row, on its shelf at 171.
+- **The stepped mound is drawn from the code's numbers, not the save's.** `ArdaMap.carnMound` makes the ground the
+  terraces stand on: five platforms at 144, 150, 156, 162 and 168 - the last 35 rows for the hall - and a fall of
+  20 blocks on the west, the east and the back, the same on all three. The mound is 92 wide, x 4,150..4,241 by
+  z -7,622..-7,457. The picture tints it a stronger cream with height, draws the steps and outlines its foot in blue;
+  the five fronts and the stair's 7 are the blue lines `Sites.TERRACES` stands. The save still holds the old mound -
+  66 blocks west, 14 east, 37 back - so the mound in the picture is the one the code makes.
+- **The pin 4,190, -7,458** is the ringed mark at the mound's south foot, on its shelf at 171.
 - **The two rings meet at the north.** Balchorth's 140 ring and Urugarth's 144 ring touch, so the count of the ground
-  the wall holds runs north to Urugarth's south wall. White is a chunk this save has not made, all of it outside the
-  ring in the south-west.
+  the wall holds runs north to Urugarth's south wall. Every column of the window is made in the save now.
 
 **What the sheet changes in this plan.** The card gave Balchorth 22,000 blocks of flat by its 1,000-a-piece rule; the
 wall actually holds **53,417**, and **38,969** of them stand at 140 to 145. The five terraces take 7,020 of that, so

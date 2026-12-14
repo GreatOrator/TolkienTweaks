@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Balchorth's shelf sheet is drawn again with the mound's new size.** `tools/carn_balchorth_shelf.py` now draws
+  the stepped mound from `ArdaMap.carnMound`'s own numbers - five platforms at 144 to 168 and a 20-block fall on the
+  west, the east and the back - tinted stronger with height, its steps lined and its foot outlined in blue. The mound
+  is 92 wide, x 4,150..4,241 by z -7,622..-7,457. The save still holds the old mound, so the sheet says the mound is
+  the code's and not the save's. It read 158,746 columns - every column of the window, now that the last 928 have
+  been made - with the same 4,069 of wall stone and 53,417 blocks inside the wall's line. **Verified:** the tool ran
+  and the sheet was looked at; the mound's outline is 92 blocks wide at the same row both ways. **Not seen in a
+  world:** the ground has not been made again since.
+
 - **Balchorth's stepped mound falls over the same twenty blocks on the west, the east and the back.** The owner
   looked from the low end to the top on 14 December 2026 and saw one flank as a long apron and the other as a short
   steep face: the west ran 66 blocks, the east 14 and the back 37 rows. All three now take one run,
