@@ -100,6 +100,16 @@ piece is put down once.
 file are not it, and they are inside the box the owner is laying by hand (`Sites.byHand`), so that pass skips them.
 There was nothing for the world to raise at Himbar at all.
 
+**The roads, 14 December 2026.** His first look found two faults, and both were in the pass, not in his drawing.
+
+- **Every road stood two courses over grade.** The pass took a street's level from the *highest* ground under the
+  road pieces it could reach, so one raised block anywhere lifted the whole town. It now takes the *lowest*, and a
+  road never stands above its own ground. A copy already laid above the level is taken out of the world and left to
+  be laid again, so a town built before the fix pulls down to the grade on the next walk through.
+- **The junctions were covered by plain roads.** The table was sorted by template name, which put the crosses down
+  before the straights, and a straight laid over a crossing wins. Straights now go down first and the crossings, the
+  T and the arches after them.
+
 **Still open**
 
 - He has not opened `carn-dum-himbar-true-size.psd` in Photoshop yet. The layered file is now built from his own
@@ -111,5 +121,5 @@ There was nothing for the world to raise at Himbar at all.
 - The `Pins.LINES` box for Himbar (z -8,002 and -7,894, x 4,446 and 4,589, gate at 4,486, and the four corners)
   is still where it was. It is 66% on the flat. Moving or dropping it moves stone in a world, so it needs his
   word first.
-- **He has not seen the town stand yet.** The mod compiles with the new table, but the game was not run here,
-  so nothing is confirmed in a world: restart the game with this build and walk to Himbar.
+- **The road fix is not seen in a world either.** The mod compiles, but the game was not run here. Walk through
+  the town on this build and the roads should come down to the grade and the crossings should sit on top.

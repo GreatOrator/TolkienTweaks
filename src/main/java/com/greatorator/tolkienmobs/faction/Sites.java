@@ -2526,14 +2526,37 @@ public final class Sites extends SavedData {
             waiting.add(new LotSeat(lot, piece, span[0], span[1]));
         }
         if (waiting.isEmpty()) return;
-        // The level comes from the street's own laid pieces. On the first look there are none, so it is the highest
-        // ground under the street pieces this look can reach: the top of a step is the side a street can stand on,
-        // and the fill reaches the low side.
-        if (street == Integer.MIN_VALUE) street = firstStreet(waiting);
+        // The level comes from the street's own laid pieces. On the first look there are none, so it is the lowest
+        // ground under the street pieces this look can reach: a road sits in the ground and the fill closes any dip,
+        // never above it.
+        int ground = firstStreet(waiting);
+        // The ground wins over a copy that stands too high: a street laid above its ground is a road on a plinth, and
+        // the laying below pulls it back down. A town already on the level answers the same number either way.
+        if (ground != Integer.MIN_VALUE) street = street == Integer.MIN_VALUE ? ground : Math.min(street, ground);
+        // A road laid a course or more above the street is taken out and forgotten, so this look lays it again on the
+        // level. Roads stand on the one level, and a copy left above it is a step at every join.
+        if (street != Integer.MIN_VALUE) {
+            for (CarnUrugarth.Lot lot : lots) {
+                if (!streetPiece(lot.structure())) continue;
+                Site high = SITES.get(lotRecord(lot));
+                if (high == null || !level.dimension().equals(high.dimension()) || high.centre().getY() <= street)
+                    continue;
+                Piece piece = measure(level, lot.structure(), lot.turn());
+                if (piece == null) continue;
+                Vec3i size = piece.size();
+                if (!within(player, lot.west(), lot.north(),lot.west() + size.getX() - 1,
+                        lot.north() + size.getZ() - 1)) continue;
+                if (!chunksLoaded(level, high.centre(), size.getX(), size.getZ())) continue;
+                clear(level, lot.structure(), piece, high.centre());
+                SITES.remove(lotRecord(lot));
+                instance(level).setDirty();
+            }
+        }
         for (LotSeat seat : waiting) {
             CarnUrugarth.Lot lot = seat.lot();
             boolean onStreet = streetPiece(lot.structure());
-            int base = (onStreet && street != Integer.MIN_VALUE ? street : seat.low()) + lot.lift();
+            // A road never stands above its own ground, whatever level the pass is holding.
+            int base = (onStreet && street != Integer.MIN_VALUE ? Math.min(street, seat.low()) : seat.low()) + lot.lift();
             Site old = SITES.get(lotRecord(lot));
             BlockPos corner = new BlockPos(lot.west(), base, lot.north());
             // A copy that stands under the course this look asks for is laid again on it: a street piece found a
@@ -2586,20 +2609,44 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * The street's course on a first look, when no street piece stands yet: the highest ground under the street
+     * The street's course on a first look, when no street piece stands yet: the lowest ground under the street
      * pieces this look can reach, or {@link Integer#MIN_VALUE} when none of them is in reach.
      * <p>
-     * The highest and not the lowest, because a column read under a street piece can hold the fill of a piece already
-     * laid beside it, and that answers a course low. A column of true ground is never under a laid piece, so the
-     * highest column is the one the street can trust, and the fill under the piece reaches its own ground.
+     * The lowest and not the highest, and this is the fault the owner found on 14 December 2026: read from the
+     * highest column, one raised block anywhere under the reachable road lifted every road by it, and Himbar's
+     * streets came out two courses over the flat. A road sits in the ground it is drawn on - its lowest course
+     * replacing the top soil - and the fill under the piece closes whatever dip the rest of the run crosses.
      */
     private static int firstStreet(List<LotSeat> waiting) {
-        int high = Integer.MIN_VALUE;
+        int low = Integer.MAX_VALUE;
         for (LotSeat seat : waiting) {
             if (!streetPiece(seat.lot().structure())) continue;
-            high = Math.max(high, seat.high());
+            low = Math.min(low, seat.low());
         }
-        return high;
+        return low == Integer.MAX_VALUE ? Integer.MIN_VALUE : low;
+    }
+
+    /**
+     * Takes one laid road piece out of the world: every block of its box whose name the template carries.
+     * <p>
+     * Only a road that stands above the street is cleared, and only over the footprint of that same piece, so a
+     * house beside it is not touched: the names are the template's own, and the box is the copy's own box.
+     */
+    private static void clear(ServerLevel level, String structure, Piece piece, BlockPos corner) {
+        Vec3i size = piece.size();
+        Set<String> own = ownBlocks(level, structure);
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dx = 0; dx < size.getX(); dx++) {
+            for (int dz = 0; dz < size.getZ(); dz++) {
+                for (int dy = 0; dy < size.getY(); dy++) {
+                    cursor.set(corner.getX() + dx, corner.getY() + dy, corner.getZ() + dz);
+                    BlockState state = level.getBlockState(cursor);
+                    if (state.isAir()) continue;
+                    if (!own.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString())) continue;
+                    level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
     }
 
     /**

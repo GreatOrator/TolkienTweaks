@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar's roads sit on grade and its crossings stand on top.** The owner walked the generated town and found
+  every road two courses high, with plain roads covering the junctions. Both faults were in the pass: the street
+  level was read from the highest ground under the reachable road pieces, so one raised block lifted the town,
+  and the table was sorted by name, which laid the crossings before the straights. A street's level is now the
+  lowest ground, a road never stands above its own ground, a copy already laid high is cleared and laid again,
+  and the table now puts the straights first and the crossings, T and arches after them. The mod compiles.
+  **Not verified:** the game was not run, so the fixed grade is unconfirmed.
+
 - **Himbar generates in the world now.** The owner sat in game and nothing came up at Himbar, because the world
   held no table for this town: `Sites.PLOTS` is the old 25-plot plan, and the hand-lay box skips it. New
   `CarnHimbar` holds the town as `CarnUrugarth` holds the compound - 186 lots, the template, the west and north

@@ -138,8 +138,11 @@ def main(check_only):
     print("lowest fit %.0f%%" % (lowest * 100))
     print("check: %s" % ("ok" if not problems else "%d problems" % problems))
 
-    rows.sort(key=lambda row: (("street", "building", "fitting").index(row["kind"]), row["name"],
-                               row["west"], row["north"]))
+    # The plain runs go down first and the junction pieces after them, so a crossing is laid over the straights and
+    # not the other way round: the owner saw plain roads cover his junctions on 14 December 2026.
+    rank = {"carn_road_cross": 1, "carn_road_t": 2, "carn_road_arch_point": 3}
+    rows.sort(key=lambda row: (("street", "building", "fitting").index(row["kind"]), rank.get(row["name"], 0),
+                               row["name"], row["west"], row["north"]))
     lines = ['            new CarnUrugarth.Lot("tolkienmobs:carndum/%s", %d, %d, Rotation.%s),'
              % (row["name"], row["west"], row["north"], TURN[row["turn"]]) for row in rows]
     lines[-1] = lines[-1].rstrip(",") + ");"
