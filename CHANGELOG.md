@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **One Himbar layout in the repo.** `carn-dum-himbar-dense.png` and `tools/carn_himbar_dense.py` still drew
+  the tool's own packing, with the old fitting places, so the repo held two Himbar layouts. The plan picture
+  now comes from `docs/images/carn-dum-himbar-true-size.psd`: the tool pastes each layer of the layered file on
+  the 148 flat and the ring wall and adds the grid, the labels and the counts. The packing code that made the
+  second layout is gone. The picture also shows the see-through parts of the layers correctly, because the file
+  keeps them as layer masks - 186 pieces, 0 off the 148 flat, 8 inside the wall's two-block line. **Verified:**
+  the tool exited 0 and the picture was looked at.
+
 - **Himbar's layered file is built from the owner's own copy now.** The owner saw that the earlier file was
   made from the tool's own packing, so his T at the gate, his three more arch points, his five plaza spires, his
   five braziers, his five siege towers and his five trebuchets were gone. `tools/carn_himbar_psd.py` now opens

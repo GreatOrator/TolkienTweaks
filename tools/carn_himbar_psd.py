@@ -43,7 +43,7 @@ BODY_BOX = (190, 60, 50)
 FITTING_BOX = (30, 128, 60)
 
 # The extras the owner asked for after he sent his file: banners along the main street and bone piles between
-# the houses. `carn_himbar_dense.fittings()` gives the pieces; his own banners, piles and siege engines stay put.
+# the houses. His own banners, piles, arches, spires, braziers and siege engines stay where he put them.
 EXTRA_POSTS = [(4523, -7972, "on the main street, row 2"),
                (4523, -7913, "on the main street, row 4"),
                (4524, -7880, "on the main street, row 5")]
@@ -97,10 +97,21 @@ def fonts():
         return face, face
 
 
+def layer_art(layer):
+    """The layer's picture with its see-through part kept: an old file holds it as a layer mask."""
+    img = layer.topil().convert("RGBA")
+    if layer.mask is not None:
+        mask = layer.mask.topil().convert("L")
+        if mask.size != img.size:
+            mask = mask.resize(img.size)
+        img.putalpha(mask)
+    return img
+
+
 def owner_layers():
     """Every layer of his file, name, place and picture, bottom to top."""
     doc = PSDImage.open(OWNER)
-    return doc.size, [(layer.name, tuple(layer.bbox), layer.topil().convert("RGBA")) for layer in doc]
+    return doc.size, [(layer.name, tuple(layer.bbox), layer_art(layer)) for layer in doc]
 
 
 def kind(name):
@@ -224,7 +235,7 @@ def main():
         if tuple(layer.bbox) != want or layer.name != name:
             print("layer %s at %s, wanted %s" % (layer.name, tuple(layer.bbox), want))
             bad += 1
-    drawn = back.topil().convert("RGB")
+    drawn = back.composite().convert("RGB")
     wrong = sum(1 for a, b in zip(drawn.getdata(), merge_added.getdata()) if a != b)
     print("merged picture: %d pixels differ of %d" % (wrong, size[0] * size[1]))
     if wrong:
