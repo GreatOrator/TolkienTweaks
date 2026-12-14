@@ -1644,8 +1644,10 @@ public final class Sites extends SavedData {
         curtain(level, player);
         contours(level, player);
         rings(level, player);
-        lots(level, player, CarnUrugarth.LOTS);
-        lots(level, player, CarnHimbar.LOTS);
+        // Urugarth's streets were accepted as they stood, so its table is not graded: it keeps the level it had.
+        // Himbar's table asks for the grade, because its roads came out two courses over the flat.
+        lots(level, player, CarnUrugarth.LOTS, false);
+        lots(level, player, CarnHimbar.LOTS, true);
         plots(level, player);
         for (Scenery raised : sceneryFor(level)) {
             String structure = raised.structure();
@@ -2485,6 +2487,12 @@ public final class Sites extends SavedData {
      * itself and not a course under it. A street piece that already stands under that level is laid again on it, with
      * the old copy under the new one and out of sight.
      * <p>
+     * The grade is asked for by the table, not given to all of them. A graded table's street level comes from the
+     * lowest ground under its pieces, a road never stands above its own ground, and a road laid too high is taken out
+     * and laid again on the level. Himbar asks for this, because its roads came out two courses over the flat on
+     * 14 December 2026. Urugarth does not: its compound was walked and accepted with roads where they stood, and its
+     * level stays the highest ground under its pieces, as it was when he looked at it.
+     * <p>
      * One lot carries its own lift: the barrow stands one course above its ground because the owner walked the
      * compound and asked for it there. A lifted lot is looked at on every approach rather than once, and a copy
      * that stands under the course the table asks for is laid again on it with the fill closing the gap.
@@ -2498,7 +2506,7 @@ public final class Sites extends SavedData {
      * and a piece whose ground is not loaded waits for a look that can see it. Nothing is moved and nothing is
      * skipped for standing into something else - the drawing is the answer, and a fault in it is the owner's to trim.
      */
-    private static void lots(ServerLevel level, ServerPlayer player, List<CarnUrugarth.Lot> lots) {
+    private static void lots(ServerLevel level, ServerPlayer player, List<CarnUrugarth.Lot> lots, boolean grade) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int street = streetLevel(level, lots);
         List<LotSeat> waiting = new ArrayList<>();
@@ -2526,16 +2534,19 @@ public final class Sites extends SavedData {
             waiting.add(new LotSeat(lot, piece, span[0], span[1]));
         }
         if (waiting.isEmpty()) return;
-        // The level comes from the street's own laid pieces. On the first look there are none, so it is the lowest
-        // ground under the street pieces this look can reach: a road sits in the ground and the fill closes any dip,
-        // never above it.
-        int ground = firstStreet(waiting);
-        // The ground wins over a copy that stands too high: a street laid above its ground is a road on a plinth, and
-        // the laying below pulls it back down. A town already on the level answers the same number either way.
-        if (ground != Integer.MIN_VALUE) street = street == Integer.MIN_VALUE ? ground : Math.min(street, ground);
-        // A road laid a course or more above the street is taken out and forgotten, so this look lays it again on the
-        // level. Roads stand on the one level, and a copy left above it is a step at every join.
-        if (street != Integer.MIN_VALUE) {
+        // The level comes from the street's own laid pieces. On the first look there are none, so it is read from the
+        // ground under the street pieces this look can reach - the lowest on a graded table, the highest on one that
+        // is not.
+        int low = firstStreet(waiting, true);
+        int top = firstStreet(waiting, false);
+        if (street == Integer.MIN_VALUE) street = grade ? low : top;
+        // On a graded table the ground wins over a copy that stands too high: a street laid above its ground is a road
+        // on a plinth, and the laying below pulls it back down. Urugarth's roads are left as they stand.
+        if (grade && low != Integer.MIN_VALUE)
+            street = street == Integer.MIN_VALUE ? low : Math.min(street, low);
+        // A graded road laid a course or more above the street is taken out and forgotten, so this look lays it again
+        // on the level. Roads stand on the one level, and a copy left above it is a step at every join.
+        if (grade && street != Integer.MIN_VALUE) {
             for (CarnUrugarth.Lot lot : lots) {
                 if (!streetPiece(lot.structure())) continue;
                 Site high = SITES.get(lotRecord(lot));
@@ -2555,8 +2566,9 @@ public final class Sites extends SavedData {
         for (LotSeat seat : waiting) {
             CarnUrugarth.Lot lot = seat.lot();
             boolean onStreet = streetPiece(lot.structure());
-            // A road never stands above its own ground, whatever level the pass is holding.
-            int base = (onStreet && street != Integer.MIN_VALUE ? Math.min(street, seat.low()) : seat.low()) + lot.lift();
+            // A graded road never stands above its own ground, whatever level the pass is holding.
+            int held = onStreet && street != Integer.MIN_VALUE ? street : seat.low();
+            int base = (grade ? Math.min(held, seat.low()) : held) + lot.lift();
             Site old = SITES.get(lotRecord(lot));
             BlockPos corner = new BlockPos(lot.west(), base, lot.north());
             // A copy that stands under the course this look asks for is laid again on it: a street piece found a
@@ -2609,28 +2621,34 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * The street's course on a first look, when no street piece stands yet: the lowest ground under the street
-     * pieces this look can reach, or {@link Integer#MIN_VALUE} when none of them is in reach.
+     * The street's course on a first look, when no street piece stands yet: a course read from the ground under the
+     * street pieces this look can reach, or {@link Integer#MIN_VALUE} when none of them is in reach.
      * <p>
-     * The lowest and not the highest, and this is the fault the owner found on 14 December 2026: read from the
+     * The lowest when {@code low} is set, and this is the fault the owner found on 14 December 2026: read from the
      * highest column, one raised block anywhere under the reachable road lifted every road by it, and Himbar's
      * streets came out two courses over the flat. A road sits in the ground it is drawn on - its lowest course
      * replacing the top soil - and the fill under the piece closes whatever dip the rest of the run crosses.
+     * <p>
+     * The highest when it is not, which is the answer Urugarth's compound was accepted with: a column read under a
+     * street piece can hold the fill of a piece already laid beside it and answer a course low, so the highest column
+     * is the one that street trusts and the fill under the piece reaches its own ground.
      */
-    private static int firstStreet(List<LotSeat> waiting) {
-        int low = Integer.MAX_VALUE;
+    private static int firstStreet(List<LotSeat> waiting, boolean low) {
+        int course = low ? Integer.MAX_VALUE : Integer.MIN_VALUE;
         for (LotSeat seat : waiting) {
             if (!streetPiece(seat.lot().structure())) continue;
-            low = Math.min(low, seat.low());
+            course = low ? Math.min(course, seat.low()) : Math.max(course, seat.high());
         }
-        return low == Integer.MAX_VALUE ? Integer.MIN_VALUE : low;
+        if (low) return course == Integer.MAX_VALUE ? Integer.MIN_VALUE : course;
+        return course;
     }
 
     /**
      * Takes one laid road piece out of the world: every block of its box whose name the template carries.
      * <p>
-     * Only a road that stands above the street is cleared, and only over the footprint of that same piece, so a
-     * house beside it is not touched: the names are the template's own, and the box is the copy's own box.
+     * Only a graded table's roads are cleared, only a road that stands above the street is cleared, and only over the
+     * footprint of that same piece, so a house beside it is not touched: the names are the template's own, and the box
+     * is the copy's own box.
      */
     private static void clear(ServerLevel level, String structure, Piece piece, BlockPos corner) {
         Vec3i size = piece.size();

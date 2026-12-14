@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The road grade is Himbar's alone, so Urugarth keeps its accepted streets.** The fix below changed the street pass
+  for both towns, and Urugarth's compound was walked and accepted with its roads where they stood. `Sites.lots` now
+  takes a grade flag: Himbar asks for it, Urugarth does not. A table that does not ask for it keeps the highest ground
+  under its street pieces, and none of its roads is cleared and laid again. The mod compiles.
+  **Not verified:** the game was not run, so Urugarth's streets are unconfirmed in a world.
+
 - **Himbar's roads sit on grade and its crossings stand on top.** The owner walked the generated town and found
   every road two courses high, with plain roads covering the junctions. Both faults were in the pass: the street
   level was read from the highest ground under the reachable road pieces, so one raised block lifted the town,

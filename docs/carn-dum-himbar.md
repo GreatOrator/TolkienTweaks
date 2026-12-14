@@ -110,6 +110,10 @@ There was nothing for the world to raise at Himbar at all.
   before the straights, and a straight laid over a crossing wins. Straights now go down first and the crossings, the
   T and the arches after them.
 
+The grade is asked for by the table. `Sites.lots` takes a flag: Himbar's table asks for the grade, Urugarth's does
+not. Urugarth's compound was walked and accepted with its roads where they stood, so it keeps the highest ground under
+its street pieces and none of its roads is cleared.
+
 **Still open**
 
 - He has not opened `carn-dum-himbar-true-size.psd` in Photoshop yet. The layered file is now built from his own
