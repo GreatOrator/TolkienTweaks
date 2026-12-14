@@ -67,3 +67,36 @@ layer is the map alone, so no caption sits under the pieces. The owner's adjuste
 `docs/images/carn-dum-himbar-plan-overlay.png` is the boxes alone on the same canvas,
 see-through, to paste over a map as the compound's overlay is. `tools/carn_himbar_psd.py` writes all three, and it
 reads the layered file back to check every layer's place and the merged picture.
+
+## Where we stopped, 14 December 2026
+
+The owner asked for a few more banners and bone piles and said the rest looks good. They are in, and the
+layered file is ready for him to open and report on.
+
+**What is in the file now**
+
+- **178 pieces:** 39 bodies, 118 street pieces (110 straights, 5 crosses, 1 T, 2 arch points), 21 fittings.
+- **7 banner posts,** each with a `carn_banner` on its west and north: three along the main street's west verge
+  at rows 2, 4 and 6, two at the gate, two at the forecourt's ends.
+- **7 bone piles:** between the houses of rows 2, 4 and 5, two at the gate, one at the north wall, one at the
+  east edge.
+- **179 layers, 0 pixels different** when the file is read back and merged.
+
+**To make the files again**
+
+```
+cd TolkienTweaks
+../.venv-audio/Scripts/python.exe tools/carn_himbar_dense.py   # the layout and the plan picture
+../.venv-audio/Scripts/python.exe tools/carn_himbar_psd.py     # the layered file and the true-size pictures
+```
+
+**Still open**
+
+- He has not opened `carn-dum-himbar-true-size.psd` in Photoshop yet. When he reports, change the rows, a street
+  x, the T or a fitting place in `tools/carn_himbar_dense.py` to match, then run the two tools above.
+- His own copy shows five braziers, five plaza spires and three more `carn_road_arch_point`. They are **not**
+  added. Add them only if he asks.
+- The `Pins.LINES` box for Himbar (z -8,002 and -7,894, x 4,446 and 4,589, gate at 4,486, and the four corners)
+  is still where it was. It is 66% on the flat. Moving or dropping it moves stone in a world, so it needs his
+  word first.
+- **Nothing is placed in a world.** The files are a plan.
