@@ -1644,7 +1644,8 @@ public final class Sites extends SavedData {
         curtain(level, player);
         contours(level, player);
         rings(level, player);
-        compound(level, player);
+        lots(level, player, CarnUrugarth.LOTS);
+        lots(level, player, CarnHimbar.LOTS);
         plots(level, player);
         for (Scenery raised : sceneryFor(level)) {
             String structure = raised.structure();
@@ -2467,8 +2468,9 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * Lays Urugarth's compound: the table in {@link CarnUrugarth} that the owner drew on the shelf map, raised piece
-     * by piece as a player comes near it.
+     * Lays a town the owner drew on the shelf map, piece by piece as a player comes near it: Urugarth's compound
+     * ({@link CarnUrugarth}) and Himbar ({@link CarnHimbar}). Each table is read on its own, so the two towns keep
+     * their own street level.
      * <p>
      * A town is laid from a list of plots and this is the same idea with one difference: his drawing already says
      * where every piece stands, so the table names the block of each piece's west and north corner and there is no
@@ -2496,11 +2498,11 @@ public final class Sites extends SavedData {
      * and a piece whose ground is not loaded waits for a look that can see it. Nothing is moved and nothing is
      * skipped for standing into something else - the drawing is the answer, and a fault in it is the owner's to trim.
      */
-    private static void compound(ServerLevel level, ServerPlayer player) {
+    private static void lots(ServerLevel level, ServerPlayer player, List<CarnUrugarth.Lot> lots) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        int street = streetLevel(level);
+        int street = streetLevel(level, lots);
         List<LotSeat> waiting = new ArrayList<>();
-        for (CarnUrugarth.Lot lot : CarnUrugarth.LOTS) {
+        for (CarnUrugarth.Lot lot : lots) {
             boolean onStreet = streetPiece(lot.structure());
             Site laid = SITES.get(lotRecord(lot));
             if (laid != null) {
@@ -2563,9 +2565,9 @@ public final class Sites extends SavedData {
      * every look. The commonest course is the street's own; a tie goes to the higher of the two, so a street split
      * between two courses is lifted rather than sunk.
      */
-    private static int streetLevel(ServerLevel level) {
+    private static int streetLevel(ServerLevel level, List<CarnUrugarth.Lot> lots) {
         Map<Integer, Integer> courses = new HashMap<>();
-        for (CarnUrugarth.Lot lot : CarnUrugarth.LOTS) {
+        for (CarnUrugarth.Lot lot : lots) {
             if (!streetPiece(lot.structure())) continue;
             Site laid = SITES.get(lotRecord(lot));
             if (laid == null || !level.dimension().equals(laid.dimension())) continue;

@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar generates in the world now.** The owner sat in game and nothing came up at Himbar, because the world
+  held no table for this town: `Sites.PLOTS` is the old 25-plot plan, and the hand-lay box skips it. New
+  `CarnHimbar` holds the town as `CarnUrugarth` holds the compound - 186 lots, the template, the west and north
+  block and the turn - written by `tools/carn_himbar_java.py` from the finished layered file, so the picture and
+  the world are the same layout. `Sites.compound` became `Sites.lots`, which takes a table and its own street
+  level, and `Sites.scenery` now calls it for Urugarth and for Himbar. The mod compiles. **Not verified:** the
+  game was not run, so the town standing in a world is unconfirmed.
+
 - **One Himbar layout in the repo.** `carn-dum-himbar-dense.png` and `tools/carn_himbar_dense.py` still drew
   the tool's own packing, with the old fitting places, so the repo held two Himbar layouts. The plan picture
   now comes from `docs/images/carn-dum-himbar-true-size.psd`: the tool pastes each layer of the layered file on

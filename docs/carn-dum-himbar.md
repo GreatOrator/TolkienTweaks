@@ -88,7 +88,17 @@ layered file is ready for him to open and report on.
 cd TolkienTweaks
 ../.venv-audio/Scripts/python.exe tools/carn_himbar_dense.py   # the plan picture, drawn from the layered file
 ../.venv-audio/Scripts/python.exe tools/carn_himbar_psd.py     # his file finished: the layered file and the flat pictures
+../.venv-audio/Scripts/python.exe tools/carn_himbar_java.py    # the table the world raises, from the same file
 ```
+
+**The world raises it now.** `tools/carn_himbar_java.py` reads the layered file and writes `CarnHimbar.LOTS` - 186
+lots, one for each piece: the template, the block of its west and north corner, and its turn. `Sites.scenery` reads
+that table the way it reads Urugarth's, so the world stands Himbar piece by piece as a player comes near it, and a
+piece is put down once.
+
+**Why nothing generated before.** The world held no table for this town. The 25 old `Sites.PLOTS` still in the
+file are not it, and they are inside the box the owner is laying by hand (`Sites.byHand`), so that pass skips them.
+There was nothing for the world to raise at Himbar at all.
 
 **Still open**
 
@@ -101,4 +111,5 @@ cd TolkienTweaks
 - The `Pins.LINES` box for Himbar (z -8,002 and -7,894, x 4,446 and 4,589, gate at 4,486, and the four corners)
   is still where it was. It is 66% on the flat. Moving or dropping it moves stone in a world, so it needs his
   word first.
-- **Nothing is placed in a world.** The files are a plan.
+- **He has not seen the town stand yet.** The mod compiles with the new table, but the game was not run here,
+  so nothing is confirmed in a world: restart the game with this build and walk to Himbar.
