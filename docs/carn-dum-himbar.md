@@ -155,8 +155,12 @@ it - no strip, because the old copy is under the new one - and a piece that stan
 course and no further. Urugarth is untouched: it does not ask for the grade, and its level stays the highest ground
 under its pieces.
 
-**Not seen in a world:** the mod compiles, but the game was not run here. Walk in at the gate and look at the road
-surface against the grass at its side; the deck should rest on the ground, the kerbs one course over it.
+**Seen in a world, 14 December 2026:** the owner walked the town on build `ef193941` and found it all loaded
+correctly - the ground, the ring, its gate, the streets and their deck. Himbar is closed.
+
+**Every world raises it the same way.** The layout is a table and not a save's: `Sites.scenery` calls `Sites.lots`
+with `CarnHimbar.LOTS` in every Arda world, so a new world lays the same 186 pieces as a player comes near them. The
+cleared chunks and the dropped notes of 14 December were the repair of one save, and no new world needs them.
 
 **Still open**
 
@@ -169,5 +173,5 @@ surface against the grass at its side; the deck should rest on the ground, the k
 - The `Pins.LINES` box for Himbar (z -8,002 and -7,894, x 4,446 and 4,589, gate at 4,486, and the four corners)
   is still where it was. It is 66% on the flat. Moving or dropping it moves stone in a world, so it needs his
   word first.
-- **The road fix is not seen in a world either.** The mod compiles, but the game was not run here. Walk through
-  the town on this build and the roads should come down to the grade and the crossings should sit on top.
+- **The road fix is seen in a world.** The owner walked the town on 14 December 2026: the streets stand on the
+  town's course, the crossings sit on top, and the town loads whole.

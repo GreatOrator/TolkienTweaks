@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar stands in a world, and every world raises the same town from the table.** The owner walked the town on
+  build `ef193941` on 14 December 2026 and found it all loaded correctly: the ground, the ring, its gate, the streets
+  and their deck. Himbar is not a save's layout. `Sites.scenery` calls `Sites.lots` with `CarnHimbar.LOTS` in every
+  Arda world, so a new world lays the same 186 pieces as a player comes near them, on the course the grade reads. The
+  cleared chunks and the dropped notes of 14 December were the repair of one save, not a step a new world needs. The
+  layout is locked as the table's own. **Verified:** the owner saw the town load in his save.
+
+- **The plan for imlad Balchorth starts: the stair town stands, and the flat inside its 140 ring is next.**
+  `docs/carn-dum-balchorth.md` is the new plan. The five terraces and their nine buildings stand as `Sites.TERRACES`
+  at 144, 150, 156, 162 and 168, and the ring at 140 was walked and called closed in, with its gate at 4,150,
+  -7,405. What is empty is the flat inside the ring, so the plan puts the card's other 22 pieces there: the hold
+  mouth at the gate, two barracks and three storehouses on the flat's north side, eight houses along its edge, and
+  the two barrows, the wight barrow and the two farmhouses outside the ring. A street 10 wide runs from the gate to
+  the stair's foot at 4,179, -7,604, and it is laid by the same graded pass as Himbar's. **Not verified:** no piece
+  of this plan is laid, and no chunk has made its ground.
+
 - **Himbar's roads stand a course over the ground, so the deck is not buried.** The owner walked the second build on
   14 December 2026 and found the roads a course too deep again. The grade was right and the seat was not: a street
   tile is two courses, its row 0 is the deck, and the pass put that row in the ground's own course, so the deck stood
@@ -10,7 +26,7 @@ All notable changes to this project will be documented in this file.
   `Sites.regrade` relays a standing road onto the town's course with the seat over it - the old copy stays under the
   new deck, so nothing is wiped - and a piece that stands too high is stripped down to that course and no further.
   Urugarth is untouched: it does not ask for the grade, and its level stays the highest ground under its pieces. The
-  mod compiles. **Not verified:** the game was not run, so the roads standing over the grass is unconfirmed.
+  mod compiles. **Verified:** the owner walked the town and the roads stand as the pass lays them.
 
 - **Himbar's roads are lifted out of the ground: the street sits on the course most of its ground stands on.**
   The owner walked the rebuilt town on 14 December 2026 and found every road buried a course too deep. The grade

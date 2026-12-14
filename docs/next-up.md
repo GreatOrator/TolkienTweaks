@@ -1,5 +1,19 @@
 # Next up
 
+**Carn Dum, 14 December 2026: Himbar loads correctly, and the plan for imlad Balchorth begins.** The owner walked
+the town on build `ef193941` and found it all loaded correctly - the ground, the ring, its gate, the streets and their
+deck. The layout is the table's own and not a save's: `Sites.scenery` calls `Sites.lots` with `CarnHimbar.LOTS` in
+every Arda world, so a new world lays the same 186 pieces as a player comes near them. The cleared chunks and the
+dropped notes were the repair of one save, and no new world needs them. Himbar is closed.
+
+**Balchorth is next, and its plan is written.** `docs/carn-dum-balchorth.md` puts the town on the ground that
+already stands: the five terraces with their nine buildings, and the ring at 140 with its gate at 4,150, -7,405.
+The flat inside the ring is empty, so the plan sets the card's other pieces there - the hold mouth at the gate, two
+barracks and three storehouses on the flat's north side, eight houses along its edge - with the two barrows, the
+wight barrow and the two farmhouses outside the ring. A street 10 wide runs from the gate to the stair's foot at
+4,179, -7,604 and is laid by the graded pass. **Not seen in a world:** no piece of it is laid. The first step is a
+plan sheet drawn from the save's own flat, and the owner's word on the four questions at the end of the plan.
+
 **Carn Dum, 14 December 2026: Himbar's roads stand a course over the ground.** The owner walked the second build and
 found every road a course too deep again. A street tile is two courses and its row 0 is the deck, so a tile seated in
 the soil's own course stands under the grass. `Sites.STREET_SEAT` puts the deck one course over the course the street

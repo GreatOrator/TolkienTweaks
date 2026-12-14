@@ -1,0 +1,85 @@
+# imlad Balchorth - the plan, and what already stands
+
+Written 14 December 2026. `docs/carn-dum-region.md` has the valley and the ground, `docs/carn-dum-shelves.md` has
+the pieces it asks for, and `docs/carn-dum-look.md` has the pad. This file is the plan for the town as it now
+stands on the world's own ground, and the work that is left.
+
+## What stands now
+
+- **The five terraces.** 144, 150, 156, 162 and 168, six apart, each 52 long and 27 deep, stepping up the west
+  flank. Each front is a corner's 9 at x 4,170, the stair's 7 at 4,179, then two runs of 18 at 4,186 and 4,204, on
+  the rows z -7,604, -7,577, -7,550, -7,523 and -7,496. The four flights are at the west end, so one line climbs
+  the whole town. They are in `Sites.TERRACES`, 20 wall pieces at fixed heights.
+- **Nine buildings on the terraces,** also in `Sites.TERRACES`: the well at 4,190, -7,600 and a hut at 4,205; a
+  house_b at 4,188, -7,574 and a hut at 4,206; a house_a at 4,186, -7,547 and a hut at 4,208; a house_a at 4,186,
+  -7,520 and a hut at 4,208; and the hall at 4,180, -7,493.
+- **The ring at 140.** Walked and called closed in: 2,182 columns, 10 towers, no cut. Its gate is at 4,150,
+  -7,405, seven columns wide. The rim is in `Contours.RINGS`, so every world lays it again on the recorded line.
+- **The pin's shelf at 171,** at 4,190, -7,458, three over the hall's terrace. The crag's foot climbs north of it
+  and the town ends there.
+- **The flat inside the ring at 140 is empty.** The pad is 4,150, -7,530, radius 145, top 140.
+
+## The town is two parts
+
+1. **The stair town.** It stands, and it is the picture in `docs/images/carn-dum-balchorth.png`. It is nine
+   buildings, not a town: the terraces are 27 deep and the stair takes the west end of every front, so a row of
+   houses does not simply repeat along them.
+2. **The flat inside the ring.** This is the plan's work. It has the room the terraces do not: the gate, the way
+   in, the barracks, the stores and the houses in rows.
+
+## What goes on the flat
+
+The counts and sizes are `docs/carn-dum-shelves.md`'s 22-piece card, which was drawn for this flat.
+
+| piece | footprint | count | where |
+| --- | --- | --- | --- |
+| `carn_hold_mouth` | 34 by 30 | 1 | just inside the ring's gate, its face to the gate |
+| `carn_dum_barracks` | 41 by 32 | 2 | the flat's north side, two clear of the ring |
+| `carn_dum_storehouse` | 16 by 16 | 3 | behind the barracks, on the same side |
+| `carn_dum_house` | 19 by 21 | 8 | rows along the flat's edge, two clear of the ring |
+| `carn_dum_tower` | 23 by 23 | 2 | the ring's corners |
+| `carn_barrow` | 27 by 25 | 2 | outside the ring, on the valley's shoulders |
+| `carn_wight_barrow` | 16 by 16 | 1 | outside the ring, the largest |
+| `carn_dum_farmhouse` | 20 by 27 | 2 | outside the ring, on the flat ground |
+
+The eight houses are the card's own "the flat inside the 140 ring". The barracks are 32 deep, so no terrace can
+take one; they are the reason the flat is the town and not an afterthought.
+
+## The street
+
+- **10 wide, from the ring's gate at 4,150, -7,405 to the stair's foot at 4,179, -7,604.** The stair's foot is the
+  north edge of the first terrace, the one at 144.
+- **The same tile as Himbar's:** two courses, row 0 the deck and row 1 the kerb, on one course for the whole run.
+  The grade reads the flat, so the deck rests on it and the kerbs stand a course over.
+- **Laid by the same pass.** `Sites.lots` with the grade flag set, so `regrade` lifts or strips a road that is off
+  the course and relays it, and the crossings go down after the straights. Himbar's fixes are the flat's fixes.
+
+## The order of work
+
+1. **A plan sheet from the save's own ground.** The flat, the ring, the gate and the terraces on one picture at
+   true size, then the card's boxes on it, checked for overlaps and for the two-block line off the wall - the way
+   `carn_himbar_dense.py` checks Himbar. `tools/carn_balchorth_plan.py` is the tool to write.
+2. **His layered file.** The same sheet as a PSD with one layer a piece, named in build order, so he can move any
+   piece. Nothing is built from it until he says the layout is his.
+3. **The table.** `CarnBalchorth.LOTS` written from the finished file by a tool of the `carn_himbar_java.py` kind,
+   then `Sites.scenery` calls `Sites.lots` with it and the grade flag set.
+4. **The walk.** The flat's ground is generated and not seen, so the first look is at the gate: the street on the
+   flat, the hold mouth, the barracks clear of the ring, and the stair's four flights.
+
+## Open asks for the owner
+
+- **The barracks.** The flat's north side, or the bay the ring leaves at its east?
+- **The road.** Does it end at the ring's gate, or run round outside the wall to the stair's foot?
+- **The hold mouth.** Is it still wanted beside a ring gate that already stands? It is a second gate in the same
+  wall.
+- **The eight houses.** One row along the flat's edge, or two rows with a cross street?
+
+## What this plan does not do
+
+- It cuts no ground. The flat is 140 and the terraces are the shelf's own; no cut is asked for until a row is
+  walked.
+- It moves nothing of the ring, the terraces or the pin. `Pins.LINES` and the hand-lay box are as they are.
+- It writes down no height for a piece. A building stands on its own ground and the street stands on the course
+  the flat's columns share, as at Himbar.
+
+**Not verified:** no piece of this plan is laid, and no chunk has made its ground.
