@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar's roads stand a course over the ground, so the deck is not buried.** The owner walked the second build on
+  14 December 2026 and found the roads a course too deep again. The grade was right and the seat was not: a street
+  tile is two courses, its row 0 is the deck, and the pass put that row in the ground's own course, so the deck stood
+  level with the soil block and under the grass beside it. `Sites.STREET_SEAT` is that one course.
+  `Sites.streetCourse` counts the commonest ground course under the street pieces in reach and adds the seat, and
+  `Sites.regrade` relays a standing road onto the town's course with the seat over it - the old copy stays under the
+  new deck, so nothing is wiped - and a piece that stands too high is stripped down to that course and no further.
+  Urugarth is untouched: it does not ask for the grade, and its level stays the highest ground under its pieces. The
+  mod compiles. **Not verified:** the game was not run, so the roads standing over the grass is unconfirmed.
+
 - **Himbar's roads are lifted out of the ground: the street sits on the course most of its ground stands on.**
   The owner walked the rebuilt town on 14 December 2026 and found every road buried a course too deep. The grade
   read the lowest column under a reachable road piece, so one dip took the whole street down to it, and the scan

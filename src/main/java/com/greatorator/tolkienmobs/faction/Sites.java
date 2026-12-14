@@ -645,6 +645,14 @@ public final class Sites extends SavedData {
     /** How far the fill is allowed to reach when the ground under a footprint falls away badly. */
     private static final int UNDERPIN_MAX = 24;
     /**
+     * How far a street tile stands over the ground its columns read, in courses.
+     * <p>
+     * The tile is two courses and its row 0 is the deck. Seated in the soil's own course, the deck stands under the
+     * grass beside it: the owner walked Himbar twice on 14 December 2026 and found the roads buried a course too deep
+     * each time. The deck rests on the top soil course instead, and the kerb stands over it.
+     */
+    private static final int STREET_SEAT = 1;
+    /**
      * How far one column of a curtain piece may drop to its own ground, in courses.
      * <p>
      * The owner asked on 10 December 2026 for a wall to fall to the ground like sand, so its top follows the contour
@@ -2499,13 +2507,13 @@ public final class Sites extends SavedData {
      * the old copy under the new one and out of sight.
      * <p>
      * The grade is asked for by the table, not given to all of them. A graded table's street level is the course
-     * most of the ground under its pieces stands on, so the road sits in the ground it is drawn on and the fill under
-     * it closes the dips. A road laid off that course is taken out and laid again on it - including the roads of a
-     * town that was laid before the grade was fixed, which are seated on the course its houses stand on
-     * ({@link #regrade}). Himbar asks for this. Its roads came out two courses over the flat on 14 December 2026, and
-     * the fix that read the lowest column instead then sank them a course under the grass. Urugarth does not: its
-     * compound was walked and accepted with roads where they stood, and its level stays the highest ground under its
-     * pieces, as it was when he looked at it.
+     * most of the ground under its pieces stands on ({@link #streetCourse}), with the deck one course over it. The
+     * tile's row 0 is the deck, so a tile seated in the soil's own course stands under the grass beside it - the
+     * fault the owner found on his second walk of 14 December 2026, with every road a course too deep. A road laid
+     * off that course is taken out and laid again on it - including the roads of a town laid before the seat was
+     * fixed, which stand in the ground ({@link #regrade}). Himbar asks for this. Urugarth does not: its compound was
+     * walked and accepted with roads where they stood, and its level stays the highest ground under its pieces, as it
+     * was when he looked at it.
      * <p>
      * One lot carries its own lift: the barrow stands one course above its ground because the owner walked the
      * compound and asked for it there. A lifted lot is looked at on every approach rather than once, and a copy
@@ -2563,9 +2571,10 @@ public final class Sites extends SavedData {
             CarnUrugarth.Lot lot = seat.lot();
             boolean onStreet = streetPiece(lot.structure());
             // A street piece stands on the street's one level, and the fill under it closes whatever dip the run
-            // crosses. The lowest column under a piece is not that level on a graded table: a shelf is not perfectly
-            // flat, so dropping a road onto its own lowest column buries it under the grass beside it - the fault the
-            // owner found on 14 December 2026. Urugarth's roads keep the level they were accepted with.
+            // crosses. That level is the deck's course, a course over the ground the street is drawn on: the lowest
+            // column under a piece is not it, and neither is the ground's own course - a tile seated in the soil
+            // stands under the grass beside it, the fault the owner found on his second walk of 14 December 2026.
+            // Urugarth's roads keep the level they were accepted with.
             int held = onStreet && street != Integer.MIN_VALUE ? street : seat.low();
             int base = held + lot.lift();
             Site old = SITES.get(lotRecord(lot));
@@ -2641,13 +2650,18 @@ public final class Sites extends SavedData {
 
     /**
      * A graded street's course on a first look, when no street piece stands yet: the course most of the columns under
-     * the street pieces this look can reach stand on, or {@link Integer#MIN_VALUE} when none of them is ground.
+     * the street pieces this look can reach stand on, with {@link #STREET_SEAT} over it for the deck, or
+     * {@link Integer#MIN_VALUE} when none of them is ground.
      * <p>
-     * The commonest course and not the lowest, which is the fault the owner found on 14 December 2026. Read from the
-     * lowest column, one dip anywhere under the reach took the whole street down to it, and a shelf that is not
-     * perfectly flat has a column a course low under any run of it - so every road came out a course under the grass
-     * beside it and was buried. The course most of the ground stands on is the town's own, and the fill under a piece
-     * closes the few dips rather than the road dropping into them.
+     * The commonest course and not the lowest, which is the fault the owner found on his first walk of 14 December
+     * 2026. Read from the lowest column, one dip anywhere under the reach took the whole street down to it, and a
+     * shelf that is not perfectly flat has a column a course low under any run of it. The course most of the ground
+     * stands on is the town's own, and the fill under a piece closes the few dips rather than the road dropping into
+     * them.
+     * <p>
+     * The seat is over that course and not in it. The tile's row 0 is the deck, so a deck seated in the soil's own
+     * course stands under the grass beside it - the owner's second walk, with every road a course too deep. The deck
+     * rests on the top soil course, so the corner is one over the course the counts give.
      * <p>
      * A tie goes to the higher course, for the reason {@link #streetLevel} lifts a street split between two courses: a
      * road over its ground shows, and a road under it is a road nobody can walk on.
@@ -2662,7 +2676,7 @@ public final class Sites extends SavedData {
                 for (int dz = 0; dz < size.getZ(); dz += 2) {
                     int ground = ground(level, seat.lot().west() + dx, seat.lot().north() + dz, cursor, own);
                     if (ground == Integer.MIN_VALUE) continue;
-                    courses.merge(ground - 1, 1, Integer::sum);
+                    courses.merge(ground - 1 + STREET_SEAT, 1, Integer::sum);
                 }
             }
         }
@@ -2679,7 +2693,8 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * Takes a graded town's roads, and the loose pieces that stand on them, down onto the ground its houses stand on.
+     * Takes a graded town's roads, and the loose pieces that stand on them, onto the course the town's houses stand
+     * on, with the deck one course over it.
      * <p>
      * A town is laid once and every piece is noted, and the scan below passes by a noted piece. A town raised before
      * the grade was fixed therefore has a note on every road it laid two courses high, and the level it reads is the
@@ -2694,12 +2709,16 @@ public final class Sites extends SavedData {
      * nothing in the pass left to look at it. A road noted on the grade whose blocks are not there is laid again.
      * <p>
      * The houses are the town's own datum, and this is why: a house is not part of the street and does not stand on
-     * it, so its note is the ground itself. A road's note is not - the deck sits on the ground, and the fill under a
-     * road laid high reads as ground like any other earth, so a road cannot say how far above its own grade it stands.
+     * it, so its note is the ground itself. A road's note is not - the deck sits a course over the ground, and the
+     * fill under a road laid high reads as ground like any other earth, so a road cannot say how far above its own
+     * grade it stands. The street's course is that ground with the deck's seat over it ({@link #STREET_SEAT}).
      */
     private static void regrade(ServerLevel level, ServerPlayer player, List<CarnUrugarth.Lot> lots) {
-        int ground = townGround(level, lots);
-        if (ground == Integer.MIN_VALUE) return;
+        int held = townGround(level, lots);
+        if (held == Integer.MIN_VALUE) return;
+        // The deck rests on the town's course, a course over it: a road noted in the ground is lifted here, with no
+        // wipe, and the copy it laid stays under the new one.
+        int course = held + STREET_SEAT;
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (CarnUrugarth.Lot lot : lots) {
             if (lot.lift() != 0) continue;
@@ -2714,12 +2733,12 @@ public final class Sites extends SavedData {
             if (!within(player, lot.west(), lot.north(),
                     lot.west() + size.getX() - 1, lot.north() + size.getZ() - 1)) continue;
             if (!chunksLoaded(level, high.centre(), size.getX(), size.getZ())) continue;
-            if (high.centre().getY() != ground) {
-                // Nothing at or under the town's own course is touched: the strip takes what stands over it and
-                // leaves the ground the town is laid on. A piece noted under the course is left alone: it is laid
-                // again on the course, and the copy it made stays under the new one and out of sight.
-                if (high.centre().getY() > ground)
-                    strip(level, lot.structure(), piece, high.centre(), street, ground);
+            if (high.centre().getY() != course) {
+                // Nothing at or under the town's own course is touched: the strip takes what stands over the street's
+                // course and leaves the ground the town is laid on. A piece noted under the course is left alone: it
+                // is laid again on the course, and the copy it made stays under the new one and out of sight.
+                if (high.centre().getY() > course)
+                    strip(level, lot.structure(), piece, high.centre(), street, course);
             } else {
                 // A road noted on the grade is believed once a session, and put back when it is not in the world:
                 // a note was written whether or not the blocks went down, so the last pass could take a road out
@@ -2741,9 +2760,9 @@ public final class Sites extends SavedData {
             // is back in the world before the player has walked on.
             Set<String> own = ownBlocks(level, lot.structure());
             int[] span = groundSpan(level, lot.west(), lot.north(), size, own, cursor);
-            BlockPos corner = new BlockPos(lot.west(), ground, lot.north());
+            BlockPos corner = new BlockPos(lot.west(), course, lot.north());
             if (relay(level, lot.structure(), piece, corner, lot.turn(),
-                    span == null ? ground : span[0])) {
+                    span == null ? course : span[0])) {
                 SITES.put(key, new Site(key, level.dimension(), corner, lot.structure(), false, true, false, "",
                         false, true, lot.turn().name()));
             }

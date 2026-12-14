@@ -146,8 +146,17 @@ fill under it closes the dips. `Sites.regrade` now puts right a road noted under
 so the standing town is lifted on the next walk with no second wipe. The street's level is read after that pass, so a
 road just lifted is not read at the course it came from. Urugarth's accepted streets are untouched.
 
+**The deck stood in the soil, 14 December 2026.** He walked the second build and every road was a course too deep
+again. The grade was right and the seat was not: a street tile is two courses, its row 0 is the deck, and the pass put
+that row in the ground's own course, so the deck stood level with the soil block and under the grass beside it.
+`Sites.STREET_SEAT` is that one course. `Sites.streetCourse` counts the commonest ground course under the street
+pieces in reach and adds the seat, `Sites.regrade` relays a standing road onto the town's course with the seat over
+it - no strip, because the old copy is under the new one - and a piece that stands too high is stripped down to that
+course and no further. Urugarth is untouched: it does not ask for the grade, and its level stays the highest ground
+under its pieces.
+
 **Not seen in a world:** the mod compiles, but the game was not run here. Walk in at the gate and look at the road
-surface against the grass at its side; the kerbs should stand one course over it.
+surface against the grass at its side; the deck should rest on the ground, the kerbs one course over it.
 
 **Still open**
 

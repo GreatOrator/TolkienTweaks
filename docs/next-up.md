@@ -1,5 +1,13 @@
 # Next up
 
+**Carn Dum, 14 December 2026: Himbar's roads stand a course over the ground.** The owner walked the second build and
+found every road a course too deep again. A street tile is two courses and its row 0 is the deck, so a tile seated in
+the soil's own course stands under the grass. `Sites.STREET_SEAT` puts the deck one course over the course the street
+reads, `Sites.streetCourse` counts the commonest ground under the street pieces and adds the seat, and
+`Sites.regrade` relays a standing road onto the town's course with the seat over it - so the town in the save lifts on
+the next walk, with no wipe. **Not seen in a world:** the game was not run. Walk in at the gate and look at the deck
+against the grass: it should rest on the ground, with the kerb a course over it.
+
 **Carn Dum, 14 December 2026: the rebuilt roads are lifted out of the ground.** The owner walked the rebuilt town
 and found every road buried a course too deep. The grade took the lowest column under a road piece, so one dip
 anywhere took the whole street down to it, and each piece was dropped onto its own lowest column too.
