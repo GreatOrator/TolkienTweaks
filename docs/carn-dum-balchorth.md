@@ -19,6 +19,35 @@ stands on the world's own ground, and the work that is left.
   and the town ends there.
 - **The flat inside the ring at 140 is empty.** The pad is 4,150, -7,530, radius 145, top 140.
 
+## The shelf's own sheet, 14 December 2026
+
+`docs/images/carn-dum-balchorth-shelf.png` is the whole walled shelf, block for block, read from the save's own
+region files by `tools/carn_balchorth_shelf.py`. It is top-down, north up, **three pixels a block** - the scale the
+tiles are written at - so a tile from `carn_dum_pieces.py --tiles 3` pasted at 100% puts one block on one
+three-pixel square and the build icons come out at their true size against the wall.
+
+The window is x 3,990..4,380 by z -7,750..-7,345: the pad's rim, 145 round 4,150, -7,530 as `Sites` reads it, so
+the 140 contour the ring is laid on fits with ground to spare. **157,818 columns** were read. **4,069** of them are
+the mountain stone the wall, its towers and the crag are made of. The wall's line holds **53,417 blocks**, and
+**38,969** of those stand at 140 to 145, the shelf's own floor. The ground it holds runs x 4,026..4,282 by z
+-7,741..-7,412.
+
+- **The ring is a closed loop, 270 by 285, not a circle.** It follows the 140 contour of the pad's rim, so its west
+  side is x 4,030, its east x 4,290 and its south z -7,405. Its gate is the red mark at 4,150, -7,405.
+- **The wall's top reads as a dotted line.** The crown is a stair course, so seen from straight above its merlons
+  and the gaps between them alternate a column at a time. The wall is continuous; only its top is dotted.
+- **The five terraces stand where `Sites.TERRACES` puts them**, each 52 by 27, tinted and fronted by a blue line, with
+  144 to 168 named at the row's west end. Their deck is stone, so from above they read as ground.
+- **The pin 4,190, -7,458** is the ringed mark under the 168 row, on its shelf at 171.
+- **The two rings meet at the north.** Balchorth's 140 ring and Urugarth's 144 ring touch, so the count of the ground
+  the wall holds runs north to Urugarth's south wall. White is a chunk this save has not made, all of it outside the
+  ring in the south-west.
+
+**What the sheet changes in this plan.** The card gave Balchorth 22,000 blocks of flat by its 1,000-a-piece rule; the
+wall actually holds **53,417**, and **38,969** of them stand at 140 to 145. The five terraces take 7,020 of that, so
+about **32,000** of the shelf's floor is free for the card's pieces - more than the card allowed, and the reason the
+two barracks and the eight houses both fit without touching a terrace.
+
 ## The town is two parts
 
 1. **The stair town.** It stands, and it is the picture in `docs/images/carn-dum-balchorth.png`. It is nine
@@ -58,7 +87,8 @@ take one; they are the reason the flat is the town and not an afterthought.
 
 1. **A plan sheet from the save's own ground.** The flat, the ring, the gate and the terraces on one picture at
    true size, then the card's boxes on it, checked for overlaps and for the two-block line off the wall - the way
-   `carn_himbar_dense.py` checks Himbar. `tools/carn_balchorth_plan.py` is the tool to write.
+   `carn_himbar_dense.py` checks Himbar. **The ground half is done:** `docs/images/carn-dum-balchorth-shelf.png`
+   from `tools/carn_balchorth_shelf.py`, above. `tools/carn_balchorth_plan.py` puts the boxes on it.
 2. **His layered file.** The same sheet as a PSD with one layer a piece, named in build order, so he can move any
    piece. Nothing is built from it until he says the layout is his.
 3. **The table.** `CarnBalchorth.LOTS` written from the finished file by a tool of the `carn_himbar_java.py` kind,

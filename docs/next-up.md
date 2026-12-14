@@ -14,6 +14,13 @@ wight barrow and the two farmhouses outside the ring. A street 10 wide runs from
 4,179, -7,604 and is laid by the graded pass. **Not seen in a world:** no piece of it is laid. The first step is a
 plan sheet drawn from the save's own flat, and the owner's word on the four questions at the end of the plan.
 
+**The shelf's own sheet is drawn, and it measures the flat.** `tools/carn_balchorth_shelf.py` reads the save's own
+region files and writes `docs/images/carn-dum-balchorth-shelf.png`: the whole walled shelf, block for block, three
+pixels a block, so the build tiles from `carn_dum_pieces.py --tiles 3` paste straight onto it. It read 157,818
+columns, 4,069 of them wall stone, and **53,417 blocks inside the wall's line**, 38,969 of those at 140 to 145. The
+card gave the shelf 22,000 by its rule, so the plan has room it did not know it had. Next is the boxes of the 22
+pieces on that sheet - `tools/carn_balchorth_plan.py` - and the four questions still stand.
+
 **Carn Dum, 14 December 2026: Himbar's roads stand a course over the ground.** The owner walked the second build and
 found every road a course too deep again. A street tile is two courses and its row 0 is the deck, so a tile seated in
 the soil's own course stands under the grass. `Sites.STREET_SEAT` puts the deck one course over the course the street

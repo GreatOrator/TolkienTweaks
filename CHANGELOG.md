@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+- **imlad Balchorth's walled shelf is drawn block for block, at the scale the build icons are made at.**
+  `tools/carn_balchorth_shelf.py` reads the save's own region files and writes
+  `docs/images/carn-dum-balchorth-shelf.png`: top-down, north up, three pixels a block, ground coloured by its top
+  block, mountain stone near black, the five terraces from `Sites.TERRACES` tinted with their fronts and their levels,
+  the ring's gate marked at 4,150, -7,405 and the pin at 4,190, -7,458. The window is the pad's rim, x 3,990..4,380
+  by z -7,750..-7,345. It read **157,818 columns: 4,069 of wall stone, and 53,417 blocks inside the wall's line**, of
+  which **38,969** stand at 140 to 145. That is the number the plan was missing: the 22-piece card gave Balchorth
+  22,000 blocks of flat by its rule, and the wall holds more than twice that. The sheet is the base the build tiles go
+  on: `carn_dum_pieces.py --tiles 3` writes them at the same three pixels a block, so a tile pasted at 100% lands on
+  the grid (a barn's 19 by 17 is 57 by 51 pixels). **Verified:** the tool ran and the sheet was looked at; nothing is
+  placed in a world.
+
 - **Himbar stands in a world, and every world raises the same town from the table.** The owner walked the town on
   build `ef193941` on 14 December 2026 and found it all loaded correctly: the ground, the ring, its gate, the streets
   and their deck. Himbar is not a save's layout. `Sites.scenery` calls `Sites.lots` with `CarnHimbar.LOTS` in every
