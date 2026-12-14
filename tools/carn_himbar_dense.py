@@ -6,10 +6,11 @@
 The shelf is not a box: it is the round flat at 148 that the pads make, and the ring wall stands on its rim
 with its gate in the south, as the save shows. This tool reads that flat from `carn_shelf_sheet.ground` - the
 same field the mod reads - and packs rows of the kit onto it: a main street from the north down to the south
-gate, ten-wide cross streets of the road kit between the rows, and the houses touching wall to wall.
+gate, ten-wide cross streets of the road kit between the rows, and the houses touching wall to wall. The last
+street meets the main street in a T in front of the gate, and banner posts and bone piles stand about it.
 
-The tool refuses the sheet if two bodies meet, if a body leaves the flat, or if a street piece leaves its
-street. Nothing here is placed.
+The tool refuses the sheet if two bodies meet, if a body leaves the flat, if a street piece leaves its
+street, or if a fitting stands in a body, on a street or against the wall. Nothing here is placed.
 """
 import pathlib
 import sys
@@ -160,10 +161,24 @@ def rows():
     return bodies
 
 
+# The fittings stand as the compound's stand: a post either side of the gate and of the forecourt's ends, with the
+# banner on each post, and a bone pile at the gate, at the north wall and at the east edge.
+FITTINGS = [
+    ("carn_banner_post", 4522, -7834, 0, "at the gate, west side"),
+    ("carn_banner_post", 4541, -7834, 0, "at the gate, east side"),
+    ("carn_banner_post", 4444, -7834, 0, "at the forecourt, west end"),
+    ("carn_banner_post", 4650, -7834, 0, "at the forecourt, east end"),
+    ("carn_bone_pile", 4508, -7834, 0, "at the gate, west side"),
+    ("carn_bone_pile", 4556, -7834, 0, "at the gate, east side"),
+    ("carn_bone_pile", 4570, -8022, 0, "at the north wall"),
+    ("carn_bone_pile", 4642, -7927, 0, "at the east edge"),
+]
+
+
 def streets():
     """The road kit, laid the way the compound's streets are: straights that overlap, a cross at every meeting."""
     rows_ = [("carn_road_straight", MAIN_STREET[0], north, 0)
-             for north in list(range(-8020, -7840, 10)) + [-7846]]
+             for north in range(-8020, -7840, 10)]
     for north, deep, kind in STREET_BANDS:
         for west, east in band_runs(north, deep):
             for x in range(west, east - 15, 10):
@@ -174,6 +189,9 @@ def streets():
             if west <= MAIN_STREET[0] and east >= MAIN_STREET[1]:
                 rows_.append(("carn_road_cross", MAIN_STREET[0], north, 0))
     # The T closes the roads off in front of the gate: its bar runs across the forecourt, its stem points at the gate.
+    # No cross goes under it, and the main street stops at its bar: the T is the last meeting, as the owner drew it.
+    t = place("carn_road_t", MAIN_STREET[0] - 5, SOUTH_GATE - 9, 90)
+    rows_ = [row for row in rows_ if not (row[0] == "carn_road_cross" and lap(place(*row)["box"], t["box"]))]
     rows_.append(("carn_road_t", MAIN_STREET[0] - 5, SOUTH_GATE - 9, 90))
     rows_.append(("carn_road_arch_point", MAIN_STREET[0] - 3, -7967, 0))
     rows_.append(("carn_road_arch_point", MAIN_STREET[0] - 3, -7905, 0))
@@ -193,9 +211,24 @@ def on_shelf(piece):
     return off
 
 
-def check(bodies, street):
+def fittings():
+    """The posts and the piles, each in its place, and the banner that stands on each post."""
+    out = []
+    for name, west, north, turn, about in FITTINGS:
+        piece = place(name, west, north, turn)
+        piece["about"] = about
+        out.append(piece)
+        if name == "carn_banner_post":
+            banner = place("carn_banner", west + 1, north + 1, turn)
+            banner["about"] = "the banner on the post " + about
+            banner["on"] = True
+            out.append(banner)
+    return out
+
+
+def check(bodies, street, decor=()):
     faults = 0
-    for piece in bodies + street:
+    for piece in bodies + list(decor) + street:
         if "arch" in piece["name"]:
             continue
         off = on_shelf(piece)
@@ -220,6 +253,25 @@ def check(bodies, street):
             if lap(piece["box"], body["box"]):
                 print("fault: a street piece at %d, %d runs into %s" % (piece["west"], piece["north"], body["name"]))
                 faults += 1
+    others = list(decor) + list(street) + list(bodies)
+    for piece in list(decor):
+        if piece.get("on"):
+            continue
+        for other in others:
+            if other is piece or other.get("on"):
+                continue
+            if lap(piece["box"], other["box"]):
+                print("fault: %s at %d, %d meets %s"
+                      % (piece["name"], piece["west"], piece["north"], other["name"]))
+                faults += 1
+    for piece in decor:
+        if not piece.get("on"):
+            continue
+        post = [other for other in decor if other["name"] == "carn_banner_post"
+                and lap(piece["box"], other["box"])]
+        if not post:
+            print("fault: the banner at %d, %d stands on nothing" % (piece["west"], piece["north"]))
+            faults += 1
     return faults
 
 
@@ -241,7 +293,10 @@ def shade(y, low, high, ramp):
 def main():
     bodies = rows()
     street = [place(*row) for row in streets()]
-    faults = check(bodies, street)
+    decor = fittings()
+    faults = check(bodies, street, decor)
+    print("fittings: %s" % "; ".join("%s at %d, %d (%s)" % (p["name"], p["west"], p["north"], p["about"])
+                                      for p in decor))
     if faults:
         print("refused: %d faults" % faults)
         return 1
@@ -311,6 +366,15 @@ def main():
             if (x + 1, z) not in cols:
                 d.line([a[0] + SCALE - 1, a[1], a[0] + SCALE - 1, a[1] + SCALE - 1], fill=EDGE)
 
+    # The fittings read at a glance: the post dark, the cloth red, the bones pale.
+    FITTING = {"carn_banner_post": (46, 42, 52), "carn_banner": (176, 38, 34), "carn_bone_pile": (228, 222, 204)}
+    for piece in decor:
+        fill = FITTING[piece["name"]]
+        for (x, z) in piece["cols"]:
+            a = px(piece["west"] + x, piece["north"] + z)
+            d.rectangle([a[0], a[1], a[0] + SCALE - 1, a[1] + SCALE - 1], fill=fill)
+        box(piece["box"], outline=fill if piece["name"] != "carn_banner" else (120, 20, 18))
+
     def label(text, x, z, fill=(34, 26, 20), face=None):
         d.text(px(x, z), text, font=face or tiny, fill=fill)
 
@@ -321,14 +385,16 @@ def main():
 
     ground = int(FLAT.sum())
     covered = sum(p["wide"] * p["deep"] for p in bodies)
-    total = len(bodies) + len(street)
+    total = len(bodies) + len(street) + len(decor)
     d.text((20, 12), "Himbar - the layout on the shelf the world raises, five pixels to the block",
            font=big, fill=(38, 30, 24))
     d.text((20, 38), "the 148 flat of the pads, the ring wall from the save and its gate in the south | %d pieces, "
                      "%d of them houses, halls and workshops" % (total, len(bodies)),
            font=small, fill=(78, 68, 62))
     rows_ = ["The town is packed onto the flat itself: %d bodies in %d rows either side of the main street, and the "
-             "forecourt at the ring's south gate." % (len(bodies), len(ROWS)),
+             "forecourt at the ring's south gate, closed by a T." % (len(bodies), len(ROWS)),
+             "%d street pieces and %d fittings: banner posts with their banner, and bone piles."
+             % (len(street), len(decor)),
              "The bodies cover %s of the %s columns of the flat, %d%%."
              % (format(covered, ","), format(ground, ","), round(100 * covered / ground)),
              "Nothing here is placed. Every foot of every piece is checked against the 148 flat and off the ring "
@@ -341,7 +407,7 @@ def main():
     d.text((wide - 50, 18), "N", font=font, fill=(60, 60, 60))
     img.save(OUT)
     print("wrote", OUT, img.size, "pieces", total, "bodies", len(bodies), "street", len(street),
-          "bodies cover %d%% of the flat" % round(100 * covered / ground))
+          "fittings", len(decor), "bodies cover %d%% of the flat" % round(100 * covered / ground))
     return 0
 
 

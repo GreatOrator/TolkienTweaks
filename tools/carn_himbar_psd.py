@@ -35,10 +35,17 @@ SCALE = 3
 LEFT, TOP, RIGHT, BOTTOM = 56, 104, 46, 140
 MISSING = (206, 204, 198)
 COOL = [(216, 226, 240), (174, 192, 216), (132, 154, 184), (94, 116, 148), (60, 78, 106)]
+# The fittings keep the colours of the world: dark wood, red cloth, pale bone.
+WARM = {
+    "carn_banner_post": [(158, 154, 148), (128, 122, 116), (98, 92, 86), (66, 60, 54), (40, 36, 32)],
+    "carn_banner": [(232, 116, 108), (206, 74, 66), (170, 44, 40), (128, 26, 26), (86, 16, 18)],
+    "carn_bone_pile": [(252, 248, 236), (234, 228, 210), (208, 200, 180), (176, 168, 148), (140, 132, 116)],
+}
 OUTLINE = (32, 42, 62)
 STREET_BOX = (70, 110, 190)
 BODY_BOX = (190, 60, 50)
 WALL_BOX = (40, 40, 40)
+FITTING_BOX = (30, 128, 60)
 
 
 def fonts():
@@ -51,11 +58,12 @@ def fonts():
         return face, face, face, face
 
 
-def shade(top, low, high):
+def shade(top, low, high, ramp=None):
+    ramp = ramp or COOL
     if high <= low:
-        return COOL[len(COOL) // 2]
-    step = (top - low) * (len(COOL) - 1) / (high - low)
-    return COOL[max(0, min(len(COOL) - 1, int(round(step))))]
+        return ramp[len(ramp) // 2]
+    step = (top - low) * (len(ramp) - 1) / (high - low)
+    return ramp[max(0, min(len(ramp) - 1, int(round(step))))]
 
 
 def art(piece, scale):
@@ -64,9 +72,10 @@ def art(piece, scale):
     img = Image.new("RGBA", ((piece["box"][1] - piece["box"][0] + 1) * scale,
                              (piece["box"][3] - piece["box"][2] + 1) * scale), (0, 0, 0, 0))
     paint = ImageDraw.Draw(img)
+    ramp = WARM.get(piece["name"])
     for (x, z), top in piece["cols"].items():
         px, py = x * scale, z * scale
-        paint.rectangle([px, py, px + scale - 1, py + scale - 1], fill=shade(top, info["low"], info["high"]))
+        paint.rectangle([px, py, px + scale - 1, py + scale - 1], fill=shade(top, info["low"], info["high"], ramp))
     cols = piece["cols"]
     for (x, z) in cols:
         px, py = x * scale, z * scale
@@ -135,14 +144,16 @@ def draw_map(grid):
     return img, font, small, tiny
 
 
-def caption(d, font, small, bodies, street, flat_columns):
+def caption(d, font, small, bodies, street, decor, flat_columns):
     x, y = LEFT, TOP + (Z1 - Z0 + 1) * SCALE + 12
     covered = sum(p["wide"] * p["deep"] for p in bodies)
     lines = [
-        "%d pieces at true size: %d bodies and %d street pieces, on the 148 flat inside the ring wall."
-        % (len(bodies) + len(street), len(bodies), len(street)),
+        "%d pieces at true size: %d bodies, %d street pieces and %d fittings, on the 148 flat inside the ring wall."
+        % (len(bodies) + len(street) + len(decor), len(bodies), len(street), len(decor)),
         "The bodies take %s of the flat's %s columns, %d%%."
         % (format(covered, ","), format(flat_columns, ","), round(100 * covered / flat_columns)),
+        "Banner posts stand two at the gate and two at the forecourt's ends; bone piles lie at the gate, the "
+        "north wall and the east edge.",
         "Each piece is one see-through layer, named after it with its west and north block.",
         "The ground is the save's own columns. The pieces are a plan, not anything laid. Grid every 32 blocks.",
     ]
@@ -153,7 +164,8 @@ def caption(d, font, small, bodies, street, flat_columns):
 def main():
     bodies = dense.rows()
     street = [dense.place(*row) for row in dense.streets()]
-    faults = dense.check(bodies, street)
+    decor = dense.fittings()
+    faults = dense.check(bodies, street, decor)
     if faults:
         print("refused: %d faults in the layout" % faults)
         return 1
@@ -163,7 +175,7 @@ def main():
     print("ground: %d columns read from the save" % len(grid))
     base, font, small, tiny = draw_map(grid)
 
-    order = street + bodies
+    order = street + bodies + decor
     layers = []
     for i, piece in enumerate(order):
         img = art(piece, SCALE)
@@ -183,7 +195,7 @@ def main():
     doc.save(OUT)
     print("wrote", OUT)
     flat = merge.copy()
-    caption(ImageDraw.Draw(flat), font, small, bodies, street, int(dense.FLAT.sum()))
+    caption(ImageDraw.Draw(flat), font, small, bodies, street, decor, int(dense.FLAT.sum()))
     flat.save(FLAT)
     print("wrote", FLAT)
 
@@ -191,7 +203,12 @@ def main():
     paint = ImageDraw.Draw(overlay)
     for row in layers:
         piece = row["piece"]
-        colour = STREET_BOX if "/road_" in piece["name"] else BODY_BOX
+        if "/road_" in piece["name"]:
+            colour = STREET_BOX
+        elif piece["name"] in ("carn_banner_post", "carn_banner", "carn_bone_pile"):
+            colour = FITTING_BOX
+        else:
+            colour = BODY_BOX
         a = (row["left"], row["top"])
         b = (row["left"] + (piece["box"][1] - piece["box"][0] + 1) * SCALE,
              row["top"] + (piece["box"][3] - piece["box"][2] + 1) * SCALE)
@@ -199,7 +216,7 @@ def main():
     paint.text((LEFT, 46), "Himbar's layout on its shelf: every piece's box at true size, three pixels a block",
                font=font, fill=(20, 20, 20))
     lx = LEFT
-    for label, colour in (("street", STREET_BOX), ("building", BODY_BOX)):
+    for label, colour in (("street", STREET_BOX), ("building", BODY_BOX), ("fitting", FITTING_BOX)):
         paint.rectangle([lx, 70, lx + 26, 80], outline=colour + (255,), width=2)
         paint.text((lx + 32, 68), label, font=tiny, fill=(20, 20, 20))
         lx += 32 + 7 * len(label) + 18
