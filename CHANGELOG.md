@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Balchorth's stepped mound falls over the same twenty blocks on the west, the east and the back.** The owner
+  looked from the low end to the top on 14 December 2026 and saw one flank as a long apron and the other as a short
+  steep face: the west ran 66 blocks, the east 14 and the back 37 rows. All three now take one run,
+  `CARN_MOUND_FALL` 20 blocks, with the same eased curve, so the mound is a symmetrical stepped hill 92 wide - the
+  terraces' 52 and 20 either side - with 28 courses falling over 20 blocks on every side. The east is the side the
+  ring limits: the wall's inner face stands at x 4,242 to 4,249 on the mound's rows, so the east foot stops at 4,241
+  and the west flank comes in from 4,104 to 4,150; the back's last row is -7,457. **Verified:** `compileJava` exits 0,
+  and `ardaSample` reads the same height at the same distance either side of the terraces at z -7,530 - 141 at 4,152
+  and 4,239, 145 at 4,156 and 4,235, 162 at 4,170 and 4,221 - the back falling from 168 at -7,477 to 140 at -7,458,
+  and the furthest raised column on the east at 4,239 on the crest row, 48 blocks inside the rim there. **Not seen in
+  a world:** the ground has not been made again since.
+
 - **imlad Balchorth's walled shelf is drawn block for block, at the scale the build icons are made at.**
   `tools/carn_balchorth_shelf.py` reads the save's own region files and writes
   `docs/images/carn-dum-balchorth-shelf.png`: top-down, north up, three pixels a block, ground coloured by its top

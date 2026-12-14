@@ -1,5 +1,13 @@
 # Next up
 
+**Balchorth's stepped mound is balanced on its three falling sides, 14 December 2026.** The owner looked from the
+low end to the top and saw one flank run down short and the other long: the west fell over 66 blocks, the east over
+14 and the back over 37 rows. All three now fall over the same 20, with the same eased curve, so the mound reads the
+same from either side. It is 92 wide, and the west flank comes in from 4,104 to 4,150 because the ring leaves the
+east no more room. **Verified:** `compileJava` exits 0, and `ardaSample` reads the same heights at the same distance
+from the terraces on the west and the east, and the back falling from 168 to 140 over 20 rows. **Not seen in a
+world:** the ground has not been made again since.
+
 **Carn Dum, 14 December 2026: Himbar loads correctly, and the plan for imlad Balchorth begins.** The owner walked
 the town on build `ef193941` and found it all loaded correctly - the ground, the ring, its gate, the streets and their
 deck. The layout is the table's own and not a save's: `Sites.scenery` calls `Sites.lots` with `CarnHimbar.LOTS` in

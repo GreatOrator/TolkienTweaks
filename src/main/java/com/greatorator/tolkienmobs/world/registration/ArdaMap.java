@@ -1412,32 +1412,38 @@ public final class ArdaMap {
      * a flat: 27 rows of platform at each level, the wall's own three rows standing in the level below it, so each
      * front shows its six courses with its plinth sunk two; the last platform runs 35 rows for the hall's own 35.
      * <p>
-     * The sides and the south end fall to the pad seven courses in nine, so the mound reads as a hill standing in the
-     * town. Every course of it is a raise: nothing is cut, so the pad's 140 level set keeps its own outline and the ring
+     * The three falling sides - the west flank, the east flank and the back - run out over the same
+     * {@link #CARN_MOUND_FALL} blocks, eased, so the mound reads as a symmetrical stepped hill standing in the town.
+     * Every course of it is a raise: nothing is cut, so the pad's 140 level set keeps its own outline and the ring
      * already recorded round it walks the same rim.
      */
-    // The west flank went out from 4,134 to 4,104 on 13 December 2026: with the hill moved north the ring still runs
-    // at x 4,237 to 4,251 down its east side, so the east has no room and the hill's width has to come west, where the
-    // pad's flat is open.
-    private static final int CARN_MOUND_WEST = 4104;
-    // The mound's east flank was pulled in from 4,257 on 13 December 2026: Balchorth's rim wanders as far in as about
-    // 4,251 at its worst, so the flank's foot met the rim and the wall wrapped it. The terraces themselves end at the
-    // step's own 4,221 and are untouched.
-    private static final int CARN_MOUND_EAST = 4235;
     // The mound stands ten blocks north of where it was drawn, at its first length, by the owner's move on
     // 13 December 2026, and four blocks north again on his look at it in a world: at -7,614 the ring's walk still took
     // the hill's south-east corner, where its own columns stand at x 4,235 to 4,243 by z -7,432 to -7,441, and the wall
-    // closed round the hill instead of running past it. The box runs -7,622 to -7,440 for the same 183 rows.
+    // closed round the hill instead of running past it.
     private static final int CARN_MOUND_NORTH = -7622;
-    // Kept at the length it was: the south end stands one course above the rim's own walking line, and it was the
-    // south end's ten rows coming in that pulled the hill away from the ring.
-    private static final int CARN_MOUND_SOUTH = -7440;
     /** The flat the five terraces were cut into, and the first platform's north row. */
     private static final int CARN_MOUND_FOOT = 140;
     private static final int CARN_MOUND_ROW = -7619;
     /** The terraces' own 52 columns, x 4,170..4,221. */
     private static final int CARN_MOUND_STEP_WEST = 4170;
     private static final int CARN_MOUND_STEP_EAST = 4221;
+    /**
+     * How far each of the mound's three falling sides runs out from the terraces' own columns to the pad's 140, in
+     * blocks: the same on the west, the east and the back.
+     * <p>
+     * They were three different lengths - 66 blocks west, 14 east and 37 rows at the back - and the owner saw the fault
+     * from the low end on 14 December 2026: one flank was a long apron and the other a short steep face. The east is
+     * the side the ring limits: the wall's inner face stands at x 4,242 to 4,249 on the mound's rows, so the east foot
+     * stops at 4,241 and all three take the one run of 20. The mound is 92 wide - the terraces' 52 and 20 either side
+     * - and its 28 courses fall over 20 blocks on every side, one and two fifths courses a block. The furthest raised
+     * column on the east is 4,239, on the crest row, and the west flank comes in from 4,104 to 4,150.
+     */
+    private static final int CARN_MOUND_FALL = 20;
+    private static final int CARN_MOUND_WEST = CARN_MOUND_STEP_WEST - CARN_MOUND_FALL;
+    private static final int CARN_MOUND_EAST = CARN_MOUND_STEP_EAST + CARN_MOUND_FALL;
+    /** The back's last row: the hall's own 35 rows, then the same fall of {@link #CARN_MOUND_FALL} rows. */
+    private static final int CARN_MOUND_SOUTH = CARN_MOUND_ROW + 142 + CARN_MOUND_FALL;
 
     private static int carnMound(int blockX, int blockZ, int ground) {
         if (blockX < CARN_MOUND_WEST || blockX > CARN_MOUND_EAST
@@ -1460,22 +1466,17 @@ public final class ArdaMap {
         } else if (row < 143) {
             level = 168;
         } else {
-            // The south end falls back to the pad past the hall's own 35 rows, eased over the rows the box has left,
-            // so it meets the pad at the box's own last row and the hill ends in a slope rather than a sawn face.
-            int run = CARN_MOUND_SOUTH - (CARN_MOUND_ROW + 142);
+            // The back falls to the pad past the hall's own 35 rows over the same CARN_MOUND_FALL rows the flanks take,
+            // so the hill ends in the same slope on all three falling sides.
             level = 168 - (int) Math.round((168 - floor)
-                    * smooth(Math.min(1.0D, (row - 142) / (double) run)));
+                    * smooth(Math.min(1.0D, (row - 142) / (double) CARN_MOUND_FALL)));
         }
-        // The two flanks fall from the terraces to the pad, each over its own width - 66 blocks on the west and 14 on
-        // the east, since it was pulled in - so both reach the pad's own ground at the box's edge. A fall the box cuts
-        // off is the flat cliff the owner saw on the hill's sides on 13 December 2026; the ease starts the fall gently
-        // under the terraces, so it reads as a hill and not as a sawn block.
-        int westRun = CARN_MOUND_STEP_WEST - CARN_MOUND_WEST;
-        int eastRun = CARN_MOUND_EAST - CARN_MOUND_STEP_EAST;
-        int run = blockX < CARN_MOUND_STEP_WEST ? westRun : eastRun;
+        // Both flanks fall from the terraces to the pad over the same run as the back, so the three falling sides match.
+        // A fall cut off at the box's edge is the flat cliff the owner saw on the hill's sides on 13 December 2026; the
+        // ease starts the fall gently under the terraces, so it reads as a hill and not as a sawn block.
         int out = Math.max(CARN_MOUND_STEP_WEST - blockX, blockX - CARN_MOUND_STEP_EAST);
-        if (out > 0 && run > 0) {
-            level -= (int) Math.round((level - floor) * smooth(Math.min(1.0D, out / (double) run)));
+        if (out > 0) {
+            level -= (int) Math.round((level - floor) * smooth(Math.min(1.0D, out / (double) CARN_MOUND_FALL)));
         }
         return Math.max(ground, Math.max(level, floor));
     }
