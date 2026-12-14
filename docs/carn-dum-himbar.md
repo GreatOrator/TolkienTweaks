@@ -129,6 +129,14 @@ no check against a copy. The strip also stops at that course, so it never takes 
 A note is written whether or not the blocks went down, so a road can be noted on the grade and still be absent.
 Once a session the pass looks at each road noted on the grade, and a road that is not there is laid again.
 
+**The area is cleared, 14 December 2026.** The owner asked to stop patching the standing town and clear the
+ground instead. The whole 148 lobe is out of the save - 529 chunks out of x 4,394..4,736 by z -8,096..-7,744
+in `tolkienmobs/arda`, with a chunk of margin - so the ground is made again from the seed, and the town's 186
+notes are out of `sites.dat`, so every piece is laid again as a player walks near it. The Himbar ring's mark is
+out of `contour_marks.dat`, so the wall lays again on the rim its record gives. The files are backed up under
+`run/chunk-trim-backup/20261214-060906/`. Urugarth, the castle, the curtain and the other three rings are
+untouched.
+
 **Still open**
 
 - He has not opened `carn-dum-himbar-true-size.psd` in Photoshop yet. The layered file is now built from his own

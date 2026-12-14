@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar's ground is cleared, so the town and its ring are made again from nothing.** The owner asked on
+  14 December 2026 to stop fighting the standing town and let it come back clean. `tools/chunk_trim.py` took
+  529 chunks out of x 4,394..4,736 by z -8,096..-7,744 in `tolkienmobs/arda` - the whole 148 lobe and its rim,
+  with a chunk of margin - so the ground is made again from the seed: 658 entries across the region, entity
+  and point-of-interest files, 9.9 to 6.5 MB. `tools/sites_drop.py` takes a `--box` now as well as a
+  `--structure`, and it dropped the town's 186 notes, so the pieces are laid again as the player walks in. The
+  Himbar ring's mark is out of `contour_marks.dat` (5 to 4), so the wall lays again on the rim its record
+  gives. Urugarth's notes, its ring's mark and its accepted streets are untouched, and so are the castle, the
+  curtain and the other two rings. The files that changed are backed up under
+  `run/chunk-trim-backup/20261214-060906/`. **Not verified:** the game was not run, so the made ground, the
+  ring and the rebuilt town are unseen.
+
 - **A road the regrade takes out is laid again at once, and the strip never eats the ground.** The owner walked
   the town on 14 December 2026: the high roads came out and none came back. `Sites.regrade` dropped each note and
   left the laying to the scan below, where a stale level or a copy standing a course over could hold the road

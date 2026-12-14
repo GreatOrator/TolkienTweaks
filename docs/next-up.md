@@ -1,5 +1,17 @@
 # Next up
 
+**Carn Dum, 14 December 2026: Himbar is cleared to nothing, so the town comes back clean.** The owner had
+walked the town twice and the roads would not settle, so he asked for the area to be cleared rather than
+patched again. The whole 148 lobe is out of the save - x 4,394..4,736 by z -8,096..-7,744 in `tolkienmobs/arda`,
+529 chunks with a chunk of margin, 658 entries across region, entity and point-of-interest files, 9.9 to 6.5 MB
+(`run/chunk-trim-backup/20261214-060906/`) - so the ground, its rim and its gate are made again from the seed.
+The town's 186 notes are out of `sites.dat` (294 to 108 records, `tools/sites_drop.py --box`), so every piece is
+laid again as a player walks near it, and the Himbar ring's mark is out of `contour_marks.dat` (5 to 4), so the
+wall lays again on the recorded rim. Nothing of Urugarth, the castle, the curtain or the other three rings was
+touched. **Not seen in a world:** the game was not run, so the new ground and the rebuilt town are the next
+walk's to say. Walk in at the gate and look at three things: the roads on the town's course, the junctions on
+top, and the ring and its gate standing whole again.
+
 **Carn Dum, 13 December 2026: Urugarth is done, and Himbar's layout is packed onto its shelf.** The owner walked the
 compound and closed the shelf - the pieces fit, the street stands on one course, and the one fault he named, the
 barrow a course low, is lifted in the table now: `CarnUrugarth.Lot` carries the courses a piece is lifted by, and a
