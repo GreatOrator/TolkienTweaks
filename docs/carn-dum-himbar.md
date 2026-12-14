@@ -114,6 +114,13 @@ The grade is asked for by the table. `Sites.lots` takes a flag: Himbar's table a
 not. Urugarth's compound was walked and accepted with its roads where they stood, so it keeps the highest ground under
 its street pieces and none of its roads is cleared.
 
+**A town already laid comes down too.** The fix above only changes how a road is laid. The world writes a note on
+each piece it lays and passes by a noted piece, so the town in the save kept its roads two courses high. `Sites.regrade`
+now takes a road, and each brazier, banner post, banner, bone pile and plaza spire standing on one, out of the world
+and drops its note when the player walks near it. The pass then lays it again on the ground. The ground it uses is the
+course the town's houses stand on: a house is not on the street, so its note is the ground itself, and the fill under
+a high road reads as ground like any other earth. Only Himbar's table asks for the grade, so Urugarth is left alone.
+
 **Still open**
 
 - He has not opened `carn-dum-himbar-true-size.psd` in Photoshop yet. The layered file is now built from his own

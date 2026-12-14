@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar's standing roads come down to the grade.** The grade fix changed how a road is laid, but the world writes
+  a note on each piece it lays and passes by a noted piece, so the town in the save kept its roads two courses high
+  and nothing would ever look at them again. `Sites.regrade` takes each road, and each brazier, banner post, banner,
+  bone pile and plaza spire standing on one, out of the world and drops its note when the player walks near it; the
+  pass then lays it again on the ground. The datum is the course the town's houses stand on, because a house is not on
+  the street and a road's own fill reads as ground. The crossings are laid after the straights, so a junction is put
+  right as well. The mod compiles. **Not verified:** the game was not run, so the roads coming down in a world is
+  unconfirmed.
+
 - **The road grade is Himbar's alone, so Urugarth keeps its accepted streets.** The fix below changed the street pass
   for both towns, and Urugarth's compound was walked and accepted with its roads where they stood. `Sites.lots` now
   takes a grade flag: Himbar asks for it, Urugarth does not. A table that does not ask for it keeps the highest ground

@@ -1002,6 +1002,17 @@ public final class Sites extends SavedData {
     private static final Set<UUID> UNBUILDABLE = new HashSet<>();
     /** The world's own buildings already checked against the ground this session, so a proof is walked once. */
     private static final Set<String> CHECKED = new HashSet<>();
+    /**
+     * The loose pieces a town lays on its street rather than on ground of their own: the braziers, the banner posts
+     * and their banners, the bone piles and the plaza spires. Their own ground is the road's deck, so a road that comes
+     * down a course or two takes them with it.
+     */
+    private static final Set<String> ON_THE_STREET = Set.of(
+            "tolkienmobs:carndum/carn_brazier_post",
+            "tolkienmobs:carndum/carn_banner_post",
+            "tolkienmobs:carndum/carn_banner",
+            "tolkienmobs:carndum/carn_bone_pile",
+            "tolkienmobs:carndum/carn_plaza_spire");
     /** The blocks read out of each template's own file, so a template is read once rather than once a session. */
     private static final Map<String, List<Sample>> SAMPLES = new HashMap<>();
     /**
@@ -2489,9 +2500,10 @@ public final class Sites extends SavedData {
      * <p>
      * The grade is asked for by the table, not given to all of them. A graded table's street level comes from the
      * lowest ground under its pieces, a road never stands above its own ground, and a road laid too high is taken out
-     * and laid again on the level. Himbar asks for this, because its roads came out two courses over the flat on
-     * 14 December 2026. Urugarth does not: its compound was walked and accepted with roads where they stood, and its
-     * level stays the highest ground under its pieces, as it was when he looked at it.
+     * and laid again on the level - including the roads of a town that was laid before the grade was fixed, which are
+     * seated on the ground its houses stand on ({@link #regrade}). Himbar asks for this, because its roads came out two
+     * courses over the flat on 14 December 2026. Urugarth does not: its compound was walked and accepted with roads
+     * where they stood, and its level stays the highest ground under its pieces, as it was when he looked at it.
      * <p>
      * One lot carries its own lift: the barrow stands one course above its ground because the owner walked the
      * compound and asked for it there. A lifted lot is looked at on every approach rather than once, and a copy
@@ -2509,6 +2521,10 @@ public final class Sites extends SavedData {
     private static void lots(ServerLevel level, ServerPlayer player, List<CarnUrugarth.Lot> lots, boolean grade) {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int street = streetLevel(level, lots);
+        // A graded table pulls its roads onto the ground the town's houses stand on, and takes the loose pieces that
+        // stand on those roads down with them. This is the one pass that goes behind the notes: a town laid before the
+        // grade was fixed has a note on every road, and the scan below passes by a noted piece. See {@link #regrade}.
+        if (grade) regrade(level, player, lots);
         List<LotSeat> waiting = new ArrayList<>();
         for (CarnUrugarth.Lot lot : lots) {
             boolean onStreet = streetPiece(lot.structure());
@@ -2544,25 +2560,6 @@ public final class Sites extends SavedData {
         // on a plinth, and the laying below pulls it back down. Urugarth's roads are left as they stand.
         if (grade && low != Integer.MIN_VALUE)
             street = street == Integer.MIN_VALUE ? low : Math.min(street, low);
-        // A graded road laid a course or more above the street is taken out and forgotten, so this look lays it again
-        // on the level. Roads stand on the one level, and a copy left above it is a step at every join.
-        if (grade && street != Integer.MIN_VALUE) {
-            for (CarnUrugarth.Lot lot : lots) {
-                if (!streetPiece(lot.structure())) continue;
-                Site high = SITES.get(lotRecord(lot));
-                if (high == null || !level.dimension().equals(high.dimension()) || high.centre().getY() <= street)
-                    continue;
-                Piece piece = measure(level, lot.structure(), lot.turn());
-                if (piece == null) continue;
-                Vec3i size = piece.size();
-                if (!within(player, lot.west(), lot.north(),lot.west() + size.getX() - 1,
-                        lot.north() + size.getZ() - 1)) continue;
-                if (!chunksLoaded(level, high.centre(), size.getX(), size.getZ())) continue;
-                clear(level, lot.structure(), piece, high.centre());
-                SITES.remove(lotRecord(lot));
-                instance(level).setDirty();
-            }
-        }
         for (LotSeat seat : waiting) {
             CarnUrugarth.Lot lot = seat.lot();
             boolean onStreet = streetPiece(lot.structure());
@@ -2644,23 +2641,91 @@ public final class Sites extends SavedData {
     }
 
     /**
-     * Takes one laid road piece out of the world: every block of its box whose name the template carries.
+     * Takes a graded town's roads, and the loose pieces that stand on them, down onto the ground its houses stand on.
      * <p>
-     * Only a graded table's roads are cleared, only a road that stands above the street is cleared, and only over the
-     * footprint of that same piece, so a house beside it is not touched: the names are the template's own, and the box
-     * is the copy's own box.
+     * A town is laid once and every piece is noted, and the scan below passes by a noted piece. A town raised before
+     * the grade was fixed therefore has a note on every road it laid two courses high, and the level it reads is the
+     * course those notes give - so nothing in the pass would ever look at those roads again. This is the one part that
+     * goes behind the notes: a road, or a loose piece on one, that stands above {@link #townGround} is taken out of the
+     * world and its note is dropped, so the scan below finds it unlaid and seats it on the ground the strip uncovered.
+     * <p>
+     * The houses are the town's own datum, and this is why: a house is not part of the street and does not stand on
+     * it, so its note is the ground itself. A road's note is not - the deck sits on the ground, and the fill under a
+     * road laid high reads as ground like any other earth, so a road cannot say how far above its own grade it stands.
      */
-    private static void clear(ServerLevel level, String structure, Piece piece, BlockPos corner) {
+    private static void regrade(ServerLevel level, ServerPlayer player, List<CarnUrugarth.Lot> lots) {
+        int ground = townGround(level, lots);
+        if (ground == Integer.MIN_VALUE) return;
+        for (CarnUrugarth.Lot lot : lots) {
+            if (lot.lift() != 0) continue;
+            boolean street = streetPiece(lot.structure());
+            if (!street && !ON_THE_STREET.contains(lot.structure())) continue;
+            UUID key = lotRecord(lot);
+            Site high = SITES.get(key);
+            if (high == null || !level.dimension().equals(high.dimension())) continue;
+            if (high.centre().getY() <= ground) continue;
+            Piece piece = measure(level, lot.structure(), lot.turn());
+            if (piece == null) continue;
+            Vec3i size = piece.size();
+            if (!within(player, lot.west(), lot.north(),
+                    lot.west() + size.getX() - 1, lot.north() + size.getZ() - 1)) continue;
+            if (!chunksLoaded(level, high.centre(), size.getX(), size.getZ())) continue;
+            strip(level, lot.structure(), piece, high.centre(), street);
+            SITES.remove(key);
+            instance(level).setDirty();
+        }
+    }
+
+    /**
+     * The course a graded town stands on, read from the pieces that are not part of its street: the commonest course
+     * of its houses, or {@link Integer#MIN_VALUE} when none of them stands yet.
+     * <p>
+     * The commonest and not the lowest, for the reason {@link #streetLevel} takes the commonest of the street: one
+     * house on a bank a course under the town is not the town's ground, and most of them are.
+     */
+    private static int townGround(ServerLevel level, List<CarnUrugarth.Lot> lots) {
+        Map<Integer, Integer> courses = new HashMap<>();
+        for (CarnUrugarth.Lot lot : lots) {
+            if (lot.lift() != 0) continue;
+            if (streetPiece(lot.structure()) || ON_THE_STREET.contains(lot.structure())) continue;
+            Site laid = SITES.get(lotRecord(lot));
+            if (laid == null || !level.dimension().equals(laid.dimension())) continue;
+            courses.merge(laid.centre().getY(), 1, Integer::sum);
+        }
+        int course = Integer.MIN_VALUE;
+        int most = 0;
+        for (Map.Entry<Integer, Integer> stood : courses.entrySet()) {
+            int count = stood.getValue();
+            if (count > most || (count == most && stood.getKey() > course)) {
+                most = count;
+                course = stood.getKey();
+            }
+        }
+        return course;
+    }
+
+    /**
+     * Takes one piece out of the world: every block of its box whose name the template carries, and, for a road, the
+     * earth left under it.
+     * <p>
+     * The earth is what a road leaves behind when it is seated too high. The pass underpins a piece down to its ground,
+     * and that fill carries the ground's own name, so it is not one of the piece's blocks and a plain clear would leave
+     * a course of soil standing in the footprint - on top of the road when the piece is laid again a course or two
+     * lower. Only the earth inside this piece's own footprint is read, and only from the course under its box to the top
+     * of the box, so the ground the piece stands on is left where it is.
+     */
+    private static void strip(ServerLevel level, String structure, Piece piece, BlockPos corner, boolean fill) {
         Vec3i size = piece.size();
         Set<String> own = ownBlocks(level, structure);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int dx = 0; dx < size.getX(); dx++) {
             for (int dz = 0; dz < size.getZ(); dz++) {
-                for (int dy = 0; dy < size.getY(); dy++) {
+                for (int dy = fill ? -1 : 0; dy < size.getY(); dy++) {
                     cursor.set(corner.getX() + dx, corner.getY() + dy, corner.getZ() + dz);
                     BlockState state = level.getBlockState(cursor);
                     if (state.isAir()) continue;
-                    if (!own.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString())) continue;
+                    boolean named = own.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
+                    if (!named && !(fill && earth(state))) continue;
                     level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
                 }
             }
