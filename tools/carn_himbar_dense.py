@@ -164,6 +164,12 @@ def rows():
 # The fittings stand as the compound's stand: a post either side of the gate and of the forecourt's ends, with the
 # banner on each post, and a bone pile at the gate, at the north wall and at the east edge.
 FITTINGS = [
+    ("carn_banner_post", 4524, -7979, 0, "on the main street, row 2"),
+    ("carn_banner_post", 4524, -7917, 0, "on the main street, row 4"),
+    ("carn_banner_post", 4524, -7855, 0, "on the main street, row 6"),
+    ("carn_bone_pile", 4622, -7987, 0, "between the houses of row 2, east end"),
+    ("carn_bone_pile", 4499, -7926, 0, "between the houses of row 4, west end"),
+    ("carn_bone_pile", 4484, -7894, 0, "between the houses of row 5, west end"),
     ("carn_banner_post", 4522, -7834, 0, "at the gate, west side"),
     ("carn_banner_post", 4541, -7834, 0, "at the gate, east side"),
     ("carn_banner_post", 4444, -7834, 0, "at the forecourt, west end"),

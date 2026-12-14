@@ -152,8 +152,8 @@ def caption(d, font, small, bodies, street, decor, flat_columns):
         % (len(bodies) + len(street) + len(decor), len(bodies), len(street), len(decor)),
         "The bodies take %s of the flat's %s columns, %d%%."
         % (format(covered, ","), format(flat_columns, ","), round(100 * covered / flat_columns)),
-        "Banner posts stand two at the gate and two at the forecourt's ends; bone piles lie at the gate, the "
-        "north wall and the east edge.",
+        "Seven banner posts stand along the main street and at the gate, and seven bone piles lie at the gate, the "
+        "wall and between the houses.",
         "Each piece is one see-through layer, named after it with its west and north block.",
         "The ground is the save's own columns. The pieces are a plan, not anything laid. Grid every 32 blocks.",
     ]

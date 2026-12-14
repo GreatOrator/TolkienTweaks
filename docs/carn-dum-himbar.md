@@ -29,16 +29,17 @@ blocks clear of it.
 | six cross streets, 10 wide | one after each row | straights, with a `carn_road_cross` at each meeting north of the gate |
 | the T in front of the gate | 4,524..4,539 by -7,844..-7,829 | one `carn_road_t`, bar on the forecourt, stem at the gate |
 | the forecourt at the ring's gate | 4,430..4,668 by -7,844..-7,835 | paving only |
-| the banner posts | the gate and the forecourt's ends | 4 `carn_banner_post`, each with its `carn_banner` |
-| the bone piles | the gate, the north wall, the east edge | 4 `carn_bone_pile` |
+| the banner posts | the main street, the gate and the forecourt's ends | 7 `carn_banner_post`, each with its `carn_banner` |
+| the bone piles | the gate, the north wall, the east edge, between the houses | 7 `carn_bone_pile` |
 
-**169 pieces, and 39 of them are bodies.** The rows touch wall to wall, as they do in his compound, and the road
+**178 pieces, and 39 of them are bodies.** The rows touch wall to wall, as they do in his compound, and the road
 pieces overlap on purpose, as his do: the straights are 16 long and step 10 apart, so neighbours share six blocks
 and read as one road. A `carn_road_cross` sits over each meeting of the main street and a cross street north of the gate, and a
 `carn_road_t` closes the roads off in front of the gate, its bar on the forecourt and its stem pointed at the gate.
 The last street has no cross: the T is its meeting, as the owner drew it. The road is 110 straights, 5 crosses,
-1 T and 2 arch points. Twelve fittings finish the town - four banner posts with a banner on each, two at the gate
-and two at the forecourt's ends, and four bone piles at the gate, the north wall and the east edge. The bodies cover **11,810
+1 T and 2 arch points. Twenty-one fittings finish the town - seven banner posts with a banner on each, three along the main street's
+west verge at rows 2, 4 and 6, two at the gate and two at the forecourt's ends, and seven bone piles: three
+between the houses of rows 2, 4 and 5, two at the gate, one at the north wall and one at the east edge. The bodies cover **11,810
 of the 40,275 columns the flat holds in this window, 29%** - less of the flat because the flat reaches outside the
 ring, and every foot of the town is inside it.
 
@@ -60,7 +61,7 @@ in a world, so it is not done here.
 `docs/images/carn-dum-himbar-true-size.png` is the same layout at the pieces' real size on the shelf: the save's
 own columns, three pixels a block, north up, the ring wall and all, then every piece cut to its tight box and laid
 on its block. `docs/images/carn-dum-himbar-true-size.psd` is the layered file beside it - the map as the bottom
-layer and one see-through layer for each of the 169 pieces, named as the compound's file names them -
+layer and one see-through layer for each of the 178 pieces, named as the compound's file names them -
 `01 carn_road_straight 4530,-8020` - so the stack reads as a build order and any piece can be dragged. The base
 layer is the map alone, so no caption sits under the pieces. The owner's adjusted copy of the file is kept beside it as `carn-dum-himbar-true-size-owner.psd`.
 `docs/images/carn-dum-himbar-plan-overlay.png` is the boxes alone on the same canvas,
