@@ -121,6 +121,14 @@ and drops its note when the player walks near it. The pass then lays it again on
 course the town's houses stand on: a house is not on the street, so its note is the ground itself, and the fill under
 a high road reads as ground like any other earth. Only Himbar's table asks for the grade, so Urugarth is left alone.
 
+**The road comes back in the same pass.** He walked the town on 14 December 2026 and the roads were taken out and
+still out several minutes later. The strip and the laying are one pass, but the laying waited on the scan below,
+and a note, a level still read from the roads not yet reached, or a copy standing a course over could each hold
+the road back. Now `Sites.regrade` lays the piece again as soon as it has stripped it, on the town's course, with
+no check against a copy. The strip also stops at that course, so it never takes the ground the town stands on.
+A note is written whether or not the blocks went down, so a road can be noted on the grade and still be absent.
+Once a session the pass looks at each road noted on the grade, and a road that is not there is laid again.
+
 **Still open**
 
 - He has not opened `carn-dum-himbar-true-size.psd` in Photoshop yet. The layered file is now built from his own

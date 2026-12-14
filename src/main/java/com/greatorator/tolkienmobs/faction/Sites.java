@@ -2647,7 +2647,12 @@ public final class Sites extends SavedData {
      * the grade was fixed therefore has a note on every road it laid two courses high, and the level it reads is the
      * course those notes give - so nothing in the pass would ever look at those roads again. This is the one part that
      * goes behind the notes: a road, or a loose piece on one, that stands above {@link #townGround} is taken out of the
-     * world and its note is dropped, so the scan below finds it unlaid and seats it on the ground the strip uncovered.
+     * world and its note is dropped, and it is laid again on the town's own course before this pass goes on - so a
+     * road taken down is back in the world on the same look, not on a later one.
+     * <p>
+     * A note on the grade is taken at its word once a session and not for ever: the note is written whether or not
+     * the blocks went down, so a road taken out by an earlier look could be recorded as standing and absent, with
+     * nothing in the pass left to look at it. A road noted on the grade whose blocks are not there is laid again.
      * <p>
      * The houses are the town's own datum, and this is why: a house is not part of the street and does not stand on
      * it, so its note is the ground itself. A road's note is not - the deck sits on the ground, and the fill under a
@@ -2656,6 +2661,7 @@ public final class Sites extends SavedData {
     private static void regrade(ServerLevel level, ServerPlayer player, List<CarnUrugarth.Lot> lots) {
         int ground = townGround(level, lots);
         if (ground == Integer.MIN_VALUE) return;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (CarnUrugarth.Lot lot : lots) {
             if (lot.lift() != 0) continue;
             boolean street = streetPiece(lot.structure());
@@ -2663,15 +2669,43 @@ public final class Sites extends SavedData {
             UUID key = lotRecord(lot);
             Site high = SITES.get(key);
             if (high == null || !level.dimension().equals(high.dimension())) continue;
-            if (high.centre().getY() <= ground) continue;
             Piece piece = measure(level, lot.structure(), lot.turn());
             if (piece == null) continue;
             Vec3i size = piece.size();
             if (!within(player, lot.west(), lot.north(),
                     lot.west() + size.getX() - 1, lot.north() + size.getZ() - 1)) continue;
             if (!chunksLoaded(level, high.centre(), size.getX(), size.getZ())) continue;
-            strip(level, lot.structure(), piece, high.centre(), street);
+            if (high.centre().getY() > ground) {
+                // Nothing at or under the town's own course is touched: the strip takes what stands over it and
+                // leaves the ground the town is laid on.
+                strip(level, lot.structure(), piece, high.centre(), street, ground);
+            } else {
+                // A road noted on the grade is believed once a session, and put back when it is not in the world:
+                // a note was written whether or not the blocks went down, so the last pass could take a road out
+                // and leave a note saying it stands, with nothing left to look at it. This is the owner's look of
+                // 14 December 2026 - the roads gone and no later pass bringing them back.
+                if (GRADED.contains(key)) continue;
+                BlockPos pivot = placedAt(high.centre(), piece.template().getSize(), lot.turn());
+                if (standsAt(level, lot.structure(), pivot, lot.turn())) {
+                    GRADED.add(key);
+                    continue;
+                }
+            }
+            GRADED.add(key);
             SITES.remove(key);
+            LAID.remove(laidKey(lot.structure(), high.centre(), lot.turn()));
+            // The piece is laid again here and not left to the scan below. A noted piece is passed by, a level read
+            // from the notes that are still high holds the road up, and a copy standing a course over reads as
+            // standing - so a piece stripped and left would wait a pass and be stripped again. Laid in this pass, it
+            // is back in the world before the player has walked on.
+            Set<String> own = ownBlocks(level, lot.structure());
+            int[] span = groundSpan(level, lot.west(), lot.north(), size, own, cursor);
+            BlockPos corner = new BlockPos(lot.west(), ground, lot.north());
+            if (relay(level, lot.structure(), piece, corner, lot.turn(),
+                    span == null ? ground : span[0])) {
+                SITES.put(key, new Site(key, level.dimension(), corner, lot.structure(), false, true, false, "",
+                        false, true, lot.turn().name()));
+            }
             instance(level).setDirty();
         }
     }
@@ -2712,15 +2746,20 @@ public final class Sites extends SavedData {
      * and that fill carries the ground's own name, so it is not one of the piece's blocks and a plain clear would leave
      * a course of soil standing in the footprint - on top of the road when the piece is laid again a course or two
      * lower. Only the earth inside this piece's own footprint is read, and only from the course under its box to the top
-     * of the box, so the ground the piece stands on is left where it is.
+     * of the box, so the ground the piece stands on is left where it is. A course given as the floor is never
+     * taken out at all: a piece over its town's own course is stripped down to that course and no further.
      */
-    private static void strip(ServerLevel level, String structure, Piece piece, BlockPos corner, boolean fill) {
+    private static void strip(ServerLevel level, String structure, Piece piece, BlockPos corner, boolean fill,
+                              int floor) {
         Vec3i size = piece.size();
         Set<String> own = ownBlocks(level, structure);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int dx = 0; dx < size.getX(); dx++) {
             for (int dz = 0; dz < size.getZ(); dz++) {
                 for (int dy = fill ? -1 : 0; dy < size.getY(); dy++) {
+                    // The course the town stands on is not the piece's to take: a road one course over its town is
+                    // stripped down to that course, and the strip stops there rather than eating the ground.
+                    if (corner.getY() + dy <= floor) continue;
                     cursor.set(corner.getX() + dx, corner.getY() + dy, corner.getZ() + dz);
                     BlockState state = level.getBlockState(cursor);
                     if (state.isAir()) continue;
@@ -3578,6 +3617,11 @@ public final class Sites extends SavedData {
     private static final Set<String> SWEPT = new HashSet<>();
     /** Which pieces this session has already laid, so a second look does not seat a second copy. */
     private static final Set<String> LAID = new HashSet<>();
+    /**
+     * The regraded pieces this session has already found in the world or laid again, so the check that a road
+     * noted on the grade is really there is walked once a session rather than on every look.
+     */
+    private static final Set<UUID> GRADED = new HashSet<>();
     /**
      * The spots a wall's lines stand at this session, by piece, plan corner and turn: the ground height each run was
      * measured on. Held the way {@link #LAID} holds what has been laid, so a standing wall costs a lookup and not a

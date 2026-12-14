@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+- **A road the regrade takes out is laid again at once, and the strip never eats the ground.** The owner walked
+  the town on 14 December 2026: the high roads came out and none came back. `Sites.regrade` dropped each note and
+  left the laying to the scan below, where a stale level or a copy standing a course over could hold the road
+  back. It now strips the piece and lays it again in the same pass, on the course the town's houses stand on, and
+  it fills the dips under it. The strip stops at that course, so the ground the town stands on is never taken.
+  A note is written whether or not the blocks went down, so a road can be noted on the grade and still be absent,
+  and nothing looked at it again. Once a session the pass now looks at each road noted on the grade, and a road
+  that is not there is laid again. The mod compiles. **Not verified:** the game was not run, so the roads coming
+  back in a world is unconfirmed.
+
 - **Himbar's standing roads come down to the grade.** The grade fix changed how a road is laid, but the world writes
   a note on each piece it lays and passes by a noted piece, so the town in the save kept its roads two courses high
   and nothing would ever look at them again. `Sites.regrade` takes each road, and each brazier, banner post, banner,
