@@ -60,10 +60,13 @@ in a world, so it is not done here.
 
 `docs/images/carn-dum-himbar-true-size.png` is the same layout at the pieces' real size on the shelf: the save's
 own columns, three pixels a block, north up, the ring wall and all, then every piece cut to its tight box and laid
-on its block. `docs/images/carn-dum-himbar-true-size.psd` is the layered file beside it - the map as the bottom
-layer and one see-through layer for each of the 178 pieces, named as the compound's file names them -
-`01 carn_road_straight 4530,-8020` - so the stack reads as a build order and any piece can be dragged. The base
-layer is the map alone, so no caption sits under the pieces. The owner's adjusted copy of the file is kept beside it as `carn-dum-himbar-true-size-owner.psd`.
+on its block. `docs/images/carn-dum-himbar-true-size.psd` is the layered file beside it, and it is **his file finished**:
+every layer of `carn-dum-himbar-true-size-owner.psd` is copied with its name and place, then the three new
+banner posts with a banner on each and the three new bone piles go on top - 188 layers. So his own T at the
+gate, his three more arch points, his five spires, his five braziers, his five siege towers and his five
+trebuchets all stay where he put them. The pieces below are named as the compound's file names them -
+`01 carn_road_straight 4530,-8020` - so the stack reads as a build order and any piece can be dragged. The ground
+layers are the map alone, so no caption sits under the pieces. The owner's adjusted copy of the file is kept beside it as `carn-dum-himbar-true-size-owner.psd`.
 `docs/images/carn-dum-himbar-plan-overlay.png` is the boxes alone on the same canvas,
 see-through, to paste over a map as the compound's overlay is. `tools/carn_himbar_psd.py` writes all three, and it
 reads the layered file back to check every layer's place and the merged picture.
@@ -76,26 +79,30 @@ layered file is ready for him to open and report on.
 **What is in the file now**
 
 - **178 pieces:** 39 bodies, 118 street pieces (110 straights, 5 crosses, 1 T, 2 arch points), 21 fittings.
-- **7 banner posts,** each with a `carn_banner` on its west and north: three along the main street's west verge
-  at rows 2, 4 and 6, two at the gate, two at the forecourt's ends.
-- **7 bone piles:** between the houses of rows 2, 4 and 5, two at the gate, one at the north wall, one at the
-  east edge.
-- **179 layers, 0 pixels different** when the file is read back and merged.
+- **7 banner posts,** each with a `carn_banner` on its west and north: four at the gate and the forecourt's ends,
+  and three added later along the main street at rows 2, 4 and 5 (4,523 by -7,972; 4,523 by -7,913; 4,524 by
+  -7,880).
+- **7 bone piles:** four at the gate, the north wall and the east edge, and three added later between the houses
+  (4,592 by -7,975; 4,561 by -7,941; 4,576 by -7,882).
+- **188 layers, 0 pixels different** when the file is read back and merged: the owner's 179, then nine for the
+  three posts with their banners and the three piles.
 
 **To make the files again**
 
 ```
 cd TolkienTweaks
 ../.venv-audio/Scripts/python.exe tools/carn_himbar_dense.py   # the layout and the plan picture
-../.venv-audio/Scripts/python.exe tools/carn_himbar_psd.py     # the layered file and the true-size pictures
+../.venv-audio/Scripts/python.exe tools/carn_himbar_psd.py     # his file finished: the layered file and the flat pictures
 ```
 
 **Still open**
 
-- He has not opened `carn-dum-himbar-true-size.psd` in Photoshop yet. When he reports, change the rows, a street
-  x, the T or a fitting place in `tools/carn_himbar_dense.py` to match, then run the two tools above.
-- His own copy shows five braziers, five plaza spires and three more `carn_road_arch_point`. They are **not**
-  added. Add them only if he asks.
+- He has not opened `carn-dum-himbar-true-size.psd` in Photoshop yet. The layered file is now built from his own
+  copy, so a change he makes there is kept: put his file back as `carn-dum-himbar-true-size-owner.psd` and run
+  `carn_himbar_psd.py` again. The places of the six additions are the `EXTRA_POSTS` and `EXTRA_PILES` tables in
+  that tool.
+- His own copy also holds five braziers, five plaza spires, three more `carn_road_arch_point`, five siege towers
+  and five trebuchets. All of them are in the finished file, because his layers are copied as they are.
 - The `Pins.LINES` box for Himbar (z -8,002 and -7,894, x 4,446 and 4,589, gate at 4,486, and the four corners)
   is still where it was. It is 66% on the flat. Moving or dropping it moves stone in a world, so it needs his
   word first.

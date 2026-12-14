@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar's layered file is built from the owner's own copy now.** The owner saw that the earlier file was
+  made from the tool's own packing, so his T at the gate, his three more arch points, his five plaza spires, his
+  five braziers, his five siege towers and his five trebuchets were gone. `tools/carn_himbar_psd.py` now opens
+  `docs/images/carn-dum-himbar-true-size-owner.psd` and copies every layer of it with its name and place, then
+  adds the three banner posts with a banner on each and the three bone piles, 188 layers in all. Each addition
+  is checked to keep clear of every layer of his and to stand on the 148 flat. **Verified:** the tool exited 0,
+  it read the file back with 188 layers and 0 pixels different, and every layer of his stands on the flat.
+
 - **More banners and bone piles, as the owner asked.** Three `carn_banner_post` with a banner on each now stand on the main street's west verge at rows 2, 4 and 6, so the street reads as a way in, and three `carn_bone_pile` lie between the houses of rows 2, 4 and 5. The town is **178 pieces - 39 bodies, 118 street pieces and 21 fittings**; the layered file reads back with 179 layers and 0 pixels different. **Verified:** both tools exited 0 and every flat, wall-clearance, street and clash check passed.
 
 - **Banner posts and bone piles finish Himbar.** The owner asked for the banners and the bone piles around the shelf after he showed them on his own copy of the file. `tools/carn_himbar_dense.py` now stands four `carn_banner_post` with a `carn_banner` on each - two at the ring's south gate, two at the forecourt's ends - and four `carn_bone_pile` at the gate, the north wall and the east edge. Every fitting is checked to stand on the 148 flat, two blocks clear of the ring wall, off every body and off every street, and every banner to stand on its own post. The layout is **169 pieces - 39 bodies, 118 street pieces and 12 fittings**, and the layered file reads back with 170 layers and 0 pixels different. **Verified:** both tools exited 0 and every check passed.
