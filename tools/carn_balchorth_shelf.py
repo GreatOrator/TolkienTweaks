@@ -240,7 +240,8 @@ def fonts():
     return ImageFont.truetype(path, 14), ImageFont.truetype(path, 12), ImageFont.truetype(path, 19)
 
 
-def draw(grid, wall, inside):
+def draw(grid, wall, inside, labels=True, captions=True):
+    """The sheet. `labels` off drops the names drawn on the map, `captions` off the lines under it."""
     font, small, big = fonts()
     wide, deep = X1 - X0 + 1, Z1 - Z0 + 1
     img = Image.new("RGB", (LEFT + wide * SCALE + RIGHT, TOP + deep * SCALE + BOTTOM), (250, 250, 248))
@@ -327,32 +328,35 @@ def draw(grid, wall, inside):
         draw.text((lx + 16, 38), label, font=small, fill=(20, 20, 20))
         lx += 16 + 7 * len(label) + 16
 
-    gx = LEFT + (GATE_X - X0) * SCALE
-    gz = TOP + (GATE_Z - Z0) * SCALE
-    draw.ellipse([gx - 7, gz - 7, gx + 7, gz + 7], outline=(190, 30, 30), width=2)
-    draw.line([gx + 8, gz + 8, gx + 40, gz + 40], fill=(190, 30, 30), width=2)
-    draw.text((gx + 42, gz + 34), "gate 4,150, -7,405", font=small, fill=(150, 20, 20))
+    if labels:
+        gx = LEFT + (GATE_X - X0) * SCALE
+        gz = TOP + (GATE_Z - Z0) * SCALE
+        draw.ellipse([gx - 7, gz - 7, gx + 7, gz + 7], outline=(190, 30, 30), width=2)
+        draw.line([gx + 8, gz + 8, gx + 40, gz + 40], fill=(190, 30, 30), width=2)
+        draw.text((gx + 42, gz + 34), "gate 4,150, -7,405", font=small, fill=(150, 20, 20))
 
-    # the five terrace rows, named by their level, and the pin's shelf north of the hall
-    for level, zk in TERRACES:
-        tz = TOP + (zk - Z0) * SCALE + 4
-        draw.text((LEFT + (TERRACE_X - X0) * SCALE + 4, tz), "%d" % level, font=small, fill=(40, 50, 90))
-    tx = LEFT + (TERRACE_X - X0) * SCALE
-    draw.text((tx, TOP + (-7597 - Z0) * SCALE), "the stair town", font=small, fill=(40, 50, 90))
-    for i, line in enumerate(("the mound, 92 wide,", "20-block fall on", "west, east and back")):
-        draw.text((LEFT + (4062 - X0) * SCALE, TOP + (-7568 + i * 10 - Z0) * SCALE), line, font=small,
-                  fill=(40, 50, 90), stroke_width=2, stroke_fill=(250, 250, 248))
+        # the five terrace rows, named by their level, and the pin's shelf north of the hall
+        for level, zk in TERRACES:
+            tz = TOP + (zk - Z0) * SCALE + 4
+            draw.text((LEFT + (TERRACE_X - X0) * SCALE + 4, tz), "%d" % level, font=small, fill=(40, 50, 90))
+        tx = LEFT + (TERRACE_X - X0) * SCALE
+        draw.text((tx, TOP + (-7597 - Z0) * SCALE), "the stair town", font=small, fill=(40, 50, 90))
+        for i, line in enumerate(("the mound, 92 wide,", "20-block fall on", "west, east and back")):
+            draw.text((LEFT + (4062 - X0) * SCALE, TOP + (-7568 + i * 10 - Z0) * SCALE), line, font=small,
+                      fill=(40, 50, 90), stroke_width=2, stroke_fill=(250, 250, 248))
 
-    pxx = LEFT + (PIN_X - X0) * SCALE
-    pzz = TOP + (PIN_Z - Z0) * SCALE
-    draw.ellipse([pxx - 5, pzz - 5, pxx + 5, pzz + 5], outline=(20, 60, 140), width=2)
-    draw.text((pxx + 9, pzz + 4), "the pin, shelf 171", font=small, fill=(20, 60, 140),
-              stroke_width=2, stroke_fill=(250, 250, 248))
+        pxx = LEFT + (PIN_X - X0) * SCALE
+        pzz = TOP + (PIN_Z - Z0) * SCALE
+        draw.ellipse([pxx - 5, pzz - 5, pxx + 5, pzz + 5], outline=(20, 60, 140), width=2)
+        draw.text((pxx + 9, pzz + 4), "the pin, shelf 171", font=small, fill=(20, 60, 140),
+                  stroke_width=2, stroke_fill=(250, 250, 248))
 
     nx, ny = LEFT + wide * SCALE + 12, TOP + 14
     draw.polygon([(nx, ny), (nx - 7, ny + 18), (nx, ny + 12), (nx + 7, ny + 18)], fill=(20, 20, 20))
     draw.text((nx - 4, ny + 20), "N", font=small, fill=(20, 20, 20))
 
+    if not captions:
+        return img
     flat = [p for p in inside if 140 <= grid[p][0] <= 145]
     caption = ("The ground the wall's line holds: %s blocks. Of them, %s stand at 140 to 145, the shelf's own floor."
                % (format(len(inside), ","), format(len(flat), ",")))

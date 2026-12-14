@@ -1,5 +1,17 @@
 # Next up
 
+**Balchorth's 22 pieces stand on its shelf sheet, and the layered file is written, 14 December 2026.** The owner asked
+for the card's pieces on the new sheet, checked, with the icons we have and a PSD to move them in. `tools/carn_balchorth_plan.py`
+puts 16 pieces inside the ring, the wall gate on the ring's gate at 4,150, -7,405 and 5 outside it, with the street drawn as
+ground 10 wide - the gate court, the main street up the mound's west foot, the forecourt at its north foot and a cross street
+between the two house rows. The card's pieces all fit on the flat with room to spare: the two 41 by 32 barracks sit in the
+west part's north, three storehouses behind them, eight houses in two rows of four, two towers either side of the street and
+the hold mouth at the mound's south foot, its face to the gate. **Verified:** 0 overlaps, 0 boxes inside the ring's two-block
+line, 0 boxes on the mound, every inner box on the enclosed flat and every outer box outside it; the PSD read back 24 layers
+with the merged picture the same to the pixel; the plan and the overlay were looked at. **Not seen in a world:** nothing is
+placed. `docs/images/carn-dum-balchorth-plan.png`, `...-plan-overlay.png` and `...-true-size.psd` are the three files, and
+`docs/carn-dum-balchorth.md` has the layout and the four answers the owner's word is still wanted on.
+
 **Balchorth's stepped mound is balanced on its three falling sides, 14 December 2026.** The owner looked from the
 low end to the top and saw one flank run down short and the other long: the west fell over 66 blocks, the east over
 14 and the back over 37 rows. All three now fall over the same 20, with the same eased curve, so the mound reads the

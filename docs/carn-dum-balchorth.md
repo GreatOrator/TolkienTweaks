@@ -51,6 +51,59 @@ wall actually holds **53,417**, and **38,969** of them stand at 140 to 145. The 
 about **32,000** of the shelf's floor is free for the card's pieces - more than the card allowed, and the reason the
 two barracks and the eight houses both fit without touching a terrace.
 
+## The plan on the sheet, 14 December 2026
+
+`docs/images/carn-dum-balchorth-plan.png` is the card's 22 pieces on that sheet, and
+`docs/images/carn-dum-balchorth-true-size.psd` is the same plan in layers, so the owner can move any piece. Both come
+from `tools/carn_balchorth_plan.py`. The ground is the sheet's own drawing with its names and its captions left off,
+so no name stands under a piece. The icons are `carn_dum_pieces.py --tiles 3` at 100%: one block on one three-pixel
+square, so every footprint is at its true size on the wall.
+
+**The 22 pieces, in build order.** 16 inside the ring, the wall gate on the ring's gate, and 5 outside it.
+
+| piece | block | where it stands |
+| --- | --- | --- |
+| `carn_dum_wall_gate` | 4,122..4,177 by -7,414..-7,396 | on the ring's gate at 4,150, -7,405, its passage south |
+| `carn_hold_mouth` | 4,172..4,205 by -7,456..-7,427 | at the mound's south foot, its face to the gate |
+| `carn_dum_tower`, 2 | 4,098..4,120 and 4,136..4,158 by -7,456..-7,434 | either side of the street, inside the gate |
+| `carn_dum_barracks`, 2 | 4,038..4,078 and 4,082..4,122 by -7,600..-7,569 | the west part's north |
+| `carn_dum_storehouse`, 3 | 4,058, 4,077 and 4,096 by -7,624..-7,609 | behind the barracks |
+| `carn_dum_house`, 8 | 4,032, 4,054, 4,076 and 4,098 by -7,558..-7,536 and -7,527..-7,507 | two rows of four, west of the street |
+| `carn_barrow`, 2 | 3,990..4,016 by -7,490..-7,466 and 4,300..4,326 by -7,510..-7,486 | outside the ring, west and east |
+| `carn_wight_barrow` | 4,104..4,119 by -7,366..-7,351 | outside the ring, south of the gate |
+| `carn_dum_farmhouse`, 2 | 4,040..4,059 by -7,392..-7,366 and 4,196..4,215 by -7,372..-7,346 | outside the ring, south-west and south-east |
+
+**The street is ground, not a piece.** Four boxes, 10 wide: the gate court just inside the gate (4,124..4,168 by
+-7,432..-7,418), the main street north along the mound's west foot (4,124..4,133 by -7,648..-7,432), the forecourt at
+the mound's north foot (4,124..4,204 by -7,648..-7,623) and the cross street between the two house rows (4,030..4,123
+by -7,537..-7,528).
+
+**What is checked, and what it read.** Every box is held against the save's own wall, the enclosed flat and the mound
+before anything is written:
+
+- **0 overlaps.** No cell of one box is a cell of another.
+- **0 boxes inside the ring's two-block line.** The wall gate is the one piece that meets the ring, because it stands
+  on the gate. The other 16 inside are on the enclosed flat, which is the wall grown five blocks so the gate shuts,
+  so each of them stands four blocks or more from the wall's stone by the wider count - two more than the line asks.
+- **0 boxes on the mound.** No box meets x 4,150..4,241 by z -7,622..-7,457.
+- **Every inner box on the flat and every outer box outside it.** A box that straddles the ring's line is a fault;
+  none does.
+- **The wall gate covers the gate.** 4,150, -7,405 is one of its cells.
+
+**The layered file.** 24 layers on the sheet's own canvas, 1,289 by 1,498: `00 the shelf, 3 pixels a block`, `00 the
+street, ground only`, then one see-through layer a piece, named in build order - `01 carn_dum_wall_gate 4122,-7414`
+through `22 carn_dum_farmhouse 4196,-7372`. The tool reads the file back: 24 layers, every one at the canvas's own
+corner, and the merged picture the same to the pixel. `docs/images/carn-dum-balchorth-plan-overlay.png` is the boxes
+alone, see-through and each named, for the checks at a glance.
+
+**What the plan answers, and what it leaves open.** The hold mouth stays, at the mound's south foot, 21 blocks from
+the wall, so the ring's gate is still the way in and the hold's gate is its own. The eight houses stand in two rows
+of four with a cross street. The barracks stand in the west part's north, and not in the bay the ring leaves at its
+east, because that bay is 40 wide at its widest and a barracks is 41. The road ends inside the ring, at the forecourt
+under the mound's north face; the straight run the first plan had, from the gate to 4,179, -7,604, is inside the
+mound now, so the climb is the mound's own west fall, 140 to 144 over the 20 columns from x 4,152, beside the street,
+and then the flights at the west end of every front.
+
 ## The town is two parts
 
 1. **The stair town.** It stands, and it is the picture in `docs/images/carn-dum-balchorth.png`. It is nine
@@ -65,7 +118,8 @@ The counts and sizes are `docs/carn-dum-shelves.md`'s 22-piece card, which was d
 
 | piece | footprint | count | where |
 | --- | --- | --- | --- |
-| `carn_hold_mouth` | 34 by 30 | 1 | just inside the ring's gate, its face to the gate |
+| `carn_dum_wall_gate` | 56 by 19 | 1 | on the ring's gate at 4,150, -7,405, its passage south |
+| `carn_hold_mouth` | 34 by 30 | 1 | at the mound's south foot, its face to the gate |
 | `carn_dum_barracks` | 41 by 32 | 2 | the flat's north side, two clear of the ring |
 | `carn_dum_storehouse` | 16 by 16 | 3 | behind the barracks, on the same side |
 | `carn_dum_house` | 19 by 21 | 8 | rows along the flat's edge, two clear of the ring |
@@ -79,8 +133,10 @@ take one; they are the reason the flat is the town and not an afterthought.
 
 ## The street
 
-- **10 wide, from the ring's gate at 4,150, -7,405 to the stair's foot at 4,179, -7,604.** The stair's foot is the
-  north edge of the first terrace, the one at 144.
+- **10 wide, ground only, from the ring's gate at 4,150, -7,405 up the mound's west foot to the forecourt at its
+  north foot,** with the gate court at the gate and a cross street between the two house rows. The first plan ran it
+  straight north to 4,179, -7,604, but the mound's platforms stand over that line: the forecourt is at their north
+  face, and the climb is the mound's west fall.
 - **The same tile as Himbar's:** two courses, row 0 the deck and row 1 the kerb, on one course for the whole run.
   The grade reads the flat, so the deck rests on it and the kerbs stand a course over.
 - **Laid by the same pass.** `Sites.lots` with the grade flag set, so `regrade` lifts or strips a road that is off
@@ -88,12 +144,12 @@ take one; they are the reason the flat is the town and not an afterthought.
 
 ## The order of work
 
-1. **A plan sheet from the save's own ground.** The flat, the ring, the gate and the terraces on one picture at
-   true size, then the card's boxes on it, checked for overlaps and for the two-block line off the wall - the way
-   `carn_himbar_dense.py` checks Himbar. **The ground half is done:** `docs/images/carn-dum-balchorth-shelf.png`
-   from `tools/carn_balchorth_shelf.py`, above. `tools/carn_balchorth_plan.py` puts the boxes on it.
-2. **His layered file.** The same sheet as a PSD with one layer a piece, named in build order, so he can move any
-   piece. Nothing is built from it until he says the layout is his.
+1. **A plan sheet from the save's own ground.** Done, 14 December 2026:
+   `docs/images/carn-dum-balchorth-shelf.png` from `tools/carn_balchorth_shelf.py`, and the card's 22 boxes on it in
+   `docs/images/carn-dum-balchorth-plan.png` from `tools/carn_balchorth_plan.py`, checked for overlaps, for the
+   two-block line off the wall and for the mound.
+2. **His layered file.** Done: `docs/images/carn-dum-balchorth-true-size.psd`, one see-through layer a piece, named
+   in build order, on the sheet's own canvas. Nothing is built from it until he says the layout is his.
 3. **The table.** `CarnBalchorth.LOTS` written from the finished file by a tool of the `carn_himbar_java.py` kind,
    then `Sites.scenery` calls `Sites.lots` with it and the grade flag set.
 4. **The walk.** The flat's ground is generated and not seen, so the first look is at the gate: the street on the
@@ -101,11 +157,15 @@ take one; they are the reason the flat is the town and not an afterthought.
 
 ## Open asks for the owner
 
-- **The barracks.** The flat's north side, or the bay the ring leaves at its east?
-- **The road.** Does it end at the ring's gate, or run round outside the wall to the stair's foot?
-- **The hold mouth.** Is it still wanted beside a ring gate that already stands? It is a second gate in the same
+The plan draws an answer to each of these; his word is still wanted on all four.
+
+- **The barracks.** The west part's north, north of the houses. The bay the ring leaves at its east is 40 wide at its
+  widest and a barracks is 41, so a barracks will not stand there unturned.
+- **The road.** It ends inside the ring, at the forecourt under the mound's north face. Nothing is drawn outside the
   wall.
-- **The eight houses.** One row along the flat's edge, or two rows with a cross street?
+- **The hold mouth.** Kept, at the mound's south foot, its face to the gate and 21 blocks from the wall, so the
+  ring's gate stays the way in and the hold's gate is its own.
+- **The eight houses.** Two rows of four with a cross street between them.
 
 ## What this plan does not do
 

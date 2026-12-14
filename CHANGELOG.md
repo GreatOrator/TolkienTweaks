@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Balchorth's 22 pieces stand on its shelf sheet, and its layered file is ready to move.** `tools/carn_balchorth_plan.py`
+  puts the card's 22 pieces on the shelf's own ground with the sheet's names and captions left off - 16 inside the ring,
+  the wall gate on the ring's gate at 4,150, -7,405 and 5 outside it - and draws the street as ground: 10 wide, the gate
+  court, the main street up the mound's west foot, the forecourt at its north foot and a cross street between the house
+  rows. Every box is held against the save's own wall before anything is written: **0 overlaps, 0 boxes inside the ring's
+  two-block line** (the wall gate stands on the gate and is the one piece that may meet the ring), **0 boxes on the
+  mound**, every inner box on the enclosed flat and every outer box outside it. It writes
+  `docs/images/carn-dum-balchorth-plan.png`, `docs/images/carn-dum-balchorth-plan-overlay.png` (the boxes alone, each
+  named) and `docs/images/carn-dum-balchorth-true-size.psd`: the ground, the street and one see-through layer a piece,
+  named in build order as `01 carn_dum_wall_gate 4122,-7414`. `carn_balchorth_shelf.draw` gained `labels` and `captions`
+  switches for that ground; **the sheet it writes is unchanged, byte for byte.** **Verified:** the tool ran, the PSD read
+  back 24 layers at the canvas's corner with **0 pixels** differing from the merged picture, and the plan and the overlay
+  were looked at. **Not seen in a world:** nothing here is placed.
+
 - **Balchorth's shelf sheet is drawn again with the mound's new size.** `tools/carn_balchorth_shelf.py` now draws
   the stepped mound from `ArdaMap.carnMound`'s own numbers - five platforms at 144 to 168 and a 20-block fall on the
   west, the east and the back - tinted stronger with height, its steps lined and its foot outlined in blue. The mound
