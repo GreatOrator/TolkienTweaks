@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Himbar's roads are lifted out of the ground: the street sits on the course most of its ground stands on.**
+  The owner walked the rebuilt town on 14 December 2026 and found every road buried a course too deep. The grade
+  read the lowest column under a reachable road piece, so one dip took the whole street down to it, and the scan
+  also dropped each piece onto its own lowest column. `Sites.streetCourse` counts the columns under the street
+  pieces in reach and takes the commonest course, with a tie going to the higher one, and a street piece is laid on
+  that one course. The fill under a piece now closes the dips instead of the road dropping into them, and a road
+  noted off the course is laid again on it, so the town in the save is put right on the next walk with no wipe. The
+  street's level is read after that pass, so a road just lifted is not read at the course it came from. Urugarth's
+  accepted streets keep the highest ground under them, as before. The mod compiles. **Not verified:** the game was
+  not run, so the roads standing level in a world is unconfirmed.
+
 - **Himbar's ground is cleared, so the town and its ring are made again from nothing.** The owner asked on
   14 December 2026 to stop fighting the standing town and let it come back clean. `tools/chunk_trim.py` took
   529 chunks out of x 4,394..4,736 by z -8,096..-7,744 in `tolkienmobs/arda` - the whole 148 lobe and its rim,

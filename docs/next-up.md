@@ -1,5 +1,13 @@
 # Next up
 
+**Carn Dum, 14 December 2026: the rebuilt roads are lifted out of the ground.** The owner walked the rebuilt town
+and found every road buried a course too deep. The grade took the lowest column under a road piece, so one dip
+anywhere took the whole street down to it, and each piece was dropped onto its own lowest column too.
+`Sites.streetCourse` now takes the course most of the columns under the reachable street pieces stand on, a tie
+going to the higher, the fill under each piece closes the dips, and a road noted off that course is laid again on it
+- so the town in the save comes right on the next walk, with no wipe. **Not seen in a world:** the game was not
+run, so walk in at the gate and look at the road surface against the grass beside it.
+
 **Carn Dum, 14 December 2026: Himbar is cleared to nothing, so the town comes back clean.** The owner had
 walked the town twice and the roads would not settle, so he asked for the area to be cleared rather than
 patched again. The whole 148 lobe is out of the save - x 4,394..4,736 by z -8,096..-7,744 in `tolkienmobs/arda`,

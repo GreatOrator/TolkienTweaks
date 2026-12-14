@@ -137,6 +137,18 @@ out of `contour_marks.dat`, so the wall lays again on the rim its record gives. 
 `run/chunk-trim-backup/20261214-060906/`. Urugarth, the castle, the curtain and the other three rings are
 untouched.
 
+**The roads came out a course too deep, 14 December 2026.** He walked the rebuilt town and every road sat a course
+under the grass. The grade had been fixed to read the *lowest* ground under a road piece, and that fix went a course
+too far: one low column under any reachable run took the whole street down to it, and the scan also dropped each
+piece onto its own lowest column. `Sites.streetCourse` counts the columns under the street pieces in reach and takes
+the *commonest* course, with a tie going to the higher one, and a street piece stands on that one course while the
+fill under it closes the dips. `Sites.regrade` now puts right a road noted under the course as well as one over it,
+so the standing town is lifted on the next walk with no second wipe. The street's level is read after that pass, so a
+road just lifted is not read at the course it came from. Urugarth's accepted streets are untouched.
+
+**Not seen in a world:** the mod compiles, but the game was not run here. Walk in at the gate and look at the road
+surface against the grass at its side; the kerbs should stand one course over it.
+
 **Still open**
 
 - He has not opened `carn-dum-himbar-true-size.psd` in Photoshop yet. The layered file is now built from his own
