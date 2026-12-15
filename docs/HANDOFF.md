@@ -2579,3 +2579,12 @@ region files from before this placement; `.build/prep_modtest.py` and `.build/cl
 backup, properties and junction for a server run. `tools/carn_road_iron.py` writes the six
 `carn_road_*_iron.nbt` copies in `carndum/`, mountain stone swapped to iron stone. **Seen in a world:** the
 four terrace pieces. **Not seen in a world:** the iron road copies.
+
+**15 December, later: the terrace kit is the owner's cut.** He changed the four pieces in the Mod Test
+world, and `.build/cut_terrace_owner.py` cut them back into `carndum/` - `carn_terrace_wall.nbt` 468
+cells, `carn_terrace_corner.nbt` 390 and `carn_terrace_stair.nbt` 365, each read back against the world.
+The wall and the corner carry `chain_fence` along both edges of the top instead of the slab coping; the
+stair's top tread is full brick at y 8 with four chain-fence posts at y 9. `tools/carn_terrace.py` draws
+the old design and refuses to overwrite the owner's files without `--force`. **Seen in a world:** the
+pieces stand in Mod Test with the new tops and the files match them. **Not seen at a screen:** the client
+was not opened.

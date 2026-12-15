@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The terrace kit is the owner's cut: chain fence on the wall top, the stair and the corner to match.**
+  He changed the four pieces in the Mod Test world on 15 December 2026, and
+  `.build/cut_terrace_owner.py` cut them back into `carndum/`, replacing `carn_terrace_wall.nbt`
+  (468 cells, 18 by 9 by 3), `carn_terrace_corner.nbt` (390 cells, 9 by 9 by 9) and
+  `carn_terrace_stair.nbt` (365 cells, 7 by 10 by 9). On the wall a `chain_fence` now runs along both
+  edges of the top (z 0 and z 2) with the middle row open, where the slab coping was; the corner carries
+  the same chain along both edges of its L; the stair's top tread at z 8 is full iron stone brick at y 8
+  and four chain-fence posts stand at y 9 on the cheeks (z 6 and z 8), with the slab between them gone.
+  The two walls in the world are cell-for-cell the same. **Read back:** each file matches the world cell
+  for cell; `tools/carn_terrace.py` keeps the old design and now refuses to overwrite the files without
+  `--force`; `docs/images/carn-dum-terrace.png` is drawn again from the new files.
+
 - **The terrace coping is a bottom slab now, and the four pieces stand again in Mod Test.** The owner
   saw the top slabs floating half a block over the last full course in the Mod Test world.
   `tools/carn_terrace.py` now lays the `slab_iron_stone_bricks` coping as `type=bottom` in the wall, the

@@ -27,6 +27,12 @@ same pilasters on both ends and every six, and a quoin in the outer corner where
 edge is then a run, a corner, a run, with nothing cut by hand; the leg ends butt the runs' own ends and the
 stair's 9-long flight tiles against them.
 
+**The files in the folder are no longer this design:** the owner changed the four pieces in the Mod Test
+world on 15 December 2026 - the wall and the corner carry `chain_fence` along both edges of the top in
+place of the slab coping, and the stair's top is full brick with four chain-fence posts on the cheeks -
+so they were cut back on 15 December 2026 and this draws the design they replaced. It will not write over
+them without `--force`.
+
 Why the wall run is not this: `carn_dum_wall_run` is 18 x 15 x 6 but only 560 cells of a 1,620 box - two
 one-block leaves with a hollow between them, its middle layer air from y 2 to y 8, and a broken top whose
 skyline runs from y 7 at the faces to y 14 on a one-wide spine. Sunk 7 the leaves show 1 course and the
@@ -142,6 +148,7 @@ def main(argv):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--write', action='store_true', help='write all three pieces')
+    parser.add_argument('--force', action='store_true', help="write over the owner's files")
     args = parser.parse_args(argv[1:])
 
     known = kit.registered()
@@ -159,6 +166,9 @@ def main(argv):
             raise SystemExit('%s uses %s, which the pack does not register' % (name, missing))
         if args.write:
             path = OUT / (name + '.nbt')
+            if path.exists() and not args.force:
+                raise SystemExit("%s is the owner's piece now; add --force to write this design over it"
+                                 % path.name)
             gb.write_tile(blocks, (0, 0, 0), list(size), path, False)
             back, box = gb.blocks_from_template(gb.read_nbt(path.read_bytes()))
             same = sum(1 for p, s in blocks.items() if back.get(p) == s)

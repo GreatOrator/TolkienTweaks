@@ -692,18 +692,25 @@ the valley climbs about one in six - 161 at 4190,-7510 to 176 at 4190,-7400, 147
 the district's forty. Three pieces answer it, drawn by `tools/carn_terrace.py` and filed in `carndum/`:
 
 - **`carn_terrace_wall.nbt`**, 18 by 9 by 3 and solid throughout: two courses of `cobbled_mountain_stone`
-  plinth, four of `iron_stone_bricks` with cracked and mossy courses through them, a string course, a last
-  full course and a `slab_iron_stone_bricks` coping, a bottom slab seated on the last full course, with
-  `chiseled_iron_stone_bricks` pilasters at either end and every six columns. Nine rows is what makes one
-  piece serve every step: sunk three it shows six courses, sunk five it shows four, left on the ground nine.
+  plinth, four of `iron_stone_bricks` with cracked and mossy courses through them, a string course and a
+  last full course, with `chiseled_iron_stone_bricks` pilasters at either end and every six columns.
+  **The owner's top, 15 December 2026:** where the slab coping was, a `chain_fence` runs along both edges
+  of the top (z 0 and z 2) and the middle row (z 1) is open, so the wall top is a chain-lined run with a
+  walkway between. Nine rows is what makes one piece serve every step: sunk three it shows six courses,
+  sunk five it shows four, left on the ground nine.
 - **`carn_terrace_stair.nbt`**, 7 by 10 by 9: nine treads rising one a block, 5 wide to walk, a cheek each
   side standing two courses above the treads with a coping slab on it and a `wall_torch_fangornoak` at the
-  third and the sixth. It is the wall's own courses stepped, which is what this list meant by that.
+  third and the sixth. **The owner's top, 15 December 2026:** the top tread at z 8 is full
+  `iron_stone_bricks` at y 8 (with cracked bricks at x 1 and x 4) in place of the top riser stair, and four
+  `chain_fence` posts stand at y 9 on the cheeks at z 6 and z 8, with the slab at z 7 gone. It is the
+  wall's own courses stepped, which is what this list meant by that.
 - **`carn_terrace_corner.nbt`**, 9 by 9 and 9 high: the wall's own section turned through a right angle,
-  each leg nine long - half a run, the palisade's proportion - with the same plinth, face, string course,
-  last course and coping, pilasters on both leg ends and six out, and a `chiseled_iron_stone_bricks` quoin
-  where the two faces meet at the outer corner. A run butts either leg end and the stair's nine treads run
-  against the other, so a terrace edge is a run, a corner, a run with nothing cut by hand.
+  each leg nine long - half a run, the palisade's proportion - with the same plinth, face, string course
+  and last course, pilasters on both leg ends and six out, and a `chiseled_iron_stone_bricks` quoin where
+  the two faces meet at the outer corner. **The owner's top, 15 December 2026:** `chain_fence` runs along
+  both edges of the L's top, the outer edge and the inner edge, with the middle strip open, matching the
+  wall's chain run. A run butts either leg end and the stair's nine treads run against the other, so a
+  terrace edge is a run, a corner, a run with nothing cut by hand.
 
 **The wall run will not serve, and the reason is in its section.** `carn_dum_wall_run` is 18 by 15 by 6, but
 only 560 of its 1,620 cells are blocks. It is a curtain wall with a gallery through it rather than a mass: a
@@ -719,11 +726,13 @@ wall, on a terrace's back edge where nobody stands behind it.
 three stand alone on the flat grass of the Mod Test world along z -300 at y -31 - the corner at -520..-512,
 the stair at -500..-494 and two runs at -480..-463 and -458..-441 - all laid whole, not sunk, and read back
 cell for cell (405, 367, 486 and 486 cells, with only the game's default states `waterlogged=false` and
-`shape=straight` added). **The coping is a bottom slab, 15 December 2026:** the top slabs floated half a
-block over the last full course, so `tools/carn_terrace.py` now lays `slab_iron_stone_bricks` as
-`type=bottom` in all three pieces, and the four pieces were placed again at the same spots and read back:
-405, 367, 486 and 486 cells match, and all 171 slabs in the boxes are bottom slabs. The wall top is then
-half a block lower than a house floor course. How six exposed courses read on a slope, and how a run meets
+`shape=straight` added). **The owner changed the kit, 15 December 2026:** he changed the four pieces in
+the Mod Test world - the wall and the corner now carry `chain_fence` along both edges of the top in
+place of the slab row, and the stair's top tread is full brick with four chain-fence posts on the cheeks
+- and the three files were cut back from the world the same day: 468 cells (18 by 9 by 3), 390 (9 by 9 by
+9) and 365 (7 by 10 by 9), each read back cell for cell against the world, and the two wall pieces are
+identical. `tools/carn_terrace.py` keeps the old slab design and refuses to write over the owner's files
+without `--force`. How six exposed courses read on a slope, and how a run meets
 the corner's leg when they butt, is still the ground's to say. **Not seen at a screen:** the client was not
 opened.
 
