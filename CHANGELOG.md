@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The terrace coping is a bottom slab now, and the four pieces stand again in Mod Test.** The owner
+  saw the top slabs floating half a block over the last full course in the Mod Test world.
+  `tools/carn_terrace.py` now lays the `slab_iron_stone_bricks` coping as `type=bottom` in the wall, the
+  stair and the corner; the three files were written and read back cell for cell (486, 367 and 405 cells),
+  and `docs/images/carn-dum-terrace.png` is drawn again. The four pieces were placed again at the same spots
+  in `run/saves/Mod Test` with `/place template` over RCON and read back: 405, 367, 486 and 486 cells
+  matching, all 171 slabs in the four boxes bottom slabs; the 15 earlier pieces at z -335 are intact.
+  **Seen in a world:** the four pieces and the read-back. **Not seen at a screen:** the client was not
+  opened.
+
+- **The six road pieces now have iron stone copies, in the wall's own stone.** `tools/carn_road_iron.py`
+  reads the six road templates in `carndum/` and swaps every `mountain_stone` palette name for the matching
+  `iron_stone` name, with the states and positions unchanged: `carn_road_straight_iron.nbt`,
+  `carn_road_corner_iron.nbt`, `carn_road_t_iron.nbt`, `carn_road_cross_iron.nbt`,
+  `carn_road_steps_iron.nbt` and `carn_road_arch_point_iron.nbt`, 192, 120, 254, 104, 222 and 160 cells.
+  **Read back:** each copy was read again and compared with its source: same box, same cells, same states,
+  only the stone changed, and every stone name is registered by the pack. **Not seen in a world:** none is
+  placed.
+
 - **The handover now carries the Balchorth layout and the terrace kit in Mod Test.** `docs/HANDOFF.md`
   ends with a new section and `docs/next-up.md` opens with a short pickup note: where the four terrace
   pieces stand (`/tp @s -510 -31 -310`, face south), what the owner's 72-layer PSD holds and which layer

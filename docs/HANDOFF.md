@@ -2569,3 +2569,13 @@ project folder.
 
 **Still open.** The four asks at the end of `docs/carn-dum-balchorth.md` (the barracks, the road, the hold
 mouth, the eight houses) wait for the owner's word. His PSD and `.build/` are untracked and must stay so.
+
+**15 December: the terrace coping is a bottom slab, and the road has iron stone copies.**
+`tools/carn_terrace.py` lays `slab_iron_stone_bricks` as `type=bottom` in the wall, the stair and the
+corner; the three files were written and read back, and the four pieces were placed again at the same spots
+in `run/saves/Mod Test` and read back (405, 367, 486 and 486 cells; all 171 slabs bottom). The wall top is
+half a block lower than before. `.build/backup-2026-12-15-051139/` holds the save's level.dat and overworld
+region files from before this placement; `.build/prep_modtest.py` and `.build/cleanup_modtest.py` do the
+backup, properties and junction for a server run. `tools/carn_road_iron.py` writes the six
+`carn_road_*_iron.nbt` copies in `carndum/`, mountain stone swapped to iron stone. **Seen in a world:** the
+four terrace pieces. **Not seen in a world:** the iron road copies.

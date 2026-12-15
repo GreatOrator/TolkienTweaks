@@ -11,7 +11,7 @@ district's forty. `docs/images/carn-dum-terrace.png` is the sheet.
 
 **The wall** is nine rows so one piece serves every step: two courses of `cobbled_mountain_stone` plinth,
 four of `iron_stone_bricks` with cracked and mossy courses through them, a string course, a last full
-course, and a `slab_iron_stone_bricks` coping whose top is the upper terrace's own level. Sunk three it
+course, and a `slab_iron_stone_bricks` coping laid as a bottom slab on the last full course. Sunk three it
 shows six courses; sunk five it shows four; left on the ground it shows nine. The pilasters at either end
 and every six columns are `chiseled_iron_stone_bricks`, flush in the face, which is what makes a wall 3
 deep read as work rather than a fence.
@@ -78,7 +78,7 @@ def wall():
                 blocks[(x, y, z)] = (name, ())
             blocks[(x, 6, z)] = (BRICK, ())
             blocks[(x, 7, z)] = (BRICK, ())
-            blocks[(x, 8, z)] = (SLAB, (('type', 'top'),))
+            blocks[(x, 8, z)] = (SLAB, (('type', 'bottom'),))
     for x in (0, 6, 12, 17):
         for y in range(2, 8):
             blocks[(x, y, 2)] = (CHISELED, ())
@@ -97,7 +97,7 @@ def stair():
         for x in (0, 6):
             for y in range(top):
                 blocks[(x, y, step)] = (CRACKED if y % 4 == 3 else BRICK, ())
-            blocks[(x, top, step)] = (SLAB, (('type', 'top'),))
+            blocks[(x, top, step)] = (SLAB, (('type', 'bottom'),))
         if step in (2, 5):
             blocks[(1, step + 2, step)] = (TORCH, (('facing', 'east'),))
             blocks[(5, step + 2, step)] = (TORCH, (('facing', 'west'),))
@@ -129,7 +129,7 @@ def corner():
                     blocks[(x, y, z)] = (name, ())
                 blocks[(x, 6, z)] = (BRICK, ())
                 blocks[(x, 7, z)] = (BRICK, ())
-                blocks[(x, 8, z)] = (SLAB, (('type', 'top'),))
+                blocks[(x, 8, z)] = (SLAB, (('type', 'bottom'),))
                 if quoin:
                     for y in range(2, 8):
                         blocks[(x, y, z)] = (CHISELED, ())

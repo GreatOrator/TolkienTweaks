@@ -693,7 +693,7 @@ the district's forty. Three pieces answer it, drawn by `tools/carn_terrace.py` a
 
 - **`carn_terrace_wall.nbt`**, 18 by 9 by 3 and solid throughout: two courses of `cobbled_mountain_stone`
   plinth, four of `iron_stone_bricks` with cracked and mossy courses through them, a string course, a last
-  full course and a `slab_iron_stone_bricks` coping whose top is the upper terrace's own level, with
+  full course and a `slab_iron_stone_bricks` coping, a bottom slab seated on the last full course, with
   `chiseled_iron_stone_bricks` pilasters at either end and every six columns. Nine rows is what makes one
   piece serve every step: sunk three it shows six courses, sunk five it shows four, left on the ground nine.
 - **`carn_terrace_stair.nbt`**, 7 by 10 by 9: nine treads rising one a block, 5 wide to walk, a cheek each
@@ -719,8 +719,24 @@ wall, on a terrace's back edge where nobody stands behind it.
 three stand alone on the flat grass of the Mod Test world along z -300 at y -31 - the corner at -520..-512,
 the stair at -500..-494 and two runs at -480..-463 and -458..-441 - all laid whole, not sunk, and read back
 cell for cell (405, 367, 486 and 486 cells, with only the game's default states `waterlogged=false` and
-`shape=straight` added). How six exposed courses read on a slope, and how a run meets the corner's leg when
-they butt, is still the ground's to say. **Not seen at a screen:** the client was not opened.
+`shape=straight` added). **The coping is a bottom slab, 15 December 2026:** the top slabs floated half a
+block over the last full course, so `tools/carn_terrace.py` now lays `slab_iron_stone_bricks` as
+`type=bottom` in all three pieces, and the four pieces were placed again at the same spots and read back:
+405, 367, 486 and 486 cells match, and all 171 slabs in the boxes are bottom slabs. The wall top is then
+half a block lower than a house floor course. How six exposed courses read on a slope, and how a run meets
+the corner's leg when they butt, is still the ground's to say. **Not seen at a screen:** the client was not
+opened.
+
+**Iron stone road copies, 15 December 2026.** The six road pieces - `carn_road_straight`, `_corner`, `_t`,
+`_cross`, `_steps` and `_arch_point` - use mountain stone, the blue-grey stone. `tools/carn_road_iron.py`
+writes a copy of each beside it in `carndum/` with `_iron` on the name, swapping every `mountain_stone`
+block name for the matching `iron_stone` name and changing nothing else: `carn_road_straight_iron.nbt`
+10 by 2 by 16, `carn_road_corner_iron.nbt` 10 by 2 by 10, `carn_road_t_iron.nbt` 16 by 2 by 16,
+`carn_road_cross_iron.nbt` 10 by 2 by 10, `carn_road_steps_iron.nbt` 10 by 7 by 6 and
+`carn_road_arch_point_iron.nbt` 16 by 16 by 2. The arch's fangorn oak, morguliron bars and lanterns stay as
+they are. Each copy was read back and compared with its source: same box, same cells, same states, only the
+stone changed, and every name is registered. **Not seen in a world:** none is placed.
+
 
 ## What is not known
 

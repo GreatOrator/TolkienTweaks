@@ -84,7 +84,7 @@ def section(paint, blocks, size, left, cell, ground, width):
     paint.text((upper_x + 16, ground + 14), 'upper ground', font=v.font(10), fill=v.MUTED)
     paint.text((left + 14, top - 44), 'six courses show, three are buried', font=v.font(10), fill=v.INK)
     paint.line([left + 186, top - 38, wall_x0 - 2, ground - 6], fill=v.MUTED)
-    paint.text((left + 14, top - 70), "the coping is the terrace's level", font=v.font(10), fill=v.INK)
+    paint.text((left + 14, top - 70), "the coping sits on the last course", font=v.font(10), fill=v.INK)
     paint.line([left + 156, top - 64, wall_x0 - 2, top + 2], fill=v.MUTED)
     paint.text((house + 12 * cell + 18, top - 26), 'a house on the terrace', font=v.font(10), fill=v.INK)
 
@@ -112,7 +112,7 @@ def main():
 
     draw.rounded_rectangle((640, 96, 1250, 410), radius=10, fill=v.CARD, outline=v.BORDER, width=1)
     draw.text((654, 106), 'The wall, in the round', font=v.font(15, True), fill=v.INK)
-    draw.text((654, 127), '3 deep, the coping half a course proud of the face it crowns',
+    draw.text((654, 127), '3 deep, the coping a bottom slab seated on the last full course',
               font=v.font(10), fill=v.MUTED)
     art = v.draw_piece(wall_blocks, wall_size, 540, 240)
     img.paste(art, (668, 150), art)
