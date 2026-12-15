@@ -1,5 +1,14 @@
 # Next up
 
+**Pick up here, 15 December 2026 (later): the wall plan is on the true-size PSD, and the road network is the
+owner's next step.** `tools/carn_mound_wall_psd.py` added the 60 plan pieces from
+`tools/carn_mound_wall_circuit.py` as layers on top of the owner's 72 in
+`docs/images/carn-dum-balchorth-true-size.psd`, which now has 132 layers and stays untracked. The 9 pieces that
+already stand in the save are marked `(in save)` in the layer names; the other 51 are planned. A backup of his
+72-layer file is in `.build/backup-2026-12-15-psd/`. The flat preview is `docs/images/carn-dum-balchorth-walls.png`.
+He will add the roads on top. **Not changed:** his four `Layer 5` wall-run sketches stay where he put them, and
+the save is untouched.
+
 **Pick up here, 15 December 2026: the owner changed the terrace kit in the Mod Test world, and the files
 now hold his cut pieces.** The wall and the corner carry `chain_fence` along both edges of the top with
 the middle open, where the slab row was; the stair tops out at a level landing two rows deep at y 7, with

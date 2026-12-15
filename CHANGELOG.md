@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The mound wall plan is added to imlad Balchorth's true-size file, one layer for each piece.**
+  `tools/carn_mound_wall_psd.py` reads the plan from `tools/carn_mound_wall_circuit.py` (`circuit()`) and adds
+  its 60 pieces on top of the owner's 72 layers in the untracked
+  `docs/images/carn-dum-balchorth-true-size.psd`: 43 wall runs (one marked `overlap`, x 4,187..4,204 at the back),
+  4 ring corners, 4 terrace kit stairs, 8 wall-top stairs and the owner's step-1 entry stair. Each layer is named
+  after its piece, template and west,north block (`w01 .. w43`, `c01 .. c04`, `s01 .. s05`, `t01 .. t08`); the 9
+  pieces that already stand in the save (2 north walls, the NE corner, 4 east strip walls, the first east wall-top
+  stair and the entry stair) are marked `(in save)`. Wall runs and corners use the terrace tiles turned to their
+  place, kit stairs the stair tile, wall-top stairs five drawn warm steps 1 by 5 blocks. The tool reads the file
+  back: canvas (1289, 1498), 132 layers, all 72 of the owner's layers keep their name, box, pixels and mask, and
+  the merged picture equals the old one with the 60 layers on top. It also writes
+  `docs/images/carn-dum-balchorth-walls.png`, the merged picture flat with a caption. A second run replaces the
+  tool's own layers first. **Read back:** the zoomed north, mound and back crops were viewed; the save was not
+  changed. The owner's four `Layer 5` wall-run sketches stay under the new layers, unmoved.
 - **Wall circuit sheet redrawn with a solid back wall and walls at every terrace.**
   `tools/carn_mound_wall_circuit.py` now draws `docs/images/carn-dum-mound-wall-layout.png`: the ring
   circuit with the back row at L 168 solid and with no stairs, its 7-wide gap x 4,194..4,200 closed by
