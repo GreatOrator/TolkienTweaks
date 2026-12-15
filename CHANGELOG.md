@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Full wall circuit sheet round the Balchorth mound at rule heights.**
+  `tools/carn_mound_wall_circuit.py` draws `docs/images/carn-dum-mound-wall-circuit.png`: one 3-wide
+  wall circuit round the mound on the owner's pattern, with the 1-wide top walk kept open by corner
+  pieces. Side strips sit at x 4,225..4,227 and x 4,155..4,157, z -7,622..-7,475; the north row is
+  L 144 (base 138, chain 146) with one new closure wall x 4,164..4,181 beside the two old walls; the
+  back row is L 168 at z -7,477..-7,475 (base 162, chain 170). Heights follow base L-6 and chain
+  top L+2. At each of the four terrace changes on each side a 1-wide wall-top stair of six blocks
+  climbs in the middle row: z -7,598..-7,593 y 146..151, -7,571..-7,566 y 152..157, -7,544..-7,539
+  y 158..163 and -7,517..-7,512 y 164..169. Count: 4 corners, 26 walls, 8 wall-top stairs. The plan
+  marks two open points in magenta: OPEN 1 at the north front (the existing 7-wide step-1 stair and
+  road entry, x 4,200..4,206) and OPEN 2 at the back (a 7-wide marked gap, x 4,194..4,200). The
+  east-wall elevation at x 4,226 shows the four rises and the earth fill needed under walls where
+  the slope falls away. Read back: both plan and elevation were viewed; nothing in the save changed.
 - **D+A sheet: inner fronts widened to run full side to side.**
   `docs/images/carn-dum-mound-walls-da.png` now shows the fronts on steps 2-4 spanning x 4,122..4,236,
   wall to wall: corner 9 + five runs of 18 + stair 7 + corner 9 = 115 per front. The end corners share the
