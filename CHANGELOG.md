@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Five idea sheets for walls round the imlad Balchorth mound.** `tools/carn_mound_wall_ideas.py`
+  draws `docs/images/carn-dum-mound-walls-{a,b,c,d,e}.png` over the Chapter 2 ground: A tiered fronts on
+  all five steps (20 pieces), B keep ring on the top step (10), C closed foot curtain, D bailey plus
+  keep (44), E flank and back U-curtain (28). Each terrace L gets wall/corner base L-6 and chain top
+  L+2, stair base L-7 and chain top L+2, road deck L. The Chapter 2 mound foot spans about x 4,120..4,234
+  and z -7,620..-7,443, so the foot curtain sits on the 140 shelf at 126 x 180 (34 pieces); 90 x 162
+  fits the newer 92 x 165 mound footprint.
 - **Chapter 2's Balchorth scan: two walls, a stair and one road piece on the mound's first step.** The
   owner placed them by hand in `tolkienmobs:arda` and asked for a scan for height. Unrotated:
   `carn_terrace_wall` twice at 4,182, 138, -7,622 and 4,207, 138, -7,622 (x 4,182..4,199 and 4,207..4,224,
