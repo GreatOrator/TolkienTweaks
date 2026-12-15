@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Chapter 2's Balchorth scan: two walls, a stair and one road piece on the mound's first step.** The
+  owner placed them by hand in `tolkienmobs:arda` and asked for a scan for height. Unrotated:
+  `carn_terrace_wall` twice at 4,182, 138, -7,622 and 4,207, 138, -7,622 (x 4,182..4,199 and 4,207..4,224,
+  y 138..146, z -7,622..-7,620); `carn_terrace_stair` at 4,200, 137, -7,628 (x 4,200..4,206, y 137..146,
+  z -7,628..-7,620), low end north; `carn_road_straight_iron` at 4,198, 144, -7,619 (x 4,198..4,207,
+  z -7,619..-7,604, deck y 144, kerb y 145). No corner. The lower shelf north is top block y 140 (surface
+  141), the first platform y 144 (surface 145) with its riser between z -7,620 and -7,619, and the next step
+  150 begins at z -7,592. So the wall base y 138 is 2 courses under the lower ground and 6 under the 144
+  platform; the road deck is flush with the 144 platform. The stair's top landing has cracked bricks at
+  4,202 and 4,205, one east of `carndum/carn_terrace_stair.nbt` (4,201, 4,204); two structure blocks stand
+  at 4,196, 141, -7,629 and 4,203, 145, -7,620. **Read back:** the scan only; nothing changed.
+
 - **The terrace stair takes the owner's second change: a level landing two rows deep at the top.** He
   changed the stair in the Mod Test world again on 15 December 2026, and the file was cut back and
   replaced: `carn_terrace_stair.nbt` is 360 cells (was 365), 7 by 10 by 9, read back cell for cell against

@@ -14,6 +14,24 @@ the names; the three 'stretched' layers are true-size copies and need no fix. `t
 draws the old slab design and refuses to overwrite the owner's files without `--force`. `docs/HANDOFF.md`
 ends with the full handover.
 
+**Chapter 2, imlad Balchorth, 15 December 2026: two walls, a stair and one road piece stand on the mound's
+first step.** Scanned for height before any terrace plan changes. In `tolkienmobs:arda`: two unrotated
+`carn_terrace_wall` at 4,182, 138, -7,622 and 4,207, 138, -7,622 (x 4,182..4,199 and 4,207..4,224, y
+138..146, z -7,622..-7,620); one unrotated `carn_terrace_stair` at 4,200, 137, -7,628 (x 4,200..4,206, y
+137..146, z -7,628..-7,620) between them, low end north, top landing on the 144 platform; one
+`carn_road_straight_iron` at 4,198, 144, -7,619 (x 4,198..4,207, z -7,619..-7,604, deck y 144, kerb y
+145), its south end on the old front row z -7,604. No corner. Ground: lower shelf north top block y 140
+(surface 141); first platform y 144 (surface 145), riser between z -7,620 and -7,619, about x
+4,150..4,224; next step 150 starts at z -7,592. Wall base y 138 is 2 courses under the lower ground (plinth
+138-139 buried) and 6 under the 144 platform; above ground the north face shows cells 141..145 plus chain
+fence at 146, the south face cell 145 plus chain at 146. Stair base y 137 is 3 under the lower ground; its
+two low treads (y 138 at z -7,628 and y 139 at z -7,627) are under it; top landing y 144 is flush with the
+platform. Road deck y 144 is flush with the platform, kerb y 145 one above. The stair in Chapter 2 has
+cracked bricks on the top landing at x 4,202 and 4,205, one east of our `carndum/carn_terrace_stair.nbt`
+(4,201 and 4,204); the walls' chain links join to the stair posts in the game's own states. Two structure
+blocks stand at 4,196, 141, -7,629 and 4,203, 145, -7,620. Not changed by the scan.
+
+
 **Balchorth, 14 December 2026: the owner's layout takes the props, and the terrace kit stands in the Mod Test
 world.** The owner's `docs/images/carn-dum-balchorth-true-size.psd` now has 72 layers: the 57 of the plan and 15
 copies of the two props I added - 9 `carn_brazier_post` and 6 `carn_bone_pile`. The braziers sit at the lane
