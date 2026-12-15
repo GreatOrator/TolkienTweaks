@@ -1,16 +1,18 @@
 # Next up
+
 **Pick up here, 15 December 2026: the owner changed the terrace kit in the Mod Test world, and the files
 now hold his cut pieces.** The wall and the corner carry `chain_fence` along both edges of the top with
-the middle open, where the slab row was; the stair's top tread is full brick at y 8 with four chain-fence
-posts at y 9; `carndum/carn_terrace_*.nbt` were cut back from the world and read back (468, 365 and 390
-cells). The six road pieces have iron stone copies in `carndum/` (`carn_road_*_iron.nbt`). **Where to
-look:** the pieces stand along z -300 on the flat grass at y -32: the corner at x -520..-512, the stair
-at -500..-494, a wall at -480..-463 and a wall at -458..-441. `/tp @s -510 -31 -310`, then face south
-(+z). The older 15-piece avenue is at z -335, x -520..-332. **What to remember:** his PSD
-`docs/images/carn-dum-balchorth-true-size.psd` has 72 layers and stays untracked; the 9 brazier and 6
-bone-pile layer names still read the old places, so trust the boxes, not the names; the three 'stretched'
-layers are true-size copies and need no fix. `tools/carn_terrace.py` draws the old slab design and
-refuses to overwrite the owner's files without `--force`. `docs/HANDOFF.md` ends with the full handover.
+the middle open, where the slab row was; the stair tops out at a level landing two rows deep at y 7, with
+four chain-fence posts at y 9; `carndum/carn_terrace_*.nbt` were cut back from the world and read back
+(468, 360 and 390 cells) and copied into `Chapter 2`'s structure folder, with the six iron road copies
+(`carn_road_*_iron.nbt`). **Where to look:** the pieces stand along z -300 on the flat grass at y -32:
+the corner at x -520..-512, the stair at -500..-494, a wall at -480..-463 and a wall at -458..-441.
+`/tp @s -510 -31 -310`, then face south (+z). The older 15-piece avenue is at z -335, x -520..-332.
+**What to remember:** his PSD `docs/images/carn-dum-balchorth-true-size.psd` has 72 layers and stays
+untracked; the 9 brazier and 6 bone-pile layer names still read the old places, so trust the boxes, not
+the names; the three 'stretched' layers are true-size copies and need no fix. `tools/carn_terrace.py`
+draws the old slab design and refuses to overwrite the owner's files without `--force`. `docs/HANDOFF.md`
+ends with the full handover.
 
 **Balchorth, 14 December 2026: the owner's layout takes the props, and the terrace kit stands in the Mod Test
 world.** The owner's `docs/images/carn-dum-balchorth-true-size.psd` now has 72 layers: the 57 of the plan and 15

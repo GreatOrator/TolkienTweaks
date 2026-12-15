@@ -2588,3 +2588,9 @@ stair's top tread is full brick at y 8 with four chain-fence posts at y 9. `tool
 the old design and refuses to overwrite the owner's files without `--force`. **Seen in a world:** the
 pieces stand in Mod Test with the new tops and the files match them. **Not seen at a screen:** the client
 was not opened.
+
+**15 December, again: the terrace stair changed a second time.** He changed the stair in the Mod Test
+world once more; the middle at z 7 is full brick at y 7, the walkway at z 8 y 8 is open, and each cheek
+top at z 7 y 8 is a stair facing out, so the top two rows are one level landing at y 7.
+`carn_terrace_stair.nbt` is now 360 cells (7 by 10 by 9), read back cell for cell against the world; the
+corner and both walls were unchanged. The new stair is also copied into `Chapter 2`'s structure folder.

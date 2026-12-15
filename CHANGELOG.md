@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The terrace stair takes the owner's second change: a level landing two rows deep at the top.** He
+  changed the stair in the Mod Test world again on 15 December 2026, and the file was cut back and
+  replaced: `carn_terrace_stair.nbt` is 360 cells (was 365), 7 by 10 by 9, read back cell for cell against
+  the world. At z 7 the middle x 1..5 is now full brick at y 7 (cracked at x 1 and x 4) in place of the
+  stair at y 8, the cheek top at z 7 is a stair facing out (west at x 0, east at x 6), and the walkway
+  bricks at z 8 y 8 are gone, so the top two rows z 7 and z 8 are one level landing at y 7. The corner and
+  both wall pieces are unchanged in the world. `docs/images/carn-dum-terrace.png` is drawn again, and the
+  new stair is copied into `Chapter 2`'s structure folder.
+
 - **The terrace kit is the owner's cut: chain fence on the wall top, the stair and the corner to match.**
   He changed the four pieces in the Mod Test world on 15 December 2026, and
   `.build/cut_terrace_owner.py` cut them back into `carndum/`, replacing `carn_terrace_wall.nbt`

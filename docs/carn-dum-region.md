@@ -700,9 +700,11 @@ the district's forty. Three pieces answer it, drawn by `tools/carn_terrace.py` a
   sunk five it shows four, left on the ground nine.
 - **`carn_terrace_stair.nbt`**, 7 by 10 by 9: nine treads rising one a block, 5 wide to walk, a cheek each
   side standing two courses above the treads with a coping slab on it and a `wall_torch_fangornoak` at the
-  third and the sixth. **The owner's top, 15 December 2026:** the top tread at z 8 is full
-  `iron_stone_bricks` at y 8 (with cracked bricks at x 1 and x 4) in place of the top riser stair, and four
-  `chain_fence` posts stand at y 9 on the cheeks at z 6 and z 8, with the slab at z 7 gone. It is the
+  third and the sixth. **The owner's top, 15 December 2026:** four `chain_fence` posts stand at y 9 on the
+  cheeks at z 6 and z 8, with the slab at z 7 gone. The two top rows z 7 and z 8 are one level landing at
+  y 7: the middle x 1..5 at z 7 is full brick at y 7 (cracked at x 1 and x 4) with no stair above it, the
+  walkway at z 8 y 8 is open, and each cheek top at z 7 y 8 is a stair facing out (west at x 0, east at
+  x 6). It is the
   wall's own courses stepped, which is what this list meant by that.
 - **`carn_terrace_corner.nbt`**, 9 by 9 and 9 high: the wall's own section turned through a right angle,
   each leg nine long - half a run, the palisade's proportion - with the same plinth, face, string course
@@ -731,7 +733,9 @@ the Mod Test world - the wall and the corner now carry `chain_fence` along both 
 place of the slab row, and the stair's top tread is full brick with four chain-fence posts on the cheeks
 - and the three files were cut back from the world the same day: 468 cells (18 by 9 by 3), 390 (9 by 9 by
 9) and 365 (7 by 10 by 9), each read back cell for cell against the world, and the two wall pieces are
-identical. `tools/carn_terrace.py` keeps the old slab design and refuses to write over the owner's files
+identical. He changed the stair once more the same day: it is now 360 cells (7 by 10 by 9), with the
+two-row level landing at y 7 described in its bullet, and the corner and both walls were unchanged.
+`tools/carn_terrace.py` keeps the old slab design and refuses to write over the owner's files
 without `--force`. How six exposed courses read on a slope, and how a run meets
 the corner's leg when they butt, is still the ground's to say. **Not seen at a screen:** the client was not
 opened.
