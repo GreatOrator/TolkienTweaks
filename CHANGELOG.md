@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The handover now carries the Balchorth layout and the terrace kit in Mod Test.** `docs/HANDOFF.md`
+  ends with a new section and `docs/next-up.md` opens with a short pickup note: where the four terrace
+  pieces stand (`/tp @s -510 -31 -310`, face south), what the owner's 72-layer PSD holds and which layer
+  names are stale, why the three siege layers need no fix, how to run the server against the save again
+  (temporary junction, RCON), and what waits for the owner. **Read back:** the three files keep CRLF
+  line endings. No code changed.
+
 - **The terrace kit stands in the Mod Test world for the owner to judge its size.** `carn_terrace_corner`,
   `carn_terrace_stair` and `carn_terrace_wall` (twice) stand on the flat grass at y -32 in the overworld, along
   z -300: the corner at -520..-512, the stair at -500..-494, a wall at -480..-463 and a second wall at

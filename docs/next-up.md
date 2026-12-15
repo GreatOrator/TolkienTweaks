@@ -1,5 +1,15 @@
 # Next up
 
+**Pick up here, 15 December 2026: the owner is walking the terrace kit in the Mod Test world.** He said
+he will log in to look, and his next message will say how the pieces read and what he designs next. Do
+nothing until then. **Where to look:** the pieces stand along z -300 on the flat grass at y -32: the
+corner at x -520..-512, the stair at -500..-494, a wall at -480..-463 and a wall at -458..-441.
+`/tp @s -510 -31 -310`, then face south (+z). The older 15-piece avenue is at z -335, x -520..-332.
+**What to remember:** his PSD `docs/images/carn-dum-balchorth-true-size.psd` has 72 layers and stays
+untracked; the 9 brazier and 6 bone-pile layer names still read the old places, so trust the boxes, not
+the names; the three 'stretched' layers are true-size copies and need no fix. `docs/HANDOFF.md` ends with
+the full handover: the pieces, the backup, the server recipe and the open asks.
+
 **Balchorth, 14 December 2026: the owner's layout takes the props, and the terrace kit stands in the Mod Test
 world.** The owner's `docs/images/carn-dum-balchorth-true-size.psd` now has 72 layers: the 57 of the plan and 15
 copies of the two props I added - 9 `carn_brazier_post` and 6 `carn_bone_pile`. The braziers sit at the lane

@@ -2524,3 +2524,48 @@ which left a tower on a clifftop rim in the air; the skirt now runs to the groun
 **Not seen in a world:** none of this has been looked at. The next act is a walk in a fresh world at 4,300, 152, -7,820,
 then away and back to see that nothing is laid twice. `docs/next-up.md` opens with the same state, and
 `docs/commands.md` carries the grammar of `/tmwall` - a root it did not list before this pass.
+
+## Balchorth's layout and the terrace kit in Mod Test, 14 December 2026
+
+**Where it stands, 15 December 2026:** the owner is logging in to walk the terrace kit in
+`run/saves/Mod Test`, to judge its size before he designs the next part. The next message is his: what the
+sizes read as, then his layout plan for the terrace kit. Nothing more is placed or changed until he speaks.
+
+**His PSD, read 14 December.** `docs/images/carn-dum-balchorth-true-size.psd` has 72 layers: the 57 of the
+plan and 15 copies of two props I had added - 9 `carn_brazier_post` and 6 `carn_bone_pile`. The braziers
+sit at the lane mouths (4118,-7538; 4118,-7527; 4118,-7485; 4118,-7474), the street ends (4129,-7556;
+4129,-7435) and the gate court (4144,-7424; 4144,-7412; 4155,-7412). The bone piles sit outside the ring in
+the gaps of the south-east barrow field (4283,-7428; 4297,-7420; 4311,-7401; 4283,-7394; 4322,-7385;
+4322,-7431). **Their layer names are stale:** the braziers read `4123,-7533` and the bone piles
+`4155,-7452`, so trust the boxes, not the names. Nothing else moved. `.build/where_owner.py` reads the
+layer boxes in blocks and `.build/check_owner.py` checks the ring wall.
+
+**The 'stretched' siege layers are not stretched.** Each is a row of true-size copies whose tile is the
+pack's own pixels: `carn_siege_tower` 7 copies of the 27 by 57 px tile, 2-block gaps, x 4046..4120,
+z -7621..-7603; `carn_trebuchet` 3 copies of the tile turned 270 degrees, 20 by 11 blocks, x 4042..4106,
+z -7567..-7556; `carn_road_arch_point` 5 copies of the 48 by 6 tile, x 4116..4132, z -7541..-7459. Nothing
+was changed.
+
+**The terrace kit in Mod Test.** Placed with `/place template tolkienmobs:carndum/<name>`:
+`carn_terrace_corner` at -520 -31 -300, `carn_terrace_stair` at -500 -31 -300, `carn_terrace_wall` at
+-480 -31 -300 and again at -458 -31 -300. The world there is flat grass at y -32. The four read back 405,
+367, 486 and 486 cells, with only the game's defaults added (`waterlogged=false`, `shape=straight`). The
+15 earlier pieces at z -335, x -520..-332 are intact. **To look:** `/tp @s -510 -31 -310`, then face south
+(+z). **Seen in a world:** the four pieces and the read-back. **Not seen at a screen:** the client was not
+opened.
+
+**Files and rerun recipe.** `.build/place_terrace.py` is the RCON placer. `.build/backup-2026-12-14/`
+holds `Mod Test`'s level.dat and overworld region files from before the placement. The dedicated server
+reads worlds at `run/<level-name>`, not `run/saves/<level-name>`, so a run needs a temporary directory
+junction `run/Mod Test` -> `run/saves/Mod Test`; without it the server makes a fresh `run/Mod Test` folder
+- delete that if it appears. Set `run/server.properties` to level-name=Mod Test, enable-rcon=true,
+rcon.password=test and server-ip=127.0.0.1, start `./gradlew runServer -x createMinecraftArtifacts --offline
+--console=plain` in the background, and wait for `Done (` and `RCON running` (about two minutes). The RCON
+client is Python (`.build/place_terrace.py`), because system Java is 1.8 and the repo's Rcon.java needs
+records. After the run, restore `run/server.properties` from `.build/server.properties.bak` and remove the
+junction; both were done on 14 December and verified. Read blocks back with `tools/grab_build.py`
+(`blocks_from_world`, `blocks_from_template`). Python is `../.venv-audio/Scripts/python.exe` from the
+project folder.
+
+**Still open.** The four asks at the end of `docs/carn-dum-balchorth.md` (the barracks, the road, the hold
+mouth, the eight houses) wait for the owner's word. His PSD and `.build/` are untracked and must stay so.
