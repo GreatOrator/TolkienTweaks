@@ -1,5 +1,18 @@
 # Next up
 
+**Balchorth, 14 December 2026: the owner's layout takes the props, and the terrace kit stands in the Mod Test
+world.** The owner's `docs/images/carn-dum-balchorth-true-size.psd` now has 72 layers: the 57 of the plan and 15
+copies of the two props I added - 9 `carn_brazier_post` and 6 `carn_bone_pile`. The braziers sit at the lane
+mouths where the two lanes meet the main street (x 4118, z -7538, -7527, -7485 and -7474), at the street's north
+and south ends (4129,-7556 and 4129,-7435) and in the gate court (4144,-7424, 4144,-7412 and 4155,-7412); the
+bone piles sit outside the ring in the gaps of the south-east barrow field (4283,-7428, 4297,-7420, 4311,-7401,
+4283,-7394, 4322,-7385 and 4322,-7431). Their layer names still say the old places (`4123,-7533` and
+`4155,-7452`). **The three layers that read as stretched are not:** `carn_siege_tower` is 7 copies of the 27 by
+57 px tile, `carn_trebuchet` 3 copies turned a quarter turn and `carn_road_arch_point` 5 copies, every one the
+tile's own pixels, so nothing was fixed. **Seen in a world:** the terrace corner, stair and two wall runs stand
+on the flat grass at z -300, x -520..-441, and read back cell for cell. **Not seen at a screen:** the client was
+not opened.
+
 **Balchorth's 22 pieces stand on its shelf sheet, and the layered file is written, 14 December 2026.** The owner asked
 for the card's pieces on the new sheet, checked, with the icons we have and a PSD to move them in. `tools/carn_balchorth_plan.py`
 puts 16 pieces inside the ring, the wall gate on the ring's gate at 4,150, -7,405 and 5 outside it, with the street drawn as

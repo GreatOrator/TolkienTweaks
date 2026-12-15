@@ -715,9 +715,12 @@ tunnel at the run's ends, and the upper terrace would hang over the void. It has
 stair, and it is one rubble stone throughout. What it is good for is what it was drawn for - a ruined curtain
 wall, on a terrace's back edge where nobody stands behind it.
 
-`docs/images/carn-dum-terrace.png` draws all three from the files. **Not seen in a world:** none has been
-stood, so how an 18-long run meets a 9-long leg at the corner, and whether six exposed courses read as a
-retaining wall rather than as a wall, is the ground's to say.
+`docs/images/carn-dum-terrace.png` draws all three from the files. **Seen in a world, 14 December 2026:** the
+three stand alone on the flat grass of the Mod Test world along z -300 at y -31 - the corner at -520..-512,
+the stair at -500..-494 and two runs at -480..-463 and -458..-441 - all laid whole, not sunk, and read back
+cell for cell (405, 367, 486 and 486 cells, with only the game's default states `waterlogged=false` and
+`shape=straight` added). How six exposed courses read on a slope, and how a run meets the corner's leg when
+they butt, is still the ground's to say. **Not seen at a screen:** the client was not opened.
 
 ## What is not known
 

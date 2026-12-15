@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+- **The terrace kit stands in the Mod Test world for the owner to judge its size.** `carn_terrace_corner`,
+  `carn_terrace_stair` and `carn_terrace_wall` (twice) stand on the flat grass at y -32 in the overworld, along
+  z -300: the corner at -520..-512, the stair at -500..-494, a wall at -480..-463 and a second wall at
+  -458..-441. They were placed with `/place template` over RCON on `run/saves/Mod Test` and read back cell for
+  cell: 405, 367, 486 and 486 cells present, with only the default states the game adds (`waterlogged=false`,
+  `shape=straight`). **Seen in a world:** the pieces and the read-back. **Not seen at a screen:** the client was
+  not opened.
+
 - **Balchorth's 22 pieces stand on its shelf sheet, and its layered file is ready to move.** `tools/carn_balchorth_plan.py`
   puts the card's 22 pieces on the shelf's own ground with the sheet's names and captions left off - 16 inside the ring,
   the wall gate on the ring's gate at 4,150, -7,405 and 5 outside it - and draws the street as ground: 10 wide, the gate
