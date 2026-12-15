@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Idea D + A sheet: concentric fortress with tiered fronts and offset stairs.**
+  `docs/images/carn-dum-mound-walls-da.png` (drawn by `tools/carn_mound_wall_ideas.py`) combines the outer
+  bailey and top keep with the front lines on the steps. Outer bailey 115 x 180 (x 4,122..4,236, z -7,622..-7,443),
+  base 138, chain top 146: its north side is the step-1 front with the stair at x 4,203..4,209, and a 7-wide
+  postern gap sits in the south wall. Steps 2-4 use 52-wide fronts; the top step is the keep ring 54 x 36.
+  Stair centres zigzag 4,206, 4,182, 4,218, 4,173, 4,208 (east, west, east, west, east). 40 walls, 11 corners,
+  4 stairs plus 1 keep stair = 55 pieces (+1).
 - **Five idea sheets for walls round the imlad Balchorth mound.** `tools/carn_mound_wall_ideas.py`
   draws `docs/images/carn-dum-mound-walls-{a,b,c,d,e}.png` over the Chapter 2 ground: A tiered fronts on
   all five steps (20 pieces), B keep ring on the top step (10), C closed foot curtain, D bailey plus
