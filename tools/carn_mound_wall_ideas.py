@@ -162,7 +162,8 @@ def idea_da():
     Outer bailey 115 x 180 on the 140 shelf (x 4122..4236, z -7622..-7443), base 138, chain top 146.
     Its north side is the step-1 front, with the step-1 stair cut into it at x 4203..4209.
     South side has a 7-wide postern gap at x 4185..4191.
-    Steps 2-4 use 52-wide fronts with stairs at 4179, 4215 and 4170 (centres 4182, 4218, 4173).
+    Steps 2-4 are full side-to-side fronts, x 4122..4236 (corner 9 + five runs 18 + stair 7 +
+    corner 9 = 115), stairs at 4149, 4221 and 4131 (centres 4152, 4224, 4134).
     Step 5 is the top keep ring 54 x 36, base 162, chain top 170, stair dashed at 4205..4211.
     """
     bx0, bx1, bz0, bz1 = 4122, 4236, -7622, -7443
@@ -187,30 +188,21 @@ def idea_da():
         z = bz0 + 9 + 18 * k
         p.append(('wall', bx0, bx0 + 2, z, z + 17, 138, 146, False))
         p.append(('wall', bx1 - 2, bx1, z, z + 17, 138, 146, False))
-    # step 2 (L 150): corner west, stair 4179..4185 (centre 4182)
-    L, F = 150, -7592
-    p += [
-        ('corner', 4170, 4178, F - 3, F + 5, L - 6, L + 2, False),
-        ('stair', 4179, 4185, F - 9, F - 1, L - 7, L + 2, False),
-        ('wall', 4186, 4203, F - 3, F - 1, L - 6, L + 2, False),
-        ('wall', 4204, 4221, F - 3, F - 1, L - 6, L + 2, False),
-    ]
-    # step 3 (L 156): corner west, stair 4215..4221 (centre 4218)
-    L, F = 156, -7565
-    p += [
-        ('corner', 4170, 4178, F - 3, F + 5, L - 6, L + 2, False),
-        ('stair', 4215, 4221, F - 9, F - 1, L - 7, L + 2, False),
-        ('wall', 4179, 4196, F - 3, F - 1, L - 6, L + 2, False),
-        ('wall', 4197, 4214, F - 3, F - 1, L - 6, L + 2, False),
-    ]
-    # step 4 (L 162): stair 4170..4176 (centre 4173), corner east
-    L, F = 162, -7538
-    p += [
-        ('corner', 4213, 4221, F - 3, F + 5, L - 6, L + 2, False),
-        ('stair', 4170, 4176, F - 9, F - 1, L - 7, L + 2, False),
-        ('wall', 4177, 4194, F - 3, F - 1, L - 6, L + 2, False),
-        ('wall', 4195, 4212, F - 3, F - 1, L - 6, L + 2, False),
-    ]
+    # full side-to-side inner fronts: corners 9 at x 4122..4130 and 4228..4236,
+    # straight runs in the gap x 4131..4227 (97 = five runs of 18 + stair 7)
+    for L, F, sx0 in ((150, -7592, 4149), (156, -7565, 4221), (162, -7538, 4131)):
+        p += [
+            ('corner', 4122, 4130, F - 3, F + 5, L - 6, L + 2, False),
+            ('corner', 4228, 4236, F - 3, F + 5, L - 6, L + 2, False),
+            ('stair', sx0, sx0 + 6, F - 9, F - 1, L - 7, L + 2, False),
+        ]
+        x = 4131
+        while x <= 4227:
+            if x == sx0:
+                x += 7
+                continue
+            p.append(('wall', x, x + 17, F - 3, F - 1, L - 6, L + 2, False))
+            x += 18
     # step 5 keep ring (L 168), stair 4205..4211 (centre 4208)
     for piece in keep_ring():
         if piece[0] == 'stair':
@@ -358,11 +350,12 @@ def build(tops, name, title, subtitle, pieces, notes, section_title, section_not
     draw.rounded_rectangle((560, 96, 1470, 982), radius=10, fill=CARD, outline=BORDER, width=1)
     draw_legend(draw, pieces)
     draw_section(img, draw, tops, pieces, section_title, section_note)
-    y = 834
-    draw.rounded_rectangle((30, 830, 540, 982), radius=10, fill=CARD, outline=BORDER, width=1)
+    step_y = 16 if len(notes) > 8 else 17
+    y = 832
+    draw.rounded_rectangle((30, 828, 540, 982), radius=10, fill=CARD, outline=BORDER, width=1)
     for line in notes:
         draw.text((44, y), line, font=font(10), fill=INK)
-        y += 17
+        y += step_y
     path = OUT / ('carn-dum-mound-walls-%s.png' % name)
     img.save(path, 'PNG', optimize=True)
     print('wrote', path.relative_to(ROOT))
@@ -429,17 +422,18 @@ def main():
     da = idea_da()
     stairs = sorted([pc for pc in da if pc[0] == 'stair'], key=lambda pc: pc[3])
     route = [((pc[1] + pc[2]) / 2.0, (pc[3] + pc[4]) / 2.0) for pc in stairs]
-    build(tops, 'da', 'Idea D + A  -  Concentric fortress with tiered fronts and offset stairs',
-          'Outer bailey and top keep (D), a wall line and stair on every step (A); stairs zigzag side to side.',
+    build(tops, 'da', 'Idea D + A  -  Concentric fortress with full-width inner walls and offset stairs',
+          'Outer bailey and top keep (D), full side-to-side fronts on steps 2-4 (A); stairs zigzag side to side.',
           da,
-          ['- Idea D (outer bailey + top keep) with Idea A fronts on the steps.',
-           '- Outer bailey 115 x 180 on the 140 shelf, base 138, chain top 146:',
-           '  its north side is the step-1 front, with the stair cut into it.',
-           '- 4 corners + 28 walls + 1 stair = 33 pieces; 7-wide south postern gap.',
-           '- Step 2 stair 4179..4185; step 3 4215..4221; step 4 4170..4176.',
-           '- Step 5 is the keep ring 54 x 36 (base 162, top 170), stair 4205..4211.',
-           '- Stair centres 4206, 4182, 4218, 4173, 4208: E, W, E, W, E.',
-           '- 40 walls, 11 corners, 4 stairs (+1 keep stair) = 55 pieces (+1).'],
+          ['- Idea D + A: outer bailey, top keep, and full side-to-side inner fronts.',
+           '- Bailey 115 x 180, base 138, chain top 146; north side is the step-1 front.',
+           '- Inner fronts (steps 2-4) span x 4,122..4,236, wall to wall: 2 corners',
+           '  + 5 walls + 1 stair = 115 per front; corner legs share the side walls.',
+           '- Stairs 4,203..4,209 (1), 4,149..4,155 (2), 4,221..4,227 (3), 4,131..4,137 (4),',
+           '  keep 4,205..4,211; centres 4206, 4152, 4224, 4134, 4208.',
+           '- Step 5 keep ring 54 x 36, base 162, chain top 170.',
+           '- 49 walls, 14 corners, 4 stairs (+1 keep stair) = 67 pieces (+1).',
+           '- Wings cross the side slopes: fill ground under them or they float.'],
           'Section at x 4,210: bailey, three inner fronts and the keep ring',
           'chain tops 146 (L144), 152 (L150), 158 (L156), 164 (L162), 170 (L168)',
           route=route)

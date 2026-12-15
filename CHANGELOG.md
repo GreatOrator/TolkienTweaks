@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+- **D+A sheet: inner fronts widened to run full side to side.**
+  `docs/images/carn-dum-mound-walls-da.png` now shows the fronts on steps 2-4 spanning x 4,122..4,236,
+  wall to wall: corner 9 + five runs of 18 + stair 7 + corner 9 = 115 per front. The end corners share the
+  bailey side walls at the T-junctions. Stairs move to x 4,149..4,155 (step 2), 4,221..4,227 (step 3) and
+  4,131..4,137 (step 4); centres zigzag 4,206, 4,152, 4,224, 4,134, 4,208. 49 walls, 14 corners, 4 stairs
+  plus 1 keep stair = 67 pieces (+1). The sheet notes that the wings cross the side slopes and need ground
+  filled under them or they float.
 - **Idea D + A sheet: concentric fortress with tiered fronts and offset stairs.**
   `docs/images/carn-dum-mound-walls-da.png` (drawn by `tools/carn_mound_wall_ideas.py`) combines the outer
   bailey and top keep with the front lines on the steps. Outer bailey 115 x 180 (x 4,122..4,236, z -7,622..-7,443),
