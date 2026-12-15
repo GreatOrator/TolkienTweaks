@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+- **Wall circuit sheet redrawn with a solid back wall and walls at every terrace.**
+  `tools/carn_mound_wall_circuit.py` now draws `docs/images/carn-dum-mound-wall-layout.png`: the ring
+  circuit with the back row at L 168 solid and with no stairs, its 7-wide gap x 4,194..4,200 closed by
+  one wall x 4,187..4,204 that overlaps its two neighbours. The east and west strip runs stay at rule
+  heights with wall-top stairs corrected to 5 stair blocks plus fill per rise (rows z upper-5..upper-1,
+  cells y lower L+2..lower L+6), matching the owner's east pair. Inside the ring, terrace front walls
+  span x 4,158..4,224 at z F-3..F-1 on steps 2-5 (L 150, 156, 162, 168; base L-6, chain top L+2)
+  around staggered 7-wide kit stairs at x 4,176..4,182, 4,218..4,224, 4,158..4,164 and 4,188..4,194
+  (base L-7, landing L, chain top L+2). Count: 43 walls, 4 corners, 4 terrace stairs, 8 wall-top
+  stairs and the owner's existing step-1 stair at x 4,200..4,206. The sheet has a plan and two
+  sections: the east ring wall at x 4,226 and the terrace fronts at x 4,195. Read back: plan, key and
+  both sections were viewed; nothing in the save changed.
 - **Full wall circuit sheet round the Balchorth mound at rule heights.**
   `tools/carn_mound_wall_circuit.py` draws `docs/images/carn-dum-mound-wall-circuit.png`: one 3-wide
   wall circuit round the mound on the owner's pattern, with the 1-wide top walk kept open by corner
