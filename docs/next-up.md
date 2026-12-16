@@ -1,3 +1,15 @@
+**Pick up here, 16 December 2026 (sixth pass): Gath Wor's western block is a siege park - 3 trebuchets and 3
+siege towers.** The owner asked for a handful of siege engines in the blank western side of the plan: the block
+west of the W lane between C1 and C2 (x 4,360..4,416 by z -7,666..-7,621) now holds 3 `carn_trebuchet` at
+4,360,-7,648 (NONE), 4,384,-7,644 (CLOCKWISE_90, 21 wide by 11 deep) and 4,406,-7,664 (CLOCKWISE_180), and 3
+`carn_siege_tower` at 4,373,-7,662 (NONE), 4,383,-7,666 (CLOCKWISE_90, 19 wide by 9 deep) and 4,408,-7,639
+(NONE). With the north yard's two that makes 4 trebuchets and 4 siege towers. `tools/carn_gathwor_plan.py` now
+plans **160 pieces** (55 buildings, 44 road pieces, 61 decor; 6 courts), 162 PSD layers. Checks: 0 faults;
+decor 2,255 cells, flat at 136 used 37,502 of 61,415 (61.1%); PSD read back 162 layers on 1,499 by 1,689,
+merged picture the same. Docs updated (`docs/carn-dum-gathwor.md`, `docs/carn-dum-shelves.md`). **Not seen in a
+world.** Next: the owner edits `docs/images/carn-dum-gathwor-true-size.psd`, then a `carn_gathwor_java.py`
+writes the table.
+
 **Pick up here, 16 December 2026 (fifth pass): Gath Wor is drawn again as a dense town - 154 pieces on the
 ring's 136 shelf, using what Himbar, Urugarth and Balchorth use.** The owner asked to rethink Gath Wor so it is
 significantly more filled in, roads and decor included. `tools/carn_gathwor_plan.py` now holds: **55 buildings**

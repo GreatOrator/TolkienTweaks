@@ -23,7 +23,9 @@ bone-pile, spire, siege-tower and trebuchet fittings:
   the bay and the gate approach, the bank lane's mouth and the north yard.
 - **Decor**: spires, braziers, banner posts with banners, bone piles, the well in the gate court,
   a trebuchet and a siege tower in the north yard, and two banner posts with bone piles in the
-  back lane between Rows B and C.
+  back lane between Rows B and C. **The siege park** fills the western block (x 4,360..4,416 by
+  z -7,666..-7,621) west of the W lane between C1 and C2: 3 trebuchets and 3 siege towers at
+  mixed turns (two turned CLOCKWISE_90, one CLOCKWISE_180).
 - **The hold mouth** is cut into the bank's north face; the **wall gate** stands on the ring's gate.
   The two towers flank the bank's foot at the bay, and the two barracks close Row D's corners.
 
@@ -144,7 +146,9 @@ BUILDINGS = [
     ('carn_dum_tower', 4562, -7546),
 ]
 
-# Decor: forecourt, gate court, gate approach kerbs, north yard, cross-street kerbs, back lane.
+# Decor: forecourt, gate court, gate approach kerbs, north yard, cross-street kerbs, back lane, then the siege
+# park in the western block (x 4,360..4,416 by z -7,666..-7,621): 3 trebuchets and 3 siege towers at mixed
+# turns - two turned CLOCKWISE_90 and one CLOCKWISE_180.
 DECOR = [
     ('carn_banner_post', 4486, -7565), ('carn_banner', 4487, -7564), ('carn_banner_post', 4511, -7565),
     ('carn_banner', 4512, -7564), ('carn_plaza_spire', 4472, -7572), ('carn_plaza_spire', 4554, -7572),
@@ -165,21 +169,26 @@ DECOR = [
     ('carn_brazier_post', 4575, -7668), ('carn_bone_pile', 4458, -7647), ('carn_bone_pile', 4520, -7647),
     ('carn_banner_post', 4478, -7648), ('carn_banner', 4479, -7647), ('carn_banner_post', 4540, -7648),
     ('carn_banner', 4541, -7647),
+    ('carn_trebuchet', 4360, -7648), ('carn_siege_tower', 4373, -7662),
+    ('carn_trebuchet', 4384, -7644, 'CLOCKWISE_90'), ('carn_siege_tower', 4383, -7666, 'CLOCKWISE_90'),
+    ('carn_trebuchet', 4406, -7664, 'CLOCKWISE_180'), ('carn_siege_tower', 4408, -7639),
 ]
 
 CAPTION = [
     "The dense plan on the shelf's own ground, 3 pixels a block, north up: %d pieces - %d buildings (hold mouth in the bank's north face,",
     "wall gate on the ring's gate, 2 barracks, 2 towers, the hall), %d road pieces on 2 cross streets and 3 lanes, %d decor (7 spires,",
-    "22 braziers, 8 banner posts with banners, 7 bone piles, the well, 1 trebuchet, 1 siege tower). Tiles are `carn_dum_pieces.py --tiles 3`.",
-    "Rows: A faces the forecourt; B and C face the cross streets C1 (z -7,620..-7,611) and C2 (z -7,678..-7,669), split by the lanes W",
-    "(x 4,423..4,432) and E (x 4,587..4,596); D faces C2 from the north with the barracks on its corners; E is the north row on the yard.",
-    "M is the main street (x 4,497..4,506). The courts are ground, not pieces: the forecourt and its neck, the gate court in the bay,",
-    "the gate approach, the lane's mouth and the north yard. The hold mouth 4,484..4,517 by -7,557..-7,528 is cut into the bank (801 cells",
-    "on the bank, 219 flat); the wall gate 4,487..4,542 by -7,479..-7,461 stands on 4,515, -7,470; the towers 4,418,-7,546 and 4,562,-7,546.",
-    "Checks: 0 overlaps (banner on its post only); every piece but the wall gate 2 clear of the wall and inside the ring; every piece but",
-    "the hold mouth on the flat 136 (decor may stand on the courts); no building or road on a court; the hold covers no wall or tower; the",
+    "22 braziers, 8 banner posts with banners, 7 bone piles, the well, 4 trebuchets and 4 siege towers - the western siege park has 3 of each).",
+    "Tiles are `carn_dum_pieces.py --tiles 3`. Rows: A faces the forecourt; B and C face C1 (z -7,620..-7,611) and C2 (z -7,678..-7,669),",
+    "split by the lanes W (x 4,423..4,432) and E (x 4,587..4,596); D faces C2 from the north with the barracks on its corners; E is the",
+    "north row on the yard. M is the main street (x 4,497..4,506). The courts are ground, not pieces: the forecourt and its neck, the gate",
+    "court in the bay, the gate approach, the lane's mouth and the north yard. The hold mouth 4,484..4,517 by -7,557..-7,528 is cut into the",
+    "bank (801 cells on the bank, 219 flat); the wall gate 4,487..4,542 by -7,479..-7,461 stands on 4,515, -7,470; the towers 4,418 and",
+    "4,562, -7,546. The siege park fills the western block (x 4,360..4,416 by z -7,666..-7,621): 3 trebuchets and 3 siege towers, turned.",
+    "Checks: 0 overlaps (banner on its post only); every piece but the wall gate 2 clear of the wall and inside the ring; every piece but the",
+    "hold mouth on the flat 136 (decor may stand on the courts); no building or road on a court; the hold covers no wall or tower; the wall",
     "gate covers the gate; every court cell flat 136 off the wall. Nothing here is placed in a world. Layered file: `...-true-size.psd`.",
 ]
+
 
 
 def fonts():

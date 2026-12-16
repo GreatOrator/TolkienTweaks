@@ -40,11 +40,12 @@ mark, on the flat 9 north of the bank's north foot.
 
 ## The dense plan on the sheet, 16 December 2026
 
-`docs/images/carn-dum-gathwor-plan.png` is the plan now: **154 pieces** on that sheet at three pixels a block - **55
-buildings**, **44 road pieces** and **55 decor** - on **6 paved courts** of 8,260 cells. It replaces the 12-piece card
-drawing of the morning. The layered file `docs/images/carn-dum-gathwor-true-size.psd` (untracked) holds the same in
-156 layers, and `docs/images/carn-dum-gathwor-plan-overlay.png` is the boxes alone, colour by kind. All three come
-from `tools/carn_gathwor_plan.py`. The icons are `carn_dum_pieces.py --tiles 3` at 100%.
+`docs/images/carn-dum-gathwor-plan.png` is the plan now: **160 pieces** on that sheet at three pixels a block - **55
+buildings**, **44 road pieces** and **61 decor** (later the same day 6 siege engines joined the decor in the western
+siege park) - on **6 paved courts** of 8,260 cells. It replaces the 12-piece card drawing of the morning. The layered
+file `docs/images/carn-dum-gathwor-true-size.psd` (untracked) holds the same in 162 layers, and
+`docs/images/carn-dum-gathwor-plan-overlay.png` is the boxes alone, colour by kind. All three come from
+`tools/carn_gathwor_plan.py`. The icons are `carn_dum_pieces.py --tiles 3` at 100%.
 
 **Why it was drawn again.** The owner asked to rethink Gath Wor with what the three finished shelves use - Himbar,
 Urugarth and Balchorth - so the shelf is filled in like them: rows of buildings along real road pieces, a hall,
@@ -124,7 +125,7 @@ leads from the gate court to the wall gate.
 - **The bank's sides:** the west tower 4,418, -7,546 and the house 4,397, -7,550 west of the bank; the east tower
   4,562, -7,546 and the storehouse 4,586, -7,540 east of the bank lane.
 
-### The decor - 55
+### The decor - 61
 
 - **7 `carn_plaza_spire`:** forecourt 4,472,-7,572 and 4,554,-7,572; gate court 4,446,-7,519 and 4,570,-7,519;
   north yard 4,450,-7,717, 4,487,-7,725 and 4,511,-7,725.
@@ -138,33 +139,42 @@ leads from the gate court to the wall gate.
   4,519,-7,714; back lane 4,458 and 4,520,-7,647.
 - **`carn_town_well`** at 4,458, -7,520 in the gate court, **`carn_trebuchet`** at 4,470, -7,731 and
   **`carn_siege_tower`** at 4,540, -7,729 in the north yard.
+- **The western siege park - 6 more siege engines:** the blank block west of the W lane between C1 and C2 (x
+  4,360..4,416 by z -7,666..-7,621) now holds 3 `carn_trebuchet` at 4,360, -7,648 (NONE), 4,384, -7,644
+  (CLOCKWISE_90, 21 wide by 11 deep) and 4,406, -7,664 (CLOCKWISE_180), and 3 `carn_siege_tower` at 4,373, -7,662
+  (NONE), 4,383, -7,666 (CLOCKWISE_90, 19 wide by 9 deep) and 4,408, -7,639 (NONE). With the north yard's two that
+  makes 4 trebuchets and 4 siege towers.
 
 ### What is checked, and what it read
 
 - **0 overlaps.** No piece covers another piece's cells. A banner covers its own post's centre cell only.
 - **0 pieces in the ring's two-block line** but the wall gate; every other piece, decor included, stands inside the
   ring.
-- **Every building and road piece stands on the flat at 136**, except the hold mouth: **801 cells on the bank**
-  (137..147) and 219 on the flat, no wall column, no tower, none below 136 or above 147.
+- **Every building, road piece and decor piece stands on the flat at 136**, except the hold mouth: **801 cells on
+  the bank** (137..147) and 219 on the flat, no wall column, no tower, none below 136 or above 147.
 - **0 cells of a building or road piece on a paved court.** All 6 courts: every cell flat 136, off the wall, inside
   the ring. Decor may stand on the courts.
 - **The wall gate covers the gate** 4,515, -7,470.
 - **Ground:** buildings 21,440 cells (20,639 flat + 801 bank; the wall gate's 1,064 cells not counted), roads 6,680,
-  decor 1,049, courts 8,260. **Flat at 136 used: 36,296 of 61,415 = 59.1%**; 25,119 flat cells stay open (courtyards,
-  alleys and the gaps inside the pieces' frames). The old 12-piece plan held 12,825 cells, 20% of the 63,675 inside the ring.
-- **Read back:** the PSD has **156 layers** on a 1,499 by 1,689 canvas - `00 the shelf, 3 pixels a block`,
-  `00 the paved courts, ground only`, then `001 carn_road_straight 4359,-7620` through `154 ...` - every layer at
+  decor 2,255 (1,049 before the siege park), courts 8,260. **Flat at 136 used: 37,502 of 61,415 = 61.1%**; 23,913
+  flat cells stay open (courtyards, alleys and the gaps inside the pieces' frames). The old 12-piece plan held 12,825
+  cells, 20% of the 63,675 inside the ring.
+- **Read back:** the PSD has **162 layers** on a 1,499 by 1,689 canvas - `00 the shelf, 3 pixels a block`,
+  `00 the paved courts, ground only`, then `001 carn_road_straight 4359,-7620` through `160 ...` - every layer at
   its own corner and size, and the merged picture is the same to the pixel.
 
 ### What this plan answers, and what is left open
 
 - **Dense like the finished shelves.** 55 buildings on five rows, two forecourt flanks and the bank's sides; 44 road
-  pieces on two cross streets and the lanes; 55 decor. The 10-wide lanes and the two cross streets carry the
-  buildings that hold them; the forecourt, the gate court and the north yard are open paved courts.
+  pieces on two cross streets and the lanes; 61 decor, including the western siege park of 3 trebuchets and 3 siege
+  towers. The 10-wide lanes and the two cross streets carry the buildings that hold them; the forecourt, the gate
+  court and the north yard are open paved courts; the western block between C1 and C2 is the siege park.
 - **The hold mouth's face** stands 18 courses over the flat (top 154), and its yard cuts the bank's 801 cells;
   whether `Sites.lay` places a template's air must be checked when the table is written.
 - **All 55 buildings are inside the ring at their own turn.** The cross streets' 27 straights are turned
-  CLOCKWISE_90; the other 11 straights are NONE; the 6 crosses are NONE.
+  CLOCKWISE_90; the other 11 straights are NONE; the 6 crosses are NONE. The siege engines are decor: of the six in
+  the west park, two are turned CLOCKWISE_90 and one CLOCKWISE_180; the other three and the north yard's two are
+  NONE.
 - **Nothing is placed in a world.** No Java table exists for Gath Wor yet; the next step is the owner's edit of the
   PSD, then a table generator of the `carn_balchorth_java.py` kind.
 

@@ -1,5 +1,13 @@
 # Tolkien Tweaks — Changelog
 
+- **Gath Wor's western block is a siege park: 3 trebuchets and 3 siege towers added to the dense plan.** At the
+  owner's ask, `tools/carn_gathwor_plan.py` now puts 3 `carn_trebuchet` at 4,360,-7,648 (NONE), 4,384,-7,644
+  (CLOCKWISE_90) and 4,406,-7,664 (CLOCKWISE_180), and 3 `carn_siege_tower` at 4,373,-7,662 (NONE), 4,383,-7,666
+  (CLOCKWISE_90) and 4,408,-7,639 (NONE), in the block west of the W lane between C1 and C2. With the north yard's
+  two that makes 4 trebuchets and 4 siege towers; the plan is **160 pieces** (55 buildings, 44 road pieces, 61
+  decor) and 162 PSD layers. Checks: 0 faults; decor 2,255 cells; flat at 136 used 37,502 of 61,415 (61.1%); PSD
+  read back 162 layers on 1,499 by 1,689, merged picture the same. New plan PNG and overlay, untracked PSD;
+  `docs/carn-dum-gathwor.md`, `docs/carn-dum-shelves.md` and `docs/next-up.md` updated. **Not seen in a world.**
 - **Gath Wor is drawn again as a dense town: 154 pieces on the ring's 136 shelf, using what Himbar, Urugarth
   and Balchorth use.** `tools/carn_gathwor_plan.py` now holds **55 buildings** - the hold mouth 4,484,-7,557
   in the bank's north face, the wall gate 4,487,-7,479 on the ring's gate, `carn_town_hall` 4,461,-7,609, 2
