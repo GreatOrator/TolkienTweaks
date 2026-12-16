@@ -1,3 +1,24 @@
+**Pick up here, 16 December 2026 (eighth pass): Gath Wor's 6 paved courts are real pieces now, and Chapter 2 is
+cleared again.** The owner walked Gath Wor and said it looks good, but the plan's yellow areas had not
+generated: those were the 6 paved courts, left as painted ground, not pieces. New
+`tools/carn_gathwor_paving.py` writes 6 flat paving templates into
+`src/main/resources/data/tolkienmobs/structure/carndum/` (`carn_road_court_forecourt` 93x28,
+`carn_road_court_neck` 10x9, `carn_road_court_gate` 133x16, `carn_road_court_approach` 37x26,
+`carn_road_court_mouth` 10x4, `carn_road_court_yard` 116x21): one course of `cobbled_mountain_stone` with a
+one-cell `smooth_mountain_stone` border, each read back. Their names start with `carn_road_`, so `Sites.lots`
+lays them as street pieces at deck 137, after the road pieces by rank and before buildings and decor; decor
+on a court seats on the paving at 137. `tools/carn_gathwor_plan.py` now lists them in `COURTS` and
+`COURT_PIECES`, draws their tiles (`carn_dum_pieces.py --tiles 3` wrote the 6 new court tiles only), and its
+checks let decor stand on a court while courts, roads and buildings may not overlap: **166 pieces** (55
+buildings, 44 road pieces, 6 courts, 61 decor), 167 PSD layers, 0 faults; ground: buildings 21,440, roads
+6,680, courts 8,260, decor 2,255; flat used 37,502 of 61,415 (61.1%). `tools/carn_gathwor_java.py` writes
+**166 lots** (`CarnGathwor.java`, 166 lot lines); `compileJava` BUILD SUCCESSFUL. Chapter 2 cleared for a
+fresh load (backup `run/carn-dum-region-backup-2026-12-16-3/`, 31 region files, 2 flag files; site records
+184 -> 15 kept, 169 dropped; contour marks 0) because the existing decor on the courts sat at 136 and the new
+paving at 137 would have cut through it. Docs updated (`docs/carn-dum-gathwor.md`, `docs/carn-dum-shelves.md`).
+**Not seen in a world since the courts were added.** Next: the owner logs in, walks Gath Wor and names any
+adjustments.
+
 **Pick up here, 16 December 2026 (seventh pass): Gath Wor has a table and generates; the owner will log in and
 check it.** `tools/carn_gathwor_java.py` writes `CarnGathwor.LOTS` from the plan's lists - **160 lots** (44
 road pieces, 55 buildings, 61 decor; the 8 banner lots before their posts, as in Himbar's table) - and

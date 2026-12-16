@@ -5,14 +5,14 @@
     python tools/carn_gathwor_java.py --check    # say what it would write, write nothing
 
 The layout is the plan of `tools/carn_gathwor_plan.py` on the shelf of `tools/carn_gathwor_shelf.py`:
-160 pieces - 55 buildings, 44 road pieces and 61 decor - on the flat at 136 inside the ring. This
-tool reads the plan's own lists (ROADS, BUILDINGS, DECOR), checks every piece against the plan and
-its checks, and writes `CarnGathwor.LOTS` - one line per piece: the template, the block of its
-west and north corner, and its turn. `Sites.lots` reads it graded, the way it reads CarnHimbar.LOTS:
-the road pieces deck at 137 over the flat's own course and every other piece stands on the lowest
-ground under its footprint. The hold mouth is seated at 136 on the bank; the template's own air
-cuts the bank's 801 cells and its face rises 18 courses to 154. The wall gate stands on the ring's
-gate at 136. The 6 paved courts are ground the plan paints, not pieces.
+166 pieces - 55 buildings, 44 road pieces, 6 paved court pieces and 61 decor - on the flat at 136
+inside the ring. This tool reads the plan's own lists (ROADS, COURTS, BUILDINGS, DECOR), checks
+every piece against the plan and its checks, and writes `CarnGathwor.LOTS` - one line per piece:
+the template, the block of its west and north corner, and its turn. `Sites.lots` reads it graded,
+the way it reads CarnHimbar.LOTS: the road and court pieces deck at 137 over the flat's own course
+and every other piece stands on the lowest ground under its footprint. The hold mouth is seated at
+136 on the bank; the template's own air cuts the bank's 801 cells and its face rises 18 courses to
+154. The wall gate stands on the ring's gate at 136.
 """
 import pathlib
 import sys
@@ -35,9 +35,10 @@ def footprint(turn, size):
 
 
 def lots():
-    """The plan's pieces in table order: the roads, the buildings, then the decor, banners before their posts."""
+    """The plan's pieces in table order: the roads, the courts, the buildings, then the decor, banners before their posts."""
     out = []
-    for kind, items in (("road", plan.ROADS), ("building", plan.BUILDINGS), ("decor", plan.DECOR)):
+    for kind, items in (("road", plan.ROADS), ("court", plan.COURT_PIECES), ("building", plan.BUILDINGS),
+                        ("decor", plan.DECOR)):
         if kind == "decor":
             # A banner sits on its post's centre cell. It goes down before the post, as Himbar's table does, so
             # the post's own centre and the banner its template carries on top stand over it.
@@ -74,7 +75,7 @@ def main(check_only):
     print("counts:")
     for stem, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
         print("  %3d  %s  (%d x %d x %d)" % (count, stem, *sizes.get(stem, (0, 0, 0))))
-    for kind in ("road", "building", "decor"):
+    for kind in ("road", "court", "building", "decor"):
         print("  %d %s" % (sum(1 for row in rows if row["kind"] == kind), kind + ("s" if kind != "decor" else "")))
 
     # The plan's own checks: overlaps, clearance, flat and bank, courts, the gate.
@@ -85,9 +86,9 @@ def main(check_only):
     print("plan check: %d faults" % bad)
     if bad:
         problems += bad
-    print("ground: buildings %d cells (%d flat, %d bank), roads %d, decor %d, courts %d"
+    print("ground: buildings %d cells (%d flat, %d bank), roads %d, courts %d, decor %d"
           % (stats["building"], stats["building"] - stats["building_bank"], stats["building_bank"],
-             stats["road"], stats["decor"], len(plaza_cells)))
+             stats["road"], stats["court"], stats["decor"]))
     print("check: %s" % ("ok" if not problems else "%d problems" % problems))
 
     lines = ['            new CarnUrugarth.Lot("%s%s", %d, %d, Rotation.%s),' % (
@@ -117,27 +118,30 @@ import net.minecraft.world.level.block.Rotation;
  * Gath Wor, piece by piece, from the dense plan of 16 December 2026.
  * <p>
  * The layout is the plan of {@code tools/carn_gathwor_plan.py} on the shelf of {@code tools/carn_gathwor_shelf.py}:
- * 55 buildings, 44 road pieces and 61 decor on the flat at 136 inside the ring - five rows of houses along two cross
- * streets and three lanes, the hall, the barracks, the towers, the farm and barns, the hold mouth in the bank's north
- * face and the wall gate on the ring's gate, with spires, braziers, banners, bone piles, the well and a western siege
- * park of 4 trebuchets and 4 siege towers. {@code tools/carn_gathwor_java.py} reads the plan's own lists, checks
- * every piece against the plan, and writes this table.
+ * 55 buildings, 44 road pieces, 6 paved court pieces and 61 decor on the flat at 136 inside the ring - five rows of
+ * houses along two cross streets and three lanes, the hall, the barracks, the towers, the farm and barns, the hold
+ * mouth in the bank's north face and the wall gate on the ring's gate, the six paved courts, with spires, braziers,
+ * banners, bone piles, the well and a western siege park of 4 trebuchets and 4 siege towers.
+ * {@code tools/carn_gathwor_java.py} reads the plan's own lists, checks every piece against the plan, and writes this
+ * table.
  * <p>
  * A lot is the block of the piece's west and north corner as the plan draws it, and the turn it takes there. Every
  * piece's box is the template's own turned size, so the shelf's ground decides the height and nothing here does.
- * {@code Sites} reads the table the way it reads {@code CarnHimbar.LOTS}, graded: the road pieces deck at 137 over
- * the flat's own course and every other piece stands on the lowest ground under its footprint. The hold mouth is
- * seated at 136 on the bank - its template's own air cuts the bank's 801 cells and its face rises 18 courses to 154 -
- * and the wall gate stands on the ring's gate at 136. The 6 paved courts are ground the plan paints, not pieces.
+ * {@code Sites} reads the table the way it reads {@code CarnHimbar.LOTS}, graded: the road and court pieces deck at
+ * 137 over the flat's own course and every other piece stands on the lowest ground under its footprint. The six
+ * court templates are named {@code carn_road_court_*}, so the pass lays them as street pieces at the street's deck
+ * and seats the decor standing on them on that deck. The hold mouth is seated at 136 on the bank - its template's
+ * own air cuts the bank's 801 cells and its face rises 18 courses to 154 - and the wall gate stands on the ring's
+ * gate at 136.
  * <p>
- * The table is in the plan's order: the streets, the buildings, then the decor; the pass lays the streets by rank,
- * so every crossing lies over the straight runs it meets. The banner lots stand before their posts, as Himbar's do:
+ * The table is in the plan's order: the road pieces, the courts, the buildings, then the decor; the pass lays the
+ * streets by rank, so every crossing lies over the straight runs it meets. The banner lots stand before their posts, as Himbar's do:
  * a banner sits on its post's centre cell, and the post's own centre block and the banner its template carries on
  * top lie over it.
  */
 public final class CarnGathwor {
 
-    /** Gath Wor's @COUNT@ pieces, the plan's roads, buildings and decor in its own order. */
+    /** Gath Wor's @COUNT@ pieces, the plan's roads, courts, buildings and decor in its own order. */
     public static final List<CarnUrugarth.Lot> LOTS = List.of(
 @TABLE@
 

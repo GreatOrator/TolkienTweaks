@@ -1,5 +1,21 @@
 # Tolkien Tweaks — Changelog
 
+- **Gath Wor's 6 paved courts are laid in the world now: the plan's yellow areas were painted ground, not
+  pieces.** The owner walked Gath Wor and reported that the roads in the plan's yellow areas had not
+  generated. New `tools/carn_gathwor_paving.py` writes 6 one-course paving templates
+  (`carn_road_court_forecourt` 93x28, `carn_road_court_neck` 10x9, `carn_road_court_gate` 133x16,
+  `carn_road_court_approach` 37x26, `carn_road_court_mouth` 10x4, `carn_road_court_yard` 116x21) of
+  `cobbled_mountain_stone` with a `smooth_mountain_stone` border into the carndum structures; their names
+  start with `carn_road_` so `Sites.lots` lays them as street pieces at deck 137 over the flat 136, before
+  buildings and decor, and decor on a court then seats at 137. `tools/carn_gathwor_plan.py` lists them in
+  `COURTS`/`COURT_PIECES`, lets decor stand on a court and draws their tiles (6 new tiles in
+  `docs/images/carn-dum-tiles/`): 166 pieces (55 buildings, 44 roads, 6 courts, 61 decor), 167 PSD layers,
+  plan check 0 faults, PSD read back 167 layers, merged picture the same. `tools/carn_gathwor_java.py`
+  writes 166 lots in `CarnGathwor.java`; `compileJava` BUILD SUCCESSFUL. Chapter 2 cleared again for a fresh
+  load (backup `run/carn-dum-region-backup-2026-12-16-3/`, 31 region files, 2 flag files; site records
+  184 -> 15 kept; contour marks 0) so the courts are laid before the decor standing on them. Docs updated
+  (`docs/carn-dum-gathwor.md`, `docs/carn-dum-shelves.md`, `docs/next-up.md`). **Not seen in a world since
+  the courts were added.**
 - **Gath Wor now generates: `CarnGathwor.LOTS` holds its dense plan's 160 pieces, raised as a player comes near.**
   New `tools/carn_gathwor_java.py` writes `CarnGathwor.java` from `tools/carn_gathwor_plan.py`'s lists (44 road
   pieces, 55 buildings, 61 decor; the 8 banner lots before their posts, as in Himbar's table) after running the

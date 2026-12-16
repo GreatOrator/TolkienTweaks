@@ -19,8 +19,11 @@ bone-pile, spire, siege-tower and trebuchet fittings:
 - **The streets are road pieces**: two cross streets C1 (z -7,620..-7,611) and C2 (z
   -7,678..-7,669) of `carn_road_straight` (turned CLOCKWISE_90) and `carn_road_cross` at the
   junctions, the W, E and M lanes of `carn_road_straight`, and the lane up the bank's east side.
-- **Paved courts are ground, not pieces**: the hold's forecourt with its neck, the gate court in
-  the bay and the gate approach, the bank lane's mouth and the north yard.
+- **The paved courts are pieces**: six flat paving templates (`carn_road_court_*`, one course of
+  cobbled_mountain_stone with a smooth_mountain_stone edge, written by `carn_gathwor_paving.py`)
+  cover the hold's forecourt and its neck, the gate court, the gate approach, the bank lane's
+  mouth and the north yard. Their names start with `carn_road_` so the table lays them as street
+  pieces, decked at 137 over the flat 136 like the roads.
 - **Decor**: spires, braziers, banner posts with banners, bone piles, the well in the gate court,
   a trebuchet and a siege tower in the north yard, and two banner posts with bone piles in the
   back lane between Rows B and C. **The siege park** fills the western block (x 4,360..4,416 by
@@ -30,17 +33,17 @@ bone-pile, spire, siege-tower and trebuchet fittings:
   The two towers flank the bank's foot at the bay, and the two barracks close Row D's corners.
 
 Before anything is written, every box is checked against the ring's wall, its towers and the
-generator's ground: no two pieces overlap (a banner sits on its banner post's centre cell only);
-every piece but the wall gate stands two clear of the wall and inside the ring; every piece but
-the hold mouth stands on the flat at 136 (decor may stand on the paved courts); no building or
+generator's ground: no two pieces overlap (a banner sits on its banner post's centre cell only,
+and decor may stand on a paved court); every piece but the wall gate stands two clear of the
+wall and inside the ring; every piece but the hold mouth stands on the flat at 136; no building or
 road piece stands on a court; the hold mouth stands on the bank and flat only (no wall, no tower,
-no cell below 136 or above 147); the wall gate covers the gate; and every court cell is flat 136,
-off the wall and inside the ring.
+no cell below 136 or above 147); the wall gate covers the gate; and every court box is its
+template's own size, and every court cell is flat 136, off the wall and inside the ring.
 
 It writes
 
     docs/images/carn-dum-gathwor-plan.png          the shelf with the courts, roads, pieces and decor
-    docs/images/carn-dum-gathwor-true-size.psd     the layered file: ground, courts, then every piece
+    docs/images/carn-dum-gathwor-true-size.psd     the layered file: ground, then every piece
     docs/images/carn-dum-gathwor-plan-overlay.png  every piece's box, see-through, colour by kind
 
 The tool reads the PSD back and checks every layer's name, place and size, and the merged picture.
@@ -74,8 +77,6 @@ BANNER = "carn_banner"
 SMALL = ("carn_banner", "carn_dragon_banner")
 TURNS = {"NONE": None, "CLOCKWISE_90": Image.ROTATE_270, "CLOCKWISE_180": Image.ROTATE_180,
          "COUNTERCLOCKWISE_90": Image.ROTATE_90}
-STREET_FILL = (232, 222, 194, 150)
-STREET_EDGE = (120, 100, 60, 230)
 STREET_BOX = (150, 120, 60)
 ROAD_BOX = (60, 100, 150)
 BODY_BOX = (190, 60, 50)
@@ -83,15 +84,17 @@ GATE_BOX = (40, 60, 120)
 HOLD_BOX = (120, 70, 30)
 DECOR_BOX = (40, 130, 60)
 
-# The paved courts: label, west, east, north, south. Ground only; decor may stand on them.
-PLAZAS = [
-    ("the hold's forecourt", 4470, 4562, -7585, -7558),
-    ("the forecourt's neck", 4497, 4506, -7594, -7586),
-    ("the gate court", 4444, 4576, -7521, -7506),
-    ("the gate approach", 4498, 4534, -7505, -7480),
-    ("the bank lane's mouth", 4548, 4557, -7525, -7522),
-    ("the north yard", 4445, 4560, -7731, -7711),
+# The paved courts: label, template, west, east, north, south. Paving pieces at deck 137, as the roads;
+# decor may stand on them (it seats on their paving course, 137).
+COURTS = [
+    ("the hold's forecourt", "carn_road_court_forecourt", 4470, 4562, -7585, -7558),
+    ("the forecourt's neck", "carn_road_court_neck", 4497, 4506, -7594, -7586),
+    ("the gate court", "carn_road_court_gate", 4444, 4576, -7521, -7506),
+    ("the gate approach", "carn_road_court_approach", 4498, 4534, -7505, -7480),
+    ("the bank lane's mouth", "carn_road_court_mouth", 4548, 4557, -7525, -7522),
+    ("the north yard", "carn_road_court_yard", 4445, 4560, -7731, -7711),
 ]
+COURT_PIECES = [(stem, west, north) for _, stem, west, east, north, south in COURTS]
 
 # The road pieces: template, west, north, turn. C1 z -7,620..-7,611, C2 z -7,678..-7,669.
 ROADS = [
@@ -176,17 +179,17 @@ DECOR = [
 
 CAPTION = [
     "The dense plan on the shelf's own ground, 3 pixels a block, north up: %d pieces - %d buildings (hold mouth in the bank's north face,",
-    "wall gate on the ring's gate, 2 barracks, 2 towers, the hall), %d road pieces on 2 cross streets and 3 lanes, %d decor (7 spires,",
+    "wall gate on the ring's gate, 2 barracks, 2 towers, the hall), %d road pieces on 2 cross streets and 3 lanes, %d paved court pieces, %d decor (7 spires,",
     "22 braziers, 8 banner posts with banners, 7 bone piles, the well, 4 trebuchets and 4 siege towers - the western siege park has 3 of each).",
+    "The courts are pieces (`carn_road_court_*`: forecourt, neck, gate court, gate approach, lane's mouth, north yard) and deck at 137 like the roads.",
     "Tiles are `carn_dum_pieces.py --tiles 3`. Rows: A faces the forecourt; B and C face C1 (z -7,620..-7,611) and C2 (z -7,678..-7,669),",
     "split by the lanes W (x 4,423..4,432) and E (x 4,587..4,596); D faces C2 from the north with the barracks on its corners; E is the",
-    "north row on the yard. M is the main street (x 4,497..4,506). The courts are ground, not pieces: the forecourt and its neck, the gate",
-    "court in the bay, the gate approach, the lane's mouth and the north yard. The hold mouth 4,484..4,517 by -7,557..-7,528 is cut into the",
+    "north row on the yard. M is the main street (x 4,497..4,506). The hold mouth 4,484..4,517 by -7,557..-7,528 is cut into the",
     "bank (801 cells on the bank, 219 flat); the wall gate 4,487..4,542 by -7,479..-7,461 stands on 4,515, -7,470; the towers 4,418 and",
     "4,562, -7,546. The siege park fills the western block (x 4,360..4,416 by z -7,666..-7,621): 3 trebuchets and 3 siege towers, turned.",
-    "Checks: 0 overlaps (banner on its post only); every piece but the wall gate 2 clear of the wall and inside the ring; every piece but the",
-    "hold mouth on the flat 136 (decor may stand on the courts); no building or road on a court; the hold covers no wall or tower; the wall",
-    "gate covers the gate; every court cell flat 136 off the wall. Nothing here is placed in a world. Layered file: `...-true-size.psd`.",
+    "Checks: 0 overlaps (banner on its post only; decor may stand on a court); every piece but the wall gate 2 clear of the wall and inside the ring;",
+    "every piece but the hold mouth on the flat 136; no building or road on a court; the hold covers no wall or tower; the wall gate covers",
+    "the gate; every court cell flat 136 off the wall and inside the ring. Nothing here is placed in a world. Layered file: `...-true-size.psd`.",
 ]
 
 
@@ -238,7 +241,12 @@ def check(heights, geom):
     counts = {"overlap": 0, "near": 0, "flat": 0, "outside": 0, "window": 0, "gate": 0, "tower": 0, "low": 0,
               "wall": 0, "court": 0, "plaza": 0, "banner": 0}
     plaza_cells = {}
-    for label, west, east, north, south in PLAZAS:
+    for label, stem, west, east, north, south in COURTS:
+        box = box_of((stem, west, north))
+        if box != (west, east, north, south):
+            print("FAIL court %-22s: template %s covers %s, not the box %s"
+                  % (label, stem, box, (west, east, north, south)))
+            counts["plaza"] += 1
         for x in range(west, east + 1):
             for z in range(north, south + 1):
                 plaza_cells[(x, z)] = label
@@ -256,8 +264,8 @@ def check(heights, geom):
                     counts["plaza"] += 1
 
     taken = {}
-    stats = {"bank_flat": 0, "building": 0, "building_bank": 0, "road": 0, "decor": 0}
-    for kind, items in (("road", ROADS), ("building", BUILDINGS), ("decor", DECOR)):
+    stats = {"bank_flat": 0, "building": 0, "building_bank": 0, "road": 0, "decor": 0, "court": 0}
+    for kind, items in (("court", COURT_PIECES), ("road", ROADS), ("building", BUILDINGS), ("decor", DECOR)):
         for piece in items:
             name, west, north = piece[0], piece[1], piece[2]
             box = box_of(piece)
@@ -275,24 +283,25 @@ def check(heights, geom):
                     print("FAIL %-24s %d,%d: a banner is not on a banner post's centre cell" % (name, west, north))
                     counts["banner"] += 1
             else:
-                meets = [p for p in cells if p in taken]
+                meets = [p for p in cells if p in taken and not (kind == "decor" and taken[p][1] == "court")]
                 if meets:
                     print("FAIL %-24s %d,%d: %d cells meet %s" % (name, west, north, len(meets), taken[meets[0]][0]))
                     counts["overlap"] += 1
-                if kind != "decor":
+                if kind in ("road", "building"):
                     on_court = [p for p in cells if p in plaza_cells]
                     if on_court:
                         print("FAIL %-24s %d,%d: %d cells on %s" % (name, west, north, len(on_court),
                                                                      plaza_cells[on_court[0]]))
                         counts["court"] += 1
                 for p in cells:
-                    if p not in taken:
-                        taken[p] = (name, kind)
+                    taken[p] = (name, kind)
                 if kind == "building" and not gate:
                     stats["building"] += len(cells)
                     stats["building_bank"] += sum(1 for p in cells if SHELF < heights.get(p, 0) <= shelf.BANK_CREST)
                 elif kind == "road":
                     stats["road"] += len(cells)
+                elif kind == "court":
+                    stats["court"] += len(cells)
                 elif kind == "decor":
                     stats["decor"] += len(cells)
             if gate:
@@ -354,10 +363,10 @@ def main():
     flat_inside = sum(1 for p in inside if heights.get(p) == SHELF)
     print("ring: %d columns walked, %d towers; inside %d (flat %d)"
           % (len(geom["stops"]), len(geom["spots"]), len(inside), flat_inside))
-    print("pieces %d: %d buildings, %d road pieces, %d decor; %d paved courts, %d cells"
-          % (len(BUILDINGS) + len(ROADS) + len(DECOR), len(BUILDINGS), len(ROADS), len(DECOR),
-             len(PLAZAS), len(plaza_cells)))
-    for title, items in (("buildings", BUILDINGS), ("roads", ROADS), ("decor", DECOR)):
+    print("pieces %d: %d buildings, %d road pieces, %d paved courts, %d decor; %d court cells"
+          % (len(BUILDINGS) + len(ROADS) + len(COURTS) + len(DECOR), len(BUILDINGS), len(ROADS),
+             len(COURTS), len(DECOR), len(plaza_cells)))
+    for title, items in (("buildings", BUILDINGS), ("roads", ROADS), ("courts", COURT_PIECES), ("decor", DECOR)):
         tally = counts_of(items)
         print("  %s: %s" % (title, ", ".join("%s %d" % (k.replace("carn_", ""), v) for k, v in sorted(tally.items()))))
     used = set(plaza_cells)
@@ -365,9 +374,9 @@ def main():
         for piece in items:
             used.update(cells_of(box_of(piece)))
     used_flat = sum(1 for p in used if heights.get(p) == SHELF)
-    print("ground: buildings %d cells (%d on the flat, %d on the bank; the wall gate not counted), roads %d, decor %d, courts %d"
+    print("ground: buildings %d cells (%d on the flat, %d on the bank; the wall gate not counted), roads %d, courts %d, decor %d"
           % (stats["building"], stats["building"] - stats["building_bank"], stats["building_bank"],
-             stats["road"], stats["decor"], len(plaza_cells)))
+             stats["road"], stats["court"], stats["decor"]))
     print("flat at 136 used: %d of %d (%.1f%%); flat free: %d"
           % (used_flat, flat_inside, 100.0 * used_flat / flat_inside, flat_inside - used_flat))
     print("plan check: %d faults (%s)"
@@ -379,20 +388,12 @@ def main():
     ground_img = shelf.draw(heights, wall, inside, labels=False, captions=False)
     wide, deep = ground_img.size
 
-    courts = Image.new("RGBA", ground_img.size, (0, 0, 0, 0))
-    paint = ImageDraw.Draw(courts)
-    for _, west, east, north, south in PLAZAS:
-        x0, y0 = px(west, north)
-        x1, y1 = px(east + 1, south + 1)
-        paint.rectangle([x0, y0, x1 - 1, y1 - 1], fill=STREET_FILL, outline=STREET_EDGE, width=2)
-    print("courts: %d boxes, %d cells" % (len(PLAZAS), len(plaza_cells)))
+    print("courts: %d paving pieces, %d cells" % (len(COURTS), len(plaza_cells)))
 
-    layers = [("00 the shelf, 3 pixels a block", ground_img.convert("RGBA")),
-              ("00 the paved courts, ground only", courts)]
+    layers = [("00 the shelf, 3 pixels a block", ground_img.convert("RGBA"))]
     flat = ground_img.convert("RGBA")
-    flat.alpha_composite(courts)
     index = 0
-    for kind, items in (("road", ROADS), ("building", BUILDINGS), ("decor", DECOR)):
+    for kind, items in (("court", COURT_PIECES), ("road", ROADS), ("building", BUILDINGS), ("decor", DECOR)):
         for piece in items:
             index += 1
             art = tile(piece[0], piece[3] if len(piece) > 3 else "NONE")
@@ -404,8 +405,8 @@ def main():
     font, small, tiny = fonts()
     paint = ImageDraw.Draw(plan)
     y = ground_img.height - shelf.BOTTOM + 8
-    lines = [CAPTION[0] % (len(BUILDINGS) + len(ROADS) + len(DECOR), len(BUILDINGS)),
-             CAPTION[1] % (len(ROADS), len(DECOR))] + CAPTION[2:]
+    lines = [CAPTION[0] % (len(BUILDINGS) + len(ROADS) + len(COURTS) + len(DECOR), len(BUILDINGS)),
+             CAPTION[1] % (len(ROADS), len(COURTS), len(DECOR))] + CAPTION[2:]
     for line in lines:
         paint.text((LEFT, y), line, font=small, fill=(40, 40, 40))
         y += 15
@@ -414,8 +415,7 @@ def main():
 
     doc = PSDImage.new("RGB", (wide, deep), color=(250, 250, 248))
     doc.create_pixel_layer(layers[0][1], name=layers[0][0], top=0, left=0)
-    doc.create_pixel_layer(layers[1][1], name=layers[1][0], top=0, left=0)
-    for name, art, x, y in layers[2:]:
+    for name, art, x, y in layers[1:]:
         doc.create_pixel_layer(art, name=name, top=y, left=x)
     doc.save(PSD)
     print("wrote", PSD, "%d layers" % len(layers))
@@ -429,7 +429,7 @@ def main():
         x1, y1 = px(box[1] + 1, box[3] + 1)
         paint.rectangle([x0, y0, x1 - 1, y1 - 1], outline=colour + (255,), width=width)
 
-    for _, west, east, north, south in PLAZAS:
+    for _, west, east, north, south in ((c[0], c[2], c[3], c[4], c[5]) for c in COURTS):
         x0, y0 = px(west, north)
         x1, y1 = px(east + 1, south + 1)
         paint.rectangle([x0, y0, x1 - 1, y1 - 1], outline=STREET_BOX + (255,), width=2)
@@ -470,8 +470,8 @@ def main():
     if len(back) != len(layers):
         print("layer count %d, wanted %d" % (len(back), len(layers)))
         bad += 1
-    wanted = [(layers[0][0], 0, 0, wide, deep), (layers[1][0], 0, 0, wide, deep)]
-    wanted += [(name, x, y, x + art.size[0], y + art.size[1]) for name, art, x, y in layers[2:]]
+    wanted = [(layers[0][0], 0, 0, wide, deep)]
+    wanted += [(name, x, y, x + art.size[0], y + art.size[1]) for name, art, x, y in layers[1:]]
     for (name, x, y, r, b), layer in zip(wanted, list(back)):
         if layer.name != name:
             print("layer %s, wanted %s" % (layer.name, name))

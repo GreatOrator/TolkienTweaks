@@ -7,27 +7,30 @@ import net.minecraft.world.level.block.Rotation;
  * Gath Wor, piece by piece, from the dense plan of 16 December 2026.
  * <p>
  * The layout is the plan of {@code tools/carn_gathwor_plan.py} on the shelf of {@code tools/carn_gathwor_shelf.py}:
- * 55 buildings, 44 road pieces and 61 decor on the flat at 136 inside the ring - five rows of houses along two cross
- * streets and three lanes, the hall, the barracks, the towers, the farm and barns, the hold mouth in the bank's north
- * face and the wall gate on the ring's gate, with spires, braziers, banners, bone piles, the well and a western siege
- * park of 4 trebuchets and 4 siege towers. {@code tools/carn_gathwor_java.py} reads the plan's own lists, checks
- * every piece against the plan, and writes this table.
+ * 55 buildings, 44 road pieces, 6 paved court pieces and 61 decor on the flat at 136 inside the ring - five rows of
+ * houses along two cross streets and three lanes, the hall, the barracks, the towers, the farm and barns, the hold
+ * mouth in the bank's north face and the wall gate on the ring's gate, the six paved courts, with spires, braziers,
+ * banners, bone piles, the well and a western siege park of 4 trebuchets and 4 siege towers.
+ * {@code tools/carn_gathwor_java.py} reads the plan's own lists, checks every piece against the plan, and writes this
+ * table.
  * <p>
  * A lot is the block of the piece's west and north corner as the plan draws it, and the turn it takes there. Every
  * piece's box is the template's own turned size, so the shelf's ground decides the height and nothing here does.
- * {@code Sites} reads the table the way it reads {@code CarnHimbar.LOTS}, graded: the road pieces deck at 137 over
- * the flat's own course and every other piece stands on the lowest ground under its footprint. The hold mouth is
- * seated at 136 on the bank - its template's own air cuts the bank's 801 cells and its face rises 18 courses to 154 -
- * and the wall gate stands on the ring's gate at 136. The 6 paved courts are ground the plan paints, not pieces.
+ * {@code Sites} reads the table the way it reads {@code CarnHimbar.LOTS}, graded: the road and court pieces deck at
+ * 137 over the flat's own course and every other piece stands on the lowest ground under its footprint. The six
+ * court templates are named {@code carn_road_court_*}, so the pass lays them as street pieces at the street's deck
+ * and seats the decor standing on them on that deck. The hold mouth is seated at 136 on the bank - its template's
+ * own air cuts the bank's 801 cells and its face rises 18 courses to 154 - and the wall gate stands on the ring's
+ * gate at 136.
  * <p>
- * The table is in the plan's order: the streets, the buildings, then the decor; the pass lays the streets by rank,
- * so every crossing lies over the straight runs it meets. The banner lots stand before their posts, as Himbar's do:
+ * The table is in the plan's order: the road pieces, the courts, the buildings, then the decor; the pass lays the
+ * streets by rank, so every crossing lies over the straight runs it meets. The banner lots stand before their posts, as Himbar's do:
  * a banner sits on its post's centre cell, and the post's own centre block and the banner its template carries on
  * top lie over it.
  */
 public final class CarnGathwor {
 
-    /** Gath Wor's 160 pieces, the plan's roads, buildings and decor in its own order. */
+    /** Gath Wor's 166 pieces, the plan's roads, courts, buildings and decor in its own order. */
     public static final List<CarnUrugarth.Lot> LOTS = List.of(
             new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_straight", 4359, -7620, Rotation.CLOCKWISE_90),
             new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_straight", 4375, -7620, Rotation.CLOCKWISE_90),
@@ -73,6 +76,12 @@ public final class CarnGathwor {
             new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_straight", 4497, -7710, Rotation.NONE),
             new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_straight", 4548, -7557, Rotation.NONE),
             new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_straight", 4548, -7541, Rotation.NONE),
+            new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_court_forecourt", 4470, -7585, Rotation.NONE),
+            new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_court_neck", 4497, -7594, Rotation.NONE),
+            new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_court_gate", 4444, -7521, Rotation.NONE),
+            new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_court_approach", 4498, -7505, Rotation.NONE),
+            new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_court_mouth", 4548, -7525, Rotation.NONE),
+            new CarnUrugarth.Lot("tolkienmobs:carndum/carn_road_court_yard", 4445, -7731, Rotation.NONE),
             new CarnUrugarth.Lot("tolkienmobs:carndum/carn_town_house_a", 4353, -7606, Rotation.NONE),
             new CarnUrugarth.Lot("tolkienmobs:carndum/carn_dum_house", 4375, -7608, Rotation.NONE),
             new CarnUrugarth.Lot("tolkienmobs:carndum/carn_town_house_a", 4396, -7606, Rotation.NONE),

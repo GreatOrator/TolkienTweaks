@@ -180,8 +180,8 @@ A hold in a valley, thinner than Urugarth and with barrows outside it.
 ## Gath Wor - the card's 12, and the dense layout on the ground
 
 The smallest of the five, on the 136 shelf. This is the card's count; **the plan on the ground was drawn again on 16
-December 2026 as a dense town** (`docs/carn-dum-gathwor.md`, `tools/carn_gathwor_plan.py`): 160 pieces on the
-ring's shelf - 55 buildings, 44 road pieces and 61 decor - on 6 paved courts. That plan sets this 12-piece card
+December 2026 as a dense town** (`docs/carn-dum-gathwor.md`, `tools/carn_gathwor_plan.py`): 166 pieces on the
+ring's shelf - 55 buildings, 44 road pieces, 6 paved court pieces and 61 decor. That plan sets this 12-piece card
 aside for Gath Wor.
 
 | Piece | Footprint | Count |
@@ -202,11 +202,15 @@ gate decides where the row of houses can begin.
 `carn_town_house_a` 9, `carn_town_house_b` 8, `carn_house_timber_b` 7, `carn_house_timber_c` 3, `carn_house_timber_a`
 1, `carn_dum_storehouse` 4, `carn_town_hut` 3, `carn_dum_farmhouse_2` 1, `carn_barn` 1, `carn_village_farm` 1,
 `carn_dum_barn_2` 1, `carn_town_hall` 1, `carn_dum_barracks` 2, `carn_dum_tower` 2, `carn_hold_mouth` 1 and
-`carn_dum_wall_gate` 1; 38 `carn_road_straight` and 6 `carn_road_cross`; 7 `carn_plaza_spire`, 22
+`carn_dum_wall_gate` 1; 38 `carn_road_straight`, 6 `carn_road_cross` and 6 paved court pieces (`carn_road_court_*`:
+forecourt, neck, gate court, gate approach, the bank lane's mouth, north yard); 7 `carn_plaza_spire`, 22
 `carn_brazier_post`, 8 `carn_banner_post` with 8 `carn_banner`, 7 `carn_bone_pile`, 1 `carn_town_well`, 4
 `carn_trebuchet` and 4 `carn_siege_tower` (three of each in the western siege park). The flat at 136 used is 37,502
-of 61,415 cells (61.1%). Checks: 0 faults; the PSD reads back 162 layers, merged picture the same. `tools/carn_gathwor_java.py` now writes `CarnGathwor.LOTS` - 160 lots, raised graded by `Sites.lots` after Himbar -
-but nothing is seen in a world yet.
+of 61,415 cells (61.1%). Checks: 0 faults; the PSD reads back 167 layers, merged picture the same.
+`tools/carn_gathwor_java.py` writes `CarnGathwor.LOTS` - 166 lots, raised graded by `Sites.lots` after Himbar.
+The owner walked Gath Wor in a world and found the plan's yellow areas - the courts - were bare ground; the 6
+court templates were added and Chapter 2 cleared for a fresh load (backup
+`run/carn-dum-region-backup-2026-12-16-3/`). **Not seen in a world since the courts were added.**
 
 ## The two roads
 

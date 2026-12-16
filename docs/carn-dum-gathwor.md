@@ -40,10 +40,10 @@ mark, on the flat 9 north of the bank's north foot.
 
 ## The dense plan on the sheet, 16 December 2026
 
-`docs/images/carn-dum-gathwor-plan.png` is the plan now: **160 pieces** on that sheet at three pixels a block - **55
-buildings**, **44 road pieces** and **61 decor** (later the same day 6 siege engines joined the decor in the western
-siege park) - on **6 paved courts** of 8,260 cells. It replaces the 12-piece card drawing of the morning. The layered
-file `docs/images/carn-dum-gathwor-true-size.psd` (untracked) holds the same in 162 layers, and
+`docs/images/carn-dum-gathwor-plan.png` is the plan now: **166 pieces** on that sheet at three pixels a block - **55
+buildings**, **44 road pieces**, **6 paved court pieces** and **61 decor** (later the same day 6 siege engines joined
+the decor in the western siege park) - on 8,260 court cells. It replaces the 12-piece card drawing of the morning. The
+layered file `docs/images/carn-dum-gathwor-true-size.psd` (untracked) holds the same in 167 layers, and
 `docs/images/carn-dum-gathwor-plan-overlay.png` is the boxes alone, colour by kind. All three come from
 `tools/carn_gathwor_plan.py`. The icons are `carn_dum_pieces.py --tiles 3` at 100%.
 
@@ -68,16 +68,24 @@ cross streets' straights are turned CLOCKWISE_90 (east-west). The crosses stand 
 | main street M (north) | x 4,497..4,506 by z -7,710..-7,679 | 2 straights (NONE) |
 | the bank's east lane | x 4,548..4,557 by z -7,557..-7,526 | 2 straights (NONE) |
 
-### The paved courts - ground, not pieces - 6 boxes, 8,260 cells
+### The paved courts - 6 pieces, 8,260 cells
 
-| court | box | size | cells |
-| --- | --- | --- | --- |
-| the hold's forecourt | x 4,470..4,562 by z -7,585..-7,558 | 93 by 28 | 2,604 |
-| the forecourt's neck | x 4,497..4,506 by z -7,594..-7,586 | 10 by 9 | 90 |
-| the gate court | x 4,444..4,576 by z -7,521..-7,506 | 133 by 16 | 2,128 |
-| the gate approach | x 4,498..4,534 by z -7,505..-7,480 | 37 by 26 | 962 |
-| the bank lane's mouth | x 4,548..4,557 by z -7,525..-7,522 | 10 by 4 | 40 |
-| the north yard | x 4,445..4,560 by z -7,731..-7,711 | 116 by 21 | 2,436 |
+Six flat paving templates written by `tools/carn_gathwor_paving.py` into
+`src/main/resources/data/tolkienmobs/structure/carndum/`: each is one course of `cobbled_mountain_stone` with a
+one-cell border of `smooth_mountain_stone`, the mod's own stone as the road tiles use. Their names start with
+`carn_road_` (`carn_road_court_*`) so `Sites.lots` lays them as street pieces: deck at 137 over the flat 136, the
+same deck the roads stand on, and decor standing on a court seats on that deck at 137. They were added on
+16 December 2026 after the owner walked Gath Wor: the plan's yellow areas were bare ground, because the plan
+painted them and the table left them out.
+
+| court | template | box | size | cells |
+| --- | --- | --- | --- | --- |
+| the hold's forecourt | `carn_road_court_forecourt` | x 4,470..4,562 by z -7,585..-7,558 | 93 by 28 | 2,604 |
+| the forecourt's neck | `carn_road_court_neck` | x 4,497..4,506 by z -7,594..-7,586 | 10 by 9 | 90 |
+| the gate court | `carn_road_court_gate` | x 4,444..4,576 by z -7,521..-7,506 | 133 by 16 | 2,128 |
+| the gate approach | `carn_road_court_approach` | x 4,498..4,534 by z -7,505..-7,480 | 37 by 26 | 962 |
+| the bank lane's mouth | `carn_road_court_mouth` | x 4,548..4,557 by z -7,525..-7,522 | 10 by 4 | 40 |
+| the north yard | `carn_road_court_yard` | x 4,445..4,560 by z -7,731..-7,711 | 116 by 21 | 2,436 |
 
 The neck joins C1 to the forecourt; the lane's mouth joins the bank's east lane to the gate court; the gate approach
 leads from the gate court to the wall gate.
@@ -159,9 +167,9 @@ leads from the gate court to the wall gate.
   decor 2,255 (1,049 before the siege park), courts 8,260. **Flat at 136 used: 37,502 of 61,415 = 61.1%**; 23,913
   flat cells stay open (courtyards, alleys and the gaps inside the pieces' frames). The old 12-piece plan held 12,825
   cells, 20% of the 63,675 inside the ring.
-- **Read back:** the PSD has **162 layers** on a 1,499 by 1,689 canvas - `00 the shelf, 3 pixels a block`,
-  `00 the paved courts, ground only`, then `001 carn_road_straight 4359,-7620` through `160 ...` - every layer at
-  its own corner and size, and the merged picture is the same to the pixel.
+- **Read back:** the PSD has **167 layers** on a 1,499 by 1,689 canvas - `00 the shelf, 3 pixels a block`, then
+  `001 carn_road_court_forecourt 4470,-7585` through `166 ...` - every layer at its own corner and size, and the
+  merged picture is the same to the pixel.
 
 ### What this plan answers, and what is left open
 
@@ -177,36 +185,45 @@ leads from the gate court to the wall gate.
   CLOCKWISE_90; the other 11 straights are NONE; the 6 crosses are NONE. The siege engines are decor: of the six in
   the west park, two are turned CLOCKWISE_90 and one CLOCKWISE_180; the other three and the north yard's two are
   NONE.
-- **The table is written and wired; nothing is seen in a world yet.** See the table section below.
+- **The table is written and wired; the owner walked the town once, and the 6 courts were added after that walk.**
+  See the table section below.
 
 ## The table, 16 December 2026
 
-`tools/carn_gathwor_java.py` writes `CarnGathwor.LOTS` from the plan's own lists (`ROADS`, `BUILDINGS`, `DECOR`)
-and runs the plan's checks before it writes:
+`tools/carn_gathwor_java.py` writes `CarnGathwor.LOTS` from the plan's own lists (`ROADS`, `COURTS`, `BUILDINGS`,
+`DECOR`) and runs the plan's checks before it writes:
 
     python tools/carn_gathwor_java.py            # write CarnGathwor.java and say what it holds
     python tools/carn_gathwor_java.py --check    # say what it would write, write nothing
 
-**160 lots.** 44 road pieces, 55 buildings, 61 decor, one `CarnUrugarth.Lot` line each: the template, the west
-and north block of its box, and its turn. The table is in the plan's order - roads, buildings, decor - with the
-8 `carn_banner` lots put before their `carn_banner_post` lots, as in `CarnHimbar.LOTS`: a banner sits on its
-post's centre cell, and the post's own centre block and the banner its template carries on top lie over it. The
-pass lays the streets by rank, so every crossing lies over the straight runs it meets.
+**166 lots.** 44 road pieces, 6 paved court pieces, 55 buildings, 61 decor, one `CarnUrugarth.Lot` line each: the
+template, the west and north block of its box, and its turn. The table is in the plan's order - roads, courts,
+buildings, decor - with the 8 `carn_banner` lots put before their `carn_banner_post` lots, as in
+`CarnHimbar.LOTS`: a banner sits on its post's centre cell, and the post's own centre block and the banner its
+template carries on top lie over it. The pass lays the streets by rank, so every crossing lies over the straight
+runs it meets.
 
 **How it stands.** `Sites.scenery` calls `lots(level, player, CarnGathwor.LOTS, true)` after Himbar's table -
 the graded path Himbar uses. The road pieces deck at 137 over the flat's own course 136 (the tile's row 0 is its
 deck); every other piece stands on the lowest ground under its footprint, 136 on the flat. The hold mouth's
 footprint spans the bank (lowest ground 136), so it is seated at 136, its template's air cuts the bank's 801
 cells and its face rises 18 courses to 154; the wall gate stands at 136 on the ring's gate. The pass ignores
-`byHand`, as it does for Urugarth, Himbar and Balchorth. The 6 paved courts are ground the plan paints, not
-pieces: the flat under them stays bare in the world.
+`byHand`, as it does for Urugarth, Himbar and Balchorth. The 6 paved courts are pieces: their templates are
+named `carn_road_court_*`, so the pass lays them as street pieces on the street's deck at 137 (after the road
+pieces by rank, before the buildings and decor), and decor standing on a court then reads the paving course at
+137 as its ground and seats at 137.
 
-**Checks read:** 160 lots from the plan; no template missing; every plan box equals the template's turned
-footprint (9 x 2 x 16 road straight, 10 x 2 x 10 crossing, 34 x 19 x 30 hold mouth, 56 x 15 x 19 wall gate);
-plan check 0 faults; ground 21,440 building cells (20,639 flat, 801 bank), 6,680 road, 2,255 decor, 8,260
-courts; `compileJava` BUILD SUCCESSFUL.
+**Checks read (eighth pass):** 166 lots from the plan; no template missing; every plan box equals the template's
+turned footprint (9 x 2 x 16 road straight, 10 x 2 x 10 crossing, 1 course x court box for the 6 courts,
+34 x 19 x 30 hold mouth, 56 x 15 x 19 wall gate); plan check 0 faults; ground 21,440 building cells (20,639
+flat, 801 bank), 6,680 road, 8,260 court cells, 2,255 decor; PSD read back 167 layers, merged picture the same;
+`compileJava` BUILD SUCCESSFUL.
 
-**Not verified in a world:** the table is written, wired and compiled, but no piece of Gath Wor has been seen
-standing in a world yet. Chapter 2 was cleared on 16 December 2026 after the bank move (backup
-`run/carn-dum-region-backup-2026-12-16-2/`, 12 region files, 2 flag files; contour marks 0, site records 15) for
-a fresh load. The owner will log in, look at the layout and name any adjustments.
+**Not verified in a world since the courts were added.** The owner walked Gath Wor in Chapter 2 and said the
+layout looks good, but the plan's yellow areas - the 6 paved courts - had not generated: they were ground the
+plan painted, not pieces. The 6 court templates were written and added to the table, and Chapter 2 was cleared
+again on 16 December 2026 for a fresh load (backup `run/carn-dum-region-backup-2026-12-16-3/`, 31 region
+files, 2 flag files; site records 184 -> 15 kept, 169 inside the box dropped; contour marks 0). The save was
+cleared so the courts are laid before the decor that stands on them: on the existing save the decor on the
+courts sat at 136 and the new paving at 137 would have cut through it. On the fresh load decor on a court
+reads the paving at 137 and seats there.
