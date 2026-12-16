@@ -209,8 +209,10 @@ longer calls the retired `terraces()`. `ArdaMap.carnMound` has no west fall sinc
 is x 4158..4241 and its terraces rise straight from the pad; `Sites.balchorth` underpins every fixed lot down to the
 lowest ground under its footprint. Chapter 2 is cleared for a fresh load (regions removed on 15 December 2026,
 backup `run/carn-dum-region-backup-2026-12-15-2/`; the clear run again on 16 December 2026 found no region files
-left and made the flag-only backup `run/carn-dum-region-backup-2026-12-16/`). No world look has been made since the
-fixes. Last commit `3c102737` on `main`, not pushed (the west-flank change comes after it).
+left and made the flag-only backup `run/carn-dum-region-backup-2026-12-16/`). **The owner looked at the town in a world on
+16 December 2026 and called it good: imlad Balchorth is locked in.** Its auto-generation was already in place:
+`Sites.tick` -> `Sites.scenery` -> `Sites.balchorth` runs for any world. Commits on `main`, not pushed:
+`3c102737`, then `fa697162` (the west-flank change).
 
 **Commands** (from `TolkienTweaks/`, Python `../.venv-audio/Scripts/python.exe`):
 - `python tools/carn_balchorth_java.py` rewrites `CarnBalchorth.java` from the PSD and runs its checks (233 lots,

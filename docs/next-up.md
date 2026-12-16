@@ -1,3 +1,24 @@
+**Pick up here, 16 December 2026 (third pass): imlad Balchorth is locked in, and Gath Wor's layout is ready for the
+owner's look.** The owner walked Balchorth in Chapter 2 and called it good after the west-flank fix (`fa697162`);
+its auto-generation was already in place (`Sites.scenery` -> `Sites.balchorth`, for every world) and is unchanged.
+For Gath Wor, `tools/carn_gathwor_shelf.py` draws `docs/images/carn-dum-gathwor-shelf.png` from the current
+generator's ground (`ardaSample map` -> `build/gathwor-ground.bin`, untracked; not a save) and rebuilds the ring's
+wall from `Contours`' rules: on this ground the 136 rim traces **1,046 columns**, walked in full, **12 towers**,
+3,707 wall columns, 62,963 blocks inside (60,742 at 136, 2,221 on the bank) - the ring's comment still carries
+2,315 columns and 10 towers from its walk on 11 December 2026, before the pad and bank were reshaped. The 136 rim
+walks round the bank hill's foot too, so the ring lays a wall loop round the bank; its tower at 4,521, -7,489
+pinches the bay inside the ring's gate, and the street's lane steps round the bank's east side (the west side has
+no way through). `tools/carn_gathwor_plan.py` puts the card's 12 pieces on the sheet and writes
+`docs/images/carn-dum-gathwor-plan.png`, `-plan-overlay.png` and `-true-size.psd` (untracked, 14 layers, read
+back): wall gate 4,487,-7,479 (covers the gate 4,515,-7,470); hold mouth 4,484,-7,527 cut into the bank's north
+face (801 cells on the bank, 97 wall columns of the loop's north side covered, beside the loop's tower at
+4,479,-7,522); tower 4,572,-7,540; barracks 4,450,-7,746; 2 storehouses 4,428 and 4,447,-7,593; 5 houses 4,428,
+4,450, 4,472 and 4,513, 4,535,-7,560; farmhouse 4,513,-7,600; street 9 ground boxes, 4,391 cells (gate court, 5
+lane steps, forecourt, main street, cross street). Checks: 0 faults (no overlap, 2 clear of the wall and flat 136
+for every piece but the gate and the hold, street flat and off the wall and pieces). No Java table yet: next, the
+owner edits `docs/images/carn-dum-gathwor-true-size.psd`, then a `carn_gathwor_java.py` writes the table. Full
+notes in `docs/carn-dum-gathwor.md`. **Not seen in a world.**
+
 **Pick up here, 16 December 2026 (second pass): Balchorth's mound has no west flank, and Chapter 2 is cleared for a
 look.** The owner picked option 1. `ArdaMap.carnMound` now starts at x 4158 (`CARN_MOUND_WEST` =
 `CARN_MOUND_STEP_WEST`) and falls on the east and the back only, so the street's east lane (x 4143..4152,

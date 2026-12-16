@@ -1,5 +1,23 @@
 # Tolkien Tweaks — Changelog
 
+- **imlad Balchorth is locked in by the owner's look, and Gath Wor's layout is drawn on the generator's own ground.**
+  The owner walked imlad Balchorth in Chapter 2 on 16 December 2026 and called it good after the west-flank fix of
+  `fa697162`; its auto-generation was already in place (`Sites.tick` -> `Sites.scenery` -> `Sites.balchorth` for
+  any world) and is unchanged. New `tools/carn_gathwor_shelf.py` draws `docs/images/carn-dum-gathwor-shelf.png`
+  from the current generator's ground (`ardaSample map` raster `build/gathwor-ground.bin`, not a save) and
+  rebuilds the ring's wall from `Contours`' rules (shelf 136 stepped in 2, edge, the ring point's piece walked,
+  thickness 3 inward, gate 7, towers on the hundred and beside the gate): the rim traces 1,046 columns, walked in
+  full, 12 towers, 3,707 wall columns, 62,963 blocks inside (60,742 at 136, 2,221 on the bank 137..147). The ring
+  lays a wall loop round the bank hill too, and its tower at 4,521, -7,489 pinches the bay inside the gate. New
+  `tools/carn_gathwor_plan.py` puts the card's 12 pieces on that sheet and writes `docs/images/carn-dum-gathwor-plan.png`,
+  `-plan-overlay.png` and `-true-size.psd` (untracked, 14 layers read back, merged picture the same): wall gate
+  4,487,-7,479 on the gate 4,515,-7,470; hold mouth 4,484,-7,527 cut into the bank's north face (801 cells on the
+  bank, 97 wall columns of the loop's north side covered, against the loop's tower 4,479,-7,522); tower
+  4,572,-7,540; barracks 4,450,-7,746; 2 storehouses 4,428 and 4,447,-7,593; 5 houses 4,428, 4,450, 4,472 and
+  4,513, 4,535,-7,560; farmhouse 4,513,-7,600; 9 street boxes, 4,391 cells. Checks: 0 faults (no overlap; every
+  piece but the gate and the hold is two clear of the wall, flat 136 and inside the ring; gate covered; no tower
+  under the hold; every street cell flat 136, off the wall and off every piece). New `docs/carn-dum-gathwor.md`;
+  `docs/carn-dum-balchorth.md` and `docs/next-up.md` record the owner's OK. **Not seen in a world.**
 - **Balchorth's mound loses its west flank, so the street and forecourt stand on flat ground and the ring wall is
   underpinned down to 140.** By the owner's pick of 16 December 2026 (option 1 of the four put to him after his look
   in a world). `ArdaMap.carnMound` no longer rises west of x 4158: `CARN_MOUND_WEST` is the terraces' own west column
