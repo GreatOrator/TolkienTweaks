@@ -30,6 +30,12 @@ carn_palisade_run  16 by 2 blocks, footprint at 0, 0 in the frame, 32 columns, 2
 carn_plaza_spire  7 by 7 blocks, footprint at 0, 0 in the frame, 49 columns, 24 high
 carn_road_arch_point  16 by 2 blocks, footprint at 0, 0 in the frame, 32 columns, 7 high
 carn_road_corner  10 by 10 blocks, footprint at 0, 0 in the frame, 80 columns, 2 high
+carn_road_court_approach  37 by 26 blocks, footprint at 0, 0 in the frame, 962 columns, 1 high
+carn_road_court_forecourt  93 by 28 blocks, footprint at 0, 0 in the frame, 2604 columns, 1 high
+carn_road_court_gate  133 by 16 blocks, footprint at 0, 0 in the frame, 2128 columns, 1 high
+carn_road_court_mouth  10 by 4 blocks, footprint at 0, 0 in the frame, 40 columns, 1 high
+carn_road_court_neck  10 by 9 blocks, footprint at 0, 0 in the frame, 90 columns, 1 high
+carn_road_court_yard  116 by 21 blocks, footprint at 0, 0 in the frame, 2436 columns, 1 high
 carn_road_cross  10 by 10 blocks, footprint at 0, 0 in the frame, 88 columns, 2 high
 carn_road_steps  10 by 6 blocks, footprint at 0, 0 in the frame, 52 columns, 7 high
 carn_road_straight  10 by 16 blocks, footprint at 0, 0 in the frame, 128 columns, 2 high
