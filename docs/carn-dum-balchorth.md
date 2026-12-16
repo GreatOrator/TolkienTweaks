@@ -200,3 +200,81 @@ new ring (east foot still 4241). Chapter 2 was cleared for a fresh load: the 33 
   forecourt slab's south edge. Options: drop the west flank and underpin the ring wall; shorten the flank to
   x 4153..4158; or reroute the lane west (it would collide with the storehouses). The owner's pick is wanted.
 **Not verified in a world.**
+
+## Picking this up later (state after 16 December 2026)
+
+**Where it stands.** `CarnBalchorth.LOTS` has 233 lots, written from the layered file by
+`tools/carn_balchorth_java.py`. `Sites.balchorth` lays them; `Sites.scenery` calls it after the other tables and no
+longer calls the retired `terraces()`. `ArdaMap.carnMound` still has its west fall (x 4138..4157). Chapter 2 is
+cleared for a fresh load (backup `run/carn-dum-region-backup-2026-12-15-2/`). No world look has been made since the
+fixes. Last commit `3c102737` on `main`, not pushed.
+
+**Commands** (from `TolkienTweaks/`, Python `../.venv-audio/Scripts/python.exe`):
+- `python tools/carn_balchorth_java.py` rewrites `CarnBalchorth.java` from the PSD and runs its checks (233 lots,
+  `STREET_PIECES` against the paint). `--check` writes nothing.
+- `./gradlew compileJava -x createMinecraftArtifacts --console=plain` compiles.
+- `python .build/clear_carn_dum.py` clears the 12 regions of r.7..r.9 by -17..-14 (region, entities, poi) and resets
+  `contour_marks.dat` and `sites.dat`; it refuses while the game holds `session.lock`, backs up first to
+  `run/carn-dum-region-backup-<date>/` (then `-2`, `-3`... on the same day) and reads both flags back.
+- The helpers in `.build/` stay untracked: `clear_carn_dum.py`, `fix_balchorth_psd_doors.py`,
+  `patch_balchorth_lift.py`, `update_docs_balchorth2.py`, `update_docs_balchorth3.py`, and the PSD backups
+  `.build/backup-2026-12-15-1944-psd-doors/` (the file before the door fix, 196 layers) and
+  `.build/backup-2026-12-15-1751-psd/` (before the snap).
+
+**Clear the save after any table change.** `sites.dat` keeps a record per laid lot keyed
+`lot:<structure>:<west>,<north>:<turn>`; a recorded lot is skipped, so a changed base or lift will not apply, and the
+blocks of a moved or removed lot (the old stairs, the two wall copies, the old bone piles) stay in the chunks. Clear
+and reload. After the clear `contour_marks.dat` holds 0 lines and `sites.dat` 15 records (the ones outside the box).
+
+**The layered file.** `docs/images/carn-dum-balchorth-true-size.psd` is untracked and holds 194 layers. On 16
+December 2026 `.build/fix_balchorth_psd_doors.py` moved s02 to 4218,-7574, s03 to 4158,-7547 and w35 to 4200,-7568,
+and removed the layers `w35 carn_terrace_wall 4200,-7568 copy` and `w36 carn_terrace_wall 4165,-7541 copy`. For
+psd-tools: `layer.offset` moves the layer but not its mask; the masks are all white and the tool shifts
+`layer.mask._data.left/top/right/bottom` by the same delta, or `layer.composite()` loses the moved columns.
+
+**Stair doors on the mound.** Front z -7568..-7566: walls at 4158, 4172, 4186, 4200 (4200..4217) and stair s02 at
+4218..4224 (east jamb is the ring wall 4225..4227). Front z -7541..-7539: walls at 4165, 4179, 4193, 4207 and stair
+s03 at 4158..4164 (west jamb is the ring wall 4155..4157). Each stair is 7 x 9, base L-7 (s02 149, s03 155), flush
+with its wall face.
+
+**The flat street.** `STREET_PIECES` in `tools/carn_balchorth_java.py`: 30 pieces (24 `carn_road_straight`, 4
+`carn_road_corner`, 2 `carn_road_t`) at deck 140, sorted by rank before the forecourt slabs. Lanes: east lane
+x 4143..4152 z -7614..-7557 (3 straights and a corner); jog z -7566..-7557 x 4119..4152 (1 straight and 2 corners);
+west lane x 4119..4128 z -7566..-7425 (8 straights); cross streets z -7537..-7528 and -7484..-7475 x 4033..4128
+(5 straights each and a T at 4113, stub 4113..4118); jog z -7434..-7425 x 4119..4154; gate lane x 4145..4154
+z -7434..-7409. Template turns (top-down, north up): corner NONE joins north and west, CLOCKWISE_90 north and east,
+CLOCKWISE_180 south and east, COUNTERCLOCKWISE_90 south and west; T NONE is the north-south run with a 6-block stub
+east and CLOCKWISE_180 the same with the stub west; straight NONE is north-south (10 x 16) and CLOCKWISE_90
+east-west. The 5 flat `carn_road_arch_point` lots stand over the west lane (rank 5, after the straights);
+`carn_gate_green` lies over the street's south end; the forecourt slab at 4143,-7628 overlaps the first straight by
+2 rows and lays after it. The paint is drawn dark edge, empty block, 6 fill, empty block, dark edge, and sits 1 px
+off the block grid on some strips (369 fringe blocks, 109 empty gap blocks inside the pieces); the generator checks
+the pieces against it.
+
+**The three seats.** `CarnBalchorth.Lot` is `(structure, west, north, turn, base, lift)` with 4- and 5-arg
+constructors. `Sites.balchorth` takes `base` (written or the `groundSpan` low), adds `lot.lift()` and calls `lay` with
+`groundAt = base`, so a lifted ground lot gets no underpin. Values: the 8 `carn_bone_pile` lots `GROUND, 1` (the
+pile's own blocks are template y=0); `carn_town_well` at 4211,-7613 base 143 (terrace 144 less 1; its grass floor is
+template y=1); `carn_hold_mouth` at 4175,-7507 base 169 (top terrace 168 plus 1; its cobble floor is template y=0).
+
+**The mound's west slope and the street (open, the owner's pick).** `ArdaMap.carnMound` rises ground for
+x 4138..4241, z -7622..-7457 (west foot `CARN_MOUND_WEST` 4158 - 20 = 4138; terraces x 4158..4224; east foot 4241;
+back `CARN_MOUND_SOUTH` -7457). The street's east lane (x 4143..4152, z -7614..-7557), the east end of the jog
+(x 4138..4152, z -7566..-7557) and the south 7 rows of the forecourt slab at 4143,-7628 (z -7619..-7613) lie under
+that slope, 1 to 8 courses above their deck 140. Ideas:
+1. Drop the west fall: let the raised ground start at 4158 (box west 4158, the fall on the east only). The west ring
+   wall at 4155..4157 becomes the face; for its higher walls (bases 150, 156, 162) pass the measured ground as
+   `groundAt` in `Sites.balchorth` so `lay` underpins the base down to 140 (`underpin`/`fillColumn` fill each column
+   with the ground's own block). Front walls and stairs then keep zero layers because their base equals their local
+   ground (check each: stairs s01 143 on ground 144, s02 149 on 150, s03 155 on 156, s04 161 on 162, s05 137 on 140;
+   fronts 144, 150, 156, 162 on the same). The terrain cliff at x 4158 is hidden by the walls (wall top L+2). Clear
+   the chunks again.
+2. Keep a slope but short: run the west fall over about 5 blocks (foot about 4153); the street stays flat, the slope
+   is steep and hides the wall's lower courses.
+3. Reroute the lane west of 4138: collides with the storehouses (x 4127..4142) and the timber row (4129..4148).
+4. Run the lane on the slope: not recommended.
+
+**Still open from earlier.** 3 `carn_dum_storehouse` and 1 `carn_barrow` are mirrored in the PSD and laid at
+`Rotation.NONE`; the 2 wight barrows on the top terrace (4209,-7493, 4158,-7493) are laid as drawn; the old card's
+siege-tower row, trebuchet row, 5 street arches, timber row, `gate_green` and hold mouth (moved to the top terrace)
+are in the table because they are in the PSD. **Not seen in a world since the fixes.**

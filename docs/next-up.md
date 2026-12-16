@@ -9,6 +9,10 @@ backup `run/carn-dum-region-backup-2026-12-15-2/`. **Not seen in a world.** Open
 (x 4138..4157): ideas are (1) drop the west flank so the mound's west face is the ring wall at 4155..4157 with the
 higher walls underpinned down to 140, (2) keep the flank but run it only from about x 4153 to 4158, (3) reroute the
 lane west of the flank foot (collides with the storehouses and timber row). The owner has to pick one.
+To resume: `python tools/carn_balchorth_java.py`, then
+`./gradlew compileJava -x createMinecraftArtifacts --console=plain`, then `.build/clear_carn_dum.py` (the game must be
+closed; it backs up to a new `run/carn-dum-region-backup-<date>[-n]/` first) - clear the save after any table change.
+Full notes, the mound options and the resume steps are in `docs/carn-dum-balchorth.md` under "Picking this up later".
 **Pick up here, 15 December 2026 (night): imlad Balchorth is in worldgen and Chapter 2 is cleared for a load.**
 `tools/carn_balchorth_java.py` wrote `CarnBalchorth.LOTS` - 205 lots from the finished PSD: the flat and outside's
 old pieces (78), the forecourt slabs (6) and the mound town (127: 45 terrace walls, 4 corners, 5 terrace stairs, 8
