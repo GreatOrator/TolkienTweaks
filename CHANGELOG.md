@@ -1,5 +1,26 @@
 # Tolkien Tweaks — Changelog
 
+- **The iron roads keep the kerb and gutter, the arch point is 12 wide, and the iron pieces have plan
+  icons.** The owner corrected the 6-wide cut on 15 December 2026: the kerb and the drain gutter stay,
+  and the two cobbled paving lanes on each side of the worn stone come out instead. `tools/carn_road_iron.py`
+  now cuts the iron copies lane by lane, so a 6-wide section reads kerb, gutter, worn stone, worn stone,
+  gutter, kerb, with the kerb slab caps at row 1: `carn_road_straight_iron.nbt` 6 x 2 x 16 (128 cells),
+  `carn_road_corner_iron.nbt` 6 x 2 x 6 (48), `carn_road_cross_iron.nbt` 6 x 2 x 6 (40),
+  `carn_road_t_iron.nbt` 12 x 2 x 12 (138; the branch's cobble rows 5, 6, 9, 10 come out),
+  `carn_road_steps_iron.nbt` 6 x 7 x 6 (126, the six stair treads) and `carn_road_arch_point_iron.nbt`
+  12 x 16 x 2 (140): the 2-wide posts stay at both edges, the arch top folds from 14 columns to 10, the
+  opening is 8 wide, and the two lanterns hang at x 2 and 9. **Read back:** each file matches its cut
+  source with only the stone swapped; the straight, corner, T and cross open edges all match the
+  straight's 6-wide section; the arch is symmetric with an 8-wide opening. **Not seen in a world.**
+- **The six iron road pieces have plan icons at three pixels a block.** `tools/carn_road_icons.py` draws
+  unlabelled PNGs in `docs/images/carn-dum-tiles/`: `carn_road_straight_iron.png` (18 x 48 px),
+  `carn_road_corner_iron.png`, `carn_road_cross_iron.png`, `carn_road_steps_iron.png` and
+  `carn_road_arch_point_iron.png` (36 x 6 px), each the template's own frame, north up, seen from above.
+  The plan colours show the pale kerb cap, dark gutter, light worn stone, cobble and mossy cobble, six
+  shaded risers for the steps and wood, bars and fangorn stairs for the arch. They sit at the Balchorth
+  PSD's 3-pixel grid, so one pasted at 100% lands on a block. `docs/images/carn-iron-road-icons.png` is
+  the sheet of all six at three times the icon size. **Looked at:** the sheet was viewed and the six
+  icons' cells checked against their templates. **Not seen in a PSD:** none is pasted yet.
 - **The six iron road pieces are cut from 10 wide to 6.** The owner asked for this on 15 December 2026:
   the 10-wide pieces leave no room on the terrace. `tools/carn_road_iron.py` now trims each iron copy to the
   middle two lines of stone and removes the two outer columns on each side of every arm:

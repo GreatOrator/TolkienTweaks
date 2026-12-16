@@ -761,6 +761,19 @@ all along and its east branch x 8..13 across rows z 5..10. `carn_road_arch_point
 surface and stays 16 by 16 by 2 (160 cells). The mountain-stone originals stay 10 wide. Each file was read
 back against its trimmed source, and every open edge of the four flat pieces is 6 wide with the worn stone
 in the middle two cells. **Not seen in a world:** old 10-wide copies already placed keep their size.
+**Iron roads recut with kerb and gutter, arch narrowed, icons drawn, 15 December 2026.** The owner kept
+the kerb and the gutter and took out the cobbled paving lanes instead, so the 6-wide iron road reads kerb,
+gutter, worn stone, worn stone, gutter, kerb. `tools/carn_road_iron.py` cuts the iron copies lane by lane:
+`carn_road_straight_iron.nbt` 6 by 2 by 16 (128 cells), `carn_road_corner_iron.nbt` 6 by 2 by 6 (48),
+`carn_road_cross_iron.nbt` 6 by 2 by 6 (40), `carn_road_t_iron.nbt` 12 by 2 by 12 (138, its branch's cobble
+rows 5, 6, 9 and 10 cut out), `carn_road_steps_iron.nbt` 6 by 7 by 6 (126) and `carn_road_arch_point_iron.nbt`
+12 by 16 by 2 (140: the two 2-wide posts stay at the edges, the arch top folds from 14 columns to 10, the
+opening is 8 wide, the lanterns hang at x 2 and 9). The kerb slab caps stay at row 1. The mountain-stone
+originals stay 10 wide. `tools/carn_road_icons.py` draws a plan icon for each iron piece at three pixels a
+block, two cells of frame per block and a see-through background, into `docs/images/carn-dum-tiles/`
+(`carn_road_*_iron.png`), plus the sheet `docs/images/carn-iron-road-icons.png`. Each file was read back and
+the open edges of the straight, corner, T and cross checked against the straight's section. **Not seen in a
+world or a PSD.**
 ## What is not known
 
 - **The heights are the drawing's, not a world's.** Every number here is `arda_ground` reading `arda.png`; no

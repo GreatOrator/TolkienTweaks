@@ -1,3 +1,11 @@
+**Pick up here, 15 December 2026 (night): the iron roads keep the kerb and gutter, the arch is 12 wide, and
+the icons are in `docs/images/carn-dum-tiles/`.** `tools/carn_road_iron.py` cuts the iron copies from the 10-wide
+mountain-stone sources by lane: kerb (0), gutter (1), worn stone (4, 5), gutter (8), kerb (9) become columns
+0..5, so `carn_road_straight_iron.nbt` is 6 x 2 x 16 (128 cells), `_corner_iron` and `_cross_iron` 6 x 2 x 6 (48
+and 40), `_t_iron` 12 x 2 x 12 (138) and `_steps_iron` 6 x 7 x 6 (126); the arch point is 12 x 16 x 2 (140) with
+its 2-wide posts, an 8-wide opening and the lanterns at x 2 and 9. The cobble lanes are gone, the kerb slab caps
+stay at row 1. `tools/carn_road_icons.py` wrote `carn_road_*_iron.png` (3 px/block, transparent, template frame)
+and the sheet `docs/images/carn-iron-road-icons.png`. **Not seen in a world or a PSD.**
 **Pick up here, 15 December 2026 (night): the iron road pieces are 6 wide now.** `tools/carn_road_iron.py`
 cut the iron copies down from the 10-wide mountain-stone sources: `carn_road_straight_iron.nbt` 6 x 2 x 16,
 `carn_road_corner_iron.nbt` 6 x 2 x 6, `carn_road_t_iron.nbt` 12 x 2 x 12, `carn_road_cross_iron.nbt` 6 x 2 x 6,
