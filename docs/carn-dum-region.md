@@ -751,6 +751,16 @@ they are. Each copy was read back and compared with its source: same box, same c
 stone changed, and every name is registered. **Not seen in a world:** none is placed.
 
 
+**Iron roads cut to 6 wide, 15 December 2026.** The owner asked for the iron roads to be cut down from 10
+wide to 6, keeping the middle two lines of stone and removing the two outer columns on each side, so the
+terrace has room beside them. `tools/carn_road_iron.py` now writes `carn_road_straight_iron.nbt` 6 by 2 by
+16 (96 cells), `carn_road_corner_iron.nbt` 6 by 2 by 6 (36), `carn_road_t_iron.nbt` 12 by 2 by 12 (108),
+`carn_road_cross_iron.nbt` 6 by 2 by 6 (36) and `carn_road_steps_iron.nbt` 6 by 7 by 6 (126); the kerb and
+drain columns are cut away, so the four flat pieces are one course at y 0. The T keeps its main run x 2..7
+all along and its east branch x 8..13 across rows z 5..10. `carn_road_arch_point_iron.nbt` is not a road
+surface and stays 16 by 16 by 2 (160 cells). The mountain-stone originals stay 10 wide. Each file was read
+back against its trimmed source, and every open edge of the four flat pieces is 6 wide with the worn stone
+in the middle two cells. **Not seen in a world:** old 10-wide copies already placed keep their size.
 ## What is not known
 
 - **The heights are the drawing's, not a world's.** Every number here is `arda_ground` reading `arda.png`; no

@@ -1,3 +1,10 @@
+**Pick up here, 15 December 2026 (night): the iron road pieces are 6 wide now.** `tools/carn_road_iron.py`
+cut the iron copies down from the 10-wide mountain-stone sources: `carn_road_straight_iron.nbt` 6 x 2 x 16,
+`carn_road_corner_iron.nbt` 6 x 2 x 6, `carn_road_t_iron.nbt` 12 x 2 x 12, `carn_road_cross_iron.nbt` 6 x 2 x 6,
+`carn_road_steps_iron.nbt` 6 x 7 x 6; `carn_road_arch_point_iron.nbt` stays 16 x 16 x 2. The middle two worn
+lines stay the middle of each arm; the kerb and drain columns are gone, so the four flat pieces are one
+course. The mountain-stone pieces are still 10 wide. Old 10-wide iron pieces already placed in a world
+were not touched. **Not seen in a world.**
 **Pick up here, 15 December 2026 (evening): the town roads now lay in rank order, and Himbar's missing
 crossings are repaired on the next look.** `Sites.java`: `roadRank` (straight 0, corner 1, T 2, cross 3, steps 4,
 arch point 5) sorts the street in `lots()` and `regrade()`; `underLaid` holds a junction until the lower road

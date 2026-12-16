@@ -1,5 +1,18 @@
 # Tolkien Tweaks — Changelog
 
+- **The six iron road pieces are cut from 10 wide to 6.** The owner asked for this on 15 December 2026:
+  the 10-wide pieces leave no room on the terrace. `tools/carn_road_iron.py` now trims each iron copy to the
+  middle two lines of stone and removes the two outer columns on each side of every arm:
+  `carn_road_straight_iron.nbt` 6 x 2 x 16 (96 cells), `carn_road_corner_iron.nbt` 6 x 2 x 6 (36),
+  `carn_road_t_iron.nbt` 12 x 2 x 12 (108; main run x 2..7 all along, east branch x 8..13 across rows
+  z 5..10), `carn_road_cross_iron.nbt` 6 x 2 x 6 (36) and `carn_road_steps_iron.nbt` 6 x 7 x 6 (126). The
+  kerbs and drain stairs sat in the removed columns, so the four flat pieces are one course (y 0) with the
+  worn `iron_stone` lines in the middle two cells of each arm and no slabs or stairs left. The
+  mountain-stone pieces stay 10 wide, and `carn_road_arch_point_iron.nbt` stays 16 x 16 x 2 (160 cells)
+  because it is not a road surface. **Read back:** each written file matches its trimmed source with only
+  the stone swapped; every open edge of the straight, corner, cross and T is 6 wide with the worn stone in
+  the middle two cells, so the pieces join. **Not seen in a world:** none is placed; 10-wide copies already
+  placed in a world keep their size.
 - **Town roads lay in one order, and every junction stays on top.** `Sites.java` now ranks road pieces
   straight (0), corner (1), T (2), cross (3), steps (4), arch point (5) in `roadRank`, and both `lots()` and
   `regrade()` work in that order whatever order the table is written in; pieces at one rank keep the table's
