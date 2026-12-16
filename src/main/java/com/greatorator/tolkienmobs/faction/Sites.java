@@ -2612,10 +2612,11 @@ public final class Sites extends SavedData {
      * The table is read in its own order: the mound's streets first, by rank, so a junction lies over the straight
      * runs it meets, and then the rest in the file's own layer order, so a stair or a wall lies over what the file
      * draws under it. A lot with a written course stands at that course - the mound's walls base L-6, its terrace
-     * stairs base L-7, its road decks at L and its wall-top stairs at lower L+2 - and a lot marked
-     * {@link CarnBalchorth#GROUND} is seated on the lowest ground under its own footprint, as Urugarth's and
-     * Himbar's lots are. Nothing is moved, turned or skipped for standing into something else: the file is the
-     * answer, and a fault in it is the owner's to trim on the drawing.
+     * stairs base L-7, its road decks at L, its wall-top stairs at lower L+2, and the flat's street and forecourt
+     * slabs at 140 - and a lot marked {@link CarnBalchorth#GROUND} is seated on the lowest ground under its own
+     * footprint, as Urugarth's and Himbar's lots are; the lot's lift then raises it by that many courses, which is
+     * the one course the bone piles stand over the ground they sit on. Nothing is moved, turned or skipped for
+     * standing into something else: the file is the answer, and a fault in it is the owner's to trim on the drawing.
      * <p>
      * Like {@link #lots} this pass ignores {@link #byHand}: the box round Angmar keeps the other passes out while
      * the layout is the owner's, and Balchorth's layout is now this table.
@@ -2640,6 +2641,7 @@ public final class Sites extends SavedData {
                 if (span == null) continue;
                 base = span[0];
             }
+            base += lot.lift();
             BlockPos corner = new BlockPos(lot.west(), base, lot.north());
             if (lay(level, lot.structure(), piece, corner, lot.turn(), UNDERPIN_MAX, false, base)) {
                 SITES.put(key, new Site(key, level.dimension(), corner, lot.structure(),

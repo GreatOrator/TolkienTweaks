@@ -7,16 +7,20 @@ import net.minecraft.world.level.block.Rotation;
  * imlad Balchorth, piece by piece, as the owner left it in the layered file on 15 December 2026.
  * <p>
  * The layout is the finished layered file, {@code docs/images/carn-dum-balchorth-true-size.psd}: the old card's
- * pieces on the flat, the forecourt slabs, and the mound town on the wall plan of {@code tools/carn_mound_wall_circuit.py}.
+ * pieces on the flat, the flat's own street (painted on the file as two layers and tiled here as road pieces),
+ * the forecourt slabs, and the mound town on the wall plan of {@code tools/carn_mound_wall_circuit.py}.
  * {@code tools/carn_balchorth_java.py} reads every piece layer of it, names the piece and its turn by its icon,
  * snaps loose pieces to the block grid, and writes this table.
  * <p>
- * A lot is the block of the piece's west and north corner, the turn it takes there, and the course its lowest
- * layer stands on: the mound's walls, stairs and streets stand at fixed heights from the plan's rule - ring walls
- * base L-6, terrace stairs base L-7, road deck L, wall-top stairs base lower L+2 - and every other piece stands on
- * its own ground ({@link CarnBalchorth#GROUND}), the way Urugarth's and Himbar's tables do.
+ * A lot is the block of the piece's west and north corner, the turn it takes there, the course its lowest layer
+ * stands on and the courses it is lifted by: the mound's walls, stairs and streets stand at fixed heights from the
+ * plan's rule - ring walls base L-6, terrace stairs base L-7, road deck L, wall-top stairs base lower L+2 - and the
+ * flat's street and the forecourt slabs at 140; every other piece stands on its own ground
+ * ({@link CarnBalchorth#GROUND}), the way Urugarth's and Himbar's tables do. Three seats are set from the owner's
+ * look at the town: the bone piles stand one course over their ground (a pile sits on the ground, not in it), the
+ * well drops one course into its terrace, and the hold mouth on the top terrace rises one course over it.
  * <p>
- * The table is in the order the pass lays it: the mound's streets first, by rank, so a junction lies over the
+ * The table is in the order the pass lays it: the streets first, by rank, so a junction lies over the
  * straight runs it meets, and then the rest in the file's own layer order, so a stair or a wall lies over what
  * the file draws under it.
  */
@@ -26,54 +30,54 @@ public final class CarnBalchorth {
     public static final int GROUND = Integer.MIN_VALUE;
 
     /**
-     * One piece of Balchorth: its template, the west and north block of its box, its turn, and the course its
-     * lowest layer stands on - {@link #GROUND} for a piece seated on its own ground.
+     * One piece of Balchorth: its template, the west and north block of its box, its turn, the course its lowest
+     * layer stands on - {@link #GROUND} for a piece seated on its own ground - and the courses it is lifted by.
      */
-    public record Lot(String structure, int west, int north, Rotation turn, int base) {
-        /** A piece on its own ground, which is every piece the owner has not fixed to a course. */
+    public record Lot(String structure, int west, int north, Rotation turn, int base, int lift) {
+        /** A piece on its own ground at its own course. */
         public Lot(String structure, int west, int north, Rotation turn) {
-            this(structure, west, north, turn, GROUND);
+            this(structure, west, north, turn, GROUND, 0);
+        }
+
+        /** A piece at a written course. */
+        public Lot(String structure, int west, int north, Rotation turn, int base) {
+            this(structure, west, north, turn, base, 0);
         }
     }
 
-    /** Balchorth's 205 pieces, streets first by rank and the rest in the file's order. */
+    /** Balchorth's 233 pieces, streets first by rank and the rest in the file's order. */
     public static final List<Lot> LOTS = List.of(
-            new Lot("tolkienmobs:carndum/carn_road_straight", 4182, -7638, Rotation.CLOCKWISE_90, 140),
-            new Lot("tolkienmobs:carndum/carn_road_straight", 4166, -7638, Rotation.CLOCKWISE_90, 140),
-            new Lot("tolkienmobs:carndum/carn_road_straight", 4143, -7628, Rotation.NONE, 140),
-            new Lot("tolkienmobs:carndum/carn_road_straight", 4153, -7638, Rotation.CLOCKWISE_90, 140),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4200, -7619, Rotation.NONE, 144),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4182, -7607, Rotation.CLOCKWISE_90, 144),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4184, -7607, Rotation.CLOCKWISE_90, 144),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4182, -7592, Rotation.CLOCKWISE_90, 150),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4198, -7592, Rotation.CLOCKWISE_90, 150),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4200, -7592, Rotation.CLOCKWISE_90, 150),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4200, -7553, Rotation.CLOCKWISE_90, 156),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4184, -7553, Rotation.CLOCKWISE_90, 156),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4168, -7553, Rotation.CLOCKWISE_90, 156),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4167, -7553, Rotation.CLOCKWISE_90, 156),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4166, -7538, Rotation.CLOCKWISE_90, 162),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4170, -7538, Rotation.CLOCKWISE_90, 162),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4197, -7538, Rotation.CLOCKWISE_90, 162),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4188, -7535, Rotation.NONE, 162),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4209, -7538, Rotation.CLOCKWISE_90, 162),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4216, -7590, Rotation.NONE, 150),
-            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4216, -7565, Rotation.NONE, 156),
-            new Lot("tolkienmobs:carndum/carn_road_corner", 4198, -7638, Rotation.COUNTERCLOCKWISE_90, 140),
-            new Lot("tolkienmobs:carndum/carn_road_corner", 4143, -7638, Rotation.CLOCKWISE_180, 140),
-            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4200, -7607, Rotation.NONE, 144),
-            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4176, -7607, Rotation.CLOCKWISE_180, 144),
-            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4161, -7553, Rotation.CLOCKWISE_180, 156),
-            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4176, -7592, Rotation.CLOCKWISE_90, 150),
-            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4216, -7592, Rotation.COUNTERCLOCKWISE_90, 150),
-            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4216, -7553, Rotation.NONE, 156),
-            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4161, -7538, Rotation.CLOCKWISE_90, 162),
-            new Lot("tolkienmobs:carndum/carn_road_t_iron", 4185, -7538, Rotation.CLOCKWISE_90, 162),
-            new Lot("tolkienmobs:carndum/carn_road_arch_point_iron", 4185, -7524, Rotation.NONE, 162),
-            new Lot("tolkienmobs:carndum/carn_road_arch_point_iron", 4213, -7563, Rotation.NONE, 156),
-            new Lot("tolkienmobs:carndum/carn_road_arch_point_iron", 4213, -7578, Rotation.NONE, 150),
-            new Lot("tolkienmobs:carndum/carn_road_arch_point_iron", 4197, -7617, Rotation.NONE, 144),
-            new Lot("tolkienmobs:carndum/carn_hold_mouth", 4175, -7507, Rotation.NONE),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4143, -7614, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4143, -7598, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4143, -7582, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4129, -7566, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4119, -7556, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4119, -7540, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4119, -7524, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4119, -7508, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4119, -7492, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4119, -7476, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4119, -7460, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4119, -7444, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4033, -7537, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4049, -7537, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4065, -7537, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4081, -7537, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4097, -7537, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4033, -7484, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4049, -7484, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4065, -7484, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4081, -7484, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4097, -7484, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4129, -7434, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4145, -7424, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_corner", 4143, -7566, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_corner", 4119, -7566, Rotation.CLOCKWISE_180, 140),
+            new Lot("tolkienmobs:carndum/carn_road_corner", 4119, -7434, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_corner", 4145, -7434, Rotation.COUNTERCLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_t", 4113, -7540, Rotation.CLOCKWISE_180, 140),
+            new Lot("tolkienmobs:carndum/carn_road_t", 4113, -7487, Rotation.CLOCKWISE_180, 140),
+            new Lot("tolkienmobs:carndum/carn_hold_mouth", 4175, -7507, Rotation.NONE, 169),
             new Lot("tolkienmobs:carndum/carn_dum_tower", 4095, -7448, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_house_timber_b", 4129, -7555, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_house_timber_b", 4129, -7539, Rotation.NONE),
@@ -103,12 +107,12 @@ public final class CarnBalchorth {
             new Lot("tolkienmobs:carndum/carn_dum_house", 4098, -7505, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_brazier_post", 4118, -7538, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_brazier_post", 4129, -7556, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_bone_pile", 4283, -7428, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_bone_pile", 4297, -7420, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_bone_pile", 4311, -7401, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_bone_pile", 4283, -7394, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_bone_pile", 4322, -7385, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_bone_pile", 4322, -7432, Rotation.NONE),
+            new Lot("tolkienmobs:carndum/carn_bone_pile", 4283, -7428, Rotation.NONE, GROUND, 1),
+            new Lot("tolkienmobs:carndum/carn_bone_pile", 4297, -7420, Rotation.NONE, GROUND, 1),
+            new Lot("tolkienmobs:carndum/carn_bone_pile", 4311, -7401, Rotation.NONE, GROUND, 1),
+            new Lot("tolkienmobs:carndum/carn_bone_pile", 4283, -7394, Rotation.NONE, GROUND, 1),
+            new Lot("tolkienmobs:carndum/carn_bone_pile", 4322, -7385, Rotation.NONE, GROUND, 1),
+            new Lot("tolkienmobs:carndum/carn_bone_pile", 4322, -7432, Rotation.NONE, GROUND, 1),
             new Lot("tolkienmobs:carndum/carn_brazier_post", 4118, -7474, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_brazier_post", 4118, -7485, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_brazier_post", 4129, -7435, Rotation.NONE),
@@ -144,6 +148,12 @@ public final class CarnBalchorth {
             new Lot("tolkienmobs:carndum/carn_wight_barrow", 4265, -7384, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_wight_barrow", 4209, -7493, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_wight_barrow", 4158, -7493, Rotation.NONE),
+            new Lot("tolkienmobs:carndum/carn_road_corner", 4198, -7638, Rotation.COUNTERCLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4182, -7638, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4166, -7638, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4143, -7628, Rotation.NONE, 140),
+            new Lot("tolkienmobs:carndum/carn_road_straight", 4153, -7638, Rotation.CLOCKWISE_90, 140),
+            new Lot("tolkienmobs:carndum/carn_road_corner", 4143, -7638, Rotation.CLOCKWISE_180, 140),
             new Lot("tolkienmobs:carndum/carn_wight_barrow", 4328, -7384, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_wight_barrow", 4266, -7447, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_wight_barrow", 4328, -7447, Rotation.NONE),
@@ -198,10 +208,8 @@ public final class CarnBalchorth {
             new Lot("tolkienmobs:carndum/carn_terrace_wall", 4158, -7568, Rotation.NONE, 150),
             new Lot("tolkienmobs:carndum/carn_terrace_wall", 4172, -7568, Rotation.NONE, 150),
             new Lot("tolkienmobs:carndum/carn_terrace_wall", 4186, -7568, Rotation.NONE, 150),
-            new Lot("tolkienmobs:carndum/carn_terrace_wall", 4207, -7568, Rotation.NONE, 150),
-            new Lot("tolkienmobs:carndum/carn_terrace_wall", 4201, -7568, Rotation.NONE, 150),
+            new Lot("tolkienmobs:carndum/carn_terrace_wall", 4200, -7568, Rotation.NONE, 150),
             new Lot("tolkienmobs:carndum/carn_terrace_wall", 4165, -7541, Rotation.NONE, 156),
-            new Lot("tolkienmobs:carndum/carn_terrace_wall", 4158, -7541, Rotation.NONE, 156),
             new Lot("tolkienmobs:carndum/carn_town_hut", 4161, -7565, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_town_hut", 4163, -7592, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_town_hut", 4176, -7586, Rotation.NONE),
@@ -223,6 +231,35 @@ public final class CarnBalchorth {
             new Lot("tolkienmobs:carndum/carn_town_hut", 4158, -7532, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_town_hut", 4171, -7532, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_town_hut", 4212, -7532, Rotation.NONE),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4200, -7619, Rotation.NONE, 144),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4182, -7607, Rotation.CLOCKWISE_90, 144),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4184, -7607, Rotation.CLOCKWISE_90, 144),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4182, -7592, Rotation.CLOCKWISE_90, 150),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4198, -7592, Rotation.CLOCKWISE_90, 150),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4200, -7592, Rotation.CLOCKWISE_90, 150),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4200, -7553, Rotation.CLOCKWISE_90, 156),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4184, -7553, Rotation.CLOCKWISE_90, 156),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4168, -7553, Rotation.CLOCKWISE_90, 156),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4167, -7553, Rotation.CLOCKWISE_90, 156),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4166, -7538, Rotation.CLOCKWISE_90, 162),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4170, -7538, Rotation.CLOCKWISE_90, 162),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4197, -7538, Rotation.CLOCKWISE_90, 162),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4188, -7535, Rotation.NONE, 162),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4209, -7538, Rotation.CLOCKWISE_90, 162),
+            new Lot("tolkienmobs:carndum/carn_road_t_iron", 4185, -7538, Rotation.CLOCKWISE_90, 162),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4216, -7590, Rotation.NONE, 150),
+            new Lot("tolkienmobs:carndum/carn_road_straight_iron", 4216, -7565, Rotation.NONE, 156),
+            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4200, -7607, Rotation.NONE, 144),
+            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4176, -7607, Rotation.CLOCKWISE_180, 144),
+            new Lot("tolkienmobs:carndum/carn_road_arch_point_iron", 4185, -7524, Rotation.NONE, 162),
+            new Lot("tolkienmobs:carndum/carn_road_arch_point_iron", 4213, -7563, Rotation.NONE, 156),
+            new Lot("tolkienmobs:carndum/carn_road_arch_point_iron", 4213, -7578, Rotation.NONE, 150),
+            new Lot("tolkienmobs:carndum/carn_road_arch_point_iron", 4197, -7617, Rotation.NONE, 144),
+            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4161, -7553, Rotation.CLOCKWISE_180, 156),
+            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4176, -7592, Rotation.CLOCKWISE_90, 150),
+            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4216, -7592, Rotation.COUNTERCLOCKWISE_90, 150),
+            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4216, -7553, Rotation.NONE, 156),
+            new Lot("tolkienmobs:carndum/carn_road_corner_iron", 4161, -7538, Rotation.CLOCKWISE_90, 162),
             new Lot("tolkienmobs:carndum/carn_terrace_wall", 4179, -7541, Rotation.NONE, 156),
             new Lot("tolkienmobs:carndum/carn_terrace_wall", 4193, -7541, Rotation.NONE, 156),
             new Lot("tolkienmobs:carndum/carn_terrace_wall", 4207, -7541, Rotation.NONE, 156),
@@ -231,8 +268,8 @@ public final class CarnBalchorth {
             new Lot("tolkienmobs:carndum/carn_terrace_wall", 4170, -7514, Rotation.NONE, 162),
             new Lot("tolkienmobs:carndum/carn_terrace_wall", 4195, -7514, Rotation.NONE, 162),
             new Lot("tolkienmobs:carndum/carn_terrace_wall", 4207, -7514, Rotation.NONE, 162),
-            new Lot("tolkienmobs:carndum/carn_terrace_stair", 4216, -7574, Rotation.NONE, 149),
-            new Lot("tolkienmobs:carndum/carn_terrace_stair", 4160, -7547, Rotation.NONE, 155),
+            new Lot("tolkienmobs:carndum/carn_terrace_stair", 4218, -7574, Rotation.NONE, 149),
+            new Lot("tolkienmobs:carndum/carn_terrace_stair", 4158, -7547, Rotation.NONE, 155),
             new Lot("tolkienmobs:carndum/carn_terrace_stair", 4200, -7628, Rotation.NONE, 137),
             new Lot("tolkienmobs:carndum/carn_brazier_post", 4198, -7619, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_brazier_post", 4207, -7619, Rotation.NONE),
@@ -240,9 +277,9 @@ public final class CarnBalchorth {
             new Lot("tolkienmobs:carndum/carn_banner_post", 4207, -7613, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_brazier_post", 4174, -7600, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_brazier_post", 4184, -7600, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_town_well", 4211, -7613, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_bone_pile", 4190, -7600, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_bone_pile", 4197, -7600, Rotation.NONE));
+            new Lot("tolkienmobs:carndum/carn_town_well", 4211, -7613, Rotation.NONE, 143),
+            new Lot("tolkienmobs:carndum/carn_bone_pile", 4190, -7600, Rotation.NONE, GROUND, 1),
+            new Lot("tolkienmobs:carndum/carn_bone_pile", 4197, -7600, Rotation.NONE, GROUND, 1));
 
     private CarnBalchorth() {}
 }

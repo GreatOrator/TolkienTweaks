@@ -186,3 +186,17 @@ lays them, `Sites.scenery` no longer calls `terraces()`, and `ArdaMap.carnMound`
 new ring (east foot still 4241). Chapter 2 was cleared for a fresh load: the 33 files of r.7..r.9 by -17..-14, all
 5 contour marks and the 279 site records inside that box; backup in `run/carn-dum-region-backup-2026-12-15/`.
 **Not verified in a world.**
+
+## Fixed after the owner's look in a world, 16 December 2026
+
+- **Stair doors.** s02 and s03 stand back where the wall circuit puts them (4218 and 4158), w35 is back at 4200 and
+  the two wall copies across the doors are removed from the layered file.
+- **The flat street.** The painted street (`Layer 2 copy 3/4`) is laid as 30 road pieces: the east lane down from the
+  forecourt, the jog west, the west lane past the houses, two west cross streets with a T at each, the jog east and
+  the gate lane.
+- **Seats.** Bone piles one course over their ground; the well one course down (base 143); the hold mouth one course
+  up (base 169).
+- **Open.** The west flank of `ArdaMap.carnMound` (x 4138..4157) still rises over the street's north stretch and the
+  forecourt slab's south edge. Options: drop the west flank and underpin the ring wall; shorten the flank to
+  x 4153..4158; or reroute the lane west (it would collide with the storehouses). The owner's pick is wanted.
+**Not verified in a world.**

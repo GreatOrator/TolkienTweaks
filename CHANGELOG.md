@@ -1,5 +1,28 @@
 # Tolkien Tweaks — Changelog
 
+- **Balchorth's stair doors are open again, its flat street is laid as road pieces, and the bone piles, the well
+  and the hold mouth stand on the courses the owner asked for.** From his look at the town in a world on 16 December
+  2026. `.build/fix_balchorth_psd_doors.py` put the three dragged layers back on the wall circuit's own blocks on
+  `docs/images/carn-dum-balchorth-true-size.psd` - terrace stair s02 4216 -> 4218 (its east jamb is the ring wall at
+  4225), s03 4160 -> 4158 (its west jamb the ring wall at 4155) and wall w35 4207 -> 4200 (its run ends at 4217 and
+  4165's starts at 4165, each flush with its stair) - and removed the two wall copies that stood across the doors
+  (`w35 copy` at 4201, `w36 copy` at 4158); backup in `.build/backup-2026-12-15-1944-psd-doors/`, 194 layers read
+  back with the merged picture the same. `tools/carn_balchorth_java.py` now reads the owner's painted street (the two
+  identical layers `Layer 2 copy 3/4`, 3 px a block) and lays it as 30 `carn_road_*` pieces at deck 140: 24 straights,
+  4 corners, 2 T's - the east lane x 4143..4152 from the forecourt (3 straights and a corner), the jog west at
+  z -7566..-7557, the west lane x 4119..4128 down to the gate jog (8 straights), the two west cross streets at
+  z -7537..-7528 and -7484..-7475 between the house rows (5 straights and a T each), the jog east at z -7434..-7425
+  and the gate lane x 4145..4154; the check tiles the paint block for block (109 empty blocks inside the painted
+  lanes' own edges, 369 fringe blocks noted). Three seats set from the same look: every bone pile stands one course
+  over its ground (`CarnBalchorth.Lot` gained a `lift`, 1 for the 8 piles - they sit on the ground, not in it), the
+  well drops one course to base 143 (its own grass floor is its course 1) and the hold mouth on the top terrace rises
+  one course to base 169 (its cobble floor is its course 0). Table now 233 lots; `Sites.balchorth` adds the lift.
+  Chapter 2 cleared again for a fresh load: 31 files of r.7..r.9 by -17..-14 deleted, 5 contour marks and 188 site
+  records cleared (15 kept); backup in `run/carn-dum-region-backup-2026-12-15-2/`. **Read back:** generator check ok,
+  233 lots, `compileJava` passes. **Not seen in a world.** Open: the north stretch of the new street (x 4143..4152,
+  z -7614..-7557) and the south seven rows of the forecourt slab at 4143,-7628 still lie under the mound's west
+  flank (x 4138..4157, the 20-block fall of `ArdaMap.carnMound`); the owner and I to pick the workaround.
+
 - **imlad Balchorth is in the world's own generation, and Chapter 2's Carn Dum chunks and flags are cleared for a
   fresh load.** The owner asked for this on 15 December 2026. `tools/carn_balchorth_java.py` reads every piece
   layer of the finished `docs/images/carn-dum-balchorth-true-size.psd`, names the piece and its turn by its icon in

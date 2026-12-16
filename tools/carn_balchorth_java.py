@@ -14,12 +14,17 @@ the 3-pixel block grid, and writes `CarnBalchorth.LOTS`.
 
 A lot on the mound's walls, stairs and streets carries its own course, from the plan's height rule:
 ring walls and corners base L-6, terrace stairs base L-7, road deck L (144, 150, 156, 162, 168, and
-140 for the forecourt slabs on the pad), wall-top stairs base lower L+2. Every other lot stands on its
-own ground, the way Urugarth's and Himbar's tables do. The mound's rock is `ArdaMap.carnMound`, whose
-steps this table's widened walls were planned on. Each piece's box is the template's own turned size.
-The pass reads the table in its own order - the mound's streets first, by rank, so junctions lie over
-the straight runs they meet, and then the rest in the file's own layer order, so a stair or a wall
-lies over what the file draws under it.
+140 for the forecourt slabs on the pad), wall-top stairs base lower L+2. The flat's street, painted as two
+identical layers on the file (`Layer 2 copy 3` and `copy 4`), is laid as the 30 road pieces of `STREET_PIECES`
+checked against that paint: straights, corners and two T's at deck 140. Every other lot stands on its own
+ground, the way Urugarth's and Himbar's tables do, with three seats set by the owner's look at the town on
+15 December 2026: the bone piles sit one course over their ground (a pile stands on the ground, not in it),
+the well drops one course into its terrace (its own grass floor is its course 1) and the hold mouth on the top
+terrace rises one course over it (its cobble floor is its course 0). The mound's rock is `ArdaMap.carnMound`,
+whose steps this table's widened walls were planned on. Each piece's box is the template's own turned size.
+The pass reads the table in its own order - the streets first, by rank, so junctions lie over the straight
+runs they meet, and then the rest in the file's own layer order, so a stair or a wall lies over what the file
+draws under it.
 """
 import pathlib
 import re
@@ -45,7 +50,32 @@ SCALE = snap.SCALE
 PLAN = re.compile(r"^[wcst]\d\d ")
 KIND_NAMES = {"carn_brazier_post": "brazier post", "carn_banner_post": "banner post",
               "carn_bone_pile": "bone pile"}
-SKIP = ("00 the shelf, 3 pixels a block", "Layer 2 copy 3", "Layer 2 copy 4")
+SKIP = ("00 the shelf, 3 pixels a block",)
+# The owner's painted flat street: two layers holding the same picture, not pieces.
+PAINT_LAYERS = ("Layer 2 copy 3", "Layer 2 copy 4")
+# The flat's street tiled from `carn_road_straight` (10 x 16 at NONE), `carn_road_corner` (10 x 10; NONE joins
+# north and west, CLOCKWISE_90 north and east, CLOCKWISE_180 south and east, COUNTERCLOCKWISE_90 south and west)
+# and `carn_road_t` (16 x 16; NONE is the straight north-south run with a 6-block stub east, CLOCKWISE_180 the same
+# run with the stub west): the main west lane x 4119..4128 from the forecourt jog south to the gate jog, the east lane
+# x 4143..4152 down from the forecourt, the south-east lane x 4145..4154 out to the gate, the two cross streets west
+# at z -7537..-7528 and -7484..-7475 between the house rows, and the two jogs. Checked block for block against the paint.
+STREET_PIECES = [
+    ("carn_road_straight", 4143, -7614, "NONE"), ("carn_road_straight", 4143, -7598, "NONE"),
+    ("carn_road_straight", 4143, -7582, "NONE"), ("carn_road_corner", 4143, -7566, "NONE"),
+    ("carn_road_straight", 4129, -7566, "CLOCKWISE_90"), ("carn_road_corner", 4119, -7566, "CLOCKWISE_180"),
+    ("carn_road_straight", 4119, -7556, "NONE"), ("carn_road_straight", 4119, -7540, "NONE"),
+    ("carn_road_straight", 4119, -7524, "NONE"), ("carn_road_straight", 4119, -7508, "NONE"),
+    ("carn_road_straight", 4119, -7492, "NONE"), ("carn_road_straight", 4119, -7476, "NONE"),
+    ("carn_road_straight", 4119, -7460, "NONE"), ("carn_road_straight", 4119, -7444, "NONE"),
+    ("carn_road_straight", 4033, -7537, "CLOCKWISE_90"), ("carn_road_straight", 4049, -7537, "CLOCKWISE_90"),
+    ("carn_road_straight", 4065, -7537, "CLOCKWISE_90"), ("carn_road_straight", 4081, -7537, "CLOCKWISE_90"),
+    ("carn_road_straight", 4097, -7537, "CLOCKWISE_90"), ("carn_road_t", 4113, -7540, "CLOCKWISE_180"),
+    ("carn_road_straight", 4033, -7484, "CLOCKWISE_90"), ("carn_road_straight", 4049, -7484, "CLOCKWISE_90"),
+    ("carn_road_straight", 4065, -7484, "CLOCKWISE_90"), ("carn_road_straight", 4081, -7484, "CLOCKWISE_90"),
+    ("carn_road_straight", 4097, -7484, "CLOCKWISE_90"), ("carn_road_t", 4113, -7487, "CLOCKWISE_180"),
+    ("carn_road_corner", 4119, -7434, "CLOCKWISE_90"), ("carn_road_straight", 4129, -7434, "CLOCKWISE_90"),
+    ("carn_road_corner", 4145, -7434, "COUNTERCLOCKWISE_90"), ("carn_road_straight", 4145, -7424, "NONE"),
+]
 GROUND = None
 PIL_PLAN = 4  # the old full-canvas pieces are drawn 4 pixels up from the padded shelf's top
 
@@ -240,10 +270,88 @@ def band_turn(band, stem, tiles):
     return best
 
 
+def shape(stem, turn, sizes, shapes):
+    """The columns a template covers at a turn, as (dx, dz) offsets from its west and north corner."""
+    key = (stem, turn)
+    if key not in shapes:
+        root = gb.read_nbt((TEMPLATES / (stem + ".nbt")).read_bytes())
+        sx, _, sz = sizes[stem]
+        cells = set()
+        for b in root["blocks"]:
+            tx, _, tz = (int(v) for v in b["pos"])
+            if turn == "NONE":
+                rx, rz = tx, tz
+            elif turn == "CLOCKWISE_90":
+                rx, rz = sz - 1 - tz, tx
+            elif turn == "CLOCKWISE_180":
+                rx, rz = sx - 1 - tx, sz - 1 - tz
+            else:
+                rx, rz = tz, sx - 1 - tx
+            cells.add((rx, rz))
+        shapes[key] = sorted(cells)
+    return shapes[key]
+
+
+def check_paint(name, art, px0, py0, seen, sizes):
+    """Checks `STREET_PIECES` against the owner's painted street, block for block.
+    <p>
+    The paint is two identical layers, three pixels a block on the file's own grid. Each of its road strips is drawn as a
+    dark edge block, an empty block, six fill blocks, an empty block and a dark edge block, so a block a piece covers
+    must hold paint or be one of those empty blocks between two painted ones; every block the paint fills by six of its
+    nine pixels or more must be covered by a piece; the thin fringe of a pixel row either side of the paint's own
+    edges (five pixels or fewer) is noted, not a fault. The second layer must hold the first layer's exact picture.
+    """
+    key = (art.size, art.tobytes(), px0, py0)
+    if name == PAINT_LAYERS[1]:
+        if seen.get("paint") != key:
+            raise SystemExit("%s does not match %s: the two road layers differ" % (name, PAINT_LAYERS[0]))
+        return
+    seen["paint"] = key
+    shapes = seen.setdefault("shapes", {})
+    alpha = np.array(art.convert("RGBA"))[:, :, 3] > 0
+
+    def cover(bx, bz):
+        lx, ly = 3 * bx + snap.X_OFF - px0, 3 * bz + snap.Z_OFF - py0
+        x0, y0 = max(0, lx), max(0, ly)
+        x1, y1 = min(art.width, lx + 3), min(art.height, ly + 3)
+        if x0 >= x1 or y0 >= y1:
+            return 0.0
+        return float(alpha[y0:y1, x0:x1].sum()) / 9.0
+
+    covered = set()
+    gaps = 0
+    for stem, x, z, turn in STREET_PIECES:
+        for rx, rz in shape(stem, turn, sizes, shapes):
+            bx, bz = x + rx, z + rz
+            if cover(bx, bz) <= 0:
+                gap = ((cover(bx - 1, bz) > 0 and cover(bx + 1, bz) > 0)
+                       or (cover(bx, bz - 1) > 0 and cover(bx, bz + 1) > 0))
+                if not gap:
+                    raise SystemExit("street piece %s at %d,%d sticks out of the paint at %d,%d" % (
+                        stem, x, z, bx, bz))
+                gaps += 1
+            covered.add((bx, bz))
+    first_x = (px0 - snap.X_OFF) // 3 - 1
+    first_z = (py0 - snap.Z_OFF) // 3 - 1
+    last_x = (px0 + art.width - snap.X_OFF) // 3 + 1
+    last_z = (py0 + art.height - snap.Z_OFF) // 3 + 1
+    fringe = 0
+    for bx in range(first_x, last_x + 1):
+        for bz in range(first_z, last_z + 1):
+            f = cover(bx, bz)
+            if f >= 0.6 and (bx, bz) not in covered:
+                raise SystemExit("%s: the paint fills block %d,%d and no street piece covers it" % (name, bx, bz))
+            if f > 0 and (bx, bz) not in covered:
+                fringe += 1
+    print("  flat street: %d pieces tile the paint (%d empty gap blocks inside them); %d one-pixel fringe blocks lie off the tiles" % (
+        len(STREET_PIECES), gaps, fringe))
+
+
 def read_lots():
     sizes, tiles, known, exact = load()
     doc = PSDImage.open(PSD)
     layers = list(doc)
+    paint = {}
     circuit = {}
     for piece in plan.circuit():
         kind, x0, x1, z0, z1, y0, y1, _ = piece
@@ -260,13 +368,21 @@ def read_lots():
         art, px0, py0 = tight(layer)
         if art is None:
             continue
+        if name in PAINT_LAYERS:
+            check_paint(name, art, px0, py0, paint, sizes)
+            if name == PAINT_LAYERS[0]:
+                for seq, (stem, x, z, turn) in enumerate(STREET_PIECES):
+                    lots.append({"seq": (index, seq), "layer": name, "stem": stem, "west": x, "north": z,
+                                 "turn": turn, "base": PAD, "lift": 0, "street": True,
+                                 "what": "flat street deck %d" % PAD})
+            continue
         is_plan = bool(PLAN.match(name))
         is_old = index <= 74 and not is_plan
         sub = []
 
-        def add(seq, stem, x, z, turn, base, what):
+        def add(seq, stem, x, z, turn, base, what, lift=0, street=False):
             sub.append({"seq": (index, seq), "layer": name, "stem": stem, "west": x, "north": z,
-                        "turn": turn, "base": base, "what": what})
+                        "turn": turn, "base": base, "lift": lift, "street": street, "what": what})
 
         if is_plan:
             stem = None
@@ -353,8 +469,22 @@ def read_lots():
             if (art.size[0] // SCALE, art.size[1] // SCALE) != (wide, deep):
                 raise SystemExit("%s: art %s blocks is not %s's %dx%d footprint" % (
                     name, (art.size[0] / SCALE, art.size[1] / SCALE), stem, wide, deep))
-            base, what = GROUND, "ground"
-            if stem in IRON:
+            base, what, lift = GROUND, "ground", 0
+            if stem == "carn_bone_pile":
+                lift, what = 1, "ground, one course up (the pile sits on the ground)"
+            elif stem == "carn_town_well":
+                level = terrace_of(z)
+                if level is None or level == PAD or terrace_of(z + deep - 1) != level:
+                    raise SystemExit("%s: the well at %d,%d is on no one terrace" % (name, x, z))
+                base, what = level - 1, "well on terrace L %d, one course down" % level
+                notes.append("%s at %d,%d: base %d (terrace L %d less one)" % (name, x, z, base, level))
+            elif stem == "carn_hold_mouth":
+                level = terrace_of(z)
+                if level is None or level == PAD or terrace_of(z + deep - 1) != level:
+                    raise SystemExit("%s: the hold mouth at %d,%d is on no one terrace" % (name, x, z))
+                base, what = level + 1, "hold mouth on terrace L %d, one course up" % level
+                notes.append("%s at %d,%d: base %d (terrace L %d plus one)" % (name, x, z, base, level))
+            elif stem in IRON:
                 levels = [terrace_of(row) for row in range(z, z + deep)]
                 if None in levels or len(set(levels)) != 1 or levels[0] == PAD:
                     raise SystemExit("%s at %d,%d spans terraces %s" % (name, x, z, levels))
@@ -363,7 +493,7 @@ def read_lots():
                 if index > 74 or x < 4143 or x + wide - 1 > 4207 or z < -7638 or z + deep - 1 > -7613:
                     raise SystemExit("%s at %d,%d is not one of the forecourt slabs" % (name, x, z))
                 base, what = PAD, "forecourt deck %d" % PAD
-            add(0, stem, x, z, turn, base, what)
+            add(0, stem, x, z, turn, base, what, lift)
         if not sub:
             raise SystemExit("layer %d %s made no lot" % (index, name))
         lots.extend(sub)
@@ -383,7 +513,7 @@ def rank(stem):
 
 
 def order(lots):
-    return sorted(lots, key=lambda lot: (rank(lot["stem"]) if lot["stem"] in MOUND_STREET else 99, lot["seq"]))
+    return sorted(lots, key=lambda lot: (rank(lot["stem"]) if lot.get("street") else 99, lot["seq"]))
 
 
 def main(check_only):
@@ -401,6 +531,8 @@ def main(check_only):
         lot["box"] = (lot["west"], lot["north"], lot["west"] + wide - 1, lot["north"] + deep - 1)
         boxes.append(lot)
         base = "ground" if lot["base"] is GROUND else str(lot["base"])
+        if lot["lift"]:
+            base += "%+d" % lot["lift"]
         print("  %-26s %5d,%-6d %-18s %-6s %s" % (lot["stem"], lot["west"], lot["north"], lot["turn"], base, lot["layer"]))
     print("counts:")
     for stem, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])):
@@ -429,8 +561,12 @@ def main(check_only):
     lines = []
     for lot in lots:
         if lot["base"] is GROUND:
-            lines.append('            new Lot("%s%s", %d, %d, Rotation.%s),' % (
-                ID, lot["stem"], lot["west"], lot["north"], lot["turn"]))
+            if lot["lift"]:
+                lines.append('            new Lot("%s%s", %d, %d, Rotation.%s, GROUND, %d),' % (
+                    ID, lot["stem"], lot["west"], lot["north"], lot["turn"], lot["lift"]))
+            else:
+                lines.append('            new Lot("%s%s", %d, %d, Rotation.%s),' % (
+                    ID, lot["stem"], lot["west"], lot["north"], lot["turn"]))
         else:
             lines.append('            new Lot("%s%s", %d, %d, Rotation.%s, %d),' % (
                 ID, lot["stem"], lot["west"], lot["north"], lot["turn"], lot["base"]))
@@ -456,16 +592,20 @@ import net.minecraft.world.level.block.Rotation;
  * imlad Balchorth, piece by piece, as the owner left it in the layered file on 15 December 2026.
  * <p>
  * The layout is the finished layered file, {@code docs/images/carn-dum-balchorth-true-size.psd}: the old card's
- * pieces on the flat, the forecourt slabs, and the mound town on the wall plan of {@code tools/carn_mound_wall_circuit.py}.
+ * pieces on the flat, the flat's own street (painted on the file as two layers and tiled here as road pieces),
+ * the forecourt slabs, and the mound town on the wall plan of {@code tools/carn_mound_wall_circuit.py}.
  * {@code tools/carn_balchorth_java.py} reads every piece layer of it, names the piece and its turn by its icon,
  * snaps loose pieces to the block grid, and writes this table.
  * <p>
- * A lot is the block of the piece's west and north corner, the turn it takes there, and the course its lowest
- * layer stands on: the mound's walls, stairs and streets stand at fixed heights from the plan's rule - ring walls
- * base L-6, terrace stairs base L-7, road deck L, wall-top stairs base lower L+2 - and every other piece stands on
- * its own ground ({@link CarnBalchorth#GROUND}), the way Urugarth's and Himbar's tables do.
+ * A lot is the block of the piece's west and north corner, the turn it takes there, the course its lowest layer
+ * stands on and the courses it is lifted by: the mound's walls, stairs and streets stand at fixed heights from the
+ * plan's rule - ring walls base L-6, terrace stairs base L-7, road deck L, wall-top stairs base lower L+2 - and the
+ * flat's street and the forecourt slabs at 140; every other piece stands on its own ground
+ * ({@link CarnBalchorth#GROUND}), the way Urugarth's and Himbar's tables do. Three seats are set from the owner's
+ * look at the town: the bone piles stand one course over their ground (a pile sits on the ground, not in it), the
+ * well drops one course into its terrace, and the hold mouth on the top terrace rises one course over it.
  * <p>
- * The table is in the order the pass lays it: the mound's streets first, by rank, so a junction lies over the
+ * The table is in the order the pass lays it: the streets first, by rank, so a junction lies over the
  * straight runs it meets, and then the rest in the file's own layer order, so a stair or a wall lies over what
  * the file draws under it.
  */
@@ -475,13 +615,18 @@ public final class CarnBalchorth {
     public static final int GROUND = Integer.MIN_VALUE;
 
     /**
-     * One piece of Balchorth: its template, the west and north block of its box, its turn, and the course its
-     * lowest layer stands on - {@link #GROUND} for a piece seated on its own ground.
+     * One piece of Balchorth: its template, the west and north block of its box, its turn, the course its lowest
+     * layer stands on - {@link #GROUND} for a piece seated on its own ground - and the courses it is lifted by.
      */
-    public record Lot(String structure, int west, int north, Rotation turn, int base) {
-        /** A piece on its own ground, which is every piece the owner has not fixed to a course. */
+    public record Lot(String structure, int west, int north, Rotation turn, int base, int lift) {
+        /** A piece on its own ground at its own course. */
         public Lot(String structure, int west, int north, Rotation turn) {
-            this(structure, west, north, turn, GROUND);
+            this(structure, west, north, turn, GROUND, 0);
+        }
+
+        /** A piece at a written course. */
+        public Lot(String structure, int west, int north, Rotation turn, int base) {
+            this(structure, west, north, turn, base, 0);
         }
     }
 
