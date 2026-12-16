@@ -1,3 +1,15 @@
+**Pick up here, 15 December 2026 (night): imlad Balchorth is in worldgen and Chapter 2 is cleared for a load.**
+`tools/carn_balchorth_java.py` wrote `CarnBalchorth.LOTS` - 205 lots from the finished PSD: the flat and outside's
+old pieces (78), the forecourt slabs (6) and the mound town (127: 45 terrace walls, 4 corners, 5 terrace stairs, 8
+wall-top stairs, 29 iron roads, 12 huts, 7 spires, 2 wall_tower rosettes, 9 decor). `Sites.balchorth` lays the
+table in its order - mound streets first by rank, then the rest in the file's layer order; walls, stairs and streets
+stand at fixed courses (L-6, L-7, L, lower L+2; slabs 140) and every other lot on its own ground. `Sites.scenery` no
+longer calls `terraces()`. New template `carn_wall_top_stair.nbt` (1 x 5 x 5) matches the owner's t01 cell for cell.
+`ArdaMap.carnMound` steps widened to x 4158..4224, east foot still 4241. Save: 33 files of r.7..r.9 by -17..-14
+deleted, 5 contour marks and 279 site records cleared; backup in `run/carn-dum-region-backup-2026-12-15/`.
+Compiled; **not seen in a world** - the owner loads Chapter 2 and walks in. Open notes: 3 storehouses and 1 barrow
+are mirrored in the file and laid at Rotation.NONE; w35 at 4207, w35 copy at 4201, w36 copy at 4158, s02 at 4216 and
+s03 at 4160 are laid where the file has them (stairs over walls, as drawn).
 **Pick up here, 15 December 2026 (late): the owner's Balchorth pieces are snapped to the grid, named by icon, and
 terrace 1 has decor.** `tools/carn_balchorth_snap.py` (has `--dry-run`) moved 38 of the 56 loose pieces -1 or +1 px to
 the 3-px grid, renamed all 56 by icon (`road straight 6x16 4200,-7619`, `road corner 6x6 ...`, `road t 12x12 ...`,

@@ -1416,6 +1416,11 @@ public final class ArdaMap {
      * {@link #CARN_MOUND_FALL} blocks, eased, so the mound reads as a symmetrical stepped hill standing in the town.
      * Every course of it is a raise: nothing is cut, so the pad's 140 level set keeps its own outline and the ring
      * already recorded round it walks the same rim.
+     * <p>
+     * Widened on 15 December 2026 for the owner's finished layout ({@link com.greatorator.tolkienmobs.faction.CarnBalchorth}):
+     * the new ring circuit stands at x 4,155..4,227 instead of the five fronts' 4,170..4,221, so the terraces' own
+     * columns now run x 4,158..4,224, the inside of that ring, and the west flank starts from 4,158. The east flank
+     * still stops at 4,241, the ring's inner face, over 17 rows instead of 20.
      */
     // The mound stands ten blocks north of where it was drawn, at its first length, by the owner's move on
     // 13 December 2026, and four blocks north again on his look at it in a world: at -7,614 the ring's walk still took
@@ -1425,9 +1430,9 @@ public final class ArdaMap {
     /** The flat the five terraces were cut into, and the first platform's north row. */
     private static final int CARN_MOUND_FOOT = 140;
     private static final int CARN_MOUND_ROW = -7619;
-    /** The terraces' own 52 columns, x 4,170..4,221. */
-    private static final int CARN_MOUND_STEP_WEST = 4170;
-    private static final int CARN_MOUND_STEP_EAST = 4221;
+    /** The terraces' own 67 columns, x 4,158..4,224: the inside of the finished ring wall. */
+    private static final int CARN_MOUND_STEP_WEST = 4158;
+    private static final int CARN_MOUND_STEP_EAST = 4224;
     /**
      * How far each of the mound's three falling sides runs out from the terraces' own columns to the pad's 140, in
      * blocks: the same on the west, the east and the back.
@@ -1435,13 +1440,13 @@ public final class ArdaMap {
      * They were three different lengths - 66 blocks west, 14 east and 37 rows at the back - and the owner saw the fault
      * from the low end on 14 December 2026: one flank was a long apron and the other a short steep face. The east is
      * the side the ring limits: the wall's inner face stands at x 4,242 to 4,249 on the mound's rows, so the east foot
-     * stops at 4,241 and all three take the one run of 20. The mound is 92 wide - the terraces' 52 and 20 either side
-     * - and its 28 courses fall over 20 blocks on every side, one and two fifths courses a block. The furthest raised
-     * column on the east is 4,239, on the crest row, and the west flank comes in from 4,104 to 4,150.
+     * stops at 4,241. The west flank and the back take the run of 20, which puts the west foot at 4,138; the east
+     * flank runs its 17 rows from 4,224 to 4,241. With the terraces' 67 columns the mound is 104 wide, and its 28
+     * courses fall over 20 blocks on the west and the back, one and two fifths courses a block.
      */
     private static final int CARN_MOUND_FALL = 20;
     private static final int CARN_MOUND_WEST = CARN_MOUND_STEP_WEST - CARN_MOUND_FALL;
-    private static final int CARN_MOUND_EAST = CARN_MOUND_STEP_EAST + CARN_MOUND_FALL;
+    private static final int CARN_MOUND_EAST = 4241;
     /** The back's last row: the hall's own 35 rows, then the same fall of {@link #CARN_MOUND_FALL} rows. */
     private static final int CARN_MOUND_SOUTH = CARN_MOUND_ROW + 142 + CARN_MOUND_FALL;
 

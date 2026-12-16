@@ -237,6 +237,9 @@ public final class Sites extends SavedData {
      * This list is the one thing a pin cannot name: a pin gives a template one spot, and a terrace line wants the
      * corner, the stair and the run five times over. So they are laid together, the first time a player comes within
      * reach, and each is left alone once it stands.
+     * <p>
+     * Retired on 15 December 2026: the owner's finished layout is {@link CarnBalchorth}, whose ring circuit and wider
+     * town on the mound replace these five fronts, so {@link #scenery} no longer calls {@link #terraces}.
      */
     private record Terrace(String structure, BlockPos corner, boolean building) {}
 
@@ -1659,7 +1662,6 @@ public final class Sites extends SavedData {
         if (!(player.level() instanceof ServerLevel level)) return;
         if (!TolkienDimensions.ARDA.equals(level.dimension())) return;
         if (!BUILDS) return;
-        terraces(level, player);
         curtain(level, player);
         contours(level, player);
         rings(level, player);
@@ -1667,6 +1669,10 @@ public final class Sites extends SavedData {
         // Himbar's table asks for the grade, because its roads came out two courses over the flat.
         lots(level, player, CarnUrugarth.LOTS, false);
         lots(level, player, CarnHimbar.LOTS, true);
+        // Balchorth's table is the owner's finished layout: its walls, stairs and streets on the mound carry their
+        // own courses and every other piece stands on its ground. It replaces the old terrace list, which the
+        // hand box kept from standing: the new wall plan draws round a wider mound than the five fronts did.
+        balchorth(level, player);
         plots(level, player);
         for (Scenery raised : sceneryFor(level)) {
             String structure = raised.structure();
@@ -2601,6 +2607,68 @@ public final class Sites extends SavedData {
     }
 
     /**
+     * Lays imlad Balchorth from {@link CarnBalchorth#LOTS}: the owner's finished layout, on the flat and on the mound.
+     * <p>
+     * The table is read in its own order: the mound's streets first, by rank, so a junction lies over the straight
+     * runs it meets, and then the rest in the file's own layer order, so a stair or a wall lies over what the file
+     * draws under it. A lot with a written course stands at that course - the mound's walls base L-6, its terrace
+     * stairs base L-7, its road decks at L and its wall-top stairs at lower L+2 - and a lot marked
+     * {@link CarnBalchorth#GROUND} is seated on the lowest ground under its own footprint, as Urugarth's and
+     * Himbar's lots are. Nothing is moved, turned or skipped for standing into something else: the file is the
+     * answer, and a fault in it is the owner's to trim on the drawing.
+     * <p>
+     * Like {@link #lots} this pass ignores {@link #byHand}: the box round Angmar keeps the other passes out while
+     * the layout is the owner's, and Balchorth's layout is now this table.
+     */
+    private static void balchorth(ServerLevel level, ServerPlayer player) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (CarnBalchorth.Lot lot : CarnBalchorth.LOTS) {
+            UUID key = lotRecord(lot.structure(), lot.west(), lot.north(), lot.turn());
+            Site laid = SITES.get(key);
+            if (laid != null && level.dimension().equals(laid.dimension())) continue;
+            Piece piece = measure(level, lot.structure(), lot.turn());
+            if (piece == null) continue;
+            Vec3i size = piece.size();
+            if (!within(player, lot.west(), lot.north(),
+                    lot.west() + size.getX() - 1, lot.north() + size.getZ() - 1)) continue;
+            // A junction waits until the street pieces under it are down, so it lies over them and not under them.
+            if (roadRank(lot.structure()) > 0 && !balchorthUnderLaid(level, lot, piece)) continue;
+            int base = lot.base();
+            if (base == CarnBalchorth.GROUND) {
+                int[] span = groundSpan(level, lot.west(), lot.north(), size,
+                        ownBlocks(level, lot.structure()), cursor);
+                if (span == null) continue;
+                base = span[0];
+            }
+            BlockPos corner = new BlockPos(lot.west(), base, lot.north());
+            if (lay(level, lot.structure(), piece, corner, lot.turn(), UNDERPIN_MAX, false, base)) {
+                SITES.put(key, new Site(key, level.dimension(), corner, lot.structure(),
+                        false, true, false, "", false, true, lot.turn().name()));
+                instance(level).setDirty();
+            }
+        }
+    }
+
+    /**
+     * Whether every street piece of a lower rank that one Balchorth lot lies over is already down: the same rule
+     * {@link #underLaid} keeps for the other tables, read against {@link CarnBalchorth#LOTS}.
+     */
+    private static boolean balchorthUnderLaid(ServerLevel level, CarnBalchorth.Lot lot, Piece piece) {
+        int rank = roadRank(lot.structure());
+        if (rank <= 0) return true;
+        for (CarnBalchorth.Lot other : CarnBalchorth.LOTS) {
+            int below = roadRank(other.structure());
+            if (below < 0 || below >= rank) continue;
+            Piece under = measure(level, other.structure(), other.turn());
+            if (under == null || !meets(lot.west(), lot.north(), piece.size(), other.west(), other.north(),
+                    under.size())) continue;
+            Site laid = SITES.get(lotRecord(other.structure(), other.west(), other.north(), other.turn()));
+            if (laid == null || !level.dimension().equals(laid.dimension())) return false;
+        }
+        return true;
+    }
+
+    /**
      * Whether a lot is a piece of the street: the straight runs, the corners, the T's, the crossing and the gate
      * street, and the arches that stand over them. Every one of them is laid on the street's one level.
      */
@@ -2637,8 +2705,13 @@ public final class Sites extends SavedData {
 
     /** Whether two lots' boxes meet or lie over each other, in plan. */
     private static boolean meets(CarnUrugarth.Lot a, Vec3i aSize, CarnUrugarth.Lot b, Vec3i bSize) {
-        return a.west() <= b.west() + bSize.getX() - 1 && b.west() <= a.west() + aSize.getX() - 1
-                && a.north() <= b.north() + bSize.getZ() - 1 && b.north() <= a.north() + aSize.getZ() - 1;
+        return meets(a.west(), a.north(), aSize, b.west(), b.north(), bSize);
+    }
+
+    /** Whether two boxes meet or lie over each other, in plan, from their west and north corners and sizes. */
+    private static boolean meets(int aWest, int aNorth, Vec3i aSize, int bWest, int bNorth, Vec3i bSize) {
+        return aWest <= bWest + bSize.getX() - 1 && bWest <= aWest + aSize.getX() - 1
+                && aNorth <= bNorth + bSize.getZ() - 1 && bNorth <= aNorth + aSize.getZ() - 1;
     }
 
     /**
@@ -2949,8 +3022,13 @@ public final class Sites extends SavedData {
 
     /** The record key of one lot: the piece, the block of its west and north corner, and its turn. */
     private static UUID lotRecord(CarnUrugarth.Lot lot) {
-        return UUID.nameUUIDFromBytes(("lot:" + lot.structure() + ":" + lot.west() + "," + lot.north()
-                + ":" + lot.turn()).getBytes(StandardCharsets.UTF_8));
+        return lotRecord(lot.structure(), lot.west(), lot.north(), lot.turn());
+    }
+
+    /** The record key of one lot from its own fields: the piece, its west and north corner, and its turn. */
+    private static UUID lotRecord(String structure, int west, int north, Rotation turn) {
+        return UUID.nameUUIDFromBytes(("lot:" + structure + ":" + west + "," + north
+                + ":" + turn).getBytes(StandardCharsets.UTF_8));
     }
 
     /** The plot that stands for a town: the first plot of the list within {@link #TOWN_SPREAD} of this one. */

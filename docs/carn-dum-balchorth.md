@@ -176,3 +176,13 @@ The plan draws an answer to each of these; his word is still wanted on all four.
   the flat's columns share, as at Himbar.
 
 **Not verified:** no piece of this plan is laid, and no chunk has made its ground.
+
+## Done, 15 December 2026 (night)
+
+`tools/carn_balchorth_java.py` wrote `CarnBalchorth.LOTS` from the finished file: 205 lots. The mound's walls,
+stairs and streets carry fixed courses from the plan's rule (ring walls base L-6, terrace stairs base L-7, road deck
+L, wall-top stairs base lower L+2, forecourt slabs 140); every other lot stands on its ground. `Sites.balchorth`
+lays them, `Sites.scenery` no longer calls `terraces()`, and `ArdaMap.carnMound`'s steps run x 4158..4224 for the
+new ring (east foot still 4241). Chapter 2 was cleared for a fresh load: the 33 files of r.7..r.9 by -17..-14, all
+5 contour marks and the 279 site records inside that box; backup in `run/carn-dum-region-backup-2026-12-15/`.
+**Not verified in a world.**

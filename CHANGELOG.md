@@ -1,5 +1,28 @@
 # Tolkien Tweaks — Changelog
 
+- **imlad Balchorth is in the world's own generation, and Chapter 2's Carn Dum chunks and flags are cleared for a
+  fresh load.** The owner asked for this on 15 December 2026. `tools/carn_balchorth_java.py` reads every piece
+  layer of the finished `docs/images/carn-dum-balchorth-true-size.psd`, names the piece and its turn by its icon in
+  `docs/images/carn-dum-tiles/`, snaps loose pieces by one pixel to the 3-pixel grid and writes
+  `CarnBalchorth.LOTS`, 205 lots: the old card's pieces on the flat and outside (78 - hold mouth at 4175,-7507 on
+  the top terrace, 2 towers, 2 barracks, 3 storehouses, 15 houses, 7 timber houses, gate green, 3 spires, 5 street
+  arches, 7 siege towers, 3 trebuchets, 9 braziers, 6 bone piles, 4 barrows, 6 wight barrows, 4 farmhouses), the
+  forecourt slabs (6) and the mound town (127 - 45 terrace walls, 4 corners, 5 terrace stairs, 8 wall-top stairs, 29
+  iron road pieces, 12 huts, 7 spires, 2 `wall_tower` rosettes, 9 decor). `Sites.balchorth` lays the table in its
+  order - mound streets first by rank, then the rest in the file's layer order - and ignores `byHand` like `lots`;
+  walls, corners and stairs on the mound carry fixed courses (walls L-6, terrace stairs L-7, road deck L, wall-top
+  stairs lower L+2, forecourt slabs 140) and every other lot stands on its ground. `Sites.scenery` no longer calls
+  `terraces()`; the old five-front list stays in the file, retired. New template `carn_wall_top_stair.nbt`
+  (1 x 5 x 5, checked cell for cell against the owner's t01 in the save by `tools/carn_wall_top_stair.py`).
+  `ArdaMap.carnMound`'s steps widened to x 4158..4224 for the new ring, east foot still 4241. **Save:** the 33
+  region, entities and poi files of r.7..r.9 by -17..-14 deleted (blocks x 3,584..5,119, z -8,704..-6,657), all 5
+  contour marks and the 279 site records inside that box dropped (15 kept); backup in
+  `run/carn-dum-region-backup-2026-12-15/`. **Read back:** generator check ok, 205 lots, no template missing;
+  `compileJava` and `processResources` pass; contour marks 0, site records 15, 0 region files of the box left.
+  Notes: 3 storehouses and 1 barrow are mirrored copies in the file and are laid at Rotation.NONE; the owner's moved
+  w35, w35 copy, w36 copy, s02 and s03 are laid where the file has them, stairs over walls as drawn. **Not seen in a
+  world.**
+
 - **The pieces on imlad Balchorth's true-size file snap to the block grid and carry their icon's name, and the first
   terrace has its decor.** The owner asked for this on 15 December 2026. `tools/carn_balchorth_snap.py` moved the
   1-pixel errors on `docs/images/carn-dum-balchorth-true-size.psd` (the owner's 17:51 save, 187 layers): of his 56
