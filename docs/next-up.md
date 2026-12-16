@@ -1,3 +1,8 @@
+**Gath Wor is closed, 16 December 2026.** The owner walked it in a world with the 6 paved courts laid and
+said it is way better. Gath Wor is closed, as Urugarth and Himbar were. The 6 court tiles are listed in
+`docs/images/carn-dum-tiles/tiles.txt`; the other tiles were not regenerated. **Next:** the Carn Dum castle
+area, the last shelf of the four; no plan is written for it yet.
+
 **Pick up here, 16 December 2026 (eighth pass): Gath Wor's 6 paved courts are real pieces now, and Chapter 2 is
 cleared again.** The owner walked Gath Wor and said it looks good, but the plan's yellow areas had not
 generated: those were the 6 paved courts, left as painted ground, not pieces. New
@@ -16,8 +21,8 @@ buildings, 44 road pieces, 6 courts, 61 decor), 167 PSD layers, 0 faults; ground
 fresh load (backup `run/carn-dum-region-backup-2026-12-16-3/`, 31 region files, 2 flag files; site records
 184 -> 15 kept, 169 dropped; contour marks 0) because the existing decor on the courts sat at 136 and the new
 paving at 137 would have cut through it. Docs updated (`docs/carn-dum-gathwor.md`, `docs/carn-dum-shelves.md`).
-**Not seen in a world since the courts were added.** Next: the owner logs in, walks Gath Wor and names any
-adjustments.
+**Seen in a world, 16 December 2026:** the owner walked Gath Wor with the courts laid and said it is way
+better. Gath Wor is closed.
 
 **Pick up here, 16 December 2026 (seventh pass): Gath Wor has a table and generates; the owner will log in and
 check it.** `tools/carn_gathwor_java.py` writes `CarnGathwor.LOTS` from the plan's lists - **160 lots** (44

@@ -227,3 +227,6 @@ files, 2 flag files; site records 184 -> 15 kept, 169 inside the box dropped; co
 cleared so the courts are laid before the decor that stands on them: on the existing save the decor on the
 courts sat at 136 and the new paving at 137 would have cut through it. On the fresh load decor on a court
 reads the paving at 137 and seats there.
+
+**Closed, 16 December 2026.** The owner walked Gath Wor with the 6 paved courts laid and said it is way
+better. Gath Wor is closed, and the 6 court tiles are listed in `docs/images/carn-dum-tiles/tiles.txt`.

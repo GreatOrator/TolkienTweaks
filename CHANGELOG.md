@@ -1,5 +1,11 @@
 # Tolkien Tweaks — Changelog
 
+- **Gath Wor is closed, and its 6 court tiles are in the tiles list.** The owner walked Gath Wor in a world
+  with the 6 paved courts laid and said it is way better: Gath Wor is closed, as Urugarth and Himbar were.
+  `docs/images/carn-dum-tiles/tiles.txt` now lists the 6 court tiles (approach, forecourt, gate, mouth, neck,
+  yard) in name order, and the other tiles were not regenerated. Docs updated (`docs/carn-dum-gathwor.md`,
+  `docs/carn-dum-shelves.md`, `docs/next-up.md`).
+
 - **Gath Wor's 6 paved courts are laid in the world now: the plan's yellow areas were painted ground, not
   pieces.** The owner walked Gath Wor and reported that the roads in the plan's yellow areas had not
   generated. New `tools/carn_gathwor_paving.py` writes 6 one-course paving templates

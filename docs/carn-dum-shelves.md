@@ -210,7 +210,7 @@ of 61,415 cells (61.1%). Checks: 0 faults; the PSD reads back 167 layers, merged
 `tools/carn_gathwor_java.py` writes `CarnGathwor.LOTS` - 166 lots, raised graded by `Sites.lots` after Himbar.
 The owner walked Gath Wor in a world and found the plan's yellow areas - the courts - were bare ground; the 6
 court templates were added and Chapter 2 cleared for a fresh load (backup
-`run/carn-dum-region-backup-2026-12-16-3/`). **Not seen in a world since the courts were added.**
+`run/carn-dum-region-backup-2026-12-16-3/`). **Closed, 16 December 2026:** the owner walked Gath Wor with the courts laid and said it is way better.
 
 ## The two roads
 
