@@ -1,3 +1,23 @@
+**Pick up here, 16 December 2026 (fifth pass): Gath Wor is drawn again as a dense town - 154 pieces on the
+ring's 136 shelf, using what Himbar, Urugarth and Balchorth use.** The owner asked to rethink Gath Wor so it is
+significantly more filled in, roads and decor included. `tools/carn_gathwor_plan.py` now holds: **55 buildings**
+(wall gate 4,487,-7,479 on the ring's gate; hold mouth 4,484,-7,557 in the bank's north face; town hall
+4,461,-7,609; 2 barracks 4,419,-7,710 and 4,565,-7,710 on Row D's corners; 2 towers 4,418,-7,546 and
+4,562,-7,546 at the bank's foot; 9 `carn_dum_house`, 9 `carn_town_house_a`, 8 `carn_town_house_b`, 7
+`carn_house_timber_b`, 3 `timber_c`, 1 `timber_a`, 4 storehouses, 3 huts, `farmhouse_2`, `barn`, `village_farm`,
+`barn_2`); **44 road pieces** (38 `carn_road_straight`, 6 `carn_road_cross`): cross street C1 z -7,620..-7,611,
+cross street C2 z -7,678..-7,669, side lanes W x 4,423..4,432 and E x 4,587..4,596, main street M x
+4,497..4,506 south and north of C2, and the bank's east lane x 4,548..4,557; **55 decor** (7 spires, 22
+braziers, 8 banner posts with 8 banners, 7 bone piles, the well in the gate court, 1 trebuchet and 1 siege
+tower in the north yard); and **6 paved courts** as ground (forecourt, its neck, gate court, gate approach, the
+lane's mouth, the north yard; 8,260 cells). Rows: A faces the forecourt, the forecourt flanks at z -7,564, B
+faces C1, C faces C2, D faces C2 from the north, E is the north row on the yard. Plan: 0 faults; buildings
+21,440 cells (20,639 flat + 801 bank; the wall gate not counted), roads 6,680, decor 1,049, courts 8,260; flat
+at 136 used 36,296 of 61,415 (59.1%; the old 12-piece plan held 12,825 cells, 20% of the 63,675 inside the ring); PSD read back 156 layers on 1,499 by 1,689,
+merged picture the same. `docs/carn-dum-gathwor.md` and `docs/carn-dum-shelves.md` updated; new plan PNG,
+overlay and untracked PSD. **Not seen in a world.** Next: the owner edits
+`docs/images/carn-dum-gathwor-true-size.psd`, then a `carn_gathwor_java.py` writes the table.
+
 **Pick up here, 16 December 2026 (fourth pass): Gath Wor's bank moved 30 north, so the ring is the shelf's rim
 alone; the layout is redrawn on the new ground and Chapter 2 is cleared again.** Until now the bank (z
 -7,521..-7,492) stood so close to the pad's south rim that the 136 rim round its foot joined the shelf's rim as

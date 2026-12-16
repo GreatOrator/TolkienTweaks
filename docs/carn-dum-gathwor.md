@@ -1,7 +1,8 @@
 # Gath Wor - the plan, and what already stands
 
-Written 16 December 2026. `docs/carn-dum-region.md` §7 has the valley's ground, `docs/carn-dum-shelves.md` has the
-12-piece card, and this file is the plan for the town on the ground the world generator makes now.
+Written 16 December 2026; the plan was drawn again the same day as the dense plan below. `docs/carn-dum-region.md` §7
+has the valley's ground, `docs/carn-dum-shelves.md` has the 12-piece card, and this file is the plan for the town on
+the ground the world generator makes now.
 
 ## What already stands
 
@@ -10,16 +11,11 @@ Written 16 December 2026. `docs/carn-dum-region.md` §7 has the valley's ground,
 - **The ring at 136.** `Contours.RINGS` holds `carndum-gath-wor-ring` (4,620, -7,660, level 136, inset 2, height 7,
   thickness 3, gate 4,515, -7,470, 7 wide, arched, steps, crown stairs, towers). On the current ground it traces
   **830 columns**, walked in full, no cut, with **10 towers**; the gate's opening is the gap at 4,515, -7,470. The
-  ring's record still says 2,315 columns and 10 towers from its walk on 11 December 2026; the pad was cut to its pad
-  and the bank was moved after that walk, and the trace reads the current ground.
+  ring's record still says 2,315 columns and 10 towers from its walk on 11 December 2026; the trace reads the
+  current ground.
 - **The bank hill.** `ArdaMap.carnBank` raises x 4,444..4,548 by z -7,551..-7,522, crest 147 at 4,496, -7,540, with
-  the flat at 136 round it. It is the hill the hold's face is cut into.
-- **The bank moved 30 north on 16 December 2026.** It stood at z -7,521..-7,492 until then. There its foot lay close
-  to the pad's south rim, the 136 rim round its foot joined the shelf's rim as one piece, and the ring the world lays
-  walked round the bank as well as the shelf (1,046 columns, 12 towers, with a wall loop round the bank and a tower in
-  the gate bay at 4,521, -7,489). Even a 2-block move north or a 5-block move east broke the join, and removing the
-  bank did too, but the owner picked moving it 30 north: the hold keeps its hill. Now the 136 rim round the bank's foot
-  is a loop of its own, the ring's trace keeps to the piece its point stands on, and the ring is the shelf's rim alone.
+  the flat at 136 round it. It is the hill the hold's face is cut into. It moved 30 north on 16 December 2026 (it
+  stood at z -7,521..-7,492): there its foot joined the shelf's rim and the ring walked a wall loop round the bank.
 - **No town stands yet.** The flat inside the ring at 136 is empty.
 
 ## The shelf's own sheet, 16 December 2026
@@ -36,89 +32,142 @@ before the tool runs:
     ./gradlew -I tools/sampleprobe.gradle ardaSample -PprobeArgs="map 4260 -7850 4720 -7400 1 build/gathwor-ground.bin" -x createMinecraftArtifacts
     python tools/carn_gathwor_shelf.py
 
-The wall is drawn from `Contours`' own rules, not from a save's blocks: the shelf at 136 stepped in 2, its edge, the
-piece of the rim the ring's point (4,620, -7,660) stands on, walked, thickened 3 into the shelf, gate 7 wide, a tower
-every 100 columns and beside the gate. **2,989 wall columns** result (rim, thickness and the 10 towers' 9 by 9
-squares). The wall's line holds **63,675 blocks**: **61,415** at the shelf's own floor 136 and **2,260** on the bank
-at 137..147.
+The wall is drawn from `Contours`' own rules, not from a save's blocks. **2,989 wall columns** result (rim, thickness
+3 and the 10 towers' 9 by 9 squares). The wall's line holds **63,675 blocks**: **61,415** at the shelf's own floor
+136 and **2,260** on the bank at 137..147. The ring is a closed loop, not a circle; its rim wanders between x 4,344
+and 4,644 and z -7,766 and -7,466. No wall loop stands round the bank. The pin 4,480, -7,560 is the blue ringed
+mark, on the flat 9 north of the bank's north foot.
 
-- **The ring is a closed loop, not a circle.** Its rim wanders between x 4,344 and 4,644 and z -7,766 and -7,466. Its
-  gate is the red mark at 4,515, -7,470. No wall loop stands round the bank.
-- **The wall's top reads as a dotted line** because its crown is a stair course; the wall is continuous.
-- **The pin 4,480, -7,560** is the blue ringed mark, on the flat 9 north of the bank's north foot. `Pins.SOURCE` still
-  holds it at height 186 (the old drawn ground); the pad's cut puts its column at 136 now.
-- **The crag.** Outside the pad the ground climbs about two courses a block: 140 two blocks south of the gate, 142 at
-  five, 144 at nine. There is no flat outside the ring for a card piece.
+## The dense plan on the sheet, 16 December 2026
 
-## The plan on the sheet, 16 December 2026
+`docs/images/carn-dum-gathwor-plan.png` is the plan now: **154 pieces** on that sheet at three pixels a block - **55
+buildings**, **44 road pieces** and **55 decor** - on **6 paved courts** of 8,260 cells. It replaces the 12-piece card
+drawing of the morning. The layered file `docs/images/carn-dum-gathwor-true-size.psd` (untracked) holds the same in
+156 layers, and `docs/images/carn-dum-gathwor-plan-overlay.png` is the boxes alone, colour by kind. All three come
+from `tools/carn_gathwor_plan.py`. The icons are `carn_dum_pieces.py --tiles 3` at 100%.
 
-`docs/images/carn-dum-gathwor-plan.png` is the card's 12 pieces on that sheet, and
-`docs/images/carn-dum-gathwor-true-size.psd` is the same plan in layers, so the owner can move any piece. Both come
-from `tools/carn_gathwor_plan.py`. The ground is the sheet's own drawing with its names and captions left off. The
-icons are `carn_dum_pieces.py --tiles 3` at 100%.
+**Why it was drawn again.** The owner asked to rethink Gath Wor with what the three finished shelves use - Himbar,
+Urugarth and Balchorth - so the shelf is filled in like them: rows of buildings along real road pieces, a hall,
+barracks, towers, farm and barns, and the fittings the tables carry (spires, braziers, banner posts with banners,
+bone piles, the well, a siege tower and a trebuchet). The card's 12 pieces are set aside for Gath Wor.
 
-**The 12 pieces, in build order.** 10 on the flat inside the ring, the hold mouth cut into the bank, and the wall
-gate on the ring's gate. All at their own turn - none is turned.
+### The streets - 44 road pieces
 
-| piece | block | where it stands |
+38 `carn_road_straight` and 6 `carn_road_cross`, all on the flat at 136 inside the ring. The lanes are 10 wide; the
+cross streets' straights are turned CLOCKWISE_90 (east-west). The crosses stand at the three N-S lanes: x 4,423
+(W), x 4,497 (M) and x 4,587 (E).
+
+| street | box | pieces |
 | --- | --- | --- |
-| `carn_dum_wall_gate` | 4,487..4,542 by -7,479..-7,461 | on the ring's gate at 4,515, -7,470, its passage south |
-| `carn_hold_mouth` | 4,484..4,517 by -7,557..-7,528 | cut into the bank's north face, its gate to the town at 4,498..4,503 |
-| `carn_dum_tower` | 4,572..4,594 by -7,540..-7,518 | the flat's south-east shoulder, east of the lane |
-| `carn_dum_barracks` | 4,450..4,490 by -7,746..-7,715 | the flat's north end, west of the main street |
-| `carn_dum_storehouse`, 2 | 4,428..4,443 and 4,447..4,462 by -7,630..-7,615 | north of the cross street, west end |
-| `carn_dum_house`, 5 | 4,428, 4,450, 4,472 and 4,513, 4,535 by -7,592..-7,572 | one row south of the cross street: 3 west of the main street, 2 east |
-| `carn_dum_farmhouse` | 4,513..4,532 by -7,634..-7,608 | east of the main street, facing the cross street |
+| cross street C1 | x 4,359..4,628 by z -7,620..-7,611 | 15 straights + 3 crosses |
+| cross street C2 | x 4,391..4,612 by z -7,678..-7,669 | 12 straights + 3 crosses |
+| side lane W | x 4,423..4,432 by z -7,668..-7,621 | 3 straights (NONE) |
+| side lane E | x 4,587..4,596 by z -7,668..-7,621 | 3 straights (NONE) |
+| main street M | x 4,497..4,506 by z -7,610..-7,595 | 1 straight (NONE) |
+| main street M (north) | x 4,497..4,506 by z -7,710..-7,679 | 2 straights (NONE) |
+| the bank's east lane | x 4,548..4,557 by z -7,557..-7,526 | 2 straights (NONE) |
 
-**The hold mouth.** Its rock face is the north 3 rows (z -7,557..-7,555); the gate at x 4,498..4,503 opens onto the
-flat at 136, and the yard runs south to -7,528, dug into the bank. Of its 1,020 cells, **801 stand on the bank**
-(137..147) and 219 on the flat. It covers no wall column and no tower: the ring is the shelf's rim alone.
+### The paved courts - ground, not pieces - 6 boxes, 8,260 cells
 
-**The street is ground, not a piece.** 6 boxes, 5,853 cells:
+| court | box | size | cells |
+| --- | --- | --- | --- |
+| the hold's forecourt | x 4,470..4,562 by z -7,585..-7,558 | 93 by 28 | 2,604 |
+| the forecourt's neck | x 4,497..4,506 by z -7,594..-7,586 | 10 by 9 | 90 |
+| the gate court | x 4,444..4,576 by z -7,521..-7,506 | 133 by 16 | 2,128 |
+| the gate approach | x 4,498..4,534 by z -7,505..-7,480 | 37 by 26 | 962 |
+| the bank lane's mouth | x 4,548..4,557 by z -7,525..-7,522 | 10 by 4 | 40 |
+| the north yard | x 4,445..4,560 by z -7,731..-7,711 | 116 by 21 | 2,436 |
 
-- **The gate court:** 4,498..4,534 by -7,521..-7,480, the whole bay between the ring's gate and the bank's south
-  foot, 37 wide and 42 deep.
-- **The court's east arm:** 4,535..4,557 by -7,521..-7,513.
-- **The lane up the bank's east side:** 4,548..4,557 by -7,557..-7,522.
-- **The hold's forecourt:** 4,486..4,561 by -7,564..-7,558.
-- **The main street:** 4,497..4,506 by -7,746..-7,564, from the forecourt to the barracks' north end.
-- **The cross street:** 4,424..4,560 by -7,604..-7,595, between the house row and the storehouses and farmhouse.
+The neck joins C1 to the forecourt; the lane's mouth joins the bank's east lane to the gate court; the gate approach
+leads from the gate court to the wall gate.
 
-**What is checked, and what it read.** Every box is held against the ring's wall, its towers and the generator's
-ground before anything is written:
+### The buildings - 55, all at their own turn - none is turned
 
-- **0 overlaps.** No cell of one box is a cell of another.
-- **0 boxes inside the ring's two-block line.** The wall gate is the one piece that meets the wall; the other 11,
-  the hold mouth included, stand two blocks clear of every wall and tower column.
-- **Every one of the 10 flat pieces is wholly on the flat at 136 inside the ring:** 0 cells off the flat, 0 outside
-  the ring.
-- **The hold mouth** stands wholly inside the ring: 801 cells on the bank, 219 on the flat, no wall column, no tower,
-  no cell below 136 and none above 147.
+| piece | count | where |
+| --- | --- | --- |
+| `carn_dum_wall_gate` | 1 | 4,487, -7,479 on the ring's gate 4,515, -7,470, its passage south |
+| `carn_hold_mouth` | 1 | 4,484, -7,557 in the bank's north face, its gate to the town |
+| `carn_town_hall` | 1 | 4,461, -7,609, the west side of Row A at the end of the forecourt's axis |
+| `carn_dum_barracks` | 2 | 4,419, -7,710 and 4,565, -7,710: Row D's west and east corners |
+| `carn_dum_tower` | 2 | 4,418, -7,546 and 4,562, -7,546: flanking the bank's foot at the gate court |
+| `carn_dum_house` | 9 | 4 in Row A, 2 in the forecourt flanks, 2 in Row D, 1 west of the west tower |
+| `carn_town_house_a` | 9 | 4 in Row A, 2 in the flanks, 2 in Row B, 1 in Row D |
+| `carn_town_house_b` | 8 | 3 in Row A, 2 in the flanks, 1 in Row B, 2 in Row D |
+| `carn_house_timber_b` | 7 | 3 in Row B, 2 in Row C, 2 in Row E |
+| `carn_house_timber_c` | 3 | 1 in Row B, 2 in Row C |
+| `carn_house_timber_a` | 1 | Row C, 4,570, -7,649 |
+| `carn_dum_storehouse` | 4 | 1 in Row C, 2 in Row E, 1 east of the bank lane at 4,586, -7,540 |
+| `carn_town_hut` | 3 | 2 in the forecourt flanks, 1 east of the E lane at 4,616, -7,662 |
+| `carn_dum_farmhouse_2` | 1 | Row B, 4,433, -7,623 |
+| `carn_barn` | 1 | Row C, 4,507, -7,649 |
+| `carn_village_farm` | 1 | 4,598, -7,652, east of the E lane (rows -7,652..-7,625) |
+| `carn_dum_barn_2` | 1 | Row E, 4,487, -7,733 |
+
+**The rows.** Each row faces a street or the forecourt; pieces stand 1 to 2 blocks apart for the most part:
+
+- **Row A** (faces the forecourt, front at z -7,588; rows -7,609..-7,588): west of the hall 4,353 `town_house_a`,
+  4,375 `house`, 4,396 `town_house_a`, 4,418 `house`, 4,439 `town_house_b`; the hall 4,461..4,495; east of M 4,508
+  `town_house_a`, 4,530 `house`, 4,551 `town_house_a`, 4,573 `house`, 4,594 `town_house_b`, 4,611 `town_house_b`.
+- **The forecourt flanks** (front at z -7,564; rows -7,584..-7,564): west 4,363 `house`, 4,384 `town_house_a`, 4,406
+  `house`, 4,427 `town_house_b`, 4,444 `hut`; east 4,571 `town_house_a`, 4,593 `town_house_b`, 4,610 `hut`.
+- **Row B** (faces C1, front at z -7,623; rows -7,642..-7,623): between W and M 4,433 `farmhouse_2`, 4,453
+  `town_house_a`, 4,475 `timber_b`; between M and E 4,507 `town_house_a`, 4,529 `timber_b`, 4,551 `town_house_b`,
+  4,568 `timber_c`; east of E 4,616 `timber_b`.
+- **Row C** (faces C2, front at z -7,649; rows -7,666..-7,649): between W and M 4,434 `timber_b`, 4,456 `timber_c`,
+  4,476 `storehouse`; between M and E 4,507 `barn`, 4,528 `timber_c`, 4,548 `timber_b`, 4,570 `timber_a`; east of E the
+  farm at 4,598 and the hut at 4,616.
+- **Row D** (faces C2 from the north, front at z -7,681; rows -7,701..-7,681; the barracks -7,710..-7,679): the west
+  barracks 4,419; 4,462 `house`, 4,482 `town_house_b`; M; 4,507 `town_house_a`, 4,529 `house`, 4,550 `town_house_b`;
+  the east barracks 4,565.
+- **Row E** (the north row on the yard, front at z -7,733; rows -7,747..-7,733): 4,447 `timber_b`, 4,469
+  `storehouse`, 4,487 `barn_2`, 4,515 `storehouse`, 4,533 `timber_b`.
+- **The bank's sides:** the west tower 4,418, -7,546 and the house 4,397, -7,550 west of the bank; the east tower
+  4,562, -7,546 and the storehouse 4,586, -7,540 east of the bank lane.
+
+### The decor - 55
+
+- **7 `carn_plaza_spire`:** forecourt 4,472,-7,572 and 4,554,-7,572; gate court 4,446,-7,519 and 4,570,-7,519;
+  north yard 4,450,-7,717, 4,487,-7,725 and 4,511,-7,725.
+- **22 `carn_brazier_post`:** forecourt 6 (4,490/4,512/4,474/4,528,-7,560 and 4,488/4,516,-7,584); gate court 4
+  (4,450/4,478/4,544/4,566,-7,508); gate approach kerbs 4,502 and 4,530,-7,486; north yard 4 (4,462/4,516/4,534/4,484,
+  -7,712); cross-street kerbs 4,435/4,452/4,551/4,583,-7,621 and 4,440/4,575,-7,668.
+- **8 `carn_banner_post`, each with its `carn_banner`:** forecourt 4,486 and 4,511,-7,565; gate court 4,494 and
+  4,525,-7,509; north yard 4,492 and 4,509,-7,714; back lane between Rows B and C 4,478 and 4,540,-7,648. Each
+  banner stands on its post's centre cell.
+- **7 `carn_bone_pile`:** forecourt 4,471 and 4,560,-7,560; gate court 4,548,-7,508; north yard 4,462,-7,726 and
+  4,519,-7,714; back lane 4,458 and 4,520,-7,647.
+- **`carn_town_well`** at 4,458, -7,520 in the gate court, **`carn_trebuchet`** at 4,470, -7,731 and
+  **`carn_siege_tower`** at 4,540, -7,729 in the north yard.
+
+### What is checked, and what it read
+
+- **0 overlaps.** No piece covers another piece's cells. A banner covers its own post's centre cell only.
+- **0 pieces in the ring's two-block line** but the wall gate; every other piece, decor included, stands inside the
+  ring.
+- **Every building and road piece stands on the flat at 136**, except the hold mouth: **801 cells on the bank**
+  (137..147) and 219 on the flat, no wall column, no tower, none below 136 or above 147.
+- **0 cells of a building or road piece on a paved court.** All 6 courts: every cell flat 136, off the wall, inside
+  the ring. Decor may stand on the courts.
 - **The wall gate covers the gate** 4,515, -7,470.
-- **Street:** all 5,853 cells are flat 136, off the wall and off every piece.
-- **Read back:** the PSD has 14 layers on a 1,499 by 1,689 canvas, every layer at the canvas's own corner, and the
-  merged picture is the same to the pixel.
+- **Ground:** buildings 21,440 cells (20,639 flat + 801 bank; the wall gate's 1,064 cells not counted), roads 6,680,
+  decor 1,049, courts 8,260. **Flat at 136 used: 36,296 of 61,415 = 59.1%**; 25,119 flat cells stay open (courtyards,
+  alleys and the gaps inside the pieces' frames). The old 12-piece plan held 12,825 cells, 20% of the 63,675 inside the ring.
+- **Read back:** the PSD has **156 layers** on a 1,499 by 1,689 canvas - `00 the shelf, 3 pixels a block`,
+  `00 the paved courts, ground only`, then `001 carn_road_straight 4359,-7620` through `154 ...` - every layer at
+  its own corner and size, and the merged picture is the same to the pixel.
 
-**The layered file.** `docs/images/carn-dum-gathwor-true-size.psd` (untracked): `00 the shelf, 3 pixels a block`,
-`00 the street, ground only`, then one see-through layer a piece in build order - `01 carn_dum_wall_gate 4487,-7479`
-through `12 carn_dum_farmhouse 4513,-7634`. `docs/images/carn-dum-gathwor-plan-overlay.png` is the boxes alone,
-each named, for a look at the plan.
+### What this plan answers, and what is left open
 
-## What this plan answers, and what is left open
-
-- **The gate bay is open now.** With the bank 30 north and the wall loop gone, the bay inside the ring's gate is flat
-  and free, the gate court fills it, and the ring has the 10 towers of the shelf's rim (the towers that stood at
-  4,479, -7,522 and 4,521, -7,489 are gone).
-- **The hold mouth's face** stands 18 courses over the flat (top 154), and its yard needs the bank's 801 cells inside
-  its box cut to the flat when it is laid; whether `Sites.lay` places a template's air must be checked when the table
-  is written.
-- **All 12 pieces are inside the ring.** The farmhouse stands on the flat, not outside the ring: the ground outside
-  the ring is the crag.
-- **The town stands in the middle and north of the flat,** from the hold's forecourt at -7,564 to the barracks at
-  -7,746, with the gate court and the lane south of it.
+- **Dense like the finished shelves.** 55 buildings on five rows, two forecourt flanks and the bank's sides; 44 road
+  pieces on two cross streets and the lanes; 55 decor. The 10-wide lanes and the two cross streets carry the
+  buildings that hold them; the forecourt, the gate court and the north yard are open paved courts.
+- **The hold mouth's face** stands 18 courses over the flat (top 154), and its yard cuts the bank's 801 cells;
+  whether `Sites.lay` places a template's air must be checked when the table is written.
+- **All 55 buildings are inside the ring at their own turn.** The cross streets' 27 straights are turned
+  CLOCKWISE_90; the other 11 straights are NONE; the 6 crosses are NONE.
 - **Nothing is placed in a world.** No Java table exists for Gath Wor yet; the next step is the owner's edit of the
   PSD, then a table generator of the `carn_balchorth_java.py` kind.
 
-**Not verified in a world:** nothing of this plan is laid. Chapter 2 was cleared again on 16 December 2026 after the
-bank move (backup `run/carn-dum-region-backup-2026-12-16-2/`, 12 region files, 2 flag files; contour marks 0, site
+**Not verified in a world:** nothing of this plan is laid. Chapter 2 was cleared on 16 December 2026 after the bank
+move (backup `run/carn-dum-region-backup-2026-12-16-2/`, 12 region files, 2 flag files; contour marks 0, site
 records 15) for a fresh load.

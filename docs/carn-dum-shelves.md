@@ -177,9 +177,12 @@ A hold in a valley, thinner than Urugarth and with barrows outside it.
 | `carn_dum_wall_gate` | 56 by 19 | 1 | the ring's gate at 4,150, -7,405 |
 | **Total** | | **22** | |
 
-## Gath Wor - 12 pieces
+## Gath Wor - the card's 12, and the dense layout on the ground
 
-The smallest of the five, on the 136 shelf.
+The smallest of the five, on the 136 shelf. This is the card's count; **the plan on the ground was drawn again on 16
+December 2026 as a dense town** (`docs/carn-dum-gathwor.md`, `tools/carn_gathwor_plan.py`): 154 pieces on the
+ring's shelf - 55 buildings, 44 road pieces and 55 decor - on 6 paved courts. That plan sets this 12-piece card
+aside for Gath Wor.
 
 | Piece | Footprint | Count |
 | --- | --- | --- |
@@ -194,6 +197,15 @@ The smallest of the five, on the 136 shelf.
 
 **What the sizes say about this shelf:** the wall gate at 56 by 19 is the widest piece the shelf stands, so the ring's
 gate decides where the row of houses can begin.
+
+**The dense layout, 16 December 2026.** The plan uses what the three finished shelves use: `carn_dum_house` 9,
+`carn_town_house_a` 9, `carn_town_house_b` 8, `carn_house_timber_b` 7, `carn_house_timber_c` 3, `carn_house_timber_a`
+1, `carn_dum_storehouse` 4, `carn_town_hut` 3, `carn_dum_farmhouse_2` 1, `carn_barn` 1, `carn_village_farm` 1,
+`carn_dum_barn_2` 1, `carn_town_hall` 1, `carn_dum_barracks` 2, `carn_dum_tower` 2, `carn_hold_mouth` 1 and
+`carn_dum_wall_gate` 1; 38 `carn_road_straight` and 6 `carn_road_cross`; 7 `carn_plaza_spire`, 22
+`carn_brazier_post`, 8 `carn_banner_post` with 8 `carn_banner`, 7 `carn_bone_pile`, 1 `carn_town_well`, 1
+`carn_trebuchet` and 1 `carn_siege_tower`. The flat at 136 used is 36,296 of 61,415 cells (59.1%). Checks: 0 faults;
+the PSD reads back 156 layers, merged picture the same. Nothing is placed in a world.
 
 ## The two roads
 

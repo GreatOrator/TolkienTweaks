@@ -1,5 +1,22 @@
 # Tolkien Tweaks — Changelog
 
+- **Gath Wor is drawn again as a dense town: 154 pieces on the ring's 136 shelf, using what Himbar, Urugarth
+  and Balchorth use.** `tools/carn_gathwor_plan.py` now holds **55 buildings** - the hold mouth 4,484,-7,557
+  in the bank's north face, the wall gate 4,487,-7,479 on the ring's gate, `carn_town_hall` 4,461,-7,609, 2
+  `carn_dum_barracks` 4,419 and 4,565,-7,710, 2 `carn_dum_tower` 4,418 and 4,562,-7,546, 9 `carn_dum_house`,
+  9 `carn_town_house_a`, 8 `carn_town_house_b`, 7 `carn_house_timber_b`, 3 `timber_c`, 1 `timber_a`, 4
+  storehouses, 3 huts, `farmhouse_2`, `barn`, `village_farm`, `barn_2` - **44 road pieces** (38
+  `carn_road_straight`, 6 `carn_road_cross`) on cross streets C1 z -7,620..-7,611 and C2 z -7,678..-7,669, side
+  lanes W x 4,423..4,432 and E x 4,587..4,596, main street M x 4,497..4,506 and the bank's east lane x
+  4,548..4,557 - **55 decor** (7 `carn_plaza_spire`, 22 `carn_brazier_post`, 8 `carn_banner_post` with 8
+  `carn_banner`, 7 `carn_bone_pile`, `carn_town_well` in the gate court, `carn_trebuchet` and
+  `carn_siege_tower` in the north yard) - and **6 paved courts** as ground (forecourt, neck, gate court, gate
+  approach, lane's mouth, north yard; 8,260 cells). Rows: A faces the forecourt, forecourt flanks, B faces C1,
+  C faces C2, D faces C2 from the north, E on the north yard. Checks: 0 faults; buildings 21,440 cells (20,639
+  flat + 801 bank), roads 6,680, decor 1,049, courts 8,260; flat at 136 used 36,296 of 61,415 (59.1%; the old 12-piece plan held 12,825 cells, 20% of
+  the 63,675 inside the ring); PSD read back 156 layers on 1,499 by 1,689, merged picture the same.
+  `docs/carn-dum-gathwor.md` and `docs/carn-dum-shelves.md` updated; new plan PNG and overlay, untracked PSD.
+  **Not seen in a world.**
 - **Gath Wor's bank moves 30 north, so the ring is the shelf's rim alone, and the Gath Wor layout is redrawn on
   the new ground.** The bank stood at z -7,521..-7,492 close to the pad's south rim, where the 136 rim round its
   foot joined the shelf's rim as one piece and the ring walked round the bank as well as the shelf (1,046
