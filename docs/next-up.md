@@ -1,18 +1,28 @@
+**Pick up here, 16 December 2026 (second pass): Balchorth's mound has no west flank, and Chapter 2 is cleared for a
+look.** The owner picked option 1. `ArdaMap.carnMound` now starts at x 4158 (`CARN_MOUND_WEST` =
+`CARN_MOUND_STEP_WEST`) and falls on the east and the back only, so the street's east lane (x 4143..4152,
+z -7614..-7557), the jog's east end and the forecourt slab at 4143,-7628 stand on the flat at 140.
+`Sites.balchorth` measures `groundSpan` for every fixed lot and passes the lowest ground as `groundAt` to `lay`,
+so the west ring wall at x 4155..4157 (bases 144, 150, 156, 162) is underpinned down to the pad; ground lots keep
+`groundAt = base` (no fill). `compileJava` ok. The clear script ran again: no region files were left from the 15
+December clear (flag-only backup `run/carn-dum-region-backup-2026-12-16/`; the regions are in
+`run/carn-dum-region-backup-2026-12-15-2/`), contour marks 0, site records 15. **Not seen in a world.**
+To resume: `python tools/carn_balchorth_java.py`, then
+`./gradlew compileJava -x createMinecraftArtifacts --console=plain`, then `.build/clear_carn_dum.py` (the game must be
+closed; it backs up to a new `run/carn-dum-region-backup-<date>[-n]/` first) - clear the save after any table change.
+Full notes and the resume steps are in `docs/carn-dum-balchorth.md` under "Picking this up later".
 **Pick up here, 16 December 2026: Balchorth's stair doors, flat street and three seats are fixed; Chapter 2 is
 cleared again.** The two stairs whose doors the dragged walls closed are back on the wall circuit: s02 at 4218,
 s03 at 4158; w35 is back at 4200 and the two wall copies over the doors are gone (PSD 194 layers, backup
 `.build/backup-2026-12-15-1944-psd-doors/`). The flat's painted street (`Layer 2 copy 3/4`) is laid as 30 road
 pieces (`STREET_PIECES` in `tools/carn_balchorth_java.py`) at deck 140, checked against the paint. Bone piles sit
 one course over the ground (`Lot.lift`), the well is at 143, the hold mouth at 169. 233 lots. Save cleared again,
-backup `run/carn-dum-region-backup-2026-12-15-2/`. **Not seen in a world.** Open: the street's north stretch
-(x 4143..4152, z -7614..-7557) and the forecourt slab's south edge at 4143,-7628 lie under the mound's west flank
-(x 4138..4157): ideas are (1) drop the west flank so the mound's west face is the ring wall at 4155..4157 with the
-higher walls underpinned down to 140, (2) keep the flank but run it only from about x 4153 to 4158, (3) reroute the
-lane west of the flank foot (collides with the storehouses and timber row). The owner has to pick one.
+backup `run/carn-dum-region-backup-2026-12-15-2/`. **Not seen in a world.** The mound's west flank was still open
+then; the owner picked option 1 the same day (entry above).
 To resume: `python tools/carn_balchorth_java.py`, then
 `./gradlew compileJava -x createMinecraftArtifacts --console=plain`, then `.build/clear_carn_dum.py` (the game must be
 closed; it backs up to a new `run/carn-dum-region-backup-<date>[-n]/` first) - clear the save after any table change.
-Full notes, the mound options and the resume steps are in `docs/carn-dum-balchorth.md` under "Picking this up later".
+Full notes and the resume steps are in `docs/carn-dum-balchorth.md` under "Picking this up later".
 **Pick up here, 15 December 2026 (night): imlad Balchorth is in worldgen and Chapter 2 is cleared for a load.**
 `tools/carn_balchorth_java.py` wrote `CarnBalchorth.LOTS` - 205 lots from the finished PSD: the flat and outside's
 old pieces (78), the forecourt slabs (6) and the mound town (127: 45 terrace walls, 4 corners, 5 terrace stairs, 8

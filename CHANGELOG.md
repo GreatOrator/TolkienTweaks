@@ -1,5 +1,18 @@
 # Tolkien Tweaks — Changelog
 
+- **Balchorth's mound loses its west flank, so the street and forecourt stand on flat ground and the ring wall is
+  underpinned down to 140.** By the owner's pick of 16 December 2026 (option 1 of the four put to him after his look
+  in a world). `ArdaMap.carnMound` no longer rises west of x 4158: `CARN_MOUND_WEST` is the terraces' own west column
+  (`CARN_MOUND_STEP_WEST`) and the eased fall runs on the east flank and the back only (`out = blockX -
+  CARN_MOUND_STEP_EAST`); the old 20-block west fall over x 4138..4157 had buried the street's east lane
+  (x 4143..4152, z -7614..-7557), the jog's east end and the south 7 rows of the forecourt slab at 4143,-7628 one to
+  eight courses over their deck 140. `Sites.balchorth` now measures `groundSpan` for every fixed lot and passes the
+  lowest ground as `groundAt` to `lay`, so `lay` underpins the lot down to that ground (`underpin`/`fillColumn`, the
+  ground's own block, up to `UNDERPIN_MAX` 24): the west ring wall at x 4155..4157 (bases 144, 150, 156, 162) is
+  filled down to the pad, while fixed lots whose base is at or below their ground keep zero fill and ground lots keep
+  `groundAt = base`. `compileJava` ok (BUILD SUCCESSFUL). Chapter 2 cleared again: the clear script found the regions
+  already removed by the 15 December clear, and made the flag-only backup `run/carn-dum-region-backup-2026-12-16/`
+  (contour marks 0, site records 15, no region file of the box). **Not seen in a world yet.**
 - **Balchorth's stair doors are open again, its flat street is laid as road pieces, and the bone piles, the well
   and the hold mouth stand on the courses the owner asked for.** From his look at the town in a world on 16 December
   2026. `.build/fix_balchorth_psd_doors.py` put the three dragged layers back on the wall circuit's own blocks on

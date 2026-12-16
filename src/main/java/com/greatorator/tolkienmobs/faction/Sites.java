@@ -2615,8 +2615,10 @@ public final class Sites extends SavedData {
      * stairs base L-7, its road decks at L, its wall-top stairs at lower L+2, and the flat's street and forecourt
      * slabs at 140 - and a lot marked {@link CarnBalchorth#GROUND} is seated on the lowest ground under its own
      * footprint, as Urugarth's and Himbar's lots are; the lot's lift then raises it by that many courses, which is
-     * the one course the bone piles stand over the ground they sit on. Nothing is moved, turned or skipped for
-     * standing into something else: the file is the answer, and a fault in it is the owner's to trim on the drawing.
+     * the one course the bone piles stand over the ground they sit on. A fixed lot is filled down from its base to
+     * the lowest ground under its footprint, so the ring wall on the terraces' west face stands on the pad at 140
+     * instead of on air; a lot whose base is at or below its ground lays no fill. Nothing is moved, turned or skipped
+     * for standing into something else: the file is the answer, and a fault in it is the owner's to trim on the drawing.
      * <p>
      * Like {@link #lots} this pass ignores {@link #byHand}: the box round Angmar keeps the other passes out while
      * the layout is the owner's, and Balchorth's layout is now this table.
@@ -2634,16 +2636,20 @@ public final class Sites extends SavedData {
                     lot.west() + size.getX() - 1, lot.north() + size.getZ() - 1)) continue;
             // A junction waits until the street pieces under it are down, so it lies over them and not under them.
             if (roadRank(lot.structure()) > 0 && !balchorthUnderLaid(level, lot, piece)) continue;
-            int base = lot.base();
-            if (base == CarnBalchorth.GROUND) {
-                int[] span = groundSpan(level, lot.west(), lot.north(), size,
-                        ownBlocks(level, lot.structure()), cursor);
-                if (span == null) continue;
-                base = span[0];
-            }
+            int written = lot.base();
+            boolean ground = written == CarnBalchorth.GROUND;
+            int[] span = groundSpan(level, lot.west(), lot.north(), size,
+                    ownBlocks(level, lot.structure()), cursor);
+            if (span == null && ground) continue;
+            int base = ground ? span[0] : written;
             base += lot.lift();
+            // A fixed lot stands at its written course, and the ground under it stops its fill there: the ring wall
+            // on the terraces' west face (bases 144, 150, 156, 162 over the pad at 140) is underpinned down to the pad
+            // from 16 December 2026, when the mound's west flank was dropped. A ground lot is seated on its span and
+            // keeps no fill, as before.
+            int groundAt = ground ? base : span == null ? base : span[0];
             BlockPos corner = new BlockPos(lot.west(), base, lot.north());
-            if (lay(level, lot.structure(), piece, corner, lot.turn(), UNDERPIN_MAX, false, base)) {
+            if (lay(level, lot.structure(), piece, corner, lot.turn(), UNDERPIN_MAX, false, groundAt)) {
                 SITES.put(key, new Site(key, level.dimension(), corner, lot.structure(),
                         false, true, false, "", false, true, lot.turn().name()));
                 instance(level).setDirty();

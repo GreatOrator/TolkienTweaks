@@ -196,18 +196,21 @@ new ring (east foot still 4241). Chapter 2 was cleared for a fresh load: the 33 
   the gate lane.
 - **Seats.** Bone piles one course over their ground; the well one course down (base 143); the hold mouth one course
   up (base 169).
-- **Open.** The west flank of `ArdaMap.carnMound` (x 4138..4157) still rises over the street's north stretch and the
-  forecourt slab's south edge. Options: drop the west flank and underpin the ring wall; shorten the flank to
-  x 4153..4158; or reroute the lane west (it would collide with the storehouses). The owner's pick is wanted.
+- **The mound's west flank (the owner picked option 1).** `ArdaMap.carnMound` no longer rises west of x 4158, so the
+  street's east lane and the forecourt slab stand on the flat at 140. `Sites.balchorth` passes the lowest ground under
+  each fixed lot to `lay` as `groundAt`, so the west ring wall at x 4155..4157 is underpinned down to 140.
 **Not verified in a world.**
 
 ## Picking this up later (state after 16 December 2026)
 
 **Where it stands.** `CarnBalchorth.LOTS` has 233 lots, written from the layered file by
-`tools/carn_balchorth_java.py`. `Sites.balchorth` lays them; `Sites.scenery` calls it after the other tables and no
-longer calls the retired `terraces()`. `ArdaMap.carnMound` still has its west fall (x 4138..4157). Chapter 2 is
-cleared for a fresh load (backup `run/carn-dum-region-backup-2026-12-15-2/`). No world look has been made since the
-fixes. Last commit `3c102737` on `main`, not pushed.
+`CarnBalchorth.java`. `Sites.balchorth` lays them; `Sites.scenery` calls it after the other tables and no
+longer calls the retired `terraces()`. `ArdaMap.carnMound` has no west fall since 16 December 2026: the mound's box
+is x 4158..4241 and its terraces rise straight from the pad; `Sites.balchorth` underpins every fixed lot down to the
+lowest ground under its footprint. Chapter 2 is cleared for a fresh load (regions removed on 15 December 2026,
+backup `run/carn-dum-region-backup-2026-12-15-2/`; the clear run again on 16 December 2026 found no region files
+left and made the flag-only backup `run/carn-dum-region-backup-2026-12-16/`). No world look has been made since the
+fixes. Last commit `3c102737` on `main`, not pushed (the west-flank change comes after it).
 
 **Commands** (from `TolkienTweaks/`, Python `../.venv-audio/Scripts/python.exe`):
 - `python tools/carn_balchorth_java.py` rewrites `CarnBalchorth.java` from the PSD and runs its checks (233 lots,
@@ -253,26 +256,26 @@ the pieces against it.
 
 **The three seats.** `CarnBalchorth.Lot` is `(structure, west, north, turn, base, lift)` with 4- and 5-arg
 constructors. `Sites.balchorth` takes `base` (written or the `groundSpan` low), adds `lot.lift()` and calls `lay` with
-`groundAt = base`, so a lifted ground lot gets no underpin. Values: the 8 `carn_bone_pile` lots `GROUND, 1` (the
+`groundAt = base` for a ground lot (no underpin), and `groundAt = span[0]` (the lowest ground under the footprint)
+for a fixed lot, so any gap under a fixed lot is filled down to the ground. Values: the 8 `carn_bone_pile` lots `GROUND, 1` (the
 pile's own blocks are template y=0); `carn_town_well` at 4211,-7613 base 143 (terrace 144 less 1; its grass floor is
 template y=1); `carn_hold_mouth` at 4175,-7507 base 169 (top terrace 168 plus 1; its cobble floor is template y=0).
 
-**The mound's west slope and the street (open, the owner's pick).** `ArdaMap.carnMound` rises ground for
-x 4138..4241, z -7622..-7457 (west foot `CARN_MOUND_WEST` 4158 - 20 = 4138; terraces x 4158..4224; east foot 4241;
-back `CARN_MOUND_SOUTH` -7457). The street's east lane (x 4143..4152, z -7614..-7557), the east end of the jog
-(x 4138..4152, z -7566..-7557) and the south 7 rows of the forecourt slab at 4143,-7628 (z -7619..-7613) lie under
-that slope, 1 to 8 courses above their deck 140. Ideas:
-1. Drop the west fall: let the raised ground start at 4158 (box west 4158, the fall on the east only). The west ring
-   wall at 4155..4157 becomes the face; for its higher walls (bases 150, 156, 162) pass the measured ground as
-   `groundAt` in `Sites.balchorth` so `lay` underpins the base down to 140 (`underpin`/`fillColumn` fill each column
-   with the ground's own block). Front walls and stairs then keep zero layers because their base equals their local
-   ground (check each: stairs s01 143 on ground 144, s02 149 on 150, s03 155 on 156, s04 161 on 162, s05 137 on 140;
-   fronts 144, 150, 156, 162 on the same). The terrain cliff at x 4158 is hidden by the walls (wall top L+2). Clear
-   the chunks again.
-2. Keep a slope but short: run the west fall over about 5 blocks (foot about 4153); the street stays flat, the slope
-   is steep and hides the wall's lower courses.
-3. Reroute the lane west of 4138: collides with the storehouses (x 4127..4142) and the timber row (4129..4148).
-4. Run the lane on the slope: not recommended.
+**The mound's west flank (decided 16 December 2026: option 1, done).** The old west fall ran x 4138..4157 over 20
+blocks and buried the street's east lane (x 4143..4152, z -7614..-7557), the east end of the jog (x 4138..4152,
+z -7566..-7557) and the south 7 rows of the forecourt slab at 4143,-7628 (z -7619..-7613), 1 to 8 courses over
+their deck 140. The owner picked the first idea on 16 December 2026:
+- `ArdaMap.carnMound`: `CARN_MOUND_WEST` is now `CARN_MOUND_STEP_WEST` (4158) and the fall runs on the east only
+  (`out = blockX - CARN_MOUND_STEP_EAST`). The terraces still run x 4158..4224, the east foot is 4241 and the back
+  still falls from `CARN_MOUND_SOUTH` -7457 over 20 rows. Rows z -7622..-7619 stay at the flat 140.
+- `Sites.balchorth`: every fixed lot now measures `groundSpan` and passes the lowest ground as `groundAt` to `lay`,
+  so `lay` fills under the lot down to that ground (`underpin`/`fillColumn`, each column in the ground's own block,
+  up to `UNDERPIN_MAX` 24). The west ring wall at x 4155..4157 (bases 144, 150, 156, 162 over the pad at 140) is
+  filled down to the pad; fixed lots whose base is at or below their ground keep zero fill; ground lots pass
+  `groundAt = base` as before. The terrain cliff at x 4158 (top at 144, 150, 156, 162) is hidden by the wall.
+- The other ideas were kept as history only: shorten the west fall to about 5 blocks (foot about 4153), reroute the
+  lane west of 4138 (collides with the storehouses x 4127..4142 and the timber row 4129..4148), or run the lane on
+  the slope (not recommended).
 
 **Still open from earlier.** 3 `carn_dum_storehouse` and 1 `carn_barrow` are mirrored in the PSD and laid at
 `Rotation.NONE`; the 2 wight barrows on the top terrace (4209,-7493, 4158,-7493) are laid as drawn; the old card's

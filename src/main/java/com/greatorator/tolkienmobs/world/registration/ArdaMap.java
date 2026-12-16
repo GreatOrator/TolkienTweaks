@@ -1412,15 +1412,19 @@ public final class ArdaMap {
      * a flat: 27 rows of platform at each level, the wall's own three rows standing in the level below it, so each
      * front shows its six courses with its plinth sunk two; the last platform runs 35 rows for the hall's own 35.
      * <p>
-     * The three falling sides - the west flank, the east flank and the back - run out over the same
-     * {@link #CARN_MOUND_FALL} blocks, eased, so the mound reads as a symmetrical stepped hill standing in the town.
-     * Every course of it is a raise: nothing is cut, so the pad's 140 level set keeps its own outline and the ring
-     * already recorded round it walks the same rim.
+     * The east flank and the back run out over the same {@link #CARN_MOUND_FALL} blocks, eased, so the hill still
+     * falls to the pad on two sides. Every course of it is a raise: nothing is cut, so the pad's 140 level set keeps
+     * its own outline and the ring already recorded round it walks the same rim.
      * <p>
      * Widened on 15 December 2026 for the owner's finished layout ({@link com.greatorator.tolkienmobs.faction.CarnBalchorth}):
      * the new ring circuit stands at x 4,155..4,227 instead of the five fronts' 4,170..4,221, so the terraces' own
-     * columns now run x 4,158..4,224, the inside of that ring, and the west flank starts from 4,158. The east flank
+     * columns now run x 4,158..4,224, the inside of that ring, and the west flank started from 4,158. The east flank
      * still stops at 4,241, the ring's inner face, over 17 rows instead of 20.
+     * <p>
+     * The west flank was dropped on 16 December 2026 by the owner's pick ({@link #CARN_MOUND_WEST}): its fall buried
+     * the flat street's east lane, the forecourt slab at 4,143,-7,628 and the east end of the jog. The terrace now
+     * rises straight from the pad at x 4,158 and the ring wall at x 4,155..4,157 stands as its face, underpinned down
+     * to 140 by {@code Sites.balchorth}.
      */
     // The mound stands ten blocks north of where it was drawn, at its first length, by the owner's move on
     // 13 December 2026, and four blocks north again on his look at it in a world: at -7,614 the ring's walk still took
@@ -1434,18 +1438,21 @@ public final class ArdaMap {
     private static final int CARN_MOUND_STEP_WEST = 4158;
     private static final int CARN_MOUND_STEP_EAST = 4224;
     /**
-     * How far each of the mound's three falling sides runs out from the terraces' own columns to the pad's 140, in
-     * blocks: the same on the west, the east and the back.
+     * How far the mound's falling sides run out from the terraces' own columns to the pad's 140, in blocks: the back
+     * and the east flank take the run of 20; the west has no fall since 16 December 2026.
      * <p>
      * They were three different lengths - 66 blocks west, 14 east and 37 rows at the back - and the owner saw the fault
      * from the low end on 14 December 2026: one flank was a long apron and the other a short steep face. The east is
      * the side the ring limits: the wall's inner face stands at x 4,242 to 4,249 on the mound's rows, so the east foot
-     * stops at 4,241. The west flank and the back take the run of 20, which puts the west foot at 4,138; the east
-     * flank runs its 17 rows from 4,224 to 4,241. With the terraces' 67 columns the mound is 104 wide, and its 28
-     * courses fall over 20 blocks on the west and the back, one and two fifths courses a block.
+     * stops at 4,241 and the flank runs its 17 rows from 4,224 to 4,241. The back keeps the run of 20.
      */
     private static final int CARN_MOUND_FALL = 20;
-    private static final int CARN_MOUND_WEST = CARN_MOUND_STEP_WEST - CARN_MOUND_FALL;
+    /**
+     * The west edge, 4,158: the terraces' own west column. The west flank was dropped on 16 December 2026 by the
+     * owner's pick, because its fall over x 4,138..4,157 buried the flat street's east lane (x 4,143..4,152), the
+     * forecourt slab at 4,143,-7,628 and the east end of the jog one to eight courses over the deck at 140.
+     */
+    private static final int CARN_MOUND_WEST = CARN_MOUND_STEP_WEST;
     private static final int CARN_MOUND_EAST = 4241;
     /** The back's last row: the hall's own 35 rows, then the same fall of {@link #CARN_MOUND_FALL} rows. */
     private static final int CARN_MOUND_SOUTH = CARN_MOUND_ROW + 142 + CARN_MOUND_FALL;
@@ -1476,10 +1483,11 @@ public final class ArdaMap {
             level = 168 - (int) Math.round((168 - floor)
                     * smooth(Math.min(1.0D, (row - 142) / (double) CARN_MOUND_FALL)));
         }
-        // Both flanks fall from the terraces to the pad over the same run as the back, so the three falling sides match.
-        // A fall cut off at the box's edge is the flat cliff the owner saw on the hill's sides on 13 December 2026; the
-        // ease starts the fall gently under the terraces, so it reads as a hill and not as a sawn block.
-        int out = Math.max(CARN_MOUND_STEP_WEST - blockX, blockX - CARN_MOUND_STEP_EAST);
+        // The east flank falls from the terraces to the pad over the same run as the back. The west has no fall since
+        // 16 December 2026, so the street and forecourt west of x 4,158 stand on the flat at 140. A fall cut off at the
+        // box's edge is the flat cliff the owner saw on the hill's sides on 13 December 2026; the ease starts the fall
+        // gently under the terraces, so it reads as a hill and not as a sawn block.
+        int out = blockX - CARN_MOUND_STEP_EAST;
         if (out > 0) {
             level -= (int) Math.round((level - floor) * smooth(Math.min(1.0D, out / (double) CARN_MOUND_FALL)));
         }
