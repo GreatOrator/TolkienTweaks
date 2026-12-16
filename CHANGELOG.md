@@ -1,5 +1,23 @@
 # Tolkien Tweaks — Changelog
 
+- **Gath Wor's bank moves 30 north, so the ring is the shelf's rim alone, and the Gath Wor layout is redrawn on
+  the new ground.** The bank stood at z -7,521..-7,492 close to the pad's south rim, where the 136 rim round its
+  foot joined the shelf's rim as one piece and the ring walked round the bank as well as the shelf (1,046
+  columns, 12 towers, a wall loop round the bank with a tower in the gate bay at 4,521, -7,489). Tested on the
+  trace: a 2-block move north or 5 east broke the join, and removing the bank did too; the owner picked moving
+  it 30 north. `ArdaMap.carnBank`: `CARN_BANK_NORTH` -7551, `CARN_BANK_SOUTH` -7522, `CARN_BANK_ROWS` {-7551,
+  137, 14}, {-7540, 147, 52}, {-7522, 137, 32} (x 4,444..4,548 and middle 4,496 unchanged); the rim round the
+  bank's foot is now a loop of its own, and the ring traces 830 columns, walked in full, 10 towers, 2,989 wall
+  columns, 63,675 blocks inside (61,415 at 136, 2,260 on the bank). `tools/carn_gathwor_shelf.py` and
+  `tools/carn_gathwor_plan.py` now draw the new ground: hold mouth 4,484,-7,557 in the bank's north face (801
+  cells on the bank, 219 flat, no wall or tower under it), tower 4,572,-7,540, barracks 4,450,-7,746, 2
+  storehouses 4,428 and 4,447,-7,630, 5 houses 4,428, 4,450, 4,472, 4,513, 4,535,-7,592, farmhouse 4,513,-7,634,
+  wall gate 4,487,-7,479; street 6 ground boxes, 5,853 cells (gate court across the open bay, east arm, lane up
+  the bank's east side, forecourt, main street, cross street). Checks: 0 faults; PSD 14 layers on 1,499 by
+  1,689, read back with the merged picture the same. `compileJava` ok (BUILD SUCCESSFUL); the map raster was
+  remade (`ardaSample map`). Chapter 2 cleared again (the owner's walk had made 34 region files with the old
+  ground): backup `run/carn-dum-region-backup-2026-12-16-2/`, contour marks 0, site records 15. `docs/carn-dum-gathwor.md`
+  and `docs/next-up.md` updated. **Not seen in a world.**
 - **imlad Balchorth is locked in by the owner's look, and Gath Wor's layout is drawn on the generator's own ground.**
   The owner walked imlad Balchorth in Chapter 2 on 16 December 2026 and called it good after the west-flank fix of
   `fa697162`; its auto-generation was already in place (`Sites.tick` -> `Sites.scenery` -> `Sites.balchorth` for

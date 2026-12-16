@@ -5,20 +5,20 @@
 
 The ground is `carn_gathwor_shelf.draw` with the sheet's own names and captions left off, three
 pixels a block, so the tiles in `docs/images/carn-dum-tiles/` paste at 100% and land on the grid.
-The tool makes the ground raster itself only from `build/gathwor-ground.bin` (see the shelf tool);
-nothing is read from a save.
+The tool reads only `build/gathwor-ground.bin` (see the shelf tool); nothing comes from a save.
 
 The plan holds the card's 12 pieces: 11 inside the ring and the wall gate on the ring's gate. The
 hold mouth is cut into the bank's north face, its gate to the town and its yard dug south into the
-bank, beside the ring's tower at 4,479, -7,522. The street is ground, not a piece: ten wide - the
-gate court inside the ring's gate, the lane round the bank's east side to the flat, the hold's
-forecourt, the main street north and the cross street.
+bank. The bank stands at z -7,551..-7,522 (30 north of where it stood until 16 December 2026), so
+the ring is the shelf's rim alone and the bay inside the gate is open flat. The street is ground,
+not a piece: ten wide - the gate court across the bay, its east arm, the lane up the bank's east
+side, the hold's forecourt, the main street north and the cross street.
 
 Before anything is written, every box is checked against the ring's wall, its towers and the
-generator's ground: no two boxes overlap, every box but the wall gate and the hold mouth stands two
-clear of the wall on the flat at 136 and inside the ring, the wall gate covers the gate, the hold
-mouth covers no tower and stands on no ground below 136, and every street cell is flat 136, off the
-wall and off every piece.
+generator's ground: no two boxes overlap, every box but the wall gate stands two clear of the wall
+inside the ring, every box but the hold mouth stands on the flat at 136, the hold mouth stands on
+the bank and flat only (no wall, no tower, no cell below 136), the wall gate covers the gate, and
+every street cell is flat 136, off the wall and off every piece.
 
 It writes
 
@@ -61,48 +61,47 @@ HOLD_BOX = (120, 70, 30)
 # turn - none is turned.
 PIECES = [
     ("carn_dum_wall_gate", 4487, -7479, "the ring's gate 4,515, -7,470, its passage south"),
-    ("carn_hold_mouth", 4484, -7527, "cut into the bank's north face, its gate to the town"),
-    ("carn_dum_tower", 4572, -7540, "the flat's south-east shoulder, by the lane round the bank"),
+    ("carn_hold_mouth", 4484, -7557, "cut into the bank's north face, its gate to the town"),
+    ("carn_dum_tower", 4572, -7540, "the flat's south-east shoulder, east of the lane"),
     ("carn_dum_barracks", 4450, -7746, "the flat's north end, west of the main street"),
-    ("carn_dum_storehouse", 4428, -7593, "north of the cross street, west end"),
-    ("carn_dum_storehouse", 4447, -7593, "north of the cross street, west end"),
-    ("carn_dum_house", 4428, -7560, "south of the cross street, west of the main street"),
-    ("carn_dum_house", 4450, -7560, "south of the cross street, west of the main street"),
-    ("carn_dum_house", 4472, -7560, "south of the cross street, west of the main street"),
-    ("carn_dum_house", 4513, -7560, "south of the cross street, east of the main street"),
-    ("carn_dum_house", 4535, -7560, "south of the cross street, east of the main street"),
-    ("carn_dum_farmhouse", 4513, -7600, "east of the main street, facing the cross street"),
+    ("carn_dum_storehouse", 4428, -7630, "north of the cross street, west end"),
+    ("carn_dum_storehouse", 4447, -7630, "north of the cross street, west end"),
+    ("carn_dum_house", 4428, -7592, "south of the cross street, west of the main street"),
+    ("carn_dum_house", 4450, -7592, "south of the cross street, west of the main street"),
+    ("carn_dum_house", 4472, -7592, "south of the cross street, west of the main street"),
+    ("carn_dum_house", 4513, -7592, "south of the cross street, east of the main street"),
+    ("carn_dum_house", 4535, -7592, "south of the cross street, east of the main street"),
+    ("carn_dum_farmhouse", 4513, -7634, "east of the main street, facing the cross street"),
 ]
 
 # The street: ground, not a piece. West, east, north, south. The lanes are 10 wide; the gate court
 # and the forecourt are courts.
 STREET = [
-    ("the gate court", 4498, 4534, -7482, -7480),
-    ("the lane, step 1", 4535, 4544, -7488, -7482),
-    ("the lane, step 2", 4544, 4553, -7493, -7488),
-    ("the lane, step 3", 4552, 4561, -7503, -7493),
-    ("the lane, step 4", 4560, 4569, -7515, -7503),
-    ("the lane, step 5", 4560, 4569, -7534, -7515),
-    ("the hold's forecourt", 4486, 4515, -7534, -7528),
-    ("the main street", 4497, 4506, -7746, -7534),
-    ("the cross street", 4424, 4560, -7572, -7563),
+    ("the gate court", 4498, 4534, -7521, -7480),
+    ("the court's east arm", 4535, 4557, -7521, -7513),
+    ("the lane up the bank's east side", 4548, 4557, -7557, -7522),
+    ("the hold's forecourt", 4486, 4561, -7564, -7558),
+    ("the main street", 4497, 4506, -7746, -7564),
+    ("the cross street", 4424, 4560, -7604, -7595),
 ]
 
 CAPTION = [
     "The plan: the card's 12 pieces on the shelf's own ground, 3 pixels a block, north up - 11 inside the ring and the",
     "wall gate on the ring's gate. The hold mouth is cut into the bank's north face, its gate to the town. All at their",
     "own turn. The icons are `carn_dum_pieces.py --tiles 3` at 100%.",
-    "The wall gate 4,487..4,542 by -7,479..-7,461 stands on 4,515, -7,470. The hold mouth 4,484..4,517 by -7,527..-7,498",
-    "stands across the bank loop's north wall, its rock face over it beside the ring's tower at 4,479, -7,522; its yard",
-    "is the bank's 137..147 cut away to the flat.",
+    "The wall gate 4,487..4,542 by -7,479..-7,461 stands on 4,515, -7,470. The hold mouth 4,484..4,517 by -7,557..-7,528",
+    "stands in the bank's north face: 801 of its 1,020 cells are the bank cut away to the flat (137..147), 219 are flat.",
+    "The bank (x 4,444..4,548 by z -7,551..-7,522) moved 30 north, so the ring is the shelf's rim alone; the gate court",
+    "fills the bay inside the gate up to the bank's south foot, and the lane climbs the bank's east side to the forecourt.",
     "3 houses west of the main street and 2 east of it, one row south of the cross street; 2 storehouses north of the",
-    "cross street; the farmhouse east of the main street facing the cross street; the tower at the south-east shoulder",
-    "by the lane; the barracks at the north end.",
-    "The street is ground, not a piece: 10 wide - the gate court, the lane round the bank's east side, the hold's",
-    "forecourt, the main street and the cross street.",
-    "Checks: 0 overlaps; every box but the wall gate and the hold mouth is two clear of the wall, on the flat at 136",
-    "and inside the ring; the wall gate covers the gate; the hold mouth covers no tower; every street cell is flat 136,",
-    "off the wall and off every piece. Nothing here is placed in a world. The layered file is `...-true-size.psd`.",
+    "cross street; the farmhouse east of the main street facing the cross street; the tower east of the lane; the",
+    "barracks at the north end.",
+    "The street is ground, not a piece: 10 wide - the gate court and its east arm, the lane, the hold's forecourt, the",
+    "main street and the cross street.",
+    "Checks: 0 overlaps; every piece but the wall gate is two clear of the wall and inside the ring; every piece but the",
+    "hold mouth stands on the flat at 136; the hold mouth covers no wall and no tower; the wall gate covers the gate;",
+    "every street cell is flat 136, off the wall and off every piece. Nothing here is placed in a world. The layered",
+    "file is `...-true-size.psd`.",
 ]
 
 
@@ -145,8 +144,8 @@ def check(pieces, heights, geom, street):
         for dx in range(-CLEARANCE, CLEARANCE + 1):
             for dz in range(-CLEARANCE, CLEARANCE + 1):
                 clear.add((x + dx, z + dz))
-    counts = {"overlap": 0, "near": 0, "flat": 0, "outside": 0, "window": 0, "gate": 0, "tower": 0, "low": 0}
-    faults = 0
+    counts = {"overlap": 0, "near": 0, "flat": 0, "outside": 0, "window": 0, "gate": 0, "tower": 0, "low": 0,
+              "wall": 0}
     taken = {}
     for piece in pieces:
         name, west, north = piece[0], piece[1], piece[2]
@@ -168,36 +167,40 @@ def check(pieces, heights, geom, street):
             if not (box[0] <= GATE_X <= box[1] and box[2] <= GATE_Z <= box[3]):
                 print("FAIL %-22s %d,%d: does not cover the gate %d, %d" % (name, west, north, GATE_X, GATE_Z))
                 counts["gate"] += 1
-        elif hold:
+            continue
+        near = [p for p in cells if p in clear]
+        outside = [p for p in cells if p not in inside]
+        if near:
+            print("FAIL %-22s %d,%d: %d cells inside the ring's two-block line" % (name, west, north, len(near)))
+            counts["near"] += 1
+        if outside:
+            print("FAIL %-22s %d,%d: %d cells outside the ring" % (name, west, north, len(outside)))
+            counts["outside"] += 1
+        if hold:
+            on_wall = [p for p in cells if p in wall]
             on_tower = [p for p in cells if wall.get(p) == "tower"]
             low = [p for p in cells if heights[p] < SHELF]
-            outside = [p for p in cells if p not in inside and p not in wall]
+            high = [p for p in cells if heights[p] > shelf.BANK_CREST]
+            if on_wall:
+                print("FAIL %-22s %d,%d: %d cells on the wall" % (name, west, north, len(on_wall)))
+                counts["wall"] += 1
             if on_tower:
                 print("FAIL %-22s %d,%d: %d cells on a tower" % (name, west, north, len(on_tower)))
                 counts["tower"] += 1
             if low:
                 print("FAIL %-22s %d,%d: %d cells below 136" % (name, west, north, len(low)))
                 counts["low"] += 1
-            if outside:
-                print("FAIL %-22s %d,%d: %d cells outside the ring" % (name, west, north, len(outside)))
-                counts["outside"] += 1
+            if high:
+                print("FAIL %-22s %d,%d: %d cells above 147" % (name, west, north, len(high)))
+                counts["flat"] += 1
             on_bank = sum(1 for p in cells if SHELF < heights[p] <= shelf.BANK_CREST)
-            on_wall = sum(1 for p in cells if wall.get(p) == "wall")
-            print("hold mouth %d,%d: %d cells on the bank (137..147), %d wall columns covered, %d on the flat"
-                  % (west, north, on_bank, on_wall, len(cells) - on_bank))
+            print("hold mouth %d,%d: %d cells on the bank (137..147), %d on the flat"
+                  % (west, north, on_bank, len(cells) - on_bank))
         else:
-            near = [p for p in cells if p in clear]
             off_flat = [p for p in cells if heights[p] != SHELF]
-            outside = [p for p in cells if p not in inside]
-            if near:
-                print("FAIL %-22s %d,%d: %d cells inside the ring's two-block line" % (name, west, north, len(near)))
-                counts["near"] += 1
             if off_flat:
                 print("FAIL %-22s %d,%d: %d cells off the flat at 136" % (name, west, north, len(off_flat)))
                 counts["flat"] += 1
-            if outside:
-                print("FAIL %-22s %d,%d: %d cells outside the ring" % (name, west, north, len(outside)))
-                counts["outside"] += 1
     bad_street = []
     street_cells = 0
     for label, west, east, north, south in street:
@@ -223,11 +226,12 @@ def main():
     heights = {pos: value[0] for pos, value in ground.items()}
     geom = shelf.trace(heights)
     wall, inside, counts, bad_street, street_cells, faults = check(PIECES, heights, geom, STREET)
+    print("ring: %d columns walked, %d towers; inside %d" % (len(geom["stops"]), len(geom["spots"]), len(inside)))
     print("pieces %d, street %d boxes, %d cells" % (len(PIECES), len(STREET), street_cells))
     print("plan check: %d faults (overlap %d, near the ring %d, off the flat %d, outside %d, off the window %d, "
-          "gate %d, tower %d, below 136 %d, street %d)"
+          "gate %d, wall %d, tower %d, below 136 %d, street %d)"
           % (faults, counts["overlap"], counts["near"], counts["flat"], counts["outside"], counts["window"],
-             counts["gate"], counts["tower"], counts["low"], bad_street))
+             counts["gate"], counts["wall"], counts["tower"], counts["low"], bad_street))
     if faults:
         print("refused: nothing is written")
         return 1

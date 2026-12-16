@@ -1499,41 +1499,36 @@ public final class ArdaMap {
      * <p>
      * The pad is one flat at 136 under the hold's 34 by 30 footprint, and the drawn ground there was 184 to 195 - so the
      * face, 13 to 18 courses above its base, would have stood on a plain with its yard on the same plain and no rise
-     * behind it. This is that rise: a shelf at the pad behind the yard's back wall at -7,531, then a bank to 146 four
-     * rows later, its crest 148 at -7,510 and its fall back to the pad by -7,450. The hold's own back wall is seven to
-     * ten courses high, so the bank takes the hill over it and the face still stands four to eight above the crest.
+     * behind it. This is that rise: the bank runs from z -7,551 (one course over the pad, half 14 wide) up to its crest
+     * 147 at -7,540 (half 52) and back down to one course over the pad at -7,522 (half 32). The hold's own back wall is
+     * seven to ten courses high, so the bank takes the hill over it and the face still stands above the crest.
      * <p>
-     * The floor in front of the gate is left at the pad's own 136 rather than cut into a hollow: a cut 8 deep inside the
-     * 136 flat would be a hole in its level set, and the ring already recorded round this shelf would walk that loop as
-     * well as the rim. Every course of the bank is a raise, so the ring walks the rim it was walked on.
+     * The floor in front of the gate is left at the pad's own 136 rather than cut into a hollow. Every course of the
+     * bank is a raise, so the 136 flat has a hole where the bank stands.
+     * <p>
+     * The bank stood at z -7,521..-7,492 until 16 December 2026. There its foot lay close to the pad's south rim, and
+     * the 136 rim round its foot joined the shelf's rim as one piece, so the ring the world lays walked round the bank
+     * as well as the shelf (1,046 columns, 12 towers). The owner picked moving it 30 north over removing it: here the
+     * 136 rim round the bank's foot is a closed loop of its own, the ring's trace keeps to the piece its point stands
+     * on, and the ring is the shelf's rim alone (830 columns, 10 towers).
      */
     private static final int CARN_BANK_WEST = 4444;
     private static final int CARN_BANK_EAST = 4548;
-    // The north end came in from -7,531 on 13 December 2026, the move Balchorth's mound got at its south end: the
-    // ring's own columns stood on the bank's north foot at radius 85 from the pad's centre, where the rim runs at 145
-    // to 155, so the wall walked in along the bank's face and back out.
-    private static final int CARN_BANK_NORTH = -7521;
-    // The south edge came in from -7,450 on 13 December 2026: the 136 shelf's rim runs at z -7,472 to -7,476 over
-    // the bank's width, so the bank's foot stood 25 blocks past the rim and the ring's walk went in along its face
-    // to reach it. At -7,480 the whole foot stands inside the flat.
-    // The south edge came in further, from -7,480 to -7,492, on the owner's look at it in a world on 13 December
-    // 2026: at -7,480 the foot still lay on the path that runs round the shelf's rim at -7,472 to -7,476 and the
-    // ring's turn was cut off there. At -7,492 the edge path keeps sixteen blocks of flat to itself.
-    private static final int CARN_BANK_SOUTH = -7492;
+    private static final int CARN_BANK_NORTH = -7551;
+    private static final int CARN_BANK_SOUTH = -7522;
     private static final int CARN_BANK_MIDDLE = 4496;
     private static final int CARN_BANK_FOOT = 136;
     /**
      * The bank's own section, north to south: the row, the height it stands at and half its width there.
      * <p>
-     * No row stands at the pad's own 136: a foot at the flat's level joins the flat's level set, and the ring's walk
-     * follows it, which is the bay the owner met on this hill on 13 December 2026. The bank's foot is one course
-     * above the pad, and its north face is a slope over the ten rows from -7,521 to the crest rather than the four
-     * it had.
+     * No row stands at the pad's own 136: a foot at the flat's level joins the flat's level set and the rim walk
+     * follows it. The bank's foot is one course above the pad, and its north face is a slope over the eleven rows
+     * from -7,551 to the crest rather than the four it had.
      */
     private static final int[][] CARN_BANK_ROWS = {
-            {-7521, 137, 14},
-            {-7510, 147, 52},
-            {-7492, 137, 32}};
+            {-7551, 137, 14},
+            {-7540, 147, 52},
+            {-7522, 137, 32}};
 
     private static int carnBank(int blockX, int blockZ, int ground) {
         if (blockX < CARN_BANK_WEST || blockX > CARN_BANK_EAST

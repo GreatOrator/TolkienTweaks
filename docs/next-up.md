@@ -1,3 +1,23 @@
+**Pick up here, 16 December 2026 (fourth pass): Gath Wor's bank moved 30 north, so the ring is the shelf's rim
+alone; the layout is redrawn on the new ground and Chapter 2 is cleared again.** Until now the bank (z
+-7,521..-7,492) stood so close to the pad's south rim that the 136 rim round its foot joined the shelf's rim as
+one piece: the ring walked round the bank too (1,046 columns, 12 towers, a wall loop round the bank and a tower
+in the gate bay at 4,521, -7,489). A 2-block move north or a 5-block move east broke the join, and so did
+removing the bank; the owner picked moving it 30 north. `ArdaMap.carnBank` now has `CARN_BANK_NORTH` -7551,
+`CARN_BANK_SOUTH` -7522 and `CARN_BANK_ROWS` {-7551, 137, 14}, {-7540, 147, 52}, {-7522, 137, 32}, x 4,444..4,548
+and middle 4,496 as before. New raster `build/gathwor-ground.bin` (`ardaSample map`, untracked); the ring now
+traces **830 columns**, walked in full, **10 towers**, 2,989 wall columns, 63,675 blocks inside (61,415 flat +
+2,260 bank). `tools/carn_gathwor_shelf.py` and `tools/carn_gathwor_plan.py` were redrawn: the hold mouth
+4,484,-7,557 is cut into the bank's north face (801 cells on the bank, 219 flat, no wall or tower under it),
+tower 4,572,-7,540, barracks 4,450,-7,746, storehouses 4,428 and 4,447,-7,630, houses 4,428, 4,450, 4,472 and
+4,513, 4,535,-7,592, farmhouse 4,513,-7,634, wall gate 4,487,-7,479; street 6 ground boxes, 5,853 cells (gate
+court across the bay, east arm, lane up the bank's east side, forecourt, main street, cross street). Checks: 0
+faults; PSD read back 14 layers on 1,499 by 1,689, merged picture the same. `compileJava` ok (BUILD
+SUCCESSFUL). Save cleared: the owner's 16 December walk had made 34 region files with the old bank and loop
+wall; backup `run/carn-dum-region-backup-2026-12-16-2/`, 12 regions + entities + poi deleted, contour marks 0,
+site records 15. **Not seen in a world.** Next: the owner edits `docs/images/carn-dum-gathwor-true-size.psd`,
+then a `carn_gathwor_java.py` writes the table. Full notes in `docs/carn-dum-gathwor.md`.
+
 **Pick up here, 16 December 2026 (third pass): imlad Balchorth is locked in, and Gath Wor's layout is ready for the
 owner's look.** The owner walked Balchorth in Chapter 2 and called it good after the west-flank fix (`fa697162`);
 its auto-generation was already in place (`Sites.scenery` -> `Sites.balchorth`, for every world) and is unchanged.

@@ -8,14 +8,17 @@ The picture is top-down, north up, three pixels a block - the same scale as the 
 `tools/carn_dum_pieces.py --tiles 3` writes, so a tile pasted at 100% on it puts one block on one
 three-pixel square. The ground is the generator's own (`ArdaMap.sample` through `SampleProbe map`),
 not a save's blocks: the pad at 136 is pale green, the bank hill 137 to 147 is cream, the crag that
-rises outside the pad is grey. The ring's wall, its towers and the wall loop round the bank are
-drawn in near black from the same rules `Contours` follows: the shelf at 136 stepped in two, its
-edge, the piece the ring's point stands on, walked, thickened three into the shelf, with the gate
-seven wide at 4,515, -7,470 and a tower every hundred columns and either side of the gate.
+rises outside the pad is grey. The ring's wall and its towers are drawn in near black from the same
+rules `Contours` follows: the shelf at 136 stepped in two, its edge, the piece the ring's point
+stands on, walked, thickened three into the shelf, with the gate seven wide at 4,515, -7,470 and a
+tower every hundred columns and either side of the gate.
 
-The bank is `ArdaMap.carnBank`'s: x 4,444..4,548 by z -7,521..-7,492, crest 147. The ring's 136 rim
-runs round the bank's foot too, so the ring the world lays walks the shelf's rim and the bank loop
-as one line, and the sheet shows the wall loop round the bank as well as the ring round the shelf.
+The bank is `ArdaMap.carnBank`'s: x 4,444..4,548 by z -7,551..-7,522, crest 147 at 4,496, -7,540.
+It moved 30 north on 16 December 2026 (from z -7,521..-7,492), where it had stood so close to the
+pad's south rim that the 136 rim round its foot joined the shelf's rim as one piece and the ring
+walked round the bank too. Now the rim round the bank's foot is a loop of its own, the ring's trace
+keeps to the piece its point stands on, and the ring is the shelf's rim alone: 830 columns, 10
+towers.
 
 It writes `docs/images/carn-dum-gathwor-shelf.png`. Nothing here is placed in a world.
 """
@@ -37,10 +40,10 @@ GATE_X, GATE_Z = 4515, -7470
 RING_X, RING_Z = 4620, -7660
 PIN_X, PIN_Z = 4480, -7560
 SCALE = 3
-LEFT, TOP, RIGHT, BOTTOM = 76, 84, 40, 224
+LEFT, TOP, RIGHT, BOTTOM = 76, 84, 40, 252
 
 SHELF = 136
-BANK_WEST, BANK_NORTH, BANK_EAST, BANK_SOUTH = 4444, -7521, 4548, -7492
+BANK_WEST, BANK_NORTH, BANK_EAST, BANK_SOUTH = 4444, -7551, 4548, -7522
 BANK_CREST = 147
 # `Contours.RINGS`'s "carndum-gath-wor-ring": level 136, inset 2, seven high, three thick, gate seven
 # wide at 4,515, -7,470, stair up, towers on the hundred and either side of the gate.
@@ -352,7 +355,7 @@ def trace(heights):
         for dx in range(-TOWER_REACH, TOWER_REACH + 1):
             for dz in range(-TOWER_REACH, TOWER_REACH + 1):
                 wall[(x + dx, z + dz)] = "tower"
-    return {"stops": stops, "gate_at": gate_at, "spots": spots, "wall": wall, "line": len(line and loop),
+    return {"stops": stops, "gate_at": gate_at, "spots": spots, "wall": wall, "line": len(loop),
             "held": held, "walked": len(loop)}
 
 
@@ -410,7 +413,6 @@ def draw(heights, wall, inside, labels=True, captions=True):
     font, small, big = fonts()
     wide, deep = X1 - X0 + 1, Z1 - Z0 + 1
     img = Image.new("RGB", (LEFT + wide * SCALE + RIGHT, TOP + deep * SCALE + BOTTOM), (250, 250, 248))
-    paint = ImageDraw.Draw(img)
 
     small_ground = Image.new("RGB", (wide, deep))
     pixels = small_ground.load()
@@ -420,7 +422,7 @@ def draw(heights, wall, inside, labels=True, captions=True):
     img.paste(small_ground.resize((wide * SCALE, deep * SCALE), Image.NEAREST), (LEFT, TOP))
     paint = ImageDraw.Draw(img)
 
-    # the shelf's edge and the courses of the bank and the crag: a line on each face that looks north or west
+    # the courses of the bank and the crag: a line on each face that looks north or west
     for x in range(X0, X1 + 1):
         for z in range(Z0, Z1 + 1):
             h = heights[(x, z)]
@@ -475,14 +477,11 @@ def draw(heights, wall, inside, labels=True, captions=True):
         paint.text((gx + 42, gz + 34), "gate 4,515, -7,470", font=small, fill=(150, 20, 20),
                    stroke_width=2, stroke_fill=(250, 250, 248))
 
-        for i, line in enumerate(("the bank, crest 147, 104 by 30:",
+        for i, line in enumerate(("the bank, crest 147, 105 by 30:",
                                   "the hold's face is cut into",
                                   "its north face")):
-            paint.text((LEFT + (4456 - X0) * SCALE, TOP + (-7517 + i * 6 - Z0) * SCALE), line, font=small,
+            paint.text((LEFT + (4454 - X0) * SCALE, TOP + (-7547 + i * 6 - Z0) * SCALE), line, font=small,
                        fill=(60, 44, 24), stroke_width=2, stroke_fill=(250, 250, 248))
-        paint.text((LEFT + (4352 - X0) * SCALE, TOP + (-7533 - Z0) * SCALE),
-                   "the ring's wall walks round the bank too", font=small, fill=(40, 40, 50),
-                   stroke_width=2, stroke_fill=(250, 250, 248))
 
         pxx = LEFT + (PIN_X - X0) * SCALE
         pzz = TOP + (PIN_Z - Z0) * SCALE
@@ -506,13 +505,14 @@ def draw(heights, wall, inside, labels=True, captions=True):
     for line, colour in (
             ("Drawn from the world generator's own ground (`ardaSample map`, current code): the pad, the bank and the "
              "crag, not a save's blocks.", (60, 60, 60)),
-            ("Near-black is the ring `Contours` lays on the 136 rim: 1,046 columns walked, 12 towers, the rim stepped in "
+            ("Near-black is the ring `Contours` lays on the 136 rim: 830 columns walked, 10 towers, the rim stepped in "
              "two and the wall three thick,", (60, 60, 60)),
-            ("a tower on the hundred and beside the gate. The gate's gap is at 4,515, -7,470.", (60, 60, 60)),
-            ("The ring's 136 rim runs round the bank hill's foot too, so the same ring walks the shelf's rim and the bank "
-             "loop as one line, and the wall", (60, 60, 60)),
-            ("closes a loop round the bank. The bank is `ArdaMap.carnBank`'s: x 4,444..4,548 by z -7,521..-7,492, "
-             "crest 147 at 4,496, -7,510.", (60, 60, 60)),
+            ("a tower on the hundred and beside the gate. The gate's gap is at 4,515, -7,470. The bank stands north of "
+             "the gate's bay, clear of the rim.", (60, 60, 60)),
+            ("The bank is `ArdaMap.carnBank`'s: x 4,444..4,548 by z -7,551..-7,522, crest 147 at 4,496, -7,540. It "
+             "moved 30 north on 16 December 2026,", (60, 60, 60)),
+            ("so the 136 rim round its foot is a loop of its own and the ring keeps to the shelf's rim alone.",
+             (60, 60, 60)),
             ("Three pixels a block, so a tile from `carn_dum_pieces.py --tiles 3` pasted at 100% lands on this grid.",
              (60, 60, 60)),
             ("The raster: x 4,260..4,720 by z -7,850..-7,400, one block to the sample, from `./gradlew -I "
