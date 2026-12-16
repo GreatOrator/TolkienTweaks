@@ -1,5 +1,19 @@
 # Tolkien Tweaks — Changelog
 
+- **Town roads lay in one order, and every junction stays on top.** `Sites.java` now ranks road pieces
+  straight (0), corner (1), T (2), cross (3), steps (4), arch point (5) in `roadRank`, and both `lots()` and
+  `regrade()` work in that order whatever order the table is written in; pieces at one rank keep the table's
+  own order. A junction waits until every lower road piece it overlaps has its note (`underLaid`), road
+  pieces skip the `standsAt` majority guard in `lay()` (the straight runs share the crossings' stone, which
+  is how Himbar's 5 crossings got their notes but never went down), junctions in `regrade()` are checked
+  with `wholeAt`, and a road piece put down again relays the higher noted pieces over it (`relayOver`). An
+  old Himbar save therefore gets its crossings back on the next look. `tools/carn_himbar_java.py` and
+  `tools/carn_compound_java.py` sort by the same ranks; the two table files are left as they are.
+  **Checked:** `compileJava` passed (with `-x createMinecraftArtifacts`, because the owner's running client
+  locked the patched jar) and `.build/sim_new_roads.py` laid the Himbar and Urugarth tables by the new
+  rules with every junction whole, repaired the old broken Himbar state, and restored a crossing after a
+  straight was put down again. Not seen in a world.
+
 All notable changes to this project will be documented in this file.
 
 - **The mound wall plan is added to imlad Balchorth's true-size file, one layer for each piece.**

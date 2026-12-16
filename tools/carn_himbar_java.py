@@ -138,10 +138,11 @@ def main(check_only):
     print("lowest fit %.0f%%" % (lowest * 100))
     print("check: %s" % ("ok" if not problems else "%d problems" % problems))
 
-    # The plain runs go down first and the junction pieces after them, so a crossing is laid over the straights and
-    # not the other way round: the owner saw plain roads cover his junctions on 14 December 2026.
-    rank = {"carn_road_cross": 1, "carn_road_t": 2, "carn_road_arch_point": 3}
-    rows.sort(key=lambda row: (("street", "building", "fitting").index(row["kind"]), rank.get(row["name"], 0),
+    # The roads go down in the order `Sites.roadRank` lays them: straight runs, corners, T-junctions, crossings,
+    # steps, and last the arch points - so every junction lies over the runs it meets and not under them.
+    rank = {"carn_road_straight": 0, "carn_road_corner": 1, "carn_road_t": 2, "carn_road_cross": 3,
+            "carn_road_steps": 4, "carn_road_arch_point": 5}
+    rows.sort(key=lambda row: (("street", "building", "fitting").index(row["kind"]), rank.get(row["name"], 5),
                                row["name"], row["west"], row["north"]))
     lines = ['            new CarnUrugarth.Lot("tolkienmobs:carndum/%s", %d, %d, Rotation.%s),'
              % (row["name"], row["west"], row["north"], TURN[row["turn"]]) for row in rows]

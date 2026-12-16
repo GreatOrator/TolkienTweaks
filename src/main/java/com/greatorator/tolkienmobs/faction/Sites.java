@@ -2561,6 +2561,9 @@ public final class Sites extends SavedData {
             waiting.add(new LotSeat(lot, piece, span[0], span[1]));
         }
         if (waiting.isEmpty()) return;
+        // The street goes down in one order whatever order the table is written in: see {@link #roadRank}. A piece at
+        // the same rank keeps the table's own order, so the drawing still decides between those.
+        waiting.sort((a, b) -> Integer.compare(lotRank(a.lot()), lotRank(b.lot())));
         // The level comes from the street's own laid pieces. On the first look there are none, so it is read from the
         // ground under the street pieces this look can reach - the commonest course on a graded table, the highest on
         // one that is not. Once the street stands, its notes are the answer: the deck a piece laid is stepped through
@@ -2570,6 +2573,8 @@ public final class Sites extends SavedData {
         for (LotSeat seat : waiting) {
             CarnUrugarth.Lot lot = seat.lot();
             boolean onStreet = streetPiece(lot.structure());
+            // A junction waits until the road pieces it lies over are down, so it lies over them and not under them.
+            if (onStreet && !underLaid(level, seat, lots)) continue;
             // A street piece stands on the street's one level, and the fill under it closes whatever dip the run
             // crosses. That level is the deck's course, a course over the ground the street is drawn on: the lowest
             // column under a piece is not it, and neither is the ground's own course - a tile seated in the soil
@@ -2588,6 +2593,9 @@ public final class Sites extends SavedData {
                 SITES.put(lotRecord(lot), new Site(lotRecord(lot), level.dimension(), corner, lot.structure(),
                         false, true, false, "", false, true, lot.turn().name()));
                 instance(level).setDirty();
+                // A road piece put down again over a junction takes the junction down with it: the junction goes
+                // back on top of it here.
+                if (old != null && onStreet) relayOver(level, lot, seat.piece(), lots);
             }
         }
     }
@@ -2598,6 +2606,80 @@ public final class Sites extends SavedData {
      */
     private static boolean streetPiece(String structure) {
         return structure.contains("/carn_road_");
+    }
+
+    /**
+     * The order a town's road pieces go down in, so every junction lies over the straight runs it meets and not
+     * under them: the straight runs first (0), then the corners (1), the T-junctions (2), the crossings (3), the
+     * steps (4) and last the arch points (5). Every other piece ranks -1.
+     * <p>
+     * The owner asked for this order on 15 December 2026, after the crossings in Himbar vanished: the straight runs
+     * share the crossings' own stone, and a crossing laid before the runs beside it had its centre laid over. The
+     * table's own order no longer decides it - a table written any way round is laid in this order, in every look.
+     * The iron-stone road copies stand in the same order, by their names' first part.
+     */
+    private static int roadRank(String structure) {
+        if (!streetPiece(structure)) return -1;
+        String name = structure.substring(structure.lastIndexOf('/') + 1);
+        if (name.startsWith("carn_road_straight")) return 0;
+        if (name.startsWith("carn_road_corner")) return 1;
+        if (name.startsWith("carn_road_t")) return 2;
+        if (name.startsWith("carn_road_cross")) return 3;
+        if (name.startsWith("carn_road_steps")) return 4;
+        return 5;
+    }
+
+    /** {@link #roadRank} for a table's sort: road pieces by rank, and every other piece after them. */
+    private static int lotRank(CarnUrugarth.Lot lot) {
+        int rank = roadRank(lot.structure());
+        return rank < 0 ? Integer.MAX_VALUE : rank;
+    }
+
+    /** Whether two lots' boxes meet or lie over each other, in plan. */
+    private static boolean meets(CarnUrugarth.Lot a, Vec3i aSize, CarnUrugarth.Lot b, Vec3i bSize) {
+        return a.west() <= b.west() + bSize.getX() - 1 && b.west() <= a.west() + aSize.getX() - 1
+                && a.north() <= b.north() + bSize.getZ() - 1 && b.north() <= a.north() + aSize.getZ() - 1;
+    }
+
+    /**
+     * Whether every road piece of a lower rank that one road piece lies over is already down.
+     * <p>
+     * A junction is laid only when the straight runs and corners under it have their notes: a crossing that met
+     * the player's reach before the straight runs beside it would otherwise go down first and be covered when
+     * they were laid later. A junction whose runs are out of reach waits for a look that can see them.
+     */
+    private static boolean underLaid(ServerLevel level, LotSeat seat, List<CarnUrugarth.Lot> lots) {
+        int rank = roadRank(seat.lot().structure());
+        if (rank <= 0) return true;
+        for (CarnUrugarth.Lot other : lots) {
+            int below = roadRank(other.structure());
+            if (below < 0 || below >= rank) continue;
+            Piece piece = measure(level, other.structure(), other.turn());
+            if (piece == null || !meets(seat.lot(), seat.piece().size(), other, piece.size())) continue;
+            Site laid = SITES.get(lotRecord(other));
+            if (laid == null || !level.dimension().equals(laid.dimension())) return false;
+        }
+        return true;
+    }
+
+    /**
+     * Lays the higher road pieces over one that has just gone down again.
+     * <p>
+     * A straight run put right at a join, or lifted to the street's level, is laid over the junction that stood
+     * on top of it. The junction noted in the world goes back on top of it here, in the same look.
+     */
+    private static void relayOver(ServerLevel level, CarnUrugarth.Lot lot, Piece piece, List<CarnUrugarth.Lot> lots) {
+        int rank = roadRank(lot.structure());
+        if (rank < 0) return;
+        for (CarnUrugarth.Lot other : lots) {
+            if (roadRank(other.structure()) <= rank) continue;
+            Piece above = measure(level, other.structure(), other.turn());
+            if (above == null || !meets(lot, piece.size(), other, above.size())) continue;
+            Site laid = SITES.get(lotRecord(other));
+            if (laid == null || !level.dimension().equals(laid.dimension())) continue;
+            if (!chunksLoaded(level, laid.centre(), above.size().getX(), above.size().getZ())) continue;
+            relay(level, other.structure(), above, laid.centre(), other.turn(), laid.centre().getY());
+        }
     }
 
     /**
@@ -2720,7 +2802,10 @@ public final class Sites extends SavedData {
         // wipe, and the copy it laid stays under the new one.
         int course = held + STREET_SEAT;
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        for (CarnUrugarth.Lot lot : lots) {
+        // The straight runs are put right before the junctions that lie over them, in the laying's own order.
+        List<CarnUrugarth.Lot> order = new ArrayList<>(lots);
+        order.sort((a, b) -> Integer.compare(lotRank(a), lotRank(b)));
+        for (CarnUrugarth.Lot lot : order) {
             if (lot.lift() != 0) continue;
             boolean street = streetPiece(lot.structure());
             if (!street && !ON_THE_STREET.contains(lot.structure())) continue;
@@ -2746,7 +2831,12 @@ public final class Sites extends SavedData {
                 // 14 December 2026 - the roads gone and no later pass bringing them back.
                 if (GRADED.contains(key)) continue;
                 BlockPos pivot = placedAt(high.centre(), piece.template().getSize(), lot.turn());
-                if (standsAt(level, lot.structure(), pivot, lot.turn())) {
+                // A junction is believed only when every sampled block of it stands: the straight runs under a
+                // crossing share its stone, and the majority reads a crossing that never went down as standing.
+                boolean stands = roadRank(lot.structure()) > 0
+                        ? wholeAt(level, lot.structure(), pivot, lot.turn())
+                        : standsAt(level, lot.structure(), pivot, lot.turn());
+                if (stands) {
                     GRADED.add(key);
                     continue;
                 }
@@ -2765,6 +2855,7 @@ public final class Sites extends SavedData {
                     span == null ? course : span[0])) {
                 SITES.put(key, new Site(key, level.dimension(), corner, lot.structure(), false, true, false, "",
                         false, true, lot.turn().name()));
+                relayOver(level, lot, piece, lots);
             }
             instance(level).setDirty();
         }
@@ -2992,7 +3083,10 @@ public final class Sites extends SavedData {
         // A piece laid once this session is not measured and laid again on the next look.
         if (LAID.contains(key)) return true;
         if (!chunksLoaded(level, corner, size.getX(), size.getZ())) return false;
-        if (standsAt(level, structure, pivot, turn)) {
+        // A road piece is not asked this: its neighbours are the same stone, so the majority reads a crossing that
+        // the straight runs already cover as standing and never lays it. Laying a road piece again on its own corner
+        // writes only its own blocks, and the road order keeps every junction over the runs it lies on.
+        if (!streetPiece(structure) && standsAt(level, structure, pivot, turn)) {
             LAID.add(key);
             return true;
         }

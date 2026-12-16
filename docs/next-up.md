@@ -1,3 +1,13 @@
+**Pick up here, 15 December 2026 (evening): the town roads now lay in rank order, and Himbar's missing
+crossings are repaired on the next look.** `Sites.java`: `roadRank` (straight 0, corner 1, T 2, cross 3, steps 4,
+arch point 5) sorts the street in `lots()` and `regrade()`; `underLaid` holds a junction until the lower road
+pieces it overlaps have notes; `lay()` skips the `standsAt` majority guard for road pieces; `regrade()` checks
+junctions with `wholeAt`; `relayOver` puts the higher noted pieces back over a road piece laid again. The
+Himbar crossings had notes but no blocks because the same-stone straights met the majority guard. The two
+table generators sort by the same ranks; the table files were not regenerated. **Not seen in a world yet:**
+the owner's running client held the patched jar, so the check was `compileJava -x createMinecraftArtifacts`
+and `.build/sim_new_roads.py` (all junctions whole on both tables, old broken Himbar state repaired, relay
+of a straight restored its crossing).
 # Next up
 
 **Pick up here, 15 December 2026 (later): the wall plan is on the true-size PSD, and the road network is the

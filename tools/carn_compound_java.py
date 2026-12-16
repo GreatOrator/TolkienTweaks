@@ -36,6 +36,10 @@ SHIFT = {}
 # on 13 December 2026 and asked for the barrow one course up, so its lot says so and the pass stands it there.
 LIFT = {("carn_barrow", 4197, -7736): 1}
 ORDER = ("street", "building", "fitting")
+# The roads go down in the order `Sites.roadRank` lays them: straight runs, corners, T-junctions, crossings,
+# steps, and last the arch points - so every junction lies over the runs it meets and not under them.
+ROAD_RANK = {"carn_road_straight": 0, "carn_road_corner": 1, "carn_road_t": 2, "carn_road_cross": 3,
+             "carn_road_steps": 4, "carn_road_arch_point": 5}
 
 
 def id_of(name):
@@ -108,7 +112,8 @@ def main(check_only):
         print("  %2d  %s" % (count, name))
     print("check: %s" % ("ok" if not problems else "%d problems" % problems))
 
-    rows.sort(key=lambda row: (ORDER.index(row["kind"]), row["name"], row["west"], row["north"]))
+    rows.sort(key=lambda row: (ORDER.index(row["kind"]), ROAD_RANK.get(row["name"], 5), row["name"],
+                               row["west"], row["north"]))
     lines = []
     for row in rows:
         lifted = ", %d" % row["lift"] if row["lift"] else ""
