@@ -1669,6 +1669,9 @@ public final class Sites extends SavedData {
         // Himbar's table asks for the grade, because its roads came out two courses over the flat.
         lots(level, player, CarnUrugarth.LOTS, false);
         lots(level, player, CarnHimbar.LOTS, true);
+        // Gath Wor's table is the dense plan of 16 December 2026: its roads are graded onto the flat's own course
+        // too, and the hold mouth and the wall gate stand on the shelf's 136.
+        lots(level, player, CarnGathwor.LOTS, true);
         // Balchorth's table is the owner's finished layout: its walls, stairs and streets on the mound carry their
         // own courses and every other piece stands on its ground. It replaces the old terrace list, which the
         // hand box kept from standing: the new wall plan draws round a wider mound than the five fronts did.
@@ -2496,8 +2499,8 @@ public final class Sites extends SavedData {
 
     /**
      * Lays a town the owner drew on the shelf map, piece by piece as a player comes near it: Urugarth's compound
-     * ({@link CarnUrugarth}) and Himbar ({@link CarnHimbar}). Each table is read on its own, so the two towns keep
-     * their own street level.
+     * ({@link CarnUrugarth}), Himbar ({@link CarnHimbar}) and Gath Wor ({@link CarnGathwor}). Each table is read
+     * on its own, so the three towns keep their own street level.
      * <p>
      * A town is laid from a list of plots and this is the same idea with one difference: his drawing already says
      * where every piece stands, so the table names the block of each piece's west and north corner and there is no

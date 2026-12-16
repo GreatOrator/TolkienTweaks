@@ -169,15 +169,44 @@ leads from the gate court to the wall gate.
   pieces on two cross streets and the lanes; 61 decor, including the western siege park of 3 trebuchets and 3 siege
   towers. The 10-wide lanes and the two cross streets carry the buildings that hold them; the forecourt, the gate
   court and the north yard are open paved courts; the western block between C1 and C2 is the siege park.
-- **The hold mouth's face** stands 18 courses over the flat (top 154), and its yard cuts the bank's 801 cells;
-  whether `Sites.lay` places a template's air must be checked when the table is written.
+- **The hold mouth's face** stands 18 courses over the flat (top 154), and its yard cuts the bank's 801 cells.
+  `Sites.lay` places a template's air too - `BlockIgnoreProcessor.STRUCTURE_AND_AIR` is added only for the Old
+  Man Willow - so the hold mouth, seated at 136, cuts the bank's 801 cells and its yard is open. Not seen in a
+  world yet.
 - **All 55 buildings are inside the ring at their own turn.** The cross streets' 27 straights are turned
   CLOCKWISE_90; the other 11 straights are NONE; the 6 crosses are NONE. The siege engines are decor: of the six in
   the west park, two are turned CLOCKWISE_90 and one CLOCKWISE_180; the other three and the north yard's two are
   NONE.
-- **Nothing is placed in a world.** No Java table exists for Gath Wor yet; the next step is the owner's edit of the
-  PSD, then a table generator of the `carn_balchorth_java.py` kind.
+- **The table is written and wired; nothing is seen in a world yet.** See the table section below.
 
-**Not verified in a world:** nothing of this plan is laid. Chapter 2 was cleared on 16 December 2026 after the bank
-move (backup `run/carn-dum-region-backup-2026-12-16-2/`, 12 region files, 2 flag files; contour marks 0, site
-records 15) for a fresh load.
+## The table, 16 December 2026
+
+`tools/carn_gathwor_java.py` writes `CarnGathwor.LOTS` from the plan's own lists (`ROADS`, `BUILDINGS`, `DECOR`)
+and runs the plan's checks before it writes:
+
+    python tools/carn_gathwor_java.py            # write CarnGathwor.java and say what it holds
+    python tools/carn_gathwor_java.py --check    # say what it would write, write nothing
+
+**160 lots.** 44 road pieces, 55 buildings, 61 decor, one `CarnUrugarth.Lot` line each: the template, the west
+and north block of its box, and its turn. The table is in the plan's order - roads, buildings, decor - with the
+8 `carn_banner` lots put before their `carn_banner_post` lots, as in `CarnHimbar.LOTS`: a banner sits on its
+post's centre cell, and the post's own centre block and the banner its template carries on top lie over it. The
+pass lays the streets by rank, so every crossing lies over the straight runs it meets.
+
+**How it stands.** `Sites.scenery` calls `lots(level, player, CarnGathwor.LOTS, true)` after Himbar's table -
+the graded path Himbar uses. The road pieces deck at 137 over the flat's own course 136 (the tile's row 0 is its
+deck); every other piece stands on the lowest ground under its footprint, 136 on the flat. The hold mouth's
+footprint spans the bank (lowest ground 136), so it is seated at 136, its template's air cuts the bank's 801
+cells and its face rises 18 courses to 154; the wall gate stands at 136 on the ring's gate. The pass ignores
+`byHand`, as it does for Urugarth, Himbar and Balchorth. The 6 paved courts are ground the plan paints, not
+pieces: the flat under them stays bare in the world.
+
+**Checks read:** 160 lots from the plan; no template missing; every plan box equals the template's turned
+footprint (9 x 2 x 16 road straight, 10 x 2 x 10 crossing, 34 x 19 x 30 hold mouth, 56 x 15 x 19 wall gate);
+plan check 0 faults; ground 21,440 building cells (20,639 flat, 801 bank), 6,680 road, 2,255 decor, 8,260
+courts; `compileJava` BUILD SUCCESSFUL.
+
+**Not verified in a world:** the table is written, wired and compiled, but no piece of Gath Wor has been seen
+standing in a world yet. Chapter 2 was cleared on 16 December 2026 after the bank move (backup
+`run/carn-dum-region-backup-2026-12-16-2/`, 12 region files, 2 flag files; contour marks 0, site records 15) for
+a fresh load. The owner will log in, look at the layout and name any adjustments.

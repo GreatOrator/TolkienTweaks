@@ -1,5 +1,14 @@
 # Tolkien Tweaks — Changelog
 
+- **Gath Wor now generates: `CarnGathwor.LOTS` holds its dense plan's 160 pieces, raised as a player comes near.**
+  New `tools/carn_gathwor_java.py` writes `CarnGathwor.java` from `tools/carn_gathwor_plan.py`'s lists (44 road
+  pieces, 55 buildings, 61 decor; the 8 banner lots before their posts, as in Himbar's table) after running the
+  plan's checks: 160 lots, no template missing, every plan box equals the template's turned footprint, 0 faults.
+  `Sites.scenery` calls `lots(level, player, CarnGathwor.LOTS, true)` after Himbar's table, so the roads deck at
+  137 over the flat's 136, every other piece stands on the lowest ground under it, the hold mouth sits at 136 on
+  the bank (its template's air cuts the 801 bank cells) and the wall gate at 136 on the ring's gate; the 6 paved
+  courts stay ground, not pieces. `compileJava` BUILD SUCCESSFUL; `docs/carn-dum-gathwor.md`,
+  `docs/carn-dum-shelves.md` and `docs/next-up.md` updated. **Not seen in a world yet.**
 - **Gath Wor's western block is a siege park: 3 trebuchets and 3 siege towers added to the dense plan.** At the
   owner's ask, `tools/carn_gathwor_plan.py` now puts 3 `carn_trebuchet` at 4,360,-7,648 (NONE), 4,384,-7,644
   (CLOCKWISE_90) and 4,406,-7,664 (CLOCKWISE_180), and 3 `carn_siege_tower` at 4,373,-7,662 (NONE), 4,383,-7,666

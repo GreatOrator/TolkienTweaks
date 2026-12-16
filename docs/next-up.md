@@ -1,3 +1,15 @@
+**Pick up here, 16 December 2026 (seventh pass): Gath Wor has a table and generates; the owner will log in and
+check it.** `tools/carn_gathwor_java.py` writes `CarnGathwor.LOTS` from the plan's lists - **160 lots** (44
+road pieces, 55 buildings, 61 decor; the 8 banner lots before their posts, as in Himbar's table) - and
+`Sites.scenery` now calls `lots(level, player, CarnGathwor.LOTS, true)` after Himbar's table, so the town is
+raised graded as a player comes near it: roads deck at 137 over the flat's 136, every other piece on the
+lowest ground under its footprint, the hold mouth at 136 on the bank (its template's air cuts the 801 bank
+cells; face top 154) and the wall gate at 136 on the ring's gate. The 6 paved courts are ground the plan
+paints, not pieces, so the flat under them stays bare. Generator checks: 160 lots, no template missing, every
+plan box equals the template's turned footprint, plan check 0 faults; `compileJava` BUILD SUCCESSFUL. Docs
+updated (`docs/carn-dum-gathwor.md`, `docs/carn-dum-shelves.md`). **Not seen in a world yet.** Next: the owner
+logs in, walks Gath Wor and names any adjustments; no region files were cleared this pass.
+
 **Pick up here, 16 December 2026 (sixth pass): Gath Wor's western block is a siege park - 3 trebuchets and 3
 siege towers.** The owner asked for a handful of siege engines in the blank western side of the plan: the block
 west of the W lane between C1 and C2 (x 4,360..4,416 by z -7,666..-7,621) now holds 3 `carn_trebuchet` at

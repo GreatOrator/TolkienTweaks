@@ -205,8 +205,8 @@ gate decides where the row of houses can begin.
 `carn_dum_wall_gate` 1; 38 `carn_road_straight` and 6 `carn_road_cross`; 7 `carn_plaza_spire`, 22
 `carn_brazier_post`, 8 `carn_banner_post` with 8 `carn_banner`, 7 `carn_bone_pile`, 1 `carn_town_well`, 4
 `carn_trebuchet` and 4 `carn_siege_tower` (three of each in the western siege park). The flat at 136 used is 37,502
-of 61,415 cells (61.1%). Checks: 0 faults; the PSD reads back 162 layers, merged picture the same. Nothing is placed
-in a world.
+of 61,415 cells (61.1%). Checks: 0 faults; the PSD reads back 162 layers, merged picture the same. `tools/carn_gathwor_java.py` now writes `CarnGathwor.LOTS` - 160 lots, raised graded by `Sites.lots` after Himbar -
+but nothing is seen in a world yet.
 
 ## The two roads
 
