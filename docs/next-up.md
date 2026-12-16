@@ -1,3 +1,13 @@
+**Pick up here, 15 December 2026 (late): the owner's Balchorth pieces are snapped to the grid, named by icon, and
+terrace 1 has decor.** `tools/carn_balchorth_snap.py` (has `--dry-run`) moved 38 of the 56 loose pieces -1 or +1 px to
+the 3-px grid, renamed all 56 by icon (`road straight 6x16 4200,-7619`, `road corner 6x6 ...`, `road t 12x12 ...`,
+`road arch 12x2 ...`, `hut 13x14 ...`, `spire 7x7 ...`, `rosette 9x9 ...`, `paving slab 16x10 ...`) and added 9 decor
+layers on the first terrace: `well 12x14 4211,-7613`, `banner post 3x3 4196,-7613` and `4207,-7613`, `brazier post
+1x1 4198,-7619`, `4207,-7619`, `4174,-7600`, `4184,-7600`, `bone pile 3x2 4190,-7600` and `4197,-7600`. Read back:
+196 layers, merged picture the same as expected, rerun unchanged; the pre-snap 17:51 file is in
+`.build/backup-2026-12-15-1751-psd/`. Still open, unchanged: the owner's copies `w35 copy` and `w36 copy` close the
+stair openings s02 and s03, and `02 carn_hold_mouth 4172,-7456` sits 10 px left and 32 px up from the 16:47 backup.
+**Not seen in a world.**
 **Pick up here, 15 December 2026 (night): the iron roads keep the kerb and gutter, the arch is 12 wide, and
 the icons are in `docs/images/carn-dum-tiles/`.** `tools/carn_road_iron.py` cuts the iron copies from the 10-wide
 mountain-stone sources by lane: kerb (0), gutter (1), worn stone (4, 5), gutter (8), kerb (9) become columns

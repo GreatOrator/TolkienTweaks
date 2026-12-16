@@ -1,5 +1,22 @@
 # Tolkien Tweaks — Changelog
 
+- **The pieces on imlad Balchorth's true-size file snap to the block grid and carry their icon's name, and the first
+  terrace has its decor.** The owner asked for this on 15 December 2026. `tools/carn_balchorth_snap.py` moved the
+  1-pixel errors on `docs/images/carn-dum-balchorth-true-size.psd` (the owner's 17:51 save, 187 layers): of his 56
+  loose pieces (29 road, 12 hut, 7 spire, 2 rosette, 6 forecourt slab), 38 sat 1 px off the 3-pixel grid and moved -1 or
+  +1 px to the nearest whole block; 18 were already on the grid. Each is now named by its icon and west,north block -
+  `road straight 6x16 4200,-7619`, `road corner 6x6 4200,-7607`, `road t 12x12 4185,-7538`, `road arch 12x2
+  4197,-7617`, `hut 13x14 4161,-7565`, `spire 7x7 4168,-7548`, `rosette 9x9 4159,-7511`, `paving slab 16x10
+  4166,-7638` - matched to the icons in `docs/images/carn-dum-tiles/`; the T layer matched `carn_road_t_iron.png`
+  turned 270 degrees once the see-through pixels were ignored. Nine see-through decor layers went on the first terrace
+  (level 144), on the grid and clear of every road, wall and stair: a well 12x14 at 4211,-7613, two banner posts 3x3
+  at 4196,-7613 and 4207,-7613 flanking the gate lane, four brazier posts 1x1 at 4198,-7619, 4207,-7619 (gate
+  shoulders) and 4174,-7600, 4184,-7600 (flanking stair s01), and two bone piles 3x2 at 4190,-7600 and 4197,-7600.
+  **Read back:** 196 layers, every kept layer's name, box, pixels and mask the same, the merged picture the same as
+  expected, all 56 pieces on the grid; a second run moved and renamed nothing and wrote the same bytes. The backup of
+  the 17:51 file is `.build/backup-2026-12-15-1751-psd/`. **Looked at:** the merged picture was viewed at 4x-6x zoom
+  (terrace 1, the entry road and the T junction). Overlaps between the owner's road copies and between hut rows were
+  left as they are, by his word. **Not seen in a world.**
 - **The iron roads keep the kerb and gutter, the arch point is 12 wide, and the iron pieces have plan
   icons.** The owner corrected the 6-wide cut on 15 December 2026: the kerb and the drain gutter stay,
   and the two cobbled paving lanes on each side of the worn stone come out instead. `tools/carn_road_iron.py`
