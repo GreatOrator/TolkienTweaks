@@ -8,8 +8,9 @@ the roads, x 4,213..4,252 by z -7,907..-7,872 (40 x 36 = 1,440 cells): it drops 
 -> floor 146, so the terrace wall top block 154 is 1 over the iron road kerb 153 (walls/corners base 146,
 L-6; terrace stairs base 145, L-7; roads stay at 152). Checks: 0 faults; 1,440 cells covered and 152 border
 cells all road; PSD read back 99 layers, every owner layer pixel for pixel, merged picture the same; backup
-`.build/backup-2026-12-17-0558-psd-sunken-note/`. New `docs/images/carn-dum-castle-town-plan.png` (owner's
-layout + note + caption band). 71 of 97 layers sit 1-2 px off the grid (snapped for checks). **Open questions:**
+`.build/backup-2026-12-17-0602-psd-sunken-note/`. The owner's 97 piece layers are renamed to
+`<template> <west>,<north>` (with `r90`/`r180`/`r270` when turned); all 99 layer names are distinct. New
+`docs/images/carn-dum-castle-town-plan.png` (owner's layout + note + caption band). 71 of 97 layers sit 1-2 px off the grid (snapped for checks). **Open questions:**
 is "top block of the wall" row 8 (chain fence) at 154 -> drop 6, or the last full brick row 7 -> drop 5? What
 are the 8 single `carn_banner` marks in the court? Are the arch runs and the gate wall pieces part of the town
 to lay? Nothing is cut, no `CarnCastle` table, no Java changed, nothing seen in a world. Full record:

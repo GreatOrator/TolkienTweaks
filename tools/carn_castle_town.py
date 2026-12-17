@@ -24,9 +24,11 @@ and checks the sunken square the owner asked to note:
 
 It adds one hideable note layer on top of the owner's layers (named `NOTE sunken town square ...`):
 a tinted, hatched box over the 40 x 36 square, the words SUNKEN SQUARE / DROP 6 on it, and a callout
-with the numbers.  Every owner layer is kept as it is - same name, place, pixels and mask.  A backup of
-the PSD as it was goes to `.build/backup-<date>-<time>-psd-sunken-note/` before it is replaced, and the
-file is written to a temp copy and read back first.  A second run takes its own note layer out first.
+with the numbers.  It also renames the owner's 97 piece layers to `<template> <west>,<north>` (with
+`r90`, `r180` or `r270` when the tile is turned), so each layer says what piece it is and where it sits;
+the base layer keeps its name.  Every owner layer keeps its place, pixels and mask.  A backup of the PSD
+as it was goes to `.build/backup-<date>-<time>-psd-sunken-note/` before it is replaced, and the file is
+written to a temp copy and read back first.  A second run takes its own note layer out first.
 
 It also writes `docs/images/carn-dum-castle-town-plan.png`: the merged picture with a caption band
 under it.  Nothing here is placed in a world, no template is cut, and no layout table is written yet.
@@ -125,12 +127,20 @@ def identify(doc, tiles):
         raw_n = Z0 + (top - TOP) / float(SCALE)
         west, north = int(round(raw_w)), int(round(raw_n))
         wide, deep = w // SCALE, h // SCALE
+        suffix = "" if turn == 0 else " r%d" % turn
         rows.append({
             "index": index, "layer": layer, "name": name, "turn": turn,
+            "old": layer.name, "label": "%s %d,%d%s" % (name, west, north, suffix),
             "px": tuple(layer.bbox), "raw": (raw_w, raw_n),
             "offgrid": (left - LEFT) % SCALE != 0 or (top - TOP) % SCALE != 0,
             "box": (west, west + wide - 1, north, north + deep - 1), "wide": wide, "deep": deep,
         })
+    seen = {}
+    for row in rows:
+        label = row["label"]
+        seen[label] = seen.get(label, 0) + 1
+        if seen[label] > 1:
+            row["label"] = "%s #%d" % (label, seen[label])
     return rows, problems
 
 
@@ -301,7 +311,7 @@ def write_preview(merged, stats):
            counts.get("carn_dum_wall_gate", 0), counts.get("carn_dum_wall_run", 0)),
         "%d of the %d layers sit 1-2 px off the 3-pixel grid. Snapped, the square's pieces cover all %s cells; its %d border cells are all iron road and no road cell is inside."
         % (stats["offgrid"], stats["rows"], format(stats["covered"], ","), stats["border"]),
-        "Not yet a layout table: no template is cut and nothing is placed in a world. tools/carn_castle_town.py added the note, kept every owner layer unchanged and read the PSD back.",
+        "Not yet a layout table: no template is cut and nothing is placed in a world. tools/carn_castle_town.py renamed the owner's piece layers (template and west,north block; r90/r180/r270 when turned), added the note and read the PSD back.",
     ]
     wrapped = []
     maxw = CANVAS[0] - 2 * LEFT
@@ -351,6 +361,12 @@ def main():
         print("refused: the PSD was not touched")
         return 1
     print("check: 0 faults")
+    labels = [row["label"] for row in rows]
+    print("layer names: %d owner pieces -> <template> <west>,<north> with r90/r180/r270 when turned; e.g. %s"
+          % (len(labels), "; ".join(labels[:4])))
+    duplicates = [label for label in labels if " #" in label]
+    if duplicates:
+        print("note: %d duplicate name(s) numbered: %s" % (len(duplicates), ", ".join(duplicates)))
 
     note = draw_note()
     old = list(doc)
@@ -358,12 +374,23 @@ def main():
     for layer in ours:
         doc.remove(layer)
     his = [layer for layer in list(doc) if not layer.name.startswith(NOTE_PREFIX)]
+    if len(his) != len(rows) + 1 or any(rows[i]["layer"] is not his[i + 1] for i in range(len(rows))):
+        print("refused: the owner layers do not line up with the identified pieces")
+        return 1
     before_layers = [snapshot(layer) for layer in his]
+    for row in rows:
+        row["layer"].name = row["label"]
+    renamed_layers = [snapshot(layer) for layer in his]
+    for index in range(len(his)):
+        if before_layers[index][1:] != renamed_layers[index][1:]:
+            print("refused: renaming touched layer %d (%s)" % (index, his[index].name))
+            return 1
     before = doc.composite().convert("RGBA")
     expected = before.copy()
     doc.create_pixel_layer(note, name=NOTE_NAME, top=0, left=0)
     expected.alpha_composite(note, (0, 0))
-    print("owner layers: %d kept; note layers from an earlier run: %d removed" % (len(his), len(ours)))
+    print("owner layers: %d kept (%d piece layers renamed); note layers from an earlier run: %d removed"
+          % (len(his), len(rows), len(ours)))
 
     temp = PSD.with_name(PSD.name + ".writing.psd")
     doc.save(temp)
@@ -380,9 +407,9 @@ def main():
         print("read back: %d layers, wanted %d" % (len(back), len(his) + 1))
         bad += 1
     back_rows = list(back)
-    for index, (layer, want) in enumerate(zip(back_rows[:len(his)], before_layers)):
+    for index, (layer, want) in enumerate(zip(back_rows[:len(his)], renamed_layers)):
         if snapshot(layer) != want:
-            print("owner layer %d changed: %s" % (index, layer.name))
+            print("owner layer %d changed: %s, wanted %s" % (index, layer.name, want[0]))
             bad += 1
     top = back_rows[-1] if back_rows else None
     if top is None or top.name != NOTE_NAME or tuple(top.bbox) != (0, 0, CANVAS[0], CANVAS[1]):
@@ -408,8 +435,8 @@ def main():
     backup.mkdir(parents=True, exist_ok=True)
     shutil.copy2(PSD, backup / PSD.name)
     os.replace(temp, PSD)
-    print("read back: canvas %s, %d layers (%d owner + 1 note), every owner layer pixel for pixel; merged picture the same"
-          % (back.size, len(back), len(his)))
+    print("read back: canvas %s, %d layers (%d owner + 1 note), %d owner piece layers renamed, every owner layer box, pixels and mask unchanged; merged picture the same"
+          % (back.size, len(back), len(his), len(rows)))
     print("backup:", (backup / PSD.name).relative_to(ROOT))
     print("wrote", PSD.relative_to(ROOT))
 

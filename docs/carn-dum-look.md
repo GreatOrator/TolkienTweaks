@@ -762,9 +762,13 @@ same picture with the sunken-square note added and a caption band under it, writ
 
 **The sunken square, noted in the PSD.** `tools/carn_castle_town.py` adds one hideable layer on top of his 98
 (`NOTE sunken town square - drop 6, clear ground`): a tinted, hatched box over the whole 40 x 36 hollow between
-the roads, the words SUNKEN SQUARE / DROP 6 on it, and a callout with the levels. Every owner layer is kept
-unchanged (same name, box, pixels, mask); the PSD is read back 99 layers, merged picture the same, and the file
-as it was goes to `.build/backup-2026-12-17-0558-psd-sunken-note/`.
+the roads, the words SUNKEN SQUARE / DROP 6 on it, and a callout with the levels. The owner's 97 piece layers
+are renamed to say what piece they are and where they sit: `<template> <west>,<north>`, with `r90`, `r180` or
+`r270` when the tile is turned (for example `carn_terrace_wall 4213,-7898 r90`, `carn_dum_tower 4267,-7853`).
+The base layer keeps the name `Background` and the note keeps its name, so all 99 layer names are distinct.
+Every owner layer keeps its box, pixels and mask; the PSD is read back 99 layers, merged picture the same. The
+backup before this rename run is `.build/backup-2026-12-17-0602-psd-sunken-note/` (the first note run's backup
+is `.build/backup-2026-12-17-0558-psd-sunken-note/`).
 - **The area.** The whole square between the iron road ring: x 4,213..4,252 by z -7,907..-7,872, 40 x 36 =
   **1,440 cells**. Its 152 border cells are all iron road, no road cell lies inside, and snapped, the square's
   own pieces cover all 1,440 cells.

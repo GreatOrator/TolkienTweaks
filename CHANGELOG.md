@@ -1,5 +1,14 @@
 # Tolkien Tweaks — Changelog
 
+- **Carn Dum castle town: the owner's 97 piece layers on the shelf PSD renamed.** `tools/carn_castle_town.py` now
+  renames each owner piece layer to `<template> <west>,<north>`, with `r90`, `r180` or `r270` when the tile is
+  turned (for example `carn_terrace_wall 4213,-7898 r90`); the base layer and the
+  `NOTE sunken town square - drop 6, clear ground` layer keep their names, so all 99 layer names are distinct.
+  Checks: 0 faults; PSD read back 99 layers (98 owner + 1 note), every owner layer box, pixels and mask
+  unchanged, merged picture the same; backup `.build/backup-2026-12-17-0602-psd-sunken-note/`. The
+  `docs/images/carn-dum-castle-town-plan.png` caption notes the rename. Docs updated (`docs/carn-dum-look.md`,
+  `docs/next-up.md`). No template, table or Java changed; nothing placed in a world.
+
 - **Carn Dum castle town: the owner's layout on the shelf PSD and the sunken town square noted.** The owner's
   `docs/images/carn-dum-castle-shelf.psd` (untracked) holds 98 layers - the shelf and 97 pieces, all matching
   tiles in `carn-dum-tiles` in one of four turns: the walled square (2 `carn_road_court_approach`, 4 terrace
