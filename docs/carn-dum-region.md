@@ -709,7 +709,7 @@ reads each one back cell for cell and checks every mod block against `TolkienBlo
 block, birch logs to Fangorn logs, iron blocks to `block_morguliron`, nether brick fences to
 `morguliron_bars` (keeping their connections), obsidian and lapis ore to dark stone, diamond ore to iron
 stone, diamond blocks to smooth mountain stone, brown mushroom blocks to dark stone brick, and oak leaves
-to plain hardened Fangorn leaves. The barracks' 21 sponges become lit `morgul_lantern`, redstone lamps
+to plain hardened Fangorn leaves. The barracks' 21 sponges become hay blocks, redstone lamps
 become glowstone, dispensers become `barrel_fangornoak`, redstone wall torches become Fangorn wall
 torches keeping only their facing, and the rest of the torches become the mod's own.
 

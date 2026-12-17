@@ -1,5 +1,12 @@
 # Tolkien Tweaks — Changelog
 
+- **Carn Dum second barracks: decorative sponges become hay, not morgul lanterns.** `carn_dum_barracks_2.nbt`
+  now has 21 `minecraft:hay_block` cells (`axis=y`) where the palette held `tolkienmobs:morgul_lantern`; the
+  workshop had none. `tools/carn_dum_new_builds.py` maps `minecraft:sponge` to hay and keeps
+  `minecraft:hay_block` vanilla. Readback: 36 by 26 by 42, 7,074 cells, 21 hay and 0 morgul lanterns, every
+  other cell unchanged; backup `.build/backup-2026-12-17-1640-barracks-hay/`. Docs updated
+  (`docs/carn-dum-region.md`, `docs/next-up.md`). No Java changed; nothing placed in a world.
+
 - **Floating glowstone cut from five structure templates.** New `tools/floating_glowstone.py` scans both structure
   folders (`src/main/resources/data/tolkienmobs/structure`, `src/generated/resources/data/tolkienmobs/structure`) and
   removes only glowstone groups that touch no other block on any face, edge or corner, so lamps, roof lights and

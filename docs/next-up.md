@@ -1,3 +1,11 @@
+**Carn Dum second barracks: its 21 decorative sponges are hay, not morgul lanterns, 17 December 2026.**
+`carn_dum_barracks_2.nbt` now carries 21 `minecraft:hay_block` cells (`axis=y`) where the palette held
+`tolkienmobs:morgul_lantern`; the workshop had no morgul lanterns. `tools/carn_dum_new_builds.py` maps
+`minecraft:sponge` to hay and keeps `minecraft:hay_block` vanilla. Readback: 36 by 26 by 42, 7,074 cells,
+21 hay and 0 morgul lanterns, every other cell unchanged; backup
+`.build/backup-2026-12-17-1640-barracks-hay/`. Docs updated (`docs/carn-dum-region.md`). Nothing placed
+in a world.
+
 **Floating glowstone cut from every structure template, 17 December 2026.** New `tools/floating_glowstone.py`
 scanned all 1,458 templates in `src/main/resources/data/tolkienmobs/structure` and
 `src/generated/resources/data/tolkienmobs/structure`; 149 carry glowstone (2,872 cells). It removes a glowstone
@@ -11,7 +19,7 @@ No Java changed; nothing placed in a world.
 **Carn Dum second barracks and workshop re-paletted; icons cut for the PSDs, 17 December 2026.** Two new
 vanilla schematics from the owner were swapped in place by new `tools/carn_dum_new_builds.py`:
 `carn_dum_barracks_2.nbt` (36 by 26 by 42, 7,116 -> 7,074 cells, 53 kinds: 33 mod, 4,071 cells and 20
-vanilla, 3,003 cells; 4,097 cells changed; 21 sponges now lit `morgul_lantern`; 2 gold corner markers and
+vanilla, 3,003 cells; 4,097 cells changed; 21 sponges now hay blocks; 2 gold corner markers and
 40 cells stripped - 17 grass, 13 signs, 7 levers, 2 plants, 1 flower), and `carn_dum_workshop.nbt` (clean
 name for `carn_dum_workshop-bloxelizer.nbt`; 29 by 24 by 22, 2,221 -> 2,210 cells, 27 kinds: 15 mod, 2,062
 cells and 12 vanilla, 148 cells; 2,062 cells changed; 2 sponge corner markers and 9 cells stripped - 4

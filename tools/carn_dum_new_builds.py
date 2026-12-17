@@ -18,7 +18,7 @@ They came in vanilla and were swapped by material, using the same table `carn_to
   **diamond ore** to iron stone.
 -   **The trims the barracks uses for colour:** diamond blocks become smooth mountain stone and brown
   mushroom blocks dark stone brick (the pale and dark dentils of its roof edge); its 21 sponge blocks
-  become lit `morgul_lantern`, and its two gold blocks - at opposite corners of the box, (35,0,0) and
+  become hay blocks, and its two gold blocks - at opposite corners of the box, (35,0,0) and
   (0,25,41) - are selection markers and go. The workshop's two sponges - at (28,0,0) and (0,0,21) -
   are its own opposite-corner markers and go too.
 - **Redstone:** lamps to glowstone, dispensers to `barrel_fangornoak`, torches to the mod's own; the
@@ -83,8 +83,8 @@ NEW_RESHAPE = {
 KEEP_VANILLA = {
     'minecraft:air', 'minecraft:water', 'minecraft:dirt', 'minecraft:grass_block',
     'minecraft:gravel', 'minecraft:sand', 'minecraft:snow_block', 'minecraft:dead_bush',
-    'minecraft:melon', 'minecraft:glass', 'minecraft:glowstone', 'minecraft:cobweb',
-    'minecraft:chest', 'minecraft:furnace', 'minecraft:crafting_table', 'minecraft:cauldron',
+    'minecraft:melon', 'minecraft:glass', 'minecraft:glowstone', 'minecraft:hay_block',
+    'minecraft:cobweb', 'minecraft:chest', 'minecraft:furnace', 'minecraft:crafting_table', 'minecraft:cauldron',
     'minecraft:brewing_stand', 'minecraft:rail', 'minecraft:powered_rail',
     'minecraft:white_wool', 'minecraft:black_wool', 'minecraft:brown_wool', 'minecraft:red_wool',
     'minecraft:gray_wool', 'minecraft:light_blue_wool', 'minecraft:yellow_wool',
@@ -115,8 +115,8 @@ def transform(blocks, table, known):
             dropped[why] += 1
             continue
         if name == 'minecraft:sponge':
-            target = 'tolkienmobs:morgul_lantern'
-            out[pos] = (target, (('hanging', 'false'), ('lit', 'true'), ('waterlogged', 'false')))
+            target = 'minecraft:hay_block'
+            out[pos] = (target, (('axis', 'y'),))
             changes[(name, target)] += 1
         elif name == 'minecraft:redstone_wall_torch':
             target = 'tolkienmobs:wall_torch_fangornoak'
