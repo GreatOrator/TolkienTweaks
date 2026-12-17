@@ -3,6 +3,7 @@
 
     python tools/carn_dum_pieces.py                # the sheet, one pixel a block
     python tools/carn_dum_pieces.py --tiles 3      # one file for each piece, three pixels a block
+    python tools/carn_dum_pieces.py --tiles 3 --only carn_dum_workshop --no-sheet   # just the named pieces
 
 Each tile draws the tight box of the piece's solid blocks from above, north up, coloured by its top
 course. Every piece is drawn at one pixel a block, so the tiles compare by eye; the caption gives the
@@ -102,14 +103,22 @@ def sheet(pieces):
     print("wrote", OUT, img.size, "pieces", len(pieces))
 
 
-def tiles(pieces, scale):
-    """One file for each piece, the template's own frame, so a corner pasted on a block is exact."""
+def tile_line(piece):
+    return ("%s  %d by %d blocks, footprint at %d, %d in the frame, %d columns, %d high"
+            % (piece["name"], piece["wide"], piece["deep"], piece["minx"], piece["minz"],
+               piece["filled"], piece["high"] - piece["low"] + 1))
+
+
+def tiles(pieces, scale, only=None):
+    """One file for each piece, the template's own frame, so a corner pasted on a block is exact.
+
+    When `only` is given, write just those pieces and update only their lines in tiles.txt, so an
+    earlier piece whose icon was drawn another way (the iron roads) is left as it is.
+    """
+    chosen = [piece for piece in pieces if only is None or piece["name"] in only]
     TILES.mkdir(parents=True, exist_ok=True)
     largest = (0, 0)
-    lines = ["%s  %d by %d blocks, footprint at %d, %d in the frame, %d columns, %d high"
-             % (piece["name"], piece["wide"], piece["deep"], piece["minx"], piece["minz"],
-                piece["filled"], piece["high"] - piece["low"] + 1) for piece in pieces]
-    for piece in pieces:
+    for piece in chosen:
         img = Image.new("RGBA", (piece["wide"] * scale, piece["deep"] * scale), (0, 0, 0, 0))
         paint = ImageDraw.Draw(img)
         for (x, z), y in piece["cols"].items():
@@ -118,9 +127,19 @@ def tiles(pieces, scale):
             paint.rectangle([px, py, px + scale - 1, py + scale - 1], fill=shade(y, piece["low"], piece["high"]))
         img.save(TILES / (piece["name"] + ".png"))
         largest = max(largest, img.size)
-    (TILES / "tiles.txt").write_text("\n".join(lines) + "\n")
+    if only is None:
+        lines = [tile_line(piece) for piece in pieces]
+    else:
+        path = TILES / "tiles.txt"
+        existing = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+        by_name = {line.split("  ", 1)[0]: line for line in existing}
+        for piece in chosen:
+            by_name[piece["name"]] = tile_line(piece)
+        lines = [by_name[name] for name in sorted(by_name)]
+    with (TILES / "tiles.txt").open("w", encoding="utf-8", newline="\r\n") as handle:
+        handle.write("\n".join(lines) + "\n")
     print("wrote %d files to %s, %d pixels a block, largest %d by %d"
-          % (len(pieces), TILES, scale, largest[0], largest[1]))
+          % (len(chosen), TILES, scale, largest[0], largest[1]))
 
 
 def main():
@@ -128,13 +147,20 @@ def main():
     parser.add_argument("--tiles", type=int, default=0, metavar="SCALE",
                         help="also write one PNG for each piece at this many pixels a block")
     parser.add_argument("--no-sheet", action="store_true", help="skip the sheet")
+    parser.add_argument("--only", default="", metavar="NAMES",
+                        help="with --tiles, write just these piece names (comma separated) and update their tiles.txt lines")
     args = parser.parse_args()
 
     pieces = read_pieces()
     if not args.no_sheet:
         sheet(pieces)
     if args.tiles:
-        tiles(pieces, args.tiles)
+        names = {name.strip() for name in args.only.split(",") if name.strip()}
+        known = {piece["name"] for piece in pieces}
+        missing = sorted(names - known)
+        if missing:
+            parser.error("no piece named %s in %s" % (", ".join(missing), BASE))
+        tiles(pieces, args.tiles, names or None)
 
 
 if __name__ == "__main__":

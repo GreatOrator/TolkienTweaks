@@ -684,6 +684,41 @@ skulls and a chipped anvil, and the storehouse's ten rails.
 stood, so how the house's 13 by 15 walls read beside `carn_town_house_b`'s 15, and whether a 16 by 9 cottage
 is enough for the two Fasachs, is what the ground will say.
 
+## The owner's second barracks and workshop
+
+On 17 December 2026 the owner added two more schematics to `carndum/`, both in vanilla.
+`tools/carn_dum_new_builds.py` swaps them in place with the town kit's and `carn_dum_builds.py`'s tables,
+reads each one back cell for cell and checks every mod block against `TolkienBlocks`. The originals are in
+`.build/backup-2026-12-17-1626-carndum-new-builds/`.
+
+- **The second barracks**, `carn_dum_barracks_2.nbt`: 36 by 26 by 42, 7,116 cells in and 7,074 out, 53
+  block kinds - 33 mod kinds (4,071 cells) and 20 vanilla kinds kept (3,003 cells). A walled compound with
+  a hall, courtyard, fountain, garden and pond. The swap changes 4,097 cells in 51 changes. Two gold blocks
+  at (35,0,0) and (0,25,41) are opposite-corner selection markers and are dropped like the other 40
+  stripped cells: 17 yard grass, 13 signs (with their block entities), 7 levers, 2 garden plants and 1
+  flower. What stays vanilla is the ground, all wool colours, chest, crafting table, cauldron, brewing
+  stand, glowstone, dead bush, melon, rail and water.
+- **The workshop**, `carn_dum_workshop.nbt`: it came in as `carn_dum_workshop-bloxelizer.nbt` (29 by 24 by
+  22, 2,221 cells, 33 kinds) and takes the clean name without the source tool's suffix. The new file is
+  2,210 cells, 27 kinds - 15 mod kinds (2,062 cells) and 12 vanilla kinds kept (148 cells). The swap
+  changes 2,062 cells in 17 changes. Two sponges at (28,0,0) and (0,0,21) are its opposite-corner markers
+  and are dropped with 9 stripped cells: 4 redstone dust, 4 signs and 1 note block. It keeps its wool,
+  glass, cobweb, dirt, furnaces, crafting table and rails.
+
+**The new swaps** extend the six builds' table: sandstone to smooth mountain stone, mycelium to grass
+block, birch logs to Fangorn logs, iron blocks to `block_morguliron`, nether brick fences to
+`morguliron_bars` (keeping their connections), obsidian and lapis ore to dark stone, diamond ore to iron
+stone, diamond blocks to smooth mountain stone, brown mushroom blocks to dark stone brick, and oak leaves
+to plain hardened Fangorn leaves. The barracks' 21 sponges become lit `morgul_lantern`, redstone lamps
+become glowstone, dispensers become `barrel_fangornoak`, redstone wall torches become Fangorn wall
+torches keeping only their facing, and the rest of the torches become the mod's own.
+
+**The icons** are written at 3 pixels a block into `docs/images/carn-dum-tiles/`: `carn_dum_barracks_2.png`
+(108 by 126) and `carn_dum_workshop.png` (87 by 66), with their two lines added to `tiles.txt`.
+`tools/carn_dum_pieces.py --tiles 3 --only carn_dum_barracks_2,carn_dum_workshop --no-sheet` writes just
+these two and their lines, so the custom `carn_road_*_iron.png` tiles stay as they are. **Not seen in a
+world or a PSD:** neither piece is placed, and the owner can paste the two tiles into the PSDs.
+
 ## The terrace wall
 
 imlad Balchorth's last need was a retaining wall and the stair down from it, and the drawn ground sizes it:

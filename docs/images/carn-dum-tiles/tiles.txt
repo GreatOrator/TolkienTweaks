@@ -7,6 +7,7 @@ carn_brazier_post  1 by 1 blocks, footprint at 0, 0 in the frame, 1 columns, 1 h
 carn_dragon_banner  1 by 1 blocks, footprint at 0, 0 in the frame, 1 columns, 1 high
 carn_dum_barn_2  26 by 15 blocks, footprint at 0, 0 in the frame, 192 columns, 10 high
 carn_dum_barracks  41 by 32 blocks, footprint at 0, 0 in the frame, 1312 columns, 32 high
+carn_dum_barracks_2  36 by 42 blocks, footprint at 0, 0 in the frame, 1511 columns, 24 high
 carn_dum_boardwalk  3 by 5 blocks, footprint at 0, 0 in the frame, 15 columns, 5 high
 carn_dum_bridge  50 by 16 blocks, footprint at 0, 0 in the frame, 800 columns, 4 high
 carn_dum_castle  145 by 169 blocks, footprint at 0, 0 in the frame, 19073 columns, 113 high
@@ -19,6 +20,7 @@ carn_dum_tower  23 by 23 blocks, footprint at 0, 0 in the frame, 261 columns, 71
 carn_dum_wall_corner  18 by 18 blocks, footprint at 0, 0 in the frame, 180 columns, 14 high
 carn_dum_wall_gate  56 by 19 blocks, footprint at 0, 0 in the frame, 488 columns, 14 high
 carn_dum_wall_run  18 by 6 blocks, footprint at 0, 0 in the frame, 108 columns, 14 high
+carn_dum_workshop  29 by 22 blocks, footprint at 0, 0 in the frame, 428 columns, 24 high
 carn_gate_green  14 by 3 blocks, footprint at 0, 0 in the frame, 42 columns, 1 high
 carn_hold_mouth  34 by 30 blocks, footprint at 0, 0 in the frame, 1020 columns, 19 high
 carn_house_timber_a  16 by 17 blocks, footprint at 0, 0 in the frame, 242 columns, 14 high

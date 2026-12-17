@@ -1,5 +1,20 @@
 # Tolkien Tweaks — Changelog
 
+- **Carn Dum second barracks and workshop re-paletted; two new PSD tiles.** New `tools/carn_dum_new_builds.py`
+  swaps the owner's two new vanilla schematics in `structure/carndum/` with the town kit and six-builds
+  tables plus new rules (sandstone, mycelium, birch logs, iron blocks, nether brick fences, obsidian, lapis
+  ore, diamond ore, diamond blocks, brown mushroom blocks, oak leaves, redstone lamps, dispensers and
+  redstone wall torches). `carn_dum_barracks_2.nbt`: 36 by 26 by 42, 7,116 -> 7,074 cells, 53 kinds (33
+  mod, 4,071 cells; 20 vanilla, 3,003 cells), 4,097 cells swapped; 21 sponges become lit `morgul_lantern`;
+  two gold corner markers and 40 cells stripped (17 yard grass, 13 signs, 7 levers, 2 plants, 1 flower).
+  `carn_dum_workshop.nbt` replaces `carn_dum_workshop-bloxelizer.nbt`: 29 by 24 by 22, 2,221 -> 2,210
+  cells, 27 kinds (15 mod, 2,062 cells; 12 vanilla, 148 cells), 2,062 cells swapped; two sponge corner
+  markers and 9 cells stripped (4 redstone dust, 4 signs, 1 note block). Both read back cell for cell;
+  backup `.build/backup-2026-12-17-1626-carndum-new-builds/`. Icons at 3 pixels a block:
+  `docs/images/carn-dum-tiles/carn_dum_barracks_2.png` (108 x 126) and `carn_dum_workshop.png` (87 x 66),
+  plus `tiles.txt` lines; `carn_dum_pieces.py` gains `--only` so the custom `carn_road_*_iron.png` tiles
+  stay untouched. Docs updated (`docs/carn-dum-region.md`, `docs/next-up.md`). Nothing placed in a world.
+
 - **Carn Dum castle town: the owner's answers recorded; the 8 single court marks are braziers.** The owner
   confirmed on 17 December 2026 that the chain fence is the wall's top block (drop 6 stands), that the 8 single
   1x1 marks in the court are braziers, and that the 15 arch points and the gate wall pieces are part of the

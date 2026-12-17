@@ -1,3 +1,18 @@
+**Carn Dum second barracks and workshop re-paletted; icons cut for the PSDs, 17 December 2026.** Two new
+vanilla schematics from the owner were swapped in place by new `tools/carn_dum_new_builds.py`:
+`carn_dum_barracks_2.nbt` (36 by 26 by 42, 7,116 -> 7,074 cells, 53 kinds: 33 mod, 4,071 cells and 20
+vanilla, 3,003 cells; 4,097 cells changed; 21 sponges now lit `morgul_lantern`; 2 gold corner markers and
+40 cells stripped - 17 grass, 13 signs, 7 levers, 2 plants, 1 flower), and `carn_dum_workshop.nbt` (clean
+name for `carn_dum_workshop-bloxelizer.nbt`; 29 by 24 by 22, 2,221 -> 2,210 cells, 27 kinds: 15 mod, 2,062
+cells and 12 vanilla, 148 cells; 2,062 cells changed; 2 sponge corner markers and 9 cells stripped - 4
+redstone dust, 4 signs, 1 note block). New swaps cover sandstone, mycelium, birch logs, iron blocks, nether
+brick fences, obsidian, lapis ore, diamond ore, diamond blocks, brown mushroom blocks, oak leaves,
+redstone lamps, dispensers and redstone wall torches. Both read back cell for cell; backup
+`.build/backup-2026-12-17-1626-carndum-new-builds/`. New tiles at 3 pixels a block:
+`docs/images/carn-dum-tiles/carn_dum_barracks_2.png` (108 x 126) and `carn_dum_workshop.png` (87 x 66),
+with `tiles.txt` lines; `carn_dum_pieces.py` gains `--only` so the custom `carn_road_*_iron.png` tiles are
+untouched. Docs updated (`docs/carn-dum-region.md`). Nothing placed in a world; not seen in a PSD.
+
 **Carn Dum castle town on the shelf PSD; sunken town square noted, 17 December 2026.** The owner laid the town
 round the gate on `docs/images/carn-dum-castle-shelf.psd` (untracked): 98 layers, the shelf plus 97 pieces (all
 tiles from `carn-dum-tiles`, matched in four turns) - the walled square (2 court approach, 4 terrace corners,
