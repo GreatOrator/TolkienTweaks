@@ -1,3 +1,13 @@
+**Floating glowstone cut from every structure template, 17 December 2026.** New `tools/floating_glowstone.py`
+scanned all 1,458 templates in `src/main/resources/data/tolkienmobs/structure` and
+`src/generated/resources/data/tolkienmobs/structure`; 149 carry glowstone (2,872 cells). It removes a glowstone
+only when its face-connected glowstone group touches no other block on any face, edge or corner, so lamps,
+ceiling fixtures, roof lights and base-corner glowstone stay. Five lone corner markers were cut: `carndum/carn_town_hall`
+and `orcs/orc_hall` at (34,33,0), `carndum/carn_town_house_b` and `orcs/orc_hall_2` at (14,13,0), and
+`orcs/orc_butcher` at (22,19,0). Each file was backed up in `.build/backup-2026-12-17-1637-floating-glowstone/`
+and read back unchanged except the one removed cell; a rescan finds 0 floating. Docs updated (`docs/arda-pins.md`).
+No Java changed; nothing placed in a world.
+
 **Carn Dum second barracks and workshop re-paletted; icons cut for the PSDs, 17 December 2026.** Two new
 vanilla schematics from the owner were swapped in place by new `tools/carn_dum_new_builds.py`:
 `carn_dum_barracks_2.nbt` (36 by 26 by 42, 7,116 -> 7,074 cells, 53 kinds: 33 mod, 4,071 cells and 20

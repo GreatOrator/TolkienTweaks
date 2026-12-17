@@ -1,5 +1,15 @@
 # Tolkien Tweaks — Changelog
 
+- **Floating glowstone cut from five structure templates.** New `tools/floating_glowstone.py` scans both structure
+  folders (`src/main/resources/data/tolkienmobs/structure`, `src/generated/resources/data/tolkienmobs/structure`) and
+  removes only glowstone groups that touch no other block on any face, edge or corner, so lamps, roof lights and
+  base-corner glowstone stay. All 1,458 templates scanned; 149 carry glowstone (2,872 cells before, 2,867 after).
+  Cut five lone corner markers: `carndum/carn_town_hall` at (34,33,0), `carndum/carn_town_house_b` at (14,13,0),
+  `orcs/orc_butcher` at (22,19,0), `orcs/orc_hall` at (34,33,0) and `orcs/orc_hall_2` at (14,13,0). Each read back
+  at the same size and palette with every other cell unchanged; backup
+  `.build/backup-2026-12-17-1637-floating-glowstone/`. Docs updated (`docs/arda-pins.md`, `docs/next-up.md`).
+  No Java changed; nothing placed in a world.
+
 - **Carn Dum second barracks and workshop re-paletted; two new PSD tiles.** New `tools/carn_dum_new_builds.py`
   swaps the owner's two new vanilla schematics in `structure/carndum/` with the town kit and six-builds
   tables plus new rules (sandstone, mycelium, birch logs, iron blocks, nether brick fences, obsidian, lapis

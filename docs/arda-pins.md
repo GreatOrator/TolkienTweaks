@@ -255,12 +255,14 @@ was needed it was found by matching its fourteen wall torches against the world 
 z −6912…−6891, unturned, 14 of 14).
 
 **No lamp is left hanging anywhere.** The cut tool left a glowstone floating in the corner of every template's box —
-one block, nothing beside it, part of no building — and it has been cut out of all five files that carry one: the
-tower's (11, 21, 0) first, then the farm's (15, 15, 0) and the ram's (9, 6, 0), and now the tent's (12, 11, 0) and
-the hut's (19, 18, 0). Because the huts and the tents were laid before the last two were cut, `OrcPieces` carries
-their corners and sweeps them at every raise: the cell is cleared only where it still holds glowstone, so a piece
-that has been built around is left alone. Each of those templates keeps the glowstone set into its own base course —
-only the one hanging in the sky goes.
+one block, nothing beside it, part of no building. It was first cut out of five orc files: the tower's (11, 21, 0),
+the farm's (15, 15, 0), the ram's (9, 6, 0), the tent's (12, 11, 0) and the hut's (19, 18, 0). On 17 December 2026
+`tools/floating_glowstone.py` scanned all 1,458 templates in both `structure/` folders and found five more lone
+markers at (34, 33, 0) in `carndum/carn_town_hall` and `orcs/orc_hall`, (14, 13, 0) in `carndum/carn_town_house_b`
+and `orcs/orc_hall_2`, and (22, 19, 0) in `orcs/orc_butcher`; all five are cut. Because the huts and the tents were
+laid before the last two were cut, `OrcPieces` carries their corners and sweeps them at every raise: the cell is
+cleared only where it still holds glowstone, so a piece that has been built around is left alone. Each of those
+templates keeps the glowstone set into its own base course — only the one hanging in the sky goes.
 
 Both `orc_farm` and `orc_battle_ram` carried a **floating glowstone** at a corner of their box, (15, 15, 0) and
 (9, 6, 0): the cut tool's residue, the same as the one taken out of `orc_tower` at (11, 21, 0). Both are cut.
