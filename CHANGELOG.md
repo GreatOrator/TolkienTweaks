@@ -1,5 +1,11 @@
 # Tolkien Tweaks — Changelog
 
+- **Carn Dum castle shelf sheet drawn.** New `tools/carn_castle_shelf.py` writes
+  `docs/images/carn-dum-castle-shelf.png` (3 pixels a block, north up, 1,619 x 2,049 px): the generator's 152
+  shelf (79,417 cells) and terraces, the split mountain's fins and 50 x 110 slot, the traced `carndum-curtain`
+  wall (1,113 stops, 15 towers, gate 7 wide at 4,319, -7,819) and the existing `carn_dum_castle` tile at 4,264,
+  -8,032. The bridge is left out because it is not generating. Docs updated in `docs/carn-dum-look.md`,
+  `docs/next-up.md` and `docs/carn-dum-shelves.md`. No template or Java changed; nothing placed in a world.
 - **Carn Dum castle plan handoff recorded.** `docs/carn-dum-look.md` now has the section "The castle plan sheet,
   17 December 2026": the ground and pin numbers, the 26 pieces and their boxes, the 28 PSD layers, the checks,
   the open questions for the owner (PSD review; the 44 x 74 court because the open slot is 78 deep; flat stays

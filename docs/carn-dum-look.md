@@ -706,3 +706,28 @@ three files. Run it again with `python tools/carn_castle_plan.py` (about 2 secon
 4. Update `docs/next-up.md`, `docs/carn-dum-shelves.md` and `CHANGELOG.md`, and commit explicit paths.
 
 **Not seen in a world:** nothing of the plan is cut or placed; the owner has not opened the PSD yet.
+
+**The shelf sheet, 17 December 2026.** `docs/images/carn-dum-castle-shelf.png` comes from
+`tools/carn_castle_shelf.py`. It draws the castle shelf the way the other shelves are drawn: top-down, north
+up, three pixels a block, 1,619 x 2,049 pixels, in a window x 4,080..4,580 by z -8,270..-7,700 (501 x 571
+blocks). The ground is `carn_shelf_sheet.ground` - the mod's own ArdaMap rules, nothing from a save. Pale green
+is the 152 shelf, x 4,151..4,506 by z -8,208..-7,814, **79,417 cells**; cream is the rim stair and terraces
+below it; grey is the crag, 153 to 294 in the window (ground 126..294). The split mountain is the two 30-thick
+fins flanking the 50 x 110 slot floored at 152 (x 4,311..4,360 by z -8,110..-8,001), west crest 287, east 295.
+
+Near-black is the curtain `Contours.LINES` "carndum-curtain" lays: the 152 rim stepped in 2, 3 columns thick,
+7 courses high, walked the long way from 4,387, -8,137 via 4,270, -7,816 to 4,427, -8,104 by `Contours.trace`'s
+own rules (set at 152, eroded twice, edge, the piece the first point stands on, shortest walk through the via
+point, `Contours.inward`). On this ground that is **1,873 rim cells, 1,113 stops**, gate stop 649 at 4,319,
+-7,820, and **15 towers** (`Contours.towerSpots`: both ends, every 100 stops, and 18 either side of the gate -
+(4,301, -7,819) and (4,337, -7,822)). The wall and towers mark 2,787 wall, 21 gate and 1,215 tower
+columns. The gate is 7 wide at 4,319, -7,819, pale in the wall. The crag's own foot is a separate ring and
+carries no wall.
+
+The existing `carn_dum_castle` tile (435 x 507 pixels, 145 x 169 blocks) is pasted at its pin 4,264, -8,032, the
+blue mark at its north-west corner; its tile is the blue-grey footprint the plan sheet reuses. **The bridge is
+left out:** the owner says it has not been generating. The proposed new pieces and boxes are on the plan sheet,
+not on this ground sheet. The tool checks the window (the 152 shelf does not touch the border), the walk
+(contiguous, every stop on the stepped-in shelf), the wall cells (inside the window) and the tile's size:
+**0 faults**. **Not seen in a world:** nothing here is placed, and the wall is the code's trace, not a save's
+blocks.

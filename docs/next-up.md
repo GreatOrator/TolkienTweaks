@@ -1,3 +1,14 @@
+**Castle shelf sheet drawn, 17 December 2026.** New `tools/carn_castle_shelf.py` writes
+`docs/images/carn-dum-castle-shelf.png` (1,619 x 2,049 pixels): the castle shelf at 3 pixels a block, north up -
+the 152 shelf (x 4,151..4,506 by z -8,208..-7,814, 79,417 cells), the rim stair and terraces below it, the
+split mountain's two 30-thick fins and 50 x 110 slot (floor 152), the curtain `Contours.LINES`
+"carndum-curtain" traced on the 152 rim (1,113 stops, 3 thick, 7 high, inset 2, gate 7 wide at 4,319, -7,819,
+15 towers: both ends, every 100 stops and 18 either side of the gate), and the existing `carn_dum_castle` tile
+at its pin 4,264, -8,032 (145 x 169). The bridge is left out: the owner says it has not been generating.
+Ground from `carn_shelf_sheet.ground` (the mod's own rules, no save); window x 4,080..4,580 by z -8,270..-7,700
+(501 x 571 blocks); 0 faults; nothing placed in a world. The plan sheet block below is still open for the
+owner's review; no pieces are cut yet.
+
 **Pick up here, 17 December 2026: the Carn Dum castle plan sheet is drawn, for review in a PSD before
 anything is cut.** New `tools/carn_castle_plan.py` draws the slot floor 152 (x 4,311..4,360 by z
 -8,110..-8,001, 50 x 110), the two fins, the gate front and its fan, the bridge and the town at true size -

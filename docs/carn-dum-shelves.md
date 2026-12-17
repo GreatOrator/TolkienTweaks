@@ -40,6 +40,12 @@ The lower city inside the curtain, between the gate and the plaza. Dense: houses
 
 The plaza is a place, not a piece: the spire stands in it and the four ways in carry the green light.
 
+**The ground it stands on, 17 December 2026.** `docs/images/carn-dum-castle-shelf.png` comes from
+`tools/carn_castle_shelf.py`: the 152 shelf, the rim stair and terraces, the split mountain's fins and slot, the
+curtain `carndum-curtain` traced on the 152 rim (1,113 stops, 15 towers, gate 7 wide at 4,319, -7,819) and the
+existing `carn_dum_castle` tile at 4,264, -8,032, at three pixels a block. The bridge is left out because it is
+not generating; the proposed new pieces are on `docs/images/carn-dum-castle-plan.png`.
+
 ## Himbar - 35 pieces
 
 Himbar's rows are already planned: 23 plots in four bands and 2 farms outside the south wall, with the hall and the
