@@ -1,7 +1,33 @@
+**Pick up here, 17 December 2026: the Carn Dum castle plan sheet is drawn, for review in a PSD before
+anything is cut.** New `tools/carn_castle_plan.py` draws the slot floor 152 (x 4,311..4,360 by z
+-8,110..-8,001, 50 x 110), the two fins, the gate front and its fan, the bridge and the town at true size -
+3 pixels a block, north up - from `carn_shelf_sheet.ground` (the mod's own rules, no save). It writes
+`docs/images/carn-dum-castle-plan.png`, `docs/images/carn-dum-castle-plan-overlay.png` and untracked
+`docs/images/carn-dum-castle-true-size.psd`: **28 layers** - the ground, one see-through tile or box per
+piece, then `ZZZ labels - names and sizes` (hide it for the clean plan). **26 pieces**: 8 new boxes and 18
+existing tiles. Existing: `carn_dum_castle` 145 x 169 at 4,264, -8,032 (base 152, crown 264), `carn_dum_bridge`
+50 x 16 at 4,311, -8,063 (deck 272), `carn_road_arch_point_iron` 12 x 2 at 4,313, -7,814 and 5
+`carn_road_straight_iron` 6 x 16 at 4,316, z -7,812..-7,733 up the fan, 2 banner posts with banners before the
+hall and 6 braziers (10 decor tiles). New boxes (warm; optional ones dashed): `carn_road_court_throne` 44 x 74
+at 4,314, -8,108 - the town pin is z -8,032, so the open slot behind its back wall is **78 deep, not 110**;
+the first 84-deep sketch did not fit and 74 does with 2 clear at each end - `carn_throne_hall` 33 x 25 x 40 at
+4,319, -8,105; `carn_castle_gate` 25 x 9 x 28 at 4,307, -7,823 over the curtain gate 4,319, -7,819 (7 wide;
+151 cells on 152, 74 on 150); `carn_bridge_gate` 4 x 16 x 13 at each bridge end (x 4,311..4,314 and
+4,357..4,360, z -8,063..-8,048); `carn_fin_crown` 15 x 15 x 35 on each fin summit (east 4,368, -8,063; west
+twin optional 4,288, -8,063); optional `carn_fin_stair` 7 x 9 at 4,361, -8,060 between the east bridge gate and
+the east crown. Checks: 0 faults (no overlap but the hall and decor on the court and the bridge and its gates
+over it; court and hall on slot floor 152; gate covers the curtain gate; road inside the fan; bridge gates on
+the bridge ends; crowns cover the 4 summit cells of each fin - rock 294 east and 286 west, the generator's own
+top; stair on the east fin, rock 274..286); PSD read back 28 layers on 853 by 1,673, merged picture the same
+within 1 on 302 pixels of the see-through boxes. **Not seen by the owner yet; nothing is cut or placed.**
+Next: the owner reviews the PSD, moves or deletes boxes (the west crown and stair are optional), then the
+chosen pieces are built and the `CarnCastle` table is written.
+
 **Gath Wor is closed, 16 December 2026.** The owner walked it in a world with the 6 paved courts laid and
 said it is way better. Gath Wor is closed, as Urugarth and Himbar were. The 6 court tiles are listed in
 `docs/images/carn-dum-tiles/tiles.txt`; the other tiles were not regenerated. **Next:** the Carn Dum castle
-area, the last shelf of the four; no plan is written for it yet.
+area, the last shelf of the four; its plan sheet is drawn for review (`docs/images/carn-dum-castle-true-size.psd`),
+nothing is cut or placed yet.
 
 **Pick up here, 16 December 2026 (eighth pass): Gath Wor's 6 paved courts are real pieces now, and Chapter 2 is
 cleared again.** The owner walked Gath Wor and said it looks good, but the plan's yellow areas had not
