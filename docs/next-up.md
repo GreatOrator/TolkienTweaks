@@ -20,8 +20,11 @@ over it; court and hall on slot floor 152; gate covers the curtain gate; road in
 the bridge ends; crowns cover the 4 summit cells of each fin - rock 294 east and 286 west, the generator's own
 top; stair on the east fin, rock 274..286); PSD read back 28 layers on 853 by 1,673, merged picture the same
 within 1 on 302 pixels of the see-through boxes. **Not seen by the owner yet; nothing is cut or placed.**
-Next: the owner reviews the PSD, moves or deletes boxes (the west crown and stair are optional), then the
-chosen pieces are built and the `CarnCastle` table is written.
+Commit `fd822688` on `main` holds the tool and the two PNGs; the PSD is untracked. **Full record, open questions
+and next steps:** `docs/carn-dum-look.md`, section "The castle plan sheet, 17 December 2026". Next: the owner
+reviews the PSD, moves or deletes boxes (the west crown and stair are optional), answers the open questions
+(flat stays or grows south; open-front or closed hall; bridge walkable or scenery), then the chosen pieces are
+cut and, if they are to generate, the `CarnCastle` table is written and wired into `Sites.scenery`.
 
 **Gath Wor is closed, 16 December 2026.** The owner walked it in a world with the 6 paved courts laid and
 said it is way better. Gath Wor is closed, as Urugarth and Himbar were. The 6 court tiles are listed in

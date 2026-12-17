@@ -634,3 +634,75 @@ along its southern edge.
 properties, 41 door pairs and none mismatched, no shulker box left, and a render before and after that changed
 nothing else. **Not seen in a world:** nothing has been placed, no door has been opened, no barrel has been
 filled, and no ground of this has been stood on. The heights are the drawing's, not a generated world's.
+
+## The castle plan sheet, 17 December 2026
+
+**Where it stands.** The castle plan sheet is drawn for the owner's review before anything is cut or placed.
+Commit `fd822688` on `main` holds `tools/carn_castle_plan.py`, `docs/images/carn-dum-castle-plan.png` and
+`docs/images/carn-dum-castle-plan-overlay.png`; the layered file `docs/images/carn-dum-castle-true-size.psd` is
+untracked, as every plan PSD is. The tool reads the mod's own ground rules (`carn_shelf_sheet.ground`, no save),
+draws the slot floor, gate front, bridge and fins at true size - 3 pixels a block, north up - and writes the
+three files. Run it again with `python tools/carn_castle_plan.py` (about 2 seconds).
+
+**The ground and the pins (all from the code).**
+- `ArdaMap`: `CARN_X` 4,264, `CARN_Z` -8,000, `CARN_BASE` 152, `CARN_WIDE` 145, `CARN_DEEP` 169. The slot is 50
+  wide by 110 deep, x 4,311..4,360 by z -8,110..-8,001, floor 152. The fins are 30 thick: west x 4,281..4,310,
+  east x 4,361..4,390, z -8,110..-8,001; crests 287 west and 295 east (the generator's own top reads 286 at
+  4,295, -8,056 and 294 at 4,375, -8,056).
+- `Pins.SOURCE`: `carn_dum_castle` at 4,264, 152, -8,032 (`CARN_Z - 32`: the town is set 32 blocks back into the
+  split), 145 x 169, base 152, crown 264; `carn_dum_bridge` at 4,311, 268, -8,063, 50 x 16, deck 272, base 267.
+- `Contours.LINES` "carndum-curtain": gate 7 wide at 4,319, -7,819, ground 152. `ArdaMap.carnWay`: the fan
+  starts 4 blocks clear of the gate line, 96 out, 5 wide at the wall widening to 49 wide at its foot.
+- **The open slot behind the town is 78 deep, not 110.** The town's pin is z -8,032, so its back wall stands at
+  z -8,032 and the slot runs north to -8,110. The first sketch's 44 x 84 court did not fit; the sheet uses
+  44 x 74, with 2 blocks clear at each end. A larger court needs the town pin or the flat moved first.
+
+**What is on the sheet: 26 pieces, 28 PSD layers.**
+- Ground layer: the ground with a 32-block grid, the slot and fin outlines, the castle footprint, the curtain
+  gate mark and the fan outline.
+- Existing tiles (18): `carn_dum_castle` 145 x 169 at 4,264, -8,032; `carn_dum_bridge` 50 x 16 at 4,311,
+  -8,063; `carn_road_arch_point_iron` 12 x 2 at 4,313, -7,814; 5 `carn_road_straight_iron` 6 x 16 at 4,316,
+  z -7,812, -7,796, -7,780, -7,764, -7,748 (to -7,733); 2 `carn_banner_post` with `carn_banner` at 4,321,
+  -8,078 and 4,347, -8,078 (banners at 4,322, -8,077 and 4,348, -8,077); 6 `carn_brazier_post` at 4,317,
+  -8,105; 4,354, -8,105; 4,317, -8,038; 4,354, -8,038; 4,310, -7,810; 4,327, -7,810.
+- Proposed new boxes (8, warm; optional ones dashed):
+
+| Piece | Size (x by z by y) | Box (x by z) | Where | Ground |
+| --- | --- | --- | --- | --- |
+| `carn_road_court_throne` | 44 x 74, one course at 153 | 4,314..4,357 by -8,108..-8,035 | slot floor | 152 all |
+| `carn_throne_hall` | 33 x 25 x 40 | 4,319..4,351 by -8,105..-8,081 | on the court, facing south | 152 all |
+| `carn_castle_gate` | 25 x 9 x 28 | 4,307..4,331 by -7,823..-7,815 | over the curtain gate | 151 cells 152, 74 cells 150 |
+| `carn_bridge_gate` (west) | 4 x 16 x 13 | 4,311..4,314 by -8,063..-8,048 | bridge west end | deck 272 |
+| `carn_bridge_gate` (east) | 4 x 16 x 13 | 4,357..4,360 by -8,063..-8,048 | bridge east end | deck 272 |
+| `carn_fin_crown` (east) | 15 x 15 x 35 | 4,368..4,382 by -8,063..-8,049 | east fin summit | rock 277..294 |
+| `carn_fin_crown` (west, optional) | 15 x 15 x 35 | 4,288..4,302 by -8,063..-8,049 | west fin summit | rock 268..286 |
+| `carn_fin_stair` (optional) | 7 x 9 | 4,361..4,367 by -8,060..-8,052 | between east bridge gate and east crown | rock 274..286 |
+
+- PSD layers: `000 the ground, 3 pixels a block`, then `001`..`026` one per piece (new ones named `NEW ...`,
+  optional ones `OPTIONAL`), then `ZZZ labels - names and sizes (hide for the clean plan)`. Canvas 853 by 1,673.
+- Checks: 0 faults. Allowed overlaps only: the hall and decor on the court, the bridge and its gates over the
+  court, bridge gates on the bridge, banners on their post centres. Court and hall on slot floor 152 and inside
+  the slot; gate covers the curtain gate; road inside the fan and contiguous; bridge gates on the bridge ends;
+  crowns cover the 4 summit cells of each fin; stair on the east fin. PSD read back 28 layers with the right
+  names and boxes; merged picture the same within 1 colour step on 302 pixels of the see-through boxes.
+
+**Still the owner's to decide (before any piece is cut).**
+1. Review the PSD: move, keep or delete any box. The west fin crown and the fin stair are optional.
+2. The court is 44 x 74 because the open slot is 78 deep. If a larger court is wanted, the town pin or the flat
+   must move first.
+3. From the first suggestions, still open: keep the 152 flat as it is or grow it south; open-front throne hall
+   or closed hall; bridge walkable with a stair or scenery only.
+4. Whether the new pieces are cut as templates and laid by a `CarnCastle` table (like `CarnGathwor`), or built
+   by hand in the world first.
+
+**Next steps after the owner's review.**
+1. Update `tools/carn_castle_plan.py` boxes if the owner moved or deleted any, and run it again.
+2. Cut the chosen new templates into `src/main/resources/data/tolkienmobs/structure/carndum/` with a new tool
+   (sizes above), add their tiles to `docs/images/carn-dum-tiles/` and `tiles.txt`, and read each back.
+3. If the pieces are to generate: write `CarnCastle.java` (lots, like `CarnGathwor`), call
+   `lots(level, player, CarnCastle.LOTS, ...)` in `Sites.scenery`, compile with
+   `./gradlew compileJava -x createMinecraftArtifacts --offline -q`, and clear the castle chunks and site
+   records if the ground changes.
+4. Update `docs/next-up.md`, `docs/carn-dum-shelves.md` and `CHANGELOG.md`, and commit explicit paths.
+
+**Not seen in a world:** nothing of the plan is cut or placed; the owner has not opened the PSD yet.
