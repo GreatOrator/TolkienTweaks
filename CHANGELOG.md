@@ -1,5 +1,16 @@
 # Tolkien Tweaks — Changelog
 
+- **Carn Dum castle town: the owner's answers recorded; the 8 single court marks are braziers.** The owner
+  confirmed on 17 December 2026 that the chain fence is the wall's top block (drop 6 stands), that the 8 single
+  1x1 marks in the court are braziers, and that the 15 arch points and the gate wall pieces are part of the
+  town to lay as drawn. The 1x1 `carn_banner` and `carn_brazier_post` tiles are the same flat blue picture, so
+  the first pass called them banners; `tools/carn_castle_town.py` now names those 8 layers
+  `carn_brazier_post <west>,<north>` and checks them with the court pieces. Checks: 0 faults; 1,440 cells
+  covered, 152 border cells all road; PSD read back 99 layers, every owner layer box, pixels and mask
+  unchanged, merged picture the same; backup `.build/backup-2026-12-17-0607-psd-sunken-note/`.
+  `docs/images/carn-dum-castle-town-plan.png` caption and note text say braziers. Docs updated
+  (`docs/carn-dum-look.md`, `docs/next-up.md`). No template, table or Java changed; nothing placed in a world.
+
 - **Carn Dum castle town: the owner's 97 piece layers on the shelf PSD renamed.** `tools/carn_castle_town.py` now
   renames each owner piece layer to `<template> <west>,<north>`, with `r90`, `r180` or `r270` when the tile is
   turned (for example `carn_terrace_wall 4213,-7898 r90`); the base layer and the

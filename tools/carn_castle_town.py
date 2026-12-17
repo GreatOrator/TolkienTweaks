@@ -20,7 +20,12 @@ and checks the sunken square the owner asked to note:
   kerb block is 153.  Wall top block 154 = kerb 153 + 1 puts the wall/corner base at 146 (L-6), the same
   rule as Balchorth's ring walls.  A terrace stair is base 145 (L-7): its row-7 top landing is the road
   deck's block 152, flush with the road, and its row-1 first tread sits at the sunken floor 146.  Court
-  paving, the well, spires and banners drop with the square.
+  paving, the well, spires and braziers drop with the square.
+
+On 17 December 2026 the owner confirmed the chain fence is the top block (drop 6), that the 8 single 1x1
+marks in the court are braziers, and that the arch runs and the gate wall pieces are part of the town to
+lay as drawn.  The 1x1 `carn_banner` and `carn_brazier_post` tiles are the same flat blue picture, so the
+brazier tile stands for those marks and their layers are named `carn_brazier_post <west>,<north>`.
 
 It adds one hideable note layer on top of the owner's layers (named `NOTE sunken town square ...`):
 a tinted, hatched box over the 40 x 36 square, the words SUNKEN SQUARE / DROP 6 on it, and a callout
@@ -64,7 +69,7 @@ NOTE_NAME = "NOTE sunken town square - drop 6, clear ground"
 ROAD_FLAT = {"carn_road_straight_iron", "carn_road_corner_iron", "carn_road_cross_iron",
              "carn_road_t_iron", "carn_road_steps_iron"}
 COURT_PIECES = {"carn_road_court_approach", "carn_terrace_wall", "carn_terrace_corner",
-                "carn_terrace_stair", "carn_town_well", "carn_plaza_spire", "carn_banner"}
+                "carn_terrace_stair", "carn_town_well", "carn_plaza_spire", "carn_brazier_post"}
 MUST_BE_INSIDE = {"carn_road_court_approach", "carn_terrace_wall", "carn_terrace_corner",
                   "carn_terrace_stair", "carn_town_well"}
 
@@ -84,6 +89,11 @@ def load_tiles():
     tiles = {}
     for path in sorted(TILES.glob("*.png")):
         tiles[path.stem] = Image.open(path).convert("RGBA")
+    # The 1x1 carn_banner and carn_brazier_post tiles are the same flat blue picture.  The owner says
+    # the 8 single marks in the court are braziers, so the brazier post name stands for that tile.
+    if "carn_banner" in tiles and "carn_brazier_post" in tiles:
+        banner = tiles.pop("carn_banner")
+        assert banner.tobytes() == tiles["carn_brazier_post"].tobytes()
     return tiles
 
 
@@ -243,7 +253,7 @@ def draw_note():
         "Iron roads stay at 152; deck 152, kerb cap 153.",
         "Wall/corner base 146 (L-6): top block 154 = kerb 153 + 1.",
         "Terrace stair base 145 (L-7): top landing flush with road deck.",
-        "Court paving, well, spires and banners drop with the square.",
+        "Court paving, well, spires and braziers drop with the square.",
     ]
     title_font, body_font = font(12, bold=True), font(10)
     measure = ImageDraw.Draw(art)
@@ -304,9 +314,9 @@ def write_preview(merged, stats):
            counts.get("carn_town_well", 0), counts.get("carn_road_straight_iron", 0),
            counts.get("carn_road_corner_iron", 0), counts.get("carn_road_t_iron", 0),
            counts.get("carn_road_arch_point_iron", 0)),
-        "%d plaza spires (%d in the court, %d at the gate), %d single banners, %d banner posts, %d wall towers, %d dum towers, %d wall gate, %d wall runs."
+        "%d plaza spires (%d in the court, %d at the gate), %d braziers, %d banner posts, %d wall towers, %d dum towers, %d wall gate, %d wall runs."
         % (counts.get("carn_plaza_spire", 0), 4, counts.get("carn_plaza_spire", 0) - 4,
-           counts.get("carn_banner", 0), counts.get("carn_banner_post", 0),
+           counts.get("carn_brazier_post", 0), counts.get("carn_banner_post", 0),
            counts.get("wall_tower", 0), counts.get("carn_dum_tower", 0),
            counts.get("carn_dum_wall_gate", 0), counts.get("carn_dum_wall_run", 0)),
         "%d of the %d layers sit 1-2 px off the 3-pixel grid. Snapped, the square's pieces cover all %s cells; its %d border cells are all iron road and no road cell is inside."

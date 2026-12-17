@@ -1,20 +1,20 @@
 **Carn Dum castle town on the shelf PSD; sunken town square noted, 17 December 2026.** The owner laid the town
 round the gate on `docs/images/carn-dum-castle-shelf.psd` (untracked): 98 layers, the shelf plus 97 pieces (all
 tiles from `carn-dum-tiles`, matched in four turns) - the walled square (2 court approach, 4 terrace corners,
-6 terrace walls, 4 terrace stairs, well, 4 spires, 8 single banners), the iron road ring and approach (23
+6 terrace walls, 4 terrace stairs, well, 4 spires, 8 single braziers), the iron road ring and approach (23
 straights, 8 corners, 3 T's), 15 arch points, 4 banner posts, 10 spires, 4 wall towers, 2 dum towers, 1 wall
 gate, 2 wall runs. New `tools/carn_castle_town.py` adds one hideable note layer over the whole square between
 the roads, x 4,213..4,252 by z -7,907..-7,872 (40 x 36 = 1,440 cells): it drops 6 and clears ground, shelf 152
 -> floor 146, so the terrace wall top block 154 is 1 over the iron road kerb 153 (walls/corners base 146,
 L-6; terrace stairs base 145, L-7; roads stay at 152). Checks: 0 faults; 1,440 cells covered and 152 border
 cells all road; PSD read back 99 layers, every owner layer pixel for pixel, merged picture the same; backup
-`.build/backup-2026-12-17-0602-psd-sunken-note/`. The owner's 97 piece layers are renamed to
-`<template> <west>,<north>` (with `r90`/`r180`/`r270` when turned); all 99 layer names are distinct. New
-`docs/images/carn-dum-castle-town-plan.png` (owner's layout + note + caption band). 71 of 97 layers sit 1-2 px off the grid (snapped for checks). **Open questions:**
-is "top block of the wall" row 8 (chain fence) at 154 -> drop 6, or the last full brick row 7 -> drop 5? What
-are the 8 single `carn_banner` marks in the court? Are the arch runs and the gate wall pieces part of the town
-to lay? Nothing is cut, no `CarnCastle` table, no Java changed, nothing seen in a world. Full record:
-`docs/carn-dum-look.md`, section "The owner's town square on the castle shelf, 17 December 2026".
+`.build/backup-2026-12-17-0607-psd-sunken-note/`. The owner's 97 piece layers are renamed to
+`<template> <west>,<north>` (with `r90`/`r180`/`r270` when turned); all 99 layer names are distinct. The 8
+single court marks are named `carn_brazier_post` (braziers, per the owner). New `docs/images/carn-dum-castle-town-plan.png` (owner's layout + note + caption band). 71 of 97 layers sit 1-2 px off the grid (snapped
+for checks). **Owner's answers, 17 December 2026:** the chain fence is the top block, so drop 6 stands; the 8
+single court marks are braziers; the 15 arch points and the gate wall pieces are part of the town to lay as
+drawn. No layout question is open. Nothing is cut, no `CarnCastle` table, no Java changed, nothing seen in a
+world. Full record: `docs/carn-dum-look.md`, section "The owner's town square on the castle shelf, 17 December 2026".
 
 **Castle shelf sheet drawn, 17 December 2026.** New `tools/carn_castle_shelf.py` writes
 `docs/images/carn-dum-castle-shelf.png` (1,619 x 2,049 pixels): the castle shelf at 3 pixels a block, north up -

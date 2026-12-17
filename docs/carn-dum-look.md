@@ -746,8 +746,8 @@ same picture with the sunken-square note added and a caption band under it, writ
 - **The walled square**, west of the gate fan: 2 `carn_road_court_approach` (37 x 26, overlapping), 4
   `carn_terrace_corner` (9 x 9), 6 `carn_terrace_wall` (18 x 3; 4 across and 2 turned down the sides), 4
   `carn_terrace_stair` (7 x 9, one in the middle of each side), `carn_town_well` (12 x 14 at 4,227, -7,896), 4
-  `carn_plaza_spire` inside the court and 8 single `carn_banner` marks in it. The square is x 4,213..4,252 by
-  z -7,907..-7,872 (40 x 36).
+  `carn_plaza_spire` inside the court and 8 single `carn_brazier_post` marks in it (the owner says they are
+  braziers, 17 December 2026). The square is x 4,213..4,252 by z -7,907..-7,872 (40 x 36).
 - **The 6-wide iron roads round it**: a corner at each outer corner, 4 straights on each side and a T at each of
   the north and south middles (both T's at x 4,227..4,238). A road then runs east and joins the gate approach,
   which climbs to the north-south gate road at x 4,321..4,326. 23 `carn_road_straight_iron`, 8
@@ -767,8 +767,9 @@ are renamed to say what piece they are and where they sit: `<template> <west>,<n
 `r270` when the tile is turned (for example `carn_terrace_wall 4213,-7898 r90`, `carn_dum_tower 4267,-7853`).
 The base layer keeps the name `Background` and the note keeps its name, so all 99 layer names are distinct.
 Every owner layer keeps its box, pixels and mask; the PSD is read back 99 layers, merged picture the same. The
-backup before this rename run is `.build/backup-2026-12-17-0602-psd-sunken-note/` (the first note run's backup
-is `.build/backup-2026-12-17-0558-psd-sunken-note/`).
+backup before the brazier rename is `.build/backup-2026-12-17-0607-psd-sunken-note/` (earlier:
+`.build/backup-2026-12-17-0602-psd-sunken-note/` before the first rename, `.build/backup-2026-12-17-0558-psd-sunken-note/`
+before the first note).
 - **The area.** The whole square between the iron road ring: x 4,213..4,252 by z -7,907..-7,872, 40 x 36 =
   **1,440 cells**. Its 152 border cells are all iron road, no road cell lies inside, and snapped, the square's
   own pieces cover all 1,440 cells.
@@ -779,14 +780,18 @@ is `.build/backup-2026-12-17-0558-psd-sunken-note/`).
   the chain-fence top the owner cut on 15 December. The wall top block at **154** = kerb 153 + 1 puts the
   wall/corner base at **146 (L-6)**, the same rule as Balchorth's ring walls. `carn_terrace_stair` is base
   **145 (L-7)**: its row-7 top landing is block 152, flush with the road deck, and its row-1 first tread sits
-  at 146 on the court floor. The court approach, well, spires and banners drop with the square.
+  at 146 on the court floor. The court approach, well, spires and braziers drop with the square.
 - **Not yet a table.** 71 of the 97 owner layers sit 1-2 px off the 3-pixel grid; the checks snapped each to
   blocks. Nothing is cut, no `CarnCastle` table is written, and nothing is seen in a world.
 
-**Still open (asked of the owner, 17 December 2026).**
-1. "Top block of the wall" is read as the top course (row 8, the chain fence's row) at 154: drop 6. If he means
-   the last full brick course (row 7) at 154, the drop is 5 and the floor 147; the note says drop 6.
-2. The 8 single `carn_banner` marks inside the court: are they banner posts' positions, or something else?
-   They share the paving's blue, so they are invisible on the sheet.
-3. Are the 15 arch points, stacked in runs of five along three road stretches, and the wall gate, wall runs,
-   2 dum towers, 4 wall towers and 6 gate-row spires round the south rim all part of the town to lay, as drawn?
+**The owner's answers (17 December 2026).**
+1. **Drop 6 is right.** The chain fence is the wall's top block. The drop stays 6: floor 146, walls/corners
+   base 146 (L-6), terrace stairs base 145 (L-7). The note says so.
+2. **The 8 single marks in the court are braziers.** Each one is a `carn_brazier_post` (1 x 1, 4 high). The 1x1
+   `carn_banner` and `carn_brazier_post` tiles are the same flat blue picture, so the first pass called them
+   banners. Those 8 layers now read `carn_brazier_post <west>,<north>`: 4228,-7899; 4236,-7899; 4228,-7880;
+   4236,-7880; 4244,-7894; 4244,-7886; 4221,-7894; 4221,-7886. The 4 `carn_banner_post` at 4,227 / 4,236 by
+   -7,916 and -7,865 are separate pieces.
+3. **The arch runs and the gate wall pieces are part of the town.** The 15 `carn_road_arch_point_iron` in runs
+   of five, the `carn_dum_wall_gate`, the 2 `carn_dum_wall_run`, the 2 `carn_dum_tower`, the 4 `wall_tower` and
+   the 6 gate-row `carn_plaza_spire` are all to be laid as drawn. No layout question is left open.
