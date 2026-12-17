@@ -1,5 +1,20 @@
 # Tolkien Tweaks — Changelog
 
+- **Carn Dum castle town: the owner's layout on the shelf PSD and the sunken town square noted.** The owner's
+  `docs/images/carn-dum-castle-shelf.psd` (untracked) holds 98 layers - the shelf and 97 pieces, all matching
+  tiles in `carn-dum-tiles` in one of four turns: the walled square (2 `carn_road_court_approach`, 4 terrace
+  corners, 6 terrace walls, 4 terrace stairs, well, 4 spires, 8 single banners), the 6-wide iron road ring and
+  approach (23 straights, 8 corners, 3 T's), 15 arch points, 4 banner posts, 10 spires, 4 wall towers, 2 dum
+  towers, 1 wall gate and 2 wall runs. New `tools/carn_castle_town.py` adds one hideable note layer,
+  `NOTE sunken town square - drop 6, clear ground`, over the whole 40 x 36 square between the roads
+  (x 4,213..4,252 by z -7,907..-7,872; 1,440 cells): shelf 152 -> floor 146 (clear y 147..152), wall top block
+  154 = kerb 153 + 1 (walls/corners base 146, L-6; stairs base 145, L-7; roads stay at 152). Checks: 0
+  faults; 1,440 cells covered, 152 border cells all road; PSD read back 99 layers, every owner layer unchanged,
+  merged picture the same; backup in `.build/backup-2026-12-17-0558-psd-sunken-note/`. Writes
+  `docs/images/carn-dum-castle-town-plan.png`. Docs updated (`docs/carn-dum-look.md`, `docs/next-up.md`). The
+  owner's save over `docs/images/carn-dum-castle-shelf.png` is left as saved and not committed. No template,
+  table or Java changed; nothing placed in a world.
+
 - **Carn Dum castle shelf sheet drawn.** New `tools/carn_castle_shelf.py` writes
   `docs/images/carn-dum-castle-shelf.png` (3 pixels a block, north up, 1,619 x 2,049 px): the generator's 152
   shelf (79,417 cells) and terraces, the split mountain's fins and 50 x 110 slot, the traced `carndum-curtain`

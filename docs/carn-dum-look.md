@@ -731,3 +731,58 @@ not on this ground sheet. The tool checks the window (the 152 shelf does not tou
 (contiguous, every stop on the stepped-in shelf), the wall cells (inside the window) and the tile's size:
 **0 faults**. **Not seen in a world:** nothing here is placed, and the wall is the code's trace, not a save's
 blocks.
+
+
+## The owner's town square on the castle shelf, 17 December 2026
+
+**What the owner did.** He opened the shelf sheet in his editor, laid the town round the gate on it and saved
+the layered file `docs/images/carn-dum-castle-shelf.psd` (untracked): **98 layers**, the base shelf and 97 piece
+layers, every one a tile from `docs/images/carn-dum-tiles/` pasted at 100% (all 97 match a tile exactly in one
+of four turns). His editor also saved the flat picture over `docs/images/carn-dum-castle-shelf.png`; that
+working copy is left as he saved it and is not committed. `docs/images/carn-dum-castle-town-plan.png` is the
+same picture with the sunken-square note added and a caption band under it, written by `tools/carn_castle_town.py`.
+
+**What he placed (97 layers).**
+- **The walled square**, west of the gate fan: 2 `carn_road_court_approach` (37 x 26, overlapping), 4
+  `carn_terrace_corner` (9 x 9), 6 `carn_terrace_wall` (18 x 3; 4 across and 2 turned down the sides), 4
+  `carn_terrace_stair` (7 x 9, one in the middle of each side), `carn_town_well` (12 x 14 at 4,227, -7,896), 4
+  `carn_plaza_spire` inside the court and 8 single `carn_banner` marks in it. The square is x 4,213..4,252 by
+  z -7,907..-7,872 (40 x 36).
+- **The 6-wide iron roads round it**: a corner at each outer corner, 4 straights on each side and a T at each of
+  the north and south middles (both T's at x 4,227..4,238). A road then runs east and joins the gate approach,
+  which climbs to the north-south gate road at x 4,321..4,326. 23 `carn_road_straight_iron`, 8
+  `carn_road_corner_iron` and 3 `carn_road_t_iron` in all.
+- **At the gate and the fan**: `carn_dum_wall_gate` 56 x 19 at 4,296, -7,826 with a `carn_dum_wall_run` 18 x 6
+  each side (4,278, -7,824 and 4,352, -7,824); 2 `carn_dum_tower` 23 x 23 at 4,267 and 4,358, z -7,853; 4
+  `wall_tower` 9 x 9 at 4,294, 4,306, 4,333 and 4,345, z -7,837; 6 `carn_plaza_spire` 7 x 7 in a row at
+  z -7,845 (x 4,294, 4,303, 4,311 and 4,330, 4,339, 4,348); 4 `carn_banner_post` 3 x 3 flanking the T
+  approaches (4,227 and 4,236, z -7,916 and -7,865).
+- **15 `carn_road_arch_point_iron`** laid across the roads in runs of five: along the north-south road at
+  x 4,347 (z -7,870..-7,854), the gate approach (z -7,844..-7,829) and south of the wall (z -7,806..-7,790).
+
+**The sunken square, noted in the PSD.** `tools/carn_castle_town.py` adds one hideable layer on top of his 98
+(`NOTE sunken town square - drop 6, clear ground`): a tinted, hatched box over the whole 40 x 36 hollow between
+the roads, the words SUNKEN SQUARE / DROP 6 on it, and a callout with the levels. Every owner layer is kept
+unchanged (same name, box, pixels, mask); the PSD is read back 99 layers, merged picture the same, and the file
+as it was goes to `.build/backup-2026-12-17-0558-psd-sunken-note/`.
+- **The area.** The whole square between the iron road ring: x 4,213..4,252 by z -7,907..-7,872, 40 x 36 =
+  **1,440 cells**. Its 152 border cells are all iron road, no road cell lies inside, and snapped, the square's
+  own pieces cover all 1,440 cells.
+- **The drop: 6 blocks.** Shelf 152 -> court floor **146**; clear ground y 147..152 over the square (1,440
+  cells x 6 = 8,640 blocks removed).
+- **The rule.** The iron roads stay on the shelf at 152 (deck row 0 at 152, walk 153; kerb cap row 1 at
+  **153**, top 153.5). `carn_terrace_wall` and `carn_terrace_corner` are 9 rows: rows 0..7 solid brick, row 8
+  the chain-fence top the owner cut on 15 December. The wall top block at **154** = kerb 153 + 1 puts the
+  wall/corner base at **146 (L-6)**, the same rule as Balchorth's ring walls. `carn_terrace_stair` is base
+  **145 (L-7)**: its row-7 top landing is block 152, flush with the road deck, and its row-1 first tread sits
+  at 146 on the court floor. The court approach, well, spires and banners drop with the square.
+- **Not yet a table.** 71 of the 97 owner layers sit 1-2 px off the 3-pixel grid; the checks snapped each to
+  blocks. Nothing is cut, no `CarnCastle` table is written, and nothing is seen in a world.
+
+**Still open (asked of the owner, 17 December 2026).**
+1. "Top block of the wall" is read as the top course (row 8, the chain fence's row) at 154: drop 6. If he means
+   the last full brick course (row 7) at 154, the drop is 5 and the floor 147; the note says drop 6.
+2. The 8 single `carn_banner` marks inside the court: are they banner posts' positions, or something else?
+   They share the paving's blue, so they are invisible on the sheet.
+3. Are the 15 arch points, stacked in runs of five along three road stretches, and the wall gate, wall runs,
+   2 dum towers, 4 wall towers and 6 gate-row spires round the south rim all part of the town to lay, as drawn?
