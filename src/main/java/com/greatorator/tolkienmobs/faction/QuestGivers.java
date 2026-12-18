@@ -268,6 +268,8 @@ public final class QuestGivers {
         if (Campaign.bridleHeldBack(player, name)) return;
         // And the last of the three: the captain's cellar has a wraith in it, and the page is not paid for the dwarf.
         if (Campaign.nazgulHeldBack(player, name)) return;
+        // Page 2-9's sigil is only proof once the keeper at Carn Dum's door is down.
+        if (Campaign.sigilHeldBack(player, name)) return;
         if (QuestLedger.turnInFirst(player, name)) return;
         // A page given as words is finished by hearing them out, and is paid where they were said.
         QuestLedger.spokeTo(player, name);

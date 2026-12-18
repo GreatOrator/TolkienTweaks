@@ -32,6 +32,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.ai.goal.FleeSunGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.RestrictSunGoal;
@@ -508,11 +509,39 @@ public final class Campaign extends SavedData {
     private static final String DUGORIM_TITLE = "campaign.tolkienmobs.page.dugorim";
     private static final String DUGORIM_PLACE = "campaign.tolkienmobs.page.dugorim.place";
     private static final String DUGORIM_CLOSING = "campaign.tolkienmobs.page.dugorim.closing";
-    /** 2-8 - Steps of Evil I: the camps on the borders of Carn Dum, walked to by name. */
+    /** 2-8 - Steps of Evil I: the camps on the borders of Carn Dum, manned so the page is a fight. */
     private static final String STEPS_TITLE = "campaign.tolkienmobs.page.steps";
     private static final String STEPS_PLACE = "campaign.tolkienmobs.page.steps.place";
     private static final String STEPS_CLOSING = "campaign.tolkienmobs.page.steps.closing";
-    /** 2-9 - Steps of Evil II: the Dark Sigil, carried back by the hand that took it. */
+    /**
+     * The defenders of page 2-8's camps and the garrison in Carn Dum's town. The hunt is for the pack's
+     * orc, so any wild orc would otherwise count; only the bodies the campaign stands with this tag do.
+     */
+    private static final String CARNDUM_CAMP_TARGET = "tolkienmobs:entityttmmordororc";
+    private static final int CARNDUM_CAMP_GOAL = 8;
+    private static final String CARNDUM_DEFENDER_TAG = "tolkienmobs:carndum_defender";
+    /** The place the camps and the castle town hang off, so the needle has one ground to point at. */
+    private static final String CARNDUM_GROUND = "carndum";
+    /** How near an area a player has to come before its defenders are stood, in blocks. */
+    private static final double CARNDUM_WAVE_REACH = 160.0D;
+    /** The seven border camp pins of page 2-8, two defenders at each. */
+    private static final String[] CARNDUM_CAMP_PINS = {
+            Sites.ORC_HUT, Sites.ORC_TOWER, Sites.ORC_HALL, Sites.ORC_BUTCHER,
+            Sites.ORC_LAVA_PIT, Sites.ORC_TENT, Sites.ORC_FARM
+    };
+    private static final int[][] CARNDUM_CAMP_STAND = {{3, 0}, {-3, 0}};
+    /** The garrison standing round the gate of Carn Dum's town, at the carndum pin. */
+    private static final int[][] CARNDUM_GATE_STAND = {{5, 2}, {-5, 2}, {5, 7}, {-5, 7}};
+    /** Player tags that record which areas have already been manned for this carrying of a page. */
+    private static final String CARNDUM_WAVE_PREFIX = "tolkienmobs:carn_dum_wave_";
+    /**
+     * 2-9's keeper: one named Oathbreaker at Carn Dum's gate, stood only while 2-9 is carried. His fall
+     * marks the player and drops the Dark Sigil, so the page cannot be paid with a sigil picked up elsewhere.
+     */
+    static final String CARNDUM_KEEPER_TAG = "tolkienmobs:campaign_carndum_keeper";
+    static final String CARNDUM_KEEPER_DOWN_TAG = "tolkienmobs:carndum_keeper_down";
+    private static final String CARNDUM_KEEPER_NAME = "Warden of Carn Dûm";
+    /** 2-9 - Steps of Evil II: the Dark Sigil, taken from the keeper at Carn Dum's door. */
     private static final String SIGIL_TARGET = "tolkienmobs:item_darksigil";
     private static final String SIGIL_TITLE = "campaign.tolkienmobs.page.sigil";
     private static final String SIGIL_PLACE = "campaign.tolkienmobs.page.sigil.place";
@@ -746,13 +775,13 @@ public final class Campaign extends SavedData {
                     // the way Ulmug's fires are the goblins' and not one goblin.
                     new Page(Quest.Kind.HUNT, DUGORIM_TARGET, 1, 80, 6,
                             GIMLI, GLOIN, DUGORIM_TITLE, DUGORIM_PLACE, DUGORIM_CLOSING),
-                    // 2-8 - Steps of Evil I. North into Angmar, to the camps the notes put on the borders
-                    // of Carn Dum: named ground the drawing already has, like the vault.
-                    new Page(Quest.Kind.LOCATION, Quest.placeTarget("carndum"), 1, 50, 7,
+                    // 2-8 - Steps of Evil I. The camps on the borders of Carn Dum are manned by the
+                    // campaign's own defenders, and the castle town has a garrison. Only those tagged
+                    // defenders count for the kill, so wild orcs in Angmar do not finish the page.
+                    new Page(Quest.Kind.HUNT, CARNDUM_CAMP_TARGET, CARNDUM_CAMP_GOAL, 50, 7,
                             GLOIN, GLOIN, STEPS_TITLE, STEPS_PLACE, STEPS_CLOSING),
-                    // 2-9 - Steps of Evil II. The Dark Sigil, which the pack's own minions drop and the
-                    // notes make the proof of the second step: an item page, so what is carried back is
-                    // the thing itself rather than a count of kills.
+                    // 2-9 - Steps of Evil II. The Dark Sigil is carried back by the hand that took it: it
+                    // drops from the named keeper at Carn Dum, and Gloin will not take any other sigil.
                     new Page(Quest.Kind.FETCH, SIGIL_TARGET, 1, 60, 7,
                             GLOIN, GLOIN, SIGIL_TITLE, SIGIL_PLACE, SIGIL_CLOSING),
                     // 2-10 - Evil Tidings. The sigil carried the length of the map back to the library the
@@ -2262,6 +2291,147 @@ public final class Campaign extends SavedData {
     }
 
     /**
+     * Keeps page 2-8's border camps and castle-town garrison manned, and page 2-9's named keeper at Carn Dum's
+     * gate, while those pages are carried. Each area is manned once per carrying of its page and remembered on
+     * the player, so dead defenders are not stood again until the page is taken up afresh. The keeper is not
+     * stood again once the player has felled him, and is forgotten when 2-9 is no longer carried.
+     */
+    private static void keepCarnDum(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        if (!level.dimension().equals(com.greatorator.tolkienmobs.world.registration.TolkienDimensions.ARDA)) return;
+        Quest campPage = carriedStoryPage(player, CARNDUM_CAMP_TARGET);
+        Quest sigilPage = carriedStoryPage(player, SIGIL_TARGET);
+        if (campPage == null) {
+            player.removeTag(CARNDUM_WAVE_PREFIX + "castle");
+            for (int i = 0; i < CARNDUM_CAMP_PINS.length; i++) {
+                player.removeTag(CARNDUM_WAVE_PREFIX + "camp" + i);
+            }
+        }
+        if (sigilPage == null) {
+            player.removeTag(CARNDUM_WAVE_PREFIX + "keep");
+            player.removeTag(CARNDUM_KEEPER_DOWN_TAG);
+        }
+        if (campPage == null && sigilPage == null) return;
+        BlockPos gate = Pins.at(level, CARNDUM_GROUND);
+        if (gate == null) return;
+        if (campPage != null && !campPage.complete()) {
+            for (int i = 0; i < CARNDUM_CAMP_PINS.length; i++) {
+                BlockPos pin = Pins.at(level, CARNDUM_CAMP_PINS[i]);
+                if (pin == null) continue;
+                keepCarnDumWave(level, player, CARNDUM_WAVE_PREFIX + "camp" + i, pin, CARNDUM_CAMP_STAND);
+            }
+            keepCarnDumWave(level, player, CARNDUM_WAVE_PREFIX + "castle", gate, CARNDUM_GATE_STAND);
+        }
+        if (sigilPage != null && !player.entityTags().contains(CARNDUM_KEEPER_DOWN_TAG)) {
+            keepCarnDumWave(level, player, CARNDUM_WAVE_PREFIX + "keep", gate, CARNDUM_GATE_STAND);
+            keepCarnDumWarden(level, player, gate);
+        }
+    }
+
+    /** The story page in the player's book with this target, whatever its kind, or null. */
+    @Nullable
+    private static Quest carriedStoryPage(ServerPlayer player, String target) {
+        for (Quest quest : QuestLedger.active(player)) {
+            if (quest.story() && target.equals(quest.target())) return quest;
+        }
+        return null;
+    }
+
+    /**
+     * Stands one area's defenders the first time the player comes near it with the page carried. A body already
+     * written down against its slot is left alone, so a reload or a second player does not double the wave;
+     * a dead one is forgotten by {@link Keepers} and stood again only for a fresh carrying of the page.
+     */
+    private static void keepCarnDumWave(ServerLevel level, ServerPlayer player, String waveTag, BlockPos centre,
+                                         int[][] offsets) {
+        if (player.entityTags().contains(waveTag)) return;
+        if (centre.distToCenterSqr(player.position()) > CARNDUM_WAVE_REACH * CARNDUM_WAVE_REACH) return;
+        if (!level.hasChunkAt(centre)) return;
+        for (int i = 0; i < offsets.length; i++) {
+            BlockPos around = centre.offset(offsets[i][0], 0, offsets[i][1]);
+            if (!level.hasChunkAt(around)) return;
+            String slot = waveTag + "_" + i;
+            if (keeperWith(level, slot) != null) continue;
+            BlockPos stand = floorNear(level, around);
+            if (stand == null) continue;
+            Entity entity = TolkienEntities.ENTITY_TTM_MORDORORC.get().create(level, EntitySpawnReason.EVENT);
+            if (!(entity instanceof Mob orc)) continue;
+            orc.snapTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D,
+                    level.getRandom().nextFloat() * 360.0F, 0.0F);
+            if (!level.noCollision(orc)) continue;
+            orc.setPersistenceRequired();
+            orc.addTag(CARNDUM_DEFENDER_TAG);
+            orc.addTag(slot);
+            orc.setHomeTo(stand, 24);
+            shadeBlind(orc);
+            if (level.addFreshEntity(orc)) Keepers.remember(level, slot, orc);
+        }
+        player.addTag(waveTag);
+    }
+
+    /** Stands the Warden of Carn Dum at the town's gate, once per page until the player fells him. */
+    private static void keepCarnDumWarden(ServerLevel level, ServerPlayer player, BlockPos gate) {
+        if (gate.distToCenterSqr(player.position()) > CARNDUM_WAVE_REACH * CARNDUM_WAVE_REACH) return;
+        if (!level.hasChunkAt(gate)) return;
+        Entity keeper = keeperWith(level, CARNDUM_KEEPER_TAG);
+        if (keeper != null) {
+            BlockPos post = floorNear(level, gate);
+            if (post != null) recallKeeper(level, keeper, post, 32.0D, CARNDUM_KEEPER_TAG);
+            return;
+        }
+        BlockPos stand = floorNear(level, gate);
+        if (stand == null) return;
+        Entity entity = TolkienEntities.ENTITY_TTM_OATHBREAKER.get().create(level, EntitySpawnReason.EVENT);
+        if (!(entity instanceof Mob warden)) return;
+        warden.snapTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D,
+                level.getRandom().nextFloat() * 360.0F, 0.0F);
+        if (!level.noCollision(warden)) return;
+        warden.setPersistenceRequired();
+        warden.addTag(CARNDUM_KEEPER_TAG);
+        warden.setCustomName(Component.literal(CARNDUM_KEEPER_NAME).withStyle(ChatFormatting.DARK_PURPLE));
+        warden.setCustomNameVisible(true);
+        warden.setHomeTo(stand, 32);
+        if (warden.getAttribute(Attributes.MAX_HEALTH) != null) {
+            warden.getAttribute(Attributes.MAX_HEALTH).setBaseValue(80.0D);
+            warden.setHealth(80.0F);
+        }
+        if (warden.getAttribute(Attributes.ATTACK_DAMAGE) != null) {
+            warden.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(6.0D);
+        }
+        shadeBlind(warden);
+        if (level.addFreshEntity(warden)) Keepers.remember(level, CARNDUM_KEEPER_TAG, warden);
+    }
+
+    /**
+     * Marks the player and drops the Dark Sigil when page 2-9's keeper falls. Only the tagged keeper drops
+     * it, and only his death opens Gloin's hand for the page.
+     */
+    public static void onCarnDumKeeperDeath(ServerPlayer player, Entity victim) {
+        if (!victim.entityTags().contains(CARNDUM_KEEPER_TAG)) return;
+        player.addTag(CARNDUM_KEEPER_DOWN_TAG);
+        if (victim.level() instanceof ServerLevel level) {
+            ItemEntity sigil = new ItemEntity(level, victim.getX(), victim.getY() + 0.5D, victim.getZ(),
+                    new ItemStack(TolkienItems.ITEM_DARKSIGIL.get()));
+            sigil.setDefaultPickUpDelay();
+            level.addFreshEntity(sigil);
+        }
+    }
+
+    /**
+     * Whether this turn-in is page 2-9 with the keeper of Carn Dum still standing, which Gloin will not take.
+     * A sigil picked up elsewhere is not the proof the page asks for: the keeper must have fallen.
+     */
+    public static boolean sigilHeldBack(ServerPlayer player, String name) {
+        if (!name.equalsIgnoreCase(GLOIN)) return false;
+        if (player.entityTags().contains(CARNDUM_KEEPER_DOWN_TAG)) return false;
+        Quest held = carriedStoryPage(player, SIGIL_TARGET);
+        if (held == null || !QuestLedger.ready(player, held)) return false;
+        player.sendSystemMessage(Component.translatable("campaign.tolkienmobs.page.sigil.held_back")
+                .withStyle(ChatFormatting.GRAY));
+        return true;
+    }
+
+    /**
      * Whether this turn-in is the captain's page with the wraith still standing, which Gloin will not take.
      * <p>
      * The page asks for the room, not for one body in it: a captain's cellar is not cleared while the thing behind the
@@ -3312,7 +3482,8 @@ public final class Campaign extends SavedData {
         // The campaign's own last acts are not stood up on the road: the Rider has his own arrival
         // out under open sky, and the Witch-king belongs in the castle rather than beside the bench
         // the page was taken at.
-        if (page.kind() != Quest.Kind.HUNT || isFinale(page) || WIGHT_TARGET.equals(page.target())) return false;
+        if (page.kind() != Quest.Kind.HUNT || isFinale(page) || WIGHT_TARGET.equals(page.target())
+                || CARNDUM_CAMP_TARGET.equals(page.target())) return false;
         EntityType<?> quarry = page.entityType();
         if (quarry == null) return false;
         if (quarryOnTheGround(player, quarry)) return false;
@@ -3395,7 +3566,8 @@ public final class Campaign extends SavedData {
      */
     private static boolean carriesQuarry(Quest page) {
         return page.kind() == Quest.Kind.HUNT && page.entityType() != null && !isFinale(page)
-                && !WIGHT_TARGET.equals(page.target());
+                && !WIGHT_TARGET.equals(page.target())
+                && !CARNDUM_CAMP_TARGET.equals(page.target());
     }
 
     /** The road a page's quarry is owed to: where the player stands now, and when it is owed. */
@@ -3440,6 +3612,9 @@ public final class Campaign extends SavedData {
      * page is named after could be walked past on the way.
      */
     public static boolean countsKill(Quest quest, Entity victim) {
+        if (CARNDUM_CAMP_TARGET.equals(quest.target())) {
+            return victim.entityTags().contains(CARNDUM_DEFENDER_TAG);
+        }
         if (!GOBLINS_TARGET.equals(quest.target())) return true;
         return victim.entityTags().contains(GoblinCave.FOLK_TAG)
                 || victim.entityTags().contains(GoblinCave.ULMUG_TAG);
@@ -3475,8 +3650,12 @@ public final class Campaign extends SavedData {
      */
     @Nullable
     public static Waypoint.Mark quarryMark(ServerPlayer player, Quest quest) {
-        if (quest.kind() != Quest.Kind.HUNT) return null;
         if (!(player.level() instanceof ServerLevel level)) return null;
+        if (CARNDUM_CAMP_TARGET.equals(quest.target()) || SIGIL_TARGET.equals(quest.target())) {
+            BlockPos ground = Pins.at(level, CARNDUM_GROUND);
+            return ground == null ? null : new Waypoint.Mark("place.tolkienmobs.carndum", ground, level.dimension());
+        }
+        if (quest.kind() != Quest.Kind.HUNT) return null;
         if (WIGHT_TARGET.equals(quest.target())) {
             BlockPos ground = Pins.at(level, WIGHT_GROUND);
             return ground == null ? null : new Waypoint.Mark(DRAGON_WIGHT_NAME, ground, level.dimension());
@@ -3704,6 +3883,9 @@ public final class Campaign extends SavedData {
         keepDugorim(player);
         keepNazgul(player);
         keepDragonWight(player);
+        // The place the border camps and the castle town hang off, so 2-8 and 2-9 have a named ground.
+        Places.ensure(player, CARNDUM_GROUND, CAMP_RADIUS);
+        keepCarnDum(player);
         // The seam between the chapters is walked rather than handed over: the note left at the end of
         // chapter one is answered at the courtyard, and the company leaving is what opens chapter two.
         Departure.tick(player);

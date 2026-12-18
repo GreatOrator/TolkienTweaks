@@ -1,5 +1,18 @@
 # Tolkien Tweaks — Changelog
 
+- **Carn Dûm pages 2-8 and 2-9: camp defenders, town garrison and a named keeper.** Page 2-8 is now a hunt for
+  eight of the campaign's own Mordor orcs instead of a walk to the place pin. `Campaign.keepCarnDum` stands two
+  tagged defenders at each of the seven orc camp pins and a garrison of four in Carn Dûm's castle town (at the
+  `carndum` pin), only while 2-8 is carried and unfinished; they are shaded from the sun and homed to their posts.
+  `Campaign.countsKill` counts only bodies with the defender tag, so wild orcs do not finish the page, and the
+  page is left out of the road-quarry ambush like the Dragon Wight. Page 2-9 keeps its Dark Sigil fetch, and now
+  stands a named Oathbreaker, the Warden of Carn Dûm, with a small garrison at the same gate while the page is
+  carried; `FactionEvents.onLivingDeath` calls `Campaign.onCarnDumKeeperDeath`, which marks the player and drops
+  one Dark Sigil. `Campaign.sigilHeldBack` makes Glóin refuse 2-9 until that keeper is down, with a new US line
+  `campaign.tolkienmobs.page.sigil.held_back`. Both pages' needles point at the `carndum` pin. `compileJava` and
+  `runData` exit 0, writing the new lang key. Not yet seen in a world; an old save's 2-8 needs `/tmquest start 23`
+  and 2-9 `/tmquest start 24` to pick up the new pages. Page 2-11 and the Dragon Wight are untouched.
+
 - **Dragon Wight is now a full boss with a boss bar and its own loot table.** `DragonWightEntity` was already in
   `entity/boss/` beside the other bosses, with its renderer under `entity/boss/render/` and its id in the
   `tolkienmobs:bosses` entity tag; it now carries a `ServerBossEvent` boss bar (purple, `NOTCHED_10`, named from

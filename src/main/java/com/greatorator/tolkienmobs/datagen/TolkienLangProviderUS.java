@@ -1056,6 +1056,7 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
         this.add("campaign.tolkienmobs.page.sigil", "Steps of Evil II");
         this.add("campaign.tolkienmobs.page.sigil.place", "the door of Carn Dum");
         this.add("campaign.tolkienmobs.page.sigil.closing", "The sigil is warm, and it goes on being warm. Gloin turns it over twice and sets it down as though it had bitten him. That is Angmar's mark, and it is not stamped on something buried - it is stamped on something sent. Bring it to Elrond. He has read more of these than I have.");
+        this.add("campaign.tolkienmobs.page.sigil.held_back", "Gloin turns the sigil over once and pushes it back across the table. \"This is Angmar's mark, right enough, but I want the one the keeper at Carn Dum's door is carrying. No warden of that gate has ever let his token go while he was still breathing. Go up to the town, and take it from him.\"");
         this.add("campaign.tolkienmobs.page.tidings", "Evil Tidings");
         this.add("campaign.tolkienmobs.page.tidings.place", "Elrond's library at Rivendell");
         this.add("campaign.tolkienmobs.page.tidings.closing", "Elrond holds the sigil a long moment and does not look pleased to have been right. There is a corpse that the Witch-king kept in Carn Dum, and a Gaunt-lord named Drugoth has carried it east into the Withered Heath, in the Grey Mountains. The corpse is a dragon's, and it is no longer a corpse. Ride east, and ride faster than the news does.");

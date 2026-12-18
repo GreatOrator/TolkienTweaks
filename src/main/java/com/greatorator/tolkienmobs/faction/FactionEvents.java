@@ -56,6 +56,8 @@ public final class FactionEvents {
         QuestLedger.progressKill(player, victim);
         // A cave troll felled at depth is what clears a chamber of the stone's cave search.
         Campaign.onCaveTrollDeath(player, victim);
+        // The keeper of Carn Dum's gate marks the player and drops the sigil that page 2-9 asks for.
+        Campaign.onCarnDumKeeperDeath(player, victim);
         // The captain of the Dourhands is stood from a page that stays in the book until it is turned in, so without a
         // mark of his fall the hunt stands him again the moment he is killed. The mark is on the player, like the
         // wraith's, so one hand's kill is not another's and no second captain is stood for the hand that ended him.
