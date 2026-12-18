@@ -122,6 +122,8 @@ public class TolkienTags {
         public static final TagKey<Biome> DARK_FOREST = createTag("dark_forest");
         public static final TagKey<Biome> RIVER = createTag("river");
         public static final TagKey<Biome> CAVE = createTag("cave");
+        /** The dragon territory in the north-east: the one biome the dragon ground scars and ruined outposts belong to. */
+        public static final TagKey<Biome> DRAGON_TERRITORY = createTag("dragon_territory");
 
         private static TagKey<Biome> createTag(String name) {
             return TagKey.create(Registries.BIOME, TolkienMobsMain.resLoc(name));

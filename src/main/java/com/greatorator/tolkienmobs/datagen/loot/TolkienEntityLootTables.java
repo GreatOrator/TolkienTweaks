@@ -496,6 +496,7 @@ public class TolkienEntityLootTables extends EntityLootSubProvider {
 
         // A fell beast is a mount and an enemy in one; it is ridden, not harvested.
         add(TolkienEntities.ENTITY_FELL_BEAST.get(), emptyLootTable());
+        add(TolkienEntities.ENTITY_DRAGON_WIGHT.get(), emptyLootTable());
 
         // NPCs drop nothing, but every entity type that is not a projectile or a vehicle names a
         // loot table, so they get the same empty one vanilla gives villagers and wandering traders.

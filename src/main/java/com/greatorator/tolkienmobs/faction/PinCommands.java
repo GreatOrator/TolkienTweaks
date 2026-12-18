@@ -74,6 +74,9 @@ public final class PinCommands {
         BUILDINGS.put("gloincamp", Sites.GLOIN_CAMP);
         BUILDINGS.put("sheltercave", Sites.SHELTER_CAMP);
         BUILDINGS.put("shelter", Sites.SHELTER_CAMP);
+        // The High Fells, the tower embedded in the Misty Mountains' wall, raised from its own pin in every world.
+        BUILDINGS.put("highfells", Sites.HIGH_FELLS);
+        BUILDINGS.put("highfells_rhudar", Sites.HIGH_FELLS);
         // The keep is named, but it is not a building a hand pins: its corner is written down in ArdaMap and the world
         // stands it there, so /tmpin build refuses it rather than writing a pin at somebody's feet. "gundabad" used to
         // mean this template, which read as the gate; the gate is eight pieces and has a plan of its own.

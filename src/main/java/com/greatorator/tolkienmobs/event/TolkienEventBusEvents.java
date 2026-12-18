@@ -179,6 +179,7 @@ public class TolkienEventBusEvents {
         event.put(TolkienEntities.ENTITY_TTM_MORGULIRONGOLEM.get(), MorgulironGolemEntity.createAttributes().build());
         event.put(TolkienEntities.ENTITY_TTM_GWAHIR.get(), GwahirEntity.createAttributes().build());
         event.put(TolkienEntities.ENTITY_FELL_BEAST.get(), FellBeastEntity.createAttributes().build());
+        event.put(TolkienEntities.ENTITY_DRAGON_WIGHT.get(), DragonWightEntity.createAttributes().build());
     }
 
     /**

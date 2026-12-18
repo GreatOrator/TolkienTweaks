@@ -2,6 +2,7 @@ package com.greatorator.tolkienmobs.faction;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import com.greatorator.tolkienmobs.entity.boss.DragonWightEntity;
 import com.greatorator.tolkienmobs.entity.boss.WitchKingEntity;
 import com.greatorator.tolkienmobs.entity.npc.DwarfEntity;
 import com.greatorator.tolkienmobs.init.TolkienEntities;
@@ -521,11 +522,26 @@ public final class Campaign extends SavedData {
     private static final String TIDINGS_PLACE = "campaign.tolkienmobs.page.tidings.place";
     private static final String TIDINGS_CLOSING = "campaign.tolkienmobs.page.tidings.closing";
     /**
-     * 2-11 - Fire & Ice, the chapter's last page. Drugoth and the dragon's wight, fought in Carn Dum:
-     * the wight is the pack's own barrow wight, named in the page's prose the way Ulmug's goblins are,
-     * which is the one of the two answers the plan left open and needs no new asset to stand.
+     * 2-11 - Fire & Ice, the chapter's last page. Drugoth's dragon's wight, met in the Withered Heath:
+     * the Dragon Wight is the pack's own Ender Dragon-based undead dragon, stood over its ground in the dragon
+     * territory to the north-east when the player comes near with the page in hand. It stood at the Carn Dum
+     * barrow until 18 December 2026, when the owner walked the dragon territory and sent it there.
      */
-    private static final String WIGHT_TARGET = "tolkienmobs:entityttmbarrow";
+    private static final String WIGHT_TARGET = "tolkienmobs:entityttmdragonwight";
+    private static final String DRAGON_WIGHT_NAME = "entity.tolkienmobs.entityttmdragonwight";
+    private static final String WIGHT_TAG = "tolkienmobs:campaign_dragon_wight";
+    /**
+     * The Dragon Wight's ground, read from the pin of the same name: the centre of the Withered Heath, the dragon
+     * territory the owner walked and named on 18 December 2026. The rectangle ArdaMap.inDragonTerritory answers in
+     * every world is x 9,600..13,600 by z -10,240..-5,800, its centre is 11,600, -8,020, and the drawn ground there
+     * is 139, flat at 138..139 around it, so the pin is the air block at 140. The dragon is stood 35 blocks over the
+     * heightmap of this column, and the needle of page 2-11 points at it.
+     */
+    private static final String WIGHT_GROUND = "witheredheath";
+    /** How near the Withered Heath point a player has to come, across the ground, before the Dragon Wight is stood. */
+    private static final double WIGHT_REACH = 128.0D;
+    /** How high above the heath the Dragon Wight appears, leaving room to circle before it descends. */
+    private static final int WIGHT_HEIGHT = 35;
     private static final String FIRE_TITLE = "campaign.tolkienmobs.page.fire";
     private static final String FIRE_PLACE = "campaign.tolkienmobs.page.fire.place";
     private static final String FIRE_CLOSING = "campaign.tolkienmobs.page.fire.closing";
@@ -743,9 +759,9 @@ public final class Campaign extends SavedData {
                     // chapter opened in, which is where the notes end the eve of the last fight.
                     new Page(Quest.Kind.DIALOGUE, Quest.personTarget(ELROND), 1, 60, 8,
                             GLOIN, ELROND, TIDINGS_TITLE, TIDINGS_PLACE, TIDINGS_CLOSING),
-                    // 2-11 - Fire & Ice, and the end of the chapter. Drugoth's dragon wight, met in Carn
-                    // Dum; the page is the front's last, and settling it leaves the line finished rather
-                    // than pointing at a page that was never written.
+                    // 2-11 - Fire & Ice, and the end of the chapter. Drugoth's dragon wight, met in the
+                    // Withered Heath; the page is the front's last, and settling it leaves the line
+                    // finished rather than pointing at a page that was never written.
                     new Page(Quest.Kind.HUNT, WIGHT_TARGET, 1, 120, 10,
                             ELROND, ELROND, FIRE_TITLE, FIRE_PLACE, FIRE_CLOSING)
             )
@@ -2206,6 +2222,46 @@ public final class Campaign extends SavedData {
     }
 
     /**
+     * Stands the Dragon Wight over its ground in the Withered Heath while page 2-11 is carried and unfinished.
+     * It is kept by its tag and recorded in {@link Keepers}, so a reload does not stand a second one; the
+     * page completes on the killing blow, which is what stops a fallen wight being put back up before
+     * Elrond takes the page back. A wight kept from the old Carn Dum barrow is carried to the heath with its
+     * origin, so a world that stood one before this pass keeps one body and not two.
+     */
+    private static void keepDragonWight(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        if (!level.dimension().equals(com.greatorator.tolkienmobs.world.registration.TolkienDimensions.ARDA)) return;
+        Quest page = page(player, Alliance.WEST);
+        if (page == null || !WIGHT_TARGET.equals(page.target()) || page.complete()) return;
+        BlockPos ground = Pins.at(level, WIGHT_GROUND);
+        if (ground == null) return;
+        double dx = player.getX() - (ground.getX() + 0.5D);
+        double dz = player.getZ() - (ground.getZ() + 0.5D);
+        if (dx * dx + dz * dz > WIGHT_REACH * WIGHT_REACH) return;
+        if (!level.hasChunkAt(ground)) return;
+        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ground.getX(), ground.getZ()) + WIGHT_HEIGHT;
+        Entity keeper = keeperWith(level, WIGHT_TAG);
+        if (keeper != null) {
+            if (keeper instanceof DragonWightEntity dragon && !ground.equals(dragon.getFightOrigin())) {
+                dragon.setFightOrigin(ground);
+                dragon.snapTo(ground.getX() + 0.5D, y, ground.getZ() + 0.5D, dragon.getYRot(), dragon.getXRot());
+            }
+            return;
+        }
+        Entity entity = TolkienEntities.ENTITY_DRAGON_WIGHT.get().create(level, EntitySpawnReason.EVENT);
+        if (!(entity instanceof DragonWightEntity dragon)) return;
+        dragon.snapTo(ground.getX() + 0.5D, y, ground.getZ() + 0.5D, 0.0F, 0.0F);
+        dragon.setPersistenceRequired();
+        dragon.addTag(WIGHT_TAG);
+        dragon.setCustomName(Component.translatable(DRAGON_WIGHT_NAME).withStyle(ChatFormatting.DARK_PURPLE));
+        dragon.setCustomNameVisible(true);
+        dragon.setFightOrigin(ground);
+        if (level.addFreshEntity(dragon)) {
+            Keepers.remember(level, WIGHT_TAG, dragon);
+        }
+    }
+
+    /**
      * Whether this turn-in is the captain's page with the wraith still standing, which Gloin will not take.
      * <p>
      * The page asks for the room, not for one body in it: a captain's cellar is not cleared while the thing behind the
@@ -3256,7 +3312,7 @@ public final class Campaign extends SavedData {
         // The campaign's own last acts are not stood up on the road: the Rider has his own arrival
         // out under open sky, and the Witch-king belongs in the castle rather than beside the bench
         // the page was taken at.
-        if (page.kind() != Quest.Kind.HUNT || isFinale(page)) return false;
+        if (page.kind() != Quest.Kind.HUNT || isFinale(page) || WIGHT_TARGET.equals(page.target())) return false;
         EntityType<?> quarry = page.entityType();
         if (quarry == null) return false;
         if (quarryOnTheGround(player, quarry)) return false;
@@ -3338,7 +3394,8 @@ public final class Campaign extends SavedData {
      * last acts are placed by their own pages (the Rider on the road, the Witch-king in his castle).
      */
     private static boolean carriesQuarry(Quest page) {
-        return page.kind() == Quest.Kind.HUNT && page.entityType() != null && !isFinale(page);
+        return page.kind() == Quest.Kind.HUNT && page.entityType() != null && !isFinale(page)
+                && !WIGHT_TARGET.equals(page.target());
     }
 
     /** The road a page's quarry is owed to: where the player stands now, and when it is owed. */
@@ -3418,8 +3475,13 @@ public final class Campaign extends SavedData {
      */
     @Nullable
     public static Waypoint.Mark quarryMark(ServerPlayer player, Quest quest) {
-        if (quest.kind() != Quest.Kind.HUNT || !MATUNA.equals(quest.target())) return null;
+        if (quest.kind() != Quest.Kind.HUNT) return null;
         if (!(player.level() instanceof ServerLevel level)) return null;
+        if (WIGHT_TARGET.equals(quest.target())) {
+            BlockPos ground = Pins.at(level, WIGHT_GROUND);
+            return ground == null ? null : new Waypoint.Mark(DRAGON_WIGHT_NAME, ground, level.dimension());
+        }
+        if (!MATUNA.equals(quest.target())) return null;
         for (Entity found : level.getEntities(player, player.getBoundingBox().inflate(MATUNA_SEARCH),
                 found -> found.entityTags().contains(MATUNA_TAG))) {
             return new Waypoint.Mark(MATUNA_NAME, found.blockPosition(), level.dimension());
@@ -3641,6 +3703,7 @@ public final class Campaign extends SavedData {
         keepGimli(player);
         keepDugorim(player);
         keepNazgul(player);
+        keepDragonWight(player);
         // The seam between the chapters is walked rather than handed over: the note left at the end of
         // chapter one is answered at the courtyard, and the company leaving is what opens chapter two.
         Departure.tick(player);

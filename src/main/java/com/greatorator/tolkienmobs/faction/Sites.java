@@ -175,10 +175,13 @@ public final class Sites extends SavedData {
      */
     public static final String CARN_DUM_BRIDGE = "tolkienmobs:carndum/carn_dum_bridge";
     /**
-     * The barrow on the plain west of the crag, for the wight's page: a copy of the pack's own Barrow Downs piece,
-     * {@code ttmbarrow}, block for block as the Downs generate it - 16 by 8 by 16, 2,048 cells, a dome of grass and dirt
-     * round a stone-brick chamber, cobwebs in the corners and a small stone cap and grass on the crown. The
-     * chamber is sealed: its 169 air cells touch no outside face, so the wight is met at the mound, not inside it.
+     * The barrow on the plain west of the crag, once the ground of the wight's page: a copy of the pack's own Barrow
+     * Downs piece, {@code ttmbarrow}, block for block as the Downs generate it - 16 by 8 by 16, 2,048 cells, a dome
+     * of grass and dirt round a stone-brick chamber, cobwebs in the corners and a small stone cap and grass on the
+     * crown. The chamber is sealed: its 169 air cells touch no outside face.
+     *
+     * <p>Page 2-11's Dragon Wight moved to the Withered Heath on 18 December 2026 (see {@link Campaign} and
+     * {@link Pins}), so the mound now stands as scenery of the town's plain rather than as the place the wight is met.
      *
      * <p>It stands at 4,126, -8,028, 141 west of the town's pin, on ground that reads 85 to 86 across the whole
      * footprint: the nearest level, dry ground clear of the crag, the town and the four camps, and level within a
@@ -441,6 +444,18 @@ public final class Sites extends SavedData {
      */
     public static final String OLD_MAN_WILLOW = "tolkienmobs:key_structures/old_man_willow";
     /**
+     * The High Fells of Rhudaur, the old tower cut into the Misty Mountains' northern face. The owner walked the
+     * rock wall at 7,020, 280, -5,423 on 18 December 2026 and asked for the tower to stand there, embedded in the
+     * mountain. Its file was turned a quarter on the same day so its doorway faces west, toward the snow shelf:
+     * the box is 24 by 65 by 11, the opening is the west face at the file's z 5, and the pin is the north-west
+     * bottom corner, 7,020, 213, -5,428. The doorway's floor is the shelf's own 275 (file y 62 is the first air
+     * course over the sill at 61), and its top at 277 sits under the rock the wall already holds. The file leaves
+     * its rooms, shaft and doorway empty rather than storing air, so a template laid into the mountain keeps the
+     * rock in them; {@link #openHighFells} clears that rock and keeps the opening clear three blocks into the
+     * mountain and three out from the face.
+     */
+    public static final String HIGH_FELLS = "tolkienmobs:key_structures/highfells_rhudar";
+    /**
      * The chapter's own buildings, which the world raises whether or not a page has named them.
      * <p>
      * A crag, the ruin the rider is found at and Elladan's own camp are ground the campaign cuts rather than
@@ -490,14 +505,17 @@ public final class Sites extends SavedData {
             // keeper, animal or stone, so a page's needle reads the name's own pin rather than a stone nobody laid.
             new Scenery(CARN_DUM_CASTLE, Body.NONE),
             // The wight's barrow on the plain west of the town: Carn Dum's own copy of the Downs' `ttmbarrow`, raised
-            // from its pin so a player sent to meet the wight finds a mound with a chamber in it. It carries no
-            // keeper, animal or stone.
+            // from its pin as scenery of the plain; the Dragon Wight of page 2-11 now stands in the Withered Heath.
+            // It carries no keeper, animal or stone.
             new Scenery(CARN_BARROW, Body.NONE),
             // The Small Medieval Village, which is ground the world raises rather than ground a page builds: the
             // owner walked it, gave its corner, and expects to find it standing there in a world he starts. It
             // carries no keeper, animal or stone, so nobody and nothing is stood at it - but its ground is dressed as
             // a town's is (see `sweep`), which is the one pass a template of this size does want.
-            new Scenery(MEDIEVAL_VILLAGE, Body.NONE));
+            new Scenery(MEDIEVAL_VILLAGE, Body.NONE),
+            // The High Fells, embedded in the Misty Mountains' wall at the owner's walk of 18 December 2026: raised
+            // from its pin in every world, keeping the mountain round it and carrying no keeper, animal or stone.
+            new Scenery(HIGH_FELLS, Body.NONE));
     /**
      * The country each landmark stands in, where the books put it rather than where the page was taken.
      * <p>
@@ -803,8 +821,8 @@ public final class Sites extends SavedData {
      * lift the town onto it. Its pin carries the base course itself, the landing the crag's levels are read over.
      */
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2,
-            ORC_LAVA_PIT);
+            CARN_BARROW, HIGH_FELLS, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
+            ORC_HALL_2, ORC_LAVA_PIT);
 
     /**
      * Buildings whose pin marks the middle of the front rather than the north-west corner - the orc pieces, which are
@@ -885,8 +903,8 @@ public final class Sites extends SavedData {
      * wood stands through it instead of being cleared out of it.
      */
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL, ORC_HALL_2,
-            ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
+            CARN_BARROW, HIGH_FELLS, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
+            ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
             URUGARTH_TOWER);
 
     /**
@@ -1013,6 +1031,8 @@ public final class Sites extends SavedData {
     private static final Set<UUID> UNBUILDABLE = new HashSet<>();
     /** The world's own buildings already checked against the ground this session, so a proof is walked once. */
     private static final Set<String> CHECKED = new HashSet<>();
+    /** The castle shelf's terrace stairs whose openings were cleared this session, so a raised world catches up once. */
+    private static final Set<UUID> OPENED = new HashSet<>();
     /**
      * The loose pieces a town lays on its street rather than on ground of their own: the braziers, the banner posts
      * and their banners, the bone piles and the plaza spires. Their own ground is the road's deck, so a road that comes
@@ -1101,6 +1121,7 @@ public final class Sites extends SavedData {
             SITES.clear();
             STOOD.clear();
             CHECKED.clear();
+            OPENED.clear();
             SAMPLES.clear();
             CROWNS.clear();
         }
@@ -2120,8 +2141,14 @@ public final class Sites extends SavedData {
             // without this a build seated in a bank kept the bank standing over it, which is a camp nobody can find.
             if (selfDressed) {
                 // The build keeps the hill it was cut into; a mouth buried by that hill is a camp nobody can reach, so
-                // the ground is cleared out of the doorway rather than off the whole shell.
-                clearMouth(level, corner, seat);
+                // the ground is cleared out of the doorway rather than off the whole shell. The High Fells' file
+                // carries no air either, so its rooms, shaft and doorway are cleared of the rock that held them.
+                if (HIGH_FELLS.equals(site.structure())) {
+                    openHighFells(level, corner);
+                    MOUTH_OPENED.add(site.structure());
+                } else {
+                    clearMouth(level, corner, seat);
+                }
             } else {
                 sweep(level, corner, size, site.structure(), true);
             }
@@ -2674,14 +2701,29 @@ public final class Sites extends SavedData {
      * street pieces it lies over. The bridge and its gates are laid with no fill under them, because they span the
      * crag's open slot. Ground is read from the generator ({@link Contours#made}), not the live heightmap, so the
      * automatic curtain wall and earlier castle pieces never raise a seat. The wall gate and wall runs clear any
-     * curtain stone left inside their own air, so the gatehouse passage stays open. Like {@link #balchorth} this pass
-     * ignores {@link #byHand}: the layout is the table.
+     * curtain stone left inside their own air, so the gatehouse passage stays open. The four terrace stairs clear the
+     * terrace-wall blocks out of their own air above the landing, after a new lay and once a session for stairs
+     * already standing, so the walls cannot close them. Like {@link #balchorth} this pass ignores {@link #byHand}:
+     * the layout is the table.
      */
     private static void castle(ServerLevel level, ServerPlayer player) {
         for (CarnCastle.Lot lot : CarnCastle.LOTS) {
             UUID key = lotRecord(lot.structure(), lot.west(), lot.north(), lot.turn());
             Site laid = SITES.get(key);
-            if (laid != null && level.dimension().equals(laid.dimension())) continue;
+            if (laid != null && level.dimension().equals(laid.dimension())) {
+                // A stair already raised before the stair opening fix keeps the wall blocks in its air: open it on
+                // the first look each session, so the existing world catches up without a region regen.
+                if (lot.structure().endsWith("/carn_terrace_stair") && !OPENED.contains(key)) {
+                    Piece existing = measure(level, lot.structure(), lot.turn());
+                    BlockPos stairCorner = new BlockPos(lot.west(), lot.base(), lot.north());
+                    if (existing != null && within(player, stairCorner, existing.size())
+                            && chunksLoaded(level, stairCorner, existing.size())) {
+                        openCastleStair(level, lot, stairCorner, existing);
+                        OPENED.add(key);
+                    }
+                }
+                continue;
+            }
             Piece piece = measure(level, lot.structure(), lot.turn());
             if (piece == null) continue;
             Vec3i size = piece.size();
@@ -2719,9 +2761,85 @@ public final class Sites extends SavedData {
                         || lot.structure().endsWith("/carn_dum_wall_run")) {
                     clearCastleAir(level, lot.structure(), corner, size);
                 }
+                // The sunken square's well: its template's dirt and grass base would show as an earth square on
+                // the court's cobbled paving, so it is repaved to the plaza's stone (the lot stands one course low).
+                if (lot.structure().endsWith("/carn_town_well") && lot.west() == 4227 && lot.north() == -7896) {
+                    pavePlazaWell(level, corner, size);
+                }
+                if (lot.structure().endsWith("/carn_terrace_stair")) {
+                    openCastleStair(level, lot, corner, piece);
+                    OPENED.add(key);
+                }
                 SITES.put(key, new Site(key, level.dimension(), corner, lot.structure(),
                         false, true, false, "", false, true, lot.turn().name()));
                 instance(level).setDirty();
+            }
+        }
+    }
+
+    /**
+     * Repaves the sunken square's well to match the court: the template's dirt and grass blocks become the
+     * plaza's cobbled mountain stone, and the grass tufts on them are cleared. The lot is laid one course low
+     * in {@link CarnCastle}, so the bottom course is buried and the stone rim sits flush with the floor.
+     */
+    private static void pavePlazaWell(ServerLevel level, BlockPos corner, Vec3i size) {
+        BlockState paving = TolkienBlocks.COBBLED_MOUNTAIN_STONE.get().defaultBlockState();
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dx = 0; dx < size.getX(); dx++) {
+            for (int dz = 0; dz < size.getZ(); dz++) {
+                for (int dy = 0; dy < size.getY(); dy++) {
+                    cursor.set(corner.getX() + dx, corner.getY() + dy, corner.getZ() + dz);
+                    BlockState state = level.getBlockState(cursor);
+                    if (state.is(Blocks.DIRT) || state.is(Blocks.GRASS_BLOCK)) {
+                        level.setBlock(cursor, paving, 2);
+                    } else if (state.is(Blocks.SHORT_GRASS)) {
+                        level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Opens the top of a sunken square terrace stair: the stair cuts through a terrace wall, but a template's saved
+     * air is not laid over what is already there, so the wall's blocks stay in the stair's empty cells and close the
+     * landing. Clears any terrace-wall block left in the stair's own air from the second course up. Run after a new
+     * stair is laid, and once a session for each stair already standing so a raised world opens without a regen.
+     */
+    private static void openCastleStair(ServerLevel level, CarnCastle.Lot lot, BlockPos corner, Piece piece) {
+        Identifier id = Identifier.tryParse(lot.structure());
+        if (id == null) return;
+        List<Cell> cells = cellsOf(level, id);
+        if (cells.isEmpty()) return;
+        Vec3i own = piece.template().getSize();
+        Vec3i size = piece.size();
+        boolean[][][] filled = new boolean[size.getX()][size.getY()][size.getZ()];
+        for (Cell cell : cells) {
+            int dx;
+            int dz;
+            switch (lot.turn()) {
+                case CLOCKWISE_90 -> { dx = own.getZ() - 1 - cell.z(); dz = cell.x(); }
+                case CLOCKWISE_180 -> { dx = own.getX() - 1 - cell.x(); dz = own.getZ() - 1 - cell.z(); }
+                case COUNTERCLOCKWISE_90 -> { dx = cell.z(); dz = own.getX() - 1 - cell.x(); }
+                default -> { dx = cell.x(); dz = cell.z(); }
+            }
+            if (dx >= 0 && dx < size.getX() && dz >= 0 && dz < size.getZ()
+                    && cell.y() >= 0 && cell.y() < size.getY()) {
+                filled[dx][cell.y()][dz] = true;
+            }
+        }
+        Set<String> wall = ownBlocks(level, "tolkienmobs:carndum/carn_terrace_wall");
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dx = 0; dx < size.getX(); dx++) {
+            for (int dz = 0; dz < size.getZ(); dz++) {
+                for (int dy = 2; dy < size.getY(); dy++) {
+                    if (filled[dx][dy][dz]) continue;
+                    cursor.set(corner.getX() + dx, corner.getY() + dy, corner.getZ() + dz);
+                    BlockState state = level.getBlockState(cursor);
+                    if (state.isAir()) continue;
+                    if (!wall.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString())) continue;
+                    level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                }
             }
         }
     }
@@ -3516,7 +3634,11 @@ public final class Sites extends SavedData {
             Vec3i grown = footprint(level, site.structure());
             if (grown != null) {
                 BlockPos corner = site.centre().offset(-grown.getX() / 2, 0, -grown.getZ() / 2);
-                clearMouth(level, corner, seatFor(level, site.structure(), grown));
+                if (HIGH_FELLS.equals(site.structure())) {
+                    if (MOUTH_OPENED.add(site.structure())) openHighFells(level, corner);
+                } else {
+                    clearMouth(level, corner, seatFor(level, site.structure(), grown));
+                }
             }
             return;
         }
@@ -3860,6 +3982,62 @@ public final class Sites extends SavedData {
     private static final int MOUTH_OUT = 6;
     private static final int MOUTH_WIDE = 5;
     private static final int MOUTH_TALL = 6;
+
+    /** Which self-dressed builds this session has already had their carved air opened, once a visit. */
+    private static final Set<String> MOUTH_OPENED = new HashSet<>();
+
+    /** The High Fells' doorway, in its turned file: its column along z, its first air course, and the drape's reach. */
+    private static final int HIGH_FELLS_DOOR_Z = 5;
+    private static final int HIGH_FELLS_FLOOR = 62;
+    private static final int HIGH_FELLS_MOUTH_OUT = 3;
+    private static final int HIGH_FELLS_MOUTH_DEEP = 3;
+    private static final int HIGH_FELLS_MOUTH_TALL = 2;
+
+    /**
+     * Opens the High Fells out of the mountain it is embedded in, and keeps its doorway clear.
+     * <p>
+     * The template stores only solid blocks, not the air of its rooms, stair shaft and doorway, and a missing cell is
+     * not laid over the ground: in rock it stays rock. So every cell the file leaves empty is cleared to air - the
+     * rooms and stairs inside the tower and the opening passage in its west face - and a drape box at the doorway
+     * column is kept open three blocks out in front of the face and three blocks into the mountain, at the two courses
+     * of the opening. That is what the owner asked for on 18 December 2026, so a seed whose ground stands a little
+     * higher or throws the wall a little forward still finds the way in open.
+     */
+    private static void openHighFells(ServerLevel level, BlockPos corner) {
+        Identifier id = Identifier.tryParse(HIGH_FELLS);
+        if (id == null) return;
+        StructureTemplate template = level.getStructureManager().get(id).orElse(null);
+        if (template == null) return;
+        Vec3i size = template.getSize();
+        List<Cell> cells = cellsOf(level, id);
+        if (size.getX() <= 0 || size.getZ() <= 0 || cells.isEmpty()) return;
+        boolean[][][] filled = new boolean[size.getX()][size.getY()][size.getZ()];
+        for (Cell cell : cells) {
+            if (cell.x() >= 0 && cell.x() < size.getX() && cell.y() >= 0 && cell.y() < size.getY()
+                    && cell.z() >= 0 && cell.z() < size.getZ()) {
+                filled[cell.x()][cell.y()][cell.z()] = true;
+            }
+        }
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dx = 0; dx < size.getX(); dx++) {
+            for (int dy = 0; dy < size.getY(); dy++) {
+                for (int dz = 0; dz < size.getZ(); dz++) {
+                    if (filled[dx][dy][dz]) continue;
+                    cursor.set(corner.getX() + dx, corner.getY() + dy, corner.getZ() + dz);
+                    if (!level.getBlockState(cursor).isAir()) level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
+        int doorX = corner.getX();
+        int doorZ = corner.getZ() + HIGH_FELLS_DOOR_Z;
+        int floor = corner.getY() + HIGH_FELLS_FLOOR;
+        for (int out = -HIGH_FELLS_MOUTH_OUT; out < HIGH_FELLS_MOUTH_DEEP; out++) {
+            for (int up = 0; up < HIGH_FELLS_MOUTH_TALL; up++) {
+                cursor.set(doorX + out, floor + up, doorZ);
+                if (!level.getBlockState(cursor).isAir()) level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+            }
+        }
+    }
 
     /**
      * Clears the hill out of a self-dressed build's doorway, so the place reads as part of the ground and still has a

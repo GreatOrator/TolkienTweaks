@@ -15,12 +15,14 @@ import net.minecraft.world.level.block.Rotation;
  * A lot is the block of the piece's west and north corner, the turn it takes there, the course its lowest layer
  * stands on and the courses it is lifted by. Most pieces stand on their own ground ({@link #GROUND}): the lowest
  * ground under the turned footprint, as the other shelf tables do. The sunken square is cut to 146 by
- * {@code ArdaMap}, so its walls, corners, court, well, spires and braziers read that floor as ground. Six kinds
+ * {@code ArdaMap}, so its walls, corners, court, spires and braziers read that floor as ground. Seven kinds
  * carry a written course: the bridge base 267 with its deck at 272, both bridge gates base 271 flush with that
  * deck, both fin crowns base 280 east and 271 west (the lowest ground under their plinth columns, not the empty
  * box corners), the fin stair base 280 with fill under it down to its lowest ground 274, the four terrace stairs
- * base 145 (L-7, their top landing flush with the 152 road deck), and the wall gate base 152 on the shelf. The
- * bridge and its gates are laid with no fill under them.
+ * base 145 (L-7, their top landing flush with the 152 road deck), the wall gate base 152 on the shelf, and the
+ * sunken square's well base 145: its bottom course is buried and its stone rim sits flush with the 146 court,
+ * whose paving it takes in place of the template's dirt and grass. The bridge and its gates are laid with no fill
+ * under them.
  * <p>
  * The table is in the order the pass lays it: the street pieces first, by rank, so a junction lies over the
  * straight runs it meets, and then the rest in the file's own layer order, so a wall or a building lies over what
@@ -229,7 +231,7 @@ public final class CarnCastle {
             new Lot("tolkienmobs:carndum/carn_plaza_spire", 4243, -7904, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_plaza_spire", 4243, -7881, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_plaza_spire", 4216, -7881, Rotation.NONE),
-            new Lot("tolkienmobs:carndum/carn_town_well", 4227, -7896, Rotation.NONE),
+            new Lot("tolkienmobs:carndum/carn_town_well", 4227, -7896, Rotation.NONE, 145),
             new Lot("tolkienmobs:carndum/carn_plaza_spire", 4303, -7845, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_plaza_spire", 4294, -7845, Rotation.NONE),
             new Lot("tolkienmobs:carndum/carn_dum_tower", 4358, -7853, Rotation.NONE),

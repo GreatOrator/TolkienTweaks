@@ -86,6 +86,7 @@ public class TolkienSurfaceRules {
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.BROWN_LANDS, TolkienBiomes.EASTERN_WASTE, TolkienBiomes.DAGORLAD), wastelandFloor()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.RIVER, TolkienBiomes.RIVER_ANDUIN, TolkienBiomes.RIVER_CELDUIN, TolkienBiomes.RIVER_GWATHLO, TolkienBiomes.RIVER_LUNE, TolkienBiomes.RIVER_BRANDYWINE, TolkienBiomes.LAKE, TolkienBiomes.LAKE_EVENDIM, TolkienBiomes.LONG_LAKE, TolkienBiomes.SEA_OF_RHUN, TolkienBiomes.SEA_OF_NURNEN), waterBed()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.FOROCHEL, TolkienBiomes.FOROCHEL_SLOPES, TolkienBiomes.ERED_MITHRIN), snowFloor()),
+                                SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.DRAGON_TERRITORY), dragonTerritoryFloor()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.FORODWAITH), northWasteFloor()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.MORIA), MOUNTAIN_STONE),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.CARDOLAN, TolkienBiomes.RHUDAUR, TolkienBiomes.DUNLAND, TolkienBiomes.ETTENMOORS, TolkienBiomes.BARROW_DOWNS, TolkienBiomes.EMYN_MUIL, TolkienBiomes.TROLLSHAWS, TolkienBiomes.EREGION), highlandFloor()),
@@ -101,6 +102,7 @@ public class TolkienSurfaceRules {
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.UMBAR), SANDSTONE),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.RIVER, TolkienBiomes.RIVER_ANDUIN, TolkienBiomes.RIVER_CELDUIN, TolkienBiomes.RIVER_GWATHLO, TolkienBiomes.RIVER_LUNE, TolkienBiomes.RIVER_BRANDYWINE, TolkienBiomes.LAKE, TolkienBiomes.LAKE_EVENDIM, TolkienBiomes.LONG_LAKE, TolkienBiomes.SEA_OF_RHUN, TolkienBiomes.SEA_OF_NURNEN), SAND),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.FOROCHEL, TolkienBiomes.FOROCHEL_SLOPES, TolkienBiomes.ERED_MITHRIN), STONE),
+                                SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.DRAGON_TERRITORY), DARK_STONE),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.MORIA), MOUNTAIN_STONE),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.ANGMAR), COARSE_DIRT),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.HITHAEGLIR, TolkienBiomes.GUNDABAD), STONE))),
@@ -349,6 +351,20 @@ private static SurfaceRules.RuleSource makeTolkienWorldRules() {
 				SurfaceRules.ifTrue(SurfaceRules.steep(), STONE),
 				SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PACKED_ICE, -0.35D, 0.2D), PACKED_ICE),
 				SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.ICE, -0.0625D, 0.025D), ICE),
+				SNOW_BLOCK);
+	}
+
+	/**
+	 * The dragon territory's floor: cold ground broken by scorched rock. Snow lies on the level
+	 * faces, packed ice in some hollows, and the surface noise bares dark stone and coarse dirt
+	 * where a dragon has burned or trampled the snow away. Steep faces show bare stone.
+	 */
+	private static SurfaceRules.RuleSource dragonTerritoryFloor() {
+		return SurfaceRules.sequence(
+				SurfaceRules.ifTrue(SurfaceRules.steep(), STONE),
+				SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.35D, 1.0D), DARK_STONE),
+				SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, 0.2D, 0.35D), COARSE_DIRT),
+				SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PACKED_ICE, -0.35D, 0.2D), PACKED_ICE),
 				SNOW_BLOCK);
 	}
 

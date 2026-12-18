@@ -723,6 +723,8 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
             this.add(TolkienEntities.EGG_TTMGWAHIR.get(), "Gwahir Spawn Egg");
             this.add(TolkienEntities.ENTITY_FELL_BEAST.get(), "Fell Beast");
             this.add(TolkienEntities.EGG_TTMFELLBEAST.get(), "Fell Beast Spawn Egg");
+            this.add(TolkienEntities.ENTITY_DRAGON_WIGHT.get(), "Dragon Wight");
+            this.add(TolkienEntities.EGG_TTMDRAGONWIGHT.get(), "Dragon Wight Spawn Egg");
 
         // Enchantments
             this.addEnchantment("balrog_mark_key", "Balrog's Mark");
@@ -789,6 +791,7 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
             this.add("biome.tolkienmobs.hithaeglir", "Misty Mountains");
             this.add("biome.tolkienmobs.iron_hills", "Iron Hills");
             this.add("biome.tolkienmobs.blue_mountains", "Blue Mountains");
+            this.add("biome.tolkienmobs.dragon_territory", "Withered Heath");
             this.add("block.tolkienmobs.hardened_leaves_mallorn", "Mallorn Leaves");
             this.add("block.tolkienmobs.hardened_leaves_mirkwood", "Mirkwood Leaves");
             this.add("block.tolkienmobs.leaves_pine", "Pine Needles");
@@ -1055,10 +1058,10 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
         this.add("campaign.tolkienmobs.page.sigil.closing", "The sigil is warm, and it goes on being warm. Gloin turns it over twice and sets it down as though it had bitten him. That is Angmar's mark, and it is not stamped on something buried - it is stamped on something sent. Bring it to Elrond. He has read more of these than I have.");
         this.add("campaign.tolkienmobs.page.tidings", "Evil Tidings");
         this.add("campaign.tolkienmobs.page.tidings.place", "Elrond's library at Rivendell");
-        this.add("campaign.tolkienmobs.page.tidings.closing", "Elrond holds the sigil a long moment and does not look pleased to have been right. There is a corpse in Carn Dum that the Witch-king has been keeping, and a Gaunt-lord named Drugoth who has been keeping it for him. The corpse is a dragon's, and it is no longer a corpse. Ride north, and ride faster than the news does.");
+        this.add("campaign.tolkienmobs.page.tidings.closing", "Elrond holds the sigil a long moment and does not look pleased to have been right. There is a corpse that the Witch-king kept in Carn Dum, and a Gaunt-lord named Drugoth has carried it east into the Withered Heath, in the Grey Mountains. The corpse is a dragon's, and it is no longer a corpse. Ride east, and ride faster than the news does.");
         this.add("campaign.tolkienmobs.page.fire", "Fire & Ice");
-        this.add("campaign.tolkienmobs.page.fire.place", "Carn Dum, in Angmar");
-        this.add("campaign.tolkienmobs.page.fire.closing", "Drugoth's work is undone on the floor of the Witch-king's own hall, and the dragon the North thought dead will not rise a second time. Word of it will reach the valley before you do, which is how the West prefers its tidings: late, and already paid for.");
+        this.add("campaign.tolkienmobs.page.fire.place", "the Withered Heath, in the Grey Mountains");
+        this.add("campaign.tolkienmobs.page.fire.closing", "Drugoth's work is undone in the snows of the Withered Heath, and the dragon the North thought dead will not rise a second time. Word of it will reach the valley before you do, which is how the West prefers its tidings: late, and already paid for.");
         this.add("screen.tolkienmobs.quests.return", "Return");
         this.add("quest.tolkienmobs.return.near", "You are already within sight of them.");
         this.add("quest.tolkienmobs.return.blocked", "There is no room left to stand where they were.");

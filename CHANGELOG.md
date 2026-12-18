@@ -1,5 +1,90 @@
 # Tolkien Tweaks — Changelog
 
+- **Dragon Wight moved from the Carn Dum barrow to the Withered Heath.** `Pins.SOURCE` now carries `witheredheath`
+  at 11,600, 140, -8,020 - the centre of the dragon territory rectangle x 9,600..13,600 by z -10,240..-5,800, where
+  the drawn ground is 139, flat at 138..139 around it, and the pin is the air block at 140
+  - and an alias `dragonwight` at the same point. `Campaign.keepDragonWight` reads that pin, checks 128 blocks across
+  the ground in Arda, stands the Dragon Wight 35 blocks over the heightmap there, and moves a tagged keeper from the
+  old barrow to the new point and origin instead of standing a second body. `Campaign.quarryMark` points the page
+  2-11 needle at the same pin; `/tmtp witheredheath` and `/tmtp dragonwight` reach it. Page 2-10's closing text and
+  2-11's place and closing text now name the Withered Heath and the Grey Mountains (`TolkienLangProviderUS`); the
+  comments in `Campaign`, `DragonWightEntity`, `DragonWightEvents` and `Sites`, and the docs, point there too. The
+  Carn Dum barrow stays as scenery. `compileJava` and `runData` exit 0. Not yet seen in a world.
+
+- **High Fells tower embedded in the Misty Mountains and raised in every world.** `highfells_rhudar.nbt` was turned
+  a quarter (now 24 × 65 × 11) so its doorway faces west, and `Sites.HIGH_FELLS` is a self-dressed, on-the-pin
+  scenery build with the pin at its north-west bottom corner (7,020, 213, -5,428). Its doorway is the west face at
+  file z 5, lined up with the snow shelf's 275 at 7,020, 275..276, -5,423, and its top at 277 sits under the rock.
+  Because the file stores no air, `Sites.openHighFells` clears the empty rooms, shaft and doorway of mountain rock
+  and keeps the opening column clear three blocks out in front and three blocks into the mountain. Pins `highfells`
+  (7,016, 275, -5,423, in front of the door) and `Sites.HIGH_FELLS` added; `Marks` sends both names there for
+  `/tmtp highfells` and `/tmtp highfells_rhudar`, and `PinCommands` knows `highfells` and `highfells_rhudar`.
+  `compileJava` exit 0. Not yet seen in a world.
+
+- **Dragon territory named Withered Heath; Chapter 2 chunks cleared over it.** The `tolkienmobs:dragon_territory`
+  biome is now named "Withered Heath" (US) and 枯萎荒原 (CN) in `TolkienLangProviderUS`/`CN`; the biome id stays
+  `dragon_territory`. `.build/clear_dragon_territory.py` backed up Chapter 2's region, entity and poi files inside
+  the rectangle to `run/dragon-territory-region-backup-2026-12-18/` (38 files: region 15, entities 8, poi 15), then
+  deleted them (r.19..r.22 by -16..-13, blocks x 9,728..11,775 by z -8,192..-6,145). No `sites.dat` record or
+  contour mark lay in the box, so the flag files were not touched. Read back: 0 files of the rectangle left, 38 in
+  the backup. `runData` exit 0; generated `en_us.json` and `zh_cn.json` carry the new names. Not yet seen in a world.
+
+- **Dragon territory biome placed in the north-east, with its craters, caverns and ruined outposts.**
+  New `tolkienmobs:dragon_territory` biome is answered by `ArdaBiomeSource` over a rectangle in
+  `ArdaMap.inDragonTerritory`: x 9,600..13,600 by z -10,240..-5,800 (4,000 by 4,440 blocks), its
+  southern edge at the eastern end of the Grey Mountains and running north to the top of the map. The
+  biome is `BiomeMaker.makeBiomeDragonTerritory`, with `BiomeHelper.dragonTerritoryGen` and
+  `dragonTerritorySpawning`, and carries a `TolkienTags.Biomes.DRAGON_TERRITORY` tag plus mountain,
+  cold, snowy, wasteland, hostile and sparse tags. `dragonTerritoryGen` attaches `PLACED_DRAGON_CRATERS`
+  at `LAKES`, `PLACED_DRAGON_CAVERNS` at `LOCAL_MODIFICATIONS`, `PLACED_RANDOM_RUBBLE`,
+  `PLACED_DEADWOOD_FALLEN_LOG` and mithril ore. New `TolkienSurfaceRules.dragonTerritoryFloor` lays
+  snow, packed ice, dark stone, coarse dirt and bare stone on steep faces, with dark stone under the
+  floor. The six `structure/dragon_ruins/` templates are placed by a new `tolkienmobs:dragon_ruins`
+  structure through `TolkienStructureProvider.VARIANTS`: a weighted six-template pool on
+  `TemplateLayoutStructure`, one piece per site, random spread spacing 20 chunks, separation 6.
+  US and CN biome names added. `compileJava` and `runData` exit 0. Not seen in a world.
+
+- **Dragon territory groundwork: impact craters, hollowed caverns and six ruined outposts.**
+  Added `tolkienmobs:dragon_crater` (`DragonCraterFeature`) and `tolkienmobs:dragon_cavern`
+  (`DragonCavernFeature`), with configured keys `dragon_crater` and `dragon_cavern` and placed keys
+  `dragon_craters` (one attempt every 12 chunks) and `dragon_caverns` (every 64 chunks). Neither is attached
+  to a biome yet. The crater cuts a shallow, irregular bowl lined with cobbled deepslate, tuff, gravel and
+  deepslate with a low displaced rim. The cavern cuts a domed, high-ceilinged chamber under a wide surface
+  shaft; it is a feature rather than a carver because Arda's carvers run before `ArdaChunkGenerator.seal`,
+  which would plug a carver's mouth. Six sparse templates were written under `structure/dragon_ruins/` -
+  broken watchtower, smashed barricade, roofless scorched outpost hall, fallen gate arch, curtain-wall corner
+  and broken signal beacon - and checked by `tools/dragon_ruins.py` (registered blocks only, nothing
+  floating). Preview at `docs/images/dragon-ruins.png`. `compileJava` and `runData` exit 0. Generated
+  `dragon_crater`, `dragon_cavern`, `dragon_craters` and `dragon_caverns` JSON. Not seen in a world; the
+  features generate nowhere and no ruin is placed until the biome is built.
+
+- **Chapter 2 page 2-11 now hunts a Dragon Wight, not a barrow wight.** New `tolkienmobs:entityttmdragonwight`
+  entity extends the vanilla Ender Dragon for its model, flight and phases, with its own renderer
+  (`DragonWightRender`), skin and eye overlay under `textures/entity/dragonwight/` (vanilla dragon copies as
+  placeholders, 256x256), spawn egg, boss tag, config toggle and empty loot table. The Ender Dragon hard-codes its
+  type and world-origin flight ring, so the subclass returns its own type, copies its registered attribute
+  supplier onto the body after construction, builds the 24-node ring around its `FightOrigin` (saved with the
+  body) and anchors that origin on first tick. Its death drop reads its own datagen loot table directly because
+  `Mob#getLootTable` is final and uses the pinned vanilla type. Mob griefing is cancelled for it.
+  Page 2-11's target is now `tolkienmobs:entityttmdragonwight`; it is no longer stood on the road as generic
+  quarry, and is instead stood 35 blocks over `Sites.CARN_BARROW` when the player carrying the page is within
+  128 blocks in Arda, kept by tag and `Keepers`; its quest needle points at the barrow. `compileJava` and `runData`
+  exit 0. Not yet seen in a world; the custom skin is still to be supplied.
+
+- **Sunken plaza stair openings opened again.** The four `carn_terrace_stair` lots were laid after the `carn_terrace_wall`
+  pieces they cut through. A template's empty cells do not replace blocks already there, so the wall stayed in each
+  stair's air above the landing (courses 153 and 154, plus one fill block under the top tread) and closed it.
+  `Sites.openCastleStair` clears the terrace-wall blocks from the stair's own template air from course 2 up. It runs
+  after a new stair is laid, and `Sites.castle` runs it once a session for each of the four stairs already standing, so
+  an existing world opens on the next load without a regen. `compileJava` exit 0. Not yet seen in a world.
+
+- **Sunken plaza well repaved and dropped one course.** The `carn_town_well` template brings dirt and grass as its
+  two bottom courses, which showed as an earth square on the sunken square's cobbled paving. `Sites.pavePlazaWell`
+  replaces those blocks with `tolkienmobs:cobbled_mountain_stone` and clears the grass tufts for the well at
+  4,227, -7,896 only. Its lot in `CarnCastle` now has written base 145, one course below the 146 court, so the
+  bottom course is buried and the stone rim sits flush with the floor. `tools/carn_castle_java.py` writes and checks
+  that course too. `compileJava` exit 0. Not yet seen in a world; the old site record and chunks must be cleared.
+
 - **Malenhad no longer freezes into a rectangle of snow and ice.** The freeze feature (`marsh_freeze`) ran only
   in the Malenhad biome, and the biomes around it have no freeze, so snow and ice stopped in a hard line at the
   biome border. Removed `PLACED_MARSH_FREEZE` from `malenhadGen`, dropped the `marsh_freeze` placed and configured

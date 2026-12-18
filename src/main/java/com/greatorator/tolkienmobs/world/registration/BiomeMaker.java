@@ -973,6 +973,33 @@ public class BiomeMaker extends BiomeHelper{
                 .build();
     }
 
+    /**
+     * Dragon territory: the cold north-east where the eastern Grey Mountains meet the northern
+     * waste, claimed by dragons. Snow and scorched dark rock under a low grey sky, scarred by the
+     * craters of old strikes, hollowed by caverns wide enough for a dragon to fly into, and dotted
+     * with the ruins of the outposts built to hold it. Cold enough for snow, hostile, and sparse.
+     */
+    public static Biome makeBiomeDragonTerritory(HolderGetter<PlacedFeature> placedFeatureGetter,
+                                                 HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
+        return foggedBiome(24.0F, 160.0F)
+                .hasPrecipitation(true)
+                .temperature(-0.2F)
+                .downfall(0.2F)
+                .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.opaque(getSkyColorWithTemperatureModifier(-0.2F)))
+                .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.opaque(0x9A938E))
+                .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.opaque(0x2E3A42))
+                .setAttribute(EnvironmentAttributes.AMBIENT_SOUNDS, ambientLoop(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_LOOP))
+                .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.SNOWFLAKE, 0.0125F))
+                .specialEffects((new BiomeSpecialEffects.Builder())
+                        .waterColor(0x2F3F4A)
+                        .foliageColorOverride(0x5B5E55)
+                        .grassColorOverride(0x69695C)
+                        .build())
+                .mobSpawnSettings(dragonTerritorySpawning().build())
+                .generationSettings(dragonTerritoryGen(placedFeatureGetter, carverGetter).build())
+                .build();
+    }
+
     public static Biome makeBiomeForochel(HolderGetter<PlacedFeature> placedFeatureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
         forochelGen(placedFeatureGetter, carverGetter);
         forochelSpawning();

@@ -167,7 +167,8 @@ public class TolkienMobsConfig {
             new MobToggle("enableMithrilGolem", "entityttmmithrilgolem", "Mithril Golem", BOSSES),
             new MobToggle("enableMorgulIronGolem", "entityttmmorgulirongolem", "Morgul Iron Golem", BOSSES),
             new MobToggle("enableGwahir", "entityttmgwahir", "Gwahir, Lord of the Eagles", BOSSES),
-            new MobToggle("enableFellBeast", "entityttmfellbeast", "Fell Beast", BOSSES));
+            new MobToggle("enableFellBeast", "entityttmfellbeast", "Fell Beast", BOSSES),
+            new MobToggle("enableDragonWight", "entityttmdragonwight", "Dragon Wight", BOSSES));
 
     /** The switches, in the order the file lists them, each beside the entity id it stands for. */
     private static final List<MobSwitch> MOB_SWITCHES = new ArrayList<>();

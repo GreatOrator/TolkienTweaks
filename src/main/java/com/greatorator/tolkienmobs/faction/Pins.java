@@ -193,6 +193,15 @@ public final class Pins extends SavedData {
             // Pinnath Fenui road - is history: a world that already raised them keeps them where they stand.
             Map.entry(GoblinCave.PIN, new BlockPos(7179, 265, -3988)),
             Map.entry(Sites.SHELTER_CAMP, new BlockPos(7222, 275, -3990)),
+            // The High Fells of Rhudaur, in the Misty Mountains' northern wall, sited by the owner on 18 December
+            // 2026 from the face he stood before at 7,016, 279, -5,421: he walked the rock at 7,020, -5,423 and
+            // asked for the old high-fells tower to be embedded there, its opening's bottom on the shelf's own 275.
+            // The pin is the turned template's north-west bottom corner, 7,020, 213, -5,428: its west face stands
+            // in the rock wall, its doorway opens at 7,020, 275..276, -5,423 and goes three blocks into the
+            // mountain, and its top at 277 sits under the rock the wall already holds. The name pin is the snow
+            // shelf in front of that door, where a /tmtp caller is set down.
+            Map.entry("highfells", new BlockPos(7016, 275, -5423)),
+            Map.entry(Sites.HIGH_FELLS, new BlockPos(7020, 213, -5428)),
             // The dwarven keep: its own north-west bottom corner, which is the plan the pass was cut to and the box
             // GundabadKeep lays on the first start of a world. Pinned because the hold is a hundred and twenty-two by
             // a hundred and eighty-three and there is exactly one box in the massif it fits - the one the chamber's
@@ -372,6 +381,15 @@ public final class Pins extends SavedData {
             // below it. It stands 141 west of the town's pin, on the shelf and clear of the crag, the town and the
             // four camps.
             Map.entry(Sites.CARN_BARROW, new BlockPos(4126, ArdaMap.CARN_BASE, -8028)),
+            // The Dragon Wight's ground, which is no longer the barrow above: the centre of the Withered Heath, the
+            // dragon territory the owner walked and named on 18 December 2026. The rectangle ArdaMap.inDragonTerritory
+            // answers in every world is x 9,600..13,600 by z -10,240..-5,800, so its centre is 11,600, -8,020. The
+            // drawn ground there is 139, flat at 138..139 across a 65-block window, and the pin is the air block at
+            // 140 above it. Chapter 2 had no chunks at the centre yet, so the land there generates on first load.
+            // Page 2-11 stands the Dragon Wight 35 blocks over the heightmap of this column, its needle points here,
+            // and /tmtp reaches it as witheredheath or by its alias dragonwight.
+            Map.entry("witheredheath", new BlockPos(11600, 140, -8020)),
+            Map.entry("dragonwight", new BlockPos(11600, 140, -8020)),
             // Urugarth, the fort on the pass road below the castle. Its north front runs east to west along z -7,820
             // on the knoll's shelf: the corner bastion, the wall run, the 56-wide gatehouse and the 19-wide corner
             // tower, end to end, x 4,120 to 4,230. The yard behind it holds the barracks and the stores, and the
@@ -742,9 +760,9 @@ public final class Pins extends SavedData {
      * ignores it - what it does is say how much of the map has actually been walked, which is otherwise
      * only knowable by reading two chapters of pages and remembering which ones needed ground.
      * <p>
-     * The five quarries that are stood up ahead of the player rather than at a place - the Giant,
-     * Ulmug's goblins, Dugorim, the barrow-wight and the Rider - are not here, because they are not
-     * ground anybody chooses.
+     * The four quarries that are stood up ahead of the player rather than at a place - the Giant,
+     * Ulmug's goblins, Dugorim and the Rider - are not here, because they are not ground anybody
+     * chooses; the Dragon Wight's ground is the pinned heath in {@link #SOURCE} above.
      */
     private static final List<Need> NEEDED = List.of(
             new Need("rivendell", "Rivendell - Elrond, Glorfindel and Legolas"),

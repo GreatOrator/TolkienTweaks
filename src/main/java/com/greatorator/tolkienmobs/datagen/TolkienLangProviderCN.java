@@ -713,6 +713,8 @@ public class TolkienLangProviderCN extends TolkienLangHelperCN {
             this.add(TolkienEntities.ENTITY_TTM_GWAHIR.get(), "大鹰之王 - 格怀希尔");
             this.add(TolkienEntities.EGG_TTMGWAHIR.get(), "格怀希尔刷怪蛋");
             this.add(TolkienEntities.ENTITY_FELL_BEAST.get(), "凶恶巨兽");
+            this.add(TolkienEntities.ENTITY_DRAGON_WIGHT.get(), "龙尸妖");
+            this.add(TolkienEntities.EGG_TTMDRAGONWIGHT.get(), "龙尸妖刷怪蛋");
             this.add(TolkienEntities.EGG_TTMFELLBEAST.get(), "凶恶巨兽刷怪蛋");
 
         // Enchantments
@@ -780,6 +782,7 @@ public class TolkienLangProviderCN extends TolkienLangHelperCN {
             this.add("biome.tolkienmobs.hithaeglir", "迷雾山脉");
             this.add("biome.tolkienmobs.iron_hills", "铁丘陵");
             this.add("biome.tolkienmobs.blue_mountains", "蓝色山脉");
+            this.add("biome.tolkienmobs.dragon_territory", "枯萎荒原");
             this.add("block.tolkienmobs.hardened_leaves_mallorn", "瑁珑树叶");
             this.add("block.tolkienmobs.hardened_leaves_mirkwood", "阴郁树叶");
             this.add("block.tolkienmobs.hardened_leaves_culumalda", "库露瑁勒达树叶");

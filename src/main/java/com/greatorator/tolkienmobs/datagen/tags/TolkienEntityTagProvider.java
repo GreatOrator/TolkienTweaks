@@ -73,6 +73,7 @@ public class TolkienEntityTagProvider extends EntityTypeTagsProvider {
                 .add(TolkienEntities.ENTITY_TTM_SHELOB.get())
                 .add(TolkienEntities.ENTITY_TTM_WATCHER.get())
                 .add(TolkienEntities.ENTITY_TTM_WITCHKING.get())
+                .add(TolkienEntities.ENTITY_DRAGON_WIGHT.get())
                 .add(EntityType.ENDER_DRAGON)
                 .add(EntityType.WITHER);
     }

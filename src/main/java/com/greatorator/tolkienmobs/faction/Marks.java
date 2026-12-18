@@ -105,7 +105,13 @@ public final class Marks {
             // Gundabad: the hold's own gate ground rather than the corner of its 122 by 183 plan, so a jump arrives at
             // the way in and a board measures to the door.
             Map.entry("gundabad", new BlockPos(5578, 190, -6833)),
-            Map.entry(Sites.GUNDABAD, new BlockPos(5578, 190, -6833))
+            Map.entry(Sites.GUNDABAD, new BlockPos(5578, 190, -6833)),
+            // The High Fells, in the Misty Mountains: the snow shelf in front of the embedded tower's doorway,
+            // three blocks west of the rock face, where the opening at 7,020, 275..276, -5,423 meets the shelf.
+            // Both the name and the template's own key arrive there rather than on the pin, which is the tower's
+            // low corner inside the mountain.
+            Map.entry("highfells", new BlockPos(7016, 275, -5423)),
+            Map.entry(Sites.HIGH_FELLS, new BlockPos(7016, 275, -5423))
     ));
 
     private Marks() {

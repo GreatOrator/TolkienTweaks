@@ -202,6 +202,28 @@ public abstract class BiomeHelper {
 	}
 
 	/**
+	 * The dragon territory's people: the scavengers and raiders that live under a dragon's notice.
+	 * Goblins, trolls and duergar in the caves and ruins, wargs and goats on the mountain, crebain in
+	 * the air. No villagers and no herds.
+	 */
+	public static MobSpawnSettings.Builder dragonTerritorySpawning() {
+
+		return new MobSpawnSettings.Builder()
+				.addSpawn(MobCategory.MONSTER, 35, new MobSpawnSettings.SpawnerData(TolkienEntities.ENTITY_TTM_GOBLIN.get(), 1, 4))
+				.addSpawn(MobCategory.MONSTER, 25, new MobSpawnSettings.SpawnerData(TolkienEntities.ENTITY_TTM_TROLL.get(), 1, 2))
+				.addSpawn(MobCategory.MONSTER, 20, new MobSpawnSettings.SpawnerData(TolkienEntities.ENTITY_TTM_WARG.get(), 1, 3))
+				.addSpawn(MobCategory.MONSTER, 15, new MobSpawnSettings.SpawnerData(TolkienEntities.ENTITY_TTM_DUERGAR.get(), 1, 2))
+				.addSpawn(MobCategory.CREATURE, 10, new MobSpawnSettings.SpawnerData(EntityType.GOAT, 1, 3))
+				.addSpawn(MobCategory.AMBIENT, 10, new MobSpawnSettings.SpawnerData(TolkienEntities.ENTITY_TTM_CREBAIN.get(), 1, 2))
+				.addMobCharge(TolkienEntities.ENTITY_TTM_GOBLIN.get(), 0.6, 0.15)
+				.addMobCharge(TolkienEntities.ENTITY_TTM_TROLL.get(), 0.6, 0.15)
+				.addMobCharge(TolkienEntities.ENTITY_TTM_WARG.get(), 0.6, 0.15)
+				.addMobCharge(TolkienEntities.ENTITY_TTM_DUERGAR.get(), 0.6, 0.15)
+				.addMobCharge(EntityType.GOAT, 0.6, 0.15)
+				.addMobCharge(TolkienEntities.ENTITY_TTM_CREBAIN.get(), 0.6, 0.15);
+	}
+
+	/**
 	 * Eregion is a peaceful country - Hollin after the rings were made, empty of everything but the
 	 * Elves who pass through it - so its list is Firien's without the wild Hurons that walk that
 	 * country's hills. Its tag and its list say the same thing now.
@@ -1177,6 +1199,30 @@ public abstract class BiomeHelper {
 		BiomeDefaultFeatures.addDefaultUndergroundVariety(biome);
 		BiomeDefaultFeatures.addDefaultCarversAndLakes(biome);
 		BiomeDefaultFeatures.addDefaultSprings(biome);
+
+		return biome;
+	}
+
+	/**
+	 * The dragon territory's ground: craters struck into the drawn surface, the rare hollow cavern
+	 * with its wide mouth, the loose rubble and fallen deadwood of a burned land, and the Grey
+	 * Mountains' mithril. The ruined outposts come from the {@code dragon_ruins} structure set, not
+	 * the feature list.
+	 */
+	public static BiomeGenerationSettings.Builder dragonTerritoryGen(HolderGetter<PlacedFeature> featureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
+		BiomeGenerationSettings.Builder biome = new TolkienBiomeGenerationSettings(featureGetter, carverGetter);
+
+		biome.addFeature(GenerationStep.Decoration.LAKES, TolkienPlacedFeatures.PLACED_DRAGON_CRATERS);
+		biome.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, TolkienPlacedFeatures.PLACED_DRAGON_CAVERNS);
+		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_RANDOM_RUBBLE);
+		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_DEADWOOD_FALLEN_LOG);
+		biome.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, TolkienPlacedFeatures.MITHRIL_ORE_PLACED_KEY);
+
+		BiomeDefaultFeatures.addDefaultOres(biome);
+		BiomeDefaultFeatures.addDefaultMonsterRoom(biome);
+		BiomeDefaultFeatures.addDefaultUndergroundVariety(biome);
+		BiomeDefaultFeatures.addDefaultCarversAndLakes(biome);
+		addLegacyOres(biome);
 
 		return biome;
 	}

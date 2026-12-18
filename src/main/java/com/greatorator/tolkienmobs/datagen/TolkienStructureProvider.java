@@ -35,6 +35,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /** Registry bootstrap callbacks used by TolkienDataRegistryProvider and the biome tag provider. */
 public final class TolkienStructureProvider {
@@ -160,6 +161,22 @@ public final class TolkienStructureProvider {
     // -3370. The cut still ships, and the assembly goes back in at whatever base the new pin is walked at.
     public static final List<Assembly> ASSEMBLIES = List.of();
 
+    /**
+     * Structures whose pool carries several weighted templates and draws one at random per site.
+     * The dragon territory's ruins are the first: every site is one of the watchtower, barricade,
+     * outpost, gate arch, wall corner or beacon templates, scattered by its own random-spread set.
+     */
+    public static final List<Variants> VARIANTS = List.of(
+            new Variants(TolkienStructures.DRAGON_RUINS, List.of(
+                            Pair.of("tolkienmobs:dragon_ruins/dragon_ruin_watchtower", 4),
+                            Pair.of("tolkienmobs:dragon_ruins/dragon_ruin_barricade", 5),
+                            Pair.of("tolkienmobs:dragon_ruins/dragon_ruin_outpost", 4),
+                            Pair.of("tolkienmobs:dragon_ruins/dragon_ruin_gate_arch", 3),
+                            Pair.of("tolkienmobs:dragon_ruins/dragon_ruin_wall_corner", 3),
+                            Pair.of("tolkienmobs:dragon_ruins/dragon_ruin_beacon", 4)),
+                    List.of(TolkienBiomes.DRAGON_TERRITORY), 20, 6, 193764870)
+    );
+
     private TolkienStructureProvider() {}
 
     private static Definition site(ResourceKey<Structure> key, ResourceKey<Biome> biome,
@@ -213,6 +230,12 @@ public final class TolkienStructureProvider {
                     GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.NONE);
             context.register(assembly.key(), new PieceLayoutStructure(settings, assembly.base(), assembly.pieces()));
         }
+        for (Variants variants : VARIANTS) {
+            var settings = new Structure.StructureSettings(biomes.getOrThrow(variants.biomeTag()), Map.of(),
+                    GenerationStep.Decoration.SURFACE_STRUCTURES, TerrainAdjustment.BEARD_THIN);
+            context.register(variants.key(), new TemplateLayoutStructure(settings, pools.getOrThrow(variants.poolKey()),
+                    1, 1, Optional.empty(), Optional.empty()));
+        }
     }
 
     public static void bootstrapPools(BootstrapContext<StructureTemplatePool> context) {
@@ -244,6 +267,14 @@ public final class TolkienStructureProvider {
                     List.of(Pair.of(StructurePoolElement.single(pinned.template()), 1)),
                     StructureTemplatePool.Projection.RIGID));
         }
+        for (Variants variants : VARIANTS) {
+            List<Pair<Function<StructureTemplatePool.Projection, ? extends StructurePoolElement>, Integer>> elements = new ArrayList<>();
+            for (Pair<String, Integer> template : variants.templates()) {
+                elements.add(Pair.of(StructurePoolElement.single(template.getFirst()), template.getSecond()));
+            }
+            context.register(variants.poolKey(), new StructureTemplatePool(empty, elements,
+                    StructureTemplatePool.Projection.RIGID));
+        }
     }
 
     public static void bootstrapSets(BootstrapContext<StructureSet> context) {
@@ -266,6 +297,11 @@ public final class TolkienStructureProvider {
         for (Pinned pinned : PINNED_BUILDS) {
             context.register(pinned.setKey(), new StructureSet(structures.getOrThrow(pinned.key()),
                     new PinnedStructurePlacement(pinned.at())));
+        }
+        for (Variants variants : VARIANTS) {
+            context.register(variants.setKey(), new StructureSet(structures.getOrThrow(variants.key()),
+                    new RandomSpreadStructurePlacement(variants.spacing(), variants.separation(),
+                            RandomSpreadType.LINEAR, variants.salt())));
         }
         // A cut is raised, not generated: no structure set is written for an assembly, so the world never places one
         // and `CityCommands` is the only hand that builds a city - it plants the corner at the pin and lays a band at
@@ -370,6 +406,40 @@ public final class TolkienStructureProvider {
 
         public BlockPos offset() {
             return new BlockPos(at.getX() & 15, 0, at.getZ() & 15);
+        }
+
+        public ResourceKey<StructureTemplatePool> poolKey() {
+            return ResourceKey.create(Registries.TEMPLATE_POOL, key.identifier());
+        }
+
+        public ResourceKey<StructureSet> setKey() {
+            return ResourceKey.create(Registries.STRUCTURE_SET, key.identifier());
+        }
+
+        public TagKey<Biome> biomeTag() {
+            return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(
+                    key.identifier().getNamespace(), "has_structure/" + key.identifier().getPath()));
+        }
+    }
+
+    /** A structure whose pool holds several weighted templates, one drawn at random for each site. */
+    public record Variants(ResourceKey<Structure> key, List<Pair<String, Integer>> templates,
+                           List<ResourceKey<Biome>> biomes, int spacing, int separation, int salt) {
+        public Variants {
+            templates = List.copyOf(templates);
+            if (templates.isEmpty()) throw new IllegalArgumentException("A structure needs at least one template");
+            for (Pair<String, Integer> template : templates) {
+                Identifier.parse(template.getFirst());
+                if (template.getSecond() < 1 || template.getSecond() > 150) {
+                    throw new IllegalArgumentException("Pool weights must be 1..150");
+                }
+            }
+            biomes = List.copyOf(biomes);
+            if (biomes.isEmpty()) throw new IllegalArgumentException("A structure needs at least one biome");
+            if (spacing <= separation || separation < 0 || spacing > 4096) {
+                throw new IllegalArgumentException("Require 0 <= separation < spacing <= 4096");
+            }
+            if (salt < 0) throw new IllegalArgumentException("Structure salt must be nonnegative");
         }
 
         public ResourceKey<StructureTemplatePool> poolKey() {

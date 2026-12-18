@@ -153,6 +153,14 @@ public class TolkienBiomes {
     public static final ResourceKey<Biome> MALENHAD = createBiome("malenhad", BiomeMaker::makeBiomeMalenhad, TolkienTags.Biomes.SWAMP, TolkienTags.Biomes.WET, TolkienTags.Biomes.COLD, TolkienTags.Biomes.HOSTILE);
 
     /**
+     * The dragon territory: a rectangle over the north-east, from the eastern end of the Grey
+     * Mountains to the top of the map, claimed by dragons. Cold and hostile, bare snow and scorched
+     * rock, with old craters, wide-mouthed caverns and the ruins of the outposts built to contain
+     * them. Like Malenhad it is answered by {@code ArdaBiomeSource} rather than by a drawn country.
+     */
+    public static final ResourceKey<Biome> DRAGON_TERRITORY = createBiome("dragon_territory", BiomeMaker::makeBiomeDragonTerritory, TolkienTags.Biomes.MOUNTAIN, TolkienTags.Biomes.COLD, TolkienTags.Biomes.SNOWY, TolkienTags.Biomes.WASTELAND, TolkienTags.Biomes.HOSTILE, TolkienTags.Biomes.SPARSE, TolkienTags.Biomes.DRAGON_TERRITORY);
+
+    /**
      * Imladris, the hidden valley: a cool, semi-continental broadleaf hollow held inside an alpine gorge
      * under the western feet of the Misty Mountains. The walls above it are mountain, and the pine on
      * them is the mountain's; the floor is sheltered enough to be oak and beech over deep grass, with

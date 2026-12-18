@@ -42,14 +42,14 @@ import java.util.stream.Stream;
  * the drawn sea's ground.
  */
 public class ArdaBiomeSource extends BiomeSource {
-    /** The biomes the map can name that are not countries: a river's bed and a shore. */
+    /** The biomes the map can name that are not countries: a river's bed and a shore, and the districts and territories drawn over a country - Malenhad's fen and the dragon territory. */
     private static final List<ResourceKey<Biome>> OVERLAYS = List.of(Biomes.RIVER, Biomes.BEACH, Biomes.OCEAN,
             // The shallow band of the northern sea, which the map names for the water off Forodwaith.
             Biomes.FROZEN_OCEAN,
             TolkienBiomes.RIVER, TolkienBiomes.LAKE, TolkienBiomes.LAKE_EVENDIM, TolkienBiomes.SEA_OF_RHUN,
             TolkienBiomes.SEA_OF_NURNEN, TolkienBiomes.LONG_LAKE, TolkienBiomes.RIVER_ANDUIN,
             TolkienBiomes.RIVER_CELDUIN, TolkienBiomes.RIVER_GWATHLO, TolkienBiomes.RIVER_LUNE,
-            TolkienBiomes.RIVER_BRANDYWINE, TolkienBiomes.MALENHAD);
+            TolkienBiomes.RIVER_BRANDYWINE, TolkienBiomes.MALENHAD, TolkienBiomes.DRAGON_TERRITORY);
 
     /**
      * The biome list is serialized as a plain list of biome ids, one per entry of {@link #keys()},
@@ -179,9 +179,12 @@ public class ArdaBiomeSource extends BiomeSource {
                 && ArdaMap.underMoria(blockX, blockZ);
         // Malenhad is a district rather than a country: the drawing lays all of Angmar at one height, and the
         // fen is a rectangle over the sheet inside it, so it is answered here - after the halls, before the
-        // drawn water - rather than read out of the poster.
+        // drawn water - rather than read out of the poster. The dragon territory is a rectangle of the same
+        // kind over the north-east: its southern edge lies at the eastern end of the Grey Mountains and it
+        // runs north to the top of the map, over the countries the drawing puts there.
         Holder<Biome> biome = this.byKey.get(halls ? TolkienBiomes.MORIA
                 : ArdaDistricts.inMarsh(blockX, blockZ) ? TolkienBiomes.MALENHAD
+                : ArdaMap.inDragonTerritory(blockX, blockZ) ? TolkienBiomes.DRAGON_TERRITORY
                 : water(sample, blockX, blockZ));
         if (biome == null) {
             throw new IllegalStateException("Arda's map named " + sample.biome().identifier()

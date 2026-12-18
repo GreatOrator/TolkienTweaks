@@ -58,6 +58,9 @@ public class TolkienStructures {
     public static final ResourceKey<Structure> BOSS_CASTLE = key("boss_castle");
     public static final ResourceKey<Structure> BOSS_ARENA = key("boss_arena");
 
+    // The dragon territory's ruined outposts: one structure key, six template variants drawn by weight.
+    public static final ResourceKey<Structure> DRAGON_RUINS = key("dragon_ruins");
+
     public static ResourceKey<Structure> key(String name) {
         return ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(MODID, name));
     }

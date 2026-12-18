@@ -41,4 +41,6 @@ public class TolkienFeatures {
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> DEAD_BODIES = FEATURES.register("dead_bodies", () -> new DeadBodiesFeature(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> MARSH_POOL = FEATURES.register("marsh_pool", () -> new MarshPoolFeature(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> FIELD = FEATURES.register("field", () -> new FieldFeature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> DRAGON_CRATER = FEATURES.register("dragon_crater", () -> new DragonCraterFeature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> DRAGON_CAVERN = FEATURES.register("dragon_cavern", () -> new DragonCavernFeature(NoneFeatureConfiguration.CODEC));
 }

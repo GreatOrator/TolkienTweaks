@@ -39,6 +39,10 @@ public class TolkienBiomeTagProvider extends BiomeTagsProvider {
             var builder = tag(assembly.biomeTag());
             assembly.biomes().forEach(builder::add);
         });
+        TolkienStructureProvider.VARIANTS.forEach(variants -> {
+            var builder = tag(variants.biomeTag());
+            variants.biomes().forEach(builder::add);
+        });
         // Where each alliance's hall may stand, and the ground its guards walk. The West is the free
         // peoples' heartlands and the dwarves' two ranges; the East is Sauron's country and the wilds
         // that answer to it; Harad is its own desert. A biome in no tag here belongs to nobody, so a

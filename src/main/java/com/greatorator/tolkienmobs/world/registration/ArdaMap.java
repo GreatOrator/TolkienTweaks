@@ -4075,6 +4075,23 @@ public final class ArdaMap {
     }
 
     /**
+     * The dragon territory, in the north-east. The owner marked the eastern end of Ered Mithrin as
+     * its southern edge (the circle covers x 10,700..12,700 by z -7,100..-5,700) and asked for it
+     * to run north: this rectangle starts at that edge and reaches the top of the map, 4,000 blocks
+     * wide and 4,440 tall - country-sized ground for a dragon's range.
+     */
+    private static final int DRAGON_WEST = 9600;
+    private static final int DRAGON_EAST = 13600;
+    private static final int DRAGON_NORTH = -10240;
+    private static final int DRAGON_SOUTH = -5800;
+
+    /** Whether a column lies inside the dragon territory. */
+    static boolean inDragonTerritory(int blockX, int blockZ) {
+        return blockX >= DRAGON_WEST && blockX <= DRAGON_EAST
+                && blockZ >= DRAGON_NORTH && blockZ <= DRAGON_SOUTH;
+    }
+
+    /**
      * The room the halls are hollowed into: its floor, and the rectangle of it under the range.
      * <p>
      * A rectangle of rock under a mountain is not a place. The biome was given to the rock below the roof

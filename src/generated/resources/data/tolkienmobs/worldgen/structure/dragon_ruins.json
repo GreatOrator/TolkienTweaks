@@ -1,0 +1,8 @@
+{
+  "type": "tolkienmobs:template_layout",
+  "biomes": "#tolkienmobs:has_structure/dragon_ruins",
+  "spawn_overrides": {},
+  "start_pool": "tolkienmobs:dragon_ruins",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

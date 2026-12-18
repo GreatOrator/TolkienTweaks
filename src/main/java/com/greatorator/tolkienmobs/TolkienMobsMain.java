@@ -317,6 +317,7 @@ public class TolkienMobsMain {
             EntityRenderers.register(TolkienEntities.ENTITY_TTM_MORGULIRONGOLEM.get(), MorgulironGolemRender::new);
             EntityRenderers.register(TolkienEntities.ENTITY_TTM_GWAHIR.get(), GwahirRender::new);
             EntityRenderers.register(TolkienEntities.ENTITY_FELL_BEAST.get(), FellBeastRender::new);
+            EntityRenderers.register(TolkienEntities.ENTITY_DRAGON_WIGHT.get(), DragonWightRender::new);
 
                 // NPC
             EntityRenderers.register(TolkienEntities.ENTITY_TTM_HUMAN.get(), HumanRender::new);

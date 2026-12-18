@@ -127,6 +127,8 @@ public class TolkienPlacedFeatures {
     public static final ResourceKey<PlacedFeature> PLACED_MARSH_POOLS = registerKey("marsh_pools");
     public static final ResourceKey<PlacedFeature> PLACED_ANGMAR_FIELDS = registerKey("angmar_fields");
     public static final ResourceKey<PlacedFeature> PLACED_ANGMAR_PINES = registerKey("angmar_pines");
+    public static final ResourceKey<PlacedFeature> PLACED_DRAGON_CRATERS = registerKey("dragon_craters");
+    public static final ResourceKey<PlacedFeature> PLACED_DRAGON_CAVERNS = registerKey("dragon_caverns");
 
     public static final ResourceKey<PlacedFeature> PLACED_RIVERBED_CLAY = registerKey("riverbed_clay");
     public static final ResourceKey<PlacedFeature> PLACED_RIVERBED_GRAVEL = registerKey("riverbed_gravel");
@@ -342,6 +344,10 @@ public class TolkienPlacedFeatures {
         // per chunk breaks the grid a fixed two a chunk made. A pool is water the bodies laid later
         // in the same chunk can be found in, which is why neither the drawing nor the mask had to be cut.
         context.register(PLACED_MARSH_POOLS, new PlacedFeature(features.getOrThrow(MARSH_POOL_KEY), List.of(CountPlacement.of(UniformInt.of(0, 4)), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome())));
+        // Dragon territory's ground scars: craters are common enough to read as old strikes, and a
+        // hollowed cavern is a rare landmark. Both are attached to the dragon territory.
+        context.register(PLACED_DRAGON_CRATERS, new PlacedFeature(features.getOrThrow(DRAGON_CRATER_KEY), List.of(RarityFilter.onAverageOnceEvery(12), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome())));
+        context.register(PLACED_DRAGON_CAVERNS, new PlacedFeature(features.getOrThrow(DRAGON_CAVERN_KEY), List.of(RarityFilter.onAverageOnceEvery(64), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome())));
 
         // The Fasachs' fields and the pine belts above them are placed across the whole of Angmar and kept
         // to their own rectangle by DistrictModifier: a country is half a kilometre a cell and cannot be

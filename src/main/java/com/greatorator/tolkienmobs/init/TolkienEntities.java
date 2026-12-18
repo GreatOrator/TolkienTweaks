@@ -248,6 +248,9 @@ public class TolkienEntities {
     public static final Supplier<EntityType<FellBeastEntity>> ENTITY_FELL_BEAST =
             registerEntity("entityttmfellbeast", () -> EntityType.Builder.of(FellBeastEntity::new, MobCategory.MONSTER)
                     .sized(2.625F, 4.25F));
+    public static final Supplier<EntityType<DragonWightEntity>> ENTITY_DRAGON_WIGHT =
+            registerEntity("entityttmdragonwight", () -> EntityType.Builder.of(DragonWightEntity::new, MobCategory.MONSTER)
+                    .fireImmune().sized(16.0F, 8.0F).clientTrackingRange(10));
 
         // Projectiles
     public static final Supplier<EntityType<BoulderEntity>> AMMO_BOULDER =
@@ -390,6 +393,7 @@ public class TolkienEntities {
     public static final DeferredItem<Item> EGG_TTMMORGULIRONGOLEM = spawnEgg("entityttmmorgulirongolem_spawn_egg", ENTITY_TTM_MORGULIRONGOLEM, 15673963, 14088652);
     public static final DeferredItem<Item> EGG_TTMGWAHIR = spawnEgg("entityttmgwahir_spawn_egg", ENTITY_TTM_GWAHIR, 15673963, 9467561);
     public static final DeferredItem<Item> EGG_TTMFELLBEAST = spawnEgg("entityttmfellbeast_spawn_egg", ENTITY_FELL_BEAST, 15673963, 8807990);
+    public static final DeferredItem<Item> EGG_TTMDRAGONWIGHT = spawnEgg("entityttmdragonwight_spawn_egg", ENTITY_DRAGON_WIGHT, 1778736, 11061464);
 
     /** Builds an entity type against the key it is registered under, which 1.21.4 requires. */
     private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> registerEntity(String name, Supplier<EntityType.Builder<T>> builder) {

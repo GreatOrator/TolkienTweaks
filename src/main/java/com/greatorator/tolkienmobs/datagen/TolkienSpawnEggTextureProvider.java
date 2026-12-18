@@ -697,6 +697,7 @@ public class TolkienSpawnEggTextureProvider implements DataProvider {
         designs.put("nazgulsteed", new Design(Face.HORSE, 0x24242A, 0x6E6E78, 0x08080A, 0xC8C8D0));
         designs.put("warg", new Design(Face.WOLF, 0x6A6A66, 0x4A4A46, 0x141412, 0xF0EEE4));
         designs.put("fellbeast", new Design(Face.DRAGON, 0x4A4A4E, 0x9A9A9E, 0x101012, 0xE8E0C4));
+        designs.put("dragonwight", new Design(Face.DRAGON, 0x1B2430, 0xA8C8D8, 0x0A0F16, 0xE8F4FF));
 
         // The free peoples.
         designs.put("human", new Design(Face.HUMAN, 0xC79A6B, 0x8A5E36, 0x2A1A0E, 0xF4E4CC));
