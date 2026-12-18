@@ -89,7 +89,7 @@ public class TolkienSurfaceRules {
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.FORODWAITH), northWasteFloor()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.MORIA), MOUNTAIN_STONE),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.CARDOLAN, TolkienBiomes.RHUDAUR, TolkienBiomes.DUNLAND, TolkienBiomes.ETTENMOORS, TolkienBiomes.BARROW_DOWNS, TolkienBiomes.EMYN_MUIL, TolkienBiomes.TROLLSHAWS, TolkienBiomes.EREGION), highlandFloor()),
-                                SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.ENEDWAITH, TolkienBiomes.GLADDEN), wetFloor()),
+                                SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.ENEDWAITH, TolkienBiomes.GLADDEN, TolkienBiomes.MALENHAD), wetFloor()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.MIRKWOOD, TolkienBiomes.MIRKWOOD_SPOOKY, TolkienBiomes.ERYN_VORN, TolkienBiomes.OLD_FOREST, TolkienBiomes.FANGORN, TolkienBiomes.LORINAND, TolkienBiomes.WILD_WOOD, TolkienBiomes.FIRIEN), woodlandFloor()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.ANGMAR), angmarSurface()),
                                 SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.GUNDABAD), gundabadSurface()),
@@ -370,7 +370,7 @@ private static SurfaceRules.RuleSource makeTolkienWorldRules() {
 				GRASS_BLOCK);
 	}
 
-	/** The wet interior and the Gladden's levels: grass, with the water's mud breaking through. */
+	/** The wet interior, the Gladden's levels and Malenhad's fen: grass, with the water's mud breaking through. */
 	private static SurfaceRules.RuleSource wetFloor() {
 		return SurfaceRules.sequence(
 				SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(-2, 0), MUD),
@@ -442,7 +442,7 @@ private static SurfaceRules.RuleSource makeTolkienWorldRules() {
 
 	@NotNull
 	private static SurfaceRules.RuleSource overworldLikeFloor() {
-		SurfaceRules.RuleSource swampBeds = SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.MARSHES, TolkienBiomes.DEAD_MARSHES, TolkienBiomes.MALENHAD), SurfaceRules.sequence(
+		SurfaceRules.RuleSource swampBeds = SurfaceRules.ifTrue(SurfaceRules.isBiome(TolkienBiomes.MARSHES, TolkienBiomes.DEAD_MARSHES), SurfaceRules.sequence(
 			SurfaceRules.ifTrue(SurfaceRules.waterBlockCheck(-1, 0), GRASS_BLOCK),
 			DIRT
 		));

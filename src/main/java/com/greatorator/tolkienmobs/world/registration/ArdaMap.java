@@ -882,6 +882,15 @@ public final class ArdaMap {
      */
     private static final double CARN_APRON_WANDER = 6.0D;
     /**
+     * The sunken town square on the castle shelf, as the owner laid it on 17 December 2026: 40 by 36 inside the iron
+     * road ring, x 4213..4252 by z -7907..-7872, cut six courses below the 152 shelf to the court floor at 146.
+     */
+    private static final int CARN_SQUARE_WEST = 4213;
+    private static final int CARN_SQUARE_EAST = 4252;
+    private static final int CARN_SQUARE_NORTH = -7907;
+    private static final int CARN_SQUARE_SOUTH = -7872;
+    private static final int CARN_SQUARE_FLOOR = CARN_BASE - 6;
+    /**
      * How many blocks of run one step of the town's rim takes, in blocks.
      * <p>
      * The four pads are cut to their own tops and the town's ground is held at 152, so where a pad's flat meets the
@@ -992,13 +1001,15 @@ public final class ArdaMap {
      * The box the raised ground falls in, in blocks: the sweep of the shape above, plus a margin.
      * <p>
      * Every column outside it is answered before any noise is read, which is what keeps a height chain that runs over
-     * the whole world cheap. The raised ground runs x 3,564..4,909 by z -8,897..-7,293, so this is that box and sixty
-     * blocks, and it is the box the chunks were cleared in.
+     * the whole world cheap. The box was x 3,500..4,970 by z -8,960..-7,230; the pads' ladders rise past the old
+     * east and south lines, so the cut at the box edge left a cliff along z -7,230. Widened on 18 December 2026 to
+     * x 3,500..5,230 by z -8,960..-6,990, so the raise eases out inside the box. This is the box the chunks were
+     * cleared in.
      */
     private static final int CARN_SWEEP_WEST = 3500;
-    private static final int CARN_SWEEP_EAST = 4970;
+    private static final int CARN_SWEEP_EAST = 5230;
     private static final int CARN_SWEEP_NORTH = -8960;
-    private static final int CARN_SWEEP_SOUTH = -7230;
+    private static final int CARN_SWEEP_SOUTH = -6990;
     /** How many blocks one cell of the shelf's own ground stands for, and the furthest distance from water it holds. */
     private static final int SHELF_CELL = 8;
     private static final int SHELF_DRY_MAX = 64;
@@ -1290,6 +1301,21 @@ public final class ArdaMap {
     private static final int CARN_WAY_CLEAR = 4;
     /** How far either side of the gate's column the fan reaches at its foot, in blocks. */
     private static final int CARN_WAY_SIDE = 24;
+    /**
+     * The gate threshold: the 6-wide iron road through the gate passage, and the short stair in front of it.
+     * <p>
+     * The wall gate at 4,296, -7,826 is 19 deep at base 152, so its south face stands 11 blocks south of the recorded
+     * gate line and its underpin fills the footprint up to 151. The gate fan and the town's rim stair drop the ground
+     * under that footprint to 149-150 and to 147-148 just south of it, so the draped road sank under the apron and off
+     * the gatehouse face. The passage is held at the gate floor 152 to the south face, then four one-course steps run
+     * down to the road at 148: `CARN_BASE - 1` at z -7,807 to `CARN_BASE - 4` at -7,804. The road lots at 4,321,
+     * -7,819 and 4,321, -7,803 drape to these heights, so the road reaches the gate flush and walks down in steps of
+     * one.
+     */
+    private static final int CARN_GATE_WALK_WEST = 4321;
+    private static final int CARN_GATE_WALK_EAST = 4326;
+    private static final int CARN_GATE_FACE = 11;
+    private static final int CARN_GATE_STEPS = 4;
 
     /**
      * The way's own floor at a column: the shelf's ground, one course lower where the column stands on the lower half of
@@ -1306,6 +1332,19 @@ public final class ArdaMap {
                 + (CARN_WAY_SIDE - CARN_WAY_WIDE / 2.0D) * Math.sqrt(Math.max(0.0D, 1.0D - left * left));
         if (Math.abs(blockX - CARN_WAY_GATE.x()) > half) return Integer.MAX_VALUE;
         return carnOnLowerHalf(blockX, blockZ, made) ? made - 1 : made;
+    }
+
+    /**
+     * The gate threshold's floor at a column: the gate floor 152 through the passage to the gatehouse's south face,
+     * then one course lower on each of the four stair rows down to the road at 148. Columns off the threshold keep the
+     * ground they were given.
+     */
+    private static int carnGateThreshold(int blockX, int blockZ, int made) {
+        if (blockX < CARN_GATE_WALK_WEST || blockX > CARN_GATE_WALK_EAST) return made;
+        int run = blockZ - CARN_WAY_GATE.z();
+        if (run < 0 || run > CARN_GATE_FACE + CARN_GATE_STEPS - 1) return made;
+        if (run <= CARN_GATE_FACE) return CARN_BASE;
+        return CARN_BASE - (run - CARN_GATE_FACE);
     }
 
     /**
@@ -1359,7 +1398,10 @@ public final class ArdaMap {
         }
         int made = carnShelfGround(blockX, blockZ, height);
         // The way out of the gate is a cut of that ground and never a level of its own, so it cannot stand proud.
-        return Math.min(made, carnWay(blockX, blockZ, made));
+        int way = Math.min(made, carnWay(blockX, blockZ, made));
+        // The threshold is the one place the shelf's ground is set outright, so the gate's road meets its floor and
+        // steps down to the fan in single courses rather than sinking under the gatehouse's underpin.
+        return carnGateThreshold(blockX, blockZ, way);
     }
 
     /** The shelf's own ground at a column, before the gate's way cuts it: the raise, the flats and the town's rim. */
@@ -1400,7 +1442,14 @@ public final class ArdaMap {
         int stair = CARN_BASE - CARN_STEP * (int) Math.floor(outside / CARN_RIM);
         int ground = carnLegCut(blockX, blockZ, Math.max(Math.min(made, cut), stair));
         // The two built hills come last, so no pad rule cuts them back to the flat they stand in.
-        return carnBank(blockX, blockZ, carnMound(blockX, blockZ, ground));
+        int built = carnBank(blockX, blockZ, carnMound(blockX, blockZ, ground));
+        // The sunken town square on the castle shelf: a 40 by 36 hollow inside the iron road ring, cut six courses
+        // below the shelf to the court floor at 146. Its walls, stairs, court and fittings read that floor in CarnCastle.
+        if (blockX >= CARN_SQUARE_WEST && blockX <= CARN_SQUARE_EAST
+                && blockZ >= CARN_SQUARE_NORTH && blockZ <= CARN_SQUARE_SOUTH) {
+            return Math.min(built, CARN_SQUARE_FLOOR);
+        }
+        return built;
     }
 
     /**

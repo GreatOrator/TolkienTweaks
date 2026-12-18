@@ -946,17 +946,23 @@ public class BiomeMaker extends BiomeHelper{
      * the country's fen. Angmar's cold and Angmar's fog, with a fen's own water and the reeds and pools
      * that make a drawn flat read as water standing in it - the same ground as the Wetwang, without its
      * trees, because under this sky a fen is reeds and standing water rather than a drowned wood.
+     * <p>
+     * The temperature is Angmar's, below the game's 0.15 snow line, so the weather is snow, but the biome
+     * has no freeze feature: snow and ice would cover only the Malenhad rectangle and leave a hard edge
+     * against Angmar. The pools stay open water all year. The sky and fog are the fen's own grey-green, a
+     * little closer than Angmar's, and the snowflake particles match the country's snowfall.
      */
     public static Biome makeBiomeMalenhad(HolderGetter<PlacedFeature> placedFeatureGetter,
                                           HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
         return foggedBiome(24.0F, 128.0F)
                 .hasPrecipitation(true)
-                .temperature(0.1F)
+                .temperature(-0.1F)
                 .downfall(0.7F)
                 .setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.opaque(0x8C9792))
                 .setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.opaque(0xA7B0AA))
                 .setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.opaque(0x2C3A32))
-                .setAttribute(EnvironmentAttributes.AMBIENT_SOUNDS, ambientLoop(SoundEvents.AMBIENT_CAVE))
+                .setAttribute(EnvironmentAttributes.AMBIENT_SOUNDS, ambientLoop(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_LOOP))
+                .setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(ParticleTypes.SNOWFLAKE, 0.0125F))
                 .specialEffects((new BiomeSpecialEffects.Builder())
                         .waterColor(0x2F3F33)
                         .foliageColorOverride(0x5A6647)

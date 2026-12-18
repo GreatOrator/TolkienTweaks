@@ -1,8 +1,16 @@
 {
   "attributes": {
     "minecraft:audio/ambient_sounds": {
-      "loop": "minecraft:ambient.cave"
+      "loop": "minecraft:ambient.soul_sand_valley.loop"
     },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:snowflake"
+        },
+        "probability": 0.0125
+      }
+    ],
     "minecraft:visual/cloud_fog_end_distance": 128.0,
     "minecraft:visual/fog_color": "#a7b0aa",
     "minecraft:visual/fog_end_distance": 128.0,
@@ -36,8 +44,7 @@
       "tolkienmobs:marsh_grass",
       "tolkienmobs:mud_splatter",
       "tolkienmobs:shore_reeds",
-      "tolkienmobs:stumps",
-      "tolkienmobs:waterlily"
+      "tolkienmobs:stumps"
     ]
   ],
   "has_precipitation": true,
@@ -116,5 +123,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.1
+  "temperature": -0.1
 }

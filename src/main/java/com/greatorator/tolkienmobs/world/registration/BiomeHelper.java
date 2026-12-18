@@ -1156,8 +1156,9 @@ public abstract class BiomeHelper {
 	/**
 	 * Malenhad's ground: a cold fen - reeds and marsh grass at the water, dead bush and mud on the bank,
 	 * pools dug into the one flat the drawing gives Angmar, and stumps where the fen's windfall went. No
-	 * swamp trees and no pumpkins: the Wetwang's list is right for a drowned southern wood, and this is a
-	 * fen under Angmar's sky.
+	 * swamp trees, no pumpkins and no waterlilies: the Wetwang's list is right for a drowned southern
+	 * wood, and this is a fen under Angmar's sky. There is no freeze step: it would cover only the
+	 * Malenhad rectangle in snow and ice and leave a hard edge against Angmar, so the pools stay open.
 	 */
 	public static BiomeGenerationSettings.Builder malenhadGen(HolderGetter<PlacedFeature> featureGetter, HolderGetter<ConfiguredWorldCarver<?>> carverGetter) {
 		BiomeGenerationSettings.Builder biome = new TolkienBiomeGenerationSettings(featureGetter, carverGetter);
@@ -1167,7 +1168,6 @@ public abstract class BiomeHelper {
 		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_DEAD_BUSH);
 		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_MUD_SPLATTER);
 		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_SHORE_REEDS);
-		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_WATERLILY);
 		biome.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, TolkienPlacedFeatures.PLACED_STUMPS);
 		biome.addFeature(GenerationStep.Decoration.LAKES, TolkienPlacedFeatures.PLACED_MARSH_POOLS);
 		biome.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, MiscOverworldPlacements.DISK_CLAY);
@@ -1177,7 +1177,6 @@ public abstract class BiomeHelper {
 		BiomeDefaultFeatures.addDefaultUndergroundVariety(biome);
 		BiomeDefaultFeatures.addDefaultCarversAndLakes(biome);
 		BiomeDefaultFeatures.addDefaultSprings(biome);
-		BiomeDefaultFeatures.addSurfaceFreezing(biome);
 
 		return biome;
 	}

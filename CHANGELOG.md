@@ -1,5 +1,114 @@
 # Tolkien Tweaks — Changelog
 
+- **Malenhad no longer freezes into a rectangle of snow and ice.** The freeze feature (`marsh_freeze`) ran only
+  in the Malenhad biome, and the biomes around it have no freeze, so snow and ice stopped in a hard line at the
+  biome border. Removed `PLACED_MARSH_FREEZE` from `malenhadGen`, dropped the `marsh_freeze` placed and configured
+  feature registrations, and deleted the two generated JSON files. The pools stay open water. `compileJava` and
+  `runData` exit 0. Not yet seen in a world; the existing chunks keep their old snow until cleared.
+
+- **Carn Dum sweep box widened to remove the cliff at z -7,230.** `ArdaMap`'s sweep box is now
+  x 3,500..5,230 by z -8,960..-6,990 (was east 4,970, south -7,230). The pads' ladders rose past the old south
+  and east lines, so the shelf logic cut off at the box edge and left a cliff. `.build/clear_carn_dum.py` now
+  clears region column r.10 as well (r.7..r.10 by -17..-14, 16 region files) and its site-record box is
+  x 3,584..5,631 by z -8,704..-6,657. `compileJava` exit 0. Not yet seen in a world; the game was open, so the
+  clear script was not run.
+
+- **Malenhad pools no longer set out in a grid.** `PLACED_MARSH_POOLS` now makes 0 to 4 attempts a chunk
+  (uniform, average 2) instead of a fixed two. `MarshPoolFeature` draws radii 2 to 6 (smaller of two rolls, so
+  small pools are common), picks the centre at random anywhere the pool fits in its chunk instead of clamping
+  the placement origin towards the chunk middle, and adds a four-lobe term to its seeded outline harmonics.
+  `docs/malenhad.md` updated. Owner saw Malenhad load in Chapter 2 without the crash and reported the pools
+  looked like a grid, which this change answers.
+
+- **Malenhad no longer crashes chunk decoration on load.** The crash report from 18 December 2026 showed
+  `IndexOutOfBoundsException: Index -1 out of bounds for length 3` in `ChunkGenerator.applyBiomeDecoration`.
+  `tolkienmobs:marsh_freeze` borrowed vanilla's `minecraft:freeze_top_layer` configured feature, so its placed
+  feature compared equal to vanilla's in the feature sorter, and the sorter kept only one of the two. New
+  `tolkienmobs:marsh_freeze` configured feature (same `freeze_top_layer` type) makes them distinct; the placed
+  feature now points at it. `compileJava` and `runData` exit 0; `configured_feature/marsh_freeze.json` written and
+  `placed_feature/marsh_freeze.json` updated. Not yet seen in a world.
+
+- **Walkable stair at Carn Dum's front gate.** `ArdaMap.carnGateThreshold` holds the 6-wide gate passage at the
+  gate floor 152 to the wall gate's south face and drops four one-course steps to the road at 148, so the draped
+  road reaches the gate flush instead of sinking under the gatehouse underpin and leaving a cliff.
+
+- **Chapter 2 cleared for the first look at Malenhad and the castle shelf.** `.build/clear_carn_dum.py` backed up
+the Carn Dum area to `run/carn-dum-region-backup-2026-12-17/` (31 region/entity/poi files and 2 flag files), then
+deleted 12 region files (`r.7..r.9` by `-17..-14`: region 12, entities 7, poi 12) and checked `r.6.-14` for
+Malenhad's west 24 blocks (not present). `contour_marks.dat` 5 -> 0 lines; `sites.dat` 181 -> 15 records;
+readback 0 region files of the clear set left. The script now includes the full Malenhad rectangle. Full handoff
+and what to check in `docs/next-up.md`; nothing seen in a world since the clear.
+
+- **Malenhad's fen and look are finalized.** The marsh stays the `tolkienmobs:malenhad` biome inside its
+  181 by 161 rectangle and uses only pools: two attempts a chunk of `MarshPoolFeature`'s irregular 3-to-6-radius
+  outlines. No river, no waterlilies. Its temperature drops to Angmar's `-0.1F` so precipitation is snow, and
+  new `tolkienmobs:marsh_freeze` (a mod-named placed feature over vanilla's `freeze_top_layer`, which the
+  biome builder otherwise filters out) runs at `TOP_LAYER_MODIFICATION` to freeze pool surfaces and lay snow.
+  Malenhad moves from the generic swamp beds to `wetFloor()` for mud near water and through the grass, and
+  `StumpFeature` accepts mud, podzol, coarse dirt and rooted dirt so stumps stand in the fen. Ambient loop and
+  snowflake particles match Angmar. `docs/malenhad.md` rewritten as the final record; old fill-script plan
+  closed. `compileJava` and `runData` exit 0; generated `malenhad` biome and `marsh_freeze` placed feature
+  written. Nothing seen in a world.
+
+- **Malenhad drops its planned east river; marsh pools become irregular.** Owner's call on 18 December 2026:
+  the planned 30-wide river down Malenhad's east side is scrapped because it has no drawn channel or natural
+  source. Malenhad keeps only its fen pools. `MarshPoolFeature` now shapes each pool with seeded two-, three-
+  and five-fold lobes instead of a circle, keeping its radius range, median ground water line, depth limit
+  and chunk margin. Compile passes. Nothing seen in a world.
+
+- **Castle shelf generates automatically; area map of the five built shelves.** New
+  `tools/carn_castle_java.py` reads the owner's 240-layer `carn-dum-castle-shelf.psd` and writes
+  `CarnCastle.java` (132 road pieces by rank, 108 others in layer order; fixed courses: bridge 267, bridge
+  gates 271, fin crowns 280 east / 271 west, fin stair 280 with fill to 274, terrace stairs 145, wall gate 152,
+  rest on ground). Seating check: bridge gates flush with deck 272; crowns seat on plinth-column ground (no gaps;
+  tops 314 east / 305 west); fin stair exposes 266 of 397 cells but remains scenery only (south-climbing across
+  the east-rising ridge, no walk link from gate 272 to the crown). `ArdaMap.carnShelfGround` cuts the sunken
+  town square (x 4,213..4,252 by z -7,907..-7,872) six courses to floor 146, mirrored in
+  `carn_shelf_sheet.ground`. `Sites.scenery` now calls a new `Sites.castle` pass after Balchorth: it reads
+  seats from `Contours.made`, drapes straights whose ground steps, lays the bridge and gates with no fill,
+  underpins the fin stair, and clears stray curtain stone from the wall gate and wall runs above the base.
+  Compile passes. New
+  `tools/carn_dum_area_built.py` draws `docs/images/carn-dum-area-built.png` with the five built shelves and
+  the four still-planned zones (Gorthwail, Barad Gularan, Dan Gurch, Aughaire). The map draws only the table layouts;
+  the `Pins.LINES` curtain runs are skipped by the hand-laid box and are not drawn. Docs updated
+  (`docs/carn-dum-look.md`, `docs/carn-dum-shelves.md`, `docs/carn-dum-region.md`, `docs/next-up.md`).
+  Nothing seen in a world yet.
+
+- **Castle finish-plan: four structure templates written for the six new pieces.** New
+  `tools/carn_castle_pieces.py` writes `carndum/carn_bridge_gate.nbt` (4 x 13 x 16, 494 cells),
+  `carndum/carn_fin_crown.nbt` (15 x 35 x 15, 2,667 cells), `carndum/carn_fin_stair.nbt`
+  (7 x 10 x 9, 397 cells) and `carndum/carn_castle_north_gate.nbt` (18 x 18 x 6, 1,546 cells).
+  Their footprints and heights match the new tiles and `tiles.txt`: bridge gate 4 x 16 at 13
+  high (two placements, one at each bridge end), fin crown 15 x 15 at 35 high (two placements,
+  on the east and west fin summits), fin stair 7 x 9 at 10 high, and north gate 18 x 6 at 18
+  high. Every block is one the pack registers, in iron stone, cobbled mountain stone, morguliron
+  and mirkwood materials. Readback: all four files match their builders cell for cell and their
+  sizes, with no entities. Preview `docs/images/carn-dum-castle-new-pieces.png`. No Java changed;
+  nothing placed in a world.
+
+- **Castle finish-plan tiles made; orange placeholder boxes replaced in the PSD.** New
+  `tools/carn_castle_new_tiles.py` draws 3-px/block tiles for the six proposed new pieces:
+  `carn_bridge_gate.png` (4 x 16, two layers), `carn_fin_crown.png` (15 x 15, two layers),
+  `carn_fin_stair.png` (7 x 9) and `carn_castle_north_gate.png` (18 x 6); `tiles.txt` lists them.
+  The owner's latest PSD edits were checked first: 12 `carn_dum_boardwalk` layers removed, 11 road
+  pieces added (east road and barrow road), and the market square, well, spires, braziers and hut
+  moved. 19 off-grid pieces were snapped to the 3-px grid and 30 names corrected; 0 building
+  overlaps. The six placeholder layers now carry the new tiles; the PSD reads back 242 layers
+  (240 pieces + Background + NOTE), every piece on the grid and matching a tile. Backup
+  `.build/backup-2026-12-17-1757-psd-tiles/`. Updated image
+  `docs/images/carn-dum-castle-finish-plan.png`. No Java changed; nothing placed in a world.
+
+- **Floating marker cleanup now covers red wool corner markers.** `tools/floating_glowstone.py` scans both
+  structure folders for floating glowstone and `minecraft:red_wool` in one run, using the same rule: a
+  face-connected group of the same block that touches no other block on any face, edge or corner. All 1,458
+  templates scanned; 149 carry glowstone (2,867 cells) and 54 carry red wool (3,060 cells before, 3,050 after).
+  Cut 10 lone red wool corner markers from 9 templates: `carndum/carn_dum_barn_2` at (0,0,0) and (25,9,14);
+  `ttmhouse_dwarf`, `ttmhouse_dwarf_blacksmith`, `ttmhouse_dwarf_house_2` and `ttmhouse_dwarf_meadhall` at
+  (0,12,0), (17,20,0), (19,14,19) and (19,20,0); and the four `village/dwarf` copies at (0,12,0), (18,20,0),
+  (20,14,19) and (20,20,0). Each read back at the same size and palette with every other cell unchanged;
+  backup `.build/backup-2026-12-17-1728-floating-markers/`. Docs updated (`docs/arda-pins.md`,
+  `docs/next-up.md`). No Java changed; nothing placed in a world.
+
 - **Carn Dum second barracks: decorative sponges become hay, not morgul lanterns.** `carn_dum_barracks_2.nbt`
   now has 21 `minecraft:hay_block` cells (`axis=y`) where the palette held `tolkienmobs:morgul_lantern`; the
   workshop had none. `tools/carn_dum_new_builds.py` maps `minecraft:sponge` to hay and keeps

@@ -1676,6 +1676,9 @@ public final class Sites extends SavedData {
         // own courses and every other piece stands on its ground. It replaces the old terrace list, which the
         // hand box kept from standing: the new wall plan draws round a wider mound than the five fronts did.
         balchorth(level, player);
+        // The castle shelf's finished plan: the owner's 240-piece layered layout, raised the same way Balchorth is,
+        // on the shelf ground with its sunken square cut to 146 and its bridge, gates and stairs at their own courses.
+        castle(level, player);
         plots(level, player);
         for (Scenery raised : sceneryFor(level)) {
             String structure = raised.structure();
@@ -2658,6 +2661,133 @@ public final class Sites extends SavedData {
                 instance(level).setDirty();
             }
         }
+    }
+
+    /**
+     * The castle shelf's finished plan, raised as {@link CarnCastle} lists it: 240 pieces from the owner's layered
+     * file of 18 December 2026. Most lots stand on the lowest ground under their footprint ({@link CarnCastle#GROUND});
+     * the bridge base 267, both bridge gates base 271, both fin crowns bases 280 east and 271 west, the fin stair base
+     * 280, the four terrace stairs base 145 and the wall gate base 152 are written courses. The fin stair is filled
+     * down to its lowest ground 274; the crowns seat on the ground under their own plinth columns. The straight iron
+     * roads whose ground steps under them - the gate fan's two long straights and
+     * the two on the crag's foot and back - are draped to each column's ground; a junction waits for the lower-rank
+     * street pieces it lies over. The bridge and its gates are laid with no fill under them, because they span the
+     * crag's open slot. Ground is read from the generator ({@link Contours#made}), not the live heightmap, so the
+     * automatic curtain wall and earlier castle pieces never raise a seat. The wall gate and wall runs clear any
+     * curtain stone left inside their own air, so the gatehouse passage stays open. Like {@link #balchorth} this pass
+     * ignores {@link #byHand}: the layout is the table.
+     */
+    private static void castle(ServerLevel level, ServerPlayer player) {
+        for (CarnCastle.Lot lot : CarnCastle.LOTS) {
+            UUID key = lotRecord(lot.structure(), lot.west(), lot.north(), lot.turn());
+            Site laid = SITES.get(key);
+            if (laid != null && level.dimension().equals(laid.dimension())) continue;
+            Piece piece = measure(level, lot.structure(), lot.turn());
+            if (piece == null) continue;
+            Vec3i size = piece.size();
+            if (!within(player, lot.west(), lot.north(),
+                    lot.west() + size.getX() - 1, lot.north() + size.getZ() - 1)) continue;
+            if (roadRank(lot.structure()) > 0 && !castleUnderLaid(level, lot, piece)) continue;
+            int written = lot.base();
+            boolean ground = written == CarnCastle.GROUND;
+            int[] span = castleSpan(level, lot.west(), lot.north(), size);
+            int base = (ground ? span[0] : written) + lot.lift();
+            BlockPos corner = new BlockPos(lot.west(), base, lot.north());
+            boolean done;
+            if (ground && lot.structure().endsWith("/carn_road_straight_iron") && span[1] > span[0]) {
+                // A straight iron road crosses ground that steps under it: stand it on its highest column, then
+                // drop its columns to their own ground, so the road follows the steps rather than burying in them.
+                int[] grounds = castleColumnGrounds(level, lot.west(), lot.north(), size);
+                Integer seat = drapeSeat(grounds);
+                if (seat != null) {
+                    corner = new BlockPos(lot.west(), seat + lot.lift(), lot.north());
+                    done = lay(level, lot.structure(), piece, corner, lot.turn(), 0, false, Integer.MIN_VALUE, grounds);
+                } else {
+                    done = lay(level, lot.structure(), piece, corner, lot.turn(), UNDERPIN_MAX, false, base);
+                }
+            } else {
+                // The bridge and its two gates span the open slot: their written courses carry them and no ground is
+                // filled under them. Every other fixed lot fills down only as far as its lowest ground column.
+                boolean floating = lot.structure().endsWith("/carn_dum_bridge")
+                        || lot.structure().endsWith("/carn_bridge_gate");
+                int groundAt = (ground || floating) ? base : span[0];
+                done = lay(level, lot.structure(), piece, corner, lot.turn(), floating ? 0 : UNDERPIN_MAX,
+                        false, groundAt);
+            }
+            if (done) {
+                if (lot.structure().endsWith("/carn_dum_wall_gate")
+                        || lot.structure().endsWith("/carn_dum_wall_run")) {
+                    clearCastleAir(level, lot.structure(), corner, size);
+                }
+                SITES.put(key, new Site(key, level.dimension(), corner, lot.structure(),
+                        false, true, false, "", false, true, lot.turn().name()));
+                instance(level).setDirty();
+            }
+        }
+    }
+
+    /** The lowest and highest ground the generator makes under a castle lot's footprint, as {low, high}. */
+    private static int[] castleSpan(ServerLevel level, int west, int north, Vec3i size) {
+        int low = Integer.MAX_VALUE;
+        int high = Integer.MIN_VALUE;
+        for (int dx = 0; dx < size.getX(); dx += 2) {
+            for (int dz = 0; dz < size.getZ(); dz += 2) {
+                int ground = Contours.made(level, west + dx, north + dz);
+                low = Math.min(low, ground);
+                high = Math.max(high, ground);
+            }
+        }
+        return new int[]{low, high};
+    }
+
+    /** The generator's ground under every column of a castle lot's footprint, for a draped straight iron road. */
+    private static int[] castleColumnGrounds(ServerLevel level, int west, int north, Vec3i size) {
+        int[] grounds = new int[size.getX() * size.getZ()];
+        for (int dx = 0; dx < size.getX(); dx++) {
+            for (int dz = 0; dz < size.getZ(); dz++) {
+                grounds[dx * size.getZ() + dz] = Contours.made(level, west + dx, north + dz);
+            }
+        }
+        return grounds;
+    }
+
+    /**
+     * Clears any stone that is not the piece's own from its air, so the automatic curtain wall cannot stand in the
+     * wall gate's passage or inside the wall runs laid over it. The base row is left alone: the road deck lies there.
+     */
+    private static void clearCastleAir(ServerLevel level, String structure, BlockPos corner, Vec3i size) {
+        Set<String> own = ownBlocks(level, structure);
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dx = 0; dx < size.getX(); dx++) {
+            for (int dz = 0; dz < size.getZ(); dz++) {
+                for (int dy = 1; dy < size.getY(); dy++) {
+                    cursor.set(corner.getX() + dx, corner.getY() + dy, corner.getZ() + dz);
+                    BlockState state = level.getBlockState(cursor);
+                    if (state.isAir()) continue;
+                    if (own.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString())) continue;
+                    level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
+    }
+
+    /**
+     * Whether every street piece of a lower rank that one castle lot lies over is already down: the same rule
+     * {@link #underLaid} keeps for the other tables, read against {@link CarnCastle#LOTS}.
+     */
+    private static boolean castleUnderLaid(ServerLevel level, CarnCastle.Lot lot, Piece piece) {
+        int rank = roadRank(lot.structure());
+        if (rank <= 0) return true;
+        for (CarnCastle.Lot other : CarnCastle.LOTS) {
+            int below = roadRank(other.structure());
+            if (below < 0 || below >= rank) continue;
+            Piece under = measure(level, other.structure(), other.turn());
+            if (under == null || !meets(lot.west(), lot.north(), piece.size(), other.west(), other.north(),
+                    under.size())) continue;
+            Site laid = SITES.get(lotRecord(other.structure(), other.west(), other.north(), other.turn()));
+            if (laid == null || !level.dimension().equals(laid.dimension())) return false;
+        }
+        return true;
     }
 
     /**

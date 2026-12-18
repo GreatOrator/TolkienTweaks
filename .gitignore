@@ -34,6 +34,21 @@ repo
 # Python bytecode from tools/
 __pycache__/
 
+# Development-only material: scratch, plans, helper scripts, source art and logs.
+# None of this is needed to build or release the mod, so it stays out of git.
+/.build/
+/docs/
+/tools/
+/Templates/
+/logs/
+/AGENTS.md
+/FACTION-HALL-BRIEF.md
+/PORTING-1.21.4.md
+/PORTING-26.1.md
+/VILLAGES.md
+/Quest line ideas - TolkienCraft.txt
+/fill_modded_block.py
+
 # reference maps downloaded while planning: working copies, third-party art
 tools/geomorphs/
 

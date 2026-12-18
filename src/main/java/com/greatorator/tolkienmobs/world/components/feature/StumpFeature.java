@@ -17,7 +17,15 @@ import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public class StumpFeature extends Feature<NoneFeatureConfiguration> {
-    protected SimpleBlockPredicate placeOn = (world, pos) -> world.getBlockState(pos).getBlock() == Blocks.GRASS_BLOCK;
+    /**
+     * A stump takes root on the marsh's own floor as well as grass: mud splatter and the bog leave mud,
+     * podzol, coarse dirt and rooted dirt here, and a stump that refused them could not stand in the fen.
+     */
+    protected SimpleBlockPredicate placeOn = (world, pos) -> {
+        var block = world.getBlockState(pos).getBlock();
+        return block == Blocks.GRASS_BLOCK || block == Blocks.MUD || block == Blocks.PODZOL
+                || block == Blocks.COARSE_DIRT || block == Blocks.ROOTED_DIRT;
+    };
     protected SimpleBlockPredicate replace = (world, pos) -> TreeFeature.isAirOrLeaves(world, pos);
 
     public StumpFeature(Codec<NoneFeatureConfiguration> deserializer)

@@ -338,9 +338,10 @@ public class TolkienPlacedFeatures {
         // column whose bed is dry or whose water is too shallow, so the marsh gets its dead only where
         // the drawing puts water and the bank stays empty.
         context.register(PLACED_DEAD_BODIES, new PlacedFeature(features.getOrThrow(DEAD_BODIES_KEY), List.of(CountPlacement.of(4), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome())));
-        // Two pools a chunk, dug into the ground the marsh stands on. A pool is water the bodies laid later
+        // Zero to four pools a chunk, average two, dug into the ground the marsh stands on. A varied count
+        // per chunk breaks the grid a fixed two a chunk made. A pool is water the bodies laid later
         // in the same chunk can be found in, which is why neither the drawing nor the mask had to be cut.
-        context.register(PLACED_MARSH_POOLS, new PlacedFeature(features.getOrThrow(MARSH_POOL_KEY), List.of(CountPlacement.of(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome())));
+        context.register(PLACED_MARSH_POOLS, new PlacedFeature(features.getOrThrow(MARSH_POOL_KEY), List.of(CountPlacement.of(UniformInt.of(0, 4)), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_TOP_SOLID, BiomeFilter.biome())));
 
         // The Fasachs' fields and the pine belts above them are placed across the whole of Angmar and kept
         // to their own rectangle by DistrictModifier: a country is half a kilometre a cell and cannot be
