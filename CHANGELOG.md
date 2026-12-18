@@ -1,5 +1,15 @@
 # Tolkien Tweaks — Changelog
 
+- **Dragon Wight is now a full boss with a boss bar and its own loot table.** `DragonWightEntity` was already in
+  `entity/boss/` beside the other bosses, with its renderer under `entity/boss/render/` and its id in the
+  `tolkienmobs:bosses` entity tag; it now carries a `ServerBossEvent` boss bar (purple, `NOTCHED_10`, named from
+  `entity.tolkienmobs.entityttmdragonwight`) that follows its health and is added and removed as players see it.
+  Its loot table leaves the empty-table line beside the fell beast and joins the Boss section of
+  `TolkienEntityLootTables`: old bone and a morgul crystal, a hoard of gold, ammolite, mithril and diamonds, a
+  chance at an ammolite sword, a dark sigil, a mithril coin, 2-4 faction coins, 1-2 faction tokens and an amulet
+  trinket. `compileJava` and `runData` exit 0; generated `loot_table/entities/entityttmdragonwight.json` written.
+  Not yet seen in a world.
+
 - **Dragon Wight moved from the Carn Dum barrow to the Withered Heath.** `Pins.SOURCE` now carries `witheredheath`
   at 11,600, 140, -8,020 - the centre of the dragon territory rectangle x 9,600..13,600 by z -10,240..-5,800, where
   the drawn ground is 139, flat at 138..139 around it, and the pin is the air block at 140

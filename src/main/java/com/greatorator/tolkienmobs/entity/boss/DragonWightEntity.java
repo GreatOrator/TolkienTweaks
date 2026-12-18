@@ -5,10 +5,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
@@ -52,6 +56,10 @@ public class DragonWightEntity extends EnderDragon {
     private final BinaryHeap openSet = new BinaryHeap();
     private @Nullable BlockPos pathOrigin;
     private boolean originAnchored;
+
+    /** BOSS BAR */
+    private final ServerBossEvent bossEvent =
+            new ServerBossEvent(Mth.createInsecureUUID(this.random), Component.translatable("entity.tolkienmobs.entityttmdragonwight"), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
 
     public DragonWightEntity(EntityType<? extends EnderDragon> type, Level level) {
         super(type, level);
@@ -108,12 +116,25 @@ public class DragonWightEntity extends EnderDragon {
     }
 
     @Override
+    public void startSeenByPlayer(ServerPlayer serverPlayer) {
+        super.startSeenByPlayer(serverPlayer);
+        this.bossEvent.addPlayer(serverPlayer);
+    }
+
+    @Override
+    public void stopSeenByPlayer(ServerPlayer serverPlayer) {
+        super.stopSeenByPlayer(serverPlayer);
+        this.bossEvent.removePlayer(serverPlayer);
+    }
+
+    @Override
     public void tick() {
         // A wight spawned by egg or by a command with no origin of its own circles where it was put.
         if (!this.originAnchored) {
             this.setFightOrigin(this.blockPosition());
         }
         super.tick();
+        this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
     }
 
     @Override

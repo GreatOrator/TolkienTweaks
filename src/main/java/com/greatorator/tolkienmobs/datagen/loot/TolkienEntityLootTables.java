@@ -494,9 +494,29 @@ public class TolkienEntityLootTables extends EntityLootSubProvider {
                                 Drop.of(Items.BONE, 2, 3, 6)))
                         .withPool(trinket(TolkienItems.TRINKET_HAT.get())));
 
+        // The Dragon Wight: a dragon's hoard and a dragon's bones. Its body is old bone and a morgul
+        // crystal, its hoard the gold, ammolite and mithril it slept on, and it carries the Witch-king's
+        // mark together with the faction coin and token that price the fight.
+        add(TolkienEntities.ENTITY_DRAGON_WIGHT.get(),
+                LootTable.lootTable()
+                        .withPool(body(2,
+                                Drop.of(TolkienItems.ITEM_REMAINS.get(), 3, 2, 5),
+                                Drop.of(Items.BONE, 2, 4, 8),
+                                Drop.of(TolkienItems.MORGUL_CRYSTAL.get(), 1, 1, 2)))
+                        .withPool(body(2,
+                                Drop.of(Items.GOLD_INGOT, 3, 4, 12),
+                                Drop.of(TolkienItems.GEM_AMMOLITE.get(), 2, 2, 5),
+                                Drop.of(TolkienItems.INGOT_MITHRIL.get(), 1, 1, 3),
+                                Drop.of(Items.DIAMOND, 1, 1, 2)))
+                        .withPool(chance(0.50F, Drop.of(TolkienItems.SWORD_AMMOLITE.get(), 1, 1, 1)))
+                        .withPool(chance(1.0F, Drop.of(TolkienItems.ITEM_DARKSIGIL.get(), 1, 1, 2)))
+                        .withPool(coins(TolkienItems.ITEM_COIN_MITHRIL.get(), 1.0F, 1, 2))
+                        .withPool(coins(TolkienItems.ITEM_FACTIONCOIN.get(), 1.0F, 2, 4))
+                        .withPool(coins(TolkienItems.ITEM_FACTIONTOKEN.get(), 1.0F, 1, 2))
+                        .withPool(trinket(TolkienItems.TRINKET_AMULET.get())));
+
         // A fell beast is a mount and an enemy in one; it is ridden, not harvested.
         add(TolkienEntities.ENTITY_FELL_BEAST.get(), emptyLootTable());
-        add(TolkienEntities.ENTITY_DRAGON_WIGHT.get(), emptyLootTable());
 
         // NPCs drop nothing, but every entity type that is not a projectile or a vehicle names a
         // loot table, so they get the same empty one vanilla gives villagers and wandering traders.
