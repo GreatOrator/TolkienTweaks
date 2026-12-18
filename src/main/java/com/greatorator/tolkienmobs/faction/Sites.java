@@ -953,7 +953,8 @@ public final class Sites extends SavedData {
             new Stand("bree.stone", "Bree"),
             new Stand("micheldelving.stone", "Michel Delving"),
             new Stand("forsakeninn.stone", "the Forsaken Inn"),
-            new Stand("rivendell.stone", "Rivendell"));
+            new Stand("rivendell.stone", "Rivendell"),
+            new Stand("carndum.stone", "Carn Dûm"));
     /** Which of the standing stones this world has already set, so the clock does not walk their ground again. */
     private static final Set<String> STOOD = new HashSet<>();
 

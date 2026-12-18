@@ -1,5 +1,20 @@
 # Tolkien Tweaks — Changelog
 
+- **Carn Dûm treasure vault, Warden's key and new location pins.** The castle hall at `4303, 175, -8007`
+  now holds a small iron-stone chamber (`x 4299..4307`, `z -8011..-8003`, floor `y 170`, ceiling `y 177`) with a
+  three-wide east entry opening, four lit morgul lanterns and a lockable double treasure chest at `4301, 171,
+  -8007`. `CarnDumKeep.ensure` builds the chamber when the castle's morguliron door stands and a player comes
+  within 224 blocks, so an old save catches up without a template change. The hall block west of the door at
+  `4317, 171, -7978` is replaced by a `CamoKeyStoneBlock` set to code `CarnDumKeep` and `TOGGLE` mode, opening the
+  existing morguliron door when used with the key. `Campaign.onCarnDumKeeperDeath` now drops the key alongside
+  the Dark Sigil: a master key with five uses, the same code, and 14 stocked slots of mod potions, food, equipment
+  and gold, silver and mithril coins. `LockableDoubleTreasureChestBlockEntity` now saves, loads and sets its
+  key code from the attachment correctly. Locations: `Marks` adds `carndum` at the owner's town block
+  `4240, 147, -7889` (so the banner and `/tmtp carndum` arrive in town); `Pins` adds `carndum.stone` at
+  `4320, 152, -7808`, `Sites.STANDING` places the "Carn Dûm" milestone there and `Places.TOWNS` includes
+  `carndum`; `Places` names `highfells` at the existing `7016, 275, -5423` mark with US/CN place lines and
+  `HITHAEGLIR` as its country. `compileJava` and `runData` exit 0; not yet seen in a game world.
+
 - **Carn Dûm pages 2-8 and 2-9: camp defenders, town garrison and a named keeper.** Page 2-8 is now a hunt for
   eight of the campaign's own Mordor orcs instead of a walk to the place pin. `Campaign.keepCarnDum` stands two
   tagged defenders at each of the seven orc camp pins and a garrison of four in Carn Dûm's castle town (at the

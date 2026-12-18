@@ -96,7 +96,7 @@ public final class Places extends SavedData {
      * with the rest of the owner's walked list: the Shire's chief town had a pin for its cut and no name for a board.
      */
     private static final Set<String> TOWNS = Set.of("hobbiton", "bucklebury", "bree", "micheldelving", "rivendell",
-            "gundabad", "forsakeninn");
+            "gundabad", "forsakeninn", "carndum");
 
     /**
      * The towns a board may point at, in the order the catalogue names them.
@@ -221,6 +221,9 @@ public final class Places extends SavedData {
             new Name("vault", Alliance.WEST, false),
             new Name("keystone", Alliance.WEST, false),
             new Name("carndum", Alliance.WEST, false),
+            // The High Fells of Rhudaur: the old tower set in the Misty Mountains' northern wall, named so a
+            // traveller is told when they reach its snow shelf. The stone has nothing to say here.
+            new Name("highfells", Alliance.WEST, false),
             new Name("oldforest", null, false)
     );
 
@@ -230,33 +233,35 @@ public final class Places extends SavedData {
      * keep is in the west of Eriador and a world that put it in the Harad would be a world with the
      * wrong map in it. Read only when a name is placed for the first time.
      */
-    private static final Map<String, ArdaMap.Country> CANON = Map.of(
+    private static final Map<String, ArdaMap.Country> CANON = Map.ofEntries(
             // The valley is its own ground now: a floor cut into the Trollshaws' western edge at the feet
             // of the Misty Mountains, so the name is surveyed where the city stands rather than wherever
             // the hills around it happen to take a five-block circle. The cell the maps pinpoint it in is
             // unchanged - see CANON_CELL below - and the floor is laid out around that cell's own middle.
-            "rivendell", ArdaMap.Country.IMLADRIS,
+            Map.entry("rivendell", ArdaMap.Country.IMLADRIS),
             // Elladan's camp is a walk east of the valley, in the same hills rather than in the valley
             // itself, and named rather than built for that reason.
-            "thorenhad", ArdaMap.Country.TROLLSHAWS,
+            Map.entry("thorenhad", ArdaMap.Country.TROLLSHAWS),
             // His fire is south of the road through the same country, not wherever the page was taken.
-            "barachen", ArdaMap.Country.TROLLSHAWS,
+            Map.entry("barachen", ArdaMap.Country.TROLLSHAWS),
             // The crossing the beryl is carried to is below the valley and a walk down the road
             // from it, in the same hills, rather than wherever the page was taken.
-            "ford", ArdaMap.Country.TROLLSHAWS,
+            Map.entry("ford", ArdaMap.Country.TROLLSHAWS),
             // Glóin's camp and the vault are Misty Mountain ground: the pass out of the valley and the
             // halls the notes put far north of it, in the same range.
-            "gloin", ArdaMap.Country.HITHAEGLIR,
+            Map.entry("gloin", ArdaMap.Country.HITHAEGLIR),
             // The goblin caves are the pass's own country, north-east along the same range the camp is in.
-            "goblins", ArdaMap.Country.HITHAEGLIR,
+            Map.entry("goblins", ArdaMap.Country.HITHAEGLIR),
             // Gundabad is its own country in the drawing now - the massif at the range's northern end - so
             // the fortress is surveyed on the mountain the notes name rather than anywhere along the range.
-            "gundabad", ArdaMap.Country.GUNDABAD,
-            "vault", ArdaMap.Country.HITHAEGLIR,
+            Map.entry("gundabad", ArdaMap.Country.GUNDABAD),
+            Map.entry("vault", ArdaMap.Country.HITHAEGLIR),
             // The key-stone's vault is at the source of the Bruinen, in the hills below the valley.
-            "keystone", ArdaMap.Country.TROLLSHAWS,
+            Map.entry("keystone", ArdaMap.Country.TROLLSHAWS),
             // Carn Dûm is the capital of Angmar, and Angmar is a country the drawing already has.
-            "carndum", ArdaMap.Country.ANGMAR);
+            Map.entry("carndum", ArdaMap.Country.ANGMAR),
+            // The High Fells sit in the northern Misty Mountains.
+            Map.entry("highfells", ArdaMap.Country.HITHAEGLIR));
 
     /**
      * The cell of the drawing a name the maps pinpoint is asked for in, as {column, row}.

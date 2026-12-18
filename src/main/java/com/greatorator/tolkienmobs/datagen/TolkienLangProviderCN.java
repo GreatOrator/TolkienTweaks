@@ -1128,6 +1128,8 @@ public class TolkienLangProviderCN extends TolkienLangHelperCN {
         this.add("place.tolkienmobs.keystone.line", "布茹伊能河源头废墟中的一座矮人地库");
         this.add("place.tolkienmobs.carndum", "卡恩杜姆");
         this.add("place.tolkienmobs.carndum.line", "安格玛巫王的都城");
+        this.add("place.tolkienmobs.highfells", "高地荒丘");
+        this.add("place.tolkienmobs.highfells.line", "迷雾山脉北壁中的古老高塔");
         this.add("place.tolkienmobs.oldforest", "老林");
         this.add("place.tolkienmobs.oldforest.line", "树木自有其谋");
         this.add("place.tolkienmobs.tharbad.beryl", "石头变得又暗又沉，像铁挨近了沉没之地。有人死在这个渡口，却没有人回来报信。");

@@ -111,7 +111,10 @@ public final class Marks {
             // Both the name and the template's own key arrive there rather than on the pin, which is the tower's
             // low corner inside the mountain.
             Map.entry("highfells", new BlockPos(7016, 275, -5423)),
-            Map.entry(Sites.HIGH_FELLS, new BlockPos(7016, 275, -5423))
+            Map.entry(Sites.HIGH_FELLS, new BlockPos(7016, 275, -5423)),
+            // Carn Dum town, walked by the owner on 18 December 2026 at 4,240, 147, -7,889 inside the castle town.
+            // The place name, its banner and `/tmtp carndum` arrive here; the old apron pin still stands the garrison.
+            Map.entry("carndum", new BlockPos(4240, 147, -7889))
     ));
 
     private Marks() {

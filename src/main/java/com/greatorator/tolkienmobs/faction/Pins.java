@@ -355,6 +355,9 @@ public final class Pins extends SavedData {
             // there reads 152; 158 is the air over it, which is what a jump and a circle both want.
             Map.entry("carndum", new BlockPos(ArdaMap.CARN_X + ArdaMap.CARN_WIDE / 2, ArdaMap.CARN_BASE + 6,
                     ArdaMap.CARN_Z + ArdaMap.CARN_DEEP + 8)),
+            // Carn Dum's milestone, walked by the owner on 18 December 2026 at 4,320, 152, -7,808 on the town shelf.
+            // `Sites.STANDING` names the stone and sets it the first time a player comes near the spot.
+            Map.entry("carndum.stone", new BlockPos(4320, 152, -7808)),
             // Page 33's camps, on the borders of the name, and all seven of the pack's own orc pieces: one pin a
             // piece, because each is a FRONT_CORNER build - the pin is the block a builder stands in at the west end of
             // the piece's own front row, and the piece runs back from it by its depth and sits one course below it.

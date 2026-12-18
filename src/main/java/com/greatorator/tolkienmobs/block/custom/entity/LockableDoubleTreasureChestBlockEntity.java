@@ -59,7 +59,8 @@ public class LockableDoubleTreasureChestBlockEntity extends TolkienBlockEntity i
     }
 
     public static void setKeyCode(LockableDoubleTreasureChestBlockEntity entity, String text) {
-        keyCode = entity.setData(TolkienDataComponents.CHEST_CODE, text);
+        entity.setData(TolkienDataComponents.CHEST_CODE, text);
+        keyCode = text;
     }
 
     public String getKeyCode() {
@@ -69,7 +70,7 @@ public class LockableDoubleTreasureChestBlockEntity extends TolkienBlockEntity i
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider pRegistries) {
         CompoundTag nbt = this.saveWithoutMetadata(pRegistries);
-        nbt.putString("chest_code", keyCode);
+        nbt.putString("chest_code", getKeyCode());
 
         return nbt;
     }
@@ -81,7 +82,7 @@ public class LockableDoubleTreasureChestBlockEntity extends TolkienBlockEntity i
 
     @Override
     protected void saveAdditional(ValueOutput output) {
-        output.putString("chest_code", keyCode);
+        output.putString("chest_code", getKeyCode());
         super.saveAdditional(output);
     }
 
@@ -89,6 +90,7 @@ public class LockableDoubleTreasureChestBlockEntity extends TolkienBlockEntity i
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         keyCode = input.getStringOr("chest_code", "");
+        this.setData(TolkienDataComponents.CHEST_CODE, keyCode);
     }
 
     public void onRightClick(BlockState state, Player player, InteractionHand hand) {

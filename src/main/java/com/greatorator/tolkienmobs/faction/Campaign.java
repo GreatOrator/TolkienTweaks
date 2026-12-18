@@ -2414,6 +2414,8 @@ public final class Campaign extends SavedData {
                     new ItemStack(TolkienItems.ITEM_DARKSIGIL.get()));
             sigil.setDefaultPickUpDelay();
             level.addFreshEntity(sigil);
+            // The Warden's key opens the camo keystone beside the castle door and the treasure chest in the vault.
+            CarnDumKeep.dropKey(level, victim);
         }
     }
 
@@ -3886,6 +3888,8 @@ public final class Campaign extends SavedData {
         // The place the border camps and the castle town hang off, so 2-8 and 2-9 have a named ground.
         Places.ensure(player, CARNDUM_GROUND, CAMP_RADIUS);
         keepCarnDum(player);
+        // Cuts the Warden's vault into the castle hall when the castle stands, and keeps its lock codes set.
+        CarnDumKeep.ensure(player);
         // The seam between the chapters is walked rather than handed over: the note left at the end of
         // chapter one is answered at the courtyard, and the company leaving is what opens chapter two.
         Departure.tick(player);

@@ -1255,6 +1255,8 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
         this.add("place.tolkienmobs.keystone.line", "a dwarf-vault cut into the cave beside Gundabad");
         this.add("place.tolkienmobs.carndum", "Carn Dûm");
         this.add("place.tolkienmobs.carndum.line", "the Witch-king's capital in Angmar");
+        this.add("place.tolkienmobs.highfells", "High Fells");
+        this.add("place.tolkienmobs.highfells.line", "the old tower in the northern Misty Mountains");
         this.add("place.tolkienmobs.oldforest", "The Old Forest");
         this.add("place.tolkienmobs.oldforest.line", "the trees keep their own counsel");
         this.add("place.tolkienmobs.tharbad.beryl", "The stone goes dull and heavy, the way iron does near a drowned place. Men died on this crossing and no one came back to say so.");
