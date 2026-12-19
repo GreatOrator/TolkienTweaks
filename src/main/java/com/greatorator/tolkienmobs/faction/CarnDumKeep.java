@@ -38,6 +38,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>
  * The build is skipped when the castle's door is not standing, so the room never appears in raw ground before the
  * castle has been laid. Once the chest exists the walls are left alone, and only the lock codes are checked again.
+ * Three layers of stone still stand between the room's east entry and the hall; they are cleared when the Warden
+ * falls, and an old save whose player already carries his fall catches up on the next approach.
  */
 public final class CarnDumKeep {
     /** The code shared by the Warden's key, the keystone beside the castle door and the vault chest. */
@@ -56,6 +58,9 @@ public final class CarnDumKeep {
     private static final int DOORWAY_LOW_Z = -8008;
     private static final int DOORWAY_HIGH_Z = -8006;
     private static final int DOORWAY_TOP_Y = 173;
+    /** The three stone layers between the room's east entry and the open hall. */
+    private static final int DOORWAY_START_X = 4308;
+    private static final int DOORWAY_END_X = 4310;
 
     private static final int CENTER_X = 4303;
     private static final int CENTER_Z = -8007;
@@ -96,6 +101,26 @@ public final class CarnDumKeep {
         }
         codeChest(level);
         codeKeystone(level);
+        if (player.entityTags().contains(Campaign.CARNDUM_KEEPER_DOWN_TAG)) openDoorway(level);
+    }
+
+    /** Clears the stone layers between the vault's east entry and the hall, once the Warden has fallen. */
+    public static void openDoorway(ServerLevel level) {
+        BlockPos entry = new BlockPos(DOORWAY_START_X, WALL_BOTTOM_Y, CENTER_Z);
+        if (!level.hasChunkAt(entry)) return;
+        BlockState air = Blocks.AIR.defaultBlockState();
+        boolean changed = false;
+        for (int x = DOORWAY_START_X; x <= DOORWAY_END_X; x++) {
+            for (int y = WALL_BOTTOM_Y; y <= DOORWAY_TOP_Y; y++) {
+                for (int z = DOORWAY_LOW_Z; z <= DOORWAY_HIGH_Z; z++) {
+                    BlockPos pos = new BlockPos(x, y, z);
+                    if (level.getBlockState(pos).isAir()) continue;
+                    level.setBlock(pos, air, 3);
+                    changed = true;
+                }
+            }
+        }
+        if (changed) level.getChunkAt(entry).markUnsaved();
     }
 
     /** Cuts the chamber into the hall, keeping the castle's floor course as the chamber's floor. */

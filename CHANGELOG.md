@@ -1,5 +1,11 @@
 # Tolkien Tweaks — Changelog
 
+- **The vault doorway now opens when the Warden of Carn Dûm falls.** The chamber's east entry was blocked by three
+  stone layers at `x 4308..4310`, `y 171..173`, `z -8008..-8006` between the room and the castle hall.
+  `CarnDumKeep.openDoorway` clears those blocks when `Campaign.onCarnDumKeeperDeath` runs, and `CarnDumKeep.ensure`
+  clears them on approach for a player who already carries the Warden's fall tag, so an old save catches up.
+  `compileJava` exits 0; not yet seen in a game world.
+
 - **Page 2-9 now tells the player what the Warden's key opens.** `campaign.tolkienmobs.page.sigil.closing` and
   `campaign.tolkienmobs.page.sigil.held_back` now have Glóin say that the Warden's key opens the camo keystone at
   Carn Dûm's castle door and the treasure chest in the vault inside. `compileJava` and `runData` exit 0; not yet

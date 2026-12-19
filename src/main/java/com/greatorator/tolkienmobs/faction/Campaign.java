@@ -2416,6 +2416,7 @@ public final class Campaign extends SavedData {
             level.addFreshEntity(sigil);
             // The Warden's key opens the camo keystone beside the castle door and the treasure chest in the vault.
             CarnDumKeep.dropKey(level, victim);
+            CarnDumKeep.openDoorway(level);
         }
     }
 
