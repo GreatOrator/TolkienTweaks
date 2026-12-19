@@ -11,10 +11,18 @@
   blocks, diamond ore, obsidian, cobwebs and spawners dropped. `key_structures/stoneyford_village.nbt`
   is now 148 × 46 × 88, 40,039 blocks, built by the local `tools/ch3_sites.py` from 19 NBB New pieces:
   the church, town hall, forge, inn, three shops, apothecary, granary, small house, house, large house,
-  two hovels, guard tower, watchtower, well and two carts, with a walled town, west, east and south
-  gates, a main road, a south cross street, lampposts and benches. The `DOORWAYS` seat stays at the west
+  two hovels, guard tower, watchtower, well and two carts, with a walled town, west, east and north
+  gates, a main road, a north cross street, lampposts and benches. The `DOORWAYS` seat stays at the west
   gate road `(0, 31, 0)`. Mitheithel is unchanged (the NBB set is town buildings, not a camp).
   `compileJava` exits 0; preview looked at; not seen in a world yet.
+
+- **Stoneyford's third gate moves from the south wall to the north wall.** The owner asked for the
+  south entrance to go and a north one to take its place. `tools/ch3_sites.py` now closes the south
+  wall, opens the north wall at x 64..69, and runs the cross street from the main road north to that
+  gate at x 65..68, between the granary and the town hall. The gate posts and their lanterns stand at
+  the north wall; the south wall, gate posts and south street are gone, so the market square with the
+  well and the two carts is an open green. The town stays 148 × 46 × 88 with 40,039 blocks. The west
+  gate and its `DOORWAYS` seat `(0, 31, 0)` do not change. Preview looked at; not seen in a world yet.
 
 - **Stoneyford and Mitheithel have new ground templates for chapter three.** Both are built from the
   mod's own pieces by the local `tools/ch3_sites.py`, not captured from the old map: the old world's
