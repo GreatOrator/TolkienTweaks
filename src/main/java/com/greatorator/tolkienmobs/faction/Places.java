@@ -247,17 +247,16 @@ public final class Places extends SavedData {
             // The crossing the beryl is carried to is below the valley and a walk down the road
             // from it, in the same hills, rather than wherever the page was taken.
             Map.entry("ford", ArdaMap.Country.TROLLSHAWS),
-            // Glóin's camp and the vault are Misty Mountain ground: the pass out of the valley and the
-            // halls the notes put far north of it, in the same range.
-            Map.entry("gloin", ArdaMap.Country.HITHAEGLIR),
+            // Glóin's camp stands on the Gladden side of the High Pass, which is where its own pin puts it.
+            Map.entry("gloin", ArdaMap.Country.GLADDEN),
             // The goblin caves are the pass's own country, north-east along the same range the camp is in.
             Map.entry("goblins", ArdaMap.Country.HITHAEGLIR),
             // Gundabad is its own country in the drawing now - the massif at the range's northern end - so
             // the fortress is surveyed on the mountain the notes name rather than anywhere along the range.
             Map.entry("gundabad", ArdaMap.Country.GUNDABAD),
             Map.entry("vault", ArdaMap.Country.HITHAEGLIR),
-            // The key-stone's vault is at the source of the Bruinen, in the hills below the valley.
-            Map.entry("keystone", ArdaMap.Country.TROLLSHAWS),
+            // The key-stone's vault is the dwarves' cave beside Gundabad, in the same range.
+            Map.entry("keystone", ArdaMap.Country.HITHAEGLIR),
             // Carn Dûm is the capital of Angmar, and Angmar is a country the drawing already has.
             Map.entry("carndum", ArdaMap.Country.ANGMAR),
             // The High Fells sit in the northern Misty Mountains.

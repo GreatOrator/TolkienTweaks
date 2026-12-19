@@ -101,7 +101,8 @@ public final class CarnDumKeep {
         }
         codeChest(level);
         codeKeystone(level);
-        if (player.entityTags().contains(Campaign.CARNDUM_KEEPER_DOWN_TAG)) openDoorway(level);
+        if (player.entityTags().contains(Campaign.CARNDUM_VAULT_OPEN_TAG)
+                || player.entityTags().contains(Campaign.CARNDUM_KEEPER_DOWN_TAG)) openDoorway(level);
     }
 
     /** Clears the stone layers between the vault's east entry and the hall, once the Warden has fallen. */

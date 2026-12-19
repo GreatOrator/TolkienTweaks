@@ -540,6 +540,11 @@ public final class Campaign extends SavedData {
      */
     static final String CARNDUM_KEEPER_TAG = "tolkienmobs:campaign_carndum_keeper";
     static final String CARNDUM_KEEPER_DOWN_TAG = "tolkienmobs:carndum_keeper_down";
+    /**
+     * Records that the Warden's fall has opened the vault doorway. Unlike {@link #CARNDUM_KEEPER_DOWN_TAG},
+     * this tag stays on the player after 2-9 is turned in, so the doorway still clears on approach later.
+     */
+    static final String CARNDUM_VAULT_OPEN_TAG = "tolkienmobs:carndum_vault_open";
     private static final String CARNDUM_KEEPER_NAME = "Warden of Carn Dûm";
     /** 2-9 - Steps of Evil II: the Dark Sigil, taken from the keeper at Carn Dum's door. */
     private static final String SIGIL_TARGET = "tolkienmobs:item_darksigil";
@@ -2308,6 +2313,11 @@ public final class Campaign extends SavedData {
             }
         }
         if (sigilPage == null) {
+            // An old save that carries the Warden's fall tag but has not opened the vault keeps the doorway open
+            // after 2-9 is turned in: migrate the replayable page tag to the lasting vault-open tag first.
+            if (player.entityTags().contains(CARNDUM_KEEPER_DOWN_TAG)) {
+                player.addTag(CARNDUM_VAULT_OPEN_TAG);
+            }
             player.removeTag(CARNDUM_WAVE_PREFIX + "keep");
             player.removeTag(CARNDUM_KEEPER_DOWN_TAG);
         }
@@ -2409,6 +2419,7 @@ public final class Campaign extends SavedData {
     public static void onCarnDumKeeperDeath(ServerPlayer player, Entity victim) {
         if (!victim.entityTags().contains(CARNDUM_KEEPER_TAG)) return;
         player.addTag(CARNDUM_KEEPER_DOWN_TAG);
+        player.addTag(CARNDUM_VAULT_OPEN_TAG);
         if (victim.level() instanceof ServerLevel level) {
             ItemEntity sigil = new ItemEntity(level, victim.getX(), victim.getY() + 0.5D, victim.getZ(),
                     new ItemStack(TolkienItems.ITEM_DARKSIGIL.get()));

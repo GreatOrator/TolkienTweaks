@@ -1,5 +1,14 @@
 # Tolkien Tweaks — Changelog
 
+- **Carn Dûm's vault doorway now stays open after page 2-9 is turned in.** The fall tag used to gate the
+  old-save catch-up was removed when 2-9 left the book, so a player who killed the Warden and then turned
+  in the page could still meet the blocked east entry. `Campaign` now sets a lasting
+  `tolkienmobs:carndum_vault_open` tag when the Warden falls, migrates the older fall tag into it when 2-9
+  is no longer carried, and `CarnDumKeep.ensure` clears the doorway on approach for either tag. Also
+  corrected two `Places.CANON` country fallbacks: `gloin` now uses `GLADDEN` to match the camp site, and
+  `keystone` uses `HITHAEGLIR` to match the Gundabad cave pin. `compileJava` exits 0; not yet seen in a
+  game world.
+
 - **The vault doorway now opens when the Warden of Carn Dûm falls.** The chamber's east entry was blocked by three
   stone layers at `x 4308..4310`, `y 171..173`, `z -8008..-8006` between the room and the castle hall.
   `CarnDumKeep.openDoorway` clears those blocks when `Campaign.onCarnDumKeeperDeath` runs, and `CarnDumKeep.ensure`
