@@ -94,9 +94,10 @@ public final class Places extends SavedData {
      * fifth, added on 28 November 2026 when its mustering hall was sited: the town east of the Brandywine raises itself
      * already, and a hall belongs to a town the catalogue knows. Michel Delving is the seventh, added on 4 December 2026
      * with the rest of the owner's walked list: the Shire's chief town had a pin for its cut and no name for a board.
+     * Stoneyford is the ninth, added on 19 December 2026 as chapter three's village of Men east of Moria.
      */
     private static final Set<String> TOWNS = Set.of("hobbiton", "bucklebury", "bree", "micheldelving", "rivendell",
-            "gundabad", "forsakeninn", "carndum");
+            "gundabad", "forsakeninn", "carndum", "stoneyford");
 
     /**
      * The towns a board may point at, in the order the catalogue names them.

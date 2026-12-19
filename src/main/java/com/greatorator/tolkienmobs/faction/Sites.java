@@ -456,6 +456,23 @@ public final class Sites extends SavedData {
      */
     public static final String HIGH_FELLS = "tolkienmobs:key_structures/highfells_rhudar";
     /**
+     * Stoneyford, the village of Men east of Moria that chapter three uses as its home fire. It is built new by
+     * {@code tools/ch3_sites.py}, not captured from the old map: 94 by 34 by 62 on a grass base, with a cobblestone
+     * and stone-brick wall, a west gate and east road gap, the mod's own inn, market, small house, two triple houses
+     * and church, a well, lampposts, benches and a fenced vegetable plot. The old world's village was scanned for its
+     * layout only; its 1.12 modded blocks are not copied. Its way in is the west gate on the road at local (0, 31).
+     * No pin is walked yet: until one is, the village is surveyed in Lorinand, the country in {@code Places.CANON}.
+     */
+    public static final String STONEYFORD = "tolkienmobs:key_structures/stoneyford_village";
+    /**
+     * Mitheithel, the hidden Ranger refuge of the South Downs. Built the same way by {@code tools/ch3_sites.py} from
+     * the mod's own pieces: 50 by 9 by 38 on a grass, podzol and coarse-dirt base, with Elladan's cut camp in the
+     * middle, two wild tents turned to face it, a dirt trail from the south gate, a spruce-fence ring with log posts
+     * and lanterns, and a small supply pile. Its way in is the south gate at local (25, 37). No pin is walked yet:
+     * until one is, it is surveyed in Eregion, the country in {@code Places.CANON}.
+     */
+    public static final String MITHEITHEL_CAMP = "tolkienmobs:key_structures/mitheithel_camp";
+    /**
      * The chapter's own buildings, which the world raises whether or not a page has named them.
      * <p>
      * A crag, the ruin the rider is found at and Elladan's own camp are ground the campaign cuts rather than
@@ -515,7 +532,12 @@ public final class Sites extends SavedData {
             new Scenery(MEDIEVAL_VILLAGE, Body.NONE),
             // The High Fells, embedded in the Misty Mountains' wall at the owner's walk of 18 December 2026: raised
             // from its pin in every world, keeping the mountain round it and carrying no keeper, animal or stone.
-            new Scenery(HIGH_FELLS, Body.NONE));
+            new Scenery(HIGH_FELLS, Body.NONE),
+            // Chapter three's own two grounds. Both are built from the mod's own house and camp templates, stand in
+            // their fallback countries until the owner pins them, and carry no keeper yet: the chapter's own stands
+            // are stood by Campaign. Each gets a travel stone named in STONE_NAMES beside its gate.
+            new Scenery(STONEYFORD, Body.NONE),
+            new Scenery(MITHEITHEL_CAMP, Body.NONE));
     /**
      * The country each landmark stands in, where the books put it rather than where the page was taken.
      * <p>
@@ -567,7 +589,10 @@ public final class Sites extends SavedData {
             // The wood's two: a page that ever names the house or the willow surveys for it in the Old Forest, and a
             // pin set by hand overrides that and puts it where the owner stood.
             Map.entry(TOMBOM, ArdaMap.Country.OLD_FOREST),
-            Map.entry(OLD_MAN_WILLOW, ArdaMap.Country.OLD_FOREST));
+            Map.entry(OLD_MAN_WILLOW, ArdaMap.Country.OLD_FOREST),
+            // Chapter three's fallback grounds, the same countries its place names fall back to until pins are walked.
+            Map.entry(STONEYFORD, ArdaMap.Country.LORINAND),
+            Map.entry(MITHEITHEL_CAMP, ArdaMap.Country.EREGION));
     /**
      * The cell of the drawing a landmark the books pinpoint is asked for in, as {column, row}.
      * <p>
@@ -805,7 +830,12 @@ public final class Sites extends SavedData {
             // The hold mouth is the same shape: a face cut into a slope with its floor on the file's bottom course. The
             // gate is at x 14..19 of the face, its threshold on the file's north edge, so the sill is laid level with the
             // ground a player walks up to the gate on and the yard is dug back into the rise behind it.
-            GATH_WOR_HOLD, new Seat(0, 8, 16, 0, 0, Direction.NORTH));
+            GATH_WOR_HOLD, new Seat(0, 8, 16, 0, 0, Direction.NORTH),
+            // Stoneyford opens through the gap in its west wall, on the road at local (0, 31); the road is on the
+            // file's bottom course, so the sill layer is nought. Mitheithel opens through the south gap in its fence
+            // at local (25, 37), where its trail leaves the file's edge; its trail is also on the bottom course.
+            STONEYFORD, new Seat(0, SEAT_SINK, 0, 31, 0, Direction.WEST),
+            MITHEITHEL_CAMP, new Seat(0, SEAT_SINK, 25, 37, 0, Direction.SOUTH));
 
     /**
      * Buildings that stand exactly where their pin is, with the ground under them taken as it is found: no sampling
@@ -929,7 +959,9 @@ public final class Sites extends SavedData {
             Map.entry(TROLL_CAVE_3, "Sholdroth's crag"),
             Map.entry(TROLL_CAVE_4, "Matuna's lair"),
             Map.entry(BOSS_CASTLE, "Carn Dum"),
-            Map.entry(BOSS_ARENA, "the arena under Carn Dum"));
+            Map.entry(BOSS_ARENA, "the arena under Carn Dum"),
+            Map.entry(STONEYFORD, "Stoneyford"),
+            Map.entry(MITHEITHEL_CAMP, "Mitheithel"));
 
     /**
      * Stones that stand in every world with no building of the campaign's own underneath them: ground another hand
@@ -4205,8 +4237,8 @@ public final class Sites extends SavedData {
             shoulder(level, corner, size, structure);
             return;
         }
-        if (MEDIEVAL_VILLAGE.equals(structure)) {
-            town(level, corner, size, laid);
+        if (TOWN_DRESSED.contains(structure)) {
+            town(level, corner, size, laid, structure);
             return;
         }
         Drape.Outline outline = Drape.outline(level, structure, size, false);
@@ -4297,6 +4329,12 @@ public final class Sites extends SavedData {
     private static final int TOWN_REACH = 12;
 
     /**
+     * The templates dressed by the town pass rather than a camp's ring: the Small Medieval Village, and Stoneyford,
+     * which is a walled village of a similar size and wants the same inside cut, tree clear and twelve-block ring.
+     */
+    private static final Set<String> TOWN_DRESSED = Set.of(MEDIEVAL_VILLAGE, STONEYFORD);
+
+    /**
      * A town's ground, dressed by the pass the Shire's village and Bree are dressed by.
      * <p>
      * The Small Medieval Village is one template rather than a cut, so it is handed to {@link Dressing} as one part:
@@ -4317,11 +4355,11 @@ public final class Sites extends SavedData {
      * builder who raises a timber frame - has put it there, not the world. Clearing it on every approach would take
      * their work off the ground once a session, for ever.
      */
-    private static void town(ServerLevel level, BlockPos corner, Vec3i size, boolean laid) {
-        List<CityCommands.Part> parts = List.of(new CityCommands.Part(MEDIEVAL_VILLAGE, 0, 0, 0,
+    private static void town(ServerLevel level, BlockPos corner, Vec3i size, boolean laid, String structure) {
+        List<CityCommands.Part> parts = List.of(new CityCommands.Part(structure, 0, 0, 0,
                 size.getX(), size.getZ(), size.getY()));
         CityCommands.Box box = CityCommands.Box.of(parts, corner);
-        Dressing.Pieces pieces = Dressing.Pieces.ofStructure(level, MEDIEVAL_VILLAGE);
+        Dressing.Pieces pieces = Dressing.Pieces.ofStructure(level, structure);
         // The country's own trees first, and the drape second: a tree standing in the village is not the village, and
         // the inside cut passes over every leaf and log it meets - it has to, or it saws off the crowns the cut draws.
         // Clearing them before the ground is dressed also lets the dressing read the country rather than a canopy.
@@ -4329,7 +4367,7 @@ public final class Sites extends SavedData {
         if (laid) {
             int trees = Dressing.untree(level, CutCommands.folder(level), pieces, parts, corner, box);
             if (trees > 0) {
-                LOGGER.info("The Forsaken Inn: {} blocks of the country's own trees came off the town", trees);
+                LOGGER.info("{}: {} blocks of the country's own trees came off the town", structure, trees);
             }
         }
         Dressing.drape(level, CutCommands.folder(level), pieces, parts, corner, box, true, 0, TOWN_REACH);

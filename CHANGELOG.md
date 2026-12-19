@@ -1,5 +1,19 @@
 # Tolkien Tweaks — Changelog
 
+- **Stoneyford and Mitheithel have new ground templates for chapter three.** Both are built from the
+  mod's own pieces by the local `tools/ch3_sites.py`, not captured from the old map: the old world's
+  1.12 builds were scanned for layout only (Stoneyford as a walled village with a west gate road;
+  Mitheithel as a refuge cluster west of the given road point). `key_structures/stoneyford_village.nbt`
+  is 94 × 34 × 62: a grass base, cobblestone and stone-brick wall with west and east gaps and lantern
+  gate posts, the human inn, market, small house, two triple houses and church, a well, lampposts,
+  benches, and a fenced farm plot. `key_structures/mitheithel_camp.nbt` is 50 × 9 × 38: a grass, podzol
+  and coarse-dirt base with Elladan's cut camp, two wild tents, a dirt trail, a spruce-fence ring with
+  log posts and lanterns, and a supply pile. Both are in `Sites.SCENERY` and `Sites.CANON` (LORINAND,
+  EREGION), with `DOORWAYS` seats at their west and south gates and `STONE_NAMES` entries; Stoneyford
+  is a `Places.TOWNS` town. Stoneyford uses the town dressing pass, which now takes its structure id
+  instead of only the Small Medieval Village. No new-world pins are walked yet, so both survey in
+  their fallback countries. `compileJava` exits 0; not seen in a world.
+
 - **Narmos and the Ancient Spirit now wear their own skins.** `HumanRender.namedSkin` and
   `resourcePresent` are public so the monster renderers can look up `textures/entity/middle-earth/<name>.png`
   by a body's custom name. `OathBreakerRender` reads `narmos.png` for Narmos, and `BarrowWightRender`
