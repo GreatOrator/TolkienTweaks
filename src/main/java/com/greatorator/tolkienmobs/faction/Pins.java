@@ -419,7 +419,26 @@ public final class Pins extends SavedData {
             // south to 190 by the yard's back and falls north to 181 by -7,584, so the face looks north down the fall.
             // The gate is at x 14..19 of the face and its own ground is 186, which is the pin's height; the seat then
             // lays the sill on that ground and the yard is dug into the rise behind.
-            Map.entry(Sites.GATH_WOR_HOLD, new BlockPos(4480, 186, -7560))
+            Map.entry(Sites.GATH_WOR_HOLD, new BlockPos(4480, 186, -7560)),
+            // Stoneyford, sited by the owner on 19 December 2026 south of the road at 8,715, -635, in the mud plain
+            // at the western edge of Mirkwood. Read back out of the Chapter 2 save: the road runs east to west at
+            // z -638..-634, and south of it the open ground between the western grove (x 8,572..8,664, z -616..-548)
+            // and the eastern wood (x 8,776 on) is too narrow for a 148-wide town near the road, so the town stands
+            // where the grove ends and as far south as the tree line allows. The box runs x 8,579..8,726 by
+            // z -504..-417 and its twelve-block drape ring x 8,567..8,738 by z -516..-405: no tree column (no leaf
+            // and no log, Mirkwood or Fangorn oak) and no water in either, ground 140..146 of mud, every column
+            // solid. The ring clears the tree line by one block on two sides - the leaves at 8,593..8,595, -404 to
+            // the south and the wood at 8,739, -409..-404 to the east - so one block further south or east would
+            // put leaves in the ring. The y is the base course the seat puts the town's own ground on.
+            Map.entry(Sites.STONEYFORD, new BlockPos(8579, 143, -504)),
+            // Stoneyford's name, at the middle of its footprint - 74 east and 44 south of the corner, on the
+            // village's own ground. The name is in Places.TOWNS, so the town's banner is drawn round this block.
+            Map.entry("stoneyford", new BlockPos(8653, 143, -460)),
+            // Aragorn's stand on the porch of the main house in Rivendell, walked by the owner on 19 December 2026:
+            // the air block he stood in at 6,862, 249, -3,568 over the quartz floor at 6,862, 248, -3,568, looking
+            // west. `Campaign.keepAragorn` reads this key for chapter three's first page and falls back to the
+            // Departure mark at 6,509, 158, -3,716 only where no such pin stands.
+            Map.entry("aragorn", new BlockPos(6862, 249, -3568))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

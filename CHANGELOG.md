@@ -4,7 +4,15 @@
 
 ### Added
 
-- **Chapter three's body stands and the dead stones are built.** `Campaign` now stands the chapter's folk while their pages are in hand: Aragorn on the valley mark the Departure scene plants him on, Guthwine at Mitheithel and Manwyn at Stoneyford (human givers, tagged and recalled like the Elves of the valley, stood at their build's middle offset), and the two named hunts: Narmos, the Oathbreaker body in his own skin at Dol Guldur's courtyard mark, and the Ancient Spirit, the Barrow Wight body at the Watchers' place. The two hunts are stood only while the carried page is unfinished, so a reload stands no second body and a felled one is not restood while the heart or the word is carried back to Manwyn. New template `key_structures/dead_stones.nbt` (27 x 4 x 15, 421 blocks, `tools/ch3_sites.py`): a dirt track through five lifeless watching-stones on low stone plinths and two plinths left broken, wired into `Sites` (`SCENERY`, `CANON` Mirkwood Spooky, doorway the track's west end, travel stone "the dead stones"). Rurain's stand, the Moria camp and the ground pins are still to do; `compileJava` exits 0; not seen in a world.
+- **Chapter three's body stands and the dead stones are built.** `Campaign` now stands the chapter's folk while their pages are in hand: Aragorn at his own porch pin when one is walked and on the valley mark the Departure scene plants him on until then, Guthwine at Mitheithel and Manwyn at Stoneyford (human givers, tagged and recalled like the Elves of the valley, stood at their build's middle offset), and the two named hunts: Narmos, the Oathbreaker body in his own skin at Dol Guldur's courtyard mark, and the Ancient Spirit, the Barrow Wight body at the Watchers' place. The two hunts are stood only while the carried page is unfinished, so a reload stands no second body and a felled one is not restood while the heart or the word is carried back to Manwyn. New template `key_structures/dead_stones.nbt` (27 x 4 x 15, 421 blocks, `tools/ch3_sites.py`): a dirt track through five lifeless watching-stones on low stone plinths and two plinths left broken, wired into `Sites` (`SCENERY`, `CANON` Mirkwood Spooky, doorway the track's west end, travel stone "the dead stones"). Rurain's stand, the Moria camp and the remaining ground pins are still to do; `compileJava` exits 0; not seen in a world.
+- **Stoneyford and Aragorn's stand are pinned.** `Pins.SOURCE` now holds Stoneyford's north-west corner
+at 8,579, 143, -504 and its name at the middle, 8,653, 143, -460, sited from the Chapter 2 save
+south of the road at 8,715, -635: the town's 148 x 88 box and its 12-block drape ring hold no
+Mirkwood leaf or log and no water, clearing the tree line by one block on the south and east - the
+farthest south the town can stand without the drape taking a tree. Aragorn's stand on the main
+house porch in Rivendell is pinned at 6,862, 249, -3,568, the air block over the quartz floor the
+owner stood in; `keepAragorn` reads it before the Departure mark. `compileJava` exits 0; not seen
+in a world.
 
 ## [5.2.2303] - 2026-12-19
 
