@@ -10,24 +10,25 @@ This release is a **beta**. Chapter one and chapter two (*Last Refuge*) of the c
 - NeoForge 26.1.2.116 or newer
 - Java 25
 - TerraBlender 26.1.2.0.3 or newer
-- Curios 15.0.0
 - GeckoLib 5.5.2
 
-TerraBlender, Curios and GeckoLib are companion mods. The CurseForge app installs them with this mod. The CurseForge page lists them too, for players who install the jar by hand.
+TerraBlender and GeckoLib are required. The CurseForge app installs them with this mod, and the Dependencies tab lists them for players who install the jar by hand.
+
+Curios 15.0.0 and JEI are optional: with Curios, the backpack can sit in a Curios slot; with JEI, recipes show in the recipe viewer.
 
 ## What the mod adds
 
 - **Middle-earth's creatures.** Orcs, goblins, wargs, trolls, spiders, wights and other monsters, with bosses among them. The free folk and their villages stand beside them.
 - **The land of Arda.** A full dimension drawn from a map of Middle-earth, with its own countries, biomes, rivers and landmarks.
 - **A campaign.** The West's line runs through chapters one and two from a quest book: the herald's pages, the road, the halls, and the standing and courage that come with them.
-- **Blocks, items and trinkets.** Ammolite, mithril and morgul iron, backpacks, trinkets worn in Curios slots, silver and bronze coin, camo spawners and much more.
+- **Blocks, items and trinkets.** Ammolite, mithril and morgul iron, backpacks, rings and amulets, sleeping bags, silver and bronze coin, camo spawners and much more.
 - **Builds to find.** Villages, ruins, halls, camps and towns that rise in the world as a player comes near, with no command needed.
 
 ## Installing
 
-**CurseForge app:** find *Tolkien Tweaks - Mobs Edition*, choose the Minecraft 26.1.2 version, and install. The app brings the companion mods with it.
+**CurseForge app:** find *Tolkien Tweaks - Mobs Edition*, choose the Minecraft 26.1.2 version, and install. The app brings the required companion mods with it.
 
-**By hand:** put this mod's jar and the companion mods for Minecraft 26.1.2 into your `mods` folder on a NeoForge 26.1.2.116 or newer installation.
+**By hand:** put this mod's jar, TerraBlender and GeckoLib for Minecraft 26.1.2 into your `mods` folder on a NeoForge 26.1.2.116 or newer installation.
 
 ## Reporting bugs and feedback
 
@@ -54,4 +55,4 @@ MIT License. See [LICENSE](LICENSE).
 
 ## Credits
 
-Created by GreatOrator. Built on NeoForge, TerraBlender, Curios and GeckoLib. Middle-earth and its names belong to the Tolkien Estate; this is an unofficial fan project.
+Created by GreatOrator. Built on NeoForge, TerraBlender and GeckoLib, with optional support for Curios and JEI. Middle-earth and its names belong to the Tolkien Estate; this is an unofficial fan project.
