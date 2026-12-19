@@ -1,5 +1,12 @@
 # Tolkien Tweaks — Changelog
 
+- **Chapter three is gated off for the chapter-two beta.** The owner asked for a proper gate after chapter
+  two. The West's line now ends at page 2-11: `Campaign.CHAPTER_THREE_OPEN` is `false`, so `westLine`
+  cuts the eleven chapter-three pages (3-1 to 3-11) off the end of `PAGE_LINES` and the book has 36 pages
+  again. Settling 2-11 reads its closing note and says the war's last word, as it did before chapter
+  three was written. Set `CHAPTER_THREE_OPEN` to `true` when chapter three's ground and stands are
+  ready. `compileJava` exits 0; not seen in a world.
+
 - **Stoneyford is rebuilt from the NBB New schematics, for its own look.** The 28 `NBB New Schematics`
   and 20 `NBB Original Schematics` files under `Templates/schematics/` were scanned. They are 1.12
   `.schematic` files whose metadata is gone (stairs, doors, torches, signs, buttons, levers, gates all

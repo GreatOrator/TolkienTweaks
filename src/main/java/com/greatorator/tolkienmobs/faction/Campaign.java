@@ -651,6 +651,15 @@ public final class Campaign extends SavedData {
     private static final boolean FINALE_OPEN = false;
 
     /**
+     * Whether chapter three's pages are open. They follow chapter two's last page in the West's line,
+     * but the chapter-three ground is not placed yet, so while this is false the line ends at 2-11 and a
+     * player who settles it gets chapter two's closing note. Set it true when chapter three can be walked.
+     */
+    private static final boolean CHAPTER_THREE_OPEN = false;
+    /** How many pages of the West's line chapter one and chapter two hold together. */
+    private static final int CHAPTER_TWO_PAGES = 36;
+
+    /**
      * Glóin, and the camp chapter two opens at.
      * <p>
      * He is the first body of the chapter the notes name, and the camp he keeps is the pack's one captured
@@ -686,7 +695,7 @@ public final class Campaign extends SavedData {
     private static final int TOCAMP_BRONZE = 33;
 
     private static final Map<Alliance, List<Page>> PAGE_LINES = Map.of(
-            Alliance.WEST, List.of(
+            Alliance.WEST, westLine(List.of(
                     // The reference chapter, whose eighteen quests are numbered 8 to 25 and are walked in
                     // the order the speakers hand them over - fourteen, then the trail regained, then the
                     // caves - rather than in numeric order. Every page names the body who holds it and the
@@ -891,8 +900,18 @@ public final class Campaign extends SavedData {
                             MANWYN, RURAIN, "campaign.tolkienmobs.page.khazaddum",
                             "campaign.tolkienmobs.page.khazaddum.place",
                             "campaign.tolkienmobs.page.khazaddum.closing")
-            )
+            ))
     );
+
+    /**
+     * The West's line as the book carries it now: while {@link #CHAPTER_THREE_OPEN} is false the
+     * chapter-three pages are cut off the end, so chapter two's last page is the line's last page and
+     * settles the way it did before chapter three was written.
+     */
+    private static List<Page> westLine(List<Page> pages) {
+        int held = Math.min(CHAPTER_TWO_PAGES, pages.size());
+        return CHAPTER_THREE_OPEN ? pages : List.copyOf(pages.subList(0, held));
+    }
 
     /**
      * One page of a front's line: what it asks of the player, what the country pays for it - standing,
