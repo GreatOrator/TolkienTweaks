@@ -321,7 +321,7 @@ public final class Dressing {
      */
     static CityCommands.Drape drape(ServerLevel level, Path folder, Pieces pieces, List<CityCommands.Part> parts,
                                     BlockPos origin, CityCommands.Box box, boolean trees, int deck, int reach) {
-        Job whole = new Job("", folder, pieces, parts, origin, box, false, false, trees, deck, reach);
+        Job whole = new Job("", folder, pieces, parts, origin, box, false, false, trees, deck, reach, false);
         while (whole.piece < parts.size()) whole.takePieces();
         whole.grow();
         while (whole.chunk < whole.ring.size()) whole.dressChunks(level);
@@ -346,9 +346,30 @@ public final class Dressing {
      */
     static int untree(ServerLevel level, Path folder, Pieces pieces, List<CityCommands.Part> parts,
                       BlockPos origin, CityCommands.Box box) {
-        Job job = new Job("", folder, pieces, parts, origin, box, false, false, true, 0, 0);
+        Job job = new Job("", folder, pieces, parts, origin, box, false, false, true, 0, 0, false);
         while (job.piece < parts.size()) job.takePieces();
         return job.untree(level);
+    }
+
+    /**
+     * Sweeps the country out of a template's footprint: every block in a column the template does not draw
+     * itself, from over its own sky down to its lowest course in that column, comes off.
+     * <p>
+     * A town draped from its edge only cuts the country that stands {@link #BANK_BLOCKS} or more over its own top,
+     * so the ground between that and the build - the mud one or two courses over a town's floor, still standing
+     * over the template's own grass and roads - stayed where it was when Stoneyford was raised on 19 December
+     * 2026. This is the clear a cut gets from {@link CutCommands#clearColumns}, asked for one template: the
+     * template's own cells are kept, and the country above, in its hollows and between its walls goes. It runs on
+     * the laying and only on the laying, like {@link #untree}, so a standing town's re-dress never takes off what
+     * a player put there.
+     *
+     * @return how many blocks of country came off
+     */
+    static long sweepInside(ServerLevel level, Path folder, Pieces pieces, List<CityCommands.Part> parts,
+                            BlockPos origin, CityCommands.Box box) {
+        Job job = new Job("", folder, pieces, parts, origin, box, false, false, true, 0, 0, true);
+        while (job.piece < parts.size()) job.takePieces();
+        return job.sweepInside(level);
     }
 
     /**
@@ -361,7 +382,7 @@ public final class Dressing {
      */
     static Job begin(ServerLevel level, Path folder, Pieces pieces, List<CityCommands.Part> parts,
                      BlockPos origin, CityCommands.Box box, boolean trees, int deck, int reach) {
-        return new Job("", folder, pieces, parts, origin, box, false, true, trees, deck, reach);
+        return new Job("", folder, pieces, parts, origin, box, false, true, trees, deck, reach, false);
     }
 
     /**
@@ -385,7 +406,7 @@ public final class Dressing {
     static int repair(ServerLevel level, Path folder, Pieces pieces, List<CityCommands.Part> parts,
                       BlockPos origin, CityCommands.Box box, boolean trees, int deck) {
         Job job = new Job("", folder, pieces, parts, origin, box, false, false, trees, deck,
-                CityCommands.DRAPE_REACH);
+                CityCommands.DRAPE_REACH, false);
         while (job.piece < parts.size()) job.takePieces();
         job.grow();
         return job.heal(level);
@@ -458,7 +479,7 @@ public final class Dressing {
                 return null;
             }
             return new Job(key, folder, Pieces.ofCity(folder), parts, corner, box, done[0], roadDown, false,
-                    CityCommands.DECK_LIFT, CityCommands.DRAPE_REACH);
+                    CityCommands.DECK_LIFT, CityCommands.DRAPE_REACH, false);
         } catch (IOException unreadable) {
             LOGGER.warn("Rivendell: the cut could not be read, so the ground is not dressed: {}",
                     unreadable.getMessage());
@@ -538,6 +559,15 @@ public final class Dressing {
          * every other piece of wood inside the walls is the country's and comes off.
          */
         private final Set<Long> drawnWood = new HashSet<>();
+        /**
+         * Whether this job sweeps the country out of the footprint outright, keeping every cell the template
+         * draws: what {@link Dressing#sweepInside} asks for, and nothing a drape asks.
+         */
+        private final boolean sweep;
+        /** The cells the template draws, as world positions: the inside sweep keeps these and nothing else. */
+        private final Set<Long> drawnCells = new HashSet<>();
+        /** The lowest course the template draws in each column, as a world y, for the inside sweep. */
+        private final int[] lowest;
         private final int[] watered;
         /** How high the cut's own grass stands in every column - the one block a repair puts back. */
         private final int[] crownY;
@@ -599,9 +629,11 @@ public final class Dressing {
         private int riverSouth;
 
         private Job(String key, Path folder, Pieces pieces, List<CityCommands.Part> parts, BlockPos origin,
-                    CityCommands.Box box, boolean dressed, boolean road, boolean trees, int deck, int reach) {
+                    CityCommands.Box box, boolean dressed, boolean road, boolean trees, int deck, int reach,
+                    boolean sweep) {
             this.deck = deck;
             this.reach = reach;
+            this.sweep = sweep;
             this.mountain = reach >= CityCommands.DRAPE_REACH;
             this.key = key;
             this.folder = folder;
@@ -614,6 +646,8 @@ public final class Dressing {
             this.road = road;
             this.wide = box.highX() - box.lowX() + 1;
             this.deep = box.highZ() - box.lowZ() + 1;
+            this.lowest = sweep ? new int[wide * deep] : null;
+            if (lowest != null) Arrays.fill(lowest, Integer.MIN_VALUE);
             this.outline = new int[wide * deep];
             Arrays.fill(this.outline, Integer.MIN_VALUE);
             this.whole = new int[wide * deep];
@@ -654,6 +688,40 @@ public final class Dressing {
                         cursor.set(x, y, z);
                         if (!wood(level.getBlockState(cursor))) continue;
                         if (drawnWood.contains(BlockPos.asLong(x, y, z))) continue;
+                        level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                        off++;
+                    }
+                }
+            }
+            return off;
+        }
+
+        /**
+         * Takes the country out of every column of the footprint: the cells the template drew are kept, and every
+         * other block from over the column's own sky down to the lowest course the template draws there is set to
+         * air. The template was placed first, so its own ground is already in the world and the country over it is
+         * what this reads: mud and dirt one or two courses over the town's floor, the vegetation on it, and any
+         * tree the template did not draw.
+         */
+        private long sweepInside(ServerLevel level) {
+            long off = 0L;
+            BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+            int sky = box.highY() + 16;
+            for (int gz = 0; gz < deep; gz++) {
+                for (int gx = 0; gx < wide; gx++) {
+                    int at = gx + gz * wide;
+                    int floor = lowest[at];
+                    if (floor == Integer.MIN_VALUE) continue;
+                    int x = box.lowX() + gx;
+                    int z = box.lowZ() + gz;
+                    cursor.set(x, floor, z);
+                    // Never asked for a chunk: a town being laid has had every chunk of it loaded first.
+                    if (!level.isLoaded(cursor)) continue;
+                    int surface = Math.max(level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z), sky);
+                    for (int y = surface; y >= floor; y--) {
+                        if (drawnCells.contains(BlockPos.asLong(x, y, z))) continue;
+                        cursor.set(x, y, z);
+                        if (level.getBlockState(cursor).isAir()) continue;
                         level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
                         off++;
                     }
@@ -739,6 +807,10 @@ public final class Dressing {
                     int at = gx + gz * wide;
                     int y = origin.getY() + part.dy() + pos.getIntOr(1, 0);
                     if (drawn) drawnWood.add(BlockPos.asLong(box.lowX() + gx, y, box.lowZ() + gz));
+                    if (sweep) {
+                        drawnCells.add(BlockPos.asLong(box.lowX() + gx, y, box.lowZ() + gz));
+                        if (lowest[at] == Integer.MIN_VALUE || y < lowest[at]) lowest[at] = y;
+                    }
                     // Read before the trees are skipped: a drawn tree is the build's own height inside its walls, and
                     // the inside cut has to know it stands there or it takes the canopy for the country over the village.
                     if (y > whole[at]) whole[at] = y;

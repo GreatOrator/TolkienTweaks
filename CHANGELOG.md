@@ -13,6 +13,15 @@ farthest south the town can stand without the drape taking a tree. Aragorn's sta
 house porch in Rivendell is pinned at 6,862, 249, -3,568, the air block over the quartz floor the
 owner stood in; `keepAragorn` reads it before the Departure mark. `compileJava` exits 0; not seen
 in a world.
+- **Stoneyford's inside is swept clear on the laying.** The town drape's inside cut only took country
+standing three or more courses over the build, so mud, dirt and plants one to three courses over the
+template's ground - 3,951 columns of the Chapter 2 save's raised town - stayed and covered the town's own
+grass and roads. New `Dressing.sweepInside` is the cut's clear asked for one template: every block in a
+column the template does not draw, from over its own sky down to the template's lowest course, comes off,
+and the template's own cells (trees included) stay. `Sites.town` runs it for Stoneyford on the laying only,
+in place of `untree`, so a standing town's re-dress never takes off what a player put there. The drape ring
+is unchanged at 12 blocks, inside the owner's 16-block limit. `compileJava` exits 0; not seen in a world -
+a town already raised keeps its leftovers until it is raised again.
 
 ## [5.2.2303] - 2026-12-19
 

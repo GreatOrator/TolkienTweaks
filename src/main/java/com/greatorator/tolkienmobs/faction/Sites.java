@@ -4342,7 +4342,11 @@ public final class Sites extends SavedData {
 
     /**
      * The templates dressed by the town pass rather than a camp's ring: the Small Medieval Village, and Stoneyford,
-     * which is a walled village of a similar size and wants the same inside cut, tree clear and twelve-block ring.
+     * which is a walled village of a similar size and wants the same inside cut and twelve-block ring. Stoneyford
+     * also gets a full sweep clear of its inside on the laying, through {@link Dressing#sweepInside}, because the
+     * drape's own inside cut leaves the one- to two-block bank of country over its floor. Its ring stays twelve
+     * blocks: a longer one would reach the Mirkwood trees standing thirteen to sixteen blocks off its south and
+     * east edges, which the owner asked to keep when the site was pinned.
      */
     private static final Set<String> TOWN_DRESSED = Set.of(MEDIEVAL_VILLAGE, STONEYFORD);
 
@@ -4377,9 +4381,19 @@ public final class Sites extends SavedData {
         // Clearing them before the ground is dressed also lets the dressing read the country rather than a canopy.
         // Only on the laying, though: a standing town's re-dress is not allowed to take off what a player put there.
         if (laid) {
-            int trees = Dressing.untree(level, CutCommands.folder(level), pieces, parts, corner, box);
-            if (trees > 0) {
-                LOGGER.info("{}: {} blocks of the country's own trees came off the town", structure, trees);
+            if (STONEYFORD.equals(structure)) {
+                // Stoneyford's inside is swept clear: the drape's inside cut only takes country standing three or
+                // more over the build, so the mud one or two courses over its floor stayed where it was and
+                // covered the town's own grass and roads (owner's look, 19 December 2026). The sweep keeps every
+                // cell the template draws and lifts the country off above, in its hollows and between its walls;
+                // it takes the country's trees in the footprint with it, so untree is not asked again here.
+                long swept = Dressing.sweepInside(level, CutCommands.folder(level), pieces, parts, corner, box);
+                LOGGER.info("{}: {} blocks of the country came off inside the town", structure, swept);
+            } else {
+                int trees = Dressing.untree(level, CutCommands.folder(level), pieces, parts, corner, box);
+                if (trees > 0) {
+                    LOGGER.info("{}: {} blocks of the country's own trees came off the town", structure, trees);
+                }
             }
         }
         Dressing.drape(level, CutCommands.folder(level), pieces, parts, corner, box, true, 0, TOWN_REACH);
