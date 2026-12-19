@@ -1,5 +1,10 @@
 # Tolkien Tweaks — Changelog
 
+- **Page 2-9 now tells the player what the Warden's key opens.** `campaign.tolkienmobs.page.sigil.closing` and
+  `campaign.tolkienmobs.page.sigil.held_back` now have Glóin say that the Warden's key opens the camo keystone at
+  Carn Dûm's castle door and the treasure chest in the vault inside. `compileJava` and `runData` exit 0; not yet
+  seen in a game world.
+
 - **Carn Dûm treasure vault, Warden's key and new location pins.** The castle hall at `4303, 175, -8007`
   now holds a small iron-stone chamber (`x 4299..4307`, `z -8011..-8003`, floor `y 170`, ceiling `y 177`) with a
   three-wide east entry opening, four lit morgul lanterns and a lockable double treasure chest at `4301, 171,
