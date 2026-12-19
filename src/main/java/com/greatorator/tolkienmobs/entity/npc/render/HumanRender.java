@@ -208,7 +208,7 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
      * looked for by, so the lookup lives here rather than being written twice.
      */
     @Nullable
-    static Identifier namedSkin(String name) {
+    public static Identifier namedSkin(String name) {
         return namedGiverSkin(name);
     }
 
@@ -218,7 +218,7 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
     }
 
     /** Whether the pack holds a resource, asked once per file per reload. */
-    static boolean resourcePresent(Identifier id) {
+    public static boolean resourcePresent(Identifier id) {
         return skinIsLoaded(id, false);
     }
 

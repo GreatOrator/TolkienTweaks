@@ -10,6 +10,7 @@ import com.geckolib.util.RenderUtil;
 import com.google.common.collect.Maps;
 import com.greatorator.tolkienmobs.entity.monster.OathBreakerEntity;
 import com.greatorator.tolkienmobs.entity.monster.model.OathBreakerModel;
+import com.greatorator.tolkienmobs.entity.npc.render.HumanRender;
 import com.greatorator.tolkienmobs.entity.util.TolkienGeoRenderState;
 import com.greatorator.tolkienmobs.entity.util.TolkienVariant;
 import com.greatorator.tolkienmobs.init.TolkienItems;
@@ -109,8 +110,14 @@ public class OathBreakerRender extends GeoEntityRenderer<OathBreakerEntity, Tolk
         });
     }
 
-    /** The variant's texture, for the model and for the base class's texture lookup. */
+    /**
+     * The named body's own face when the pack has drawn one - Narmos wears {@code middle-earth/narmos.png} -
+     * and otherwise the variant's texture. The name-to-file rule is {@link HumanRender}'s, so a named
+     * Oathbreaker and a named man look a face up the same way.
+     */
     public static Identifier textureFor(TolkienGeoRenderState renderState) {
+        Identifier own = HumanRender.namedSkin(renderState.giverName);
+        if (own != null && HumanRender.resourcePresent(own)) return own;
         return LOCATION_BY_VARIANT.get(renderState.variant);
     }
 
@@ -122,6 +129,13 @@ public class OathBreakerRender extends GeoEntityRenderer<OathBreakerEntity, Tolk
     @Override
     public void addRenderData(OathBreakerEntity animatable, Void relatedObject, TolkienGeoRenderState renderState, float partialTick) {
         renderState.variant = animatable.getVariant();
+        var name = animatable.getCustomName();
+        renderState.giverName = name == null ? "" : name.getString();
+    }
+
+    @Override
+    public Identifier getTextureLocation(TolkienGeoRenderState renderState) {
+        return textureFor(renderState);
     }
 
     @Override

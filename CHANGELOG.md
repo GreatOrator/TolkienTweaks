@@ -1,5 +1,12 @@
 # Tolkien Tweaks — Changelog
 
+- **Narmos and the Ancient Spirit now wear their own skins.** `HumanRender.namedSkin` and
+  `resourcePresent` are public so the monster renderers can look up `textures/entity/middle-earth/<name>.png`
+  by a body's custom name. `OathBreakerRender` reads `narmos.png` for Narmos, and `BarrowWightRender`
+  reads `watcherspirit.png` for "The Ancient Spirit" (an explicit alias, because its slug is
+  `the_ancient_spirit`). The other four chapter-three bodies (Aragorn, Guthwine, Manwyn, Rurain) already
+  use the human renderer's named lookup. `compileJava` exits 0; not seen in a world.
+
 - **Chapter three begins: Fires in the South, pages 3-1 to 3-11.** The West's line now has all eleven
   pages after 2-11: Elrond sends the player to Aragorn, Guthwine at Mitheithel and Manwyn at Stoneyford;
   the Watchers and dead stones hand over the Statue Rubbing and cracked Watcher's Heart; Narmos drops the

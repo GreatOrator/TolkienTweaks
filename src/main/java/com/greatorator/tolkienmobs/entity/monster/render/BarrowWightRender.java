@@ -10,6 +10,7 @@ import com.geckolib.util.RenderUtil;
 import com.google.common.collect.Maps;
 import com.greatorator.tolkienmobs.entity.monster.BarrowWightEntity;
 import com.greatorator.tolkienmobs.entity.monster.model.BarrowWightModel;
+import com.greatorator.tolkienmobs.entity.npc.render.HumanRender;
 import com.greatorator.tolkienmobs.entity.util.TolkienGeoRenderState;
 import com.greatorator.tolkienmobs.entity.util.TolkienVariant;
 import com.greatorator.tolkienmobs.init.TolkienItems;
@@ -109,8 +110,22 @@ public class BarrowWightRender extends GeoEntityRenderer<BarrowWightEntity, Tolk
         });
     }
 
-    /** The variant's texture, for the model and for the base class's texture lookup. */
+    /**
+     * The named body's own face when the pack has drawn one - the Ancient Spirit wears
+     * {@code middle-earth/watcherspirit.png} - and otherwise the variant's texture. The pack's file is named
+     * for the spirit it draws rather than for the name over its head, so that one name is answered by the
+     * pack's own file first and the ordinary name-to-file rule second.
+     */
+    private static final Identifier SPIRIT_SKIN =
+            Identifier.fromNamespaceAndPath(MODID, "textures/entity/middle-earth/watcherspirit.png");
+    private static final String SPIRIT_NAME = "The Ancient Spirit";
+
     public static Identifier textureFor(TolkienGeoRenderState renderState) {
+        Identifier own = HumanRender.namedSkin(renderState.giverName);
+        if (own != null && HumanRender.resourcePresent(own)) return own;
+        if (SPIRIT_NAME.equalsIgnoreCase(renderState.giverName) && HumanRender.resourcePresent(SPIRIT_SKIN)) {
+            return SPIRIT_SKIN;
+        }
         return LOCATION_BY_VARIANT.get(renderState.variant);
     }
 
@@ -122,6 +137,13 @@ public class BarrowWightRender extends GeoEntityRenderer<BarrowWightEntity, Tolk
     @Override
     public void addRenderData(BarrowWightEntity animatable, Void relatedObject, TolkienGeoRenderState renderState, float partialTick) {
         renderState.variant = animatable.getVariant();
+        var name = animatable.getCustomName();
+        renderState.giverName = name == null ? "" : name.getString();
+    }
+
+    @Override
+    public Identifier getTextureLocation(TolkienGeoRenderState renderState) {
+        return textureFor(renderState);
     }
 
     @Override
