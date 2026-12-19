@@ -1,5 +1,16 @@
 # Tolkien Tweaks — Changelog
 
+- **Chapter three begins: Fires in the South, pages 3-1 to 3-11.** The West's line now has all eleven
+  pages after 2-11: Elrond sends the player to Aragorn, Guthwine at Mitheithel and Manwyn at Stoneyford;
+  the Watchers and dead stones hand over the Statue Rubbing and cracked Watcher's Heart; Narmos drops the
+  whole Stone Heart and Manwyn sets his charm; the Ancient Spirit gives the Watcher Token; Rurain ends
+  the chapter at the Moria dwarf camp. Pages use the standing and courage ladder only and add no coin or
+  XP. New places `mitheithel`, `stoneyford`, `watchers`, `deadstones` and `moriacamp` have names and
+  fallback countries. Five skins (`guthwine`, `manwyn`, `rurain`, `narmos`, `watcherspirit`) are copied
+  from the pack into `middle-earth/`. A player with the lasting `tolkienmobs:watcher_charm` tag passes
+  the watcher statues without `WATCHER_FEAR`, as with the Ring of Hope. `compileJava` and `runData`
+  exit 0; not seen in a world. Ground pins, body stands and named-skin renderers are still to do.
+
 - **Carn Dûm's vault doorway now stays open after page 2-9 is turned in.** The fall tag used to gate the
   old-save catch-up was removed when 2-9 left the book, so a player who killed the Warden and then turned
   in the page could still meet the blocked east entry. `Campaign` now sets a lasting

@@ -581,6 +581,43 @@ public final class Campaign extends SavedData {
     private static final String FIRE_CLOSING = "campaign.tolkienmobs.page.fire.closing";
 
     /**
+     * Chapter three - Fires in the South. The line leaves Rivendell for Mitheithel, Stoneyford and the
+     * Watchers at Moria's eastern gate. The three object chains hand over the rubbing, the cracked heart
+     * and the whole heart as each first page settles; Manwyn's charm is a lasting player tag, so the
+     * Watchers can be passed without a new item. Coin and experience stay as chapter two left them: the
+     * reference's purse is not copied, and the Watcher Token is the one reward item the chapter pays.
+     */
+    public static final String WATCHER_CHARM_TAG = "tolkienmobs:watcher_charm";
+    private static final String ARAGORN = "Aragorn";
+    private static final String GUTHWINE = "Guthwine";
+    private static final String MANWYN = "Manwyn";
+    private static final String RURAIN = "Rurain";
+    private static final String ARAGORN_TAG = "tolkienmobs:campaign_aragorn";
+    private static final String GUTHWINE_TAG = "tolkienmobs:campaign_guthwine";
+    private static final String MANWYN_TAG = "tolkienmobs:campaign_manwyn";
+    private static final String RURAIN_TAG = "tolkienmobs:campaign_rurain";
+    /** Target of 3-8, the one named sorcerer at Dol Guldur. */
+    static final String NARMOS = "Narmos";
+    static final String NARMOS_TAG = "tolkienmobs:campaign_narmos";
+    /** Target of 3-10, the one named spirit the Watchers send against the player. */
+    static final String SPIRIT_TARGET = "The Ancient Spirit";
+    static final String SPIRIT_TAG = "tolkienmobs:campaign_watcher_spirit";
+    private static final String MITHEITHEL_PLACE = "mitheithel";
+    private static final String STONEYFORD_PLACE = "stoneyford";
+    private static final String WATCHERS_PLACE = "watchers";
+    private static final String DEADSTONES_PLACE = "deadstones";
+    private static final String MORIACAMP_PLACE = "moriacamp";
+    private static final String WATCHERS_TARGET = Quest.placeTarget(WATCHERS_PLACE);
+    private static final String DEADSTONES_TARGET = Quest.placeTarget(DEADSTONES_PLACE);
+    private static final String RUBBING_TARGET = "tolkienmobs:item_writtenpaper";
+    private static final String CRACKEDHEART_TARGET = "tolkienmobs:item_watcherheart_cracked";
+    private static final String RUBBING_TITLE = "campaign.tolkienmobs.page.rubbing";
+    private static final String HEART_TITLE = "campaign.tolkienmobs.page.heart";
+    private static final String NARMOS_TITLE = "campaign.tolkienmobs.page.narmos";
+    private static final String NARMOSBACK_TITLE = "campaign.tolkienmobs.page.narmosback";
+    private static final String SPIRIT_TITLE = "campaign.tolkienmobs.page.spirit";
+
+    /**
      * The pages each front works through, and what they pay.
      * <p>
      * The standing written here is the notes' own figures at a tenth. Their ladder ran to five or ten
@@ -797,7 +834,63 @@ public final class Campaign extends SavedData {
                     // Withered Heath; the page is the front's last, and settling it leaves the line
                     // finished rather than pointing at a page that was never written.
                     new Page(Quest.Kind.HUNT, WIGHT_TARGET, 1, 120, 10,
-                            ELROND, ELROND, FIRE_TITLE, FIRE_PLACE, FIRE_CLOSING)
+                            ELROND, ELROND, FIRE_TITLE, FIRE_PLACE, FIRE_CLOSING),
+                    // 3-1 - Turning to the South I. Elrond sends the player to Aragorn in the Last Homely
+                    // House; the page is a conversation heard out at Aragorn's stand.
+                    new Page(Quest.Kind.DIALOGUE, Quest.personTarget(ARAGORN), 1, 50, 4,
+                            ELROND, ARAGORN, "campaign.tolkienmobs.page.south",
+                            "campaign.tolkienmobs.page.south.place",
+                            "campaign.tolkienmobs.page.south.closing"),
+                    // 3-2 - Cromhes and Moria. Aragorn sends the player to Guthwine at Mitheithel.
+                    new Page(Quest.Kind.DIALOGUE, Quest.personTarget(GUTHWINE), 1, 50, 4,
+                            ARAGORN, GUTHWINE, "campaign.tolkienmobs.page.mitheithel",
+                            "campaign.tolkienmobs.page.mitheithel.place",
+                            "campaign.tolkienmobs.page.mitheithel.closing"),
+                    // 3-3 - Against His Leader. Guthwine sends the player east to Manwyn at Stoneyford.
+                    new Page(Quest.Kind.DIALOGUE, Quest.personTarget(MANWYN), 1, 40, 4,
+                            GUTHWINE, MANWYN, "campaign.tolkienmobs.page.stoneyford",
+                            "campaign.tolkienmobs.page.stoneyford.place",
+                            "campaign.tolkienmobs.page.stoneyford.closing"),
+                    // 3-4 - Secrets of the Watchers I. Walk to the Watchers; settling hands over the
+                    // rubbing that 3-5 carries back to Manwyn.
+                    new Page(Quest.Kind.LOCATION, WATCHERS_TARGET, 1, 60, 5,
+                            MANWYN, "", RUBBING_TITLE, "campaign.tolkienmobs.page.rubbing.place",
+                            "campaign.tolkienmobs.page.rubbing.closing"),
+                    // 3-5 - Secrets of the Watchers II. Bring the Statue Rubbing back to Manwyn.
+                    new Page(Quest.Kind.FETCH, RUBBING_TARGET, 1, 30, 4,
+                            MANWYN, MANWYN, "campaign.tolkienmobs.page.rubbingback",
+                            "campaign.tolkienmobs.page.rubbingback.place",
+                            "campaign.tolkienmobs.page.rubbingback.closing"),
+                    // 3-6 - Heart of the Watchers I. Walk to the dead stones; settling hands over the
+                    // cracked heart that 3-7 carries back to Manwyn.
+                    new Page(Quest.Kind.LOCATION, DEADSTONES_TARGET, 1, 40, 4,
+                            MANWYN, "", HEART_TITLE, "campaign.tolkienmobs.page.heart.place",
+                            "campaign.tolkienmobs.page.heart.closing"),
+                    // 3-7 - Heart of the Watchers II. Bring the cracked Watcher's Heart back to Manwyn.
+                    new Page(Quest.Kind.FETCH, CRACKEDHEART_TARGET, 1, 60, 5,
+                            MANWYN, MANWYN, "campaign.tolkienmobs.page.heartback",
+                            "campaign.tolkienmobs.page.heartback.place",
+                            "campaign.tolkienmobs.page.heartback.closing"),
+                    // 3-8 - The Priest's Doom I. Hunt Narmos at Dol Guldur; settling hands over the whole
+                    // Stone Heart that 3-9 carries back to Manwyn.
+                    new Page(Quest.Kind.HUNT, NARMOS, 1, 90, 6,
+                            MANWYN, MANWYN, NARMOS_TITLE, "campaign.tolkienmobs.page.narmos.place",
+                            "campaign.tolkienmobs.page.narmos.closing"),
+                    // 3-9 - The Priest's Doom II. Bring the whole Stone Heart back to Manwyn, who puts
+                    // his charm on the player when he takes it.
+                    new Page(Quest.Kind.FETCH, "tolkienmobs:item_watcherheart", 1, 40, 4,
+                            MANWYN, MANWYN, NARMOSBACK_TITLE, "campaign.tolkienmobs.page.narmosback.place",
+                            "campaign.tolkienmobs.page.narmosback.closing"),
+                    // 3-10 - Challenging the Watcher. Hunt the Ancient Spirit at the Watchers with the charm.
+                    new Page(Quest.Kind.HUNT, SPIRIT_TARGET, 1, 90, 7,
+                            MANWYN, MANWYN, SPIRIT_TITLE, "campaign.tolkienmobs.page.spirit.place",
+                            "campaign.tolkienmobs.page.spirit.closing"),
+                    // 3-11 - Into the Darkness of Khazad-dum. Manwyn sends the player west to Rurain at the
+                    // dwarf camp inside Moria, where the line ends.
+                    new Page(Quest.Kind.DIALOGUE, Quest.personTarget(RURAIN), 1, 70, 6,
+                            MANWYN, RURAIN, "campaign.tolkienmobs.page.khazaddum",
+                            "campaign.tolkienmobs.page.khazaddum.place",
+                            "campaign.tolkienmobs.page.khazaddum.closing")
             )
     );
 
@@ -1299,6 +1392,11 @@ public final class Campaign extends SavedData {
         if (person.equalsIgnoreCase(BARACHEN)) return BARACHEN_PLACE;
         // Gimli keeps the hold rather than a camp, so a page naming him is pointed at Gundabad.
         if (person.equalsIgnoreCase(GIMLI)) return "gundabad";
+        // Chapter three's speakers each keep one stretch of ground.
+        if (person.equalsIgnoreCase(ARAGORN)) return SUMMON_PLACE;
+        if (person.equalsIgnoreCase(GUTHWINE)) return MITHEITHEL_PLACE;
+        if (person.equalsIgnoreCase(MANWYN)) return STONEYFORD_PLACE;
+        if (person.equalsIgnoreCase(RURAIN)) return MORIACAMP_PLACE;
         // A page may name a body at length - "Elrond Half-elven", "Barachen the scout" - and a needle
         // that gave up on the extra words would be no needle at all for that page.
         String short_ = person.toLowerCase(java.util.Locale.ROOT);
@@ -1310,6 +1408,10 @@ public final class Campaign extends SavedData {
         if (short_.contains(ELLADAN.toLowerCase(java.util.Locale.ROOT))) return THORENHAD_PLACE;
         if (short_.contains(BARACHEN.toLowerCase(java.util.Locale.ROOT))) return BARACHEN_PLACE;
         if (short_.contains(GIMLI.toLowerCase(java.util.Locale.ROOT))) return "gundabad";
+        if (short_.contains(ARAGORN.toLowerCase(java.util.Locale.ROOT))) return SUMMON_PLACE;
+        if (short_.contains(GUTHWINE.toLowerCase(java.util.Locale.ROOT))) return MITHEITHEL_PLACE;
+        if (short_.contains(MANWYN.toLowerCase(java.util.Locale.ROOT))) return STONEYFORD_PLACE;
+        if (short_.contains(RURAIN.toLowerCase(java.util.Locale.ROOT))) return MORIACAMP_PLACE;
         return null;
     }
 
@@ -1351,6 +1453,10 @@ public final class Campaign extends SavedData {
         if (lower.contains("barachen")) return BARACHEN_TAG;
         if (lower.contains("elrond")) return ELROND_TAG;
         if (lower.contains("legolas")) return LEGOLAS_TAG;
+        if (lower.contains("aragorn")) return ARAGORN_TAG;
+        if (lower.contains("guthwine")) return GUTHWINE_TAG;
+        if (lower.contains("manwyn")) return MANWYN_TAG;
+        if (lower.contains("rurain")) return RURAIN_TAG;
         return null;
     }
 
@@ -3614,6 +3720,9 @@ public final class Campaign extends SavedData {
         // Page 27's king. The page names a goblin and Ulmug is a goblin king, so an ordinary goblin is not
         // him by kind: the tag the hall put on him is what makes his death one of the fires' deaths.
         if (GOBLINS_TARGET.equals(quest.target())) return victim.entityTags().contains(GoblinCave.ULMUG_TAG);
+        // Chapter three's two named kills: Narmos at Dol Guldur and the Ancient Spirit at the Watchers.
+        if (NARMOS.equals(quest.target())) return victim.entityTags().contains(NARMOS_TAG);
+        if (SPIRIT_TARGET.equals(quest.target())) return victim.entityTags().contains(SPIRIT_TAG);
         return false;
     }
 
@@ -4501,6 +4610,14 @@ public final class Campaign extends SavedData {
                 // The Key-stone is the dwarves' and Gimli's to keep, so it goes back into a dwarf's hand once the
                 // stair it opened has been walked: the page that opened it is the last thing it is ever lent for.
                 if (DUGORIM_TARGET.equals(paid.target())) takeKeyStone(player);
+                // Chapter three's object chains: the first page hands over the thing the second carries back.
+                if (RUBBING_TITLE.equals(paid.title())) handOver(player, TolkienItems.ITEM_WRITTENPAPER.get(), 1);
+                if (HEART_TITLE.equals(paid.title())) handOver(player, TolkienItems.ITEM_WATCHERHEART_CRACKED.get(), 1);
+                if (NARMOS_TITLE.equals(paid.title())) handOver(player, TolkienItems.ITEM_WATCHERHEART.get(), 1);
+                // Manwyn's charm goes on once the whole heart is in his hands, and stays on the player.
+                if (NARMOSBACK_TITLE.equals(paid.title())) player.addTag(WATCHER_CHARM_TAG);
+                // The Watcher Token is the chapter's one reward item, paid when the Spirit is put down.
+                if (SPIRIT_TITLE.equals(paid.title())) handOver(player, TolkienItems.ITEM_WATCHERCOMPLETE.get(), 1);
                 // The lending is a sentence rather than an errand. Glorfindel says "take this" while he
                 // hears the report, so the stone has to be in the player's hand in that conversation -
                 // and it was not: the old rule handed it over when the survey it is lent for was taken,

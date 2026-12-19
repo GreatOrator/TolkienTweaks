@@ -224,6 +224,15 @@ public final class Places extends SavedData {
             // The High Fells of Rhudaur: the old tower set in the Misty Mountains' northern wall, named so a
             // traveller is told when they reach its snow shelf. The stone has nothing to say here.
             new Name("highfells", Alliance.WEST, false),
+            // Chapter three, Fires in the South: the Rangers' refuge at Mitheithel, the village of
+            // Stoneyford east of Moria, the Watchers at Moria's eastern gate, the dead stones between
+            // Stoneyford and Dol Guldur, and the dwarf camp inside Moria. Their pins land when the ground
+            // is scouted; until then the drawing places them in the countries below.
+            new Name("mitheithel", Alliance.WEST, false),
+            new Name("stoneyford", Alliance.WEST, false),
+            new Name("watchers", Alliance.WEST, false),
+            new Name("deadstones", Alliance.WEST, false),
+            new Name("moriacamp", Alliance.WEST, false),
             new Name("oldforest", null, false)
     );
 
@@ -260,7 +269,13 @@ public final class Places extends SavedData {
             // Carn Dûm is the capital of Angmar, and Angmar is a country the drawing already has.
             Map.entry("carndum", ArdaMap.Country.ANGMAR),
             // The High Fells sit in the northern Misty Mountains.
-            Map.entry("highfells", ArdaMap.Country.HITHAEGLIR));
+            Map.entry("highfells", ArdaMap.Country.HITHAEGLIR),
+            // Chapter three's fallback countries, used only until a scout pins the ground.
+            Map.entry("mitheithel", ArdaMap.Country.EREGION),
+            Map.entry("stoneyford", ArdaMap.Country.LORINAND),
+            Map.entry("watchers", ArdaMap.Country.HITHAEGLIR),
+            Map.entry("deadstones", ArdaMap.Country.MIRKWOOD_SPOOKY),
+            Map.entry("moriacamp", ArdaMap.Country.HITHAEGLIR));
 
     /**
      * The cell of the drawing a name the maps pinpoint is asked for in, as {column, row}.
