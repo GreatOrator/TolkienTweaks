@@ -1,5 +1,21 @@
 # Tolkien Tweaks — Changelog
 
+- **Stoneyford is rebuilt from the NBB New schematics, for its own look.** The 28 `NBB New Schematics`
+  and 20 `NBB Original Schematics` files under `Templates/schematics/` were scanned. They are 1.12
+  `.schematic` files whose metadata is gone (stairs, doors, torches, signs, buttons, levers, gates all
+  read default), so the new local `.build/nbb/convert.py` rebuilds those states from each block's
+  shape, trims each piece's ground pad, drops loose fragments, and repaints the 2012 stand-ins to the
+  town's materials: `snow_block` to white terracotta plaster, `sponge` to hay thatch, mixed woods to
+  oak, nether bricks to stone bricks, ice to glass, fire to campfire, lava to magma, pistons to oak
+  planks, end portal frames to emerald blocks, dragon eggs (lamp bases) to blackstone walls, and gold
+  blocks, diamond ore, obsidian, cobwebs and spawners dropped. `key_structures/stoneyford_village.nbt`
+  is now 148 × 46 × 88, 40,039 blocks, built by the local `tools/ch3_sites.py` from 19 NBB New pieces:
+  the church, town hall, forge, inn, three shops, apothecary, granary, small house, house, large house,
+  two hovels, guard tower, watchtower, well and two carts, with a walled town, west, east and south
+  gates, a main road, a south cross street, lampposts and benches. The `DOORWAYS` seat stays at the west
+  gate road `(0, 31, 0)`. Mitheithel is unchanged (the NBB set is town buildings, not a camp).
+  `compileJava` exits 0; preview looked at; not seen in a world yet.
+
 - **Stoneyford and Mitheithel have new ground templates for chapter three.** Both are built from the
   mod's own pieces by the local `tools/ch3_sites.py`, not captured from the old map: the old world's
   1.12 builds were scanned for layout only (Stoneyford as a walled village with a west gate road;
