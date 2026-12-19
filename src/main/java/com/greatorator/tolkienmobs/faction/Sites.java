@@ -473,6 +473,14 @@ public final class Sites extends SavedData {
      */
     public static final String MITHEITHEL_CAMP = "tolkienmobs:key_structures/mitheithel_camp";
     /**
+     * The dead stones, east of Stoneyford toward Dol Guldur: a short stretch of track with four lifeless
+     * watching-stones on low plinths either side and two plinths left broken, built new by
+     * {@code tools/ch3_sites.py}. Its way in is the track's west end at local (0, 7), on the file's bottom
+     * course. Page 3-6 walks to the place name {@code deadstones}; no pin is walked yet, so it is surveyed in
+     * Mirkwood Spooky until the owner pins it and the name together.
+     */
+    public static final String DEAD_STONES = "tolkienmobs:key_structures/dead_stones";
+    /**
      * The chapter's own buildings, which the world raises whether or not a page has named them.
      * <p>
      * A crag, the ruin the rider is found at and Elladan's own camp are ground the campaign cuts rather than
@@ -537,7 +545,8 @@ public final class Sites extends SavedData {
             // their fallback countries until the owner pins them, and carry no keeper yet: the chapter's own stands
             // are stood by Campaign. Each gets a travel stone named in STONE_NAMES beside its gate.
             new Scenery(STONEYFORD, Body.NONE),
-            new Scenery(MITHEITHEL_CAMP, Body.NONE));
+            new Scenery(MITHEITHEL_CAMP, Body.NONE),
+            new Scenery(DEAD_STONES, Body.NONE));
     /**
      * The country each landmark stands in, where the books put it rather than where the page was taken.
      * <p>
@@ -592,7 +601,8 @@ public final class Sites extends SavedData {
             Map.entry(OLD_MAN_WILLOW, ArdaMap.Country.OLD_FOREST),
             // Chapter three's fallback grounds, the same countries its place names fall back to until pins are walked.
             Map.entry(STONEYFORD, ArdaMap.Country.LORINAND),
-            Map.entry(MITHEITHEL_CAMP, ArdaMap.Country.EREGION));
+            Map.entry(MITHEITHEL_CAMP, ArdaMap.Country.EREGION),
+            Map.entry(DEAD_STONES, ArdaMap.Country.MIRKWOOD_SPOOKY));
     /**
      * The cell of the drawing a landmark the books pinpoint is asked for in, as {column, row}.
      * <p>
@@ -812,13 +822,13 @@ public final class Sites extends SavedData {
      * The castle and the arena are read from the lowest gap on their edge, which is the front step of both and
      * not something either template names; if one of them sits a layer off, its numbers are the line to fix.
      */
-    private static final Map<String, Seat> DOORWAYS = Map.of(
-            ELLADAN_CAMP, new Seat(0, SEAT_SINK, 8, 0, 1, Direction.NORTH),
-            BARACHENS_CAMP, new Seat(0, SEAT_SINK, 8, 0, 1, Direction.NORTH),
-            WOOD_RUIN, new Seat(0, SEAT_SINK, 5, 0, 0, Direction.NORTH),
-            WILD_TENT, new Seat(0, SEAT_SINK, 0, 3, 0, Direction.WEST),
-            BOSS_CASTLE, new Seat(0, SEAT_SINK, 31, 45, 2, Direction.SOUTH),
-            BOSS_ARENA, new Seat(0, SEAT_SINK, 0, 0, 1, Direction.WEST),
+    private static final Map<String, Seat> DOORWAYS = Map.ofEntries(
+            Map.entry(ELLADAN_CAMP, new Seat(0, SEAT_SINK, 8, 0, 1, Direction.NORTH)),
+            Map.entry(BARACHENS_CAMP, new Seat(0, SEAT_SINK, 8, 0, 1, Direction.NORTH)),
+            Map.entry(WOOD_RUIN, new Seat(0, SEAT_SINK, 5, 0, 0, Direction.NORTH)),
+            Map.entry(WILD_TENT, new Seat(0, SEAT_SINK, 0, 3, 0, Direction.WEST)),
+            Map.entry(BOSS_CASTLE, new Seat(0, SEAT_SINK, 31, 45, 2, Direction.SOUTH)),
+            Map.entry(BOSS_ARENA, new Seat(0, SEAT_SINK, 0, 0, 1, Direction.WEST)),
             // The shelter camp is an alcove cut into a rock outcrop, its mouth on the file's west face and its floor
             // the file's own bottom course. Measured from the mouth's own column, the sill comes down level with the
             // ground a player walks up to it on; seated by its highest column it stood a course or two proud of the
@@ -826,16 +836,17 @@ public final class Sites extends SavedData {
             // turned a quarter on 4 December 2026, when the owner sited the pair of caves in the northern massif and
             // wanted this one's way in facing west with the goblin door's: the box is 21 by 24 now, and the mouth's
             // own column - the block the old north face's door named - is 12 along the box from its corner.
-            SHELTER_CAMP, new Seat(0, SEAT_SINK, 0, 12, 0, Direction.WEST),
+            Map.entry(SHELTER_CAMP, new Seat(0, SEAT_SINK, 0, 12, 0, Direction.WEST)),
             // The hold mouth is the same shape: a face cut into a slope with its floor on the file's bottom course. The
             // gate is at x 14..19 of the face, its threshold on the file's north edge, so the sill is laid level with the
             // ground a player walks up to the gate on and the yard is dug back into the rise behind it.
-            GATH_WOR_HOLD, new Seat(0, 8, 16, 0, 0, Direction.NORTH),
+            Map.entry(GATH_WOR_HOLD, new Seat(0, 8, 16, 0, 0, Direction.NORTH)),
             // Stoneyford opens through the gap in its west wall, on the road at local (0, 31); the road is on the
             // file's bottom course, so the sill layer is nought. Mitheithel opens through the south gap in its fence
             // at local (25, 37), where its trail leaves the file's edge; its trail is also on the bottom course.
-            STONEYFORD, new Seat(0, SEAT_SINK, 0, 31, 0, Direction.WEST),
-            MITHEITHEL_CAMP, new Seat(0, SEAT_SINK, 25, 37, 0, Direction.SOUTH));
+            Map.entry(STONEYFORD, new Seat(0, SEAT_SINK, 0, 31, 0, Direction.WEST)),
+            Map.entry(MITHEITHEL_CAMP, new Seat(0, SEAT_SINK, 25, 37, 0, Direction.SOUTH)),
+            Map.entry(DEAD_STONES, new Seat(0, SEAT_SINK, 0, 7, 0, Direction.WEST)));
 
     /**
      * Buildings that stand exactly where their pin is, with the ground under them taken as it is found: no sampling
@@ -961,7 +972,8 @@ public final class Sites extends SavedData {
             Map.entry(BOSS_CASTLE, "Carn Dum"),
             Map.entry(BOSS_ARENA, "the arena under Carn Dum"),
             Map.entry(STONEYFORD, "Stoneyford"),
-            Map.entry(MITHEITHEL_CAMP, "Mitheithel"));
+            Map.entry(MITHEITHEL_CAMP, "Mitheithel"),
+            Map.entry(DEAD_STONES, "the dead stones"));
 
     /**
      * Stones that stand in every world with no building of the campaign's own underneath them: ground another hand

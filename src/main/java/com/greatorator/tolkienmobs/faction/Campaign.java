@@ -616,6 +616,14 @@ public final class Campaign extends SavedData {
     private static final String NARMOS_TITLE = "campaign.tolkienmobs.page.narmos";
     private static final String NARMOSBACK_TITLE = "campaign.tolkienmobs.page.narmosback";
     private static final String SPIRIT_TITLE = "campaign.tolkienmobs.page.spirit";
+    /** How far from a chapter-three ground its body is stood and kept, and how wide a place's name is drawn. */
+    private static final double SOUTH_REACH = 128.0D;
+    private static final int SOUTH_CIRCLE = 160;
+    /** Where Guthwine and Manwyn stand on their own ground, as offsets from its middle. */
+    private static final int[] GUTHWINE_STAND = {0, 4};
+    private static final int[] MANWYN_STAND = {2, 12};
+    /** Aragorn's own pin, when the owner walks the porch of the main house; the Departure mark until then. */
+    private static final String ARAGORN_PIN = "aragorn";
 
     /**
      * The pages each front works through, and what they pay.
@@ -2421,6 +2429,129 @@ public final class Campaign extends SavedData {
     }
 
     /**
+     * Stands Aragorn on the valley's own ground while chapter three's first page is in hand, to send the
+     * player south to Mitheithel and to hear of the errand afterwards. His post is the block the Departure
+     * scene stands him on, so he is one body at one mark rather than a second Aragorn a few paces away.
+     */
+    private static void keepAragorn(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        if (!carriesWordFor(player, ARAGORN) && !holdsOrTakes(player, ARAGORN)) return;
+        BlockPos seat = Pins.at(level, ARAGORN_PIN);
+        if (seat == null) seat = Pins.at(level, Departure.bodyPin("aragorn"));
+        if (seat == null) return;
+        if (seat.distToCenterSqr(player.position()) > VALLEY_REACH * VALLEY_REACH) return;
+        BlockPos post = floorNear(level, seat);
+        Entity keeper = keeperWith(level, ARAGORN_TAG);
+        if (keeper != null) {
+            if (post != null) recallKeeper(level, keeper, post, VALLEY_REACH, ARAGORN_TAG);
+            return;
+        }
+        BlockPos stand = post != null ? post : floorNear(level, seat, player);
+        if (stand == null) return;
+        stoodNamed(level, stand, ARAGORN, ARAGORN_TAG);
+    }
+
+    /** Stands Guthwine at the Rangers' refuge while he sends the player on east to Stoneyford. */
+    private static void keepGuthwine(ServerPlayer player) {
+        keepAtSite(player, GUTHWINE, GUTHWINE_TAG, MITHEITHEL_PLACE, Sites.MITHEITHEL_CAMP, GUTHWINE_STAND);
+    }
+
+    /** Stands Manwyn at Stoneyford while he hands the chapter's errands over and takes them back. */
+    private static void keepManwyn(ServerPlayer player) {
+        keepAtSite(player, MANWYN, MANWYN_TAG, STONEYFORD_PLACE, Sites.STONEYFORD, MANWYN_STAND);
+    }
+
+    /**
+     * Stands one of chapter three's folk at the build that is their ground while their page is the one the
+     * West is on or the one in the player's book. The build is raised by the world from its pin; the body is
+     * found by its tag and kept at its stand, or stood beside the player where the ground has not been raised.
+     */
+    private static void keepAtSite(ServerPlayer player, String name, String tag, String place, String structure,
+                                   int[] offset) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        if (!carriesWordFor(player, name) && !holdsOrTakes(player, name)) return;
+        Places.ensure(player, place, SOUTH_CIRCLE);
+        BlockPos middle = Sites.raisedAt(level, structure);
+        if (middle == null) return;
+        if (middle.distToCenterSqr(player.position()) > SOUTH_REACH * SOUTH_REACH) return;
+        BlockPos post = floorNear(level, middle.offset(offset[0], 0, offset[1]));
+        Entity keeper = keeperWith(level, tag);
+        if (keeper != null) {
+            if (post != null) recallKeeper(level, keeper, post, SOUTH_REACH, tag);
+            return;
+        }
+        BlockPos stand = post != null ? post : floorNear(level, middle.offset(offset[0], 0, offset[1]), player);
+        if (stand == null) return;
+        stoodNamed(level, stand, name, tag);
+    }
+
+    /**
+     * Stands Narmos in Dol Guldur while page 3-8 is carried and unfinished. He is the Oathbreaker body in
+     * his own skin, tagged so only his fall answers the page, and kept by tag so a reload stands no second
+     * one. A page already complete stands nobody: Narmos fell, and the page is carried back to Manwyn.
+     */
+    private static void keepNarmos(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        Quest page = carriedPage(player, NARMOS);
+        if (page == null || page.complete()) return;
+        BlockPos post = Marks.at(DolGuldur.NAME);
+        if (post == null) return;
+        if (post.distToCenterSqr(player.position()) > SOUTH_REACH * SOUTH_REACH) return;
+        BlockPos stand = floorNear(level, post);
+        Entity keeper = keeperWith(level, NARMOS_TAG);
+        if (keeper != null) {
+            if (stand != null) recallKeeper(level, keeper, stand, 32.0D, NARMOS_TAG);
+            return;
+        }
+        if (stand == null) return;
+        Entity entity = TolkienEntities.ENTITY_TTM_OATHBREAKER.get().create(level, EntitySpawnReason.EVENT);
+        if (!(entity instanceof Mob sorcerer)) return;
+        sorcerer.snapTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D,
+                level.getRandom().nextFloat() * 360.0F, 0.0F);
+        if (!level.noCollision(sorcerer)) return;
+        sorcerer.setPersistenceRequired();
+        sorcerer.addTag(NARMOS_TAG);
+        sorcerer.setCustomName(Component.literal(NARMOS).withStyle(ChatFormatting.DARK_PURPLE));
+        sorcerer.setCustomNameVisible(true);
+        sorcerer.setHomeTo(stand, 24);
+        if (level.addFreshEntity(sorcerer)) Keepers.remember(level, NARMOS_TAG, sorcerer);
+    }
+
+    /**
+     * Stands the Ancient Spirit at the Watchers while page 3-10 is carried and unfinished: the Barrow Wight
+     * body in its own skin, tagged so only its fall answers the page. The Watchers' name is the ground, and
+     * the spirit is stood at the middle of it, kept by tag so a reload stands no second one. A page already
+     * complete stands nothing: the spirit is down, and the player carries word of it back to Manwyn.
+     */
+    private static void keepSpirit(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) return;
+        Quest page = carriedPage(player, SPIRIT_TARGET);
+        if (page == null || page.complete()) return;
+        Places.Place watchers = Places.place(level, WATCHERS_PLACE);
+        if (watchers == null) watchers = Places.ensure(player, WATCHERS_PLACE, SOUTH_CIRCLE);
+        if (watchers == null || !watchers.dimension().equals(level.dimension())) return;
+        if (watchers.centre().distToCenterSqr(player.position()) > SOUTH_REACH * SOUTH_REACH) return;
+        BlockPos stand = floorNear(level, watchers.centre());
+        Entity keeper = keeperWith(level, SPIRIT_TAG);
+        if (keeper != null) {
+            if (stand != null) recallKeeper(level, keeper, stand, 32.0D, SPIRIT_TAG);
+            return;
+        }
+        if (stand == null) return;
+        Entity entity = TolkienEntities.ENTITY_TTM_BARROW.get().create(level, EntitySpawnReason.EVENT);
+        if (!(entity instanceof Mob spirit)) return;
+        spirit.snapTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D,
+                level.getRandom().nextFloat() * 360.0F, 0.0F);
+        if (!level.noCollision(spirit)) return;
+        spirit.setPersistenceRequired();
+        spirit.addTag(SPIRIT_TAG);
+        spirit.setCustomName(Component.literal(SPIRIT_TARGET).withStyle(ChatFormatting.DARK_PURPLE));
+        spirit.setCustomNameVisible(true);
+        spirit.setHomeTo(stand, 24);
+        if (level.addFreshEntity(spirit)) Keepers.remember(level, SPIRIT_TAG, spirit);
+    }
+
+    /**
      * Keeps page 2-8's border camps and castle-town garrison manned, and page 2-9's named keeper at Carn Dum's
      * gate, while those pages are carried. Each area is manned once per carrying of its page and remembered on
      * the player, so dead defenders are not stood again until the page is taken up afresh. The keeper is not
@@ -4030,6 +4161,13 @@ public final class Campaign extends SavedData {
         keepCarnDum(player);
         // Cuts the Warden's vault into the castle hall when the castle stands, and keeps its lock codes set.
         CarnDumKeep.ensure(player);
+        // Chapter three's bodies: Aragorn sends the player south, Guthwine and Manwyn keep the chapter's
+        // two grounds, and the priest and the spirit are stood for their two hunts.
+        keepAragorn(player);
+        keepGuthwine(player);
+        keepManwyn(player);
+        keepNarmos(player);
+        keepSpirit(player);
         // The seam between the chapters is walked rather than handed over: the note left at the end of
         // chapter one is answered at the courtyard, and the company leaving is what opens chapter two.
         Departure.tick(player);
