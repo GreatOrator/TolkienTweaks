@@ -1,25 +1,57 @@
+# Tolkien Tweaks — Mobs Edition
 
-Installation information
-=======
+Tolkien Tweaks adds the creatures, folk, places and quests of Middle-earth to Minecraft.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+This release is a **beta**. Chapter one and chapter two (*Last Refuge*) of the campaign are open and play from start to finish. Chapter three is in development and is closed in this build: the campaign book ends at chapter two's last page, page 2-11.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## Requirements
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+- Minecraft 26.1.2
+- NeoForge 26.1.2.116 or newer
+- Java 25
+- TerraBlender 26.1.2.0.3 or newer
+- Curios 15.0.0
+- GeckoLib 5.5.2
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+TerraBlender, Curios and GeckoLib are companion mods. The CurseForge app installs them with this mod. The CurseForge page lists them too, for players who install the jar by hand.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## What the mod adds
+
+- **Middle-earth's creatures.** Orcs, goblins, wargs, trolls, spiders, wights and other monsters, with bosses among them. The free folk and their villages stand beside them.
+- **The land of Arda.** A full dimension drawn from a map of Middle-earth, with its own countries, biomes, rivers and landmarks.
+- **A campaign.** The West's line runs through chapters one and two from a quest book: the herald's pages, the road, the halls, and the standing and courage that come with them.
+- **Blocks, items and trinkets.** Ammolite, mithril and morgul iron, backpacks, trinkets worn in Curios slots, silver and bronze coin, camo spawners and much more.
+- **Builds to find.** Villages, ruins, halls, camps and towns that rise in the world as a player comes near, with no command needed.
+
+## Installing
+
+**CurseForge app:** find *Tolkien Tweaks - Mobs Edition*, choose the Minecraft 26.1.2 version, and install. The app brings the companion mods with it.
+
+**By hand:** put this mod's jar and the companion mods for Minecraft 26.1.2 into your `mods` folder on a NeoForge 26.1.2.116 or newer installation.
+
+## Reporting bugs and feedback
+
+The beta is read by the author. Please report crashes, broken pages, builds that look wrong, or other problems at:
+
+https://github.com/GreatOrator/TolkienTweaks/issues
+
+Please attach `latest.log` and, if the game crashed, the crash report.
+
+## Building from source
+
+The project builds with Gradle and the NeoForge ModDev plugin. It needs Java 25.
+
+- `./gradlew compileJava -x createMinecraftArtifacts` compiles the mod.
+- `./gradlew runData` regenerates the data-driven resources (lang, models, tags, loot, recipes).
+- `./gradlew jar` builds the mod jar. It rolls the build number in `gradle.properties` up by one.
+- `./gradlew runClient` starts the development client.
+
+The mod metadata is `src/main/templates/META-INF/neoforge.mods.toml`; the build fills in its version and other values from `gradle.properties`.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
+
+## Credits
+
+Created by GreatOrator. Built on NeoForge, TerraBlender, Curios and GeckoLib. Middle-earth and its names belong to the Tolkien Estate; this is an unofficial fan project.

@@ -1,5 +1,15 @@
 # Tolkien Tweaks — Changelog
 
+- **Beta release prep: metadata, README, license and the 5.2 version.** `neoforge.mods.toml` is a clean
+  table now: the MDK example comments and placeholder URLs are gone, with the issue tracker and display
+  URL pointing at the GitHub repository, a `tolkienmobs.png` logo (the Middle-earth map) in the jar root,
+  and the `mod_description` in `gradle.properties` rewritten to say what the mod is. `README.md` replaces
+  the MDK template with the mod's own: requirements, companion mods, what it adds, install steps, where to
+  report bugs, build commands and credits. `LICENSE` adds the MIT text for GreatOrator. `build.gradle`
+  moves the version prefix to 5.2 and `gradle.properties` sets the build number to 2303, the count of
+  commits since the last release (`v4.3.635`, 28 October 2026), so the next jar is 5.2.2303.
+  `compileJava` exits 0; not seen in a world.
+
 - **Chapter three is gated off for the chapter-two beta.** The owner asked for a proper gate after chapter
   two. The West's line now ends at page 2-11: `Campaign.CHAPTER_THREE_OPEN` is `false`, so `westLine`
   cuts the eleven chapter-three pages (3-1 to 3-11) off the end of `PAGE_LINES` and the book has 36 pages
