@@ -90,6 +90,13 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
             Identifier.fromNamespaceAndPath(MODID, "textures/entity/middle-earth/");
     /** One identifier per name, so a nameplate is not turned into a texture path every frame. */
     private static final Map<String, Identifier> NAMED_BY_SLUG = new ConcurrentHashMap<>();
+    /**
+     * Files a named body's art is in when the owner gave it a name of its own. Aragorn's Rivendell skin
+     * is {@code middle-earth/aragorn-rivendell.png}: a body named Aragorn wears it when the file is
+     * there, and {@code middle-earth/aragorn.png}, the plain slug, stays the fallback for a pack that
+     * does not carry it yet.
+     */
+    private static final Map<String, String> NAMED_ALTERNATE = Map.of("aragorn", "aragorn-rivendell");
 
     /** What the pack held the last time each giver skin was asked for, dropped when resources reload. */
     private static final Map<Identifier, Boolean> GIVER_SKIN_PRESENT = new ConcurrentHashMap<>();
@@ -120,8 +127,8 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
         // and an Elf-lord's son is not a Ranger at a fire: the named file is asked for first, and the
         // Ranger's face is what a keeper nobody has drawn falls back to.
         if (renderState.campKeeper) {
-            Identifier own = namedGiverSkin(renderState.giverName);
-            if (own != null && skinIsLoaded(own, false)) return own;
+            Identifier own = loadedNamedSkin(renderState.giverName);
+            if (own != null) return own;
             if (skinIsLoaded(KEEPER, false)) return KEEPER;
         }
         // Asked before the variant and the weather: a giver's clothes are not a face and not a season.
@@ -129,8 +136,8 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
             // A herald with art of his own wears it, and his alliance's cloth is what he falls back
             // to. The named file is asked for quietly: not being there is the ordinary case, not a
             // fault worth a line in the log on every load.
-            Identifier own = namedGiverSkin(renderState.giverName);
-            if (own != null && skinIsLoaded(own, false)) return own;
+            Identifier own = loadedNamedSkin(renderState.giverName);
+            if (own != null) return own;
             Identifier giver = GIVER_BY_ALLIANCE[renderState.giverSkin];
             if (giver != null && skinIsLoaded(giver, true)) return giver;
         }
@@ -138,8 +145,8 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
         // already follow: Barliman Butterbur is the first of them, an ordinary townsman with art of his own. A name
         // nobody has drawn keeps the clothes of his folk, which is the ordinary state of a pack whose art arrives by
         // degrees - so a missing file is passed over in silence, as it is for every other named body.
-        Identifier own = namedGiverSkin(renderState.giverName);
-        if (own != null && skinIsLoaded(own, false)) return own;
+        Identifier own = loadedNamedSkin(renderState.giverName);
+        if (own != null) return own;
         Map<TolkienVariant, Identifier> byVariant = renderState.winter ? WINTER_LOCATION_BY_VARIANT : LOCATION_BY_VARIANT;
         return byVariant.get(renderState.variant);
     }
@@ -155,6 +162,24 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
         String slug = slugOf(name);
         if (slug.isEmpty()) return null;
         return NAMED_BY_SLUG.computeIfAbsent(slug, found -> NAMED_GIVER.withSuffix(found + ".png"));
+    }
+
+    /**
+     * The named skin the pack actually holds for a body, asking the owner's own file first and the plain
+     * slug second, or null when it holds neither.
+     */
+    @Nullable
+    private static Identifier loadedNamedSkin(String name) {
+        if (!name.isEmpty()) {
+            String alternate = NAMED_ALTERNATE.get(slugOf(name));
+            if (alternate != null) {
+                Identifier preferred = NAMED_BY_SLUG.computeIfAbsent(alternate,
+                        found -> NAMED_GIVER.withSuffix(found + ".png"));
+                if (skinIsLoaded(preferred, false)) return preferred;
+            }
+        }
+        Identifier own = namedGiverSkin(name);
+        return own != null && skinIsLoaded(own, false) ? own : null;
     }
 
     /**
