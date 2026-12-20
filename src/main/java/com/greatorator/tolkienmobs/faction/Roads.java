@@ -174,6 +174,12 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_1700_-1565_2376_-2930", Kind.WILD, false, at(1700, -1565),
                     at(2376, -2930), null, false),
 
+            /* Stoneyford */
+            new Named("tolkienmobs:roads/planned_8661_-635_8645_-507", Kind.WILD, false, at(8661, -635),
+                    at(8645, -507), null, false),
+            new Named("tolkienmobs:roads/planned_8576_-473_8418_-494", Kind.WILD, false, at(8576, -473),
+                    at(8418, -494), null, false),
+
             /* Great East Road */
             new Named("tolkienmobs:roads/planned_2376_-2930_3204_-2780", Kind.WILD, false, at(2376, -2930),
                     at(3204, -2780), null, false),
@@ -273,6 +279,8 @@ public final class Roads {
                     at(8560, -645), null, false),
             new Named("tolkienmobs:roads/planned_8560_-645_9230_-645", Kind.WILD, false, at(8560, -645),
                     at(9230, -645), null, false),
+
+            /* Stoneyford */
 
             /* Great South Road -> Mordor */
             new Named("tolkienmobs:roads/planned_8560_-645_7945_-49", Kind.WILD, false, at(8560, -645),
