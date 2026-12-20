@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.greatorator.tolkienmobs.entity.boss.DragonWightEntity;
 import com.greatorator.tolkienmobs.entity.boss.WitchKingEntity;
+import com.greatorator.tolkienmobs.entity.monster.FactionGuardEntity;
 import com.greatorator.tolkienmobs.entity.npc.DwarfEntity;
 import com.greatorator.tolkienmobs.init.TolkienEntities;
 import com.greatorator.tolkienmobs.init.TolkienItems;
@@ -599,6 +600,20 @@ public final class Campaign extends SavedData {
     /** Target of 3-8, the one named sorcerer at Dol Guldur. */
     static final String NARMOS = "Narmos";
     static final String NARMOS_TAG = "tolkienmobs:campaign_narmos";
+    /**
+     * The guards of Angmar that stand with Narmos. Every guard wears the shared tag, and each one also
+     * wears a slot tag that {@link Keepers} writes it down by, so a reload stands no second guard.
+     */
+    static final String NARMOS_GUARD_TAG = "tolkienmobs:campaign_narmos_guard";
+    private static final String NARMOS_GUARD_SLOT = "tolkienmobs:campaign_narmos_guard_";
+    /** Where the guards stand around Narmos's post, as offsets from his stand. */
+    private static final int[][] NARMOS_GUARD_STAND = {{3, 2}, {-3, 2}, {4, -2}};
+    /** Player tag that records the guards have been mustered for this carrying of page 3-8. */
+    private static final String NARMOS_GUARD_WAVE = "tolkienmobs:narmos_guards";
+    /** How far around Narmos's ground the page counts the guards that stand with him. */
+    private static final double NARMOS_ARENA = 64.0D;
+    /** The pin walked for Narmos's stand; it outranks the Dol Guldur mark once one is set. */
+    private static final String NARMOS_PIN = "narmos";
     /** Target of 3-10, the one named spirit the Watchers send against the player. */
     static final String SPIRIT_TARGET = "The Ancient Spirit";
     static final String SPIRIT_TAG = "tolkienmobs:campaign_watcher_spirit";
@@ -614,6 +629,7 @@ public final class Campaign extends SavedData {
     private static final String RUBBING_TITLE = "campaign.tolkienmobs.page.rubbing";
     private static final String HEART_TITLE = "campaign.tolkienmobs.page.heart";
     private static final String NARMOS_TITLE = "campaign.tolkienmobs.page.narmos";
+    private static final String NARMOS_GUARDS = "campaign.tolkienmobs.page.narmos.guards";
     private static final String NARMOSBACK_TITLE = "campaign.tolkienmobs.page.narmosback";
     private static final String SPIRIT_TITLE = "campaign.tolkienmobs.page.spirit";
     /** How far from a chapter-three ground its body is stood and kept, and how wide a place's name is drawn. */
@@ -2495,35 +2511,81 @@ public final class Campaign extends SavedData {
     }
 
     /**
-     * Stands Narmos in Dol Guldur while page 3-8 is carried and unfinished. He is the Oathbreaker body in
-     * his own skin, tagged so only his fall answers the page, and kept by tag so a reload stands no second
-     * one. A page already complete stands nobody: Narmos fell, and the page is carried back to Manwyn.
+     * Stands Narmos at Dol Guldur with his Angmar guards while page 3-8 is carried and unfinished. He is
+     * the Oathbreaker body in his own skin, tagged so only his fall and his guards' fall answer the page,
+     * and kept by tag so a reload stands no second one. His guards are Alliance Guards of the East,
+     * mustered once for each carrying of the page so a guard that falls stays down while the fight goes on.
+     * A page already complete stands nobody: Narmos fell, and the page is carried back to Manwyn.
      */
     private static void keepNarmos(ServerPlayer player) {
         if (!(player.level() instanceof ServerLevel level)) return;
         Quest page = carriedPage(player, NARMOS);
-        if (page == null || page.complete()) return;
-        BlockPos post = Marks.at(DolGuldur.NAME);
+        if (page == null || page.complete()) {
+            // A fresh carrying of the page musters the guards afresh.
+            player.removeTag(NARMOS_GUARD_WAVE);
+            return;
+        }
+        BlockPos post = narmosGround(level);
         if (post == null) return;
         if (post.distToCenterSqr(player.position()) > SOUTH_REACH * SOUTH_REACH) return;
         BlockPos stand = floorNear(level, post);
         Entity keeper = keeperWith(level, NARMOS_TAG);
         if (keeper != null) {
             if (stand != null) recallKeeper(level, keeper, stand, 32.0D, NARMOS_TAG);
-            return;
+        } else if (stand != null) {
+            Entity entity = TolkienEntities.ENTITY_TTM_OATHBREAKER.get().create(level, EntitySpawnReason.EVENT);
+            if (entity instanceof Mob sorcerer) {
+                sorcerer.snapTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D,
+                        level.getRandom().nextFloat() * 360.0F, 0.0F);
+                if (level.noCollision(sorcerer)) {
+                    sorcerer.setPersistenceRequired();
+                    sorcerer.addTag(NARMOS_TAG);
+                    sorcerer.setCustomName(Component.literal(NARMOS).withStyle(ChatFormatting.DARK_PURPLE));
+                    sorcerer.setCustomNameVisible(true);
+                    sorcerer.setHomeTo(stand, 24);
+                    if (level.addFreshEntity(sorcerer)) Keepers.remember(level, NARMOS_TAG, sorcerer);
+                }
+            }
         }
-        if (stand == null) return;
-        Entity entity = TolkienEntities.ENTITY_TTM_OATHBREAKER.get().create(level, EntitySpawnReason.EVENT);
-        if (!(entity instanceof Mob sorcerer)) return;
-        sorcerer.snapTo(stand.getX() + 0.5D, stand.getY(), stand.getZ() + 0.5D,
-                level.getRandom().nextFloat() * 360.0F, 0.0F);
-        if (!level.noCollision(sorcerer)) return;
-        sorcerer.setPersistenceRequired();
-        sorcerer.addTag(NARMOS_TAG);
-        sorcerer.setCustomName(Component.literal(NARMOS).withStyle(ChatFormatting.DARK_PURPLE));
-        sorcerer.setCustomNameVisible(true);
-        sorcerer.setHomeTo(stand, 24);
-        if (level.addFreshEntity(sorcerer)) Keepers.remember(level, NARMOS_TAG, sorcerer);
+        if (stand != null) keepNarmosGuards(level, player, stand);
+    }
+
+    /** Narmos's post: the pin walked for him while one stands, and the Dol Guldur mark before that. */
+    @Nullable
+    private static BlockPos narmosGround(ServerLevel level) {
+        BlockPos pin = Pins.at(level, NARMOS_PIN);
+        return pin != null ? pin : Marks.at(DolGuldur.NAME);
+    }
+
+    /**
+     * Musters Narmos's guards around his stand the first time the player comes near with page 3-8 carried.
+     * Each guard is written down against its own slot so a reload stands no second one, and the wave tag on
+     * the player keeps a guard that falls from being stood again until the page is carried afresh.
+     */
+    private static void keepNarmosGuards(ServerLevel level, ServerPlayer player, BlockPos stand) {
+        if (player.entityTags().contains(NARMOS_GUARD_WAVE)) return;
+        boolean complete = true;
+        for (int i = 0; i < NARMOS_GUARD_STAND.length; i++) {
+            String slot = NARMOS_GUARD_SLOT + i;
+            if (keeperWith(level, slot) != null) continue;
+            BlockPos around = stand.offset(NARMOS_GUARD_STAND[i][0], 0, NARMOS_GUARD_STAND[i][1]);
+            if (!level.hasChunkAt(around)) return;
+            BlockPos post = floorNear(level, around);
+            if (post == null) { complete = false; continue; }
+            Entity entity = TolkienEntities.ENTITY_TTM_FACTIONGUARD.get().create(level, EntitySpawnReason.EVENT);
+            if (!(entity instanceof FactionGuardEntity guard)) { complete = false; continue; }
+            guard.setAlliance(Alliance.EAST);
+            guard.snapTo(post.getX() + 0.5D, post.getY(), post.getZ() + 0.5D,
+                    level.getRandom().nextFloat() * 360.0F, 0.0F);
+            if (!level.noCollision(guard)) { complete = false; continue; }
+            guard.setPersistenceRequired();
+            guard.addTag(NARMOS_GUARD_TAG);
+            guard.addTag(slot);
+            guard.setHomeTo(post, 24);
+            if (level.addFreshEntity(guard)) Keepers.remember(level, slot, guard);
+            else complete = false;
+        }
+        if (complete) player.addTag(NARMOS_GUARD_WAVE);
     }
 
     /**
@@ -3871,7 +3933,9 @@ public final class Campaign extends SavedData {
      * <p>
      * A hunt is normally answered by a kind of mob, read off the target id. The Wood-troll's page names
      * a creature instead, so the tag is the whole of the test: the campaign put it on the one body it
-     * stood up, and a troll met in a cave is a troll rather than the page's quarry.
+     * stood up, and a troll met in a cave is a troll rather than the page's quarry. Narmos's page asks for
+     * him and the guards of Angmar that stand with him together, so his fall answers it only when no
+     * guard of his is left standing (see {@link #narmosFallen}).
      */
     public static boolean namesBody(Quest quest, Entity victim) {
         if (quest.kind() != Quest.Kind.HUNT) return false;
@@ -3880,9 +3944,28 @@ public final class Campaign extends SavedData {
         // him by kind: the tag the hall put on him is what makes his death one of the fires' deaths.
         if (GOBLINS_TARGET.equals(quest.target())) return victim.entityTags().contains(GoblinCave.ULMUG_TAG);
         // Chapter three's two named kills: Narmos at Dol Guldur and the Ancient Spirit at the Watchers.
-        if (NARMOS.equals(quest.target())) return victim.entityTags().contains(NARMOS_TAG);
+        if (NARMOS.equals(quest.target())) return narmosFallen(victim);
         if (SPIRIT_TARGET.equals(quest.target())) return victim.entityTags().contains(SPIRIT_TAG);
         return false;
+    }
+
+    /**
+     * Whether this death leaves Narmos and all his guards down.
+     * <p>
+     * Page 3-8 asks for the sorcerer and the guards of Angmar that stand with him: a guard's fall is a
+     * kill the page counts, and the last of them answers the page as Narmos's own fall does. The search is
+     * over the ground around Narmos's post rather than around the body, so kiting one of them away does not
+     * settle a fight that still has a guard standing.
+     */
+    private static boolean narmosFallen(Entity victim) {
+        if (!victim.entityTags().contains(NARMOS_TAG) && !victim.entityTags().contains(NARMOS_GUARD_TAG)) return false;
+        if (!(victim.level() instanceof ServerLevel level)) return false;
+        BlockPos ground = narmosGround(level);
+        AABB arena = new AABB(ground != null ? ground : victim.blockPosition()).inflate(NARMOS_ARENA);
+        List<? extends Entity> standing = level.getEntitiesOfClass(Entity.class, arena,
+                other -> other != victim && other.isAlive()
+                        && (other.entityTags().contains(NARMOS_TAG) || other.entityTags().contains(NARMOS_GUARD_TAG)));
+        return standing.isEmpty();
     }
 
     /**
@@ -3913,11 +3996,16 @@ public final class Campaign extends SavedData {
      * than after. It is a line and not a second counter because the count is one count - the king is one of
      * the six, and a page that showed five goblins and a king separately would be asking for two things
      * where the chapter asks for one.
+     * <p>
+     * Page 3-8 uses the same line for its guards: the count is one kill, and the leaf says under it that
+     * the guards of Angmar standing with Narmos must fall too.
      */
     @Nullable
     public static Component aside(Quest quest) {
-        if (quest.kind() != Quest.Kind.HUNT || !GOBLINS_TARGET.equals(quest.target())) return null;
-        return Component.translatable(GOBLINS_KING);
+        if (quest.kind() != Quest.Kind.HUNT) return null;
+        if (GOBLINS_TARGET.equals(quest.target())) return Component.translatable(GOBLINS_KING);
+        if (NARMOS.equals(quest.target())) return Component.translatable(NARMOS_GUARDS);
+        return null;
     }
 
     /**
