@@ -622,6 +622,9 @@ public final class Campaign extends SavedData {
     /** Where Guthwine and Manwyn stand on their own ground, as offsets from its middle. */
     private static final int[] GUTHWINE_STAND = {0, 4};
     private static final int[] MANWYN_STAND = {2, 12};
+    /** The pins the owner walked for each stand; a pin outranks the middle offset wherever one stands. */
+    private static final String GUTHWINE_PIN = "guthwine";
+    private static final String MANWYN_PIN = "manwyn";
     /** Aragorn's own pin, when the owner walks the porch of the main house; the Departure mark until then. */
     private static final String ARAGORN_PIN = "aragorn";
 
@@ -2453,12 +2456,13 @@ public final class Campaign extends SavedData {
 
     /** Stands Guthwine at the Rangers' refuge while he sends the player on east to Stoneyford. */
     private static void keepGuthwine(ServerPlayer player) {
-        keepAtSite(player, GUTHWINE, GUTHWINE_TAG, MITHEITHEL_PLACE, Sites.MITHEITHEL_CAMP, GUTHWINE_STAND);
+        keepAtSite(player, GUTHWINE, GUTHWINE_TAG, MITHEITHEL_PLACE, Sites.MITHEITHEL_CAMP, GUTHWINE_PIN,
+                GUTHWINE_STAND);
     }
 
     /** Stands Manwyn at Stoneyford while he hands the chapter's errands over and takes them back. */
     private static void keepManwyn(ServerPlayer player) {
-        keepAtSite(player, MANWYN, MANWYN_TAG, STONEYFORD_PLACE, Sites.STONEYFORD, MANWYN_STAND);
+        keepAtSite(player, MANWYN, MANWYN_TAG, STONEYFORD_PLACE, Sites.STONEYFORD, MANWYN_PIN, MANWYN_STAND);
     }
 
     /**
@@ -2467,20 +2471,23 @@ public final class Campaign extends SavedData {
      * found by its tag and kept at its stand, or stood beside the player where the ground has not been raised.
      */
     private static void keepAtSite(ServerPlayer player, String name, String tag, String place, String structure,
-                                   int[] offset) {
+                                   String pin, int[] offset) {
         if (!(player.level() instanceof ServerLevel level)) return;
         if (!carriesWordFor(player, name) && !holdsOrTakes(player, name)) return;
         Places.ensure(player, place, SOUTH_CIRCLE);
         BlockPos middle = Sites.raisedAt(level, structure);
         if (middle == null) return;
         if (middle.distToCenterSqr(player.position()) > SOUTH_REACH * SOUTH_REACH) return;
-        BlockPos post = floorNear(level, middle.offset(offset[0], 0, offset[1]));
+        // The stand the owner walked is the block itself; the middle offset is the answer only until one is pinned.
+        BlockPos walked = Pins.at(level, pin);
+        BlockPos written = walked != null ? walked : middle.offset(offset[0], 0, offset[1]);
+        BlockPos post = floorNear(level, written);
         Entity keeper = keeperWith(level, tag);
         if (keeper != null) {
             if (post != null) recallKeeper(level, keeper, post, SOUTH_REACH, tag);
             return;
         }
-        BlockPos stand = post != null ? post : floorNear(level, middle.offset(offset[0], 0, offset[1]), player);
+        BlockPos stand = post != null ? post : floorNear(level, written, player);
         if (stand == null) return;
         stoodNamed(level, stand, name, tag);
     }

@@ -445,6 +445,14 @@ public final class Pins extends SavedData {
             // west. `Campaign.keepAragorn` reads this key for chapter three's first page and falls back to the
             // Departure mark at 6,509, 158, -3,716 only where no such pin stands.
             Map.entry("aragorn", new BlockPos(6862, 249, -3568)),
+            // Guthwine's stand in Mitheithel's camp, walked by the owner on 20 December 2026: the air block at
+            // 4,895, 130, -4,023, two east and one south of the camp's middle, over coarse dirt at 129 in the
+            // camp's own yard. `Campaign.keepAtSite` reads this pin before the stand offset {0, 4}.
+            Map.entry("guthwine", new BlockPos(4895, 130, -4023)),
+            // Manwyn's stand in Stoneyford, walked by the owner on 20 December 2026: the air block at
+            // 8,615, 150, -434, the apothecary's raised floor in the town's south-west quarter (the planks are
+            // at 149). `Campaign.keepAtSite` reads this pin before the stand offset {2, 12}.
+            Map.entry("manwyn", new BlockPos(8615, 150, -434)),
             // Mitheithel, the hidden Ranger refuge of the South Downs, pinned on 20 December 2026 from the owner's
             // point at 4,928, 130, -4,031. Read back out of the Chapter 2 save: the Eregion wood there is dense
             // canopy (1,889 of the 1,900 footprint columns have a crown over them, tops to 145) on ground that falls

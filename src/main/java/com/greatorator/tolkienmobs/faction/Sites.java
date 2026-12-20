@@ -25,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -1058,6 +1059,29 @@ public final class Sites extends SavedData {
     public static final String KEEPER_TAG = "tolkienmobs:camp_keeper";
     /** The tag a camp's ordinary folk wear, so a visit tops the fire's company up rather than doubling it. */
     public static final String CAMP_FOLK_TAG = "tolkienmobs:camp_folk";
+    /**
+     * The tag a Ranger of the North wears, so the human renderer draws him in the ranger skin without making him a
+     * camp's keeper: a body of Mitheithel's company is one of the Rangers who mind the refuge, not a man at a fire.
+     */
+    public static final String RANGER_TAG = "tolkienmobs:ranger";
+    /**
+     * The ordinary people a built place keeps around its streets and its yard: Stoneyford's townsfolk, a dozen Men
+     * of the village, and the six Rangers who mind Mitheithel's camp. Counted and topped up by tag each time the
+     * place is built or dressed, the way Bree's people are, so a visit tops them up and never doubles them.
+     * <p>
+     * {@code edge} is how far inside the footprint a body is stood, clear of the wall or the fence; {@code lift} is
+     * the highest course over the base ground it may be stood on, so Stoneyford's people stay on the street at the
+     * ground course (the building floors are a course higher) while Mitheithel's may also take the camp's raised pad.
+     */
+    private record Company(String tag, int want, int edge, int lift, boolean ranger) {
+    }
+    private static final Map<String, Company> COMPANIES = Map.of(
+            STONEYFORD, new Company("tolkienmobs:stoneyford_folk", 12, 4, 1, false),
+            MITHEITHEL_CAMP, new Company("tolkienmobs:mitheithel_rangers", 6, 3, 2, true));
+    /** How far from its own stand one of a place's people may wander, in blocks. */
+    private static final int COMPANY_HOME = 16;
+    /** How many columns are tried for one place's people before a pass gives up, so a wood cannot stall a tick. */
+    private static final int COMPANY_TRIES = 400;
     /** The tag the animal left at the ruin wears, so a second visit does not leave a second one. */
     public static final String BODY_TAG = "tolkienmobs:fallen_steed";
     /** How close to a camp's fire another keeper counts as already minding it, in blocks. */
@@ -2215,6 +2239,7 @@ public final class Sites extends SavedData {
         if (body == Body.KEEPER) standKeeper(level, corner, size, seat, site.structure());
         if (body == Body.STEED) standSteed(level, corner, size, seat, site.structure());
         stoneAt(level, corner, size, seat, site.structure(), player);
+        people(level, corner, size, site.structure());
     }
 
     /**
@@ -3703,6 +3728,7 @@ public final class Sites extends SavedData {
         if (body == Body.KEEPER) standKeeper(level, corner, size, seat, site.structure());
         if (body == Body.STEED) standSteed(level, corner, size, seat, site.structure());
         stoneAt(level, corner, size, seat, site.structure(), player);
+        people(level, corner, size, site.structure());
     }
 
     /**
@@ -5001,6 +5027,58 @@ public final class Sites extends SavedData {
                 ? beside
                 : level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, beside);
         Stones.stone(level, spot, name, player);
+    }
+
+    /**
+     * Tops a place's own people up to their number: Stoneyford's dozen townsfolk on its streets and the six Rangers
+     * in Mitheithel's yard.
+     * <p>
+     * A spot is a column of the base ground under open air - not a wall, a roof or a building's raised floor - and
+     * nobody is stood in a block a living body already fills. Bodies are counted by their own tag in a box round
+     * the footprint so a wanderer is still the place's, and no chunk is asked for: a column the level does not
+     * hold is passed over. Each is homed where it was put and given a face of its own off the folk's sheet, which
+     * is what makes a dozen of them a town's people rather than one person twelve times.
+     */
+    private static void people(ServerLevel level, BlockPos corner, Vec3i size, String structure) {
+        Company company = COMPANIES.get(structure);
+        if (company == null) return;
+        AABB area = new AABB(corner.getX(), corner.getY(), corner.getZ(),
+                corner.getX() + size.getX(), corner.getY() + size.getY(), corner.getZ() + size.getZ());
+        int standing = level.getEntities((Entity) null, area.inflate(COMPANY_HOME),
+                body -> body.entityTags().contains(company.tag())).size();
+        RandomSource random = level.getRandom();
+        int stood = 0;
+        for (int tries = 0; standing + stood < company.want() && tries < COMPANY_TRIES; tries++) {
+            int x = random.nextInt(corner.getX() + company.edge(), corner.getX() + size.getX() - company.edge());
+            int z = random.nextInt(corner.getZ() + company.edge(), corner.getZ() + size.getZ() - company.edge());
+            BlockPos spot = null;
+            for (int up = 1; up <= company.lift() && spot == null; up++) {
+                BlockPos feet = new BlockPos(x, corner.getY() + up, z);
+                if (!level.hasChunkAt(feet)) continue;
+                if (!level.getBlockState(feet).isAir() || !level.getBlockState(feet.above()).isAir()) continue;
+                if (level.getBlockState(feet.below()).isSolid()) spot = feet;
+            }
+            if (spot == null) continue;
+            BlockPos where = spot;
+            if (!level.getEntities((Entity) null, new AABB(where),
+                    found -> found instanceof LivingEntity).isEmpty()) continue;
+            if (standPerson(level, where, company, area)) stood++;
+        }
+    }
+
+    /** Stands one of a place's ordinary people, homed to the spot and given a face of its own. */
+    private static boolean standPerson(ServerLevel level, BlockPos spot, Company company, AABB around) {
+        Entity entity = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
+        if (!(entity instanceof Mob person)) return false;
+        person.snapTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D,
+                level.getRandom().nextFloat() * 360.0F, 0.0F);
+        if (!level.noCollision(person)) return false;
+        person.setPersistenceRequired();
+        person.addTag(company.tag());
+        if (company.ranger()) person.addTag(RANGER_TAG);
+        person.setHomeTo(spot, COMPANY_HOME);
+        if (person instanceof TolkienVillagerEntity folk) Faces.spread(folk, around);
+        return level.addFreshEntity(person);
     }
 
     /** Whether one of the mod's folk is standing within sight of the player, which a camp always has. */

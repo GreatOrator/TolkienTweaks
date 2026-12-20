@@ -104,7 +104,10 @@ public class HumanEntity extends TolkienVillagerEntity implements GeoEntity {
             if (skin != this.giverSkin()) {
                 this.setGiverSkin(skin);
             }
-            boolean keeper = this.entityTags().contains(Sites.KEEPER_TAG);
+            // A Ranger of the North wears the ranger skin the keeper file draws: the tag says so without
+            // making him a camp's keeper.
+            boolean keeper = this.entityTags().contains(Sites.KEEPER_TAG)
+                    || this.entityTags().contains(Sites.RANGER_TAG);
             if (keeper != this.isCampKeeper()) {
                 this.setCampKeeper(keeper);
             }
