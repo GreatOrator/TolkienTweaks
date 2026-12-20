@@ -438,7 +438,20 @@ public final class Pins extends SavedData {
             // the air block he stood in at 6,862, 249, -3,568 over the quartz floor at 6,862, 248, -3,568, looking
             // west. `Campaign.keepAragorn` reads this key for chapter three's first page and falls back to the
             // Departure mark at 6,509, 158, -3,716 only where no such pin stands.
-            Map.entry("aragorn", new BlockPos(6862, 249, -3568))
+            Map.entry("aragorn", new BlockPos(6862, 249, -3568)),
+            // Mitheithel, the hidden Ranger refuge of the South Downs, pinned on 20 December 2026 from the owner's
+            // point at 4,928, 130, -4,031. Read back out of the Chapter 2 save: the Eregion wood there is dense
+            // canopy (1,889 of the 1,900 footprint columns have a crown over them, tops to 145) on ground that falls
+            // gently south, 128..130 under the camp and 127..131 across the twelve-block ring, all grass, coarse
+            // dirt and a flat stone outcrop, with no water. The flattest 50 x 38 footprint within 72 blocks of the
+            // owner's point has a relief of two blocks, here 36 blocks west of it: corner 4,868, -4,043, centre
+            // 4,893, -4,024, south gate at 4,893, -4,006. The y is the base course the doorway seat puts the camp's
+            // ground on (the gate's own ground, two under the highest column of the footprint). The camp is an
+            // ordinary scenery build on the camp drape's dome, so the canopy stays over it.
+            Map.entry(Sites.MITHEITHEL_CAMP, new BlockPos(4868, 128, -4043)),
+            // Mitheithel's name, at the middle of its footprint - 25 east and 19 south of the corner, on the
+            // camp's own ground.
+            Map.entry("mitheithel", new BlockPos(4893, 128, -4024))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

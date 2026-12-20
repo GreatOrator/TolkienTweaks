@@ -468,8 +468,12 @@ public final class Sites extends SavedData {
      * Mitheithel, the hidden Ranger refuge of the South Downs. Built the same way by {@code tools/ch3_sites.py} from
      * the mod's own pieces: 50 by 9 by 38 on a grass, podzol and coarse-dirt base, with Elladan's cut camp in the
      * middle, two wild tents turned to face it, a dirt trail from the south gate, a spruce-fence ring with log posts
-     * and lanterns, and a small supply pile. Its way in is the south gate at local (25, 37). No pin is walked yet:
-     * until one is, it is surveyed in Eregion, the country in {@code Places.CANON}.
+     * and lanterns, and a small supply pile. Its way in is the south gate at local (25, 37). The owner walked the
+     * Eregion wood at 4,928, 130, -4,031 on 20 December 2026, and the flattest 50 x 38 footprint within 72 blocks
+     * of that point - two blocks of relief over the camp and four over its twelve-block ring, 36 blocks west of
+     * him - is the pin: corner 4,868, -4,043, centre 4,893, -4,024, gate 4,893, -4,006. It is an ordinary camp in
+     * {@link #SCENERY}, so {@link #sweep} dresses it with the camp declaration and the dome inside cut, and the
+     * wood's canopy stays over it.
      */
     public static final String MITHEITHEL_CAMP = "tolkienmobs:key_structures/mitheithel_camp";
     /**
@@ -541,9 +545,10 @@ public final class Sites extends SavedData {
             // The High Fells, embedded in the Misty Mountains' wall at the owner's walk of 18 December 2026: raised
             // from its pin in every world, keeping the mountain round it and carrying no keeper, animal or stone.
             new Scenery(HIGH_FELLS, Body.NONE),
-            // Chapter three's own two grounds. Both are built from the mod's own house and camp templates, stand in
-            // their fallback countries until the owner pins them, and carry no keeper yet: the chapter's own stands
-            // are stood by Campaign. Each gets a travel stone named in STONE_NAMES beside its gate.
+            // Chapter three's own grounds. Each is built from the mod's own house and camp templates, stands in its
+            // fallback country until pinned (Stoneyford and Mitheithel are pinned; the dead stones are not yet), and
+            // carries no keeper yet: the chapter's own stands are stood by Campaign. Each gets a travel stone named
+            // in STONE_NAMES beside its gate.
             new Scenery(STONEYFORD, Body.NONE),
             new Scenery(MITHEITHEL_CAMP, Body.NONE),
             new Scenery(DEAD_STONES, Body.NONE));
