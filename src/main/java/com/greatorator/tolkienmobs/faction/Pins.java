@@ -432,8 +432,14 @@ public final class Pins extends SavedData {
             // put leaves in the ring. The y is the base course the seat puts the town's own ground on.
             Map.entry(Sites.STONEYFORD, new BlockPos(8579, 143, -504)),
             // Stoneyford's name, at the middle of its footprint - 74 east and 44 south of the corner, on the
-            // village's own ground. The name is in Places.TOWNS, so the town's banner is drawn round this block.
+            // village's own ground. The owner finalized the town's arrival block on 20 December 2026 as
+            // 8,646, 144, -502, inside the north gate; that is `Marks.VISITED` `stoneyford`, which outranks
+            // this pin for /tmtp and the banner, so this stands only where no mark is read.
             Map.entry("stoneyford", new BlockPos(8653, 143, -460)),
+            // Stoneyford's milestone, finalized by the owner on 20 December 2026: 8,651, 143, -509, five north
+            // of the north wall on the town's approach. The column's own top is mud at 143, so `Sites.stoneAt`
+            // stands the stone in the air over it, at 8,651, 144, -509, in every world.
+            Map.entry(Sites.STONEYFORD + ".stone", new BlockPos(8651, 143, -509)),
             // Aragorn's stand on the porch of the main house in Rivendell, walked by the owner on 19 December 2026:
             // the air block he stood in at 6,862, 249, -3,568 over the quartz floor at 6,862, 248, -3,568, looking
             // west. `Campaign.keepAragorn` reads this key for chapter three's first page and falls back to the
@@ -450,8 +456,14 @@ public final class Pins extends SavedData {
             // ordinary scenery build on the camp drape's dome, so the canopy stays over it.
             Map.entry(Sites.MITHEITHEL_CAMP, new BlockPos(4868, 128, -4043)),
             // Mitheithel's name, at the middle of its footprint - 25 east and 19 south of the corner, on the
-            // camp's own ground.
-            Map.entry("mitheithel", new BlockPos(4893, 128, -4024))
+            // camp's own ground. The owner finalized the camp's arrival block on 20 December 2026 as
+            // 4,894, 129, -4005, the air block outside the south gate where the road ends; that is
+            // `Marks.VISITED` `mitheithel`, which outranks this pin for /tmtp and the banner.
+            Map.entry("mitheithel", new BlockPos(4893, 128, -4024)),
+            // Mitheithel's milestone, finalized by the owner on 20 December 2026: 4,892, 129, -4004, the block
+            // beside the south gate the camp's own stone already took in the Chapter 2 save (grass at 128 under
+            // a milestone facing south). Pinned so every world stands it on the block the owner walked.
+            Map.entry(Sites.MITHEITHEL_CAMP + ".stone", new BlockPos(4892, 129, -4004))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

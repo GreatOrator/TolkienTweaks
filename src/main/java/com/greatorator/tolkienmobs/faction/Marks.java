@@ -114,7 +114,17 @@ public final class Marks {
             Map.entry(Sites.HIGH_FELLS, new BlockPos(7016, 275, -5423)),
             // Carn Dum town, walked by the owner on 18 December 2026 at 4,240, 147, -7,889 inside the castle town.
             // The place name, its banner and `/tmtp carndum` arrive here; the old apron pin still stands the garrison.
-            Map.entry("carndum", new BlockPos(4240, 147, -7889))
+            Map.entry("carndum", new BlockPos(4240, 147, -7889)),
+            // Stoneyford and Mitheithel, finalized by the owner on 20 December 2026. Stoneyford's is the air
+            // block inside its north gate, 8,646, 144, -502, over the town road's cobblestone at 143: the block
+            // the road from the east-west road comes in on. Mitheithel's is the air block outside its south
+            // gate, 4,894, 129, -4005, over coarse dirt at 128: the block the road planned_5205_-4014_4894_-4005
+            // ends on. Both are written under the place's name and under the build's template, the way Gloin's
+            // camp is, and outrank the name pins for Places and /tmtp; the pins keep planting the builds.
+            Map.entry("stoneyford", new BlockPos(8646, 144, -502)),
+            Map.entry(Sites.STONEYFORD, new BlockPos(8646, 144, -502)),
+            Map.entry("mitheithel", new BlockPos(4894, 129, -4005)),
+            Map.entry(Sites.MITHEITHEL_CAMP, new BlockPos(4894, 129, -4005))
     ));
 
     private Marks() {
