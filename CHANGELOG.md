@@ -25,6 +25,10 @@ in place of `untree`, so a standing town's re-dress never takes off what a playe
 is unchanged at 12 blocks, inside the owner's 16-block limit. `compileJava` exits 0; not seen in a world -
 a town already raised keeps its leftovers until it is raised again.
 
+### Fixed
+
+- **Stoneyford's buildings stand one course higher on their base, and the soul-fire lamps lose their jigsaw block.** Every piece pasted into `key_structures/stoneyford_village.nbt` - the 19 NBB buildings, the well, the two carts, the six soul-fire lampposts and the three benches - now sits one block above the template's own ground course instead of flush in it, so the pieces stand over the town's base grass (148 x 47 x 88, 43,540 blocks); the hand-built walls, gates, roads and base ground are unchanged. The mod's `village/decor/lamppost_2.nbt` carries a `minecraft:jigsaw` block under its blackstone pillar as a placement socket; `tools/ch3_sites.py` now replaces that socket with polished blackstone bricks in every lamppost it pastes, so both `stoneyford_village.nbt` (six lampposts) and `mitheithel_camp.nbt` (two lampposts) hold no jigsaw block. `dead_stones.nbt` is unchanged. Not seen in a world; a town already standing in a save keeps its old blocks until it is raised again.
+
 ## [5.2.2303] - 2026-12-19
 
 ### Added
