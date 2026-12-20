@@ -606,8 +606,11 @@ public final class Campaign extends SavedData {
      */
     static final String NARMOS_GUARD_TAG = FactionGuardEntity.NARMOS_GUARD_TAG;
     private static final String NARMOS_GUARD_SLOT = "tolkienmobs:campaign_narmos_guard_";
-    /** Where the guards stand around Narmos's post, as offsets from his stand. */
-    private static final int[][] NARMOS_GUARD_STAND = {{3, 2}, {-3, 2}, {4, -2}};
+    /**
+     * Where the guards stand around Narmos's post, as offsets from his stand: two at his sides and one
+     * ahead on the approach from the south, all on open floor of the ruin at 9,320, 174, -615.
+     */
+    private static final int[][] NARMOS_GUARD_STAND = {{-2, 1}, {2, 1}, {0, 3}};
     /** Player tag that records the guards have been mustered for this carrying of page 3-8. */
     private static final String NARMOS_GUARD_WAVE = "tolkienmobs:narmos_guards";
     /** How far around Narmos's ground the page counts the guards that stand with him. */

@@ -478,7 +478,13 @@ public final class Pins extends SavedData {
             // hollow's floor at 9,348, 140, -649 (local 148, 63; stone at 139) - the middle of the 32-block place
             // circle page 3-6 walks to, with every stone within 26 blocks of it. `Places.knownGround` reads it,
             // so the `deadstones` ground needs no survey.
-            Map.entry("deadstones", new BlockPos(9348, 140, -649))
+            Map.entry("deadstones", new BlockPos(9348, 140, -649)),
+            // Narmos's stand at Dol Guldur, walked by the owner on 20 December 2026: the air block at
+            // 9,320, 174, -615 over mossy dark stone bricks at 173, in the ruined courtyard of the keep
+            // (he read it from the roof at 9,320, 175, -615, facing west). `Campaign.keepNarmos` reads this
+            // pin for Narmos and musters his three Angmar guards on the open floor round it; the old
+            // Dol Guldur mark at 9,230, 167, -645 is the fallback only where no pin stands.
+            Map.entry("narmos", new BlockPos(9320, 174, -615))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 
