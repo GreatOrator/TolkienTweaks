@@ -1095,7 +1095,7 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
         this.add("campaign.tolkienmobs.page.heartback.place", "Stoneyford");
         this.add("campaign.tolkienmobs.page.heartback.closing", "The heart came out of the stone easily enough, and the unease that came with it passed as quickly as it came. It is cracked, though, and a cracked heart is no use to anyone - which is why Manwyn will want to see it himself before he decides what the village does next.");
         this.add("campaign.tolkienmobs.page.narmos", "The Priest's Doom I");
-        this.add("campaign.tolkienmobs.page.narmos.place", "Dol Guldur, the fortress south-east of the dead stones");
+        this.add("campaign.tolkienmobs.page.narmos.place", "Dol Guldur, the fortress surrounded by dead stones from wars long ago");
         this.add("campaign.tolkienmobs.page.narmos.closing", "Some of the villagers came back from a hunt with word of a ritual being worked at Dol Guldur, and the sorcerer working it carries a whole stone-heart. His name is Narmos, and he is of Angmar - a steward of Khazad-dûm whom the people here call the False King. Break the ritual and take the heart off him, and go quickly: if he is making another watching-stone, there will not be a second chance.");
         this.add("campaign.tolkienmobs.page.narmosback", "The Priest's Doom II");
         this.add("campaign.tolkienmobs.page.narmosback.place", "Stoneyford");
