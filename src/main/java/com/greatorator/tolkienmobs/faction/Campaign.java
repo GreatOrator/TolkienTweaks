@@ -604,7 +604,7 @@ public final class Campaign extends SavedData {
      * The guards of Angmar that stand with Narmos. Every guard wears the shared tag, and each one also
      * wears a slot tag that {@link Keepers} writes it down by, so a reload stands no second guard.
      */
-    static final String NARMOS_GUARD_TAG = "tolkienmobs:campaign_narmos_guard";
+    static final String NARMOS_GUARD_TAG = FactionGuardEntity.NARMOS_GUARD_TAG;
     private static final String NARMOS_GUARD_SLOT = "tolkienmobs:campaign_narmos_guard_";
     /** Where the guards stand around Narmos's post, as offsets from his stand. */
     private static final int[][] NARMOS_GUARD_STAND = {{3, 2}, {-3, 2}, {4, -2}};

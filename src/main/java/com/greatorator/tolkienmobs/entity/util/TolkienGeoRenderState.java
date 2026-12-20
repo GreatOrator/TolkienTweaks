@@ -72,6 +72,9 @@ public class TolkienGeoRenderState extends LivingEntityRenderState implements Ge
     /** The alliance a faction guard serves, set by its renderer during extraction. */
     public Alliance alliance = Alliance.WEST;
 
+    /** Whether a faction guard is one of Narmos's, set by its renderer during extraction. */
+    public boolean narmosGuard;
+
     /**
      * The bones this pass must not draw, set by the renderer during extraction. 5 has no per-model
      * {@code setCustomAnimations} left, so a model that used to hide a prop bone has to say so here and let

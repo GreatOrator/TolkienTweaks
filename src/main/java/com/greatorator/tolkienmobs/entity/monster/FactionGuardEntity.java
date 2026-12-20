@@ -61,6 +61,12 @@ public class FactionGuardEntity extends TolkienMonsterEntity implements GeoEntit
             SynchedEntityData.defineId(FactionGuardEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> VARIANT =
             SynchedEntityData.defineId(FactionGuardEntity.class, EntityDataSerializers.INT);
+    /**
+     * Whether this guard is one of Narmos's. Synched rather than read off the scoreboard tags, because
+     * tags never reach the client and the renderer needs this to pick the separate narmos_guard face.
+     */
+    private static final EntityDataAccessor<Boolean> NARMOS_GUARD =
+            SynchedEntityData.defineId(FactionGuardEntity.class, EntityDataSerializers.BOOLEAN);
 
     /**
      * The tag a hall doorway guard carries. A guard that carries it is staff rather than a patrol: it
@@ -68,6 +74,11 @@ public class FactionGuardEntity extends TolkienMonsterEntity implements GeoEntit
      * whoever comes through the door.
      */
     public static final String HALL_GUARD_TAG = "tolkienmobs:hall_guard";
+    /**
+     * The tag Narmos's guards carry (see Campaign). A guard that carries it wears
+     * {@code faction_east/narmos_guard.png} in place of the alliance's six liveries.
+     */
+    public static final String NARMOS_GUARD_TAG = "tolkienmobs:campaign_narmos_guard";
     /** How close a player must come to be spoken to, and how long a guard waits before speaking again. */
     private static final double GREETING_RANGE = 4.5D;
     private static final int GREETING_COOLDOWN = 400;
@@ -141,6 +152,10 @@ public class FactionGuardEntity extends TolkienMonsterEntity implements GeoEntit
             if (this.isHallGuard()) {
                 this.standPost();
             }
+            boolean narmos = this.entityTags().contains(NARMOS_GUARD_TAG);
+            if (this.entityData.get(NARMOS_GUARD) != narmos) {
+                this.entityData.set(NARMOS_GUARD, narmos);
+            }
         }
         super.tick();
         this.hallPose.tick(this);
@@ -149,6 +164,11 @@ public class FactionGuardEntity extends TolkienMonsterEntity implements GeoEntit
     /** Whether this guard is holding a hall doorway rather than walking a country. */
     public boolean isHallGuard() {
         return this.entityTags().contains(HALL_GUARD_TAG);
+    }
+
+    /** Whether this guard is one of Narmos's, dressed in the separate narmos_guard face. */
+    public boolean isNarmosGuard() {
+        return this.entityData.get(NARMOS_GUARD);
     }
 
     /**
@@ -214,6 +234,7 @@ public class FactionGuardEntity extends TolkienMonsterEntity implements GeoEntit
         super.defineSynchedData(builder);
         builder.define(ALLIANCE, Alliance.WEST.ordinal());
         builder.define(VARIANT, 0);
+        builder.define(NARMOS_GUARD, false);
     }
 
     public Alliance alliance() {

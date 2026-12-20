@@ -9,6 +9,7 @@ import com.geckolib.renderer.layer.builtin.BlockAndItemGeoLayer;
 import com.geckolib.util.RenderUtil;
 import com.greatorator.tolkienmobs.entity.monster.FactionGuardEntity;
 import com.greatorator.tolkienmobs.entity.monster.model.FactionGuardModel;
+import com.greatorator.tolkienmobs.entity.npc.render.HumanRender;
 import com.greatorator.tolkienmobs.entity.util.TolkienGeoRenderState;
 import com.greatorator.tolkienmobs.entity.util.TolkienVariant;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -90,8 +91,16 @@ public class FactionGuardRender extends GeoEntityRenderer<FactionGuardEntity, To
         });
     }
 
-    /** The skin a guard wears: its alliance's folder, its variant's numbered file. */
+    /** The separate face Narmos's guards wear, in the East folder beside the alliance's six liveries. */
+    private static final Identifier NARMOS_GUARD_SKIN = Identifier.fromNamespaceAndPath("tolkienmobs",
+            "textures/entity/faction_east/narmos_guard.png");
+
+    /**
+     * The skin a guard wears: its alliance's folder and its variant's numbered file - and Narmos's guards
+     * wear {@code faction_east/narmos_guard.png} when the pack has it, whatever variant they rolled.
+     */
     public static Identifier textureFor(TolkienGeoRenderState renderState) {
+        if (renderState.narmosGuard && HumanRender.resourcePresent(NARMOS_GUARD_SKIN)) return NARMOS_GUARD_SKIN;
         int file = Math.floorMod(renderState.variant.getId(), FactionGuardEntity.skins(renderState.alliance)) + 1;
         return FactionGuardEntity.skinFolder(renderState.alliance).withSuffix(file + ".png");
     }
@@ -111,6 +120,7 @@ public class FactionGuardRender extends GeoEntityRenderer<FactionGuardEntity, To
                               float partialTick) {
         renderState.alliance = animatable.alliance();
         renderState.variant = TolkienVariant.byId(animatable.variant());
+        renderState.narmosGuard = animatable.isNarmosGuard();
     }
 
     /** The head turn, which the model used to make in setCustomAnimations. */
