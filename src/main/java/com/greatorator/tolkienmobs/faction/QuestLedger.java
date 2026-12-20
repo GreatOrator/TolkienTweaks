@@ -18,6 +18,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -55,6 +56,8 @@ public final class QuestLedger extends SavedData {
     public static final int MAX_BOUNTIES = 5;
     /** How long after logging in a player is first met by a giver, in ticks. */
     private static final long WELCOME_DELAY = 1200L;
+    /** What a player is told when page 3-4's rubbing is clicked for without its charcoal or its paper. */
+    private static final String RUBBING_NEEDS = "tolkienmobs.msg.ancient_watcher.rubbing";
 
     private static final Map<UUID, List<Quest>> ACTIVE = new HashMap<>();
     private static final Map<UUID, Long> NEXT_GIVER = new HashMap<>();
@@ -503,9 +506,9 @@ public final class QuestLedger extends SavedData {
         for (int slot = quests.size() - 1; slot >= 0; slot--) {
             Quest quest = quests.get(slot);
             if (!quest.walks()) continue;
-            // The dead-stones search asks for what the crack in the stonework is hiding: it is settled by
-            // searching one of the stones, not by standing in the place's circle.
-            if (Campaign.searchesDeadStones(quest)) continue;
+            // The dead-stones search and the watcher rubbing are done with the hands, not by standing in
+            // the place's circle: they settle on using a stone (see searchDeadStone and rubWatcher).
+            if (Campaign.searchesDeadStones(quest) || Campaign.rubsWatchers(quest)) continue;
             // Built ground is looked for in the campaign's own record rather than in the page,
             // because its ground did not exist when the page was written.
             boolean here = quest.isSite() ? Sites.reached(player) : arrived(player, quest.spot());
@@ -575,21 +578,89 @@ public final class QuestLedger extends SavedData {
             if (!Campaign.searchesDeadStones(quest)) continue;
             Quest.Spot spot = quest.spot();
             if (spot == null || spot.place() == null) continue;
-            BlockPos centre;
-            double reach;
-            Places.Place place = Places.place(level, spot.place());
-            if (place != null && place.dimension().equals(level.dimension())) {
-                centre = place.centre();
-                reach = place.radius();
-            } else {
-                centre = Pins.at(level, spot.place());
-                reach = Places.DEFAULT_RADIUS;
-            }
-            if (centre == null || centre.distSqr(at) > reach * reach) continue;
+            if (!inPlace(level, spot.place(), at)) continue;
             settleSelf(player, slot);
             return true;
         }
         return false;
+    }
+
+    /** What came of using one of the Watchers while carrying page 3-4. */
+    public enum Rub {
+        /** The click was not the rubbing page's: the statue has nothing to do with it. */
+        NONE,
+        /** One charcoal and one paper were spent, the page settled, and the rubbing went into the pack. */
+        RUBBED,
+        /** The page is carried at the Watchers, but the charcoal or the paper is missing. */
+        MISSING_ITEMS
+    }
+
+    /**
+     * Takes page 3-4's rubbing from one of the Watchers. Any living watcher statue inside the Watchers
+     * place answers: the player must carry the page, a piece of charcoal and a piece of paper, and the
+     * charcoal and paper are spent as the page's own settle hands the Statue Rubbing over. Without both
+     * items the click says what is needed and spends nothing.
+     */
+    public static Rub rubWatcher(ServerPlayer player, BlockPos at) {
+        if (!(player.level() instanceof ServerLevel level)) return Rub.NONE;
+        List<Quest> quests = row(player);
+        for (int slot = quests.size() - 1; slot >= 0; slot--) {
+            Quest quest = quests.get(slot);
+            if (!Campaign.rubsWatchers(quest)) continue;
+            Quest.Spot spot = quest.spot();
+            if (spot == null || spot.place() == null) continue;
+            if (!inPlace(level, spot.place(), at)) continue;
+            if (!carries(player, Items.CHARCOAL) || !carries(player, Items.PAPER)) {
+                player.sendSystemMessage(Component.translatable(RUBBING_NEEDS).withStyle(ChatFormatting.GRAY));
+                return Rub.MISSING_ITEMS;
+            }
+            spend(player, Items.CHARCOAL, 1);
+            spend(player, Items.PAPER, 1);
+            settleSelf(player, slot);
+            return Rub.RUBBED;
+        }
+        return Rub.NONE;
+    }
+
+    /**
+     * Whether a block lies inside the circle of a named place in this level. A place the world has not
+     * written down yet falls back to its pin with the default reach, so a page can still be done where
+     * the pin stands.
+     */
+    private static boolean inPlace(ServerLevel level, String id, BlockPos at) {
+        BlockPos centre;
+        double reach;
+        Places.Place place = Places.place(level, id);
+        if (place != null && place.dimension().equals(level.dimension())) {
+            centre = place.centre();
+            reach = place.radius();
+        } else {
+            centre = Pins.at(level, id);
+            reach = Places.DEFAULT_RADIUS;
+        }
+        return centre != null && centre.distSqr(at) <= reach * reach;
+    }
+
+    /** Whether the player carries at least one of an item anywhere in the pack, off hand included. */
+    private static boolean carries(ServerPlayer player, Item item) {
+        var inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            if (inventory.getItem(slot).is(item)) return true;
+        }
+        return false;
+    }
+
+    /** Takes a number of an item out of the pack, off hand included, and no more than are there. */
+    private static void spend(ServerPlayer player, Item item, int count) {
+        var inventory = player.getInventory();
+        int left = count;
+        for (int slot = 0; slot < inventory.getContainerSize() && left > 0; slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (!stack.is(item)) continue;
+            int taken = Math.min(left, stack.getCount());
+            stack.shrink(taken);
+            left -= taken;
+        }
     }
 
     /**

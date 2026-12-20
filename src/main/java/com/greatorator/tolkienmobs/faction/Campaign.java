@@ -871,7 +871,8 @@ public final class Campaign extends SavedData {
                             GUTHWINE, MANWYN, "campaign.tolkienmobs.page.stoneyford",
                             "campaign.tolkienmobs.page.stoneyford.place",
                             "campaign.tolkienmobs.page.stoneyford.closing"),
-                    // 3-4 - Secrets of the Watchers I. Walk to the Watchers; settling hands over the
+                    // 3-4 - Secrets of the Watchers I. Take a rubbing of one of the Watchers; using a
+                    // statue there with a charcoal and a paper in the pack settles it and hands over the
                     // rubbing that 3-5 carries back to Manwyn.
                     new Page(Quest.Kind.LOCATION, WATCHERS_TARGET, 1, 60, 5,
                             MANWYN, "", RUBBING_TITLE, "campaign.tolkienmobs.page.rubbing.place",
@@ -4729,6 +4730,15 @@ public final class Campaign extends SavedData {
      */
     static boolean searchesDeadStones(Quest quest) {
         return quest.story() && quest.kind() == Quest.Kind.LOCATION && DEADSTONES_TARGET.equals(quest.target());
+    }
+
+    /**
+     * Whether a page is the Watchers rubbing of 3-4, which is not settled by walking to the place: the
+     * rubbing is taken from a living watcher statue by hand, so the page waits on a statue being used
+     * (see {@link QuestLedger#rubWatcher}).
+     */
+    static boolean rubsWatchers(Quest quest) {
+        return quest.story() && quest.kind() == Quest.Kind.LOCATION && WATCHERS_TARGET.equals(quest.target());
     }
 
     /**

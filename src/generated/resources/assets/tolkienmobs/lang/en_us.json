@@ -2468,6 +2468,7 @@
   "subtitles.tolkienmobs.ui.ledger_seal": "A seal is pressed into wax",
   "tolkienmobs.camo_fluid.fluid.instructions": "Place fluid bucket in slot",
   "tolkienmobs.msg.added.entities": "Entity added...",
+  "tolkienmobs.msg.ancient_watcher.rubbing": "The runes are cut deep. You need a piece of charcoal and a piece of paper in your pack to take a rubbing.",
   "tolkienmobs.msg.ancient_watcher.safe": "Oppression has no hold over you.",
   "tolkienmobs.msg.ancient_watcher.warn": "The shadow of fear looms over you, causing you to cower.",
   "tolkienmobs.msg.cleared.entities": "All existing entities cleared...",

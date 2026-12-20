@@ -856,6 +856,7 @@ public class TolkienLangProviderUS extends TolkienLangHelperUS {
             this.add("tolkienmobs.msg.wrong_key", "You need the correct key!");
         this.add("tolkienmobs.msg.ancient_watcher.warn", "The shadow of fear looms over you, causing you to cower.");
         this.add("tolkienmobs.msg.ancient_watcher.safe", "Oppression has no hold over you.");
+        this.add("tolkienmobs.msg.ancient_watcher.rubbing", "The runes are cut deep. You need a piece of charcoal and a piece of paper in your pack to take a rubbing.");
 
         // The three alliances, their ranks, and the ledger that shows them.
         this.add("faction.tolkienmobs.west", "The West");

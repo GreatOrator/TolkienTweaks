@@ -2,10 +2,16 @@ package com.greatorator.tolkienmobs.block.custom;
 
 import com.greatorator.tolkienmobs.block.TolkienEntityBlock;
 import com.greatorator.tolkienmobs.block.custom.entity.AncientWatcherStatueBlockEntity;
+import com.greatorator.tolkienmobs.faction.QuestLedger;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -23,6 +29,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
@@ -75,6 +82,38 @@ public class AncientWatcherStatueBlock extends TolkienEntityBlock implements Sim
     @Override
     public FluidState getFluidState(BlockState state) {
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
+    /**
+     * A right click with an item in hand: page 3-4 takes its rubbing from a Watcher, and anything else
+     * falls through to the ordinary item and block use.
+     */
+    @Override
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                       InteractionHand hand, BlockHitResult hitResult) {
+        if (level.isClientSide()) return InteractionResult.TRY_WITH_EMPTY_HAND;
+        InteractionResult rubbing = rubbing(level, pos, player);
+        return rubbing != null ? rubbing : super.useItemOn(stack, state, level, pos, player, hand, hitResult);
+    }
+
+    /** A right click with an empty hand: the rubbing of page 3-4, where the click is that. */
+    @Override
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!level.isClientSide()) {
+            InteractionResult rubbing = rubbing(level, pos, player);
+            if (rubbing != null) return rubbing;
+        }
+        return super.useWithoutItem(state, level, pos, player, hitResult);
+    }
+
+    /** Takes the rubbing page's click when this statue is used for it, or null when it is anything else. */
+    @Nullable
+    private static InteractionResult rubbing(Level level, BlockPos pos, Player player) {
+        if (!(player instanceof ServerPlayer server)) return null;
+        return switch (QuestLedger.rubWatcher(server, pos)) {
+            case NONE -> null;
+            case MISSING_ITEMS, RUBBED -> InteractionResult.SUCCESS;
+        };
     }
 
     /** Entity Stuff */
