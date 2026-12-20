@@ -302,6 +302,14 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_4324_-7560_4324_-7786", Kind.WILD, false, at(4324, -7560),
                     at(4324, -7786), null, false),
 
+            /* Mitheithal */
+            new Named("tolkienmobs:roads/planned_5670_-3193_5289_-3972", Kind.WILD, false, at(5670, -3193),
+                    at(5289, -3972), null, false),
+            new Named("tolkienmobs:roads/planned_5289_-3972_5205_-3972", Kind.WILD, false, at(5289, -3972),
+                    at(5205, -3972), null, false),
+            new Named("tolkienmobs:roads/planned_5205_-3972_4894_-4005", Kind.WILD, false, at(5205, -3972),
+                    at(4894, -4005), null, false),
+
             /* Great South Road -> Mordor */
             new Named("tolkienmobs:roads/planned_8560_-645_7945_-49", Kind.WILD, false, at(8560, -645),
                     at(7945, -49), null, false)
