@@ -62,6 +62,13 @@ public class TolkienGeoRenderState extends LivingEntityRenderState implements Ge
      */
     public boolean campKeeper;
 
+    /**
+     * Which ranger skin a Ranger of the North wears, set by the renderer during extraction: 0 for every
+     * other human, 1 to 6 for {@code middle-earth/ranger_<n>.png}. A ranger's skin outranks his face
+     * variant and the winter clothing, as a keeper's does.
+     */
+    public int rangerSkin;
+
     /** The alliance a faction guard serves, set by its renderer during extraction. */
     public Alliance alliance = Alliance.WEST;
 

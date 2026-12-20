@@ -1060,10 +1060,14 @@ public final class Sites extends SavedData {
     /** The tag a camp's ordinary folk wear, so a visit tops the fire's company up rather than doubling it. */
     public static final String CAMP_FOLK_TAG = "tolkienmobs:camp_folk";
     /**
-     * The tag a Ranger of the North wears, so the human renderer draws him in the ranger skin without making him a
-     * camp's keeper: a body of Mitheithel's company is one of the Rangers who mind the refuge, not a man at a fire.
+     * The tag a Ranger of the North wears, followed by the number (1 to 6) of the ranger skin he is drawn in. The
+     * human renderer reads the number off this tag into synched data, so each of Mitheithel's company can wear a
+     * different ranger skin without any of them being made a camp's keeper: they are the Rangers who mind the
+     * refuge, not men at a fire.
      */
-    public static final String RANGER_TAG = "tolkienmobs:ranger";
+    public static final String RANGER_TAG = "tolkienmobs:ranger_";
+    /** How many ranger skins the pack draws: `middle-earth/ranger_1.png` to `ranger_6.png`. */
+    public static final int RANGER_SKINS = 6;
     /**
      * The ordinary people a built place keeps around its streets and its yard: Stoneyford's townsfolk, a dozen Men
      * of the village, and the six Rangers who mind Mitheithel's camp. Counted and topped up by tag each time the
@@ -5037,15 +5041,26 @@ public final class Sites extends SavedData {
      * nobody is stood in a block a living body already fills. Bodies are counted by their own tag in a box round
      * the footprint so a wanderer is still the place's, and no chunk is asked for: a column the level does not
      * hold is passed over. Each is homed where it was put and given a face of its own off the folk's sheet, which
-     * is what makes a dozen of them a town's people rather than one person twelve times.
+     * is what makes a dozen of them a town's people rather than one person twelve times. The Rangers each take the
+     * lowest-numbered ranger skin nobody in the company wears yet, so six of them show all six of the pack's
+     * ranger skins.
      */
     private static void people(ServerLevel level, BlockPos corner, Vec3i size, String structure) {
         Company company = COMPANIES.get(structure);
         if (company == null) return;
         AABB area = new AABB(corner.getX(), corner.getY(), corner.getZ(),
                 corner.getX() + size.getX(), corner.getY() + size.getY(), corner.getZ() + size.getZ());
-        int standing = level.getEntities((Entity) null, area.inflate(COMPANY_HOME),
-                body -> body.entityTags().contains(company.tag())).size();
+        List<Entity> already = level.getEntities((Entity) null, area.inflate(COMPANY_HOME),
+                body -> body.entityTags().contains(company.tag()));
+        int standing = already.size();
+        // Which ranger skins the company already wears, so a body topped up later takes a skin nobody has on yet.
+        boolean[] worn = new boolean[RANGER_SKINS + 1];
+        if (company.ranger()) {
+            for (Entity body : already) {
+                int skin = rangerSkinOf(body);
+                if (skin > 0) worn[skin] = true;
+            }
+        }
         RandomSource random = level.getRandom();
         int stood = 0;
         for (int tries = 0; standing + stood < company.want() && tries < COMPANY_TRIES; tries++) {
@@ -5062,12 +5077,41 @@ public final class Sites extends SavedData {
             BlockPos where = spot;
             if (!level.getEntities((Entity) null, new AABB(where),
                     found -> found instanceof LivingEntity).isEmpty()) continue;
-            if (standPerson(level, where, company, area)) stood++;
+            int ranger = 0;
+            if (company.ranger()) {
+                for (int skin = 1; skin <= RANGER_SKINS && ranger == 0; skin++) {
+                    if (!worn[skin]) ranger = skin;
+                }
+                // Every skin already on show: the next man takes the next number round the six.
+                if (ranger == 0) ranger = 1 + (standing + stood) % RANGER_SKINS;
+            }
+            if (standPerson(level, where, company, area, ranger)) {
+                stood++;
+                if (ranger > 0) worn[ranger] = true;
+            }
         }
     }
 
+    /**
+     * Which ranger skin a body's tags name, or 0 for a body that is not one of the Rangers: the tag is
+     * `tolkienmobs:ranger_<n>` with n from 1 to {@link #RANGER_SKINS}, and a tag that is not such a number is
+     * passed over.
+     */
+    public static int rangerSkinOf(Entity body) {
+        for (String tag : body.entityTags()) {
+            if (!tag.startsWith(RANGER_TAG)) continue;
+            try {
+                int skin = Integer.parseInt(tag.substring(RANGER_TAG.length()));
+                if (skin >= 1 && skin <= RANGER_SKINS) return skin;
+            } catch (NumberFormatException ignored) {
+                // Not a number, so not a ranger's skin.
+            }
+        }
+        return 0;
+    }
+
     /** Stands one of a place's ordinary people, homed to the spot and given a face of its own. */
-    private static boolean standPerson(ServerLevel level, BlockPos spot, Company company, AABB around) {
+    private static boolean standPerson(ServerLevel level, BlockPos spot, Company company, AABB around, int ranger) {
         Entity entity = TolkienEntities.ENTITY_TTM_HUMAN.get().create(level, EntitySpawnReason.EVENT);
         if (!(entity instanceof Mob person)) return false;
         person.snapTo(spot.getX() + 0.5D, spot.getY(), spot.getZ() + 0.5D,
@@ -5075,7 +5119,7 @@ public final class Sites extends SavedData {
         if (!level.noCollision(person)) return false;
         person.setPersistenceRequired();
         person.addTag(company.tag());
-        if (company.ranger()) person.addTag(RANGER_TAG);
+        if (company.ranger() && ranger > 0) person.addTag(RANGER_TAG + ranger);
         person.setHomeTo(spot, COMPANY_HOME);
         if (person instanceof TolkienVillagerEntity folk) Faces.spread(folk, around);
         return level.addFreshEntity(person);

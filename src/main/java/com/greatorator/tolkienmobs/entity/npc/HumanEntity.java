@@ -29,6 +29,7 @@ public class HumanEntity extends TolkienVillagerEntity implements GeoEntity {
     private static final EntityDataAccessor<Boolean> WINTER = SynchedEntityData.defineId(HumanEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> GIVER_SKIN = SynchedEntityData.defineId(HumanEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> CAMP_KEEPER = SynchedEntityData.defineId(HumanEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> RANGER_SKIN = SynchedEntityData.defineId(HumanEntity.class, EntityDataSerializers.INT);
 
     /** How close a player has to be before a hall giver turns to look at them. */
     private static final double GREETING_RANGE = 5.0D;
@@ -46,6 +47,7 @@ public class HumanEntity extends TolkienVillagerEntity implements GeoEntity {
         builder.define(WINTER, false);
         builder.define(GIVER_SKIN, 0);
         builder.define(CAMP_KEEPER, false);
+        builder.define(RANGER_SKIN, 0);
     }
 
     public boolean isWinter() {
@@ -86,6 +88,20 @@ public class HumanEntity extends TolkienVillagerEntity implements GeoEntity {
         this.entityData.set(CAMP_KEEPER, keeper);
     }
 
+    /**
+     * Which ranger skin this body wears, as 0 for nobody but a Ranger of the North and 1 to 6 for the
+     * file {@code middle-earth/ranger_<n>.png}. Like the giver's clothes it is decided by a scoreboard
+     * tag, which the client is never sent, so the number is copied into synched data here for the
+     * renderer to read on the far side.
+     */
+    public int rangerSkin() {
+        return this.entityData.get(RANGER_SKIN);
+    }
+
+    private void setRangerSkin(int skin) {
+        this.entityData.set(RANGER_SKIN, skin);
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -104,12 +120,15 @@ public class HumanEntity extends TolkienVillagerEntity implements GeoEntity {
             if (skin != this.giverSkin()) {
                 this.setGiverSkin(skin);
             }
-            // A Ranger of the North wears the ranger skin the keeper file draws: the tag says so without
-            // making him a camp's keeper.
-            boolean keeper = this.entityTags().contains(Sites.KEEPER_TAG)
-                    || this.entityTags().contains(Sites.RANGER_TAG);
+            boolean keeper = this.entityTags().contains(Sites.KEEPER_TAG);
             if (keeper != this.isCampKeeper()) {
                 this.setCampKeeper(keeper);
+            }
+            // A Ranger of the North wears the ranger skin his tag numbers, 1 to 6: read every tick like the
+            // giver's clothes, so tagging a body by hand dresses it where it stands.
+            int ranger = Sites.rangerSkinOf(this);
+            if (ranger != this.rangerSkin()) {
+                this.setRangerSkin(ranger);
             }
             // A hall gives its giver a home area, and a room with a body walking about it reads as a
             // place rather than a display case.

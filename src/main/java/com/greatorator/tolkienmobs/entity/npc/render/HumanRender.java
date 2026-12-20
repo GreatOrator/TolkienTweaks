@@ -17,6 +17,7 @@ import com.greatorator.tolkienmobs.entity.npc.HumanEntity;
 import com.greatorator.tolkienmobs.entity.npc.model.HumanModel;
 import com.greatorator.tolkienmobs.entity.util.TolkienGeoRenderState;
 import com.greatorator.tolkienmobs.entity.util.TolkienVariant;
+import com.greatorator.tolkienmobs.faction.Sites;
 import com.greatorator.tolkienmobs.init.TolkienItems;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -76,10 +77,27 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
      * The one skin a camp keeper wears, if the pack has drawn it: a ranger of the West sitting at a
      * fire the campaign built. It is a file on its own rather than an alliance's cloth, because a
      * keeper holds no work and serves nobody's hall - and it is optional, so a pack without the art
-     * gets an ordinary human at the fire rather than a missing-texture checker.
+     * gets an ordinary human at the fire rather than a missing-texture checker. It is the first of the
+     * ranger skins, {@code ranger_1.png}: on 20 December 2026 the owner renamed the original
+     * {@code ranger.png} to that and added five more.
      */
     private static final Identifier KEEPER = Identifier.fromNamespaceAndPath(MODID,
-            "textures/entity/middle-earth/ranger.png");
+            "textures/entity/middle-earth/ranger_1.png");
+
+    /**
+     * The six ranger skins the owner drew, {@code middle-earth/ranger_1.png} to {@code ranger_6.png}: what
+     * Mitheithel's company of Rangers wear, one number each, so no two of the six share a face.
+     */
+    private static final Identifier[] RANGER_SKINS = rangerSkins();
+
+    private static Identifier[] rangerSkins() {
+        Identifier[] skins = new Identifier[Sites.RANGER_SKINS];
+        for (int i = 0; i < skins.length; i++) {
+            skins[i] = Identifier.fromNamespaceAndPath(MODID,
+                    "textures/entity/middle-earth/ranger_" + (i + 1) + ".png");
+        }
+        return skins;
+    }
 
     /**
      * Where the art for one named giver is looked for, if anybody has drawn it. The mod ships the three
@@ -115,6 +133,15 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
 
     /** The variant's texture, for the model and for the base class's texture lookup. */
     public static Identifier textureFor(TolkienGeoRenderState renderState) {
+        // A Ranger of the North wears the ranger file his tag numbers: ranger_1 to ranger_6, asked only
+        // if the pack holds it, and ranger_1 before the clothes of an ordinary Man. This comes first so
+        // a ranger is drawn as a ranger whatever else is set on him.
+        if (renderState.rangerSkin > 0) {
+            int index = renderState.rangerSkin - 1;
+            Identifier ranger = index < RANGER_SKINS.length ? RANGER_SKINS[index] : null;
+            if (ranger != null && skinIsLoaded(ranger, false)) return ranger;
+            if (skinIsLoaded(KEEPER, false)) return KEEPER;
+        }
         // A keeper is the first case: not a giver, not a season. One file for the job - unless the pack has
         // drawn the face of the one who keeps that camp. Elladan sits at Thorenhad for most of the chapter,
         // and an Elf-lord's son is not a Ranger at a fire: the named file is asked for first, and the
@@ -439,6 +466,7 @@ public class HumanRender extends GeoEntityRenderer<HumanEntity, TolkienGeoRender
         renderState.winter = animatable.isWinter();
         renderState.giverSkin = animatable.giverSkin();
         renderState.campKeeper = animatable.isCampKeeper();
+        renderState.rangerSkin = animatable.rangerSkin();
         // A name is what the pack looks a face up by, so it is read for every human now that a town has named ones:
         // Barliman Butterbur is an ordinary innkeeper with art of his own, and a giver or a keeper is read exactly as
         // he was. An unnamed body is one null check and no string.
