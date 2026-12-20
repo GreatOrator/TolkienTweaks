@@ -881,8 +881,8 @@ public final class Campaign extends SavedData {
                             MANWYN, MANWYN, "campaign.tolkienmobs.page.rubbingback",
                             "campaign.tolkienmobs.page.rubbingback.place",
                             "campaign.tolkienmobs.page.rubbingback.closing"),
-                    // 3-6 - Heart of the Watchers I. Walk to the dead stones; settling hands over the
-                    // cracked heart that 3-7 carries back to Manwyn.
+                    // 3-6 - Heart of the Watchers I. Search the dead stones; using one of the statues in
+                    // the place settles it and hands over the cracked heart that 3-7 carries back to Manwyn.
                     new Page(Quest.Kind.LOCATION, DEADSTONES_TARGET, 1, 40, 4,
                             MANWYN, "", HEART_TITLE, "campaign.tolkienmobs.page.heart.place",
                             "campaign.tolkienmobs.page.heart.closing"),
@@ -4720,6 +4720,15 @@ public final class Campaign extends SavedData {
     private static boolean sameStep(@Nullable Page page, Quest paid) {
         return page != null && page.kind() == paid.kind() && page.target().equals(paid.target())
                 && page.goal() == paid.goal();
+    }
+
+    /**
+     * Whether a page is the dead-stones search of 3-6, which is not settled by walking to the place: the
+     * heart is taken out of a watching-stone the player chooses, so the page waits on a stone being
+     * searched (see {@link QuestLedger#searchDeadStone}).
+     */
+    static boolean searchesDeadStones(Quest quest) {
+        return quest.story() && quest.kind() == Quest.Kind.LOCATION && DEADSTONES_TARGET.equals(quest.target());
     }
 
     /**

@@ -503,6 +503,9 @@ public final class QuestLedger extends SavedData {
         for (int slot = quests.size() - 1; slot >= 0; slot--) {
             Quest quest = quests.get(slot);
             if (!quest.walks()) continue;
+            // The dead-stones search asks for what the crack in the stonework is hiding: it is settled by
+            // searching one of the stones, not by standing in the place's circle.
+            if (Campaign.searchesDeadStones(quest)) continue;
             // Built ground is looked for in the campaign's own record rather than in the page,
             // because its ground did not exist when the page was written.
             boolean here = quest.isSite() ? Sites.reached(player) : arrived(player, quest.spot());
@@ -551,6 +554,38 @@ public final class QuestLedger extends SavedData {
         for (int slot = 0; slot < quests.size(); slot++) {
             String person = quests.get(slot).person();
             if (person == null || !person.equalsIgnoreCase(name)) continue;
+            settleSelf(player, slot);
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Settles the dead-stones page when the player searches one of the watching-stones. Any dead statue
+     * standing inside the page's own place answers: the player chooses which stone to search, and the
+     * page's own settle hands the cracked heart over.
+     *
+     * @return whether a page was settled by it
+     */
+    public static boolean searchDeadStone(ServerPlayer player, BlockPos at) {
+        if (!(player.level() instanceof ServerLevel level)) return false;
+        List<Quest> quests = row(player);
+        for (int slot = quests.size() - 1; slot >= 0; slot--) {
+            Quest quest = quests.get(slot);
+            if (!Campaign.searchesDeadStones(quest)) continue;
+            Quest.Spot spot = quest.spot();
+            if (spot == null || spot.place() == null) continue;
+            BlockPos centre;
+            double reach;
+            Places.Place place = Places.place(level, spot.place());
+            if (place != null && place.dimension().equals(level.dimension())) {
+                centre = place.centre();
+                reach = place.radius();
+            } else {
+                centre = Pins.at(level, spot.place());
+                reach = Places.DEFAULT_RADIUS;
+            }
+            if (centre == null || centre.distSqr(at) > reach * reach) continue;
             settleSelf(player, slot);
             return true;
         }

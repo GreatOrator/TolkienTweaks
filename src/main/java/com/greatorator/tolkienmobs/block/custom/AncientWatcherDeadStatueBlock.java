@@ -2,11 +2,13 @@ package com.greatorator.tolkienmobs.block.custom;
 
 import com.greatorator.tolkienmobs.block.TolkienEntityBlock;
 import com.greatorator.tolkienmobs.block.custom.entity.AncientWatcherDeadStatueBlockEntity;
+import com.greatorator.tolkienmobs.faction.QuestLedger;
 import com.greatorator.tolkienmobs.init.TolkienItems;
 import com.greatorator.tolkienmobs.util.MathUtility;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -90,6 +92,14 @@ public class AncientWatcherDeadStatueBlock extends TolkienEntityBlock implements
     @Override
     public InteractionResult useWithoutItem(BlockState blockState, Level level, BlockPos blockPos, Player player, BlockHitResult hit) {
         if (!level.isClientSide()) {
+            // The dead-stones page is settled by searching a stone the player picks: the cracked heart
+            // is the quest's own and goes straight into the pack, not onto the ground as a drop.
+            if (player instanceof ServerPlayer server && QuestLedger.searchDeadStone(server, blockPos)) {
+                if (level.getBlockEntity(blockPos) instanceof AncientWatcherDeadStatueBlockEntity statue) {
+                    statue.tryUseAbility();
+                }
+                return InteractionResult.SUCCESS;
+            }
             if (player.getItemInHand(InteractionHand.MAIN_HAND).isEmpty()) {
                 if (level.getBlockEntity(blockPos) instanceof AncientWatcherDeadStatueBlockEntity statue) {
                     int rand = MathUtility.getRandomInteger(100, 1);
