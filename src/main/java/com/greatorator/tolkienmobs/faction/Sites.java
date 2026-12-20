@@ -478,14 +478,6 @@ public final class Sites extends SavedData {
      */
     public static final String MITHEITHEL_CAMP = "tolkienmobs:key_structures/mitheithel_camp";
     /**
-     * The dead stones, east of Stoneyford toward Dol Guldur: a short stretch of track with four lifeless
-     * watching-stones on low plinths either side and two plinths left broken, built new by
-     * {@code tools/ch3_sites.py}. Its way in is the track's west end at local (0, 7), on the file's bottom
-     * course. Page 3-6 walks to the place name {@code deadstones}; no pin is walked yet, so it is surveyed in
-     * Mirkwood Spooky until the owner pins it and the name together.
-     */
-    public static final String DEAD_STONES = "tolkienmobs:key_structures/dead_stones";
-    /**
      * The chapter's own buildings, which the world raises whether or not a page has named them.
      * <p>
      * A crag, the ruin the rider is found at and Elladan's own camp are ground the campaign cuts rather than
@@ -546,14 +538,13 @@ public final class Sites extends SavedData {
             // The High Fells, embedded in the Misty Mountains' wall at the owner's walk of 18 December 2026: raised
             // from its pin in every world, keeping the mountain round it and carrying no keeper, animal or stone.
             new Scenery(HIGH_FELLS, Body.NONE),
-            // Chapter three's own grounds. Each is built from the mod's own house and camp templates, stands in its
-            // fallback country until pinned (Stoneyford and Mitheithel are pinned; the dead stones are not yet), and
-            // the two settled ones keep their named man at the owner's pinned stand as a campaign giver, so he is
-            // there on every visit and only hands or takes the page that names him. Each gets a travel stone named
-            // in STONE_NAMES beside its gate.
+            // Chapter three's own grounds. Each is built from the mod's own house and camp templates and keeps its
+            // named man at the owner's pinned stand as a campaign giver, so he is there on every visit and only
+            // hands or takes the page that names him. Each gets a travel stone named in STONE_NAMES beside its gate.
+            // The dead stones of page 3-6 are not a template of their own: they stand on the low ground north of
+            // Dol Guldur's keep, built into that fortress's cut (see {@link DolGuldur}).
             new Scenery(STONEYFORD, Body.KEEPER),
-            new Scenery(MITHEITHEL_CAMP, Body.KEEPER),
-            new Scenery(DEAD_STONES, Body.NONE));
+            new Scenery(MITHEITHEL_CAMP, Body.KEEPER));
     /**
      * The country each landmark stands in, where the books put it rather than where the page was taken.
      * <p>
@@ -608,8 +599,7 @@ public final class Sites extends SavedData {
             Map.entry(OLD_MAN_WILLOW, ArdaMap.Country.OLD_FOREST),
             // Chapter three's fallback grounds, the same countries its place names fall back to until pins are walked.
             Map.entry(STONEYFORD, ArdaMap.Country.LORINAND),
-            Map.entry(MITHEITHEL_CAMP, ArdaMap.Country.EREGION),
-            Map.entry(DEAD_STONES, ArdaMap.Country.MIRKWOOD_SPOOKY));
+            Map.entry(MITHEITHEL_CAMP, ArdaMap.Country.EREGION));
     /**
      * The cell of the drawing a landmark the books pinpoint is asked for in, as {column, row}.
      * <p>
@@ -852,8 +842,7 @@ public final class Sites extends SavedData {
             // file's bottom course, so the sill layer is nought. Mitheithel opens through the south gap in its fence
             // at local (25, 37), where its trail leaves the file's edge; its trail is also on the bottom course.
             Map.entry(STONEYFORD, new Seat(0, SEAT_SINK, 0, 31, 0, Direction.WEST)),
-            Map.entry(MITHEITHEL_CAMP, new Seat(0, SEAT_SINK, 25, 37, 0, Direction.SOUTH)),
-            Map.entry(DEAD_STONES, new Seat(0, SEAT_SINK, 0, 7, 0, Direction.WEST)));
+            Map.entry(MITHEITHEL_CAMP, new Seat(0, SEAT_SINK, 25, 37, 0, Direction.SOUTH)));
 
     /**
      * Buildings that stand exactly where their pin is, with the ground under them taken as it is found: no sampling
@@ -979,8 +968,7 @@ public final class Sites extends SavedData {
             Map.entry(BOSS_CASTLE, "Carn Dum"),
             Map.entry(BOSS_ARENA, "the arena under Carn Dum"),
             Map.entry(STONEYFORD, "Stoneyford"),
-            Map.entry(MITHEITHEL_CAMP, "Mitheithel"),
-            Map.entry(DEAD_STONES, "the dead stones"));
+            Map.entry(MITHEITHEL_CAMP, "Mitheithel"));
 
     /**
      * Stones that stand in every world with no building of the campaign's own underneath them: ground another hand

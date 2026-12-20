@@ -471,7 +471,14 @@ public final class Pins extends SavedData {
             // Mitheithel's milestone, finalized by the owner on 20 December 2026: 4,892, 129, -4004, the block
             // beside the south gate the camp's own stone already took in the Chapter 2 save (grass at 128 under
             // a milestone facing south). Pinned so every world stands it on the block the owner walked.
-            Map.entry(Sites.MITHEITHEL_CAMP + ".stone", new BlockPos(4892, 129, -4004))
+            Map.entry(Sites.MITHEITHEL_CAMP + ".stone", new BlockPos(4892, 129, -4004)),
+            // The dead stones, on the low ground round Dol Guldur's main keep where the owner set them on 20
+            // December 2026: the six lifeless watching-stones and one broken plinth built into the fortress cut in
+            // its north hollow (local x 122..165, z 51..66; world 9,322..9,365, -661..-646). The pin is that
+            // hollow's floor at 9,348, 140, -649 (local 148, 63; stone at 139) - the middle of the 32-block place
+            // circle page 3-6 walks to, with every stone within 26 blocks of it. `Places.knownGround` reads it,
+            // so the `deadstones` ground needs no survey.
+            Map.entry("deadstones", new BlockPos(9348, 140, -649))
             // Chapter one is all of it. What is left is chapter two's four and the last act's two.
     ));
 

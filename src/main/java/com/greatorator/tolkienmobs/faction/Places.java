@@ -226,9 +226,9 @@ public final class Places extends SavedData {
             // traveller is told when they reach its snow shelf. The stone has nothing to say here.
             new Name("highfells", Alliance.WEST, false),
             // Chapter three, Fires in the South: the Rangers' refuge at Mitheithel, the village of
-            // Stoneyford east of Moria, the Watchers at Moria's eastern gate, the dead stones between
-            // Stoneyford and Dol Guldur, and the dwarf camp inside Moria. Their pins land when the ground
-            // is scouted; until then the drawing places them in the countries below.
+            // Stoneyford east of Moria, the Watchers at Moria's eastern gate, the dead stones on the low
+            // ground north of Dol Guldur's keep, and the dwarf camp inside Moria. Their pins land when the
+            // ground is scouted; until then the drawing places them in the countries below.
             new Name("mitheithel", Alliance.WEST, false),
             new Name("stoneyford", Alliance.WEST, false),
             new Name("watchers", Alliance.WEST, false),
