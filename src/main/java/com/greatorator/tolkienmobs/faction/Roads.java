@@ -280,7 +280,27 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_8560_-645_9230_-645", Kind.WILD, false, at(8560, -645),
                     at(9230, -645), null, false),
 
-            /* Stoneyford */
+            /* Old North Road */
+            new Named("tolkienmobs:roads/planned_2225_-3626_2259_-3673", Kind.WILD, false, at(2225, -3626),
+                    at(2259, -3673), null, false),
+            new Named("tolkienmobs:roads/planned_2259_-3673_2633_-3676", Kind.WILD, false, at(2259, -3673),
+                    at(2633, -3676), null, false),
+            new Named("tolkienmobs:roads/planned_2633_-3676_3000_-4045", Kind.WILD, false, at(2633, -3676),
+                    at(3000, -4045), null, false),
+            new Named("tolkienmobs:roads/planned_3000_-4045_3600_-4643", Kind.WILD, false, at(3000, -4045),
+                    at(3600, -4643), null, false),
+            new Named("tolkienmobs:roads/planned_3600_-4643_4714_-5763", Kind.WILD, false, at(3600, -4643),
+                    at(4714, -5763), null, false),
+            new Named("tolkienmobs:roads/planned_4714_-5763_4714_-5889", Kind.WILD, false, at(4714, -5763),
+                    at(4714, -5889), null, false),
+            new Named("tolkienmobs:roads/planned_4714_-5889_4591_-6067", Kind.WILD, false, at(4714, -5889),
+                    at(4591, -6067), null, false),
+            new Named("tolkienmobs:roads/planned_4591_-6067_4790_-7089", Kind.WILD, false, at(4591, -6067),
+                    at(4790, -7089), null, false),
+            new Named("tolkienmobs:roads/planned_4790_-7089_4324_-7560", Kind.WILD, false, at(4790, -7089),
+                    at(4324, -7560), null, false),
+            new Named("tolkienmobs:roads/planned_4324_-7560_4324_-7786", Kind.WILD, false, at(4324, -7560),
+                    at(4324, -7786), null, false),
 
             /* Great South Road -> Mordor */
             new Named("tolkienmobs:roads/planned_8560_-645_7945_-49", Kind.WILD, false, at(8560, -645),
