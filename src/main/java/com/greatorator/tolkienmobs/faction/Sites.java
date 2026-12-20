@@ -548,10 +548,11 @@ public final class Sites extends SavedData {
             new Scenery(HIGH_FELLS, Body.NONE),
             // Chapter three's own grounds. Each is built from the mod's own house and camp templates, stands in its
             // fallback country until pinned (Stoneyford and Mitheithel are pinned; the dead stones are not yet), and
-            // carries no keeper yet: the chapter's own stands are stood by Campaign. Each gets a travel stone named
+            // the two settled ones keep their named man at the owner's pinned stand as a campaign giver, so he is
+            // there on every visit and only hands or takes the page that names him. Each gets a travel stone named
             // in STONE_NAMES beside its gate.
-            new Scenery(STONEYFORD, Body.NONE),
-            new Scenery(MITHEITHEL_CAMP, Body.NONE),
+            new Scenery(STONEYFORD, Body.KEEPER),
+            new Scenery(MITHEITHEL_CAMP, Body.KEEPER),
             new Scenery(DEAD_STONES, Body.NONE));
     /**
      * The country each landmark stands in, where the books put it rather than where the page was taken.
@@ -1043,17 +1044,22 @@ public final class Sites extends SavedData {
      * set up for a company wants more than its keeper: one man at a ring of benches reads as a place nobody has come
      * back to.
      */
-    private record Owner(String name, String tag, Alliance alliance, boolean dwarf, int folk) {
+    private record Owner(String name, String tag, Alliance alliance, boolean dwarf, int folk, String stand) {
     }
 
     private static final Map<String, Owner> CAMP_OWNERS = Map.of(
-            ELLADAN_CAMP, new Owner(Campaign.ELLADAN, Campaign.ELLADAN_TAG, Alliance.WEST, false, 0),
-            BARACHENS_CAMP, new Owner(Campaign.BARACHEN, Campaign.BARACHEN_TAG, Alliance.WEST, false, 0),
+            ELLADAN_CAMP, new Owner(Campaign.ELLADAN, Campaign.ELLADAN_TAG, Alliance.WEST, false, 0, ""),
+            BARACHENS_CAMP, new Owner(Campaign.BARACHEN, Campaign.BARACHEN_TAG, Alliance.WEST, false, 0, ""),
             // Gloin is the pass camp's, and he stands on the pack's own dwarf rather than on a man's model: his face
             // is drawn under `middle-earth/gloin.png` and the dwarf render finds it by the name he wears. His camp is
             // the one built as a company's - a fire, tents, benches and barrels round it - so two of his folk mind it
             // with him rather than the keeper standing alone in a camp made for a dozen.
-            GLOIN_CAMP, new Owner(Campaign.GLOIN, Campaign.GLOIN_TAG, Alliance.WEST, true, 2));
+            GLOIN_CAMP, new Owner(Campaign.GLOIN, Campaign.GLOIN_TAG, Alliance.WEST, true, 2, ""),
+            // Chapter three's two speakers keep the builds the owner raised for them: Guthwine the Rangers'
+            // refuge and Manwyn Stoneyford. Their stands are the pins the owner walked, not the doorway.
+            MITHEITHEL_CAMP, new Owner(Campaign.GUTHWINE, Campaign.GUTHWINE_TAG, Alliance.WEST, false, 0,
+                    "guthwine"),
+            STONEYFORD, new Owner(Campaign.MANWYN, Campaign.MANWYN_TAG, Alliance.WEST, false, 0, "manwyn"));
 
     /** The tag the body minding a camp wears, so it can be told from any other of its folk. */
     public static final String KEEPER_TAG = "tolkienmobs:camp_keeper";
@@ -4790,7 +4796,8 @@ public final class Sites extends SavedData {
                     structure, corner.toShortString());
             return;
         }
-        BlockPos marked = marker(level, structure + KEEPER_PIN);
+        String pin = owner != null && !owner.stand().isEmpty() ? owner.stand() : structure + KEEPER_PIN;
+        BlockPos marked = marker(level, pin);
         BlockPos stand = marked != null ? room(level, marked) : null;
         if (stand == null) {
             stand = room(level, level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

@@ -589,12 +589,12 @@ public final class Campaign extends SavedData {
      */
     public static final String WATCHER_CHARM_TAG = "tolkienmobs:watcher_charm";
     private static final String ARAGORN = "Aragorn";
-    private static final String GUTHWINE = "Guthwine";
-    private static final String MANWYN = "Manwyn";
+    static final String GUTHWINE = "Guthwine";
+    static final String MANWYN = "Manwyn";
     private static final String RURAIN = "Rurain";
     private static final String ARAGORN_TAG = "tolkienmobs:campaign_aragorn";
-    private static final String GUTHWINE_TAG = "tolkienmobs:campaign_guthwine";
-    private static final String MANWYN_TAG = "tolkienmobs:campaign_manwyn";
+    static final String GUTHWINE_TAG = "tolkienmobs:campaign_guthwine";
+    static final String MANWYN_TAG = "tolkienmobs:campaign_manwyn";
     private static final String RURAIN_TAG = "tolkienmobs:campaign_rurain";
     /** Target of 3-8, the one named sorcerer at Dol Guldur. */
     static final String NARMOS = "Narmos";
@@ -2466,9 +2466,10 @@ public final class Campaign extends SavedData {
     }
 
     /**
-     * Stands one of chapter three's folk at the build that is their ground while their page is the one the
-     * West is on or the one in the player's book. The build is raised by the world from its pin; the body is
-     * found by its tag and kept at its stand, or stood beside the player where the ground has not been raised.
+     * Keeps one of chapter three's folk at the build that is their ground while their page is the one the
+     * West is on or the one in the player's book. The build is raised by the world from its pin and stands the
+     * body at its own stand as a campaign giver (see `Sites`'s `CAMP_OWNERS`); this pass finds the body by its
+     * tag and keeps it at the stand, or stands one beside the player where the ground has not been raised.
      */
     private static void keepAtSite(ServerPlayer player, String name, String tag, String place, String structure,
                                    String pin, int[] offset) {
