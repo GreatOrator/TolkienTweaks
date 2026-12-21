@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import com.greatorator.tolkienmobs.entity.boss.WatcherEntity;
 import com.greatorator.tolkienmobs.entity.boss.WitchKingEntity;
 import com.greatorator.tolkienmobs.entity.monster.NazgulEntity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -51,6 +52,10 @@ public final class FactionEvents {
      */
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
+        // The pool Watcher's death starts its pool's thirty-minute wait, whoever or whatever struck it down.
+        if (event.getEntity() instanceof WatcherEntity watcher) {
+            PoolWatcher.killed(watcher);
+        }
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         Entity victim = event.getEntity();
         QuestLedger.progressKill(player, victim);
@@ -147,6 +152,8 @@ public final class FactionEvents {
             Departure.poseTick(player);
             Departure.walkTick(player);
             Places.tick(player);
+            // The Watcher of the Moria west-gate pool rises when a player in Arda comes near it.
+            PoolWatcher.tick(player);
         }
     }
 
