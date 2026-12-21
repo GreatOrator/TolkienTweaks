@@ -2383,6 +2383,277 @@ public final class ArdaMap {
     private static final int[] NURNEN_SPAN = {14304, 16608, 6488, 7648};
     private static final int[] LONG_LAKE_SPAN = {11424, 11560, -5120, -4696};
 
+    // ---------------------------------------------------------------------------------------------
+    // The Moria west-gate pool.
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * The pool's box in blocks: old rows 75 become x 5,838 to 5,916 (79 columns), old columns 123 become
+     * z -516 to -388 (129 rows).
+     */
+    private static final int POOL_X0 = 5838;
+    private static final int POOL_X1 = 5916;
+    private static final int POOL_Z0 = -516;
+    private static final int POOL_Z1 = -388;
+    /**
+     * The pool's surface: the river's own surface where the pool lets it go (x 5,838 to 5,849, y 179), so
+     * the pool has no drop. The river then runs downhill west (175 at x 5,805, 171 at x 5,760).
+     */
+    private static final int POOL_TOP = 179;
+    /** How deep the bed stands under the surface: four blocks at the rim, eight from ten blocks in. */
+    private static final int POOL_EDGE_DEEP = 4;
+    private static final int POOL_DEEP = 8;
+    /** How far out from the pool its bank is cut, and how much roll the bank carries, in blocks. */
+    private static final int POOL_BANK = 30;
+    private static final double POOL_ROLL = 2.0D;
+    /** The sixteen directions a pool distance is read along, at each reach from one to the bank's: dx, dz in turn. */
+    private static final int[][] POOL_RAYS = poolRays();
+    /**
+     * The pool's outline: one entry per z row from {@link #POOL_Z0} to {@link #POOL_Z1}, each a list of x runs
+     * (first, last, first, last...).
+     * <p>
+     * It is the old-world pond's own shoreline, read from the old save's overworld: the water at y 33 to 50
+     * about the old west gate (x 13,151 to 13,273, z 9,337 to 9,411), with the Watcher's ribs and the rim
+     * gaps closed over and filled so that the outline is the natural pond the ribs stood in; 5,556 columns
+     * in a box 123 wide by 75 long. It is turned a quarter so its old gate shore faces east and stretched to
+     * 129 rows by 79 columns. The river head's own columns that stand above the pool join it where they
+     * touch it.
+     */
+    private static final int[][] POOL_ROWS = {
+            {5879, 5882}, // z -516
+            {5878, 5884}, // z -515
+            {5868, 5889}, // z -514
+            {5868, 5889}, // z -513
+            {5868, 5889}, // z -512
+            {5868, 5889}, // z -511
+            {5868, 5889}, // z -510
+            {5867, 5889}, // z -509
+            {5859, 5889}, // z -508
+            {5856, 5890}, // z -507
+            {5854, 5890}, // z -506
+            {5853, 5891}, // z -505
+            {5852, 5891}, // z -504
+            {5846, 5891}, // z -503
+            {5845, 5898}, // z -502
+            {5844, 5899}, // z -501
+            {5843, 5899}, // z -500
+            {5843, 5903}, // z -499
+            {5843, 5904}, // z -498
+            {5843, 5904}, // z -497
+            {5842, 5904}, // z -496
+            {5842, 5904}, // z -495
+            {5840, 5904}, // z -494
+            {5839, 5904}, // z -493
+            {5839, 5904}, // z -492
+            {5839, 5901}, // z -491
+            {5839, 5899}, // z -490
+            {5839, 5899}, // z -489
+            {5839, 5899}, // z -488
+            {5839, 5899}, // z -487
+            {5839, 5899}, // z -486
+            {5839, 5899}, // z -485
+            {5839, 5899}, // z -484
+            {5839, 5899}, // z -483
+            {5839, 5899}, // z -482
+            {5839, 5899}, // z -481
+            {5839, 5899}, // z -480
+            {5839, 5899}, // z -479
+            {5839, 5899}, // z -478
+            {5839, 5899}, // z -477
+            {5839, 5898}, // z -476
+            {5838, 5898}, // z -475
+            {5838, 5898}, // z -474
+            {5838, 5898}, // z -473
+            {5838, 5898}, // z -472
+            {5838, 5898}, // z -471
+            {5838, 5898}, // z -470
+            {5838, 5898}, // z -469
+            {5838, 5898}, // z -468
+            {5838, 5898}, // z -467
+            {5839, 5898}, // z -466
+            {5840, 5898}, // z -465
+            {5841, 5898}, // z -464
+            {5842, 5898}, // z -463
+            {5842, 5899}, // z -462
+            {5843, 5900}, // z -461
+            {5844, 5901}, // z -460
+            {5845, 5902}, // z -459
+            {5846, 5904}, // z -458
+            {5847, 5905}, // z -457
+            {5848, 5907}, // z -456
+            {5848, 5908}, // z -455
+            {5847, 5911}, // z -454
+            {5845, 5911}, // z -453
+            {5844, 5911}, // z -452
+            {5843, 5911}, // z -451
+            {5841, 5912}, // z -450
+            {5841, 5912}, // z -449
+            {5842, 5912}, // z -448
+            {5842, 5913}, // z -447
+            {5841, 5842, 5845, 5914}, // z -446
+            {5845, 5845, 5850, 5914}, // z -445
+            {5853, 5916}, // z -444
+            {5855, 5916}, // z -443
+            {5856, 5916}, // z -442
+            {5859, 5911}, // z -441
+            {5859, 5911}, // z -440
+            {5859, 5911}, // z -439
+            {5859, 5911}, // z -438
+            {5859, 5911}, // z -437
+            {5859, 5911}, // z -436
+            {5859, 5911}, // z -435
+            {5859, 5911}, // z -434
+            {5859, 5911}, // z -433
+            {5859, 5911}, // z -432
+            {5859, 5911}, // z -431
+            {5859, 5911}, // z -430
+            {5859, 5911}, // z -429
+            {5860, 5911}, // z -428
+            {5860, 5912}, // z -427
+            {5861, 5912}, // z -426
+            {5861, 5913}, // z -425
+            {5861, 5914}, // z -424
+            {5861, 5916}, // z -423
+            {5861, 5916}, // z -422
+            {5862, 5916}, // z -421
+            {5862, 5916}, // z -420
+            {5863, 5916}, // z -419
+            {5863, 5914}, // z -418
+            {5863, 5912}, // z -417
+            {5864, 5911}, // z -416
+            {5864, 5910}, // z -415
+            {5864, 5910}, // z -414
+            {5864, 5909}, // z -413
+            {5865, 5908}, // z -412
+            {5866, 5907}, // z -411
+            {5866, 5906}, // z -410
+            {5866, 5906}, // z -409
+            {5866, 5906}, // z -408
+            {5869, 5906}, // z -407
+            {5870, 5904}, // z -406
+            {5871, 5902}, // z -405
+            {5871, 5901}, // z -404
+            {5872, 5898}, // z -403
+            {5873, 5897}, // z -402
+            {5874, 5895}, // z -401
+            {5874, 5895}, // z -400
+            {5876, 5895}, // z -399
+            {5878, 5895}, // z -398
+            {5878, 5882}, // z -397
+            {5878, 5882}, // z -396
+            {5878, 5882}, // z -395
+            {5878, 5881}, // z -394
+            {5878, 5881}, // z -393
+            {5878, 5881}, // z -392
+            {5878, 5880}, // z -391
+            {5878, 5879}, // z -390
+            {5878, 5878}, // z -389
+            {5878, 5878}, // z -388
+    };
+
+    /** Whether a column lies inside the pool's outline. */
+    private static boolean inPool(int blockX, int blockZ) {
+        if (blockZ < POOL_Z0 || blockZ > POOL_Z1) {
+            return false;
+        }
+        int[] row = POOL_ROWS[blockZ - POOL_Z0];
+        for (int index = 0; index < row.length; index += 2) {
+            if (blockX >= row[index] && blockX <= row[index + 1]) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Whether any column of a four-by-four quart cell lies in the pool. The biome source reads biomes by the
+     * quart, and a quart whose corner stands dry on the pool's shore still holds water of the pool: left to
+     * the country there, the Mountain's cold would freeze the pool's rim.
+     */
+    public static boolean inPoolQuart(int blockX, int blockZ) {
+        for (int dx = 0; dx < 4; dx++) {
+            for (int dz = 0; dz < 4; dz++) {
+                if (inPool(blockX + dx, blockZ + dz)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** The ray offsets for {@link #poolReach} and {@link #poolEdge}: sixteen directions at each reach. */
+    private static int[][] poolRays() {
+        int[][] rays = new int[POOL_BANK + 1][32];
+        for (int reach = 1; reach <= POOL_BANK; reach++) {
+            for (int step = 0; step < 16; step++) {
+                double angle = step * Math.PI / 8.0D;
+                rays[reach][step * 2] = (int) Math.round(Math.cos(angle) * reach);
+                rays[reach][step * 2 + 1] = (int) Math.round(Math.sin(angle) * reach);
+            }
+        }
+        return rays;
+    }
+
+    /**
+     * How many blocks a column stands from the pool, read outward in sixteen directions one block at a time,
+     * or nothing where the pool is further than the limit. Sixteen rays keep a diagonal step a diagonal step.
+     */
+    private static int poolReach(int blockX, int blockZ, int limit) {
+        for (int reach = 1; reach <= limit; reach++) {
+            int[] rays = POOL_RAYS[reach];
+            for (int step = 0; step < 32; step += 2) {
+                if (inPool(blockX + rays[step], blockZ + rays[step + 1])) {
+                    return reach;
+                }
+            }
+        }
+        return 0;
+    }
+
+    /**
+     * How many blocks a column of the pool stands from its shore, read the same sixteen ways, or the limit
+     * where the shore is further than that.
+     */
+    private static int poolEdge(int blockX, int blockZ, int limit) {
+        for (int reach = 1; reach <= limit; reach++) {
+            int[] rays = POOL_RAYS[reach];
+            for (int step = 0; step < 32; step += 2) {
+                if (!inPool(blockX + rays[step], blockZ + rays[step + 1])) {
+                    return reach;
+                }
+            }
+        }
+        return limit;
+    }
+
+    /**
+     * The pool's bank: the ground beside the pool comes down to it at one block over the water and one more
+     * for every block out, with a little roll that fades in off the water's edge, and it never stands above
+     * the country's own ground. {@link Integer#MIN_VALUE} past the bank's reach, where the map's own grading
+     * answers.
+     * <p>
+     * A pool cut into the range's foot at the water's own level would otherwise be a shaft in the hillside:
+     * the drawn ground stands fourteen to twenty-nine blocks over the water along the rim. The old pond lay
+     * in a basin of banks about one block up per block out, and this cuts the same basin round the pool.
+     */
+    private static int poolShore(int blockX, int blockZ, int height) {
+        if (blockX < POOL_X0 - POOL_BANK || blockX > POOL_X1 + POOL_BANK
+                || blockZ < POOL_Z0 - POOL_BANK || blockZ > POOL_Z1 + POOL_BANK) {
+            return Integer.MIN_VALUE;
+        }
+        if (inPool(blockX, blockZ)) {
+            return height;
+        }
+        int reach = poolReach(blockX, blockZ, POOL_BANK);
+        if (reach == 0) {
+            return Integer.MIN_VALUE;
+        }
+        double roll = (fractal(blockX, blockZ, 48, 59) - 0.5D) * 2.0D * POOL_ROLL
+                * Math.min(1.0D, (reach - 1) / 6.0D);
+        int shore = (int) Math.round(POOL_TOP + 1 + reach + roll);
+        return Math.min(height, shore);
+    }
+
     /**
      * The biome a column of open water reads as.
      * <p>
@@ -2391,6 +2662,9 @@ public final class ArdaMap {
      * lake the drawing does not name stays the generic one; everything else is the generic river.
      */
     public static ResourceKey<Biome> waterBiome(int blockX, int blockZ) {
+        if (inPool(blockX, blockZ)) {
+            return TolkienBiomes.LAKE;
+        }
         if (!ArdaMasks.lake(blockX, blockZ)) {
             return switch (ArdaMasks.riverName(blockX, blockZ)) {
                 case 1 -> TolkienBiomes.RIVER_ANDUIN;
@@ -2643,6 +2917,13 @@ public final class ArdaMap {
         if (drawn != null) {
             return drawn;
         }
+        // The pool's shore is the pool's own too: inside the bank's reach the ground is cut down to the old
+        // pond's bank, and the drawn river's grading is skipped there, because the river head it would hold
+        // a bank for now lies under the pool.
+        int pool = poolShore(blockX, blockZ, ground.height());
+        if (pool != Integer.MIN_VALUE) {
+            return new Sample(ground.country(), pool, false, ground.shore(), ground.upland());
+        }
         if (PLANTED) {
             Sample valley = valley(blockX, blockZ, ground);
             if (valley != null) {
@@ -2734,6 +3015,14 @@ public final class ArdaMap {
      * {@link #riverLevel}.
      */
     private static Sample water(int blockX, int blockZ, Ground ground) {
+        // The Moria west-gate pool is laid by hand rather than drawn: its outline, bed and level are the
+        // pool's own (see {@link #POOL_ROWS}), and it answers before the mask, so the river head it holds
+        // reads as the pool that is there now.
+        if (inPool(blockX, blockZ)) {
+            int depth = POOL_EDGE_DEEP + (int) Math.round((POOL_DEEP - POOL_EDGE_DEEP)
+                    * Math.min(1.0D, (poolEdge(blockX, blockZ, 10) - 1) / 9.0D));
+            return new Sample(ground.country(), POOL_TOP - depth, true, false, ground.upland(), POOL_TOP);
+        }
         if (ArdaMasks.lake(blockX, blockZ)) {
             // One level for the whole sheet. Laid at the ground the drawing gives each column, a lake
             // inherits every rise and fall under it and comes out as a staircase of water - the sheet the

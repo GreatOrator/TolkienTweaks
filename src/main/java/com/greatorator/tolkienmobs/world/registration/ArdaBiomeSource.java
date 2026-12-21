@@ -152,6 +152,11 @@ public class ArdaBiomeSource extends BiomeSource {
      * the same way - so the map is asked which drawn water this column belongs to, and that is the biome.
      */
     private static ResourceKey<Biome> water(ArdaMap.Sample sample, int blockX, int blockZ) {
+        // The Moria west-gate pool is the lake's, read by the quart: a quart whose corner stands dry on the
+        // pool's shore still holds water of it, and the Mountain's cold would freeze that rim.
+        if (ArdaMap.inPoolQuart(blockX, blockZ)) {
+            return TolkienBiomes.LAKE;
+        }
         ResourceKey<Biome> key = sample.biome();
         if (key == Biomes.RIVER) {
             return ArdaMap.waterBiome(blockX, blockZ);
