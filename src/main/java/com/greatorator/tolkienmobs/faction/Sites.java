@@ -5081,20 +5081,28 @@ public final class Sites extends SavedData {
     /**
      * Lines the Moria east gate's Watchers up on the flat shelf: twenty Ancient Watching-stones
      * (`tolkienmobs:ancient_watcher`, the live ones that watch), five blocks apart, from world z -866 to z -771
-     * at world x 6,728 and y 199, all facing east down the ramp to meet a player coming up from the lake. They
-     * stand on the bare shelf floor. The shelf's clear lane is the only straight line across it with no built
-     * block in the way: the paving slabs at x 6,723..6,724, the four fire daises at x 6,730..6,735 and the curb
-     * stones at x 6,725..6,727 on z -816 leave x 6,728 and 6,729 as the only empty columns, and x 6,728 is the
-     * nearer the shelf's middle. Each stone stands on the shelf's ground at y 198, and only in air; a stone a
-     * player breaks is put back on the next approach, so the barrier stays whole.
+     * at world x 6,728 and y 199, all facing west, up the ramp toward the gate. They stand on the bare shelf
+     * floor. The shelf's clear lane is the only straight line across it with no built block in the way: the
+     * paving slabs at x 6,723..6,724, the four fire daises at x 6,730..6,735 and the curb stones at x
+     * 6,725..6,727 on z -816 leave x 6,728 and 6,729 as the only empty columns, and x 6,728 is the nearer the
+     * shelf's middle. Each stone stands on the shelf's ground at y 198, and only in air; a stone a player
+     * breaks is put back on the next approach, so the barrier stays whole. A stone already standing is turned
+     * to face west if it faces another way, so the first row raised facing east is corrected in place.
      */
     private static void eastWatchers(ServerLevel level, BlockPos corner) {
         BlockState watcher = TolkienBlocks.ANCIENT_WATCHER.get().defaultBlockState()
-                .setValue(AncientWatcherStatueBlock.FACING, Direction.EAST);
+                .setValue(AncientWatcherStatueBlock.FACING, Direction.WEST);
         for (int z = corner.getZ() + EAST_WATCHER_Z0; z <= corner.getZ() + EAST_WATCHER_Z1; z += EAST_WATCHER_STEP) {
             BlockPos at = new BlockPos(corner.getX() + EAST_WATCHER_X, corner.getY() + EAST_WATCHER_Y, z);
-            if (level.getBlockState(at).is(TolkienBlocks.ANCIENT_WATCHER.get())) continue;
-            if (!level.getBlockState(at).isAir()) continue;
+            BlockState held = level.getBlockState(at);
+            if (held.is(TolkienBlocks.ANCIENT_WATCHER.get())) {
+                if (held.getValue(AncientWatcherStatueBlock.FACING) != Direction.WEST) {
+                    level.setBlock(at, held.setValue(AncientWatcherStatueBlock.FACING, Direction.WEST),
+                            Block.UPDATE_ALL);
+                }
+                continue;
+            }
+            if (!held.isAir()) continue;
             if (!level.getBlockState(at.below()).isSolid()) continue;
             level.setBlock(at, watcher, Block.UPDATE_ALL);
         }
