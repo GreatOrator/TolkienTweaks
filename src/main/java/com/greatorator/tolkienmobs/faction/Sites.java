@@ -1,5 +1,6 @@
 package com.greatorator.tolkienmobs.faction;
 
+import com.greatorator.tolkienmobs.block.custom.AncientWatcherStatueBlock;
 import com.greatorator.tolkienmobs.entity.TolkienVillagerEntity;
 import com.greatorator.tolkienmobs.entity.passive.NazgulSteedEntity;
 import com.greatorator.tolkienmobs.entity.util.Faces;
@@ -2263,6 +2264,8 @@ public final class Sites extends SavedData {
         // The chest is coded whether the camp was laid by this look or was already standing: a camp from before the
         // code existed still has to open to the key the page hands out.
         if (SHELTER_CAMP.equals(site.structure())) codeCampChest(level, corner, size);
+        // The Moria east gate's Watchers: a row of watching-stones across the shelf, raised with the gate.
+        if (MORIA_EAST_GATE.equals(site.structure())) eastWatchers(level, corner);
         // A build that brought its own dressing is finished here: the template is the whole of what it is meant to be,
         // so there is nothing to stand at it and no stone to put down by it.
         if (selfDressed) return;
@@ -3747,6 +3750,9 @@ public final class Sites extends SavedData {
                 } else {
                     clearMouth(level, corner, seatFor(level, site.structure(), grown));
                 }
+                // The Moria east gate's Watchers are kept whole on approach: a stone a player breaks is put back,
+                // and a world that stood the gate before the stones existed gets its row.
+                if (MORIA_EAST_GATE.equals(site.structure())) eastWatchers(level, corner);
             }
             return;
         }
@@ -5061,6 +5067,37 @@ public final class Sites extends SavedData {
                 ? beside
                 : level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, beside);
         Stones.stone(level, spot, name, player);
+    }
+
+    /** Local x of the Watchers' row on the shelf: world x 6,728. */
+    private static final int EAST_WATCHER_X = 89;
+    /** Local y of each Watcher stone: world y 199, on the shelf's ground top (its ground is y 198). */
+    private static final int EAST_WATCHER_Y = 27;
+    /** Local z of the first and last Watcher stone, world z -866 and -771, one every five blocks: twenty in all. */
+    private static final int EAST_WATCHER_Z0 = 6;
+    private static final int EAST_WATCHER_Z1 = 101;
+    private static final int EAST_WATCHER_STEP = 5;
+
+    /**
+     * Lines the Moria east gate's Watchers up on the flat shelf: twenty Ancient Watching-stones
+     * (`tolkienmobs:ancient_watcher`, the live ones that watch), five blocks apart, from world z -866 to z -771
+     * at world x 6,728 and y 199, all facing east down the ramp to meet a player coming up from the lake. They
+     * stand on the bare shelf floor. The shelf's clear lane is the only straight line across it with no built
+     * block in the way: the paving slabs at x 6,723..6,724, the four fire daises at x 6,730..6,735 and the curb
+     * stones at x 6,725..6,727 on z -816 leave x 6,728 and 6,729 as the only empty columns, and x 6,728 is the
+     * nearer the shelf's middle. Each stone stands on the shelf's ground at y 198, and only in air; a stone a
+     * player breaks is put back on the next approach, so the barrier stays whole.
+     */
+    private static void eastWatchers(ServerLevel level, BlockPos corner) {
+        BlockState watcher = TolkienBlocks.ANCIENT_WATCHER.get().defaultBlockState()
+                .setValue(AncientWatcherStatueBlock.FACING, Direction.EAST);
+        for (int z = corner.getZ() + EAST_WATCHER_Z0; z <= corner.getZ() + EAST_WATCHER_Z1; z += EAST_WATCHER_STEP) {
+            BlockPos at = new BlockPos(corner.getX() + EAST_WATCHER_X, corner.getY() + EAST_WATCHER_Y, z);
+            if (level.getBlockState(at).is(TolkienBlocks.ANCIENT_WATCHER.get())) continue;
+            if (!level.getBlockState(at).isAir()) continue;
+            if (!level.getBlockState(at.below()).isSolid()) continue;
+            level.setBlock(at, watcher, Block.UPDATE_ALL);
+        }
     }
 
     /**
