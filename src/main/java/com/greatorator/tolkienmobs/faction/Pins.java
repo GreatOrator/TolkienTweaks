@@ -219,6 +219,10 @@ public final class Pins extends SavedData {
             // the stone's own block, under the west oak's crown, so `Sites.stoneSeat` takes the pin itself rather
             // than the column's surface. `Sites.STANDING` names the stone and sets it on the first approach.
             Map.entry(Sites.MORIA_WEST_GATE + ".stone", new BlockPos(5927, 181, -449)),
+            // The Moria east gate's milestone: 6,674, 220, -829, the air block over the stone-brick slab at 219 on
+            // the gate terrace (the owner's first list had the z wrong and corrected it on 21 December 2026). The
+            // slab counts as solid ground under the stone; the block is west of the gate front line, on the terrace.
+            Map.entry(Sites.MORIA_EAST_GATE + ".stone", new BlockPos(6674, 220, -829)),
             // The Watchers at the Moria east gate, for the campaign's pages (3-4's rubbing and 3-10's spirit): the
             // owner's east gate block, 6,783, 179, -810, the air over the cobblestone at the foot of the ramp. The
             // place circle is drawn wide enough (`Places.RADII`) to reach the whole row of watching-stones up the

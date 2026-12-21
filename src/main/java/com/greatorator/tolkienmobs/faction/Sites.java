@@ -1023,8 +1023,9 @@ public final class Sites extends SavedData {
     // `MilestoneHandler` has always laid it (from `ArdaMap.hobbitonMilestone`), and neither is Gundabad's, which stands
     // on the ammolite he set into the gate's facade. Rivendell's key was empty while the city was re-sited; the same
     // key answers again, at 6,881, 212, -3,512. The Moria west gate's stone is here because the gate is
-    // self-dressed and returns before `stoneAt`; the pin is the stone's own block on the apron in front of the arch,
-    // 5,927, 181, -449, given by the owner on 21 December 2026.
+    // self-dressed and returns before `stoneAt`. Their pins are the stones' own blocks, given by the owner on
+    // 21 December 2026: the west gate's on the apron in front of the arch at 5,927, 181, -449, the east gate's on
+    // the terrace at 6,674, 220, -829, over the stone-brick slab at 219.
     private static final List<Stand> STANDING = List.of(
             new Stand("bucklebury.stone", "Bucklebury"),
             new Stand("bree.stone", "Bree"),
@@ -1032,7 +1033,8 @@ public final class Sites extends SavedData {
             new Stand("forsakeninn.stone", "the Forsaken Inn"),
             new Stand("rivendell.stone", "Rivendell"),
             new Stand("carndum.stone", "Carn Dûm"),
-            new Stand(MORIA_WEST_GATE + ".stone", "Moria - West Gate"));
+            new Stand(MORIA_WEST_GATE + ".stone", "Moria - West Gate"),
+            new Stand(MORIA_EAST_GATE + ".stone", "Moria - East Gate"));
     /** Which of the standing stones this world has already set, so the clock does not walk their ground again. */
     private static final Set<String> STOOD = new HashSet<>();
 
