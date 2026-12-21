@@ -2786,6 +2786,154 @@ public final class ArdaMap {
                 && blockZ >= GATE_CLIFF_Z0 && blockZ <= GATE_CLIFF_Z1;
     }
 
+
+    // ---------------------------------------------------------------------------------------------
+    // The Moria east gate: the old-world East Gate front, gatehouse and ramp, let into the east foot
+    // of the Misty Mountains across the range from the west gate, on the gate line z -457.
+    // ---------------------------------------------------------------------------------------------
+
+    /** The east gate template's pin: its north-west bottom corner, old x 13,808, z 9,328, at world y 184. */
+    private static final int EAST_X0 = 6415;
+    private static final int EAST_Z0 = -515;
+    /** Old y plus this lift is world y: the terrace at old y 80 stands at 230, the crest at old y 160 at 310. */
+    private static final int EAST_LIFT = 150;
+    /** The terrace floor in front of the tower wall (old y 80). */
+    private static final int EAST_FLOOR = 230;
+    /** The crest over the tower wall (old y 160): the old mountain rim the wall stood under. */
+    private static final int EAST_CREST = 310;
+    /** How far the crest rolls above and below 310 along the spur, in blocks. */
+    private static final int EAST_ROLL = 3;
+    /** The crest's own stretch across the gatehouse, z -515 to -398; its shoulders ease to the floor over 24 blocks. */
+    private static final int EAST_CREST_Z0 = -515;
+    private static final int EAST_CREST_Z1 = -398;
+    private static final int EAST_SHOULDER = 24;
+    /** The cliff face at local x 11 (world x 6,426); the template's tower screen at local x 10..13 stands on it. */
+    private static final int EAST_FACE = 11;
+    /** The crest holds flat back to local x -20 (world 6,395), then eases into the natural ridge by local x -75 (6,340). */
+    private static final int EAST_FLAT = -20;
+    private static final int EAST_BACK = -75;
+    /** The template's last local x (old x 13,955), the ramp foot; the bed reaches eighteen blocks beyond it. */
+    private static final int EAST_FOOT = 147;
+    /** How far outside the paving the bed eases back into the natural slope, in blocks. */
+    private static final int EAST_FEATHER = 18;
+
+    /**
+     * The east gate's ground: the old East Gate's terrace and ramp bed cut into the east foot of the Misty Mountains
+     * and the rock spur raised behind the gatehouse tower.
+     * <p>
+     * The old-world East Gate stood on a terrace cut into the snow mountain at old y 80 (world 230 here), with a
+     * grand stone ramp descending east one block in two to the plain at old y 40 (world 190): an upper ramp to a
+     * flat shelf at old y 60, a lower ramp, and a foot apron on the river bank. This lays that same surface, using
+     * the paving's own z bounds at each x so the bed follows the ramp's hourglass outline, and eases the cut back
+     * into the natural slope over eighteen blocks outside it. Behind it the spur rises at local x 11 from the terrace
+     * to a crest that rolls up to three blocks either side of 310 across the gatehouse width (z -515..-398), falls
+     * over 24 blocks of shoulder each side to the floor, holds flat back to local x -20 and eases into the natural
+     * ridge by local x -75. The template is not turned: it already faces east, and its pin is its north-west bottom
+     * corner at 6,415, 184, -515. It runs after the pool's bank and the west gate, neither of which reaches here.
+     */
+    private static int eastGate(int blockX, int blockZ, int height) {
+        int lx = blockX - EAST_X0;
+        int lz = blockZ - EAST_Z0;
+        if (lx <= EAST_FACE && lx >= EAST_BACK
+                && blockZ >= EAST_CREST_Z0 - EAST_SHOULDER && blockZ <= EAST_CREST_Z1 + EAST_SHOULDER) {
+            int top = eastCrest(blockZ);
+            int raised;
+            if (lx >= EAST_FLAT) {
+                raised = top;
+            } else {
+                double t = (lx - EAST_BACK) / (double) (EAST_FLAT - EAST_BACK);
+                raised = (int) Math.round(height + (top - height) * gateSmooth(t));
+            }
+            height = Math.max(height, raised);
+        }
+        if (lx < 12 || lx > EAST_FOOT + EAST_FEATHER) {
+            return height;
+        }
+        int at = Math.min(lx, EAST_FOOT);
+        int z0 = eastBedZ0(at);
+        int z1 = eastBedZ1(at);
+        int dz = lz < z0 ? z0 - lz : (lz > z1 ? lz - z1 : 0);
+        int dx = lx > EAST_FOOT ? lx - EAST_FOOT : 0;
+        int out = Math.max(dx, dz);
+        if (out >= EAST_FEATHER) {
+            return height;
+        }
+        int bed = eastBed(at) + EAST_LIFT;
+        double t = gateSmooth(out / (double) EAST_FEATHER);
+        return (int) Math.round(bed + (height - bed) * t);
+    }
+
+    /** The old ground surface under the ramp in old y, by local x (old x minus 13,808). */
+    private static int eastBed(int lx) {
+        if (lx < 48) {
+            return 80;                                  // terrace in front of the tower wall
+        }
+        if (lx < 84) {
+            return 78 - (lx - 48) / 2;                  // upper ramp, one block down per two east
+        }
+        if (lx <= 100) {
+            return 60;                                  // the flat shelf at the middle of the stair
+        }
+        if (lx < 140) {
+            return 59 - (lx - 101) / 2;                 // lower ramp
+        }
+        return 40;                                      // foot apron on the river bank
+    }
+
+    /** The north edge of the ramp's paving, in local z (world z minus -515), by local x. */
+    private static int eastBedZ0(int lx) {
+        if (lx < 116) return 1;
+        if (lx < 120) return 11;
+        if (lx < 132) return 17;
+        if (lx < 136) return 13;
+        return 10;
+    }
+
+    /** The south edge of the ramp's paving, in local z, by local x. */
+    private static int eastBedZ1(int lx) {
+        if (lx < 52) return 112;
+        if (lx < 56) return 110;
+        if (lx < 60) return 108;
+        if (lx < 72) return 106;
+        if (lx < 88) return 105;
+        if (lx < 108) return 106;
+        if (lx < 116) return 102;
+        if (lx < 120) return 100;
+        if (lx < 132) return 99;
+        if (lx < 136) return 98;
+        if (lx < 140) return 99;
+        return 102;
+    }
+
+    /** The spur's top at one z: the crest over the gatehouse width, easing to the terrace floor over its shoulders. */
+    private static int eastCrest(int blockZ) {
+        int crest = EAST_CREST + eastRoll(blockZ);
+        double rise;
+        if (blockZ < EAST_CREST_Z0) {
+            rise = gateSmooth((blockZ - (EAST_CREST_Z0 - EAST_SHOULDER)) / (double) EAST_SHOULDER);
+        } else if (blockZ > EAST_CREST_Z1) {
+            rise = gateSmooth(((EAST_CREST_Z1 + EAST_SHOULDER) - blockZ) / (double) EAST_SHOULDER);
+        } else {
+            rise = 1.0D;
+        }
+        return (int) Math.round(EAST_FLOOR + (crest - EAST_FLOOR) * rise);
+    }
+
+    /** How far the crest rolls above or below 310 at one z: a slow roll of up to three blocks. */
+    private static int eastRoll(int blockZ) {
+        return (int) Math.round((fractal(0, blockZ, 30, 53) - 0.5D) * 2.0D * EAST_ROLL);
+    }
+
+    /**
+     * Whether the column lies in the strip the generator breaks up as the east-gate cliff face: local x 5 to 12
+     * (world x 6,420 to 6,427) along the spur's z stretch -539 to -374. The strip takes in the face at local x 11
+     * and the columns behind it whose shoulder steps show rock.
+     */
+    public static boolean eastCliff(int blockX, int blockZ) {
+        return blockX >= EAST_X0 + EAST_FACE - 6 && blockX <= EAST_X0 + EAST_FACE + 1
+                && blockZ >= EAST_CREST_Z0 - EAST_SHOULDER && blockZ <= EAST_CREST_Z1 + EAST_SHOULDER;
+    }
+
     /**
      * The biome a column of open water reads as.
      * <p>
@@ -3123,6 +3271,8 @@ public final class ArdaMap {
         // The west gate's apron shelf and cliff spur come after the bank, so the shelf reads the ground the pool
         // left and the cliff face rises from it.
         height = westGate(blockX, blockZ, height);
+        // The east gate's terrace, ramp bed and cliff spur come last, across the range from the west gate.
+        height = eastGate(blockX, blockZ, height);
         return new Sample(ground.country(), height, false, ground.shore(), ground.upland());
     }
 

@@ -347,11 +347,11 @@ public class ArdaChunkGenerator extends NoiseBasedChunkGenerator {
     private static final int[] CLIFF_SNOW_WEIGHT = {82, 13, 5};
 
     /**
-     * Breaks up the west-gate cliff face with rock and snow.
+     * Breaks up the west-gate and east-gate cliff faces with rock and snow.
      * <p>
-     * The generator raised a sheer wall of stone at x 5,930, and the Misty Mountains' own steep faces are bare
-     * stone under a snow cap, so the wall read as a flat slab set against the range instead of rock the gate was
-     * cut into. Every stone block the spur shows to the air is therefore repainted from the cliff's own palettes:
+     * The generator raised a sheer wall of stone at x 5,930 (west gate) and x 6,426 (east gate), and the Misty
+     * Mountains' own steep faces are bare stone under a snow cap, so the wall read as a flat slab set against the
+     * range instead of rock the gate was cut into. Every stone block the spur shows to the air is therefore repainted from the cliff's own palettes:
      * the crest's snow hangs down the face in a ragged fringe four to ten blocks deep, snow drifts lie on the
      * wall in pockets, and the rest is a dither of stone, andesite, cobble and gravel. Only stone is repainted -
      * the snow the surface rules laid on the tops and the gate's own built blocks stay as they are.
@@ -359,7 +359,7 @@ public class ArdaChunkGenerator extends NoiseBasedChunkGenerator {
      * The face is found from the map's heights rather than from blocks beside it, so a column never reads a
      * neighbour chunk: a block is on the face when it is stone and any of its four neighbour columns stands
      * lower than it. The strip is the gate cliff's face and the five blocks it can step back into
-     * ({@link ArdaMap#gateCliff}).
+     * ({@link ArdaMap#gateCliff}), or the east gate's face strip ({@link ArdaMap#eastCliff}).
      */
     private void dressCliff(ChunkAccess chunk, RandomState randomState) {
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
@@ -370,7 +370,7 @@ public class ArdaChunkGenerator extends NoiseBasedChunkGenerator {
             for (int z = 0; z < 16; z++) {
                 int blockX = minX + x;
                 int blockZ = minZ + z;
-                if (!ArdaMap.gateCliff(blockX, blockZ)) {
+                if (!ArdaMap.gateCliff(blockX, blockZ) && !ArdaMap.eastCliff(blockX, blockZ)) {
                     continue;
                 }
                 int top = Math.min(maxY, groundAt(blockX, blockZ, randomState));

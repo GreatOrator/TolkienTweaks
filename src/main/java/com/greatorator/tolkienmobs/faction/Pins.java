@@ -208,6 +208,12 @@ public final class Pins extends SavedData {
             // stands at x 5,930 centred z -443, the threshold is y 181 (two over the pool at y 179), and the two
             // old oak trees flank the arch on the apron shelf at y 180.
             Map.entry(Sites.MORIA_WEST_GATE, new BlockPos(5917, 181, -463)),
+            // The Moria east gate, the old-world East Gate's front, gatehouse and ramp set into the east foot of the
+            // range across from the west gate (21 December 2026). The pin is the template's north-west bottom
+            // corner, 6,415, 184, -515: the terrace floor at y 230, the tower screen at x 6,425..6,428, the ramp
+            // descending east to the river bank at y 190, the gate line z -457, and the box running to 6,562, 310,
+            // -398. It rises on approach within 64 blocks of its centre, 6,489, -457.
+            Map.entry(Sites.MORIA_EAST_GATE, new BlockPos(6415, 184, -515)),
             // The dwarven keep: its own north-west bottom corner, which is the plan the pass was cut to and the box
             // GundabadKeep lays on the first start of a world. Pinned because the hold is a hundred and twenty-two by
             // a hundred and eighty-three and there is exactly one box in the massif it fits - the one the chamber's

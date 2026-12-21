@@ -469,6 +469,20 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_WEST_GATE = "tolkienmobs:key_structures/moria_west_gate";
     /**
+     * The Moria east gate, the old-world East Gate's front, gatehouse and ramp, set into the east foot of the Misty
+     * Mountains across the range from the west gate on the gate line z -457. Cut from the old Middle-earth world
+     * with its natural snow slope dropped and left unturned - it already faces east - it is 148 by 127 by 118
+     * (x 6,415..6,562 by y 184..310 by z -515..-398): the 80-high cobblestone tower wall at x 6,425..6,428 against
+     * the raised cliff spur, with an oak-plank arch, glass windows and twelve blank signs; the obsidian X-braced
+     * gate front with iron-capped end posts; twelve small spruce and birch trees in two columns by six rows on
+     * the terrace; and the 112-wide stone-brick ramp descending east one block in two from the terrace at y 230
+     * to the river bank at y 190. The ground it stands on - the terrace, the ramp bed, the shelf, the foot apron and the cliff
+     * spur - is laid by {@code ArdaMap.eastGate}; the template carries no air, so rock stays behind the screen.
+     * The pin is the file's north-west bottom corner, 6,415, 184, -515; it stands on the pin, with no plinth,
+     * sweep, keeper or travel stone of its own.
+     */
+    public static final String MORIA_EAST_GATE = "tolkienmobs:key_structures/moria_east_gate";
+    /**
      * Stoneyford, the village of Men east of Moria that chapter three uses as its home fire. It is built new by
      * {@code tools/ch3_sites.py}, not captured from the old map: 94 by 34 by 62 on a grass base, with a cobblestone
      * and stone-brick wall, a west gate and east road gap, the mod's own inn, market, small house, two triple houses
@@ -554,6 +568,10 @@ public final class Sites extends SavedData {
             // oak trees, let into the cliff spur ArdaMap raises above the pool. Raised from its pin in every world,
             // standing on the pin with its own air opening the door and no plinth, sweep, keeper or stone of its own.
             new Scenery(MORIA_WEST_GATE, Body.NONE),
+            // The Moria east gate at the east foot of the range, across from the west gate (21 December 2026): the
+            // old-world East Gate front, gatehouse and ramp, let into the ragged cliff spur ArdaMap raises over the
+            // river bank. Raised from its pin in every world, with no plinth, sweep, keeper or stone of its own.
+            new Scenery(MORIA_EAST_GATE, Body.NONE),
             // Chapter three's own grounds. Each is built from the mod's own house and camp templates and keeps its
             // named man at the owner's pinned stand as a campaign giver, so he is there on every visit and only
             // hands or takes the page that names him. Each gets a travel stone named in STONE_NAMES beside its gate.
@@ -874,7 +892,7 @@ public final class Sites extends SavedData {
      * lift the town onto it. Its pin carries the base course itself, the landing the crag's levels are read over.
      */
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
 
     /**
@@ -956,7 +974,7 @@ public final class Sites extends SavedData {
      * wood stands through it instead of being cleared out of it.
      */
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
             URUGARTH_TOWER);
 
