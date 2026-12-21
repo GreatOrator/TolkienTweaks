@@ -214,6 +214,16 @@ public final class Pins extends SavedData {
             // ramp descending east to the lake bank at y 178, the gate line z -814, and the box running to 6,786,
             // 298, -755. It rises on approach within 64 blocks of its centre, 6,712, -814.
             Map.entry(Sites.MORIA_EAST_GATE, new BlockPos(6639, 172, -872)),
+            // The Moria west gate's milestone, given by the owner on 21 December 2026: 5,927, 181, -449, six
+            // north of the gate mark, on the apron in front of the arch over the snow block at 180. The pin is
+            // the stone's own block, under the west oak's crown, so `Sites.stoneSeat` takes the pin itself rather
+            // than the column's surface. `Sites.STANDING` names the stone and sets it on the first approach.
+            Map.entry(Sites.MORIA_WEST_GATE + ".stone", new BlockPos(5927, 181, -449)),
+            // The Watchers at the Moria east gate, for the campaign's pages (3-4's rubbing and 3-10's spirit): the
+            // owner's east gate block, 6,783, 179, -810, the air over the cobblestone at the foot of the ramp. The
+            // place circle is drawn wide enough (`Places.RADII`) to reach the whole row of watching-stones up the
+            // steps at x 6,728, z -866..-771.
+            Map.entry("watchers", new BlockPos(6783, 179, -810)),
             // The dwarven keep: its own north-west bottom corner, which is the plan the pass was cut to and the box
             // GundabadKeep lays on the first start of a world. Pinned because the hold is a hundred and twenty-two by
             // a hundred and eighty-three and there is exactly one box in the massif it fits - the one the chamber's

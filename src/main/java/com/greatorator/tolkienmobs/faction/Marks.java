@@ -124,7 +124,14 @@ public final class Marks {
             Map.entry("stoneyford", new BlockPos(8646, 144, -502)),
             Map.entry(Sites.STONEYFORD, new BlockPos(8646, 144, -502)),
             Map.entry("mitheithel", new BlockPos(4894, 129, -4005)),
-            Map.entry(Sites.MITHEITHEL_CAMP, new BlockPos(4894, 129, -4005))
+            Map.entry(Sites.MITHEITHEL_CAMP, new BlockPos(4894, 129, -4005)),
+            // The Moria gates, on the blocks the owner gave on 21 December 2026 as their proper coordinates for
+            // tmtp, milestones and quests. The east gate's block is the air over the cobblestone at the lake-side
+            // foot of the ramp (6,783, 178, -810); the west gate's is the air at the arch front on the apron (over
+            // the snow block at 5,927, 180, -443), the threshold course. The pins stay where the templates are
+            // planted; these are the blocks a caller is set down on.
+            Map.entry(Sites.MORIA_EAST_GATE, new BlockPos(6783, 179, -810)),
+            Map.entry(Sites.MORIA_WEST_GATE, new BlockPos(5927, 181, -443))
     ));
 
     private Marks() {

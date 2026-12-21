@@ -73,6 +73,13 @@ public final class Places extends SavedData {
     /** How wide a place is unless it says otherwise, which is the radius the notes used. */
     public static final int DEFAULT_RADIUS = 32;
     /**
+     * The places whose circle is wider than {@link #DEFAULT_RADIUS}. The Watchers at the Moria east gate are a
+     * row of twenty watching-stones 95 blocks long on the shelf west of the ramp foot where the place is pinned,
+     * 6,783, 179, -810 (the owner's east gate block): 96 reaches every stone in the row, so page 3-4's rubbing
+     * answers from any stone and page 3-10's spirit stands at the foot of the steps below them.
+     */
+    private static final Map<String, Integer> RADII = Map.of("watchers", 96);
+    /**
      * How wide a town's circle is, where a camp gets {@link #DEFAULT_RADIUS}.
      * <p>
      * A town is a village or a valley five hundred blocks across, and a circle is the ground a player has to be
@@ -406,6 +413,7 @@ public final class Places extends SavedData {
         if (!TolkienDimensions.ARDA.equals(player.level().dimension())) return null;
         Name name = known(id);
         if (name == null || !(player.level() instanceof ServerLevel level)) return null;
+        radius = RADII.getOrDefault(id, radius);
         // A name scouted on real ground stands where the scout stood, whatever the drawing would have
         // picked: the ground was walked before the name was written, so there is nothing left to ask
         // the survey. It is also the only way a name stands in a country the map never paints - the
@@ -542,7 +550,7 @@ public final class Places extends SavedData {
             BlockPos ground = ANNOUNCE.get(id);
             if (ground == null) ground = knownGround(level, id);
             if (ground == null) continue;
-            int radius = TOWNS.contains(id) ? TOWN_RADIUS : DEFAULT_RADIUS;
+            int radius = TOWNS.contains(id) ? TOWN_RADIUS : RADII.getOrDefault(id, DEFAULT_RADIUS);
             Place existing = place(level, id);
             if (existing != null && existing.centre().equals(ground) && existing.radius() == radius) continue;
             set(level, id, ground, radius);

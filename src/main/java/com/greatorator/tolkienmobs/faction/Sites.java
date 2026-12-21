@@ -1022,14 +1022,17 @@ public final class Sites extends SavedData {
     // 2026, each read from the `<place>.stone` pin that holds his block. Hobbiton's stone is not here because
     // `MilestoneHandler` has always laid it (from `ArdaMap.hobbitonMilestone`), and neither is Gundabad's, which stands
     // on the ammolite he set into the gate's facade. Rivendell's key was empty while the city was re-sited; the same
-    // key answers again, at 6,881, 212, -3,512.
+    // key answers again, at 6,881, 212, -3,512. The Moria west gate's stone is here because the gate is
+    // self-dressed and returns before `stoneAt`; the pin is the stone's own block on the apron in front of the arch,
+    // 5,927, 181, -449, given by the owner on 21 December 2026.
     private static final List<Stand> STANDING = List.of(
             new Stand("bucklebury.stone", "Bucklebury"),
             new Stand("bree.stone", "Bree"),
             new Stand("micheldelving.stone", "Michel Delving"),
             new Stand("forsakeninn.stone", "the Forsaken Inn"),
             new Stand("rivendell.stone", "Rivendell"),
-            new Stand("carndum.stone", "Carn Dûm"));
+            new Stand("carndum.stone", "Carn Dûm"),
+            new Stand(MORIA_WEST_GATE + ".stone", "Moria - West Gate"));
     /** Which of the standing stones this world has already set, so the clock does not walk their ground again. */
     private static final Set<String> STOOD = new HashSet<>();
 
@@ -1048,7 +1051,7 @@ public final class Sites extends SavedData {
             BlockPos pinned = Pins.at(level, stand.pin());
             if (pinned == null) return null;
             if (level.getBlockState(pinned).is(TolkienBlocks.MILESTONE_BLOCK.get())) return pinned;
-            return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pinned);
+            return stoneSeat(level, pinned);
         }
         return null;
     }
@@ -1877,11 +1880,10 @@ public final class Sites extends SavedData {
             if (pinned == null || away(player, pinned) > BUILD_REACH) continue;
             if (!level.hasChunkAt(pinned)) continue;
             STOOD.add(stand.pin());
-            // The marker is where the stone goes, and the stone replaces it; the surface under the pin is the
-            // answer for a world where the marker was never laid.
-            BlockPos spot = level.getBlockState(pinned).is(TolkienBlocks.BLOCK_AMMOLITE.get())
-                    ? pinned
-                    : level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pinned);
+            // The marker is where the stone goes, and the stone replaces it; a pin that is air over solid ground is
+            // the stone's own block too, and the column's surface is the answer for a pin that names the ground
+            // under it.
+            BlockPos spot = stoneSeat(level, pinned);
             Stones.stone(level, spot, stand.name(), player);
         }
     }
@@ -5063,10 +5065,21 @@ public final class Sites extends SavedData {
         // answer, two blocks out and one aside.
         BlockPos walked = Pins.at(level, structure + STONE_PIN);
         BlockPos beside = walked != null ? walked : besideDoor(corner, size, seat);
-        BlockPos spot = level.getBlockState(beside).is(TolkienBlocks.BLOCK_AMMOLITE.get())
-                ? beside
-                : level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, beside);
+        BlockPos spot = stoneSeat(level, beside);
         Stones.stone(level, spot, name, player);
+    }
+
+    /**
+     * The block a stone stands in. A pin is the stone's own block where it is an ammolite marker or is air over
+     * solid ground - the west gate's stone stands under the oak crown, where the column's heightmap is the top of
+     * the tree - and otherwise the first air block over the column's surface, for a pin that names the ground the
+     * stone is stood on.
+     */
+    private static BlockPos stoneSeat(Level level, BlockPos pinned) {
+        BlockState held = level.getBlockState(pinned);
+        if (held.is(TolkienBlocks.BLOCK_AMMOLITE.get())) return pinned;
+        if (held.isAir() && level.getBlockState(pinned.below()).isSolid()) return pinned;
+        return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pinned);
     }
 
     /** Local x of the Watchers' row on the shelf: world x 6,728. */
