@@ -68,21 +68,19 @@ public class CrystalBrazierBlock extends Block implements SimpleWaterloggedBlock
     }
 
     /**
-     * A right click with orange, purple or blue dye recolours the crystals. The dye is used up
-     * unless the player is in creative mode. Any other item falls through to the ordinary use.
+     * A right click with orange, purple or blue dye recolours the crystals. This works only for a
+     * player in creative mode, and the dye is not used up. Any other item, or any other game mode,
+     * falls through to the ordinary use.
      */
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hitResult) {
         DyeColor dye = DyeColor.getColor(stack);
-        if (dye != null) {
+        if (dye != null && player.isCreative()) {
             CrystalColor color = CrystalColor.of(dye);
             if (color != null) {
                 if (!level.isClientSide()) {
                     level.setBlockAndUpdate(pos, state.setValue(COLOR, color));
-                    if (!player.isCreative()) {
-                        stack.shrink(1);
-                    }
                 }
                 return InteractionResult.SUCCESS;
             }
