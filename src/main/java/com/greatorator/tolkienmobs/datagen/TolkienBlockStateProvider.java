@@ -1033,12 +1033,23 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
         blockItem(TolkienBlocks.KEY_STONE_BLOCK);
         blockItem(TolkienBlocks.MILESTONE_BLOCK);
         blockItem(TolkienBlocks.WELL);
-        // The crystal brazier draws from its own models: the lit one for a lit brazier and the unlit one for a dark one.
-        ModelFile brazierLit = models().getExistingFile(modLoc("block/crystal_brazier_lit"));
-        ModelFile brazierUnlit = models().getExistingFile(modLoc("block/crystal_brazier"));
-        getVariantBuilder(TolkienBlocks.CRYSTAL_BRAZIER.get()).forAllStates(state ->
-                ConfiguredModel.builder().modelFile(state.getValue(CrystalBrazierBlock.LIT) ? brazierLit : brazierUnlit).build());
-        simpleBlockItem(TolkienBlocks.CRYSTAL_BRAZIER.get(), brazierLit);
+        // The crystal brazier draws from its own models: three crystal colours, each lit and unlit.
+        ModelFile brazierBlueLit = models().getExistingFile(modLoc("block/crystal_brazier_lit"));
+        ModelFile brazierBlue = models().getExistingFile(modLoc("block/crystal_brazier"));
+        ModelFile brazierOrangeLit = models().getExistingFile(modLoc("block/crystal_brazier_orange_lit"));
+        ModelFile brazierOrange = models().getExistingFile(modLoc("block/crystal_brazier_orange"));
+        ModelFile brazierPurpleLit = models().getExistingFile(modLoc("block/crystal_brazier_purple_lit"));
+        ModelFile brazierPurple = models().getExistingFile(modLoc("block/crystal_brazier_purple"));
+        getVariantBuilder(TolkienBlocks.CRYSTAL_BRAZIER.get()).forAllStates(state -> {
+            boolean lit = state.getValue(CrystalBrazierBlock.LIT);
+            ModelFile model = switch (state.getValue(CrystalBrazierBlock.COLOR)) {
+                case ORANGE -> lit ? brazierOrangeLit : brazierOrange;
+                case PURPLE -> lit ? brazierPurpleLit : brazierPurple;
+                default -> lit ? brazierBlueLit : brazierBlue;
+            };
+            return ConfiguredModel.builder().modelFile(model).build();
+        });
+        simpleBlockItem(TolkienBlocks.CRYSTAL_BRAZIER.get(), brazierBlueLit);
 
         fluid();
     }

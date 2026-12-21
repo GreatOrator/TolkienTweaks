@@ -1,16 +1,40 @@
 {
   "variants": {
-    "lit=false,waterlogged=false": {
+    "color=blue,lit=false,waterlogged=false": {
       "model": "tolkienmobs:block/crystal_brazier"
     },
-    "lit=false,waterlogged=true": {
+    "color=blue,lit=false,waterlogged=true": {
       "model": "tolkienmobs:block/crystal_brazier"
     },
-    "lit=true,waterlogged=false": {
+    "color=blue,lit=true,waterlogged=false": {
       "model": "tolkienmobs:block/crystal_brazier_lit"
     },
-    "lit=true,waterlogged=true": {
+    "color=blue,lit=true,waterlogged=true": {
       "model": "tolkienmobs:block/crystal_brazier_lit"
+    },
+    "color=orange,lit=false,waterlogged=false": {
+      "model": "tolkienmobs:block/crystal_brazier_orange"
+    },
+    "color=orange,lit=false,waterlogged=true": {
+      "model": "tolkienmobs:block/crystal_brazier_orange"
+    },
+    "color=orange,lit=true,waterlogged=false": {
+      "model": "tolkienmobs:block/crystal_brazier_orange_lit"
+    },
+    "color=orange,lit=true,waterlogged=true": {
+      "model": "tolkienmobs:block/crystal_brazier_orange_lit"
+    },
+    "color=purple,lit=false,waterlogged=false": {
+      "model": "tolkienmobs:block/crystal_brazier_purple"
+    },
+    "color=purple,lit=false,waterlogged=true": {
+      "model": "tolkienmobs:block/crystal_brazier_purple"
+    },
+    "color=purple,lit=true,waterlogged=false": {
+      "model": "tolkienmobs:block/crystal_brazier_purple_lit"
+    },
+    "color=purple,lit=true,waterlogged=true": {
+      "model": "tolkienmobs:block/crystal_brazier_purple_lit"
     }
   }
 }
