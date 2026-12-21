@@ -214,6 +214,7 @@ public class TolkienTabs {
                         output.accept(TolkienBlocks.SILMARIL_LANTERN);
                         output.accept(TolkienBlocks.ELVEN_LANTERN);
                         output.accept(TolkienBlocks.MORGUL_LANTERN);
+                        output.accept(TolkienBlocks.CRYSTAL_BRAZIER);
                         output.accept(TolkienBlocks.TORCH_MALLORN);
                         output.accept(TolkienBlocks.TORCH_MIRKWOOD);
                         output.accept(TolkienBlocks.TORCH_CULUMALDA);

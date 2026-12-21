@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "key": {
+    "C": "tolkienmobs:gem_ammolite",
+    "S": "tolkienmobs:dark_stone_bricks"
+  },
+  "pattern": [
+    " C ",
+    "CSC",
+    " S "
+  ],
+  "result": {
+    "id": "tolkienmobs:crystal_brazier"
+  }
+}

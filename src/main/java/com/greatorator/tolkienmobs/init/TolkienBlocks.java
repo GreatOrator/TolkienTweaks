@@ -2073,6 +2073,9 @@ public class TolkienBlocks {
     public static final DeferredBlock<Block> MORGUL_LANTERN = registerBlock("morgul_lantern",
             properties -> new FancyLanternBlock(properties),
             BlockBehaviour.Properties.of().strength(3.5F, 3.5F).requiresCorrectToolForDrops().noOcclusion().lightLevel((state) -> state.getValue(LIT) ? 11:0).sound(SoundType.LANTERN));
+    public static final DeferredBlock<Block> CRYSTAL_BRAZIER = registerBlock("crystal_brazier",
+            properties -> new CrystalBrazierBlock(properties),
+            BlockBehaviour.Properties.of().strength(3.5F, 6.0F).requiresCorrectToolForDrops().noOcclusion().lightLevel((state) -> state.getValue(CrystalBrazierBlock.LIT) ? 13 : 0).sound(SoundType.STONE));
     public static final DeferredBlock<Block> BLOCK_HALLOWED = registerBlock("block_hallowed", properties -> new HallowedBlock(properties),
             BlockBehaviour.Properties.of().randomTicks().sound(SoundType.GRAVEL));
     public static final DeferredBlock<Block> STONE_PATH = registerBlock("block_stone_path", properties -> new StonePathBlock(properties),

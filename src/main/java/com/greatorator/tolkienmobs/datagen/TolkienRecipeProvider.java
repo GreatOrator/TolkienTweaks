@@ -184,6 +184,15 @@ public class TolkienRecipeProvider extends TolkienRecipeHelper {
                 .unlockedBy("has_ammolite", has(TolkienBlocks.BLOCK_AMMOLITE.get())).save(pRecipeOutput);
 
         addLampRecipe(pRecipeOutput,TolkienBlocks.SILMARIL_LANTERN, TolkienBlocks.TORCH_LEBETHRON, TolkienItems.GEM_AMMOLITE);
+        // A crystal brazier: a dark stone bowl on a pedestal, with ammolite crystals rising from the bowl.
+        shaped(RecipeCategory.DECORATIONS, TolkienBlocks.CRYSTAL_BRAZIER.get())
+                .define('S', TolkienBlocks.DARK_STONE_BRICKS.get())
+                .define('C', TolkienItems.GEM_AMMOLITE.get())
+                .pattern(" C ")
+                .pattern("CSC")
+                .pattern(" S ")
+                .unlockedBy("has_ammolite", has(TolkienItems.GEM_AMMOLITE))
+                .save(pRecipeOutput);
 
         placardRecipe(pRecipeOutput, TolkienBlocks.PLACARD, TolkienBlocks.PLANKS_MALLORN, TolkienItems.INGOT_MITHRIL);
 

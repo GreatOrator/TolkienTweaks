@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lit=false,waterlogged=false": {
+      "model": "tolkienmobs:block/crystal_brazier"
+    },
+    "lit=false,waterlogged=true": {
+      "model": "tolkienmobs:block/crystal_brazier"
+    },
+    "lit=true,waterlogged=false": {
+      "model": "tolkienmobs:block/crystal_brazier_lit"
+    },
+    "lit=true,waterlogged=true": {
+      "model": "tolkienmobs:block/crystal_brazier_lit"
+    }
+  }
+}
