@@ -457,6 +457,18 @@ public final class Sites extends SavedData {
      */
     public static final String HIGH_FELLS = "tolkienmobs:key_structures/highfells_rhudar";
     /**
+     * The Moria west gate, the old-world arch front let into the cliff spur above the pool at the owner's river
+     * head (x 5,930, centred z -443, facing west). Cut from the old Middle-earth world with its two flanking oak
+     * trees and turned a quarter in the cut so the file already faces west: 23 by 38 by 40 (x 5,917..5,939 by
+     * y 181..218 by z -463..-424), with the arch frame 16 wide by 16 tall on the apron at y 180, the door mouth
+     * opening into a 9-deep recess, and the two old-world oak trees standing either side. The cut carries the air
+     * of the ring opening, door passage and recess only (never the sky above the old hill), so the cliff round
+     * the arch stays rock and the doorway opens.
+     * The pin is the file's north-west bottom corner, 5,917, 181, -463; it stands on the pin, with no plinth,
+     * sweep, keeper or travel stone of its own.
+     */
+    public static final String MORIA_WEST_GATE = "tolkienmobs:key_structures/moria_west_gate";
+    /**
      * Stoneyford, the village of Men east of Moria that chapter three uses as its home fire. It is built new by
      * {@code tools/ch3_sites.py}, not captured from the old map: 94 by 34 by 62 on a grass base, with a cobblestone
      * and stone-brick wall, a west gate and east road gap, the mod's own inn, market, small house, two triple houses
@@ -538,6 +550,10 @@ public final class Sites extends SavedData {
             // The High Fells, embedded in the Misty Mountains' wall at the owner's walk of 18 December 2026: raised
             // from its pin in every world, keeping the mountain round it and carrying no keeper, animal or stone.
             new Scenery(HIGH_FELLS, Body.NONE),
+            // The Moria west gate at the owner's pool shore (21 December 2026): the old-world arch front and its two
+            // oak trees, let into the cliff spur ArdaMap raises above the pool. Raised from its pin in every world,
+            // standing on the pin with its own air opening the door and no plinth, sweep, keeper or stone of its own.
+            new Scenery(MORIA_WEST_GATE, Body.NONE),
             // Chapter three's own grounds. Each is built from the mod's own house and camp templates and keeps its
             // named man at the owner's pinned stand as a campaign giver, so he is there on every visit and only
             // hands or takes the page that names him. Each gets a travel stone named in STONE_NAMES beside its gate.
@@ -858,7 +874,7 @@ public final class Sites extends SavedData {
      * lift the town onto it. Its pin carries the base course itself, the landing the crag's levels are read over.
      */
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
 
     /**
@@ -940,7 +956,7 @@ public final class Sites extends SavedData {
      * wood stands through it instead of being cleared out of it.
      */
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
             URUGARTH_TOWER);
 

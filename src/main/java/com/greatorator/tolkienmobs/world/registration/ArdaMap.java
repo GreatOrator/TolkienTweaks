@@ -2667,6 +2667,81 @@ public final class ArdaMap {
         return (int) Math.round(floor + (height - floor) * keep);
     }
 
+    // ---------------------------------------------------------------------------------------------
+    // The Moria west gate: the apron shelf at the foot of the cliff and the cliff spur above it.
+    // ---------------------------------------------------------------------------------------------
+
+    /** The apron shelf between the pool shore and the cliff face: x 5,917 to 5,929, z -451 to -435. */
+    private static final int GATE_APRON_X0 = 5917;
+    private static final int GATE_APRON_X1 = 5929;
+    private static final int GATE_APRON_Z0 = -451;
+    private static final int GATE_APRON_Z1 = -435;
+    /** The shelf stands one block over the pool (y 179), so the gate threshold is y 181, two over the pool. */
+    private static final int GATE_APRON_Y = 180;
+    /** The cliff spur raised behind the gate: face x 5,930, back x 5,988, along z -492 to -394. */
+    private static final int GATE_CLIFF_X0 = 5930;
+    private static final int GATE_CLIFF_X1 = 5988;
+    private static final int GATE_CLIFF_Z0 = -492;
+    private static final int GATE_CLIFF_Z1 = -394;
+    /** The crest's own stretch, z -468 to -418; the shoulders fall to the snow slope over 24 blocks each side. */
+    private static final int GATE_CREST_Z0 = -468;
+    private static final int GATE_CREST_Z1 = -418;
+    private static final int GATE_SHOULDER = 24;
+    /** The crest's height: the natural snow slope stands about y 232 at x 5,985. */
+    private static final int GATE_CREST = 231;
+    /** The crest holds flat to x 5,970, then falls back into the natural slope by x 5,988. */
+    private static final int GATE_FLAT_X1 = 5970;
+
+    /**
+     * The west gate's ground: the apron shelf cut to y 180 at the cliff foot and the cliff spur raised above it.
+     * <p>
+     * The shelf is cut one block over the pool, the level of the old-world shore the gate stood on, so the arch
+     * stands on flat ground at the foot of a sheer face. The spur raises the face at x 5,930 to a crest at y 231
+     * (fifty-two blocks over the pool) across z -468 to -418, falls along its shoulders over 24 blocks each side
+     * into the natural snow slope, and holds flat to x 5,970 before it falls back into the slope by x 5,988. It
+     * only raises. The gate front itself is a placed template with its face at x 5,930, centred z -443, base
+     * y 181. The pool's bank is cut before this, so the shelf reads the ground the pool left.
+     */
+    private static int westGate(int blockX, int blockZ, int height) {
+        if (blockX >= GATE_APRON_X0 && blockX <= GATE_APRON_X1
+                && blockZ >= GATE_APRON_Z0 && blockZ <= GATE_APRON_Z1 && height > GATE_APRON_Y) {
+            height = GATE_APRON_Y;
+        }
+        if (blockX < GATE_CLIFF_X0 || blockX > GATE_CLIFF_X1
+                || blockZ < GATE_CLIFF_Z0 || blockZ > GATE_CLIFF_Z1) {
+            return height;
+        }
+        int top = gateCrest(blockZ);
+        int raised;
+        if (blockX <= GATE_FLAT_X1) {
+            raised = top;
+        } else {
+            double t = (blockX - GATE_FLAT_X1) / (double) (GATE_CLIFF_X1 - GATE_FLAT_X1);
+            raised = (int) Math.round(height + (top - height) * (1.0D - gateSmooth(t)));
+        }
+        return Math.max(height, raised);
+    }
+
+    /** The spur's top at the face for one z: the crest over its stretch, easing to the snow slope in the shoulders. */
+    private static int gateCrest(int blockZ) {
+        int base = readDrawn(GATE_APRON_X1, blockZ, 0.0D, 0.0D).height();
+        double rise;
+        if (blockZ < GATE_CREST_Z0) {
+            rise = gateSmooth((blockZ - GATE_CLIFF_Z0) / (double) GATE_SHOULDER);
+        } else if (blockZ > GATE_CREST_Z1) {
+            rise = gateSmooth((GATE_CLIFF_Z1 - blockZ) / (double) GATE_SHOULDER);
+        } else {
+            rise = 1.0D;
+        }
+        return (int) Math.round(base + (GATE_CREST - base) * rise);
+    }
+
+    /** A smooth step from 0 to 1 on 0 to 1 (3t^2 - 2t^3), held to its ends. */
+    private static double gateSmooth(double t) {
+        double u = Math.max(0.0D, Math.min(1.0D, t));
+        return u * u * (3.0D - 2.0D * u);
+    }
+
     /**
      * The biome a column of open water reads as.
      * <p>
@@ -3001,6 +3076,9 @@ public final class ArdaMap {
         // The pool's bank is cut last, off the graded ground, so the river valley beside it and the slopes
         // round it keep their shape and the basin blends into them.
         height = poolShore(blockX, blockZ, height);
+        // The west gate's apron shelf and cliff spur come after the bank, so the shelf reads the ground the pool
+        // left and the cliff face rises from it.
+        height = westGate(blockX, blockZ, height);
         return new Sample(ground.country(), height, false, ground.shore(), ground.upland());
     }
 

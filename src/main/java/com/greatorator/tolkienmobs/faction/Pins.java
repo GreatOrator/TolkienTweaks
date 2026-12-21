@@ -202,6 +202,12 @@ public final class Pins extends SavedData {
             // shelf in front of that door, where a /tmtp caller is set down.
             Map.entry("highfells", new BlockPos(7016, 275, -5423)),
             Map.entry(Sites.HIGH_FELLS, new BlockPos(7020, 213, -5428)),
+            // The Moria west gate, let into the cliff spur at the foot of the Misty Mountains above the pool the
+            // owner chose at the river head (21 December 2026). The file is the old-world arch front turned to face
+            // west, 23 by 38 by 40: the pin is its north-west bottom corner, 5,917, 181, -463, so the arch face
+            // stands at x 5,930 centred z -443, the threshold is y 181 (two over the pool at y 179), and the two
+            // old oak trees flank the arch on the apron shelf at y 180.
+            Map.entry(Sites.MORIA_WEST_GATE, new BlockPos(5917, 181, -463)),
             // The dwarven keep: its own north-west bottom corner, which is the plan the pass was cut to and the box
             // GundabadKeep lays on the first start of a world. Pinned because the hold is a hundred and twenty-two by
             // a hundred and eighty-three and there is exactly one box in the massif it fits - the one the chamber's
