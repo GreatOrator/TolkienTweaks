@@ -316,9 +316,10 @@ public class TolkienPlacedFeatures {
         context.register(PLACED_ROCKPILE, new PlacedFeature(features.getOrThrow(ROCK_PILE), ImmutableList.<PlacementModifier>builder().add(PlacementUtils.HEIGHTMAP_WORLD_SURFACE, CountPlacement.of(6), InSquarePlacement.spread(), BiomeFilter.biome()).build()));
         context.register(PLACED_RANDOM_RUBBLE, new PlacedFeature(features.getOrThrow(RANDOM_RUBBLE), ImmutableList.<PlacementModifier>builder().add(PlacementUtils.HEIGHTMAP_WORLD_SURFACE, CountPlacement.of(6), InSquarePlacement.spread(), BiomeFilter.biome()).build()));
         context.register(PLACED_STONE_SPIKE, new PlacedFeature(features.getOrThrow(STONE_SPIKE), ImmutableList.<PlacementModifier>builder().add(RarityFilter.onAverageOnceEvery(6), CountPlacement.of(UniformInt.of(1, 2)), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()).build()));
-        // One summit every dozen chunks or so: frequent enough that the range reads as a range,
-        // rare enough that the slopes between them keep their shape.
-        context.register(PLACED_MOUNTAIN_PEAK, new PlacedFeature(features.getOrThrow(MOUNTAIN_PEAK), ImmutableList.<PlacementModifier>builder().add(RarityFilter.onAverageOnceEvery(12), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()).build()));
+        // One summit every two dozen chunks or so (was one in twelve until the owner asked for half
+        // as many, 21 December 2026): frequent enough that the range reads as a range, rare enough
+        // that the slopes between them keep their shape.
+        context.register(PLACED_MOUNTAIN_PEAK, new PlacedFeature(features.getOrThrow(MOUNTAIN_PEAK), ImmutableList.<PlacementModifier>builder().add(RarityFilter.onAverageOnceEvery(24), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()).build()));
         // HEIGHTMAP is MOTION_BLOCKING, which is primed at the start of feature placement and kept
         // up to date as features place blocks, so under a canopy it reads the top of the tree.
         // HEIGHTMAP_WORLD_SURFACE reads the worldgen heightmap instead, which is only ever the
