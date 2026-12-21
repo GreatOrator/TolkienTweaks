@@ -302,6 +302,16 @@ public final class Roads {
             new Named("tolkienmobs:roads/planned_4324_-7560_4324_-7786", Kind.WILD, false, at(4324, -7560),
                     at(4324, -7786), null, false),
 
+            /* Moria East Gate -> Dol Guldur */
+            new Named("tolkienmobs:roads/planned_8560_-645_8136_-624", Kind.WILD, false, at(8560, -645),
+                    at(8136, -624), null, false),
+            new Named("tolkienmobs:roads/planned_8136_-624_8047_-624", Kind.WILD, false, at(8136, -624),
+                    at(8047, -624), null, false),
+            new Named("tolkienmobs:roads/planned_8047_-624_6790_-816", Kind.WILD, false, at(8047, -624),
+                    at(6790, -816), null, false),
+
+            /* Moria West Gate -> Old South Road */
+
             /* Mitheithal */
             new Named("tolkienmobs:roads/planned_5670_-3193_5289_-3972", Kind.WILD, false, at(5670, -3193),
                     at(5289, -3972), null, false),
