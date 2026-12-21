@@ -146,6 +146,9 @@ public class ArdaChunkGenerator extends NoiseBasedChunkGenerator {
         // The water's own ground is mixed after the rules have dressed it and before the roads, so a road along a
         // bank keeps its own surface.
         dressWater(chunk, randomState);
+        // The gate cliff's face takes its rock and snow dither after the water and before the roads, so the
+        // raised spur reads as mountain the gate was cut into.
+        dressCliff(chunk, randomState);
         // The roads last, over ground the rules have just dressed: a road that stands in every world is a pure
         // function of the column, so it needs no search and no height of its own - it paints the top the map drew.
         paintRoads(chunk, randomState);
@@ -323,6 +326,82 @@ public class ArdaChunkGenerator extends NoiseBasedChunkGenerator {
                         pick(RIVER_BANK, RIVER_BANK_WEIGHT, roll(blockX, blockZ, 0xBA2C5L)));
             }
         }
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // The Moria west-gate cliff face: rock and snow broken over it, so the raised spur reads as mountain.
+    // ---------------------------------------------------------------------------------------------
+
+    /** The rock the gate cliff's face is broken with: mostly stone, with andesite, cobble and gravel. */
+    private static final BlockState[] CLIFF_ROCK = {
+            Blocks.STONE.defaultBlockState(), Blocks.ANDESITE.defaultBlockState(),
+            Blocks.COBBLESTONE.defaultBlockState(), Blocks.GRAVEL.defaultBlockState()};
+    /** The rock's weights: 58, 22, 13, 7 of 100. */
+    private static final int[] CLIFF_ROCK_WEIGHT = {58, 22, 13, 7};
+
+    /** The snow that clings to the gate cliff: snow blocks with packed ice and ice scattered through them. */
+    private static final BlockState[] CLIFF_SNOW = {
+            Blocks.SNOW_BLOCK.defaultBlockState(), Blocks.PACKED_ICE.defaultBlockState(),
+            Blocks.ICE.defaultBlockState()};
+    /** The snow's weights: 82, 13, 5 of 100. */
+    private static final int[] CLIFF_SNOW_WEIGHT = {82, 13, 5};
+
+    /**
+     * Breaks up the west-gate cliff face with rock and snow.
+     * <p>
+     * The generator raised a sheer wall of stone at x 5,930, and the Misty Mountains' own steep faces are bare
+     * stone under a snow cap, so the wall read as a flat slab set against the range instead of rock the gate was
+     * cut into. Every stone block the spur shows to the air is therefore repainted from the cliff's own palettes:
+     * the crest's snow hangs down the face in a ragged fringe four to ten blocks deep, snow drifts lie on the
+     * wall in pockets, and the rest is a dither of stone, andesite, cobble and gravel. Only stone is repainted -
+     * the snow the surface rules laid on the tops and the gate's own built blocks stay as they are.
+     * <p>
+     * The face is found from the map's heights rather than from blocks beside it, so a column never reads a
+     * neighbour chunk: a block is on the face when it is stone and any of its four neighbour columns stands
+     * lower than it. The strip is the gate cliff's face and the five blocks it can step back into
+     * ({@link ArdaMap#gateCliff}).
+     */
+    private void dressCliff(ChunkAccess chunk, RandomState randomState) {
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        int minX = chunk.getPos().getMinBlockX();
+        int minZ = chunk.getPos().getMinBlockZ();
+        int maxY = chunk.getMaxY() - 1;
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                int blockX = minX + x;
+                int blockZ = minZ + z;
+                if (!ArdaMap.gateCliff(blockX, blockZ)) {
+                    continue;
+                }
+                int top = Math.min(maxY, groundAt(blockX, blockZ, randomState));
+                int west = groundAt(blockX - 1, blockZ, randomState);
+                int east = groundAt(blockX + 1, blockZ, randomState);
+                int north = groundAt(blockX, blockZ - 1, randomState);
+                int south = groundAt(blockX, blockZ + 1, randomState);
+                int foot = Math.min(Math.min(west, east), Math.min(north, south));
+                for (int y = foot + 1; y < top; y++) {
+                    if (y <= west && y <= east && y <= north && y <= south) {
+                        continue;
+                    }
+                    if (!chunk.getBlockState(at.set(blockX, y, blockZ)).is(Blocks.STONE)) {
+                        continue;
+                    }
+                    chunk.setBlockState(at, cliffFace(blockX, y, blockZ, top));
+                }
+            }
+        }
+    }
+
+    /** One block of the gate cliff's face: snow from the crest's fringe or a pocket on the wall, else rock. */
+    private static BlockState cliffFace(int blockX, int y, int blockZ, int top) {
+        int below = top - y;
+        int reach = 4 + roll(blockX >> 1, blockZ >> 2, 0xC11FFL) % 7;
+        boolean fringe = below <= reach && (below < reach || roll(blockX * 31 + y, blockZ, 0xED6EL) % 3 != 0);
+        boolean pocket = !fringe && roll(y >> 1, blockZ >> 2, 0x5A0FFL) % 100 < 12;
+        if (fringe || pocket) {
+            return pick(CLIFF_SNOW, CLIFF_SNOW_WEIGHT, roll(blockX * 257 + y, blockZ * 3, 0x5A0F1L));
+        }
+        return pick(CLIFF_ROCK, CLIFF_ROCK_WEIGHT, roll(blockX * 257 + y, blockZ * 3, 0x20CCL));
     }
 
     /** A column's own draw: a hash of the two coordinates and a salt, so it is the same in every chunk. */

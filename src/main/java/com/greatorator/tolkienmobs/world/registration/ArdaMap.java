@@ -2691,16 +2691,27 @@ public final class ArdaMap {
     private static final int GATE_CREST = 231;
     /** The crest holds flat to x 5,970, then falls back into the natural slope by x 5,988. */
     private static final int GATE_FLAT_X1 = 5970;
+    /** How far the crest wanders above and below y 231 along the spur, in blocks. */
+    private static final int GATE_ROLL = 3;
+    /** How far the cliff face steps back from x 5,930 outside the gate front, in blocks. */
+    private static final int GATE_FACE_STEP = 5;
+    /** Half the stretch of cliff that stays a flat cut either side of the gate line z -443, in blocks. */
+    private static final int GATE_FACE_FLAT = 9;
+    /** How far the face eases from the flat cut at the gate to its full stepped relief, in blocks. */
+    private static final int GATE_FACE_EASE = 9;
 
     /**
      * The west gate's ground: the apron shelf cut to y 180 at the cliff foot and the cliff spur raised above it.
      * <p>
      * The shelf is cut one block over the pool, the level of the old-world shore the gate stood on, so the arch
-     * stands on flat ground at the foot of a sheer face. The spur raises the face at x 5,930 to a crest at y 231
-     * (fifty-two blocks over the pool) across z -468 to -418, falls along its shoulders over 24 blocks each side
-     * into the natural snow slope, and holds flat to x 5,970 before it falls back into the slope by x 5,988. It
-     * only raises. The gate front itself is a placed template with its face at x 5,930, centred z -443, base
-     * y 181. The pool's bank is cut before this, so the shelf reads the ground the pool left.
+     * stands on flat ground at the foot of a sheer face. The spur raises the face at x 5,930 to a crest that
+     * rolls up to three blocks either side of y 231 (fifty-two blocks over the pool at the gate) along the spur,
+     * across z -468 to -418, falls along its shoulders over 24 blocks each side into the natural snow slope, and
+     * holds flat to x 5,970 before it falls back into the slope by x 5,988. The face is a flat cut across the
+     * gate front (z -452..-434) and steps back up to five blocks in ribbed lobes and notches along the rest of
+     * the spur, so the wall is broken into buttresses rather than left a single slab. It only raises. The gate
+     * front itself is a placed template with its face at x 5,930, centred z -443, base y 181. The pool's bank is
+     * cut before this, so the shelf reads the ground the pool left.
      */
     private static int westGate(int blockX, int blockZ, int height) {
         if (blockX >= GATE_APRON_X0 && blockX <= GATE_APRON_X1
@@ -2714,7 +2725,7 @@ public final class ArdaMap {
         int top = gateCrest(blockZ);
         int raised;
         if (blockX <= GATE_FLAT_X1) {
-            raised = top;
+            raised = blockX < GATE_CLIFF_X0 + gateFace(blockZ) ? height : top;
         } else {
             double t = (blockX - GATE_FLAT_X1) / (double) (GATE_CLIFF_X1 - GATE_FLAT_X1);
             raised = (int) Math.round(height + (top - height) * (1.0D - gateSmooth(t)));
@@ -2725,6 +2736,7 @@ public final class ArdaMap {
     /** The spur's top at the face for one z: the crest over its stretch, easing to the snow slope in the shoulders. */
     private static int gateCrest(int blockZ) {
         int base = readDrawn(GATE_APRON_X1, blockZ, 0.0D, 0.0D).height();
+        int crest = GATE_CREST + gateRoll(blockZ);
         double rise;
         if (blockZ < GATE_CREST_Z0) {
             rise = gateSmooth((blockZ - GATE_CLIFF_Z0) / (double) GATE_SHOULDER);
@@ -2733,13 +2745,45 @@ public final class ArdaMap {
         } else {
             rise = 1.0D;
         }
-        return (int) Math.round(base + (GATE_CREST - base) * rise);
+        return (int) Math.round(base + (crest - base) * rise);
     }
 
     /** A smooth step from 0 to 1 on 0 to 1 (3t^2 - 2t^3), held to its ends. */
     private static double gateSmooth(double t) {
         double u = Math.max(0.0D, Math.min(1.0D, t));
         return u * u * (3.0D - 2.0D * u);
+    }
+
+    /**
+     * How far the cliff face stands back from x 5,930 at one z: nothing across the flat cut of the gate front
+     * (z -452..-434), then easing over nine blocks into ribbed lobes and notches of up to five blocks along the
+     * rest of the spur. The lobes come from a slow and a fine noise along z, so the buttresses read as rock and
+     * not as a regular fluting; the gate front itself keeps its clean cut for the arch.
+     */
+    private static int gateFace(int blockZ) {
+        int fromGate = Math.abs(blockZ + 443) - GATE_FACE_FLAT;
+        if (fromGate <= 0) {
+            return 0;
+        }
+        double ease = gateSmooth(fromGate / (double) GATE_FACE_EASE);
+        double lobe = fractal(0, blockZ, 24, 43) - 0.5D;
+        double grain = fractal(0, blockZ, 9, 47) - 0.5D;
+        double relief = Math.max(0.0D, Math.min(1.0D, 0.5D + 1.25D * lobe + 0.6D * grain));
+        return (int) Math.round(GATE_FACE_STEP * ease * relief);
+    }
+
+    /** How far the crest rises or falls at one z: a slow roll of up to three blocks either side of y 231. */
+    private static int gateRoll(int blockZ) {
+        return (int) Math.round((fractal(0, blockZ, 30, 49) - 0.5D) * 2.0D * GATE_ROLL);
+    }
+
+    /**
+     * Whether the column lies in the strip the generator breaks up as the gate cliff face: x 5,930 to 5,935
+     * (the face and the five blocks it can step back) along z -492 to -394.
+     */
+    public static boolean gateCliff(int blockX, int blockZ) {
+        return blockX >= GATE_CLIFF_X0 && blockX <= GATE_CLIFF_X0 + GATE_FACE_STEP
+                && blockZ >= GATE_CLIFF_Z0 && blockZ <= GATE_CLIFF_Z1;
     }
 
     /**
