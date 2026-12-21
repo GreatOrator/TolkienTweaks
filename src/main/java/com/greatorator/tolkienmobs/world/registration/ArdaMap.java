@@ -2403,10 +2403,11 @@ public final class ArdaMap {
     /** How deep the bed stands under the surface: four blocks at the rim, eight from ten blocks in. */
     private static final int POOL_EDGE_DEEP = 4;
     private static final int POOL_DEEP = 8;
-    /** How far out from the pool its bank is cut, and how much roll the bank carries, in blocks. */
-    private static final int POOL_BANK = 30;
-    private static final double POOL_ROLL = 2.0D;
-    /** The sixteen directions a pool distance is read along, at each reach from one to the bank's: dx, dz in turn. */
+    /** How far out from the pool its bank blends back into the country's own graded ground, in blocks. */
+    private static final int POOL_BANK = 44;
+    /** How far the bank's contours wander either way, in blocks. */
+    private static final double POOL_ROLL = 3.0D;
+    /** The sixteen directions a bed depth is read along, at each reach of the bed's edge: dx, dz in turn. */
     private static final int[][] POOL_RAYS = poolRays();
     /**
      * The pool's outline: one entry per z row from {@link #POOL_Z0} to {@link #POOL_Z1}, each a list of x runs
@@ -2581,10 +2582,10 @@ public final class ArdaMap {
         return false;
     }
 
-    /** The ray offsets for {@link #poolReach} and {@link #poolEdge}: sixteen directions at each reach. */
+    /** The ray offsets for {@link #poolEdge}: sixteen directions at each reach of the bed's edge. */
     private static int[][] poolRays() {
-        int[][] rays = new int[POOL_BANK + 1][32];
-        for (int reach = 1; reach <= POOL_BANK; reach++) {
+        int[][] rays = new int[11][32];
+        for (int reach = 1; reach <= 10; reach++) {
             for (int step = 0; step < 16; step++) {
                 double angle = step * Math.PI / 8.0D;
                 rays[reach][step * 2] = (int) Math.round(Math.cos(angle) * reach);
@@ -2592,22 +2593,6 @@ public final class ArdaMap {
             }
         }
         return rays;
-    }
-
-    /**
-     * How many blocks a column stands from the pool, read outward in sixteen directions one block at a time,
-     * or nothing where the pool is further than the limit. Sixteen rays keep a diagonal step a diagonal step.
-     */
-    private static int poolReach(int blockX, int blockZ, int limit) {
-        for (int reach = 1; reach <= limit; reach++) {
-            int[] rays = POOL_RAYS[reach];
-            for (int step = 0; step < 32; step += 2) {
-                if (inPool(blockX + rays[step], blockZ + rays[step + 1])) {
-                    return reach;
-                }
-            }
-        }
-        return 0;
     }
 
     /**
@@ -2627,31 +2612,59 @@ public final class ArdaMap {
     }
 
     /**
-     * The pool's bank: the ground beside the pool comes down to it at one block over the water and one more
-     * for every block out, with a little roll that fades in off the water's edge, and it never stands above
-     * the country's own ground. {@link Integer#MIN_VALUE} past the bank's reach, where the map's own grading
-     * answers.
+     * How far a column stands from the pool's outline, in blocks: the square root of the least squared gap
+     * to any pool column, taken row by row across the pool's runs. Nothing is rounded off on the way, so a
+     * bank read off this distance has no steps in it: sixteen rays for the same job jumped ten blocks at
+     * the pool's narrow tips.
+     */
+    private static double poolDistance(int blockX, int blockZ) {
+        int best = Integer.MAX_VALUE;
+        for (int index = 0; index < POOL_ROWS.length; index++) {
+            int dz = blockZ - (POOL_Z0 + index);
+            int dz2 = dz * dz;
+            if (dz2 >= best) {
+                continue;
+            }
+            int[] row = POOL_ROWS[index];
+            for (int run = 0; run < row.length; run += 2) {
+                int dx = blockX < row[run] ? row[run] - blockX
+                        : blockX > row[run + 1] ? blockX - row[run + 1] : 0;
+                best = Math.min(best, dz2 + dx * dx);
+            }
+        }
+        return Math.sqrt(best);
+    }
+
+    /**
+     * The pool's bank: the ground beside the water comes down to one block over it at the rim and blends
+     * back into the country's own graded ground over {@link #POOL_BANK} blocks along a smooth S-curve,
+     * with a little roll in its contours. It only cuts, and it reads the country after the river and lake
+     * grading, so the valley the pool stands in keeps its shape.
      * <p>
-     * A pool cut into the range's foot at the water's own level would otherwise be a shaft in the hillside:
-     * the drawn ground stands fourteen to twenty-nine blocks over the water along the rim. The old pond lay
-     * in a basin of banks about one block up per block out, and this cuts the same basin round the pool.
+     * The drawn ground stands fourteen to thirty blocks over the water round the rim. Read before the
+     * grading, the bank raised the river's own bank and skipped its valley; at one block per block out it
+     * was a cone of terraces whose steps showed the mountain's rock. Cut last and blended, it climbs about
+     * one block in a block at its steepest, and the river's shelf under the west rim (y 176 to 180, five to
+     * ten blocks wide) stays as the river left it.
      */
     private static int poolShore(int blockX, int blockZ, int height) {
-        if (blockX < POOL_X0 - POOL_BANK || blockX > POOL_X1 + POOL_BANK
-                || blockZ < POOL_Z0 - POOL_BANK || blockZ > POOL_Z1 + POOL_BANK) {
-            return Integer.MIN_VALUE;
-        }
-        if (inPool(blockX, blockZ)) {
+        int floor = POOL_TOP + 1;
+        if (height <= floor
+                || blockX < POOL_X0 - POOL_BANK - 4 || blockX > POOL_X1 + POOL_BANK + 4
+                || blockZ < POOL_Z0 - POOL_BANK - 4 || blockZ > POOL_Z1 + POOL_BANK + 4) {
             return height;
         }
-        int reach = poolReach(blockX, blockZ, POOL_BANK);
-        if (reach == 0) {
-            return Integer.MIN_VALUE;
+        double distance = poolDistance(blockX, blockZ);
+        double roll = (fractal(blockX, blockZ, 48, 59) - 0.5D) * 2.0D * POOL_ROLL;
+        double t = (distance - 1.0D + roll) / POOL_BANK;
+        if (t <= 0.0D) {
+            return floor;
         }
-        double roll = (fractal(blockX, blockZ, 48, 59) - 0.5D) * 2.0D * POOL_ROLL
-                * Math.min(1.0D, (reach - 1) / 6.0D);
-        int shore = (int) Math.round(POOL_TOP + 1 + reach + roll);
-        return Math.min(height, shore);
+        if (t >= 1.0D) {
+            return height;
+        }
+        double keep = t * t * (3.0D - 2.0D * t);
+        return (int) Math.round(floor + (height - floor) * keep);
     }
 
     /**
@@ -2917,13 +2930,6 @@ public final class ArdaMap {
         if (drawn != null) {
             return drawn;
         }
-        // The pool's shore is the pool's own too: inside the bank's reach the ground is cut down to the old
-        // pond's bank, and the drawn river's grading is skipped there, because the river head it would hold
-        // a bank for now lies under the pool.
-        int pool = poolShore(blockX, blockZ, ground.height());
-        if (pool != Integer.MIN_VALUE) {
-            return new Sample(ground.country(), pool, false, ground.shore(), ground.upland());
-        }
         if (PLANTED) {
             Sample valley = valley(blockX, blockZ, ground);
             if (valley != null) {
@@ -2992,6 +2998,9 @@ public final class ArdaMap {
         if (ground.country().land()) {
             height = Math.max(height, SEA_LEVEL);
         }
+        // The pool's bank is cut last, off the graded ground, so the river valley beside it and the slopes
+        // round it keep their shape and the basin blends into them.
+        height = poolShore(blockX, blockZ, height);
         return new Sample(ground.country(), height, false, ground.shore(), ground.upland());
     }
 
