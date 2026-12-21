@@ -470,15 +470,15 @@ public final class Sites extends SavedData {
     public static final String MORIA_WEST_GATE = "tolkienmobs:key_structures/moria_west_gate";
     /**
      * The Moria east gate, the old-world East Gate's front, gatehouse and ramp, set into the east foot of the Misty
-     * Mountains across the range from the west gate on the gate line z -457. Cut from the old Middle-earth world
+     * Mountains on the lake branch the owner chose, on the gate line z -814. Cut from the old Middle-earth world
      * with its natural snow slope dropped and left unturned - it already faces east - it is 148 by 127 by 118
-     * (x 6,415..6,562 by y 184..310 by z -515..-398): the 80-high cobblestone tower wall at x 6,425..6,428 against
+     * (x 6,639..6,786 by y 172..298 by z -872..-755): the 80-high cobblestone tower wall at x 6,649..6,652 against
      * the raised cliff spur, with an oak-plank arch, glass windows and twelve blank signs; the obsidian X-braced
      * gate front with iron-capped end posts; twelve small spruce and birch trees in two columns by six rows on
-     * the terrace; and the 112-wide stone-brick ramp descending east one block in two from the terrace at y 230
-     * to the river bank at y 190. The ground it stands on - the terrace, the ramp bed, the shelf, the foot apron and the cliff
+     * the terrace; and the 112-wide stone-brick ramp descending east one block in two from the terrace at y 218
+     * to the lake bank at y 178. The ground it stands on - the terrace, the ramp bed, the shelf, the foot apron and the cliff
      * spur - is laid by {@code ArdaMap.eastGate}; the template carries no air, so rock stays behind the screen.
-     * The pin is the file's north-west bottom corner, 6,415, 184, -515; it stands on the pin, with no plinth,
+     * The pin is the file's north-west bottom corner, 6,639, 172, -872; it stands on the pin, with no plinth,
      * sweep, keeper or travel stone of its own.
      */
     public static final String MORIA_EAST_GATE = "tolkienmobs:key_structures/moria_east_gate";
@@ -568,9 +568,10 @@ public final class Sites extends SavedData {
             // oak trees, let into the cliff spur ArdaMap raises above the pool. Raised from its pin in every world,
             // standing on the pin with its own air opening the door and no plinth, sweep, keeper or stone of its own.
             new Scenery(MORIA_WEST_GATE, Body.NONE),
-            // The Moria east gate at the east foot of the range, across from the west gate (21 December 2026): the
-            // old-world East Gate front, gatehouse and ramp, let into the ragged cliff spur ArdaMap raises over the
-            // river bank. Raised from its pin in every world, with no plinth, sweep, keeper or stone of its own.
+            // The Moria east gate at the east foot of the range, on the lake branch the owner chose (21 December
+            // 2026): the old-world East Gate front, gatehouse and ramp, let into the ragged cliff spur ArdaMap
+            // raises behind the lake's west bank. Raised from its pin in every world, with no plinth, sweep, keeper
+            // or stone of its own.
             new Scenery(MORIA_EAST_GATE, Body.NONE),
             // Chapter three's own grounds. Each is built from the mod's own house and camp templates and keeps its
             // named man at the owner's pinned stand as a campaign giver, so he is there on every visit and only

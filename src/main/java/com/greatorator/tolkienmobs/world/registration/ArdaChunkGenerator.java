@@ -349,7 +349,7 @@ public class ArdaChunkGenerator extends NoiseBasedChunkGenerator {
     /**
      * Breaks up the west-gate and east-gate cliff faces with rock and snow.
      * <p>
-     * The generator raised a sheer wall of stone at x 5,930 (west gate) and x 6,426 (east gate), and the Misty
+     * The generator raised a sheer wall of stone at x 5,930 (west gate) and x 6,650 (east gate), and the Misty
      * Mountains' own steep faces are bare stone under a snow cap, so the wall read as a flat slab set against the
      * range instead of rock the gate was cut into. Every stone block the spur shows to the air is therefore repainted from the cliff's own palettes:
      * the crest's snow hangs down the face in a ragged fringe four to ten blocks deep, snow drifts lie on the

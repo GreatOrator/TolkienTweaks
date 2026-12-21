@@ -2789,27 +2789,27 @@ public final class ArdaMap {
 
     // ---------------------------------------------------------------------------------------------
     // The Moria east gate: the old-world East Gate front, gatehouse and ramp, let into the east foot
-    // of the Misty Mountains across the range from the west gate, on the gate line z -457.
+    // of the Misty Mountains on the lake branch the owner chose, on the gate line z -814.
     // ---------------------------------------------------------------------------------------------
 
-    /** The east gate template's pin: its north-west bottom corner, old x 13,808, z 9,328, at world y 184. */
-    private static final int EAST_X0 = 6415;
-    private static final int EAST_Z0 = -515;
-    /** Old y plus this lift is world y: the terrace at old y 80 stands at 230, the crest at old y 160 at 310. */
-    private static final int EAST_LIFT = 150;
+    /** The east gate template's pin: its north-west bottom corner, old x 13,808, z 9,328, at world y 172. */
+    private static final int EAST_X0 = 6639;
+    private static final int EAST_Z0 = -872;
+    /** Old y plus this lift is world y: the terrace at old y 80 stands at 218, the crest at old y 160 at 298. */
+    private static final int EAST_LIFT = 138;
     /** The terrace floor in front of the tower wall (old y 80). */
-    private static final int EAST_FLOOR = 230;
+    private static final int EAST_FLOOR = 218;
     /** The crest over the tower wall (old y 160): the old mountain rim the wall stood under. */
-    private static final int EAST_CREST = 310;
-    /** How far the crest rolls above and below 310 along the spur, in blocks. */
+    private static final int EAST_CREST = 298;
+    /** How far the crest rolls above and below 298 along the spur, in blocks. */
     private static final int EAST_ROLL = 3;
-    /** The crest's own stretch across the gatehouse, z -515 to -398; its shoulders ease to the floor over 24 blocks. */
-    private static final int EAST_CREST_Z0 = -515;
-    private static final int EAST_CREST_Z1 = -398;
+    /** The crest's own stretch across the gatehouse, z -872 to -755; its shoulders ease to the floor over 24 blocks. */
+    private static final int EAST_CREST_Z0 = -872;
+    private static final int EAST_CREST_Z1 = -755;
     private static final int EAST_SHOULDER = 24;
-    /** The cliff face at local x 11 (world x 6,426); the template's tower screen at local x 10..13 stands on it. */
+    /** The cliff face at local x 11 (world x 6,650); the template's tower screen at local x 10..13 stands on it. */
     private static final int EAST_FACE = 11;
-    /** The crest holds flat back to local x -20 (world 6,395), then eases into the natural ridge by local x -75 (6,340). */
+    /** The crest holds flat back to local x -20 (world 6,619), then eases into the natural ridge by local x -75 (6,564). */
     private static final int EAST_FLAT = -20;
     private static final int EAST_BACK = -75;
     /** The template's last local x (old x 13,955), the ramp foot; the bed reaches eighteen blocks beyond it. */
@@ -2821,15 +2821,18 @@ public final class ArdaMap {
      * The east gate's ground: the old East Gate's terrace and ramp bed cut into the east foot of the Misty Mountains
      * and the rock spur raised behind the gatehouse tower.
      * <p>
-     * The old-world East Gate stood on a terrace cut into the snow mountain at old y 80 (world 230 here), with a
-     * grand stone ramp descending east one block in two to the plain at old y 40 (world 190): an upper ramp to a
+     * The old-world East Gate stood on a terrace cut into the snow mountain at old y 80 (world 218 here), with a
+     * grand stone ramp descending east one block in two to the plain at old y 40 (world 178): an upper ramp to a
      * flat shelf at old y 60, a lower ramp, and a foot apron on the river bank. This lays that same surface, using
      * the paving's own z bounds at each x so the bed follows the ramp's hourglass outline, and eases the cut back
      * into the natural slope over eighteen blocks outside it. Behind it the spur rises at local x 11 from the terrace
-     * to a crest that rolls up to three blocks either side of 310 across the gatehouse width (z -515..-398), falls
+     * to a crest that rolls up to three blocks either side of 298 across the gatehouse width (z -872..-755), falls
      * over 24 blocks of shoulder each side to the floor, holds flat back to local x -20 and eases into the natural
      * ridge by local x -75. The template is not turned: it already faces east, and its pin is its north-west bottom
-     * corner at 6,415, 184, -515. It runs after the pool's bank and the west gate, neither of which reaches here.
+     * corner at 6,639, 172, -872. The ramp descends to the west bank of the lake the owner chose on the river
+     * branch; the apron ends on dry bank a short way west of the lake's west bay, and drawn water is never touched
+     * (readDrawn returns a drawn water column before this runs). It runs after the pool's bank and the west gate,
+     * neither of which reaches here.
      */
     private static int eastGate(int blockX, int blockZ, int height) {
         int lx = blockX - EAST_X0;
@@ -2880,7 +2883,7 @@ public final class ArdaMap {
         return 40;                                      // foot apron on the river bank
     }
 
-    /** The north edge of the ramp's paving, in local z (world z minus -515), by local x. */
+    /** The north edge of the ramp's paving, in local z (world z minus -872), by local x. */
     private static int eastBedZ0(int lx) {
         if (lx < 116) return 1;
         if (lx < 120) return 11;
@@ -2919,14 +2922,14 @@ public final class ArdaMap {
         return (int) Math.round(EAST_FLOOR + (crest - EAST_FLOOR) * rise);
     }
 
-    /** How far the crest rolls above or below 310 at one z: a slow roll of up to three blocks. */
+    /** How far the crest rolls above or below 298 at one z: a slow roll of up to three blocks. */
     private static int eastRoll(int blockZ) {
         return (int) Math.round((fractal(0, blockZ, 30, 53) - 0.5D) * 2.0D * EAST_ROLL);
     }
 
     /**
      * Whether the column lies in the strip the generator breaks up as the east-gate cliff face: local x 5 to 12
-     * (world x 6,420 to 6,427) along the spur's z stretch -539 to -374. The strip takes in the face at local x 11
+     * (world x 6,644 to 6,651) along the spur's z stretch -896 to -731. The strip takes in the face at local x 11
      * and the columns behind it whose shoulder steps show rock.
      */
     public static boolean eastCliff(int blockX, int blockZ) {
@@ -3271,7 +3274,7 @@ public final class ArdaMap {
         // The west gate's apron shelf and cliff spur come after the bank, so the shelf reads the ground the pool
         // left and the cliff face rises from it.
         height = westGate(blockX, blockZ, height);
-        // The east gate's terrace, ramp bed and cliff spur come last, across the range from the west gate.
+        // The east gate's terrace, ramp bed and cliff spur come last, on the lake branch east of the range.
         height = eastGate(blockX, blockZ, height);
         return new Sample(ground.country(), height, false, ground.shore(), ground.upland());
     }
