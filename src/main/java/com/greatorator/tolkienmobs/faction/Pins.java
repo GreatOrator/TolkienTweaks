@@ -280,13 +280,13 @@ public final class Pins extends SavedData {
             // Dimrill Stair with the gate hall to the built east gate. Six sparse templates, each pinned on
             // its north-west bottom corner; boxes and contents are in the Sites constants. Pins: east street
             // 6,606, 184, -936; Second Hall 6,605, 183, -1042; chasm 6,694, 30, -1058; Durin's Bridge 6,703,
-            // 176, -991; First Hall 6,717, 181, -1040; Dimrill Stair 6,584, 181, -1055.
+            // 176, -991; First Hall 6,717, 181, -1040; Dimrill Stair 6,564, 181, -1055 (west edge moved for the v5 hall).
             Map.entry(Sites.MORIA_EAST_STREET, new BlockPos(6606, 184, -936)),
             Map.entry(Sites.MORIA_SECOND_HALL, new BlockPos(6605, 183, -1042)),
             Map.entry(Sites.MORIA_CHASM, new BlockPos(6694, 30, -1058)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
-            Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6584, 181, -1055)),
+            Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),
             // The Moria west gate's milestone, given by the owner on 21 December 2026: 5,927, 181, -449, six
             // north of the gate mark, on the apron in front of the arch over the snow block at 180. The pin is
             // the stone's own block, under the west oak's crown, so `Sites.stoneSeat` takes the pin itself rather

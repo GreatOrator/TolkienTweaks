@@ -814,50 +814,55 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_FIRST_HALL = "tolkienmobs:key_structures/moria_first_hall";
     /**
-     * The Dimrill Stair and the east gate hall (Phase 3; the gate hall rebuilt 22 December 2026 as v4 after the
-     * owner's ammolite markers in the Chapter 2 save): sparse template 148 x 92 x 266 (x 6,584..6,731, y
-     * 181..272, z -1055..-790; pin 6,584, 181, -1055). From the First Hall's north doorway: a
+     * The Dimrill Stair and the east gate hall (Phase 3; the gate hall rebuilt 22 December 2026 as v5, worked
+     * toward the owner's original hall cut into the 30DAYS world inside the v4 envelope kept from his ammolite
+     * markers in the Chapter 2 save): sparse template 168 x 92 x 266 (x 6,564..6,731, y 181..272, z
+     * -1055..-790; pin 6,564, 181, -1055). From the First Hall's north doorway: a
      * 12 x 14 landing (x 6,719..6,730, z -1054..-1041, floor 181, ceiling 190); a 12-wide gallery west along z
      * -1054..-1043, level at floor 181 from x 6,718 to 6,690, then 37 stairs facing west from x 6,689 (cell y
      * 181) up to x 6,653 (cell y 217) onto a gallery at floor 218 (x 6,652..6,605); leg 1 north-south at x
      * 6,593..6,604, z -1054..-932 (floor 218); a 5-wide gap corridor (x 6,605..6,618, z -936..-932) above the
      * north end of the east street (street ceiling 208, rock 209..217 kept); leg 2 south at x 6,619..6,630, z
-     * -936..-829 above the street into the gate hall's north doorway. The gate hall (x 6,584..6,647, z
-     * -839..-792): floor y 218 (walk 219). Solid gate wall x 6,632..6,647, floor to roof 257, with a stepped
-     * gate passage through it under a solid tympanum: z -823..-808 (16 wide) y 219..230, 14 wide y 231..232,
-     * 12 wide y 233..234, 10 wide y 235..236, 8 wide y 237..238, solid above. All 118 old gate leftovers inside
-     * x 6,639..6,647 (y 219 and up) are replaced by the wall. Its hall face x 6,632 carries the hammer and
-     * anvil inlay on rows 240..251, z -825..-806 (126 cells on plain brick: anvil base y 240 z -825..-806, foot
-     * y 241 z -821..-810, waist y 242..243 z -818..-813, bevel y 244 z -823..-808, plate y 245 z -825..-806,
-     * chisel top face y 246; hammer head y 247..248 z -819..-810: chisel collar z -819..-818, obsidian body
-     * z -817..-811, chisel face z -810; chisel handle y 249..251 z -819..-818), a 1-cell chisel ring over the
-     * stepped passage head (16 cells), chisel pilasters at z = 6,592 + 8k and a chisel course at y 246. Inside
-     * x 6,590..6,631, z
-     * -833..-798: 5-wide side walkways (north z -833..-829, south z -802..-798) solid to the floor, faces z
-     * -829 / -802 with chisel pilasters and band y 222-223, kerb row y 239 with gaps at the west doorway, the
-     * ladder coves x 6,590..6,591 and the doorway bays; clear floor z -828..-803 (26 wide): brick and smooth
-     * checker, chisel edge, the obsidian chain tile (rows z -818..-813, rings x = 6,586 + 8k); three orange
-     * brazier plinths 3 x 3 at x 6,594, 6,610, 6,618 (north z -823..-821, south z -810..-808); four orange
-     * hanging clusters at y 251, z -816 (x 6,596, 6,606, 6,616, 6,626); 2-wide maple ladders at x
-     * 6,590..6,591 on both walkway faces (y 219..237, hatch at 238). Stepped corbelled vault: first solid row 247
-     * at the outer rows (z -833 / -798) rising 1 per 3 rows to 252 at the crown (z -820..-811), air top 251 on
-     * the axis, roof solid to 257, chisel crown band z -820..-811 and chisel ribs at x = 6,592 + 8k. Bay walls
-     * z -834 / -797: five 8-block bays x 6,592..6,631 (chisel pilaster, 1-wide slot, 1-wide slot, 2-wide
-     * doorway), slots y 241..244 and doorways y 239..243 with chisel sill 238 and lintel 244, open through the
-     * wall into the gallery, closed at x 6,590..6,591, chisel cornice y 246. Gallery round the sides and back:
-     * north arm z -838..-835, back x 6,585..6,588, south arm z -796..-793 (x 6,589..6,631): solid mass y
-     * 219..237, slab 238, air 239..246, ceiling and roof 247..257, outer walls z -839, z -792 and west x 6,584
-     * with pilasters every 8 and course 246; 13 orange braziers at floor level (north z -836, south z -795, back
-     * x 6,586). West wall row x 6,589: 5-wide, 5-high doorways (y 239..243, kerb gap, lintel 244) at z
-     * -833..-829 and -802..-798 joining the walkways to the back gallery; solid above the clear floor. The
-     * corridor leg 2 passes under the gallery (z -839..-834) and the walkway; chisel jambs x 6,618 / 6,631.
-     * Through the built gate's wall rows x 6,648..6,651 the template carves the gate's arch passage (3,948
-     * cells) and floors it at y 218 where the gate lays no block; the wall passage head sits below the gate's
-     * rings, so the tympanum closes the upper part of the gate arch from the hall side.
+     * -936..-829 above the street into the gate hall's north doorway. The gate hall (x 6,564..6,647, z
+     * -839..-792): floor y 218 (walk 219), roof top 257, hall axis z -815.5. Solid gate wall x 6,632..6,647,
+     * floor to roof 257, with a stepped gate passage through it under a solid tympanum: z -823..-808 (16 wide)
+     * y 219..230, 14 wide y 231..232, 12 wide y 233..234, 10 wide y 235..236, 8 wide y 237..238, solid above.
+     * All 118 old gate leftovers inside x 6,639..6,647 (y 219 and up) are replaced by the wall. Its hall face
+     * x 6,632 carries the hammer and anvil inlay on rows 240..251, z -825..-806 (126 cells on plain brick: anvil
+     * base y 240 z -825..-806, foot y 241 z -821..-810, waist y 242..243 z -818..-813, bevel y 244 z -823..-808,
+     * plate y 245 z -825..-806, chisel top face y 246; hammer head y 247..248 z -819..-810: chisel collar
+     * z -819..-818, obsidian body z -817..-811, chisel face z -810; chisel handle y 249..251 z -819..-818), a
+     * 1-cell chisel ring over the stepped passage head (16 cells), chisel pilasters at z = 6,592 + 8k and a
+     * chisel course at y 246. Inside x 6,567..6,631, z -833..-798 (65 long, 36 wide): brick and smooth checker
+     * floor with a chisel band along the side walls and the gate face, a brick band inside it and the gate's
+     * obsidian chain tile rows z -818..-813 (rings x = 6,586 + 8k). Apse rows x 6,564..6,566: back wall x 6,564
+     * brick with obsidian where the recess shows, recess x 6,565, end wall x 6,566 with a tall arched opening
+     * z -820..-811 (10 wide y 220..236, 8 wide 237..238, 6 wide 239..240, 4 wide 241) in a chisel frame and a
+     * chisel tray row 242; iron and obsidian lantern 2 deep at x 6,566..6,567, rows 246..251, z -818..-813.
+     * Screen x 6,567..6,568: two cobbled shafts at z -826..-825 and -806..-805 (4-deep base y 220, shaft
+     * 221..243, 4 x 4 capital 244..248, 2 x 2 orange brazier 249). Dais y 219: arms z -827..-824 and -807..-804
+     * (x 6,566..6,569) and a solid arc to x 6,574 at the centre rows z -818..-813, each with a chisel lip, and
+     * a stair step ring z -823..-808 (facing south at z -823, west along the sides, north at z -808). Six
+     * compound piers, x 6,579..6,587, 6,593..6,601, 6,607..6,615, north row z -830..-825, south row
+     * z -806..-801: 9 x 6 stepped plan with a solid core, shaft y 219..230 with a chisel band y 222, 9 x 6
+     * capital 231..232, chisel cornice 233, spring rib 234..239 into the vault, an orange brazier at 229 on a
+     * brick corbel 228 on the nave face. Three tall arched windows per side at x 6,574..6,586, 6,589..6,601 and
+     * 6,604..6,616: face row 13 wide y 219..239 with a stepped chisel head 240..243 and chisel lintel 244,
+     * middle row 11 wide from sill y 224 (chisel sill 223) with head 240..242 and lintel 243, pane row 9 wide
+     * obsidian y 224..240 with a chisel transom y 232, head 241..242 and lintel 243; chisel string course
+     * y 246 and pilasters x 6,573, 6,587..6,588, 6,602..6,603, 6,617 at 243..245. The corridor leg 2 enters
+     * through the north wall at x 6,619..6,630 (air 219..226, ceiling 227, chisel jambs x 6,618/6,631); six
+     * orange hanging clusters at y 251, z -816 (x 6,578, 6,588, 6,598, 6,608, 6,618, 6,628); ten orange brazier
+     * cells (six on the piers, four on the two screen tops). Stepped corbelled vault: first solid row 247 at
+     * the outer rows (z -833 / -798) rising 1 per 3 rows to 252 at the crown (z -820..-811), air top 251 on
+     * the axis, roof solid to 257, chisel crown band z -820..-811 and a chisel vault band over each pier core.
+     * The v4 walkways, bay walls, gallery, west doorways, ladders, kerbs and plinths are removed. Through the
+     * built gate's wall rows x 6,648..6,651 the template carves the gate's arch passage (3,948 cells) and
+     * floors it at y 218 where the gate lays no block; the wall passage head sits below the gate's rings, so
+     * the tympanum closes the upper part of the gate arch from the hall side.
      * Tunnels are 8 high (air F+1..F+8, ceiling F+9), brick walls with chisel bands at F+4..F+5 and F+8..F+9,
-     * brick and smooth floor; 6 blue braziers and 9 blue hanging clusters in the tunnels, 13 orange braziers, 4
-     * orange hanging clusters and 2 x 2 maple ladders in the gate hall and its gallery. Built by {@code
-     * build/tmp/make_moria_phase3.py}.
+     * brick and smooth floor; 6 blue braziers and 9 blue hanging clusters in the tunnels, 10 orange braziers
+     * and 6 orange hanging clusters in the gate hall. Built by {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_DIMRILL_STAIR = "tolkienmobs:key_structures/moria_dimrill_stair";
     /**
