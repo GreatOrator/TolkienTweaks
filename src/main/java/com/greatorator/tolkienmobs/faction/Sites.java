@@ -614,23 +614,28 @@ public final class Sites extends SavedData {
 
     /**
      * The Moria Tower of Durin at the peak of the Endless Stair, styled after the owner's Zirakzigil references
-     * (22 December 2026): a sparse template 25 x 62 x 25 (x 6,320..6,344 by y 274..335 by z -716..-692; pin
-     * 6,320, 274, -716, centre 6,332, 274, -704) round the top of the Endless Stair shaft. Base stage: a one-block
-     * skin round the shell (octagon 25 across, radius 12, cut 16) from the rock at y 274 up to a saw-tooth cornice
-     * (chisel teeth at y 295..297, heights 1,2,3,2,1,2,3,2,1 across each 9-wide cardinal face), a chisel band at
-     * y 292, and four narrow slit windows on each cardinal face at y 289..291 opened through the skin and the
-     * shell; the broken arched opening at ground level on the east face (x 6,344, y 279..286, three wide with a
-     * ragged wider row at y 283 and a one-wide top, chisel ring with four worn blocks left brick). Behind it a
-     * brick balcony at y 278 (walk 279, level with the snow at the east face), x 6,339..6,342 by z -708..-700,
-     * with a 1-high chisel kerb on its well, north and south edges: a view down the shaft, it does not reach the
-     * stair. Tower wall on the shell line (octagon 23 across) from y 301 to y 323, chisel bands at y 305..306 and
-     * y 317..318, two tall slit windows per cardinal face at y 309..313. Chisel corbel ring (25 across) at
-     * y 324..325; the crown on it at y 326: merlons 4 tall with 1-wide gaps (two per cardinal face, two per
-     * diagonal), the eight corner posts 6 tall (to y 331) and a chisel spire with a smooth slab tip at each
-     * diagonal midpoint (to y 335). The tower is open inside: the shaft landing at y 299 (walk 300) is its room,
-     * open to the sky through the crown; the wall closes the top of the shaft, so the landing has no way out to
-     * the summit. The shaft template leaves out the shell cells of the arch and the slit windows this piece
-     * cuts. Only the listed cells are written; the rock below is left alone. Built by
+     * (22 December 2026): a sparse template 25 x 384 x 25 (x 6,320..6,344 by y -64..319 by z -716..-692; pin
+     * 6,320, -64, -716, centre 6,332, -64, -704) round the Endless Stair shaft, from bedrock to Arda's highest
+     * placeable block. Long shaft: the tower skin (octagon 25 across, radius 12, cut 16) round the shaft from
+     * bedrock up to the base stage, y -64..273, brick with a chisel band every 16 blocks (y -64, -48, ..., 272),
+     * and a solid brick core (octagon 23 across) under the shaft foot from y -64 to y 35. The Road's crossing
+     * passes through the skin at y 185..189 (x 6,320 and 6,344). Base stage: a one-block skin round the shell
+     * (octagon 25 across, radius 12, cut 16) from the rock at y 274 up to a saw-tooth cornice (chisel teeth at
+     * y 295..297, heights 1,2,3,2,1,2,3,2,1 across each 9-wide cardinal face), a chisel band at y 292, and four
+     * narrow slit windows on each cardinal face at y 289..291 opened through the skin and the shell; the broken
+     * arched opening at ground level on the east face (x 6,344, y 279..286, three wide with a ragged wider row
+     * at y 283 and a one-wide top, chisel ring with four worn blocks left brick). Behind it a brick balcony at
+     * y 278 (walk 279, level with the snow at the east face), x 6,339..6,342 by z -708..-700, with a 1-high
+     * chisel kerb on its well, north and south edges: a view down the shaft, it does not reach the stair. Tower
+     * wall on the shell line (octagon 23 across) from y 301 to y 311, a chisel band at y 305..306, two tall slit
+     * windows per cardinal face at y 307..310. Chisel corbel ring (25 across) at y 312..313; the crown on it at
+     * y 314: merlons 3 tall with 1-wide gaps (two per cardinal face, two per diagonal), the eight corner posts
+     * 5 tall (to y 318) and a chisel spire with a smooth slab tip at each diagonal midpoint (to y 319). The
+     * tower is open inside: the shaft landing at y 299 (walk 300) is its room, open to the sky through the
+     * crown; the wall closes the top of the shaft, so the landing has no way out to the summit. The wall,
+     * corbel and crown finish at y 319, Arda's ceiling (min_y -64, height 384): cells above it cannot place.
+     * The shaft template leaves out the shell cells of the arch and the slit windows this piece cuts. Only the
+     * listed cells are written (the skin and core replace the rock inside its footprint). Built by
      * {@code build/tmp/make_moria_phase1.py}.
      */
     public static final String MORIA_DURIN_TOWER = "tolkienmobs:key_structures/moria_durin_tower";
