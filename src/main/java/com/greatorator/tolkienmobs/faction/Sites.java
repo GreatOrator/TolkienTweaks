@@ -631,7 +631,7 @@ public final class Sites extends SavedData {
      * A three-step stair at x 6,491..6,493 (z -787..-778) drops from the hall floor; pillars centred x 6,499 +
      * 16k (the two at 6,563 and 6,579 omitted at the junction with the avenue); doors in the south wall z -772 at
      * x 6,520..6,525 (down to the Chamber of Mazarbul) and x 6,592..6,598 (into stair shaft A, 7 wide, y 185..191);
-     * dressed closed wall at x 6,605 for Phase 3. The junction square x 6,563..6,584, z -793..-772 is left
+     * east doorway at x 6,605 (z -787..-778, y 185..201) onto the lobby of the east street (Phase 3). The junction square x 6,563..6,584, z -793..-772 is left
      * unlisted (the avenue template owns it). Built by {@code build/tmp/make_moria_phase2.py}.
      */
     public static final String MORIA_KINGS_ROAD = "tolkienmobs:key_structures/moria_kings_road";
@@ -700,6 +700,83 @@ public final class Sites extends SavedData {
      * Built by {@code build/tmp/make_moria_phase2.py}.
      */
     public static final String MORIA_MAZARBUL = "tolkienmobs:key_structures/moria_mazarbul";
+    /**
+     * The east street (Phase 3), off the east end of King's Road: sparse template 32 x 25 x 101 (x 6,606..6,637,
+     * y 184..208, z -872..-772; pin 6,606, 184, -872). The Phase 0 colonnade module turned north-south: 22 wide
+     * (wall rows x 6,616 and 6,637, walkway x 6,622..6,631, side aisles), floor y 184 (walk 185), ceiling 208,
+     * pillars every 16 at z -864, -848, -832, -816, -800 and -784, blue braziers, corbel arches, blue hanging
+     * clusters, closed dressed end wall at z -772. Behind King's Road's east wall (x 6,605, doorway z -787..-778,
+     * y 185..201 opened in moria_kings_road) a 10 x 24 lobby (x 6,606..6,615, z -788..-777) with a doorway in the
+     * street's west wall x 6,616 (z -787..-778, y 185..201, chisel jambs and lintel). Its north end meets the
+     * Second Hall's south wall row z -873 (the hall template owns that row). Built by
+     * {@code build/tmp/make_moria_phase3.py}.
+     */
+    public static final String MORIA_EAST_STREET = "tolkienmobs:key_structures/moria_east_street";
+    /**
+     * Second Hall 7 (Phase 3): sparse template 98 x 61 x 106 (x 6,605..6,702, y 183..243, z -978..-873; pin
+     * 6,605, 183, -978). Interior 96 x 104 (x 6,606..6,701, z -977..-874), floor y 183 (walk 184), ceiling 243
+     * (59 clear), brick and smooth checker floor with chisel border, 12 9 x 9 octagonal pillars at x 6,631 and
+     * 6,677, z -965, -949, -933, -917, -901 and -885 with 11-wide bases and capitals and 13-wide chisel flares,
+     * stepped pointed transverse arches across the nave at each pillar row (soffit y 212 at the nave edges
+     * rising to y 240 at x 6,654), stepped longitudinal ribs over every bay between them, flat aisle bands with
+     * soffit y 228, chisel ceiling grid, 12 blue crystal braziers on the nave side of the pillars and 24 blue
+     * hanging clusters at the bay centres; wall pilasters and chisel rune band y 189-190. South doorway at z
+     * -873 (x 6,622..6,631, one stair step facing south from the east street's walk 185 down to the hall's
+     * 184, chisel jambs and lintel). The east row x 6,702 is the chasm lip: a 2-high parapet (y 184-185) open
+     * above, with the 5-wide bridge mouth at z -927..-923 (stair cells y 183 facing west, air to the ceiling).
+     * The row z -978 is a shared wall: the Dimrill gallery's south wall at z -978 is this template's north wall
+     * at x 6,605..6,702. Built by {@code build/tmp/make_moria_phase3.py}.
+     */
+    public static final String MORIA_SECOND_HALL = "tolkienmobs:key_structures/moria_second_hall";
+    /**
+     * The chasm 8 (Phase 3): sparse template 16 x 213 x 108 (x 6,702..6,717, y 30..242, z -978..-871; pin
+     * 6,702, 30, -978). A lens-shaped rift running north-south between the two halls: full width 14 (x
+     * 6,703..6,716) from z -977 to -878, tapering south to 2 blocks at z -872; air from y 31 up to y 242 (open
+     * to the natural rock above; no ceiling is written), raw rock floor at y 30 and a one-cell raw rock lining
+     * ring (cobbled, mossy cobbled, dwarven stone and cracked brick mix) from y 30 up to y 182 under the Second
+     * Hall lip x 6,702 and y 180 under the First Hall lip x 6,717, to y 242 elsewhere; the north rock face is
+     * the face at z -978. No light. The cells of the bridge box (x 6,703..6,716, y 176..182, z -927..-923) are
+     * left to the bridge template, and the few built east gate blocks at the south tip corner (z -871) are
+     * left standing. Built by {@code build/tmp/make_moria_phase3.py}.
+     */
+    public static final String MORIA_CHASM = "tolkienmobs:key_structures/moria_chasm";
+    /**
+     * Durin's Bridge 6 (Phase 3): sparse template 14 x 7 x 5 (x 6,703..6,716, y 176..182, z -927..-923; pin
+     * 6,703, 176, -927). A 5-wide brick deck at y 182 (top 183) across the rift between the halls, chisel edge
+     * rows z -927 and -923, no rails, and a stepped arch under it down to y 176 at x 6,709..6,710 (y 181 full
+     * width, y 180 x 6,704..6,715, y 179 x 6,705..6,714, y 178 x 6,707..6,712, y 177 x 6,708..6,711). The end
+     * stairs are in the hall templates: at x 6,702 (Second Hall lip, facing west, cell y 183, top 184) and at
+     * x 6,717 (First Hall lip, facing west, cell y 182, top 183), so the walk is 184 -> 183 -> 182 both ways.
+     * Built by {@code build/tmp/make_moria_phase3.py}.
+     */
+    public static final String MORIA_DURINS_BRIDGE = "tolkienmobs:key_structures/moria_durins_bridge";
+    /**
+     * First Hall 5 (Phase 3): sparse template 38 x 55 x 102 (x 6,717..6,754, y 181..235, z -976..-875; pin
+     * 6,717, 181, -976). Interior 36 x 100 (x 6,718..6,753, z -975..-876), floor y 181 (walk 182), ceiling
+     * 235, brick and smooth 4 x 4 checker floor with chisel border, brick walls with chisel pilasters every 8
+     * and chisel rune band y 187-188, chisel ceiling beams, 8 blue crystal braziers and 9 blue hanging clusters.
+     * The west row x 6,717 is the chasm lip: a 2-high parapet (y 182-183) open above, with the bridge mouth at
+     * z -927..-923 (stair cells y 182 facing west). North doorway in the wall row z -976 (x 6,719..6,730, air
+     * y 182..189, chisel jambs x 6,718 and 6,731, lintel y 190-191) onto the Dimrill Stair landing. Built by
+     * {@code build/tmp/make_moria_phase3.py}.
+     */
+    public static final String MORIA_FIRST_HALL = "tolkienmobs:key_structures/moria_first_hall";
+    /**
+     * The Dimrill Stair and inner gate gallery (Phase 3): sparse template 140 x 47 x 186 (x 6,592..6,731,
+     * y 181..227, z -991..-806; pin 6,592, 181, -991). From the First Hall's north doorway: a 12 x 14 landing
+     * (x 6,719..6,730, z -990..-977, floor 181, ceiling 190); a 12-wide gallery west along z -990..-979, level
+     * at floor 181 from x 6,718 to 6,690, then 37 stairs facing west from x 6,689 (cell y 181) up to x 6,653
+     * (cell y 217) onto a gallery at floor 218 (x 6,652..6,605); leg 1 north-south at x 6,593..6,604, z
+     * -990..-868 (floor 218); a 5-wide gap corridor (x 6,605..6,618, z -872..-868) above the north end of the
+     * east street (street ceiling 208, rock 209..217 kept); leg 2 south at x 6,619..6,630, z -872..-807 above
+     * the street; the east leg x 6,619..6,638, z -818..-807; and a 4-wide gate passage (x 6,639..6,650, z
+     * -815..-812) cut through the buried rooms and tower wall of the built east gate, its floor at y 218 where
+     * the gate template lays no block (its obsidian terrace floor stays at the passage walls' base), opening at
+     * x 6,651 through a chisel portal frame onto the gate terrace (y 218, walk 219). Tunnels are 8 high (air
+     * F+1..F+8, ceiling F+9), brick walls with chisel bands at F+4..F+5 and F+8..F+9, brick and smooth floor;
+     * 6 blue braziers and 10 blue hanging clusters. Built by {@code build/tmp/make_moria_phase3.py}.
+     */
+    public static final String MORIA_DIMRILL_STAIR = "tolkienmobs:key_structures/moria_dimrill_stair";
     /**
      * Stoneyford, the village of Men east of Moria that chapter three uses as its home fire. It is built new by
      * {@code tools/ch3_sites.py}, not captured from the old map: 94 by 34 by 62 on a grass base, with a cobblestone
@@ -1128,7 +1205,7 @@ public final class Sites extends SavedData {
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A0, MORIA_ROAD_A1, MORIA_ROAD_A2, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
 
@@ -1213,7 +1290,7 @@ public final class Sites extends SavedData {
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A0, MORIA_ROAD_A1, MORIA_ROAD_A2, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
             URUGARTH_TOWER);
