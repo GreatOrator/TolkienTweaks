@@ -287,6 +287,7 @@ public class TolkienLangProviderCN extends TolkienLangHelperCN {
             this.addBlock(TolkienBlocks.ELVEN_LANTERN, "精灵灯笼");
             this.addBlock(TolkienBlocks.MORGUL_LANTERN, "魔古尔灯笼");
             this.addBlock(TolkienBlocks.CRYSTAL_BRAZIER, "水晶火盆");
+            this.addBlock(TolkienBlocks.HANGING_CRYSTAL_CLUSTER, "悬挂水晶簇");
             this.addBlock(TolkienBlocks.CHAIN_FENCE, "锁链栅栏");
             this.addTorch(TolkienItems.MALLORN_TORCH_ITEM.get(), TolkienBlocks.TORCH_MALLORN.get(), TolkienBlocks.WALL_TORCH_MALLORN.get(), "瑁珑木火把");
             this.addTorch(TolkienItems.MIRKWOOD_TORCH_ITEM.get(), TolkienBlocks.TORCH_MIRKWOOD.get(), TolkienBlocks.WALL_TORCH_MIRKWOOD.get(), "黑森林木火把");

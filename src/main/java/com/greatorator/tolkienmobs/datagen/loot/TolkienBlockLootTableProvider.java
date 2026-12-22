@@ -764,6 +764,7 @@ public class TolkienBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(TolkienBlocks.ELVEN_LANTERN.get());
         dropSelf(TolkienBlocks.MORGUL_LANTERN.get());
         dropSelf(TolkienBlocks.CRYSTAL_BRAZIER.get());
+        dropSelf(TolkienBlocks.HANGING_CRYSTAL_CLUSTER.get());
         dropSelf(TolkienBlocks.BLOCK_HALLOWED.get());
         dropOther(TolkienBlocks.STONE_PATH, Blocks.COBBLESTONE);
         dropSelf(TolkienBlocks.PLACARD.get());

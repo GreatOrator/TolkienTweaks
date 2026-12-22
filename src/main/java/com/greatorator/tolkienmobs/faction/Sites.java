@@ -498,6 +498,35 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_PHASE0_STREET = "tolkienmobs:key_structures/moria_phase0_street";
     /**
+     * The Moria west gate vestibule: a clean dwarven antechamber carved and dressed inside the old gate recess, so
+     * the stone from the gate door to the Phase 0 street is one dwarven pattern with no natural rock showing. It
+     * is a sparse template, 8 by 25 by 22 (x 5,932..5,939 by y 180..204 by z -455..-434): only the listed cells are
+     * written and every other cell of the box is left as it stands. It opens the old 5-wide corridor and the
+     * irregular recess into one 11-wide, 15-high hall (air at y 181..195, z -449..-439), lays a dwarven floor at
+     * y 180 (brick under the walls and along the doorway edges, 2x2 smooth and brick checker inside), brick side
+     * walls at z -450 and -438 with chisel courses at y 186-187 and 194-195, a brick ceiling at y 196 with a
+     * two-wide chisel beam at x 5,935-5,936, and dresses the portal face at x 5,939 to match the street's bay:
+     * chisel jambs at z -450 and -438, a chisel lintel at y 196, brick face with a chisel rune band at y 202-203.
+     * One lit blue hanging crystal cluster hangs at 5,935, 195, -444 from the chisel beam, and one camo glowstone
+     * sits in the floor at 5,935, 180, -445 (it shows as brick, the floor block its neighbours pick there). In Chapter 2, where
+     * the old gate stands already, the listed cells lay over the existing stone and recess the first time the owner
+     * comes within 64 blocks of the centre 5,936, 180, -444. Built by {@code build/tmp/make_moria_vestibule.py}.
+     * The pin is the template's north-west bottom corner, 5,932, 180, -455; it stands on the pin, with no plinth,
+     * sweep, keeper or travel stone of its own.
+     */
+    public static final String MORIA_WEST_GATE_VESTIBULE = "tolkienmobs:key_structures/moria_west_gate_vestibule";
+    /**
+     * The Moria Phase 0 street lights: a sparse overlay of eleven cells that lifts the light in the street slice
+     * without changing its look. Seven camo glowstones sit in the floor at y 180 on the line z -444 at x 5,944,
+     * 5,952, 5,960, 5,968, 5,976, 5,984 and 5,992; each sits between smooth floor blocks, so the camo glowstone
+     * shows as smooth dwarven stone and the 2x2 checker still reads as laid. Four lit blue hanging crystal
+     * clusters hang from the chiseled ceiling beams at y 203, z -444 at x 5,948, 5,964, 5,980 and 5,996 (light 15
+     * each; the braziers and clusters cover the full 23-block height between them). Every other cell of the 60 by
+     * 25 by 22 box (pin 5,940, 180, -455) is left alone, so the overlay lays over the existing street on the first
+     * approach in Chapter 2. Built by {@code build/tmp/make_moria_vestibule.py}.
+     */
+    public static final String MORIA_PHASE0_LIGHTS = "tolkienmobs:key_structures/moria_phase0_lights";
+    /**
      * Stoneyford, the village of Men east of Moria that chapter three uses as its home fire. It is built new by
      * {@code tools/ch3_sites.py}, not captured from the old map: 94 by 34 by 62 on a grass base, with a cobblestone
      * and stone-brick wall, a west gate and east road gap, the mod's own inn, market, small house, two triple houses
@@ -593,6 +622,16 @@ public final class Sites extends SavedData {
             // can walk in it and judge the street before Phase 1. Raised from its pin in every world, with no
             // plinth, sweep, keeper or stone of its own.
             new Scenery(MORIA_PHASE0_STREET, Body.NONE),
+            // The Moria west gate vestibule (22 December 2026): a sparse dressing of the old gate recess behind the
+            // gate door, so no natural stone shows between the gate and the Phase 0 street. It opens the recess to
+            // one 11 x 15 hall lined in dwarven stone with a dressed portal face at x 5,939, one hanging crystal
+            // cluster and one floor camo glowstone. Raised from its pin in every world, with no plinth, sweep,
+            // keeper or stone of its own.
+            new Scenery(MORIA_WEST_GATE_VESTIBULE, Body.NONE),
+            // The Moria Phase 0 street lights (22 December 2026): a sparse overlay of seven floor camo glowstones
+            // and four hanging crystal clusters on the street's centre line, so the street lights to full height
+            // without changing its look. Raised from its pin in every world, with nothing else of its own.
+            new Scenery(MORIA_PHASE0_LIGHTS, Body.NONE),
             // Chapter three's own grounds. Each is built from the mod's own house and camp templates and keeps its
             // named man at the owner's pinned stand as a campaign giver, so he is there on every visit and only
             // hands or takes the page that names him. Each gets a travel stone named in STONE_NAMES beside its gate.
@@ -913,7 +952,7 @@ public final class Sites extends SavedData {
      * lift the town onto it. Its pin carries the base course itself, the landing the crag's levels are read over.
      */
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
 
@@ -996,7 +1035,7 @@ public final class Sites extends SavedData {
      * wood stands through it instead of being cleared out of it.
      */
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
             URUGARTH_TOWER);

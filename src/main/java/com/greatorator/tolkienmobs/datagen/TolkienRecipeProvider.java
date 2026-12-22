@@ -194,6 +194,17 @@ public class TolkienRecipeProvider extends TolkienRecipeHelper {
                 .pattern(" B ")
                 .unlockedBy("has_ammolite", has(TolkienItems.GEM_AMMOLITE))
                 .save(pRecipeOutput);
+        // A hanging crystal cluster: the same dark stone and ammolite, turned over so the chiseled stone boss is
+        // the ceiling mount and the crystals hang below it.
+        shaped(RecipeCategory.DECORATIONS, TolkienBlocks.HANGING_CRYSTAL_CLUSTER.get())
+                .define('S', TolkienBlocks.DARK_STONE_BRICKS.get())
+                .define('B', TolkienBlocks.CHISELED_DARK_STONE_BRICKS.get())
+                .define('C', TolkienItems.GEM_AMMOLITE.get())
+                .pattern(" B ")
+                .pattern("CSC")
+                .pattern(" C ")
+                .unlockedBy("has_ammolite", has(TolkienItems.GEM_AMMOLITE))
+                .save(pRecipeOutput);
 
         placardRecipe(pRecipeOutput, TolkienBlocks.PLACARD, TolkienBlocks.PLANKS_MALLORN, TolkienItems.INGOT_MITHRIL);
 

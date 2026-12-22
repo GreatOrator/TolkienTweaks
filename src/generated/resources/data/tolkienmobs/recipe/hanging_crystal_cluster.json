@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "key": {
+    "B": "tolkienmobs:chiseled_dark_stone_bricks",
+    "C": "tolkienmobs:gem_ammolite",
+    "S": "tolkienmobs:dark_stone_bricks"
+  },
+  "pattern": [
+    " B ",
+    "CSC",
+    " C "
+  ],
+  "result": {
+    "id": "tolkienmobs:hanging_crystal_cluster"
+  }
+}

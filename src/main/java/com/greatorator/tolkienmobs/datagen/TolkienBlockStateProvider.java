@@ -1050,6 +1050,23 @@ public class TolkienBlockStateProvider extends BlockModelBuilders {
             return ConfiguredModel.builder().modelFile(model).build();
         });
         simpleBlockItem(TolkienBlocks.CRYSTAL_BRAZIER.get(), brazierBlueLit);
+        // The hanging crystal cluster draws from its own models too: the same three crystal colours, each lit and unlit.
+        ModelFile hangingBlueLit = models().getExistingFile(modLoc("block/hanging_crystal_cluster_lit"));
+        ModelFile hangingBlue = models().getExistingFile(modLoc("block/hanging_crystal_cluster"));
+        ModelFile hangingOrangeLit = models().getExistingFile(modLoc("block/hanging_crystal_cluster_orange_lit"));
+        ModelFile hangingOrange = models().getExistingFile(modLoc("block/hanging_crystal_cluster_orange"));
+        ModelFile hangingPurpleLit = models().getExistingFile(modLoc("block/hanging_crystal_cluster_purple_lit"));
+        ModelFile hangingPurple = models().getExistingFile(modLoc("block/hanging_crystal_cluster_purple"));
+        getVariantBuilder(TolkienBlocks.HANGING_CRYSTAL_CLUSTER.get()).forAllStates(state -> {
+            boolean lit = state.getValue(HangingCrystalClusterBlock.LIT);
+            ModelFile model = switch (state.getValue(HangingCrystalClusterBlock.COLOR)) {
+                case ORANGE -> lit ? hangingOrangeLit : hangingOrange;
+                case PURPLE -> lit ? hangingPurpleLit : hangingPurple;
+                default -> lit ? hangingBlueLit : hangingBlue;
+            };
+            return ConfiguredModel.builder().modelFile(model).build();
+        });
+        simpleBlockItem(TolkienBlocks.HANGING_CRYSTAL_CLUSTER.get(), hangingBlueLit);
 
         fluid();
     }

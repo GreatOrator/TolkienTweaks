@@ -219,6 +219,14 @@ public final class Pins extends SavedData {
             // to z -434, floor at y 180 (walk level 181, the gate threshold), ceiling at y 204. The box in Chapter 2
             // is solid stone (probed). It rises on approach within 64 blocks of its centre, 5,970, 180, -444.
             Map.entry(Sites.MORIA_PHASE0_STREET, new BlockPos(5940, 180, -455)),
+            // The Moria west gate vestibule (22 December 2026), a sparse dressing of the old gate recess behind
+            // the gate door: 8 by 25 by 22, pin its north-west bottom corner 5,932, 180, -455, centre 5,936,
+            // 180, -444. Raised on approach within 64 blocks of the centre.
+            Map.entry(Sites.MORIA_WEST_GATE_VESTIBULE, new BlockPos(5932, 180, -455)),
+            // The Moria Phase 0 street lights (22 December 2026), a sparse overlay of seven floor camo glowstones
+            // (y 180, z -444, x 5,944 + 8k to 5,992) and four hanging crystal clusters (y 203, z -444, x 5,948,
+            // 5,964, 5,980, 5,996) inside the street box: pin 5,940, 180, -455, centre 5,970, 180, -444.
+            Map.entry(Sites.MORIA_PHASE0_LIGHTS, new BlockPos(5940, 180, -455)),
             // The Moria west gate's milestone, given by the owner on 21 December 2026: 5,927, 181, -449, six
             // north of the gate mark, on the apron in front of the arch over the snow block at 180. The pin is
             // the stone's own block, under the west oak's crown, so `Sites.stoneSeat` takes the pin itself rather

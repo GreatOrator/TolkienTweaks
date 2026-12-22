@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "color=blue,lit=false,waterlogged=false": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster"
+    },
+    "color=blue,lit=false,waterlogged=true": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster"
+    },
+    "color=blue,lit=true,waterlogged=false": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster_lit"
+    },
+    "color=blue,lit=true,waterlogged=true": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster_lit"
+    },
+    "color=orange,lit=false,waterlogged=false": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster_orange"
+    },
+    "color=orange,lit=false,waterlogged=true": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster_orange"
+    },
+    "color=orange,lit=true,waterlogged=false": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster_orange_lit"
+    },
+    "color=orange,lit=true,waterlogged=true": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster_orange_lit"
+    },
+    "color=purple,lit=false,waterlogged=false": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster_purple"
+    },
+    "color=purple,lit=false,waterlogged=true": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster_purple"
+    },
+    "color=purple,lit=true,waterlogged=false": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster_purple_lit"
+    },
+    "color=purple,lit=true,waterlogged=true": {
+      "model": "tolkienmobs:block/hanging_crystal_cluster_purple_lit"
+    }
+  }
+}
