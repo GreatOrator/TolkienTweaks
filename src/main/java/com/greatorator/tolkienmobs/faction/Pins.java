@@ -268,14 +268,16 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_ARMOURIES, new BlockPos(6511, 131, -927)),
             Map.entry(Sites.MORIA_MAZARBUL, new BlockPos(6499, 171, -771)),
             // The Moria Phase 3 east end (22 December 2026; reworked 64 north with a natural rift and the old
-            // east gate design; owner fixes 22 December 2026: the chasm 16 longer each way with the walls flush
-            // and the rock under the halls cut back in a wave, the gate hall made bigger with the ladder on the
-            // hall side, and its east door and obsidian path moved 2 north onto the gate axis): the east street,
-            // Second Hall 7, the chasm 8, Durin's Bridge 6, First Hall 5 and the Dimrill Stair with the gate
-            // hall and slotted gallery to the built east gate. Six sparse templates, each pinned on its
-            // north-west bottom corner; boxes and contents are in the Sites constants. Pins: east street 6,606,
-            // 184, -936; Second Hall 6,605, 183, -1042; chasm 6,694, 30, -1058; Durin's Bridge 6,703, 176,
-            // -991; First Hall 6,717, 181, -1040; Dimrill Stair 6,584, 181, -1055.
+            // east gate design; owner fixes 22 December 2026; gate hall and bridge reworked again the same day
+            // after the owner's old east gate and chasm screenshots: the gate hall is one tall full-width hall
+            // to the built east gate's arch with a barrel vault y 247..262 and the hammer inlay on its east
+            // tympanum, a 5-wide gallery ring at slab y 238 round the whole perimeter with a parapet ledge and
+            // archer slot gaps and a 2-wide ladder on the west wall, and Durin's Bridge is a thin 3-wide arched
+            // bridge): the east street, Second Hall 7, the chasm 8, Durin's Bridge 6, First Hall 5 and the
+            // Dimrill Stair with the gate hall to the built east gate. Six sparse templates, each pinned on
+            // its north-west bottom corner; boxes and contents are in the Sites constants. Pins: east street
+            // 6,606, 184, -936; Second Hall 6,605, 183, -1042; chasm 6,694, 30, -1058; Durin's Bridge 6,703,
+            // 176, -991; First Hall 6,717, 181, -1040; Dimrill Stair 6,584, 181, -1055.
             Map.entry(Sites.MORIA_EAST_STREET, new BlockPos(6606, 184, -936)),
             Map.entry(Sites.MORIA_SECOND_HALL, new BlockPos(6605, 183, -1042)),
             Map.entry(Sites.MORIA_CHASM, new BlockPos(6694, 30, -1058)),
