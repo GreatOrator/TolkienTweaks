@@ -656,13 +656,15 @@ public final class Sites extends SavedData {
      * sparse template 17 x 90 x 19 (x 6,587..6,603, y 119..208, z -771..-753; pin 6,587, 119, -771). Octagonal
      * interior 15 wide (|dx|,|dz| <= 7, |dx|+|dz| <= 10) in a 17-wide brick shell with chisel bands at each level
      * (+4, +5) and the top y 208. The stair ring is 4 wide: 32 stations a turn on the square of radius 4 (the
-     * corner stations own the diagonal wedge, 136 cells the turn), phase 0, 64 steps from cell y 121 to cell y
-     * 184 (station 31 at the top, flush with the top street), brick under every step; 7 x 7 landing platforms
-     * at y 120, 152 and 184 (brick rim, chisel ring, smooth inside) with a blue crystal brazier and three mithril
-     * bar posts each. A 7-wide, 8-high portal runs from the south wall of King's Road, the middle street and the
-     * lower street (chisel frame at z -772, opening through the shell at z -770) across a brick and smooth
-     * corridor to each platform. One blue hanging crystal cluster under the ceiling at 6,595, 207, -762. Built
-     * by {@code build/tmp/make_moria_phase2.py}.
+     * corner stations own the diagonal wedge, 136 cells the turn), phase 25, 64 steps from cell y 121 to cell y
+     * 184, brick under every step; the ring floor is y 120 (top 121), flush with the 7 x 7 landing platforms at
+     * y 120, 152 and 184 (brick rim, chisel ring, smooth inside) with a blue crystal brazier and three mithril
+     * bar posts each. Phase 25 puts station 0 at (-3, 4) = 6,592, 121, -758, right beside the lower landing: the
+     * first step (facing east, top 122) is one block up from the landing, and step 62 at 6,591, 183, -759 is one
+     * block down from the top landing (top 185), so the stair joins both landings. A 7-wide, 8-high portal runs
+     * from the south wall of King's Road, the middle street and the lower street (chisel frame at z -772, opening
+     * through the shell at z -770) across a brick and smooth corridor to each platform. One blue hanging crystal
+     * cluster under the ceiling at 6,595, 207, -762. Built by {@code build/tmp/make_moria_phase2.py}.
      */
     public static final String MORIA_STAIR_SHAFT_A = "tolkienmobs:key_structures/moria_stair_shaft_a";
     /**
@@ -701,80 +703,96 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_MAZARBUL = "tolkienmobs:key_structures/moria_mazarbul";
     /**
-     * The east street (Phase 3), off the east end of King's Road: sparse template 32 x 25 x 101 (x 6,606..6,637,
-     * y 184..208, z -872..-772; pin 6,606, 184, -872). The Phase 0 colonnade module turned north-south: 22 wide
+     * The east street (Phase 3), off the east end of King's Road: sparse template 32 x 25 x 165 (x 6,606..6,637,
+     * y 184..208, z -936..-772; pin 6,606, 184, -936). The Phase 0 colonnade module turned north-south: 22 wide
      * (wall rows x 6,616 and 6,637, walkway x 6,622..6,631, side aisles), floor y 184 (walk 185), ceiling 208,
-     * pillars every 16 at z -864, -848, -832, -816, -800 and -784, blue braziers, corbel arches, blue hanging
-     * clusters, closed dressed end wall at z -772. Behind King's Road's east wall (x 6,605, doorway z -787..-778,
-     * y 185..201 opened in moria_kings_road) a 10 x 24 lobby (x 6,606..6,615, z -788..-777) with a doorway in the
-     * street's west wall x 6,616 (z -787..-778, y 185..201, chisel jambs and lintel). Its north end meets the
-     * Second Hall's south wall row z -873 (the hall template owns that row). Built by
-     * {@code build/tmp/make_moria_phase3.py}.
+     * pillars every 16 at z -934, -918, -902, -886, -870, -854, -838, -822, -806 and -790, blue braziers (10),
+     * corbel arches, blue hanging clusters (10), closed dressed end wall at z -772. Behind King's Road's east
+     * wall (x 6,605, doorway z -787..-778, y 185..201 opened in moria_kings_road) a 10 x 24 lobby (x 6,606..6,615,
+     * z -788..-777) with a doorway in the street's west wall x 6,616 (z -787..-778, y 185..201, chisel jambs and
+     * lintel). The street extends 64 north (z -936..-873) to the Second Hall's south wall row z -937 and its
+     * doorway; the last pillar centre at z -790 ends at z -788, clear of the lobby doorway (z -787..-778). Built
+     * by {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_EAST_STREET = "tolkienmobs:key_structures/moria_east_street";
     /**
-     * Second Hall 7 (Phase 3): sparse template 98 x 61 x 106 (x 6,605..6,702, y 183..243, z -978..-873; pin
-     * 6,605, 183, -978). Interior 96 x 104 (x 6,606..6,701, z -977..-874), floor y 183 (walk 184), ceiling 243
+     * Second Hall 7 (Phase 3): sparse template 98 x 61 x 106 (x 6,605..6,702, y 183..243, z -1042..-937; pin
+     * 6,605, 183, -1042). Interior 96 x 104 (x 6,606..6,701, z -1041..-938), floor y 183 (walk 184), ceiling 243
      * (59 clear), brick and smooth checker floor with chisel border, 12 9 x 9 octagonal pillars at x 6,631 and
-     * 6,677, z -965, -949, -933, -917, -901 and -885 with 11-wide bases and capitals and 13-wide chisel flares,
+     * 6,677, z -1029, -1013, -997, -981, -965 and -949 with 11-wide bases and capitals and 13-wide chisel flares,
      * stepped pointed transverse arches across the nave at each pillar row (soffit y 212 at the nave edges
      * rising to y 240 at x 6,654), stepped longitudinal ribs over every bay between them, flat aisle bands with
      * soffit y 228, chisel ceiling grid, 12 blue crystal braziers on the nave side of the pillars and 24 blue
      * hanging clusters at the bay centres; wall pilasters and chisel rune band y 189-190. South doorway at z
-     * -873 (x 6,622..6,631, one stair step facing south from the east street's walk 185 down to the hall's
+     * -937 (x 6,622..6,631, one stair step facing south from the east street's walk 185 down to the hall's
      * 184, chisel jambs and lintel). The east row x 6,702 is the chasm lip: a 2-high parapet (y 184-185) open
-     * above, with the 5-wide bridge mouth at z -927..-923 (stair cells y 183 facing west, air to the ceiling).
-     * The row z -978 is a shared wall: the Dimrill gallery's south wall at z -978 is this template's north wall
-     * at x 6,605..6,702. Built by {@code build/tmp/make_moria_phase3.py}.
+     * above on the interior rows z -1041..-938, with the 5-wide bridge mouth at z -991..-987 (stair cells y 183
+     * facing west, air to the ceiling); the corner columns at z -1042 and z -937 stay solid wall to the ceiling
+     * (no open corner over the chasm). The row z -1042 is a shared wall: the Dimrill gallery's south wall at
+     * z -1042 is this template's north wall at x 6,605..6,702. Built by {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_SECOND_HALL = "tolkienmobs:key_structures/moria_second_hall";
     /**
-     * The chasm 8 (Phase 3): sparse template 16 x 213 x 108 (x 6,702..6,717, y 30..242, z -978..-871; pin
-     * 6,702, 30, -978). A lens-shaped rift running north-south between the two halls: full width 14 (x
-     * 6,703..6,716) from z -977 to -878, tapering south to 2 blocks at z -872; air from y 31 up to y 242 (open
-     * to the natural rock above; no ceiling is written), raw rock floor at y 30 and a one-cell raw rock lining
-     * ring (cobbled, mossy cobbled, dwarven stone and cracked brick mix) from y 30 up to y 182 under the Second
-     * Hall lip x 6,702 and y 180 under the First Hall lip x 6,717, to y 242 elsewhere; the north rock face is
-     * the face at z -978. No light. The cells of the bridge box (x 6,703..6,716, y 176..182, z -927..-923) are
-     * left to the bridge template, and the few built east gate blocks at the south tip corner (z -871) are
-     * left standing. Built by {@code build/tmp/make_moria_phase3.py}.
+     * The chasm 8 (Phase 3): sparse template 33 x 217 x 106 (x 6,694..6,726, y 30..246, z -1042..-937; pin
+     * 6,694, 30, -1042). A natural rift carved in the raw rock between the halls: the void runs z -1041..-938,
+     * a lens 8 wide at the tips growing to the full 14 (x 6,703..6,716) from z -1023 to -956, and between z
+     * -1027 and -952 it undercuts the rock below the hall floors (up to 4 blocks west to x 6,699 and 5 east to
+     * x 6,721 at the middle); an undulating raw rock floor at y 33..44, air up to a rough raw rock vault at y
+     * 228..242, and a raw rock roof listed up to y 246 under the natural rock (the save's natural ground over
+     * the rift is 249 and higher). One-cell raw rock skin (cobbled, dwarven stone, mossy, cracked mix) around
+     * every air cell, raw rock shoulders where the lens narrows, and rough shelves and stubs on the walls below
+     * y 170 away from the bridge; closed by rock faces at z -1042 and z -937 (the hall wall rows); no light.
+     * The cells of the bridge box (x 6,703..6,716, y 176..182, z -991..-987) are owned by the bridge template.
+     * Built by {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_CHASM = "tolkienmobs:key_structures/moria_chasm";
     /**
-     * Durin's Bridge 6 (Phase 3): sparse template 14 x 7 x 5 (x 6,703..6,716, y 176..182, z -927..-923; pin
-     * 6,703, 176, -927). A 5-wide brick deck at y 182 (top 183) across the rift between the halls, chisel edge
-     * rows z -927 and -923, no rails, and a stepped arch under it down to y 176 at x 6,709..6,710 (y 181 full
-     * width, y 180 x 6,704..6,715, y 179 x 6,705..6,714, y 178 x 6,707..6,712, y 177 x 6,708..6,711). The end
-     * stairs are in the hall templates: at x 6,702 (Second Hall lip, facing west, cell y 183, top 184) and at
-     * x 6,717 (First Hall lip, facing west, cell y 182, top 183), so the walk is 184 -> 183 -> 182 both ways.
-     * Built by {@code build/tmp/make_moria_phase3.py}.
+     * Durin's Bridge 6 (Phase 3): sparse template 14 x 7 x 5 (x 6,703..6,716, y 176..182, z -991..-987; pin
+     * 6,703, 176, -991). A 5-wide brick deck at y 182 (top 183) across the rift between the halls, chisel edge
+     * rows z -991 and -987, no rails, and a stepped arch under it down to y 176 at x 6,709..6,710 (y 181 full
+     * width, y 180 x 6,704..6,715, y 179 x 6,705..6,714, y 178 x 6,707..6,712, y 177 x 6,708..6,711). The
+     * template owns its whole box: the cells under the arch are listed air, so no natural rock is left in the
+     * box. The end stairs are in the hall templates: at x 6,702 (Second Hall lip, facing west, cell y 183, top
+     * 184) and at x 6,717 (First Hall lip, facing west, cell y 182, top 183), so the walk is 184 -> 183 -> 182
+     * both ways. Built by {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_DURINS_BRIDGE = "tolkienmobs:key_structures/moria_durins_bridge";
     /**
-     * First Hall 5 (Phase 3): sparse template 38 x 55 x 102 (x 6,717..6,754, y 181..235, z -976..-875; pin
-     * 6,717, 181, -976). Interior 36 x 100 (x 6,718..6,753, z -975..-876), floor y 181 (walk 182), ceiling
+     * First Hall 5 (Phase 3): sparse template 38 x 55 x 102 (x 6,717..6,754, y 181..235, z -1040..-939; pin
+     * 6,717, 181, -1040). Interior 36 x 100 (x 6,718..6,753, z -1039..-940), floor y 181 (walk 182), ceiling
      * 235, brick and smooth 4 x 4 checker floor with chisel border, brick walls with chisel pilasters every 8
      * and chisel rune band y 187-188, chisel ceiling beams, 8 blue crystal braziers and 9 blue hanging clusters.
      * The west row x 6,717 is the chasm lip: a 2-high parapet (y 182-183) open above, with the bridge mouth at
-     * z -927..-923 (stair cells y 182 facing west). North doorway in the wall row z -976 (x 6,719..6,730, air
+     * z -991..-987 (stair cells y 182 facing west). North doorway in the wall row z -1040 (x 6,719..6,730, air
      * y 182..189, chisel jambs x 6,718 and 6,731, lintel y 190-191) onto the Dimrill Stair landing. Built by
      * {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_FIRST_HALL = "tolkienmobs:key_structures/moria_first_hall";
     /**
-     * The Dimrill Stair and inner gate gallery (Phase 3): sparse template 140 x 47 x 186 (x 6,592..6,731,
-     * y 181..227, z -991..-806; pin 6,592, 181, -991). From the First Hall's north doorway: a 12 x 14 landing
-     * (x 6,719..6,730, z -990..-977, floor 181, ceiling 190); a 12-wide gallery west along z -990..-979, level
-     * at floor 181 from x 6,718 to 6,690, then 37 stairs facing west from x 6,689 (cell y 181) up to x 6,653
-     * (cell y 217) onto a gallery at floor 218 (x 6,652..6,605); leg 1 north-south at x 6,593..6,604, z
-     * -990..-868 (floor 218); a 5-wide gap corridor (x 6,605..6,618, z -872..-868) above the north end of the
-     * east street (street ceiling 208, rock 209..217 kept); leg 2 south at x 6,619..6,630, z -872..-807 above
-     * the street; the east leg x 6,619..6,638, z -818..-807; and a 4-wide gate passage (x 6,639..6,650, z
-     * -815..-812) cut through the buried rooms and tower wall of the built east gate, its floor at y 218 where
-     * the gate template lays no block (its obsidian terrace floor stays at the passage walls' base), opening at
-     * x 6,651 through a chisel portal frame onto the gate terrace (y 218, walk 219). Tunnels are 8 high (air
-     * F+1..F+8, ceiling F+9), brick walls with chisel bands at F+4..F+5 and F+8..F+9, brick and smooth floor;
-     * 6 blue braziers and 10 blue hanging clusters. Built by {@code build/tmp/make_moria_phase3.py}.
+     * The Dimrill Stair and gate hall with its slotted gallery (Phase 3): sparse template 140 x 66 x 253 (x
+     * 6,592..6,731, y 181..246, z -1055..-803; pin 6,592, 181, -1055). From the First Hall's north doorway: a
+     * 12 x 14 landing (x 6,719..6,730, z -1054..-1041, floor 181, ceiling 190); a 12-wide gallery west along z
+     * -1054..-1043, level at floor 181 from x 6,718 to 6,690, then 37 stairs facing west from x 6,689 (cell y
+     * 181) up to x 6,653 (cell y 217) onto a gallery at floor 218 (x 6,652..6,605); leg 1 north-south at x
+     * 6,593..6,604, z -1054..-932 (floor 218); a 5-wide gap corridor (x 6,605..6,618, z -936..-932) above the
+     * north end of the east street (street ceiling 208, rock 209..217 kept); leg 2 south at x 6,619..6,630, z
+     * -936..-829 above the street into the gate hall's north doorway. The gate hall, rebuilt from the old east
+     * gate design: floor y 218, open hall x 6,603..6,637, z -827..-811 (17 wide), walls with chisel pilasters
+     * and rune band y 223-224, a stepped vault rising to y 246 at z -814/-813, six orange brazier pedestals at
+     * x 6,609, 6,619 and 6,629, z -822, and an obsidian inlay path on the floor at z -816..-811 (110 obsidian
+     * cells, the built gate's aisle tile centred on the gate axis z -813.5). At z -810 a full-height screen wall
+     * carries nine 1-wide slots (y 232..237 at x 6,608, 6,611, ..., 6,632); behind it the upper gallery (z
+     * -809..-804, 6 wide, floor slab y 231, walk 232, ceiling the vault at y 238..242) with four orange braziers
+     * at x 6,608, 6,616, 6,624 and 6,632 and three orange hanging clusters under the hall ridge. A 2-wide ladder
+     * (facing north, x 6,604..6,605, z -811, y 219..231) climbs from the hall floor to a 4-high doorway in the
+     * screen (x 6,604..6,605, y 232..235) onto the gallery. The east wall row x 6,638 has the 4-wide, 8-high
+     * doorway (z -815..-812, chisel jambs and lintel) into the gate passage (x 6,639..6,650, z -815..-812), cut
+     * through the rock and the built east gate's buried rooms, its floor at y 218 where the gate template lays
+     * no block (its obsidian floor stays at the passage walls' base), opening at x 6,651 through a chisel portal
+     * frame onto the gate terrace (y 218, walk 219). Tunnels are 8 high (air F+1..F+8, ceiling F+9), brick walls
+     * with chisel bands at F+4..F+5 and F+8..F+9, brick and smooth floor; 6 blue braziers and 10 blue hanging
+     * clusters in the tunnels, 7 orange braziers and 3 orange hanging clusters in the gate hall and gallery.
+     * Built by {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_DIMRILL_STAIR = "tolkienmobs:key_structures/moria_dimrill_stair";
     /**
