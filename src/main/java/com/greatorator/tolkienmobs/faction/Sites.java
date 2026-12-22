@@ -676,17 +676,20 @@ public final class Sites extends SavedData {
      * chisel flares, chisel rings at y 158-159 and 184-185; chisel wall pilasters and rune band y 154-155;
      * chisel coffer grid on the ceiling. 14 purple crystal braziers (light 15) on the nave side of the pillars
      * and 21 purple hanging crystal clusters at y 205. North wall z -867 opens at x 6,541..6,566 onto the
-     * Armouries' grand stair (step 1 is the hall's own cell at y 147). Built by
+     * Armouries' grand stair (step 1 is the hall's own cell at y 148, its high half flush with the hall floor
+     * walk 149). Built by
      * {@code build/tmp/make_moria_phase2.py}.
      */
     public static final String MORIA_KINGS_HALL = "tolkienmobs:key_structures/moria_kings_hall";
     /**
-     * The Armouries 17, north of King's Hall: sparse template 86 x 25 x 60 (x 6,511..6,596, y 131..155,
+     * The Armouries 17, north of King's Hall: sparse template 86 x 26 x 60 (x 6,511..6,596, y 131..156,
      * z -927..-868; pin 6,511, 131, -927). Interior 84 x 44 (x 6,512..6,595, z -926..-883), floor y 132 (walk
      * 133), ceiling y 153, old-style stone (cracked dwarven stone bricks scattered in walls, floor and ceiling,
      * chisel rune band y 138-139, wall pilasters every 8). The grand stair from King's Hall is 24 wide (x
-     * 6,542..6,565), facing south, 16 steps from the hall floor down to the armoury floor through a sloped
-     * 8-high tunnel at z -867..-882. Along the north wall 5 furnaces (facing south), 5 anvils and 5 orange
+     * 6,542..6,565), facing south, step k (k 1..16) at cell y 149 - k: step 1 at y 148 in the hall's wall,
+     * its high half flush with the hall floor (walk 149), step 16 at y 133 above the Armouries floor (walk
+     * 133), every drop 0.5, through a sloped 8-high tunnel at z -867..-882 (box top y 156 at z -868). Along
+     * the north wall 5 furnaces (facing south), 5 anvils and 5 orange
      * crystal braziers; six iron bar racks (3 cells high, 9 long) along the west and east walls. Built by
      * {@code build/tmp/make_moria_phase2.py}.
      */
