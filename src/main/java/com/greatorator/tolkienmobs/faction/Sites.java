@@ -484,6 +484,20 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_EAST_GATE = "tolkienmobs:key_structures/moria_east_gate";
     /**
+     * The Moria Phase 0 street slice: one Dwarrowdelf colonnade street module cut out of the rock straight behind
+     * the west gate recess, for the owner to walk in and judge the street before Phase 1. 60 by 25 by 22
+     * (x 5,940..5,999 by y 180..204 by z -455..-434): floor at y 180 (walk level 181, the gate threshold), 22
+     * wide with walls at z -455 and -434, a 10-wide clear walkway (z -449..-440), four 5x5 octagonal pillar
+     * pairs at x 5,948, 5,964, 5,980 and 5,996 with 6-wide bases and capitals, chiseled rune bands at y 6-7,
+     * stepped corbel arches at y 21-23, a flat brick ceiling with chiseled beams at y 204, and six blue crystal
+     * braziers on the walkway edges every 16 along the street. Dwarven stone palette throughout. The box is the
+     * whole street envelope (blocks and air), and the rock in it was probed solid stone; placing it carves the
+     * street out of the mountain. Built by {@code build/tmp/make_moria_phase0.py}.
+     * The pin is the file's north-west bottom corner, 5,940, 180, -455; it stands on the pin, with no plinth,
+     * sweep, keeper or travel stone of its own.
+     */
+    public static final String MORIA_PHASE0_STREET = "tolkienmobs:key_structures/moria_phase0_street";
+    /**
      * Stoneyford, the village of Men east of Moria that chapter three uses as its home fire. It is built new by
      * {@code tools/ch3_sites.py}, not captured from the old map: 94 by 34 by 62 on a grass base, with a cobblestone
      * and stone-brick wall, a west gate and east road gap, the mod's own inn, market, small house, two triple houses
@@ -574,6 +588,11 @@ public final class Sites extends SavedData {
             // raises behind the lake's west bank. Raised from its pin in every world, with no plinth, sweep, keeper
             // or stone of its own.
             new Scenery(MORIA_EAST_GATE, Body.NONE),
+            // The Moria Phase 0 street slice behind the west gate (21 December 2026): one Dwarrowdelf colonnade
+            // street module, 22 wide x 25 tall x 60 long, cut out of the rock straight behind the Doors so the owner
+            // can walk in it and judge the street before Phase 1. Raised from its pin in every world, with no
+            // plinth, sweep, keeper or stone of its own.
+            new Scenery(MORIA_PHASE0_STREET, Body.NONE),
             // Chapter three's own grounds. Each is built from the mod's own house and camp templates and keeps its
             // named man at the owner's pinned stand as a campaign giver, so he is there on every visit and only
             // hands or takes the page that names him. Each gets a travel stone named in STONE_NAMES beside its gate.
@@ -894,7 +913,8 @@ public final class Sites extends SavedData {
      * lift the town onto it. Its pin carries the base course itself, the landing the crag's levels are read over.
      */
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
 
     /**
@@ -976,7 +996,8 @@ public final class Sites extends SavedData {
      * wood stands through it instead of being cleared out of it.
      */
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM, ORC_BUTCHER, ORC_HALL,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
             URUGARTH_TOWER);
 

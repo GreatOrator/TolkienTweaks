@@ -214,6 +214,11 @@ public final class Pins extends SavedData {
             // ramp descending east to the lake bank at y 178, the gate line z -814, and the box running to 6,786,
             // 298, -755. It rises on approach within 64 blocks of its centre, 6,712, -814.
             Map.entry(Sites.MORIA_EAST_GATE, new BlockPos(6639, 172, -872)),
+            // The Moria Phase 0 street slice, cut behind the west gate recess (21 December 2026). The pin is the
+            // template's north-west bottom corner, 5,940, 180, -455: the street runs 60 east to x 5,999, 22 across
+            // to z -434, floor at y 180 (walk level 181, the gate threshold), ceiling at y 204. The box in Chapter 2
+            // is solid stone (probed). It rises on approach within 64 blocks of its centre, 5,970, 180, -444.
+            Map.entry(Sites.MORIA_PHASE0_STREET, new BlockPos(5940, 180, -455)),
             // The Moria west gate's milestone, given by the owner on 21 December 2026: 5,927, 181, -449, six
             // north of the gate mark, on the apron in front of the arch over the snow block at 180. The pin is
             // the stone's own block, under the west oak's crown, so `Sites.stoneSeat` takes the pin itself rather
