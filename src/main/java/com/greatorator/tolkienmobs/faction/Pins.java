@@ -250,6 +250,23 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_ROAD_D0, new BlockPos(6458, 179, -763)),
             Map.entry(Sites.MORIA_ROAD_GATE, new BlockPos(6458, 186, -764)),
             Map.entry(Sites.MORIA_ENDLESS_STAIR_SHAFT, new BlockPos(6321, 36, -715)),
+
+            // The Moria Phase 2 Dwarrowdelf core (22 December 2026): City Gate 11 hall, King's Road, the street
+            // stack (middle and lower streets, the avenue with its junctions and open well), stair shaft A,
+            // King's Hall, the Armouries and the Chamber of Mazarbul. Nine sparse templates, each pinned on its
+            // north-west bottom corner; boxes and contents are in the Sites constants. Pins: City Gate 11 hall
+            // 6,433, 179, -801; King's Road 6,491, 184, -793; middle street 6,491, 152, -793; lower street
+            // 6,491, 120, -793; avenue 6,563, 119, -793; stair shaft A 6,587, 119, -771; King's Hall 6,493,
+            // 147, -867; Armouries 6,511, 131, -927; Mazarbul 6,499, 171, -771.
+            Map.entry(Sites.MORIA_CITY_GATE_HALL, new BlockPos(6433, 179, -801)),
+            Map.entry(Sites.MORIA_KINGS_ROAD, new BlockPos(6491, 184, -793)),
+            Map.entry(Sites.MORIA_STREET_MIDDLE, new BlockPos(6491, 152, -793)),
+            Map.entry(Sites.MORIA_STREET_LOWER, new BlockPos(6491, 120, -793)),
+            Map.entry(Sites.MORIA_AVENUE, new BlockPos(6563, 119, -793)),
+            Map.entry(Sites.MORIA_STAIR_SHAFT_A, new BlockPos(6587, 119, -771)),
+            Map.entry(Sites.MORIA_KINGS_HALL, new BlockPos(6493, 147, -867)),
+            Map.entry(Sites.MORIA_ARMOURIES, new BlockPos(6511, 131, -927)),
+            Map.entry(Sites.MORIA_MAZARBUL, new BlockPos(6499, 171, -771)),
             // The Moria west gate's milestone, given by the owner on 21 December 2026: 5,927, 181, -449, six
             // north of the gate mark, on the apron in front of the arch over the snow block at 180. The pin is
             // the stone's own block, under the west oak's crown, so `Sites.stoneSeat` takes the pin itself rather
