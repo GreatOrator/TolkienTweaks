@@ -227,6 +227,29 @@ public final class Pins extends SavedData {
             // (y 180, z -444, x 5,944 + 8k to 5,992) and four hanging crystal clusters (y 203, z -444, x 5,948,
             // 5,964, 5,980, 5,996) inside the street box: pin 5,940, 180, -455, centre 5,970, 180, -444.
             Map.entry(Sites.MORIA_PHASE0_LIGHTS, new BlockPos(5940, 180, -455)),
+            // The Moria Phase 1 spine (22 December 2026): the Road from the street's east end to City Gate 11 and the
+            // Endless Stair shaft. Sixteen sparse pieces, each pinned on its own north-west bottom corner so the
+            // corridor opens in step as the owner walks it; the boxes, pins and contents are in the Sites constants.
+            // Road: west portal 6,000, 179, -455; leg A 6,001/6,065/6,129/6,193, 179, -448; bend 1 at 6,257, 179,
+            // -453; leg B 6,286, 179, -509/-574/-639/-704; bend 2 and leg C west at 6,286, 179, -708; leg C east
+            // 6,343 and 6,407, 179, -708; leg D 6,458, 179, -763; City Gate 11 face 6,458, 186, -764. Shaft: 6,321,
+            // 36, -715, centre 6,332, 36, -704, box to 6,343, 300, -693; it rises on approach within 64 blocks.
+            Map.entry(Sites.MORIA_ROAD_WEST_PORTAL, new BlockPos(6000, 179, -455)),
+            Map.entry(Sites.MORIA_ROAD_A0, new BlockPos(6001, 179, -448)),
+            Map.entry(Sites.MORIA_ROAD_A1, new BlockPos(6065, 179, -448)),
+            Map.entry(Sites.MORIA_ROAD_A2, new BlockPos(6129, 179, -448)),
+            Map.entry(Sites.MORIA_ROAD_A3, new BlockPos(6193, 179, -448)),
+            Map.entry(Sites.MORIA_ROAD_BEND_1, new BlockPos(6257, 179, -453)),
+            Map.entry(Sites.MORIA_ROAD_B0, new BlockPos(6286, 179, -509)),
+            Map.entry(Sites.MORIA_ROAD_B1, new BlockPos(6286, 179, -574)),
+            Map.entry(Sites.MORIA_ROAD_B2, new BlockPos(6286, 179, -639)),
+            Map.entry(Sites.MORIA_ROAD_B3, new BlockPos(6286, 179, -704)),
+            Map.entry(Sites.MORIA_ROAD_C0, new BlockPos(6286, 179, -708)),
+            Map.entry(Sites.MORIA_ROAD_C1, new BlockPos(6343, 179, -708)),
+            Map.entry(Sites.MORIA_ROAD_C2, new BlockPos(6407, 179, -708)),
+            Map.entry(Sites.MORIA_ROAD_D0, new BlockPos(6458, 179, -763)),
+            Map.entry(Sites.MORIA_ROAD_GATE, new BlockPos(6458, 186, -764)),
+            Map.entry(Sites.MORIA_ENDLESS_STAIR_SHAFT, new BlockPos(6321, 36, -715)),
             // The Moria west gate's milestone, given by the owner on 21 December 2026: 5,927, 181, -449, six
             // north of the gate mark, on the apron in front of the arch over the snow block at 180. The pin is
             // the stone's own block, under the west oak's crown, so `Sites.stoneSeat` takes the pin itself rather

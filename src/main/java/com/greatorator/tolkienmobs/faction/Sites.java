@@ -527,6 +527,87 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_PHASE0_LIGHTS = "tolkienmobs:key_structures/moria_phase0_lights";
     /**
+     * The Moria Phase 1 Road, west to east: a 5-wide, 4-high dwarven corridor cut out of the rock from the east end
+     * of the Phase 0 street to City Gate 11 at z -764. It runs on world axes in straight runs and right angles,
+     * climbing from floor y 180 (walk level 181) to floor y 187 (walk level 188) by seven half-slab steps (s 112,
+     * 223, 335, 446, 558, 669, 780 along the centre line): east along z -445 to x 6,290, north along x 6,290 to
+     * z -704, east along z -704 through the Endless Stair shaft on its L2 landing at y 185, then north along
+     * x 6,462 to the gate. Floor: brick kerb under the walls, smooth dwarven stone between, bricks and slabs at the
+     * steps. Walls: dwarven stone brick with a chisel rune band two over the floor (y F+3), chisel pilasters every
+     * 16. Ceiling: brick with chisel beams every 16; a lit blue hanging crystal cluster (light 15) under every
+     * second beam, on the centre line. Sixteen sparse templates (only the listed cells are written), each laid on
+     * its own pin - its north-west bottom corner - the first time the owner comes within 64 blocks of it, so the
+     * corridor opens in step as he walks:
+     * - moria_road_west_portal: the portal face at x 6,000 in the street's east end, 1 x 26 x 22 (y 179..204,
+     *   z -455..-434; pin 6,000, 179, -455): doorway 5 wide by 4 high (z -447..-443, y 181..184) under chisel
+     *   jambs at z -448 and -442 and a chisel lintel at y 185, brick face, chisel rune band at y 202-203.
+     * - moria_road_a0..a3: leg A east, x 6,001..6,256, 64 x 14 x 7 each (y 179..192, z -448..-442; pins 6,001,
+     *   6,065, 6,129 and 6,193 at 179, -448).
+     * - moria_road_bend_1: bend 1 and leg A's last stretch, 39 x 14 x 16 (x 6,257..6,295, z -453..-438; pin
+     *   6,257, 179, -453).
+     * - moria_road_b0..b3: leg B north, x 6,286..6,294, 9 x 14 x 65 each (z -509..-445, -574..-510, -639..-575,
+     *   -704..-640; pins 6,286, 179, -509, -574, -639 and -704).
+     * - moria_road_c0: bend 2 and leg C west of the shaft, 36 x 14 x 9 (x 6,286..6,321, z -708..-700; pin 6,286,
+     *   179, -708), ending at the shaft's west portal wall x 6,321.
+     * - moria_road_c1, c2: leg C east of the shaft and bend 3, 64 x 14 x 9 (x 6,343..6,406; pin 6,343, 179, -708)
+     *   and 60 x 14 x 9 (x 6,407..6,466; pin 6,407, 179, -708), both z -708..-700.
+     * - moria_road_d0: leg D north, 9 x 14 x 55 (x 6,458..6,466, z -763..-709; pin 6,458, 179, -763).
+     * - moria_road_gate: City Gate 11's closed face at z -764, 9 x 7 x 1 (x 6,458..6,466, y 186..192; pin 6,458,
+     *   186, -764): chisel jambs at x 6,459 and 6,465, chisel lintel at y 192, the 5 x 4 doorway (x 6,460..6,464,
+     *   y 188..191) filled with morguliron bars (east-west connected), brick base at y 186..187.
+     * Built by {@code build/tmp/make_moria_phase1.py}.
+     */
+    public static final String MORIA_ROAD_WEST_PORTAL = "tolkienmobs:key_structures/moria_road_west_portal";
+    /** Road piece: leg A east, x 6,001..6,064, y 179..192, z -448..-442 (64 x 14 x 7); pin 6,001, 179, -448. */
+    public static final String MORIA_ROAD_A0 = "tolkienmobs:key_structures/moria_road_a0";
+    /** Road piece: leg A east, x 6,065..6,128, y 179..192, z -448..-442 (64 x 14 x 7); pin 6,065, 179, -448. */
+    public static final String MORIA_ROAD_A1 = "tolkienmobs:key_structures/moria_road_a1";
+    /** Road piece: leg A east, x 6,129..6,192, y 179..192, z -448..-442 (64 x 14 x 7); pin 6,129, 179, -448. */
+    public static final String MORIA_ROAD_A2 = "tolkienmobs:key_structures/moria_road_a2";
+    /** Road piece: leg A east, x 6,193..6,256, y 179..192, z -448..-442 (64 x 14 x 7); pin 6,193, 179, -448. */
+    public static final String MORIA_ROAD_A3 = "tolkienmobs:key_structures/moria_road_a3";
+    /** Road piece: bend 1 and leg A's last stretch, x 6,257..6,295, y 179..192, z -453..-438 (39 x 14 x 16); pin 6,257, 179, -453. */
+    public static final String MORIA_ROAD_BEND_1 = "tolkienmobs:key_structures/moria_road_bend_1";
+    /** Road piece: leg B north, x 6,286..6,294, y 179..192, z -509..-445 (9 x 14 x 65); pin 6,286, 179, -509. */
+    public static final String MORIA_ROAD_B0 = "tolkienmobs:key_structures/moria_road_b0";
+    /** Road piece: leg B north, x 6,286..6,294, y 179..192, z -574..-510 (9 x 14 x 65); pin 6,286, 179, -574. */
+    public static final String MORIA_ROAD_B1 = "tolkienmobs:key_structures/moria_road_b1";
+    /** Road piece: leg B north, x 6,286..6,294, y 179..192, z -639..-575 (9 x 14 x 65); pin 6,286, 179, -639. */
+    public static final String MORIA_ROAD_B2 = "tolkienmobs:key_structures/moria_road_b2";
+    /** Road piece: leg B north to bend 2, x 6,286..6,294, y 179..192, z -704..-640 (9 x 14 x 65); pin 6,286, 179, -704. */
+    public static final String MORIA_ROAD_B3 = "tolkienmobs:key_structures/moria_road_b3";
+    /** Road piece: bend 2 and leg C west to the shaft's west portal wall, x 6,286..6,321, y 179..192, z -708..-700 (36 x 14 x 9); pin 6,286, 179, -708. */
+    public static final String MORIA_ROAD_C0 = "tolkienmobs:key_structures/moria_road_c0";
+    /** Road piece: leg C east from the shaft's east portal wall, x 6,343..6,406, y 179..192, z -708..-700 (64 x 14 x 9); pin 6,343, 179, -708. */
+    public static final String MORIA_ROAD_C1 = "tolkienmobs:key_structures/moria_road_c1";
+    /** Road piece: leg C east and bend 3, x 6,407..6,466, y 179..192, z -708..-700 (60 x 14 x 9); pin 6,407, 179, -708. */
+    public static final String MORIA_ROAD_C2 = "tolkienmobs:key_structures/moria_road_c2";
+    /** Road piece: leg D north, x 6,458..6,466, y 179..192, z -763..-709 (9 x 14 x 55); pin 6,458, 179, -763. */
+    public static final String MORIA_ROAD_D0 = "tolkienmobs:key_structures/moria_road_d0";
+    /** Road piece: City Gate 11's closed face at z -764, x 6,458..6,466, y 186..192 (9 x 7 x 1), chisel jambs and lintel, morguliron bars; pin 6,458, 186, -764. */
+    public static final String MORIA_ROAD_GATE = "tolkienmobs:key_structures/moria_road_gate";
+    /**
+     * The Moria Endless Stair shaft, laid on the plan's shaft place at 6,332, -704: a sparse template 23 x 265 x 23
+     * (x 6,321..6,343 by y 36..300 by z -715..-693; pin 6,321, 36, -715, centre 6,332, 36, -704). The shell of
+     * dwarven stone brick rises 15 to 25 blocks above the 275..285 snow peak there as the foot of the Tower of
+     * Durin, cut flat at y 300 open to the sky (the tower's stages are a later phase). The shaft inside is an
+     * octagon 21 across (|dx| <= 10, |dz| <= 10, |dx|+|dz| <= 14) from the foot landing floor at y 36 up to the
+     * top landing at y 299; the shell has chisel bands at each landing (four and five over it) and the top course
+     * at y 300. The Endless Stair is a ring stair 4 wide inside the well: 56 stations a turn on the square of
+     * radius 7, each station's row running outward to the wall (1 to 4 cells, 188 cells the turn), every step one
+     * block up, phase 8, 263 steps from cell y 37 to cell y 299 with a brick block under every step; dwarf stairs
+     * facing the next station, 4.7 turns, passing every height 37..299 once. The Road crosses the shaft at the L2
+     * landing, y 185: its floor runs in at y 185 from both chisel-dressed portals in the shell (doorway air
+     * y 186..189, z -706..-702; chisel jambs at z -707 and -701, chisel lintel at y 190). Landings are 13 x 13
+     * platforms in the middle of the well at y 100, 132, 162, 185, 208, 240 and 299 (brick rim, chisel ring,
+     * smooth inside), each with a lit blue crystal brazier (light 15) and four mithril bar posts; the y 185
+     * landing's lamp stands north of the Road at 6,332, 186, -700 with three bar posts. The foot landing at y 36
+     * fills the octagon (brick edge, chisel ring, smooth inside) with its brazier at 6,332, 37, -704. Only the
+     * listed cells are written: the shaft and shell are carved from the peak and the sky above it is left alone.
+     * Built by {@code build/tmp/make_moria_phase1.py}.
+     */
+    public static final String MORIA_ENDLESS_STAIR_SHAFT = "tolkienmobs:key_structures/moria_endless_stair_shaft";
+    /**
      * Stoneyford, the village of Men east of Moria that chapter three uses as its home fire. It is built new by
      * {@code tools/ch3_sites.py}, not captured from the old map: 94 by 34 by 62 on a grass base, with a cobblestone
      * and stone-brick wall, a west gate and east road gap, the mod's own inn, market, small house, two triple houses
@@ -952,7 +1033,9 @@ public final class Sites extends SavedData {
      * lift the town onto it. Its pin carries the base course itself, the landing the crag's levels are read over.
      */
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A0, MORIA_ROAD_A1, MORIA_ROAD_A2, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
+            MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
 
@@ -1035,7 +1118,9 @@ public final class Sites extends SavedData {
      * wood stands through it instead of being cleared out of it.
      */
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A0, MORIA_ROAD_A1, MORIA_ROAD_A2, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
+            MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
             URUGARTH_TOWER);
