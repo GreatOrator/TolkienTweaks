@@ -823,12 +823,16 @@ public final class Sites extends SavedData {
      * 6,593..6,604, z -1054..-932 (floor 218); a 5-wide gap corridor (x 6,605..6,618, z -936..-932) above the
      * north end of the east street (street ceiling 208, rock 209..217 kept); leg 2 south at x 6,619..6,630, z
      * -936..-829 above the street into the gate hall's north doorway. The gate hall (x 6,584..6,647, z
-     * -839..-792): floor y 218 (walk 219). Solid gate wall x 6,632..6,647, floor to roof 257, with the built
-     * gate's stepped arch passage carved through it: z -823..-808 (16 wide) y 219..244, 14 wide y 245..246, 12
-     * wide y 247..248, 10 wide y 249, 8 wide y 250, 4 wide y 251, solid above. All 118 old gate leftovers inside
-     * x 6,639..6,647 (y 219 and up) are replaced by the wall. Its hall face x 6,632 carries a chisel arch head
-     * over the passage (32 cells; the hammer head) with the obsidian chain through the passage floor as the
-     * handle, chisel pilasters at z = 6,592 + 8k and a chisel course at y 246. Inside x 6,590..6,631, z
+     * -839..-792): floor y 218 (walk 219). Solid gate wall x 6,632..6,647, floor to roof 257, with a stepped
+     * gate passage through it under a solid tympanum: z -823..-808 (16 wide) y 219..230, 14 wide y 231..232,
+     * 12 wide y 233..234, 10 wide y 235..236, 8 wide y 237..238, solid above. All 118 old gate leftovers inside
+     * x 6,639..6,647 (y 219 and up) are replaced by the wall. Its hall face x 6,632 carries the hammer and
+     * anvil inlay on rows 240..251, z -825..-806 (126 cells on plain brick: anvil base y 240 z -825..-806, foot
+     * y 241 z -821..-810, waist y 242..243 z -818..-813, bevel y 244 z -823..-808, plate y 245 z -825..-806,
+     * chisel top face y 246; hammer head y 247..248 z -819..-810: chisel collar z -819..-818, obsidian body
+     * z -817..-811, chisel face z -810; chisel handle y 249..251 z -819..-818), a 1-cell chisel ring over the
+     * stepped passage head (16 cells), chisel pilasters at z = 6,592 + 8k and a chisel course at y 246. Inside
+     * x 6,590..6,631, z
      * -833..-798: 5-wide side walkways (north z -833..-829, south z -802..-798) solid to the floor, faces z
      * -829 / -802 with chisel pilasters and band y 222-223, kerb row y 239 with gaps at the west doorway, the
      * ladder coves x 6,590..6,591 and the doorway bays; clear floor z -828..-803 (26 wide): brick and smooth
@@ -848,7 +852,8 @@ public final class Sites extends SavedData {
      * -833..-829 and -802..-798 joining the walkways to the back gallery; solid above the clear floor. The
      * corridor leg 2 passes under the gallery (z -839..-834) and the walkway; chisel jambs x 6,618 / 6,631.
      * Through the built gate's wall rows x 6,648..6,651 the template carves the gate's arch passage (3,948
-     * cells) and floors it at y 218 where the gate lays no block, so the hall opens onto the gate terrace.
+     * cells) and floors it at y 218 where the gate lays no block; the wall passage head sits below the gate's
+     * rings, so the tympanum closes the upper part of the gate arch from the hall side.
      * Tunnels are 8 high (air F+1..F+8, ceiling F+9), brick walls with chisel bands at F+4..F+5 and F+8..F+9,
      * brick and smooth floor; 6 blue braziers and 9 blue hanging clusters in the tunnels, 13 orange braziers, 4
      * orange hanging clusters and 2 x 2 maple ladders in the gate hall and its gallery. Built by {@code
