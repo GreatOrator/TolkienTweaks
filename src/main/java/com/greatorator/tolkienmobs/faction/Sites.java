@@ -605,9 +605,35 @@ public final class Sites extends SavedData {
      * landing's lamp stands north of the Road at 6,332, 186, -700 with three bar posts. The foot landing at y 36
      * fills the octagon (brick edge, chisel ring, smooth inside) with its brazier at 6,332, 37, -704. Only the
      * listed cells are written: the shaft and shell are carved from the peak and the sky above it is left alone.
+     * The shell cells the Tower of Durin cuts are not listed here: the broken arch opening on the east face
+     * (x 6,343, y 279..286) and the base slit windows (y 289..291 on the four cardinal faces). The tower stands
+     * on the shell top at y 300 as {@link #MORIA_DURIN_TOWER}.
      * Built by {@code build/tmp/make_moria_phase1.py}.
      */
     public static final String MORIA_ENDLESS_STAIR_SHAFT = "tolkienmobs:key_structures/moria_endless_stair_shaft";
+
+    /**
+     * The Moria Tower of Durin at the peak of the Endless Stair, styled after the owner's Zirakzigil references
+     * (22 December 2026): a sparse template 25 x 62 x 25 (x 6,320..6,344 by y 274..335 by z -716..-692; pin
+     * 6,320, 274, -716, centre 6,332, 274, -704) round the top of the Endless Stair shaft. Base stage: a one-block
+     * skin round the shell (octagon 25 across, radius 12, cut 16) from the rock at y 274 up to a saw-tooth cornice
+     * (chisel teeth at y 295..297, heights 1,2,3,2,1,2,3,2,1 across each 9-wide cardinal face), a chisel band at
+     * y 292, and four narrow slit windows on each cardinal face at y 289..291 opened through the skin and the
+     * shell; the broken arched opening at ground level on the east face (x 6,344, y 279..286, three wide with a
+     * ragged wider row at y 283 and a one-wide top, chisel ring with four worn blocks left brick). Behind it a
+     * brick balcony at y 278 (walk 279, level with the snow at the east face), x 6,339..6,342 by z -708..-700,
+     * with a 1-high chisel kerb on its well, north and south edges: a view down the shaft, it does not reach the
+     * stair. Tower wall on the shell line (octagon 23 across) from y 301 to y 323, chisel bands at y 305..306 and
+     * y 317..318, two tall slit windows per cardinal face at y 309..313. Chisel corbel ring (25 across) at
+     * y 324..325; the crown on it at y 326: merlons 4 tall with 1-wide gaps (two per cardinal face, two per
+     * diagonal), the eight corner posts 6 tall (to y 331) and a chisel spire with a smooth slab tip at each
+     * diagonal midpoint (to y 335). The tower is open inside: the shaft landing at y 299 (walk 300) is its room,
+     * open to the sky through the crown; the wall closes the top of the shaft, so the landing has no way out to
+     * the summit. The shaft template leaves out the shell cells of the arch and the slit windows this piece
+     * cuts. Only the listed cells are written; the rock below is left alone. Built by
+     * {@code build/tmp/make_moria_phase1.py}.
+     */
+    public static final String MORIA_DURIN_TOWER = "tolkienmobs:key_structures/moria_durin_tower";
 
     /**
      * The Moria Phase 2 City Gate 11 hall, built behind the open gate face at z -764 on the Phase 1 Road's end:
@@ -1252,7 +1278,7 @@ public final class Sites extends SavedData {
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A0, MORIA_ROAD_A1, MORIA_ROAD_A2, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
 
@@ -1337,7 +1363,7 @@ public final class Sites extends SavedData {
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A0, MORIA_ROAD_A1, MORIA_ROAD_A2, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
             URUGARTH_TOWER);

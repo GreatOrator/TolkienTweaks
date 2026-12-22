@@ -228,12 +228,14 @@ public final class Pins extends SavedData {
             // 5,964, 5,980, 5,996) inside the street box: pin 5,940, 180, -455, centre 5,970, 180, -444.
             Map.entry(Sites.MORIA_PHASE0_LIGHTS, new BlockPos(5940, 180, -455)),
             // The Moria Phase 1 spine (22 December 2026): the Road from the street's east end to City Gate 11 and the
-            // Endless Stair shaft. Sixteen sparse pieces, each pinned on its own north-west bottom corner so the
+            // Endless Stair shaft. Seventeen sparse pieces, each pinned on its own north-west bottom corner so the
             // corridor opens in step as the owner walks it; the boxes, pins and contents are in the Sites constants.
             // Road: west portal 6,000, 179, -455; leg A 6,001/6,065/6,129/6,193, 179, -448; bend 1 at 6,257, 179,
             // -453; leg B 6,286, 179, -509/-574/-639/-704; bend 2 and leg C west at 6,286, 179, -708; leg C east
             // 6,343 and 6,407, 179, -708; leg D 6,458, 179, -763; City Gate 11 face 6,458, 186, -764. Shaft: 6,321,
             // 36, -715, centre 6,332, 36, -704, box to 6,343, 300, -693; it rises on approach within 64 blocks.
+            // Tower of Durin (styled after the owner's Zirakzigil references): 6,320, 274, -716, centre 6,332,
+            // 274, -704, box to 6,344, 335, -692.
             Map.entry(Sites.MORIA_ROAD_WEST_PORTAL, new BlockPos(6000, 179, -455)),
             Map.entry(Sites.MORIA_ROAD_A0, new BlockPos(6001, 179, -448)),
             Map.entry(Sites.MORIA_ROAD_A1, new BlockPos(6065, 179, -448)),
@@ -250,6 +252,7 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_ROAD_D0, new BlockPos(6458, 179, -763)),
             Map.entry(Sites.MORIA_ROAD_GATE, new BlockPos(6458, 186, -764)),
             Map.entry(Sites.MORIA_ENDLESS_STAIR_SHAFT, new BlockPos(6321, 36, -715)),
+            Map.entry(Sites.MORIA_DURIN_TOWER, new BlockPos(6320, 274, -716)),
 
             // The Moria Phase 2 Dwarrowdelf core (22 December 2026): City Gate 11 hall, King's Road, the street
             // stack (middle and lower streets, the avenue with its junctions and open well), stair shaft A,
