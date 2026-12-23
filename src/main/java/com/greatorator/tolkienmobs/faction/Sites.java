@@ -532,10 +532,12 @@ public final class Sites extends SavedData {
      * runs and right angles, climbing from floor y 180 (walk level 181) to floor y 187 (walk level 188) by seven
      * half-slab steps (s 112, 223, 335, 446, 558, 669, 780 along the centre line): east along z -445 to x 6,290,
      * north along x 6,290 to z -704, east along z -704 through the Endless Stair shaft on its L2 landing at y 185,
-     * then north along x 6,462 to the gate. The tunnel is the owner's 7-row bay module for its whole length: 16
-     * wide and 12 high at the alcoves, with a lit blue hanging crystal cluster (light 15) on the arch row every 7
-     * blocks; a step row keeps the module with a slab floor. Plain 7 x 7 rows stay only at the west portal, the
-     * three bends (5 rows each side) and the City Gate face, the Imperishable Hall (x 6,001..6,066), the Great
+     * then north along x 6,462 to the gate. The tunnel is the owner's vaulted tunnel (23 December 2026): the
+     * straight 7-row module tiles the legs (11 wide and 7 high at the alcoves, with a lit blue hanging crystal
+     * cluster on the arch row every 7 blocks), the owner's corner stands at the three bends (23 rows each: the 11
+     * corner rows and 3 arm rows each side) and the owner's raise/lower step stands at the six step rows that are
+     * module rows (s 112, 223, 335, 446, 558, 669: the slab row and 6 full rows after it). Plain 7 x 7 rows stay
+     * only at the west portal, the City Gate face, the Imperishable Hall (x 6,001..6,066), the Great
      * West Cave stretch (x 6,128..6,211) and the shaft shell and crossing (x 6,321..6,343): there the floor is
      * a brick kerb under the walls with smooth stone between, the walls are brick with a chisel rune band at
      * floor + 3 and chisel pilasters every 16, the ceiling is brick with chisel beams 5 over the floor, and a
@@ -552,56 +554,62 @@ public final class Sites extends SavedData {
      *   z -450..-440; pin 6,212, 179, -450). The stretch between, x 6,128..6,211, is laid by
      *   moria_great_west_cave (24 Great West Cave, Phase 4).
      * - moria_road_bend_1: bend 1 and leg A's last stretch, 39 x 14 x 16 (x 6,257..6,295, z -453..-438; pin
-     *   6,257, 179, -453).
+     *   6,257, 179, -453): vaulted bay rows x 6,257..6,281, the corner at x 6,282..6,295 (bend 1: the owner's
+     *   corner turned 180 degrees).
      * - moria_road_b0..b3: leg B north, x 6,285..6,295, 11 x 14 x 65 each (z -509..-445, -574..-510, -639..-575,
      *   -704..-640; pins 6,285, 179, -509, -574, -639 and -704).
-     * - moria_road_c0: bend 2 and leg C west of the shaft, 36 x 14 x 11 (x 6,286..6,321, z -709..-699; pin 6,286,
-     *   179, -709), ending at the shaft's west portal wall x 6,321.
+     * - moria_road_c0: bend 2 and leg C west of the shaft, 37 x 14 x 11 (x 6,285..6,321, z -709..-699; pin 6,285,
+     *   179, -709), ending at the shaft's west portal wall x 6,321: the bend 2 corner x 6,285..6,298 (as scanned),
+     *   the raise/lower step x 6,299..6,305 (s 558..564), vaulted bay rows x 6,306..6,320, plain x 6,321.
      * - moria_road_c1, c2: leg C east of the shaft and bend 3, 64 x 14 x 11 (x 6,343..6,406; pin 6,343, 179, -709)
-     *   and 60 x 14 x 11 (x 6,407..6,466; pin 6,407, 179, -709), both z -709..-699.
-     * - moria_road_d0: leg D north, 11 x 14 x 55 (x 6,457..6,467, z -763..-709; pin 6,457, 179, -763).
+     *   and 61 x 14 x 11 (x 6,407..6,467; pin 6,407, 179, -709), both z -709..-699: c2 holds the raise/lower step
+     *   x 6,410..6,416 (s 669..675) and the bend 3 corner x 6,454..6,467 (the owner's corner turned 180 degrees).
+     * - moria_road_d0: leg D north, 11 x 14 x 55 (x 6,457..6,467, z -763..-709; pin 6,457, 179, -763): vaulted
+     *   bay rows z -713..-758, the corner's north arm z -709..-712, plain rows z -759..-763.
      * - moria_road_gate: City Gate 11's closed face at z -764, 9 x 7 x 1 (x 6,458..6,466, y 186..192; pin 6,458,
      *   186, -764): chisel jambs at x 6,459 and 6,465, chisel lintel at y 192, the 5 x 4 doorway (x 6,460..6,464,
      *   y 188..191) left open since Phase 2 (the gate's morguliron leaves hang open inside the City Gate 11
      *   hall), brick base at y 186..187.
-     * The owner's vaulted tunnel (23 December 2026, scanned from the world at 6,290, 185, -694): the bay the owner
-     * built is the tunnel itself, for the Road's whole length. The bay module is 7 rows (the module's rows 8..14,
-     * centre 11; its centre rows fall at s % 7 = 0, so the owner's bay at s 536..542, z -697..-691, keeps its
-     * place): two alcoves 3 rows deep that step out 2 each side (walls at +-5, floor 9 wide: brick 3 + smooth 3 +
-     * brick 3) with smooth-stair benches on the rows next to the centre (smooth wall face at +-4, stairs at +-3
-     * and +-2, floor 7 wide), a brick stair-and-slab vault one block higher (dy 5 and 6: brick and upside-down
-     * brick stairs at the wall line, brick top slabs over the centre), and a centre row that pinches back: chisel
-     * jambs at +-3, chisel stairs at +-2, a hanging blue crystal at the centre (y F+5), brick at +-3 and +-2,
-     * chisel top stairs and a chisel double slab overhead. The module tiles 569 of the 780 rows: it repeats
-     * back-to-back along all four legs (its centre rows fall every 7 blocks), so there are no plain 7 x 7 rows
-     * between bays. Plain rows stay only at the west portal, the three bends (s within 5 of 0, 290, 549, 721)
-     * and the City Gate face, the Imperishable Hall (x 6,001..6,066), the Great West Cave stretch
-     * (x 6,128..6,211) and the shaft shell and crossing (x 6,321..6,343). A step row (s 112, 223, 335, 446, 558,
-     * 669) keeps the module with a slab floor: brick and smooth slabs where the walker goes, full blocks under
-     * the benches and jambs, brick or smooth stone one cell below. Built by {@code build/tmp/make_moria_phase1.py}.
+     * The owner's vaulted tunnel (23 December 2026, re-scanned from the bend workbench at 5,868..5,890,
+     * 179..190, -469..-443): three templates, each scanned cell for cell: the straight module, the raise/lower
+     * step and the bend 2 corner. Straight module (7 rows, rows 8..14, centre 11; centre rows at s % 7 = 0, so the
+     * owner's bay at s 536..542, z -697..-691, keeps its place): the 11-wide floor is smooth stone 3 wide between
+     * 4 brick each side on every row; brick walls at +-5, with the vault stepping in over dy 4..6 in upside-down
+     * brick stairs and brick top slabs over the centre; rows 12 and 10 step in with smooth-stair benches at dy 1
+     * (smooth face at +-4, stairs at +-3 and +-2); row 11 pinches back to chisel jambs at +-3, smooth stairs at
+     * +-2, a hanging blue crystal at the centre (y F+5), chisel upside-down stairs and a chisel double slab
+     * overhead. Raise/lower step (7 rows: a full 11-wide brick base layer one cell below, the slab row t 14 and 6
+     * full rows above it), placed turned 180 degrees at each step row that is a module row (s 112, 223, 335, 446,
+     * 558, 669): the slab row is the low, step end (slab floor at f, full floor f on the 6 rows after it, base at
+     * f - 1). Corner (the L of the bend 2 corner: an 11 x 11 corner square and 3 arm rows each side, 23 rows),
+     * placed at bends 1, 2 and 3 (s 282..298, 541..557, 713..729): bend 2 (north then east) as scanned, bends 1
+     * and 3 (west then north) turned 180 degrees (facing N <-> S and E <-> W, shape unchanged). The straight
+     * module tiles 509 rows, the corners 69 rows and the steps 42 rows; 178 plain rows stay only at the west
+     * portal, the City Gate face, the Imperishable Hall (x 6,001..6,066), the Great West Cave stretch
+     * (x 6,128..6,211) and the shaft shell and crossing (x 6,321..6,343). Built by {@code build/tmp/make_moria_phase1.py}.
      */
     public static final String MORIA_ROAD_WEST_PORTAL = "tolkienmobs:key_structures/moria_road_west_portal";
     /** Road piece: leg A east, x 6,065..6,127, y 179..192, z -450..-440 (63 x 14 x 11); pin 6,065, 179, -450; vaulted bay rows x 6,067..6,127 (centre rows x 6,070, 6,077, ... step 7), plain rows x 6,065..6,066 at the hall's doorway. */
     public static final String MORIA_ROAD_A1 = "tolkienmobs:key_structures/moria_road_a1";
     /** Road piece: leg A east from the cave's east side, x 6,212..6,256, y 179..192, z -450..-440 (45 x 14 x 11); pin 6,212, 179, -450; vaulted bay rows throughout (centre rows x 6,217, 6,224, ... step 7). */
     public static final String MORIA_ROAD_A3 = "tolkienmobs:key_structures/moria_road_a3";
-    /** Road piece: bend 1 and leg A's last stretch, x 6,257..6,295, y 179..192, z -453..-438 (39 x 14 x 16); pin 6,257, 179, -453; vaulted bay rows x 6,257..6,284 (centre rows x 6,259, 6,266, 6,273, 6,280), plain bend rows x 6,285..6,295. */
+    /** Road piece: bend 1 and leg A's last stretch, x 6,257..6,295, y 179..192, z -453..-438 (39 x 14 x 16); pin 6,257, 179, -453; vaulted bay rows x 6,257..6,281 (centre rows x 6,259, 6,266, 6,273, 6,280), the corner at x 6,282..6,295 (bend 1: the owner's corner turned 180 degrees). */
     public static final String MORIA_ROAD_BEND_1 = "tolkienmobs:key_structures/moria_road_bend_1";
-    /** Road piece: leg B north, x 6,285..6,295, y 179..192, z -509..-445 (11 x 14 x 65); pin 6,285, 179, -509; vaulted bay rows z -451..-509 (centre rows z -456, -463, ... step 7), plain bend rows z -445..-450. */
+    /** Road piece: leg B north, x 6,285..6,295, y 179..192, z -509..-445 (11 x 14 x 65); pin 6,285, 179, -509; vaulted bay rows z -454..-489 and -497..-509 (centre rows z -456, -463, ... step 7), the raise/lower step z -490..-496 (s 335..341), corner rows z -451..-453 (bend 1's south arm), plain bend rows z -445..-450. */
     public static final String MORIA_ROAD_B0 = "tolkienmobs:key_structures/moria_road_b0";
     /** Road piece: leg B north, x 6,285..6,295, y 179..192, z -574..-510 (11 x 14 x 65); pin 6,285, 179, -574; vaulted bay rows throughout (centre rows z -512, -519, ... step 7). */
     public static final String MORIA_ROAD_B1 = "tolkienmobs:key_structures/moria_road_b1";
-    /** Road piece: leg B north, x 6,285..6,295, y 179..192, z -639..-575 (11 x 14 x 65); pin 6,285, 179, -639; vaulted bay rows throughout (centre rows z -575, -582, ... step 7). */
+    /** Road piece: leg B north, x 6,285..6,295, y 179..192, z -639..-575 (11 x 14 x 65); pin 6,285, 179, -639; vaulted bay rows z -575..-600 and -608..-639 (centre rows z -575, -582, ... step 7), the raise/lower step z -601..-607 (s 446..452). */
     public static final String MORIA_ROAD_B2 = "tolkienmobs:key_structures/moria_road_b2";
-    /** Road piece: leg B north to bend 2, x 6,285..6,295, y 179..192, z -704..-640 (11 x 14 x 65); pin 6,285, 179, -704; vaulted bay rows z -640..-698 (centre rows z -645, -652, ... step 7; the owner's bay z -691..-697, centre z -694), plain bend rows z -699..-704. */
+    /** Road piece: leg B north to bend 2, x 6,285..6,295, y 179..192, z -704..-640 (11 x 14 x 65); pin 6,285, 179, -704; vaulted bay rows z -640..-695 (centre rows z -645, -652, ... step 7; the owner's bay z -691..-697, centre z -694), corner rows z -696..-704 (the south arm of the bend 2 corner). */
     public static final String MORIA_ROAD_B3 = "tolkienmobs:key_structures/moria_road_b3";
-    /** Road piece: bend 2 and leg C west to the shaft's west portal wall, x 6,286..6,321, y 179..192, z -709..-699 (36 x 14 x 11); pin 6,286, 179, -709; vaulted bay rows x 6,296..6,320 (centre rows x 6,301, 6,308, 6,315), plain rows x 6,286..6,295 (bend 2) and x 6,321 (shaft strip). */
+    /** Road piece: bend 2 and leg C west to the shaft's west portal wall, x 6,285..6,321, y 179..192, z -709..-699 (37 x 14 x 11); pin 6,285, 179, -709; the bend 2 corner x 6,285..6,298 (as scanned), the raise/lower step x 6,299..6,305 (s 558..564), vaulted bay rows x 6,306..6,320 (centre rows x 6,308, 6,315), plain x 6,321 (shaft strip). */
     public static final String MORIA_ROAD_C0 = "tolkienmobs:key_structures/moria_road_c0";
     /** Road piece: leg C east from the shaft's east portal wall, x 6,343..6,406, y 179..192, z -709..-699 (64 x 14 x 11); pin 6,343, 179, -709; vaulted bay rows x 6,344..6,406 (centre rows x 6,350, 6,357, ... step 7), plain row x 6,343 (shaft strip). */
     public static final String MORIA_ROAD_C1 = "tolkienmobs:key_structures/moria_road_c1";
-    /** Road piece: leg C east and bend 3, x 6,407..6,466, y 179..192, z -709..-699 (60 x 14 x 11); pin 6,407, 179, -709; vaulted bay rows x 6,407..6,456 (centre rows x 6,413, 6,420, ... step 7), plain bend rows x 6,457..6,466. */
+    /** Road piece: leg C east and bend 3, x 6,407..6,467, y 179..192, z -709..-699 (61 x 14 x 11); pin 6,407, 179, -709; vaulted bay rows x 6,407..6,409 and 6,417..6,453 (centre rows x 6,420, 6,427, ... 6,448), the raise/lower step x 6,410..6,416 (s 669..675), the bend 3 corner x 6,454..6,467 (the owner's corner turned 180 degrees). */
     public static final String MORIA_ROAD_C2 = "tolkienmobs:key_structures/moria_road_c2";
-    /** Road piece: leg D north, x 6,457..6,467, y 179..192, z -763..-709 (11 x 14 x 55); pin 6,457, 179, -763; vaulted bay rows z -710..-758 (centre rows z -711, -718, ... step 7), plain rows z -709 (bend 3) and z -759..-763 (gate end). */
+    /** Road piece: leg D north, x 6,457..6,467, y 179..192, z -763..-709 (11 x 14 x 55); pin 6,457, 179, -763; vaulted bay rows z -713..-758 (centre rows z -718, -725, ... step 7), corner rows z -709..-712 (the north arm of the bend 3 corner), plain rows z -759..-763 (gate end). */
     public static final String MORIA_ROAD_D0 = "tolkienmobs:key_structures/moria_road_d0";
     /** Road piece: City Gate 11's face at z -764, x 6,458..6,466, y 186..192 (9 x 7 x 1), chisel jambs and lintel, open doorway from Phase 2 (the gate leaves hang inside the hall); pin 6,458, 186, -764. */
     public static final String MORIA_ROAD_GATE = "tolkienmobs:key_structures/moria_road_gate";

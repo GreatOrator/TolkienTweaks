@@ -230,10 +230,11 @@ public final class Pins extends SavedData {
             // The Moria Phase 1 spine (22 December 2026): the Road from the street's east end to City Gate 11 and the
             // Endless Stair shaft. Fifteen sparse pieces, each pinned on its own north-west bottom corner so the
             // corridor opens in step as the owner walks it; the boxes, pins and contents are in the Sites constants.
-            // Road: west portal 6,000, 179, -455; leg A 6,065 and 6,212, 179, -448 (26 Imperishable Hall owns
+            // Road: west portal 6,000, 179, -455; leg A 6,065 and 6,212, 179, -450 (26 Imperishable Hall owns
             // x 6,001..6,064 and 24 Great West Cave x 6,128..6,211 of the Road from 23 December 2026); bend 1 at 6,257, 179,
-            // -453; leg B 6,286, 179, -509/-574/-639/-704; bend 2 and leg C west at 6,286, 179, -708; leg C east
-            // 6,343 and 6,407, 179, -708; leg D 6,458, 179, -763; City Gate 11 face 6,458, 186, -764. Shaft: 6,321,
+            // -453; leg B 6,285, 179, -509/-574/-639/-704; bend 2 and leg C west at 6,285, 179, -709 (the corner at
+            // bend 2 reaches x 6,285, 23 December 2026); leg C east 6,343 and 6,407, 179, -709; leg D 6,457, 179, -763;
+            // City Gate 11 face 6,458, 186, -764. Shaft: 6,321,
             // 36, -715, centre 6,332, 36, -704, box to 6,343, 300, -693; it rises on approach within 64 blocks.
             // Tower of Durin (styled after the owner's Zirakzigil references): 6,320, -64, -716, centre 6,332,
             // -64, -704, box to 6,344, 319, -692. It runs from bedrock to Arda's ceiling (y 319). A flat roof
@@ -247,7 +248,7 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_ROAD_B1, new BlockPos(6285, 179, -574)),
             Map.entry(Sites.MORIA_ROAD_B2, new BlockPos(6285, 179, -639)),
             Map.entry(Sites.MORIA_ROAD_B3, new BlockPos(6285, 179, -704)),
-            Map.entry(Sites.MORIA_ROAD_C0, new BlockPos(6286, 179, -709)),
+            Map.entry(Sites.MORIA_ROAD_C0, new BlockPos(6285, 179, -709)),
             Map.entry(Sites.MORIA_ROAD_C1, new BlockPos(6343, 179, -709)),
             Map.entry(Sites.MORIA_ROAD_C2, new BlockPos(6407, 179, -709)),
             Map.entry(Sites.MORIA_ROAD_D0, new BlockPos(6457, 179, -763)),
