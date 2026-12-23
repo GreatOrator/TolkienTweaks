@@ -296,11 +296,15 @@ public final class Pins extends SavedData {
             // each pinned on its own north-west bottom corner; boxes and contents are in the Sites constants.
             // 26 Imperishable Hall 6,000, 180, -477; the Stairs 6,025, 177, -550; Mine A 6,038, 232, -556;
             // Mine B 6,079, 220, -585; Mine C 6,109, 208, -615; dead ends 1-5 6,084, 232, -571 / 6,084, 220,
-            // -601 / 6,149, 208, -631 / 6,069, 232, -540 / 6,199, 208, -601; upper road west 6,236, 226, -555;
+            // -601 / 6,149, 208, -631 / 6,069, 232, -540 / 6,199, 208, -601; upper road west 6,230, 226, -555;
             // 14 Gatehouse 6,255, 226, -563; upper road north 6,299, 208, -713; 13 High Cistern 6,229, 228,
             // -711; shaft lobby 6,299, 240, -709; gallery stair 6,301, 239, -699; 15 Great Gallery 6,239, 268,
             // -613. The lobby and the upper road north write the two shaft doorways through the tower's west
             // face and the shaft's shell, so they stand after the tower and the shaft in this table.
+            // 23 December 2026: the mine stairs - Mine B carries the stair down from Mine A (x 6,140..6,147,
+            // z -555..-572), Mine C the stair down from Mine B (x 6,168..6,175, z -586..-602) and upper road
+            // west the 6 steps down from Mine A's east end (x 6,230..6,236, 232 -> 226), so the upper road
+            // west pin moved west from 6,236 to 6,230.
             Map.entry(Sites.MORIA_IMPERISHABLE_HALL, new BlockPos(6000, 180, -477)),
             Map.entry(Sites.MORIA_UPPER_STAIRS, new BlockPos(6025, 177, -550)),
             Map.entry(Sites.MORIA_MINE_A, new BlockPos(6038, 232, -556)),
@@ -311,7 +315,7 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_MINE_DEAD_END_3, new BlockPos(6149, 208, -631)),
             Map.entry(Sites.MORIA_MINE_DEAD_END_4, new BlockPos(6069, 232, -540)),
             Map.entry(Sites.MORIA_MINE_DEAD_END_5, new BlockPos(6199, 208, -601)),
-            Map.entry(Sites.MORIA_UPPER_ROAD_WEST, new BlockPos(6236, 226, -555)),
+            Map.entry(Sites.MORIA_UPPER_ROAD_WEST, new BlockPos(6230, 226, -555)),
             Map.entry(Sites.MORIA_GATEHOUSE, new BlockPos(6255, 226, -563)),
             Map.entry(Sites.MORIA_UPPER_ROAD_NORTH, new BlockPos(6299, 208, -713)),
             Map.entry(Sites.MORIA_HIGH_CISTERN, new BlockPos(6229, 228, -711)),

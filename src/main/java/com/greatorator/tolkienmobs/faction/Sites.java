@@ -935,8 +935,8 @@ public final class Sites extends SavedData {
     /**
      * Mine A (Phase 4, 23 December 2026): the rough cave tunnel 192 long above the Stairs, x 6,038..6,229,
      * floor 232. Sparse template 192 x 13 x 16 (x 6,038..6,229, y 232..244, z -556..-541; pin 6,038, 232,
-     * -556; centre 6,134, 232, -548), 29,990 cells: 14,613 air, 6,029 cobbled, 5,090 mossy cobbled, 2,040 raw
-     * rock faces, 1,786 brick, 379 chisel, 47 ore ammolite, 6 blue crystal braziers. A winding tunnel 9..14 wide
+     * -556; centre 6,134, 232, -548), 30,009 cells: 14,653 air, 6,022 cobbled, 5,071 mossy cobbled, 2,031 raw
+     * rock faces, 1,782 brick, 397 chisel, 47 ore ammolite, 6 blue crystal braziers. A winding tunnel 9..14 wide
      * (mostly 10..14, average 12.2) and 4..9 high (roof top 236..241): the centre wanders +-1.5 in z, the half
      * width is 5.7 +-1.6, an arched vault with roof noise +-1 and rock knobs 1..2 lower, walls that step in 0..2
      * per block of height, plain 12 wide and 8 high in the last 10 blocks at both mouths; raw, cobbled and mossy
@@ -945,33 +945,40 @@ public final class Sites extends SavedData {
      * the local roof); blue braziers on the north side of every other frame (x 6,042, 6,074, 6,106, 6,138,
      * 6,170, 6,202). West mouth opens from the Stairs top landing (x 6,038, z -548..-547, y 233..239); north
      * wall opened to dead end 1 (x 6,085..6,090, z -555..-554, y 233..238) and south wall to dead end 4
-     * (x 6,070..6,075, z -543..-541, y 233..238). The east end at x 6,229 is closed: the 6-step stair down to
-     * the upper road (x 6,231..6,236) is not in the render and not built. Built by
+     * (x 6,070..6,075, z -543..-541, y 233..238). The east end at x 6,229 opens onto the 6-step stair down to
+     * the upper road, laid by {@link #MORIA_UPPER_ROAD_WEST} (door x 6,230, steps x 6,231..6,236); the stair
+     * mouth x 6,140..6,147, z -555..-556 down to Mine B falls in this template's box, so its flood claims that
+     * air and raw rock face (the chisel frame and the steps are in {@link #MORIA_MINE_B}). Built by
      * {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_A = "tolkienmobs:key_structures/moria_mine_a";
 
     /**
      * Mine B (Phase 4, 23 December 2026): the middle mine gallery, x 6,080..6,236, z -584..-573, floor 220,
-     * ceiling 228 (8 clear). Sparse template 159 x 9 x 14 (x 6,079..6,237, y 220..228, z -585..-572; pin 6,079,
-     * 220, -585), 19,327 cells: 13,219 air, 2,079 raw rock faces, 1,390 brick, 1,304 cobbled, 931 mossy
-     * cobbled, 373 chisel, 26 ore ammolite, 5 blue crystal braziers; raw rock walls and roof, brick floor with
+     * ceiling 228 (8 clear). Sparse template 159 x 18 x 31 (x 6,079..6,237, y 220..237, z -585..-555; pin 6,079,
+     * 220, -585), 21,415 cells: 13,987 air, 2,146 raw rock faces, 1,911 cobbled, 1,446 brick, 1,385 mossy
+     * cobbled, 510 chisel, 25 ore ammolite, 5 blue crystal braziers; raw rock walls and roof, brick floor with
      * cobble, ammolite in the low walls, chisel frames every 16, blue braziers on the north side of every other
      * frame (x 6,084, 6,116, 6,148, 6,180, 6,212). Its north wall z -585..-584 is opened at x 6,085..6,090,
-     * y 221..226 to dead end 2. No way in is built yet: the stair down from Mine A (x 6,140..6,147,
-     * z -555..-566) is not in the render and not built. Built by {@code build/tmp/make_moria_phase4.py}.
+     * y 221..226 to dead end 2, and its north wall row z -585 at x 6,168..6,175 (floor 220, chisel frame) is
+     * the doorway into the stair down to Mine C. The template also carries the stair down from Mine A: 8 wide
+     * at x 6,140..6,147, 12 steps z -555..-566 (floors 231 -> 220, down from Mine A's 232), landing
+     * z -567..-572 into B's south wall z -572, chisel tops, stepped roof max(228, floor + 5), chisel frames at
+     * both door rows (23 December 2026). Built by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_B = "tolkienmobs:key_structures/moria_mine_b";
 
     /**
      * Mine C (Phase 4, 23 December 2026): the lowest mine gallery, x 6,110..6,240, z -614..-603, floor 208,
-     * ceiling 216 (8 clear). Sparse template 133 x 9 x 14 (x 6,109..6,241, y 208..216, z -615..-602; pin
-     * 6,109, 208, -615), 16,162 cells: 11,072 air, 1,685 raw rock faces, 1,222 brick, 1,076 cobbled, 778 mossy
-     * cobbled, 304 chisel, 21 ore ammolite, 4 blue crystal braziers; raw rock walls and roof, brick floor with
-     * cobble, chisel frames every 16, blue braziers on the north side of every other frame (x 6,114, 6,146,
-     * 6,178, 6,210). Its north wall z -615 is opened at x 6,150..6,155, y 209..214 to dead end 3, and its south
-     * wall z -602 at x 6,200..6,205, y 209..214 to dead end 5. No stair is built yet: the stair down from
-     * Mine B (x 6,168..6,175, z -586..-597) is not in the render and not built. Built by
+     * ceiling 216 (8 clear). Sparse template 133 x 18 x 30 (x 6,109..6,241, y 208..225, z -615..-586; pin
+     * 6,109, 208, -615), 18,258 cells: 11,784 air, 1,753 raw rock faces, 1,623 cobbled, 1,370 mossy cobbled,
+     * 1,262 brick, 442 chisel, 20 ore ammolite, 4 blue crystal braziers; raw rock walls and roof, brick floor
+     * with cobble, chisel frames every 16, blue braziers on the north side of every other frame (x 6,114,
+     * 6,146, 6,178, 6,210). Its north wall z -615 is opened at x 6,150..6,155, y 209..214 to dead end 3, and
+     * its south wall z -602 at x 6,200..6,205, y 209..214 to dead end 5. The template also carries the stair
+     * down from Mine B (doorway in Mine B's north wall z -585): 8 wide at x 6,168..6,175, 12 steps z -586..-597
+     * (floors 219 -> 208), landing z -598..-602 into C's south wall z -602, chisel tops, stepped roof
+     * max(216, floor + 5), chisel frames at both door rows (23 December 2026). Built by
      * {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_C = "tolkienmobs:key_structures/moria_mine_c";
@@ -1024,13 +1031,14 @@ public final class Sites extends SavedData {
 
     /**
      * Upper road west (Phase 4, 23 December 2026): the 12-wide stretch x 6,237..6,254, z -554..-543, floor 226
-     * smooth, ceiling 236 brick, between the rock east of Mine A and the Gatehouse's west gate face. Sparse
-     * template 19 x 11 x 14 (x 6,236..6,254, y 226..236, z -555..-542; pin 6,236, 226, -555; centre 6,245, 226,
-     * -548), 2,908 cells: 1,942 air, 710 brick, 216 smooth, 38 chisel, 2 blue crystal braziers; brick walls with
-     * chisel pilasters at x 6,240 and 6,248 (y 227..235) and a chisel ceiling cell at x 6,240/6,248, y 236,
-     * z -554; braziers at 6,243, 227, -553 and 6,249, 227, -544. Its east side opens through the Gatehouse's
-     * west gate face (moria_gatehouse); its west wall x 6,236 is closed. Built by
-     * {@code build/tmp/make_moria_phase4.py}.
+     * smooth, ceiling 236 brick, between Mine A and the Gatehouse's west gate face. Sparse template 25 x 11 x 14
+     * (x 6,230..6,254, y 226..236, z -555..-542; pin 6,230, 226, -555; centre 6,242, 226, -548), 3,850 cells:
+     * 2,470 air, 1,025 brick, 216 smooth, 137 chisel, 2 blue crystal braziers; brick walls with chisel pilasters
+     * at x 6,240 and 6,248 (y 227..235) and a chisel ceiling cell at x 6,240/6,248, y 236, z -554; braziers at
+     * 6,243, 227, -553 and 6,249, 227, -544. Its east side opens through the Gatehouse's west gate face
+     * (moria_gatehouse). Its west end carries Mine A's east-end stair (23 December 2026): door x 6,230 (chisel
+     * frame, floor 232), 6 steps x 6,231..6,236 (floors 231 -> 226, 12 wide z -554..-543, brick ceiling 236,
+     * chisel tops), opening the road's west wall x 6,236. Built by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_UPPER_ROAD_WEST = "tolkienmobs:key_structures/moria_upper_road_west";
 
