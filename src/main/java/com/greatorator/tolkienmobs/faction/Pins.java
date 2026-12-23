@@ -228,9 +228,10 @@ public final class Pins extends SavedData {
             // 5,964, 5,980, 5,996) inside the street box: pin 5,940, 180, -455, centre 5,970, 180, -444.
             Map.entry(Sites.MORIA_PHASE0_LIGHTS, new BlockPos(5940, 180, -455)),
             // The Moria Phase 1 spine (22 December 2026): the Road from the street's east end to City Gate 11 and the
-            // Endless Stair shaft. Seventeen sparse pieces, each pinned on its own north-west bottom corner so the
+            // Endless Stair shaft. Sixteen sparse pieces, each pinned on its own north-west bottom corner so the
             // corridor opens in step as the owner walks it; the boxes, pins and contents are in the Sites constants.
-            // Road: west portal 6,000, 179, -455; leg A 6,001/6,065/6,129/6,193, 179, -448; bend 1 at 6,257, 179,
+            // Road: west portal 6,000, 179, -455; leg A 6,001, 6,065 and 6,212, 179, -448 (24 Great West Cave owns
+            // x 6,128..6,211 of the Road from 23 December 2026); bend 1 at 6,257, 179,
             // -453; leg B 6,286, 179, -509/-574/-639/-704; bend 2 and leg C west at 6,286, 179, -708; leg C east
             // 6,343 and 6,407, 179, -708; leg D 6,458, 179, -763; City Gate 11 face 6,458, 186, -764. Shaft: 6,321,
             // 36, -715, centre 6,332, 36, -704, box to 6,343, 300, -693; it rises on approach within 64 blocks.
@@ -241,8 +242,7 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_ROAD_WEST_PORTAL, new BlockPos(6000, 179, -455)),
             Map.entry(Sites.MORIA_ROAD_A0, new BlockPos(6001, 179, -448)),
             Map.entry(Sites.MORIA_ROAD_A1, new BlockPos(6065, 179, -448)),
-            Map.entry(Sites.MORIA_ROAD_A2, new BlockPos(6129, 179, -448)),
-            Map.entry(Sites.MORIA_ROAD_A3, new BlockPos(6193, 179, -448)),
+            Map.entry(Sites.MORIA_ROAD_A3, new BlockPos(6212, 179, -448)),
             Map.entry(Sites.MORIA_ROAD_BEND_1, new BlockPos(6257, 179, -453)),
             Map.entry(Sites.MORIA_ROAD_B0, new BlockPos(6286, 179, -509)),
             Map.entry(Sites.MORIA_ROAD_B1, new BlockPos(6286, 179, -574)),
@@ -289,6 +289,10 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
             Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),
+            // 24 Great West Cave (Phase 4, 23 December 2026): the cave north of the Road as docs/moria/
+            // mockup_cave24.png renders it, box x 6,128..6,211, y 147..247, z -514..-442, pin its north-west
+            // bottom corner 6,128, 147, -514, centre 6,170, 147, -478; the cave owns the Road stretch between.
+            Map.entry(Sites.MORIA_GREAT_WEST_CAVE, new BlockPos(6128, 147, -514)),
             // The Moria west gate's milestone, given by the owner on 21 December 2026: 5,927, 181, -449, six
             // north of the gate mark, on the apron in front of the arch over the snow block at 180. The pin is
             // the stone's own block, under the west oak's crown, so `Sites.stoneSeat` takes the pin itself rather

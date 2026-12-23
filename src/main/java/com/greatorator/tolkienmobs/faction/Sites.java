@@ -541,8 +541,11 @@ public final class Sites extends SavedData {
      * - moria_road_west_portal: the portal face at x 6,000 in the street's east end, 1 x 26 x 22 (y 179..204,
      *   z -455..-434; pin 6,000, 179, -455): doorway 5 wide by 4 high (z -447..-443, y 181..184) under chisel
      *   jambs at z -448 and -442 and a chisel lintel at y 185, brick face, chisel rune band at y 202-203.
-     * - moria_road_a0..a3: leg A east, x 6,001..6,256, 64 x 14 x 7 each (y 179..192, z -448..-442; pins 6,001,
-     *   6,065, 6,129 and 6,193 at 179, -448).
+     * - moria_road_a0, a1: leg A east, x 6,001..6,064 and 6,065..6,127, 64 and 63 x 14 x 7 (y 179..192,
+     *   z -448..-442; pins 6,001 and 6,065 at 179, -448).
+     * - moria_road_a3: leg A east from the cave's east side to bend 1, x 6,212..6,256, 45 x 14 x 7 (y 179..192,
+     *   z -448..-442; pin 6,212, 179, -448). The stretch between, x 6,128..6,211, is laid by
+     *   moria_great_west_cave (24 Great West Cave, Phase 4).
      * - moria_road_bend_1: bend 1 and leg A's last stretch, 39 x 14 x 16 (x 6,257..6,295, z -453..-438; pin
      *   6,257, 179, -453).
      * - moria_road_b0..b3: leg B north, x 6,286..6,294, 9 x 14 x 65 each (z -509..-445, -574..-510, -639..-575,
@@ -561,11 +564,9 @@ public final class Sites extends SavedData {
     public static final String MORIA_ROAD_WEST_PORTAL = "tolkienmobs:key_structures/moria_road_west_portal";
     /** Road piece: leg A east, x 6,001..6,064, y 179..192, z -448..-442 (64 x 14 x 7); pin 6,001, 179, -448. */
     public static final String MORIA_ROAD_A0 = "tolkienmobs:key_structures/moria_road_a0";
-    /** Road piece: leg A east, x 6,065..6,128, y 179..192, z -448..-442 (64 x 14 x 7); pin 6,065, 179, -448. */
+    /** Road piece: leg A east, x 6,065..6,127, y 179..192, z -448..-442 (63 x 14 x 7); pin 6,065, 179, -448. */
     public static final String MORIA_ROAD_A1 = "tolkienmobs:key_structures/moria_road_a1";
-    /** Road piece: leg A east, x 6,129..6,192, y 179..192, z -448..-442 (64 x 14 x 7); pin 6,129, 179, -448. */
-    public static final String MORIA_ROAD_A2 = "tolkienmobs:key_structures/moria_road_a2";
-    /** Road piece: leg A east, x 6,193..6,256, y 179..192, z -448..-442 (64 x 14 x 7); pin 6,193, 179, -448. */
+    /** Road piece: leg A east from the cave's east side to bend 1, x 6,212..6,256, y 179..192, z -448..-442 (45 x 14 x 7); pin 6,212, 179, -448. */
     public static final String MORIA_ROAD_A3 = "tolkienmobs:key_structures/moria_road_a3";
     /** Road piece: bend 1 and leg A's last stretch, x 6,257..6,295, y 179..192, z -453..-438 (39 x 14 x 16); pin 6,257, 179, -453. */
     public static final String MORIA_ROAD_BEND_1 = "tolkienmobs:key_structures/moria_road_bend_1";
@@ -879,6 +880,23 @@ public final class Sites extends SavedData {
      * and 6 orange hanging clusters in the gate hall. Built by {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_DIMRILL_STAIR = "tolkienmobs:key_structures/moria_dimrill_stair";
+    /**
+     * 24 Great West Cave (Phase 4, 23 December 2026): the cave north of the Road between the west gate and the
+     * shaft, built exactly as the mock-up sheet docs/moria/mockup_cave24.png renders it. Sparse template
+     * 84 x 101 x 73 (x 6,128..6,211, y 147..247, z -514..-442; pin 6,128, 147, -514; centre 6,170, 147, -478),
+     * 282,324 cells: 218,358 air cells (the carved cave and the Road's tunnel ends), the placed cells, and the raw
+     * rock cells that touch carved air (their visible face; rock no carved cell touches stays the natural mountain).
+     * Read straight from the mock-up model by {@code build/tmp/make_moria_cave24.py}: rough floor noise 1..3
+     * either way; raw, cobbled and mossy rock walls near the floor; ore ammolite specks in the walls and the
+     * island; a dressed south wall around the mouth (smooth plinth rows 1..2, brick face with chisel pilasters
+     * rows 3..10, chisel band rows 11..12, raw rock above) open x 6,141..6,198; the Road ledge open to the cave
+     * there behind a 1-block chisel kerb at z -448 with gaps x 6,143..6,145, 6,169..6,171 and 6,195..6,197; a
+     * 4-wide bridge x 6,173..6,176 over the 31-deep hole (chisel deck, brick under it, chisel brackets); the
+     * ammolite island and its crystal mound; 5 blue crystal braziers. The template owns the Road's stretch
+     * x 6,128..6,211, z -448..-442: {@link #MORIA_ROAD_A1} ends at 6,127 and {@link #MORIA_ROAD_A3} starts at
+     * 6,212. The cave is raw rock all round: no dressing, no plinth, laid on the pin.
+     */
+    public static final String MORIA_GREAT_WEST_CAVE = "tolkienmobs:key_structures/moria_great_west_cave";
     /**
      * Stoneyford, the village of Men east of Moria that chapter three uses as its home fire. It is built new by
      * {@code tools/ch3_sites.py}, not captured from the old map: 94 by 34 by 62 on a grass base, with a cobblestone
@@ -1305,9 +1323,9 @@ public final class Sites extends SavedData {
      * lift the town onto it. Its pin carries the base course itself, the landing the crag's levels are read over.
      */
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A0, MORIA_ROAD_A1, MORIA_ROAD_A2, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A0, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_GREAT_WEST_CAVE, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
 
@@ -1390,9 +1408,9 @@ public final class Sites extends SavedData {
      * wood stands through it instead of being cleared out of it.
      */
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
-            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A0, MORIA_ROAD_A1, MORIA_ROAD_A2, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
+            CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A0, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_GREAT_WEST_CAVE, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
             URUGARTH_TOWER);
