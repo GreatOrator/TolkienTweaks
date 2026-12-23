@@ -630,10 +630,19 @@ public final class Sites extends SavedData {
      * wall on the shell line (octagon 23 across) from y 301 to y 311, a chisel band at y 305..306, two tall slit
      * windows per cardinal face at y 307..310. Chisel corbel ring (25 across) at y 312..313; the crown on it at
      * y 314: merlons 3 tall with 1-wide gaps (two per cardinal face, two per diagonal), the eight corner posts
-     * 5 tall (to y 318) and a chisel spire with a smooth slab tip at each diagonal midpoint (to y 319). The
-     * tower is open inside: the shaft landing at y 299 (walk 300) is its room, open to the sky through the
-     * crown; the wall closes the top of the shaft, so the landing has no way out to the summit. The wall,
-     * corbel and crown finish at y 319, Arda's ceiling (min_y -64, height 384): cells above it cannot place.
+     * 5 tall (to y 318) and a chisel spire with a smooth slab tip at each diagonal midpoint (to y 319). Roof
+     * (22 December 2026, owner: "add a roof to it and either stairs or a ladder to get on top"): a flat roof
+     * closes the room at rows 312..313 inside the corbel ring: ceiling row 312 (chisel rim ring, brick field,
+     * chisel ring 7 across with a brick 3 x 3 centre), paved deck row 313 (walk 314; chisel rim above the
+     * wall, brick field, chisel ring at the cap's foot), except a stairwell at the deck's south-east side
+     * (row 313 open at x 6,339..6,342, z -700 and x 6,339..6,341, z -699; ceiling row 312 open at
+     * x 6,339..6,341, z -699 and x 6,339..6,340, z -698). On the deck a stepped cap: brick octagons 11 across
+     * at y 314 and 7 across at y 315, a 3 x 3 chisel course at y 316, a chisel finial post at y 317..318 and a
+     * smooth slab tip at y 319. The Endless Stair's spiral is carried on for 14 more steps from the landing
+     * (walk 300) to the deck (walk 314), stations 47..55 and 0..4, rows 300..313, brick under each step: up the
+     * south side by x 6,330..6,338 at z -697..-694 and the east side by x 6,339..6,342 at z -698..-701 (14
+     * climbs). The wall, corbel and crown finish at y 319, Arda's ceiling (min_y -64, height 384): cells above
+     * it cannot place.
      * The shaft template leaves out the shell cells of the arch and the slit windows this piece cuts. Only the
      * listed cells are written (the skin and core replace the rock inside its footprint). Built by
      * {@code build/tmp/make_moria_phase1.py}.

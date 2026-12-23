@@ -235,7 +235,9 @@ public final class Pins extends SavedData {
             // 6,343 and 6,407, 179, -708; leg D 6,458, 179, -763; City Gate 11 face 6,458, 186, -764. Shaft: 6,321,
             // 36, -715, centre 6,332, 36, -704, box to 6,343, 300, -693; it rises on approach within 64 blocks.
             // Tower of Durin (styled after the owner's Zirakzigil references): 6,320, -64, -716, centre 6,332,
-            // -64, -704, box to 6,344, 319, -692. It runs from bedrock to Arda's ceiling (y 319).
+            // -64, -704, box to 6,344, 319, -692. It runs from bedrock to Arda's ceiling (y 319). A flat roof
+            // closes the room above the top landing, and 14 more steps of the Endless Stair climb to the deck
+            // (22 December 2026).
             Map.entry(Sites.MORIA_ROAD_WEST_PORTAL, new BlockPos(6000, 179, -455)),
             Map.entry(Sites.MORIA_ROAD_A0, new BlockPos(6001, 179, -448)),
             Map.entry(Sites.MORIA_ROAD_A1, new BlockPos(6065, 179, -448)),
