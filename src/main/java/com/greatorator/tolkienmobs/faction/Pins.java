@@ -228,10 +228,10 @@ public final class Pins extends SavedData {
             // 5,964, 5,980, 5,996) inside the street box: pin 5,940, 180, -455, centre 5,970, 180, -444.
             Map.entry(Sites.MORIA_PHASE0_LIGHTS, new BlockPos(5940, 180, -455)),
             // The Moria Phase 1 spine (22 December 2026): the Road from the street's east end to City Gate 11 and the
-            // Endless Stair shaft. Sixteen sparse pieces, each pinned on its own north-west bottom corner so the
+            // Endless Stair shaft. Fifteen sparse pieces, each pinned on its own north-west bottom corner so the
             // corridor opens in step as the owner walks it; the boxes, pins and contents are in the Sites constants.
-            // Road: west portal 6,000, 179, -455; leg A 6,001, 6,065 and 6,212, 179, -448 (24 Great West Cave owns
-            // x 6,128..6,211 of the Road from 23 December 2026); bend 1 at 6,257, 179,
+            // Road: west portal 6,000, 179, -455; leg A 6,065 and 6,212, 179, -448 (26 Imperishable Hall owns
+            // x 6,001..6,064 and 24 Great West Cave x 6,128..6,211 of the Road from 23 December 2026); bend 1 at 6,257, 179,
             // -453; leg B 6,286, 179, -509/-574/-639/-704; bend 2 and leg C west at 6,286, 179, -708; leg C east
             // 6,343 and 6,407, 179, -708; leg D 6,458, 179, -763; City Gate 11 face 6,458, 186, -764. Shaft: 6,321,
             // 36, -715, centre 6,332, 36, -704, box to 6,343, 300, -693; it rises on approach within 64 blocks.
@@ -240,7 +240,6 @@ public final class Pins extends SavedData {
             // closes the room above the top landing, and 14 more steps of the Endless Stair climb to the deck
             // (22 December 2026).
             Map.entry(Sites.MORIA_ROAD_WEST_PORTAL, new BlockPos(6000, 179, -455)),
-            Map.entry(Sites.MORIA_ROAD_A0, new BlockPos(6001, 179, -448)),
             Map.entry(Sites.MORIA_ROAD_A1, new BlockPos(6065, 179, -448)),
             Map.entry(Sites.MORIA_ROAD_A3, new BlockPos(6212, 179, -448)),
             Map.entry(Sites.MORIA_ROAD_BEND_1, new BlockPos(6257, 179, -453)),
@@ -293,6 +292,32 @@ public final class Pins extends SavedData {
             // mockup_cave24.png renders it, box x 6,128..6,211, y 147..247, z -514..-442, pin its north-west
             // bottom corner 6,128, 147, -514, centre 6,170, 147, -478; the cave owns the Road stretch between.
             Map.entry(Sites.MORIA_GREAT_WEST_CAVE, new BlockPos(6128, 147, -514)),
+            // Phase 4 west and upper Moria (23 December 2026): 17 sparse pieces from docs/moria/mockup_phase4.png,
+            // each pinned on its own north-west bottom corner; boxes and contents are in the Sites constants.
+            // 26 Imperishable Hall 6,000, 180, -477; the Stairs 6,025, 177, -550; Mine A 6,038, 232, -556;
+            // Mine B 6,079, 220, -585; Mine C 6,109, 208, -615; dead ends 1-5 6,084, 232, -571 / 6,084, 220,
+            // -601 / 6,149, 208, -631 / 6,069, 232, -540 / 6,199, 208, -601; upper road west 6,236, 226, -555;
+            // 14 Gatehouse 6,255, 226, -563; upper road north 6,299, 208, -713; 13 High Cistern 6,229, 228,
+            // -711; shaft lobby 6,299, 240, -709; gallery stair 6,301, 239, -699; 15 Great Gallery 6,239, 268,
+            // -613. The lobby and the upper road north write the two shaft doorways through the tower's west
+            // face and the shaft's shell, so they stand after the tower and the shaft in this table.
+            Map.entry(Sites.MORIA_IMPERISHABLE_HALL, new BlockPos(6000, 180, -477)),
+            Map.entry(Sites.MORIA_UPPER_STAIRS, new BlockPos(6025, 177, -550)),
+            Map.entry(Sites.MORIA_MINE_A, new BlockPos(6038, 232, -556)),
+            Map.entry(Sites.MORIA_MINE_B, new BlockPos(6079, 220, -585)),
+            Map.entry(Sites.MORIA_MINE_C, new BlockPos(6109, 208, -615)),
+            Map.entry(Sites.MORIA_MINE_DEAD_END_1, new BlockPos(6084, 232, -571)),
+            Map.entry(Sites.MORIA_MINE_DEAD_END_2, new BlockPos(6084, 220, -601)),
+            Map.entry(Sites.MORIA_MINE_DEAD_END_3, new BlockPos(6149, 208, -631)),
+            Map.entry(Sites.MORIA_MINE_DEAD_END_4, new BlockPos(6069, 232, -540)),
+            Map.entry(Sites.MORIA_MINE_DEAD_END_5, new BlockPos(6199, 208, -601)),
+            Map.entry(Sites.MORIA_UPPER_ROAD_WEST, new BlockPos(6236, 226, -555)),
+            Map.entry(Sites.MORIA_GATEHOUSE, new BlockPos(6255, 226, -563)),
+            Map.entry(Sites.MORIA_UPPER_ROAD_NORTH, new BlockPos(6299, 208, -713)),
+            Map.entry(Sites.MORIA_HIGH_CISTERN, new BlockPos(6229, 228, -711)),
+            Map.entry(Sites.MORIA_SHAFT_LOBBY, new BlockPos(6299, 240, -709)),
+            Map.entry(Sites.MORIA_GALLERY_STAIR, new BlockPos(6301, 239, -699)),
+            Map.entry(Sites.MORIA_GREAT_GALLERY, new BlockPos(6239, 268, -613)),
             // The Moria west gate's milestone, given by the owner on 21 December 2026: 5,927, 181, -449, six
             // north of the gate mark, on the apron in front of the arch over the snow block at 180. The pin is
             // the stone's own block, under the west oak's crown, so `Sites.stoneSeat` takes the pin itself rather
