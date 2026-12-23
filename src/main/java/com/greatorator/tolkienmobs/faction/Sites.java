@@ -605,8 +605,13 @@ public final class Sites extends SavedData {
      * fills the octagon (brick edge, chisel ring, smooth inside) with its brazier at 6,332, 37, -704. Only the
      * listed cells are written: the shaft and shell are carved from the peak and the sky above it is left alone.
      * The shell cells the Tower of Durin cuts are not listed here: the broken arch opening on the east face
-     * (x 6,343, y 279..286) and the base slit windows (y 289..291 on the four cardinal faces). The tower stands
-     * on the shell top at y 300 as {@link #MORIA_DURIN_TOWER}.
+     * (x 6,343, y 279..286) and the base slit windows (y 289..291 on the four cardinal faces). The west shell
+     * column x 6,321 and the shaft interior beside it also carry the two Phase 4 doorways (23 December 2026):
+     * the landing 208 passage (smooth floor 208, air 209..212, brick ceiling 213, z -707..-701; brick jambs
+     * z -708 and -700), the iron-bar grille at x 6,322 (chisel frame y 208..213, bars y 209..212 at
+     * z -706..-702; landing floor x 6,323..6,325 at 208), and the lobby 240 doorway (air 241..244,
+     * z -708..-701; brick floor row x 6,321..6,325 at 240). The tower stands on the shell top at y 300 as
+     * {@link #MORIA_DURIN_TOWER}.
      * Built by {@code build/tmp/make_moria_phase1.py}.
      */
     public static final String MORIA_ENDLESS_STAIR_SHAFT = "tolkienmobs:key_structures/moria_endless_stair_shaft";
@@ -618,7 +623,11 @@ public final class Sites extends SavedData {
      * placeable block. Long shaft: the tower skin (octagon 25 across, radius 12, cut 16) round the shaft from
      * bedrock up to the base stage, y -64..273, brick with a chisel band every 16 blocks (y -64, -48, ..., 272),
      * and a solid brick core (octagon 23 across) under the shaft foot from y -64 to y 35. The Road's crossing
-     * passes through the skin at y 185..189 (x 6,320 and 6,344). Base stage: a one-block skin round the shell
+     * passes through the skin at y 185..189 (x 6,320 and 6,344). The west skin column x 6,320 also carries the
+     * two Phase 4 doorways (23 December 2026): the landing 208 passage (smooth floor 208, air 209..212, brick
+     * ceiling 213, z -707..-701; brick jambs z -708 and -700) and the lobby 240 door (air 241..244,
+     * z -708..-701; brick at 240, z -709..-700), the same cells as moria_upper_road_north and
+     * moria_shaft_lobby. Base stage: a one-block skin round the shell
      * (octagon 25 across, radius 12, cut 16) from the rock at y 274 up to a saw-tooth cornice (chisel teeth at
      * y 295..297, heights 1,2,3,2,1,2,3,2,1 across each 9-wide cardinal face), a chisel band at y 292, and four
      * narrow slit windows on each cardinal face at y 289..291 opened through the skin and the shell; the broken
@@ -669,7 +678,7 @@ public final class Sites extends SavedData {
      * ceiling y 208: sparse template 115 x 25 x 22 (x 6,491..6,605, z -793..-772; pin 6,491, 184, -793).
      * A three-step stair at x 6,491..6,493 (z -787..-778) drops from the hall floor; pillars centred x 6,499 +
      * 16k (the two at 6,563 and 6,579 omitted at the junction with the avenue); doors in the south wall z -772 at
-     * x 6,520..6,525 (down to the Chamber of Mazarbul) and x 6,592..6,598 (into stair shaft A, 7 wide, y 185..191);
+     * x 6,520..6,525 (down to Balin's Tomb) and x 6,592..6,598 (into stair shaft A, 7 wide, y 185..191);
      * east doorway at x 6,605 (z -787..-778, y 185..201) onto the lobby of the east street (Phase 3). The junction square x 6,563..6,584, z -793..-772 is left
      * unlisted (the avenue template owns it). Built by {@code build/tmp/make_moria_phase2.py}.
      */
@@ -739,16 +748,23 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_ARMOURIES = "tolkienmobs:key_structures/moria_armouries";
     /**
-     * The Chamber of Mazarbul 12, south of King's Road: sparse template 46 x 20 x 43 (x 6,499..6,544, y 171..190,
-     * z -771..-729; pin 6,499, 171, -771). Room interior 44 x 32 (x 6,500..6,543, z -760..-729), floor y 172
-     * (walk 173), ceiling y 187, old-style stone (cracked bricks scattered, chisel rune band y 179-180, a chisel
-     * rune frieze panel on the north wall at x 6,510..6,533, y 176..184), a low stone tomb on the chamber axis
-     * (x 6,519..6,525, z -749..-746) and one orange crystal brazier at 6,514, 173, -744; no crystal light. Its
-     * stair passage is 6 wide (x 6,520..6,525), through the door in King's Road's south wall at z -772 (air
-     * y 185..189, chisel lintel y 190) and 11 steps down z -771..-761 (facing north) into the room at floor 172.
-     * Built by {@code build/tmp/make_moria_phase2.py}.
+     * Balin's Tomb (23 December 2026), south of King's Road in place of the old Chamber of Mazarbul: the owner's
+     * own tomb structure, turned 90 degrees so its front (the oak planks) faces north, and re-paletted block by
+     * block into the Moria set. Sparse template 32 x 20 x 50 (x 6,507..6,538, y 171..190, z -771..-722; pin
+     * 6,507, 171, -771), 18,791 cells: 10,054 air, 6,997 dwarven stone, 944 brick (152 where the vanilla
+     * bookshelves stood and 792 in the old passage), 217 cobbled, 205 slab dwarven stone bricks, 118 chiseled
+     * (the tomb lid, the door frames and the threshold), 12 cobbled stairs, 66 brick stairs (the passage's), 61 cobbled slabs, 29 lava, 22 blue
+     * crystal braziers, 22 cobbled walls, 16 morguliron bars (for the 16 glass blocks over the lava slot), 16
+     * blue hanging crystal clusters and 12 smooth slabs. Room 32 x 14 x 39 (x 6,507..6,538, floor 172 (walk
+     * 173), front face z -760, z -760..-722), open to natural rock above the vault ribs; 6-wide front doorway
+     * x 6,520..6,525 (air y 173..178, 179 in the middle four), the porch behind it 4 wide, the door frames at
+     * x 6,519 and 6,526, the hall 20 wide with the library shelves along both side walls and the tomb on the
+     * axis. The vanilla oak sign is dropped with its text. Its stair passage is the old one, copied cell for
+     * cell: 6 wide (x 6,520..6,525), through the door in King's Road's south wall at z -772 (air y 185..189,
+     * chisel lintel y 190) and 11 steps down z -771..-761 (last step floor 173, air 174..179, ceiling 180) onto
+     * the room floor at 172. The old moria_mazarbul is removed. Built by {@code build/tmp/make_moria_tomb.py}.
      */
-    public static final String MORIA_MAZARBUL = "tolkienmobs:key_structures/moria_mazarbul";
+    public static final String MORIA_BALINS_TOMB = "tolkienmobs:key_structures/balins_tomb";
     /**
      * The east street (Phase 3), off the east end of King's Road: sparse template 32 x 25 x 165 (x 6,606..6,637,
      * y 184..208, z -936..-772; pin 6,606, 184, -936). The Phase 0 colonnade module turned north-south: 22 wide
@@ -919,12 +935,13 @@ public final class Sites extends SavedData {
 
     /**
      * The Stairs (Phase 4, 23 December 2026), from 26 Imperishable Hall up to Mine A: 12 wide at x 6,026..6,037
-     * with side walls at x 6,025 and 6,038, z -481..-548. Sparse template 14 x 64 x 73 (x 6,025..6,038,
-     * y 177..240, z -550..-478; pin 6,025, 177, -550; centre 6,032, 177, -514), 17,389 cells: 9,992 air, 5,536
-     * brick, 1,136 chisel, 721 raw rock faces, 4 blue crystal braziers. 52 steps in four flights of 13 with
+     * with side walls at x 6,025 and 6,038, z -481..-548. Sparse template 14 x 69 x 73 (x 6,025..6,038,
+     * y 177..245, z -550..-478; pin 6,025, 177, -550; centre 6,032, 177, -514), 17,395 cells: 10,364 air, 5,546
+     * brick, 1,141 chisel, 340 raw rock faces, 4 blue crystal braziers. 52 steps in four flights of 13 with
      * landings of 4: floors 181..193, landing 193 (z -494..-497), 194..206, landing 206 (z -511..-514),
-     * 207..219, landing 219 (z -528..-531), 220..232; ceilings 201, 214, 227, 240; step risers chisel; side
-     * walls brick with chisel rows at y c-3..c; raw rock above the vault. The 3-block passage z -478..-480 at
+     * 207..219, landing 219 (z -528..-531), 220..232; the roof follows the floor, 13 clear = 12 wide + 1
+     * (ceilings 194..245, c = floor + 13); step risers chisel; side walls brick with chisel rows at y c-3..c;
+     * raw rock above the vault (23 December 2026). The 3-block passage z -478..-480 at
      * y 182..196 joins the hall's north doorway, raw rock round it. The top landing z -545..-548 (floor 232)
      * opens east through x 6,037..6,038 into Mine A (z -548..-547, y 233..239). 4 blue braziers on the east
      * side: 6,037, 194, -496; 6,037, 207, -513; 6,037, 220, -530; 6,036, 233, -547. Built by
@@ -935,8 +952,8 @@ public final class Sites extends SavedData {
     /**
      * Mine A (Phase 4, 23 December 2026): the rough cave tunnel 192 long above the Stairs, x 6,038..6,229,
      * floor 232. Sparse template 192 x 13 x 16 (x 6,038..6,229, y 232..244, z -556..-541; pin 6,038, 232,
-     * -556; centre 6,134, 232, -548), 30,009 cells: 14,653 air, 6,022 cobbled, 5,071 mossy cobbled, 2,031 raw
-     * rock faces, 1,782 brick, 397 chisel, 47 ore ammolite, 6 blue crystal braziers. A winding tunnel 9..14 wide
+     * -556; centre 6,134, 232, -548), 30,065 cells: 14,717 air, 6,003 cobbled, 5,048 mossy cobbled, 2,057 raw
+     * rock faces, 1,782 brick, 405 chisel, 47 ore ammolite, 6 blue crystal braziers. A winding tunnel 9..14 wide
      * (mostly 10..14, average 12.2) and 4..9 high (roof top 236..241): the centre wanders +-1.5 in z, the half
      * width is 5.7 +-1.6, an arched vault with roof noise +-1 and rock knobs 1..2 lower, walls that step in 0..2
      * per block of height, plain 12 wide and 8 high in the last 10 blocks at both mouths; raw, cobbled and mossy
@@ -947,39 +964,46 @@ public final class Sites extends SavedData {
      * wall opened to dead end 1 (x 6,085..6,090, z -555..-554, y 233..238) and south wall to dead end 4
      * (x 6,070..6,075, z -543..-541, y 233..238). The east end at x 6,229 opens onto the 6-step stair down to
      * the upper road, laid by {@link #MORIA_UPPER_ROAD_WEST} (door x 6,230, steps x 6,231..6,236); the stair
-     * mouth x 6,140..6,147, z -555..-556 down to Mine B falls in this template's box, so its flood claims that
-     * air and raw rock face (the chisel frame and the steps are in {@link #MORIA_MINE_B}). Built by
-     * {@code build/tmp/make_moria_phase4.py}.
+     * mouth x 6,140..6,147, z -555..-556 down to Mine B falls in this template's box, so this template claims
+     * that air, raw rock face and the top step's chisel frame (the steps and the landing frame are in
+     * {@link #MORIA_MINE_B}). Built by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_A = "tolkienmobs:key_structures/moria_mine_a";
 
     /**
-     * Mine B (Phase 4, 23 December 2026): the middle mine gallery, x 6,080..6,236, z -584..-573, floor 220,
-     * ceiling 228 (8 clear). Sparse template 159 x 18 x 31 (x 6,079..6,237, y 220..237, z -585..-555; pin 6,079,
-     * 220, -585), 21,415 cells: 13,987 air, 2,146 raw rock faces, 1,911 cobbled, 1,446 brick, 1,385 mossy
-     * cobbled, 510 chisel, 25 ore ammolite, 5 blue crystal braziers; raw rock walls and roof, brick floor with
-     * cobble, ammolite in the low walls, chisel frames every 16, blue braziers on the north side of every other
-     * frame (x 6,084, 6,116, 6,148, 6,180, 6,212). Its north wall z -585..-584 is opened at x 6,085..6,090,
-     * y 221..226 to dead end 2, and its north wall row z -585 at x 6,168..6,175 (floor 220, chisel frame) is
-     * the doorway into the stair down to Mine C. The template also carries the stair down from Mine A: 8 wide
-     * at x 6,140..6,147, 12 steps z -555..-566 (floors 231 -> 220, down from Mine A's 232), landing
-     * z -567..-572 into B's south wall z -572, chisel tops, stepped roof max(228, floor + 5), chisel frames at
-     * both door rows (23 December 2026). Built by {@code build/tmp/make_moria_phase4.py}.
+     * Mine B (Phase 4, 23 December 2026): the middle mine, a winding cave tunnel like Mine A, x 6,080..6,236,
+     * z -586..-571, floor 220. Sparse template 159 x 22 x 32 (x 6,079..6,237, y 220..241, z -586..-555; pin
+     * 6,079, 220, -586), 27,365 cells: 12,778 air, 5,541 cobbled, 5,184 mossy cobbled, 1,911 raw rock faces,
+     * 1,392 brick, 500 chisel, 54 ore ammolite, 5 blue crystal braziers. A winding tunnel 8..14 wide and 4..10
+     * high (the cave shape of Mine A: centre wanders +-1.5 in z, half width 5.7 +-1.6, an arched vault with
+     * noise and rock knobs, walls that step in and out), closed by a rock column at each end; raw, cobbled and
+     * mossy rock walls and roof, brick floor with cobble; ammolite in the low walls and a little in the roof;
+     * chisel frames every 16 (x 6,084..6,228) fitted to the rock opening; blue braziers on the north side of
+     * every other frame (x 6,084, 6,116, 6,148, 6,180, 6,212). Its north wall is opened at x 6,085..6,090,
+     * y 221..226 to dead end 2, its south side at x 6,140..6,147 to the stair down from Mine A and its north
+     * wall at x 6,168..6,175 (floor 220, air 221..228, chisel frame at 229) to the stair down to Mine C. The
+     * template also carries the stair down from Mine A (23 December 2026): 8 wide at x 6,140..6,147, 12 steps
+     * z -555..-566 (floors 231 -> 220, down from Mine A's 232), landing z -567..-572 into B's south wall
+     * z -572, chisel tops, the roof following the steps 9 clear = 8 wide + 1 (max(229, floor + 9), 229..240;
+     * landing frame at 229), chisel frames at both door rows. Built by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_B = "tolkienmobs:key_structures/moria_mine_b";
 
     /**
-     * Mine C (Phase 4, 23 December 2026): the lowest mine gallery, x 6,110..6,240, z -614..-603, floor 208,
-     * ceiling 216 (8 clear). Sparse template 133 x 18 x 30 (x 6,109..6,241, y 208..225, z -615..-586; pin
-     * 6,109, 208, -615), 18,258 cells: 11,784 air, 1,753 raw rock faces, 1,623 cobbled, 1,370 mossy cobbled,
-     * 1,262 brick, 442 chisel, 20 ore ammolite, 4 blue crystal braziers; raw rock walls and roof, brick floor
-     * with cobble, chisel frames every 16, blue braziers on the north side of every other frame (x 6,114,
-     * 6,146, 6,178, 6,210). Its north wall z -615 is opened at x 6,150..6,155, y 209..214 to dead end 3, and
-     * its south wall z -602 at x 6,200..6,205, y 209..214 to dead end 5. The template also carries the stair
-     * down from Mine B (doorway in Mine B's north wall z -585): 8 wide at x 6,168..6,175, 12 steps z -586..-597
-     * (floors 219 -> 208), landing z -598..-602 into C's south wall z -602, chisel tops, stepped roof
-     * max(216, floor + 5), chisel frames at both door rows (23 December 2026). Built by
-     * {@code build/tmp/make_moria_phase4.py}.
+     * Mine C (Phase 4, 23 December 2026): the lowest mine, a winding cave tunnel like Mine A and Mine B,
+     * x 6,110..6,240, z -616..-601, floor 208. Sparse template 133 x 22 x 31 (x 6,109..6,241, y 208..229,
+     * z -616..-586; pin 6,109, 208, -616), 23,316 cells: 10,722 air, 4,735 cobbled, 4,567 mossy cobbled,
+     * 1,628 raw rock faces, 1,246 brick, 378 chisel, 36 ore ammolite, 4 blue crystal braziers. A winding tunnel
+     * 8..14 wide and 4..10 high (the cave shape of Mine A), closed by a rock column at each end; raw, cobbled
+     * and mossy rock walls and roof, brick floor with cobble; ammolite in the low walls and a little in the
+     * roof; chisel frames every 16 (x 6,114..6,226) fitted to the rock opening; blue braziers on the north
+     * side of every other frame (x 6,114, 6,146, 6,178, 6,210). Its north wall is opened at x 6,150..6,155,
+     * y 209..214 to dead end 3, its south wall at x 6,200..6,205, y 209..214 to dead end 5, and its south side
+     * at x 6,168..6,175 (floor 208, air 209..216, chisel frame at 217) takes the stair down from Mine B. The
+     * template also carries that stair (doorway in Mine B's north wall row z -585): 8 wide at x 6,168..6,175,
+     * 12 steps z -586..-597 (floors 219 -> 208), landing z -598..-602 into C's south wall z -602, chisel tops,
+     * the roof following the steps 9 clear = 8 wide + 1 (max(217, floor + 9), 217..228; landing frame at 217),
+     * chisel frames at both door rows (23 December 2026). Built by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_C = "tolkienmobs:key_structures/moria_mine_c";
 
@@ -994,20 +1018,21 @@ public final class Sites extends SavedData {
 
     /**
      * Dead end 2 (Phase 4, 23 December 2026): the blind tunnel north off Mine B, x 6,085..6,090, z -600..-585,
-     * floor 220, ceiling 227 (7 clear), stacked under dead end 1. Sparse template 8 x 8 x 16 (x 6,084..6,091,
-     * y 220..227, z -601..-586; pin 6,084, 220, -601), 936 cells: 540 air, 168 raw rock faces, 82 cobbled, 74
-     * mossy cobbled, 72 brick; raw rock walls and roof, brick floor. Its door through Mine B's north wall
-     * (x 6,085..6,090, z -585..-584, y 221..226) is laid by moria_mine_b. Built by
-     * {@code build/tmp/make_moria_phase4.py}.
+     * floor 220, ceiling 227 (7 clear), stacked under dead end 1. Sparse template 8 x 8 x 15 (x 6,084..6,091,
+     * y 220..227, z -601..-587; pin 6,084, 220, -601), 876 cells: 504 air, 160 raw rock faces, 77 cobbled, 69
+     * mossy cobbled, 66 brick; raw rock walls and roof, brick floor. Its door through Mine B's north wall
+     * (x 6,085..6,090, z -585..-584, y 221..226; both rows lie in Mine B's box) is laid by moria_mine_b. Built
+     * by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_DEAD_END_2 = "tolkienmobs:key_structures/moria_mine_dead_end_2";
 
     /**
      * Dead end 3 (Phase 4, 23 December 2026): the blind tunnel north off Mine C, x 6,150..6,155, z -630..-615,
-     * floor 208, ceiling 215 (7 clear). Sparse template 8 x 8 x 16 (x 6,149..6,156, y 208..215, z -631..-616;
-     * pin 6,149, 208, -631), 936 cells: 540 air, 148 raw rock faces, 123 mossy cobbled, 78 brick, 46 cobbled, 1
+     * floor 208, ceiling 215 (7 clear). Sparse template 8 x 8 x 15 (x 6,149..6,156, y 208..215, z -631..-617;
+     * pin 6,149, 208, -631), 876 cells: 504 air, 140 raw rock faces, 115 mossy cobbled, 72 brick, 44 cobbled, 1
      * ore ammolite; raw rock walls and roof, brick floor. Its door through Mine C's north wall (x 6,150..6,155,
-     * z -615..-614, y 209..214) is laid by moria_mine_c. Built by {@code build/tmp/make_moria_phase4.py}.
+     * z -615..-614, y 209..214; both rows lie in Mine C's box) is laid by moria_mine_c. Built by
+     * {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_DEAD_END_3 = "tolkienmobs:key_structures/moria_mine_dead_end_3";
 
@@ -1022,23 +1047,25 @@ public final class Sites extends SavedData {
 
     /**
      * Dead end 5 (Phase 4, 23 December 2026): the blind tunnel south off Mine C, x 6,200..6,205, z -602..-595,
-     * floor 208, ceiling 215 (7 clear). Sparse template 8 x 8 x 8 (x 6,199..6,206, y 208..215, z -601..-594;
-     * pin 6,199, 208, -601), 456 cells: 252 air, 78 raw rock faces, 57 cobbled, 38 mossy cobbled, 29 brick, 2
+     * floor 208, ceiling 215 (7 clear). Sparse template 8 x 8 x 7 (x 6,199..6,206, y 208..215, z -600..-594;
+     * pin 6,199, 208, -600), 396 cells: 216 air, 69 raw rock faces, 51 cobbled, 33 mossy cobbled, 25 brick, 2
      * ore ammolite; raw rock walls and roof, brick floor. Its door through Mine C's south wall (x 6,200..6,205,
-     * z -603..-602, y 209..214) is laid by moria_mine_c. Built by {@code build/tmp/make_moria_phase4.py}.
+     * z -603..-602, y 209..214; both rows lie in Mine C's box) is laid by moria_mine_c. Built by
+     * {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_DEAD_END_5 = "tolkienmobs:key_structures/moria_mine_dead_end_5";
 
     /**
      * Upper road west (Phase 4, 23 December 2026): the 12-wide stretch x 6,237..6,254, z -554..-543, floor 226
-     * smooth, ceiling 236 brick, between Mine A and the Gatehouse's west gate face. Sparse template 25 x 11 x 14
-     * (x 6,230..6,254, y 226..236, z -555..-542; pin 6,230, 226, -555; centre 6,242, 226, -548), 3,850 cells:
-     * 2,470 air, 1,025 brick, 216 smooth, 137 chisel, 2 blue crystal braziers; brick walls with chisel pilasters
+     * smooth, ceiling 236 brick, between Mine A and the Gatehouse's west gate face. Sparse template 25 x 20 x 14
+     * (x 6,230..6,254, y 226..245, z -555..-542; pin 6,230, 226, -555; centre 6,242, 226, -548), 4,841 cells:
+     * 3,268 air, 1,091 brick, 216 smooth, 155 chisel, 109 raw rock faces, 2 blue crystal braziers; brick walls with chisel pilasters
      * at x 6,240 and 6,248 (y 227..235) and a chisel ceiling cell at x 6,240/6,248, y 236, z -554; braziers at
      * 6,243, 227, -553 and 6,249, 227, -544. Its east side opens through the Gatehouse's west gate face
      * (moria_gatehouse). Its west end carries Mine A's east-end stair (23 December 2026): door x 6,230 (chisel
-     * frame, floor 232), 6 steps x 6,231..6,236 (floors 231 -> 226, 12 wide z -554..-543, brick ceiling 236,
-     * chisel tops), opening the road's west wall x 6,236. Built by {@code build/tmp/make_moria_phase4.py}.
+     * frame, floor 232), 6 steps x 6,231..6,236 (floors 231 -> 226, 12 wide z -554..-543, the roof following
+     * the steps 13 clear = 12 wide + 1, ceilings 245..239, chisel tops), opening the road's west wall x 6,236.
+     * Built by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_UPPER_ROAD_WEST = "tolkienmobs:key_structures/moria_upper_road_west";
 
@@ -1100,22 +1127,23 @@ public final class Sites extends SavedData {
      * Cistern's rim (the opening is in moria_high_cistern's east wall); south doorway z -700, x 6,302..6,307,
      * y 241..244 to the gallery stair; east doorway x 6,320..6,321, z -708..-701, y 241..244 through the
      * lobby's east wall, the built tower's west face (x 6,320) and the shaft's shell (x 6,321), with a brick
-     * threshold x 6,322..6,325, y 240, z -708..-701 onto the shaft's landing 240. The lobby is placed after the
-     * tower and the shaft and writes that doorway and threshold itself. Built by
-     * {@code build/tmp/make_moria_phase4.py}.
+     * threshold x 6,322..6,325, y 240, z -708..-701 onto the shaft's landing 240. The tower and the shaft
+     * templates now carry the same doorway and threshold cells (23 December 2026), so the order they seat in
+     * no longer matters. Built by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_SHAFT_LOBBY = "tolkienmobs:key_structures/moria_shaft_lobby";
 
     /**
      * Gallery stair (Phase 4, 23 December 2026): the 6-wide stair x 6,302..6,307 climbing south from the lobby
      * (floor 240) up to the Great Gallery (floor 268). Sparse template 8 x 40 x 86 (x 6,301..6,308, y 239..278,
-     * z -699..-614; pin 6,301, 239, -699), 9,190 cells: 5,008 air, 3,218 brick, 860 chisel, 102 raw rock faces,
-     * 2 blue crystal braziers. 28 steps z -699..-672: floors 241..268 in three flights (241..250, 251..259,
-     * 260..268); level vestibule floor 268, z -671..-614; stepped ceiling 258, 267, 276, 278; side walls
-     * x 6,301 and 6,308 brick with chisel rows y c-4..c, raw rock faces over the stepped vault; braziers at
-     * 6,302, 269, -650 and 6,307, 269, -630. Opens north through the lobby's south wall (z -700, laid by
-     * moria_shaft_lobby) and south through the Great Gallery's north wall (z -613..-612, x 6,302..6,307,
-     * y 269..278, laid by moria_great_gallery). Built by {@code build/tmp/make_moria_phase4.py}.
+     * z -699..-614; pin 6,301, 239, -699), 8,600 cells: 4,642 air, 3,096 brick, 860 chisel, 2 blue crystal
+     * braziers. 28 steps z -699..-672, one block a step (floors 241..268, chisel risers); the roof follows the
+     * floor, 10 clear (ceilings 251..278, 9 air rows), brick; level vestibule floor 268, ceiling 278,
+     * z -671..-614; side walls x 6,301 and 6,308 brick with chisel rows y c-4..c, raw rock over the vault;
+     * braziers at 6,302, 269, -650 and 6,307, 269, -630. Opens north through the lobby's south doorway (z -700,
+     * x 6,302..6,307, y 241..244, floor 240, laid by moria_shaft_lobby, so the first step is one block up) and
+     * south through the Great Gallery's north wall (z -613..-612, x 6,302..6,307, y 269..278, laid by
+     * moria_great_gallery). Built by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_GALLERY_STAIR = "tolkienmobs:key_structures/moria_gallery_stair";
 
@@ -1565,7 +1593,7 @@ public final class Sites extends SavedData {
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_GREAT_WEST_CAVE,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_GREAT_WEST_CAVE,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
@@ -1651,7 +1679,7 @@ public final class Sites extends SavedData {
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_MAZARBUL, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_GREAT_WEST_CAVE,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_GREAT_WEST_CAVE,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,

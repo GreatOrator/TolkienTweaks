@@ -257,11 +257,12 @@ public final class Pins extends SavedData {
 
             // The Moria Phase 2 Dwarrowdelf core (22 December 2026): City Gate 11 hall, King's Road, the street
             // stack (middle and lower streets, the avenue with its junctions and open well), stair shaft A,
-            // King's Hall, the Armouries and the Chamber of Mazarbul. Nine sparse templates, each pinned on its
+            // King's Hall, the Armouries and Balin's Tomb. Nine sparse templates, each pinned on its
             // north-west bottom corner; boxes and contents are in the Sites constants. Pins: City Gate 11 hall
             // 6,433, 179, -801; King's Road 6,491, 184, -793; middle street 6,491, 152, -793; lower street
             // 6,491, 120, -793; avenue 6,563, 119, -793; stair shaft A 6,587, 119, -771; King's Hall 6,493,
-            // 147, -867; Armouries 6,511, 131, -927; Mazarbul 6,499, 171, -771.
+            // 147, -867; Armouries 6,511, 131, -927; Balin's Tomb 6,507, 171, -771 (the owner's own tomb,
+            // turned and re-paletted, in place of the old Chamber of Mazarbul, 23 December 2026).
             Map.entry(Sites.MORIA_CITY_GATE_HALL, new BlockPos(6433, 179, -801)),
             Map.entry(Sites.MORIA_KINGS_ROAD, new BlockPos(6491, 184, -793)),
             Map.entry(Sites.MORIA_STREET_MIDDLE, new BlockPos(6491, 152, -793)),
@@ -270,7 +271,7 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_STAIR_SHAFT_A, new BlockPos(6587, 119, -771)),
             Map.entry(Sites.MORIA_KINGS_HALL, new BlockPos(6493, 147, -867)),
             Map.entry(Sites.MORIA_ARMOURIES, new BlockPos(6511, 131, -927)),
-            Map.entry(Sites.MORIA_MAZARBUL, new BlockPos(6499, 171, -771)),
+            Map.entry(Sites.MORIA_BALINS_TOMB, new BlockPos(6507, 171, -771)),
             // The Moria Phase 3 east end (22 December 2026; reworked 64 north with a natural rift and the old
             // east gate design; owner fixes 22 December 2026; gate hall and bridge reworked again the same day
             // after the owner's old east gate and chasm screenshots: the gate hall is one tall full-width hall
@@ -300,21 +301,23 @@ public final class Pins extends SavedData {
             // 14 Gatehouse 6,255, 226, -563; upper road north 6,299, 208, -713; 13 High Cistern 6,229, 228,
             // -711; shaft lobby 6,299, 240, -709; gallery stair 6,301, 239, -699; 15 Great Gallery 6,239, 268,
             // -613. The lobby and the upper road north write the two shaft doorways through the tower's west
-            // face and the shaft's shell, so they stand after the tower and the shaft in this table.
+            // face and the shaft's shell, and since 23 December 2026 the tower and the shaft templates carry
+            // the same doorway cells themselves, so the order they seat in no longer matters.
             // 23 December 2026: the mine stairs - Mine B carries the stair down from Mine A (x 6,140..6,147,
             // z -555..-572), Mine C the stair down from Mine B (x 6,168..6,175, z -586..-602) and upper road
             // west the 6 steps down from Mine A's east end (x 6,230..6,236, 232 -> 226), so the upper road
-            // west pin moved west from 6,236 to 6,230.
+            // west pin moved west from 6,236 to 6,230. Mines B and C are winding caves now, so their pins
+            // moved north one block: Mine B 6,079, 220, -586 and Mine C 6,109, 208, -616.
             Map.entry(Sites.MORIA_IMPERISHABLE_HALL, new BlockPos(6000, 180, -477)),
             Map.entry(Sites.MORIA_UPPER_STAIRS, new BlockPos(6025, 177, -550)),
             Map.entry(Sites.MORIA_MINE_A, new BlockPos(6038, 232, -556)),
-            Map.entry(Sites.MORIA_MINE_B, new BlockPos(6079, 220, -585)),
-            Map.entry(Sites.MORIA_MINE_C, new BlockPos(6109, 208, -615)),
+            Map.entry(Sites.MORIA_MINE_B, new BlockPos(6079, 220, -586)),
+            Map.entry(Sites.MORIA_MINE_C, new BlockPos(6109, 208, -616)),
             Map.entry(Sites.MORIA_MINE_DEAD_END_1, new BlockPos(6084, 232, -571)),
             Map.entry(Sites.MORIA_MINE_DEAD_END_2, new BlockPos(6084, 220, -601)),
             Map.entry(Sites.MORIA_MINE_DEAD_END_3, new BlockPos(6149, 208, -631)),
             Map.entry(Sites.MORIA_MINE_DEAD_END_4, new BlockPos(6069, 232, -540)),
-            Map.entry(Sites.MORIA_MINE_DEAD_END_5, new BlockPos(6199, 208, -601)),
+            Map.entry(Sites.MORIA_MINE_DEAD_END_5, new BlockPos(6199, 208, -600)),
             Map.entry(Sites.MORIA_UPPER_ROAD_WEST, new BlockPos(6230, 226, -555)),
             Map.entry(Sites.MORIA_GATEHOUSE, new BlockPos(6255, 226, -563)),
             Map.entry(Sites.MORIA_UPPER_ROAD_NORTH, new BlockPos(6299, 208, -713)),
