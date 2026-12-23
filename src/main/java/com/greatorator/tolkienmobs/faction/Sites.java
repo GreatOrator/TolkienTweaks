@@ -541,48 +541,61 @@ public final class Sites extends SavedData {
      * - moria_road_west_portal: the portal face at x 6,000 in the street's east end, 1 x 26 x 22 (y 179..204,
      *   z -455..-434; pin 6,000, 179, -455): doorway 5 wide by 4 high (z -447..-443, y 181..184) under chisel
      *   jambs at z -448 and -442 and a chisel lintel at y 185, brick face, chisel rune band at y 202-203.
-     * - moria_road_a1: leg A east, x 6,065..6,127, 63 x 7 x 7 (y 179..185, z -448..-442; pin 6,065, 179,
-     *   -448); the stretch x 6,001..6,064 is laid by 26 Imperishable Hall (Phase 4, 23 December 2026).
-     * - moria_road_a3: leg A east from the cave's east side to bend 1, x 6,212..6,256, 45 x 14 x 7 (y 179..192,
-     *   z -448..-442; pin 6,212, 179, -448). The stretch between, x 6,128..6,211, is laid by
+     * - moria_road_a1: leg A east, x 6,065..6,127, 63 x 14 x 11 (y 179..192, z -450..-440; pin 6,065, 179,
+     *   -450; the box is 11 wide and 14 high for the owner's bays); the stretch x 6,001..6,064 is laid by 26
+     *   Imperishable Hall (Phase 4, 23 December 2026).
+     * - moria_road_a3: leg A east from the cave's east side to bend 1, x 6,212..6,256, 45 x 14 x 11 (y 179..192,
+     *   z -450..-440; pin 6,212, 179, -450). The stretch between, x 6,128..6,211, is laid by
      *   moria_great_west_cave (24 Great West Cave, Phase 4).
      * - moria_road_bend_1: bend 1 and leg A's last stretch, 39 x 14 x 16 (x 6,257..6,295, z -453..-438; pin
      *   6,257, 179, -453).
-     * - moria_road_b0..b3: leg B north, x 6,286..6,294, 9 x 14 x 65 each (z -509..-445, -574..-510, -639..-575,
-     *   -704..-640; pins 6,286, 179, -509, -574, -639 and -704).
-     * - moria_road_c0: bend 2 and leg C west of the shaft, 36 x 14 x 9 (x 6,286..6,321, z -708..-700; pin 6,286,
-     *   179, -708), ending at the shaft's west portal wall x 6,321.
-     * - moria_road_c1, c2: leg C east of the shaft and bend 3, 64 x 14 x 9 (x 6,343..6,406; pin 6,343, 179, -708)
-     *   and 60 x 14 x 9 (x 6,407..6,466; pin 6,407, 179, -708), both z -708..-700.
-     * - moria_road_d0: leg D north, 9 x 14 x 55 (x 6,458..6,466, z -763..-709; pin 6,458, 179, -763).
+     * - moria_road_b0..b3: leg B north, x 6,285..6,295, 11 x 14 x 65 each (z -509..-445, -574..-510, -639..-575,
+     *   -704..-640; pins 6,285, 179, -509, -574, -639 and -704).
+     * - moria_road_c0: bend 2 and leg C west of the shaft, 36 x 14 x 11 (x 6,286..6,321, z -709..-699; pin 6,286,
+     *   179, -709), ending at the shaft's west portal wall x 6,321.
+     * - moria_road_c1, c2: leg C east of the shaft and bend 3, 64 x 14 x 11 (x 6,343..6,406; pin 6,343, 179, -709)
+     *   and 60 x 14 x 11 (x 6,407..6,466; pin 6,407, 179, -709), both z -709..-699.
+     * - moria_road_d0: leg D north, 11 x 14 x 55 (x 6,457..6,467, z -763..-709; pin 6,457, 179, -763).
      * - moria_road_gate: City Gate 11's closed face at z -764, 9 x 7 x 1 (x 6,458..6,466, y 186..192; pin 6,458,
      *   186, -764): chisel jambs at x 6,459 and 6,465, chisel lintel at y 192, the 5 x 4 doorway (x 6,460..6,464,
      *   y 188..191) left open since Phase 2 (the gate's morguliron leaves hang open inside the City Gate 11
      *   hall), brick base at y 186..187.
+     * The owner's bay (23 December 2026, scanned from the world at 6,290, 185, -694): the Road keeps its 7 x 7 cube
+     * (5 wide clear, floor brick kerb at +-2 and smooth at -1..+1, walls at +-3, ceiling at floor + 5, chisel band
+     * at floor + 3, chisel pilasters and ceiling at s % 16 = 0), and every 16 blocks (s % 16 = 8..14, centre 11) it
+     * gains a vaulted bay: two alcoves 3 rows deep that step out 2 each side (walls at +-5, floor 9 wide: brick
+     * 3 + smooth 3 + brick 3) with smooth-stair benches on the rows next to the centre (rows 12 and 10: smooth wall
+     * face at +-4, stairs at +-3 and +-2, floor 7 wide) and a brick stair-and-slab vault one block higher (dy 5 and
+     * 6: brick and upside-down brick stairs at the wall line, brick top slabs over the centre); the centre row 11
+     * pinches back to the cube: chisel jambs at +-3, chisel stairs at +-2, a hanging blue crystal at the centre,
+     * brick at +-3 and +-2, chisel top stairs and a chisel double slab overhead. 33 bays on the four legs: a 75,
+     * 91, 107, 123, 219, 235, 251, 267, 283; b 299..539 step 16 (539 is the owner's bay, s 536..542, z -697..-691);
+     * c 571, 619..715 step 16; d 731, 747, 763. Bays stay off the steps, the corner turns, the Imperishable Hall
+     * and Great West Cave stretches (x 6,001..6,064, x 6,128..6,211) and the shaft shell and crossing.
      * Built by {@code build/tmp/make_moria_phase1.py}.
      */
     public static final String MORIA_ROAD_WEST_PORTAL = "tolkienmobs:key_structures/moria_road_west_portal";
-    /** Road piece: leg A east, x 6,065..6,127, y 179..192, z -448..-442 (63 x 14 x 7); pin 6,065, 179, -448. */
+    /** Road piece: leg A east, x 6,065..6,127, y 179..192, z -450..-440 (63 x 14 x 11); pin 6,065, 179, -450; bays at x 6,075, 6,091, 6,107, 6,123. */
     public static final String MORIA_ROAD_A1 = "tolkienmobs:key_structures/moria_road_a1";
-    /** Road piece: leg A east from the cave's east side to bend 1, x 6,212..6,256, y 179..192, z -448..-442 (45 x 14 x 7); pin 6,212, 179, -448. */
+    /** Road piece: leg A east from the cave's east side to bend 1, x 6,212..6,256, y 179..192, z -450..-440 (45 x 14 x 11); pin 6,212, 179, -450; bays at x 6,219, 6,235, 6,251. */
     public static final String MORIA_ROAD_A3 = "tolkienmobs:key_structures/moria_road_a3";
-    /** Road piece: bend 1 and leg A's last stretch, x 6,257..6,295, y 179..192, z -453..-438 (39 x 14 x 16); pin 6,257, 179, -453. */
+    /** Road piece: bend 1 and leg A's last stretch, x 6,257..6,295, y 179..192, z -453..-438 (39 x 14 x 16); pin 6,257, 179, -453; bays at x 6,267 and 6,283. */
     public static final String MORIA_ROAD_BEND_1 = "tolkienmobs:key_structures/moria_road_bend_1";
-    /** Road piece: leg B north, x 6,286..6,294, y 179..192, z -509..-445 (9 x 14 x 65); pin 6,286, 179, -509. */
+    /** Road piece: leg B north, x 6,285..6,295, y 179..192, z -509..-445 (11 x 14 x 65); pin 6,285, 179, -509; bays at z -451..-457, -467..-473, -483..-489 and -499..-505. */
     public static final String MORIA_ROAD_B0 = "tolkienmobs:key_structures/moria_road_b0";
-    /** Road piece: leg B north, x 6,286..6,294, y 179..192, z -574..-510 (9 x 14 x 65); pin 6,286, 179, -574. */
+    /** Road piece: leg B north, x 6,285..6,295, y 179..192, z -574..-510 (11 x 14 x 65); pin 6,285, 179, -574; bays at z -515..-521, -531..-537, -547..-553 and -563..-569. */
     public static final String MORIA_ROAD_B1 = "tolkienmobs:key_structures/moria_road_b1";
-    /** Road piece: leg B north, x 6,286..6,294, y 179..192, z -639..-575 (9 x 14 x 65); pin 6,286, 179, -639. */
+    /** Road piece: leg B north, x 6,285..6,295, y 179..192, z -639..-575 (11 x 14 x 65); pin 6,285, 179, -639; bays at z -579..-585, -611..-617 and -627..-633. */
     public static final String MORIA_ROAD_B2 = "tolkienmobs:key_structures/moria_road_b2";
-    /** Road piece: leg B north to bend 2, x 6,286..6,294, y 179..192, z -704..-640 (9 x 14 x 65); pin 6,286, 179, -704. */
+    /** Road piece: leg B north to bend 2, x 6,285..6,295, y 179..192, z -704..-640 (11 x 14 x 65); pin 6,285, 179, -704; bays at z -643..-649, -659..-665, -675..-681 and the owner's at z -691..-697 (z -694 centre). */
     public static final String MORIA_ROAD_B3 = "tolkienmobs:key_structures/moria_road_b3";
-    /** Road piece: bend 2 and leg C west to the shaft's west portal wall, x 6,286..6,321, y 179..192, z -708..-700 (36 x 14 x 9); pin 6,286, 179, -708. */
+    /** Road piece: bend 2 and leg C west to the shaft's west portal wall, x 6,286..6,321, y 179..192, z -709..-699 (36 x 14 x 11); pin 6,286, 179, -709; bay in leg C at x 6,309..6,315 (s 571). */
     public static final String MORIA_ROAD_C0 = "tolkienmobs:key_structures/moria_road_c0";
-    /** Road piece: leg C east from the shaft's east portal wall, x 6,343..6,406, y 179..192, z -708..-700 (64 x 14 x 9); pin 6,343, 179, -708. */
+    /** Road piece: leg C east from the shaft's east portal wall, x 6,343..6,406, y 179..192, z -709..-699 (64 x 14 x 11); pin 6,343, 179, -709; bays at x 6,357, 6,373, 6,389. */
     public static final String MORIA_ROAD_C1 = "tolkienmobs:key_structures/moria_road_c1";
-    /** Road piece: leg C east and bend 3, x 6,407..6,466, y 179..192, z -708..-700 (60 x 14 x 9); pin 6,407, 179, -708. */
+    /** Road piece: leg C east and bend 3, x 6,407..6,466, y 179..192, z -709..-699 (60 x 14 x 11); pin 6,407, 179, -709; bays at x 6,421, 6,437 and 6,453, and leg D's at z -711..-717, -727..-733 and -743..-749. */
     public static final String MORIA_ROAD_C2 = "tolkienmobs:key_structures/moria_road_c2";
-    /** Road piece: leg D north, x 6,458..6,466, y 179..192, z -763..-709 (9 x 14 x 55); pin 6,458, 179, -763. */
+    /** Road piece: leg D north, x 6,457..6,467, y 179..192, z -763..-709 (11 x 14 x 55); pin 6,457, 179, -763; bays at z -711..-717 (s 731), -727..-733 (s 747) and -743..-749 (s 763). */
     public static final String MORIA_ROAD_D0 = "tolkienmobs:key_structures/moria_road_d0";
     /** Road piece: City Gate 11's face at z -764, x 6,458..6,466, y 186..192 (9 x 7 x 1), chisel jambs and lintel, open doorway from Phase 2 (the gate leaves hang inside the hall); pin 6,458, 186, -764. */
     public static final String MORIA_ROAD_GATE = "tolkienmobs:key_structures/moria_road_gate";
@@ -1056,16 +1069,24 @@ public final class Sites extends SavedData {
     public static final String MORIA_MINE_DEAD_END_5 = "tolkienmobs:key_structures/moria_mine_dead_end_5";
 
     /**
-     * Upper road west (Phase 4, 23 December 2026): the 12-wide stretch x 6,237..6,254, z -554..-543, floor 226
-     * smooth, ceiling 236 brick, between Mine A and the Gatehouse's west gate face. Sparse template 25 x 20 x 14
-     * (x 6,230..6,254, y 226..245, z -555..-542; pin 6,230, 226, -555; centre 6,242, 226, -548), 4,841 cells:
-     * 3,268 air, 1,091 brick, 216 smooth, 155 chisel, 109 raw rock faces, 2 blue crystal braziers; brick walls with chisel pilasters
-     * at x 6,240 and 6,248 (y 227..235) and a chisel ceiling cell at x 6,240/6,248, y 236, z -554; braziers at
-     * 6,243, 227, -553 and 6,249, 227, -544. Its east side opens through the Gatehouse's west gate face
-     * (moria_gatehouse). Its west end carries Mine A's east-end stair (23 December 2026): door x 6,230 (chisel
-     * frame, floor 232), 6 steps x 6,231..6,236 (floors 231 -> 226, 12 wide z -554..-543, the roof following
-     * the steps 13 clear = 12 wide + 1, ceilings 245..239, chisel tops), opening the road's west wall x 6,236.
-     * Built by {@code build/tmp/make_moria_phase4.py}.
+     * Upper road west (Phase 4, 23 December 2026): the 12-wide stretch x 6,237..6,254, z -554..-543, floor 226,
+     * ceiling 236 (9 clear), between Mine A and the Gatehouse's west gate face, in the owner's bay motif (scanned
+     * from the world at 6,290, 185, -694) in the 12 x 9 gauge. Sparse template 25 x 20 x 18 (x 6,230..6,254,
+     * y 226..245, z -557..-540; pin 6,230, 226, -557; centre 6,242, 226, -548), 5,933 cells: 3,903 air, 1,006
+     * brick, 521 raw rock faces, 203 chisel, 180 smooth, 60 brick top slabs, 24 brick stairs, 18 smooth stairs, 8
+     * chisel slabs, 4 chisel stairs, 4 hanging crystals, 2 blue crystal braziers. Plain rows: brick kerb of 2 +
+     * smooth 8 floor, brick walls with a chisel band at y 229, chisel frame rows every 16 (x 6,246: pilasters and
+     * ceiling beam), hanging crystal pair on crystal rows (x 6,254). One bay at x 6,238..6,244 (s 8..14, centre
+     * x 6,241, t 11): the two alcoves (x 6,238..6,240 and 6,242..6,244) step out 2 each side (walls z -557 and
+     * -540, floor 16 wide: brick 4 + smooth 8 + brick 4), smooth-stair benches on the rows next to the centre
+     * (floor 14 wide, smooth wall face, stairs on the kerb), a brick stair-and-slab vault one block higher (y 236
+     * brick and upside-down brick stairs, y 237 top slabs); the centre row pinches back to 12 wide: chisel jambs,
+     * chisel stairs, chisel arch, chisel double slabs, hanging crystal pair. Braziers at 6,251, 227, -553 and
+     * 6,253, 227, -544 (moved off the bay). Its east side opens through the Gatehouse's west gate face
+     * (moria_gatehouse). Its west end carries Mine A's east-end stair: door x 6,230 (chisel frame, floor 232),
+     * 6 steps x 6,231..6,236 (floors 231 -> 226, 12 wide z -554..-543, the roof following the steps 13 clear =
+     * 12 wide + 1, ceilings 245..239, chisel tops), opening the road's west wall x 6,236. Built by
+     * {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_UPPER_ROAD_WEST = "tolkienmobs:key_structures/moria_upper_road_west";
 
@@ -1073,7 +1094,7 @@ public final class Sites extends SavedData {
      * 14 Gatehouse (Phase 4, 23 December 2026): the upper road's gate hall, x 6,256..6,299, z -562..-535
      * (44 x 28), floor 226 smooth, ceiling 244 brick, 18 high, with its gate faces at x 6,255 and 6,300.
      * Sparse template 46 x 19 x 30 (x 6,255..6,300, y 226..244, z -563..-534; pin 6,255, 226, -563; centre
-     * 6,277, 226, -548), 26,081 cells: 20,678 air, 3,718 brick, 1,224 smooth, 403 chisel, 54 iron bars (two
+     * 6,277, 226, -548), 26,052 cells: 20,518 air, 3,748 brick, 1,208 smooth, 423 chisel, 97 raw rock faces, 54 iron bars (two
      * 9-wide, 3-high barred arches), 4 blue crystal braziers. Each gate face is brick with an arch z -553..-545,
      * y 227..234 cut through it, chisel jambs z -554 and -544 (y 227..235), chisel head y 235 and iron bars
      * y 232..234 over z -553..-545; the two barred arches are the only way through and line up with the road
@@ -1087,11 +1108,19 @@ public final class Sites extends SavedData {
 
     /**
      * Upper road north (Phase 4, 23 December 2026): the road's turn south and the stair down to the shaft's
-     * landing 208, and the barred door onto the shaft. Sparse template 24 x 29 x 172 (x 6,299..6,322, y 208..236,
-     * z -713..-542; pin 6,299, 208, -713; centre 6,305, 208, -627), 27,236 cells: 18,928 air, 7,507 brick, 483
-     * smooth, 264 raw rock faces, 34 chisel, 20 iron bars. The 12-wide road (x 6,300..6,311, walls brick at
-     * x 6,299 and 6,312): smooth floor 226 and brick ceiling 236 from the turn (z -554..-543) north to z -670;
-     * an 18-step stair z -671..-688 down to floor 208 (brick steps, raw rock under them); the landing 208
+     * landing 208, and the barred door onto the shaft. Sparse template 26 x 30 x 172 (x 6,297..6,322, y 208..237,
+     * z -713..-542; pin 6,297, 208, -713; centre 6,305, 208, -627), 29,334 cells: 20,447 air, 5,349 brick, 1,583
+     * smooth, 649 raw rock faces, 586 chisel, 360 brick top slabs, 144 brick stairs, 108 smooth stairs, 48 chisel
+     * slabs, 24 chisel stairs, 20 iron bars, 16 hanging crystals. The 12-wide road (x 6,300..6,311, walls brick
+     * at x 6,299 and 6,312) in the owner's bay motif (scanned at 6,290, 185, -694) in the 12 x 9 gauge: plain
+     * rows brick kerb of 2 + smooth 8 floor, chisel band at y 229, chisel frames every 16 rows (s = 81 + (-543
+     * - z) = 96..208 step 16, pilasters and ceiling beam), crystal rows s % 16 = 8; bays every 16 rows at s 107,
+     * 123, 139, 155, 171 and 187 (z -566..-572, -582..-588, -598..-604, -614..-620, -630..-636, -646..-652):
+     * two alcoves that step out to x 6,297..6,314 (brick walls at x 6,297 and 6,314, floor 16 wide), smooth
+     * benches, brick stair-and-slab vault to y 237, chisel arch and hanging crystal pair on the centre row;
+     * bay s 203 (z -659..-665) is skipped for 13 High Cistern, bay s 91 for the corner, and the turn (x 6,301..
+     * 6,311, z -554..-543) has plain rows only. The stair zone z -671..-688: an 18-step stair down to floor 208
+     * (brick steps, raw rock under them); the landing 208
      * z -689..-712 (smooth floor 208, ceiling 213 brick, end wall z -713, solid rock over the ceiling row: no
      * pocket above the landing; the rock face at z -689, x 6,300..6,311, y 214..235 closes the stair's end);
      * the 7-wide passage x 6,312..6,321,
