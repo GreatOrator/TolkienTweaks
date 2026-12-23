@@ -884,10 +884,13 @@ public final class Sites extends SavedData {
      * 24 Great West Cave (Phase 4, 23 December 2026): the cave north of the Road between the west gate and the
      * shaft, built exactly as the mock-up sheet docs/moria/mockup_cave24.png renders it. Sparse template
      * 84 x 101 x 73 (x 6,128..6,211, y 147..247, z -514..-442; pin 6,128, 147, -514; centre 6,170, 147, -478),
-     * 282,324 cells: 218,358 air cells (the carved cave and the Road's tunnel ends), the placed cells, and the raw
+     * 280,689 cells: 216,200 air cells (the carved cave and the Road's tunnel ends), the placed cells, and the raw
      * rock cells that touch carved air (their visible face; rock no carved cell touches stays the natural mountain).
      * Read straight from the mock-up model by {@code build/tmp/make_moria_cave24.py}: rough floor noise 1..3
-     * either way; raw, cobbled and mossy rock walls near the floor; ore ammolite specks in the walls and the
+     * either way; rough roof noise 1..3 either way from z -443 north and rock knobs of 1..3 blocks into the cave on
+     * the walls here and there (the Road rows and its south wall, the ledge rows z -442..-449, the island and its
+     * crystal mound, the hole ring, the bridge and the braziers are kept as they are); raw, cobbled and mossy rock
+     * walls near the floor; ore ammolite specks in the walls and the
      * island; a dressed south wall around the mouth (smooth plinth rows 1..2, brick face with chisel pilasters
      * rows 3..10, chisel band rows 11..12, raw rock above) open x 6,141..6,198; the Road ledge open to the cave
      * there behind a 1-block chisel kerb at z -448 with gaps x 6,143..6,145, 6,169..6,171 and 6,195..6,197; a
