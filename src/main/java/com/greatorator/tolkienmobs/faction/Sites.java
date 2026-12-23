@@ -1083,21 +1083,19 @@ public final class Sites extends SavedData {
     public static final String MORIA_MINE_DEAD_END_5 = "tolkienmobs:key_structures/moria_mine_dead_end_5";
 
     /**
-     * Upper road west (Phase 4, 23 December 2026): the stretch x 6,237..6,254, z -554..-543, floor 226, between
-     * Mine A and the Gatehouse's west gate face, in the owner's vaulted bay (scanned from the world at 6,290, 185,
-     * -694) in the 12 x 9 gauge. The bay is the tunnel for its whole length, so its 7-row module tiles all 18 rows
-     * of the stub (centre rows at x 6,241 and 6,248): alcoves 16 wide (walls z -557 and -540), 12 high at the
-     * vault. Sparse template 25 x 20 x 18 (x 6,230..6,254, y 226..245, z -557..-540; pin 6,230, 226, -557; centre
-     * 6,242, 226, -548), 6,195 cells: 4,303 air, 908 brick, 299 raw rock faces, 234 smooth, 160 brick top slabs,
-     * 153 chisel, 64 brick stairs, 44 smooth stairs, 16 chisel slabs, 8 chisel stairs, 4 hanging crystals, 2 blue
-     * crystal braziers. The module: the alcove rows are 16 wide (floor brick 4 + smooth 8 + brick 4), smooth-stair
-     * benches on the rows next to the pinch, the next rows pinch to the smooth wall face (floor brick 3 + smooth 8
-     * + brick 3), a brick stair-and-slab vault one block higher (y 236 brick and upside-down brick stairs, y 237
-     * top slabs), and the centre row carries chisel jambs, chisel stairs, a chisel arch, chisel double slabs and
-     * the hanging crystal pair. Braziers at 6,251, 227, -553 and 6,253, 227, -544 stand on the floor. Its east side opens through the Gatehouse's west gate face
-     * (moria_gatehouse). Its west end carries Mine A's east-end stair: door x 6,230 (chisel frame, floor 232),
-     * 6 steps x 6,231..6,236 (floors 231 -> 226, 12 wide z -554..-543, the roof following the steps 13 clear =
-     * 12 wide + 1, ceilings 245..239, chisel tops), opening the road's west wall x 6,236. Built by
+     * Upper road west (Phase 4, 23 December 2026): the stretch x 6,237..6,254, z -554..-544, floor 226, between
+     * Mine A and the Gatehouse's west gate face. Rebuilt 23 December 2026 from the owner's straight
+     * vaulted-tunnel module (the same template the Road uses; 11 wide x 7 high: floor 226, layers dy 0..6, vault
+     * top 232, walls 1 thick at z -554 and -544, 9 clear z -553..-545), east-running on centre z -549: s = x -
+     * 6,230, rows s 7..24, centre rows t 11 at x 6,237, 6,244 and 6,251, stair facings turned clockwise (as on
+     * the Road's east legs). Sparse template 25 x 20 x 11 (x 6,230..6,254, y 226..245, z -554..-544; pin 6,230,
+     * 226, -554; centre 6,242, 226, -549), 2,749 cells: 1,329 air, 954 brick, 127 chisel, 94 smooth, 80 brick
+     * stairs, 54 raw rock faces, 46 smooth stairs, 45 brick slabs, 12 chisel stairs, 3 hanging crystals, 3
+     * chisel slabs, 2 blue crystal braziers. Braziers at 6,241, 227, -553 and 6,254, 227, -545 stand on the
+     * floor. Its east side opens through the Gatehouse's west gate face (moria_gatehouse). Its west end carries
+     * Mine A's east-end stair: door x 6,230 (chisel frame, floor 232), 6 steps x 6,231..6,236 (floors 231 ->
+     * 226), 11 wide with its walls on the tunnel walls z -554 and -544 (9 clear z -553..-545, the roof following
+     * the steps, 13 clear, ceilings 245..239, chisel tops), opening the road's west wall x 6,236. Built by
      * {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_UPPER_ROAD_WEST = "tolkienmobs:key_structures/moria_upper_road_west";
@@ -1106,42 +1104,43 @@ public final class Sites extends SavedData {
      * 14 Gatehouse (Phase 4, 23 December 2026): the upper road's gate hall, x 6,256..6,299, z -562..-535
      * (44 x 28), floor 226 smooth, ceiling 244 brick, 18 high, with its gate faces at x 6,255 and 6,300.
      * Sparse template 46 x 19 x 30 (x 6,255..6,300, y 226..244, z -563..-534; pin 6,255, 226, -563; centre
-     * 6,277, 226, -548), 26,070 cells: 20,549 air, 3,758 brick, 1,230 smooth, 415 chisel, 42 raw rock faces, 54 iron bars (two
-     * 9-wide, 3-high barred arches), 10 brick stairs, 7 smooth stairs, 1 chisel stair, 4 blue crystal braziers. The box's
-     * north-east corner (x 6,299..6,300, z -558..-562) holds the road's first bay rows of moria_upper_road_north.
-     * Each gate face is brick with an arch z -553..-545,
-     * y 227..234 cut through it, chisel jambs z -554 and -544 (y 227..235), chisel head y 235 and iron bars
-     * y 232..234 over z -553..-545; the two barred arches are the only way through and line up with the road
-     * pieces beyond x 6,255 and x 6,300. Two 2 x 2 piers at x 6,271 and 6,285, z -560..-559 and -538..-537:
-     * chisel base y 227, brick 228..241, chisel 242..243; chisel pilasters on the side walls x 6,263..6,299 step
-     * 8 (y 227..240) with a chisel ceiling cell at y 244, z -562, chisel bands y 239..240 on all four walls;
+     * 6,277, 226, -548), 26,152 cells: 20,718 air, 3,785 brick, 1,232 smooth, 389 chisel, 24 iron bars, 4 blue
+     * crystal braziers. Each gate face is brick with a raised portcullis on the road's 11-wide tunnel gauge
+     * (floor 226): the west gate x 6,255 has a 9-wide arch (z -553..-545, clear y 227..229, bars y 230 across
+     * it and y 231 in z -551..-547) on the tunnel walls z -554 and -544; the east gate x 6,300 has a 7-wide
+     * arch (z -552..-546, clear y 227..229, bars y 230 across it and y 231 in z -551..-547), cut to the wall
+     * columns z -553 and -545 where the corner piece of moria_upper_road_north starts at x 6,301; chisel jambs
+     * y 227..232 and a chisel head at y 232. Chisel bands y 239..240 on the walls, chisel pilasters on the
+     * north and south walls (x 6,263..6,291 step 8), 2 x 2 piers at x 6,271/6,285, z -560/-538, blue crystal
      * braziers at 6,260, 227, -559; 6,295, 227, -559; 6,260, 227, -538; 6,295, 227, -538. Built by
      * {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_GATEHOUSE = "tolkienmobs:key_structures/moria_gatehouse";
 
     /**
-     * Upper road north (Phase 4, 23 December 2026): the road's turn south and the stair down to the shaft's
-     * landing 208, and the barred door onto the shaft. Sparse template 26 x 30 x 172 (x 6,297..6,322, y 208..237,
-     * z -713..-542; pin 6,297, 208, -713; centre 6,305, 208, -627), 31,709 cells: 22,557 air, 4,677 brick, 1,889
-     * smooth, 900 brick top slabs, 450 raw rock faces, 392 chisel, 350 brick stairs, 263 smooth stairs, 120 chisel
-     * slabs, 59 chisel stairs, 32 hanging crystals, 20 iron bars. The road (interior x 6,298..6,313 in the alcove
-     * rows, brick walls at x 6,297 and 6,314) is the owner's vaulted bay (scanned at 6,290, 185, -694) in the
-     * 12 x 9 gauge: the bay is the tunnel for its whole length, so its 7-row module tiles the flat rows
-     * z -558..-662 (s = 81 + (-543 - z) = 96..200; centre rows at s % 7 = 2, z -562, -569, ...): alcoves 16
-     * wide (floor brick 4 + smooth 8 + brick 4, smooth-stair benches), pinch rows to the smooth wall face at
-     * x 6,298 and 6,313, brick stair-and-slab vault to y 237, chisel arch and hanging crystal pair on the centre
-     * row. Plain 12 x 9 rows (brick kerb of 2 + smooth 8 floor, walls at x 6,299 and 6,312, chisel band at
-     * y 229, chisel frames every 16 rows, crystal rows) stay only at the corner z -555..-557 (s 93..95; the turn
-     * x 6,301..6,311, z -554..-543 is the Gatehouse piece's plain link) and beside 13 High Cistern at
-     * z -663..-670 (s 201..208). The stair zone z -671..-688: an 18-step stair down to floor 208
-     * (brick steps, raw rock under them); the landing 208
-     * z -689..-712 (smooth floor 208, ceiling 213 brick, end wall z -713, solid rock over the ceiling row: no
-     * pocket above the landing; the rock face at z -689, x 6,300..6,311, y 214..235 closes the stair's end);
-     * the 7-wide passage x 6,312..6,321,
-     * z -707..-701, y 209..212 (smooth floor 208, brick ceiling 213, brick sides) cut through the road's east
-     * wall and through the built tower's west face (x 6,320) and the shaft's shell (x 6,321) to the shaft door:
-     * a chisel frame at x 6,322 (z -708..-700, y 208..213) with iron bars 5 wide, y 209..212 over z -706..-702.
+     * Upper road north (Phase 4, 23 December 2026): the road's turn north and its descent to the shaft's
+     * landing 208, and the barred door onto the shaft. Rebuilt 23 December 2026 from the owner's corner,
+     * straight-module and raise/lower step templates (the same three templates the Road uses; 11 wide x 7 high:
+     * floor 226, layers dy 0..6, vault top 232; road north runs x 6,301..6,311 on centre x 6,306). Corner at
+     * (6,306, -549): the owner's bend corner turned 180 degrees (west then north, like Road bends 1 and 3); its
+     * west arm would reach x 6,298..6,300 (the Gatehouse east face), so those columns are left out: the corner
+     * piece is the square x 6,301..6,311, z -554..-544 plus the 3-row north arm z -557..-555 (14 rows; its west
+     * face is the corner's own wall columns z -553/-545 and the east gate arch is cut to match). Then the
+     * straight module rows z -558..-562 (s = 76 + (-549 - z) = 85..89: t 12, 13, 14, 8, 9), then 18 raise/lower
+     * step tiles as scanned (a down-step going north: 6 full rows and a slab row at the upper level, the next
+     * tile one block lower; 7 rows a tile = 1 block), tile k at z -563 - 7k .. -569 - 7k (rows t 8..14 from
+     * south to north, floor 226 - k, brick base at floor - 1), from z -563 to -688: the floor drops 226 -> 209
+     * and the vault follows; tile 17 (z -682..-688, floor 209) ends in its slab row at z -688, half a step
+     * above landing 208. Landing 208 z -689..-712: 11 wide x 6,301..6,311, smooth floor 208 over rock, brick
+     * ceiling 213, walls x 6,300 and 6,312, end wall z -713, solid rock over the ceiling row (no pocket above
+     * the landing; the only listed rock face there is at z -689, y 214, x 6,304..6,308 where the last tile's
+     * vault air touches); the 7-wide passage x 6,312..6,321, z -707..-701, y 209..212 (smooth floor 208, brick
+     * ceiling 213, brick sides) cut through the landing's east wall and through the built tower's west face
+     * (x 6,320) and the shaft's shell (x 6,321) to the shaft door: a chisel frame at x 6,322 (z -708..-700,
+     * y 208..213) with iron bars 5 wide, y 209..212 over z -706..-702. Sparse template 23 x 25 x 170 (x
+     * 6,300..6,322, y 208..232, z -713..-544; pin 6,300, 208, -713; centre 6,311, 208, -628), 15,010 cells:
+     * 6,122 air, 6,005 brick, 1,040 smooth, 556 brick slabs, 504 brick stairs, 368 smooth stairs, 215 chisel,
+     * 80 chisel stairs, 54 smooth slabs, 21 hanging crystals, 20 chisel slabs, 20 iron bars, 5 raw rock faces.
      * This template is placed after the tower and the shaft and writes that doorway itself. Built by
      * {@code build/tmp/make_moria_phase4.py}.
      */

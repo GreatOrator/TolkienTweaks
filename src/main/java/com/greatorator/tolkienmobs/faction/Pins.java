@@ -299,7 +299,7 @@ public final class Pins extends SavedData {
             // 26 Imperishable Hall 6,000, 180, -477; the Stairs 6,025, 177, -550; Mine A 6,038, 232, -556;
             // Mine B 6,079, 220, -585; Mine C 6,109, 208, -615; dead ends 1-5 6,084, 232, -571 / 6,084, 220,
             // -601 / 6,149, 208, -631 / 6,069, 232, -540 / 6,199, 208, -601; upper road west 6,230, 226, -555;
-            // 14 Gatehouse 6,255, 226, -563; upper road north 6,299, 208, -713; 13 High Cistern 6,229, 228,
+            // 14 Gatehouse 6,255, 226, -563; upper road north 6,300, 208, -713; 13 High Cistern 6,229, 228,
             // -711; shaft lobby 6,299, 240, -709; gallery stair 6,301, 239, -699; 15 Great Gallery 6,239, 268,
             // -613. The lobby and the upper road north write the two shaft doorways through the tower's west
             // face and the shaft's shell, and since 23 December 2026 the tower and the shaft templates carry
@@ -309,6 +309,10 @@ public final class Pins extends SavedData {
             // west the 6 steps down from Mine A's east end (x 6,230..6,236, 232 -> 226), so the upper road
             // west pin moved west from 6,236 to 6,230. Mines B and C are winding caves now, so their pins
             // moved north one block: Mine B 6,079, 220, -586 and Mine C 6,109, 208, -616.
+            // 23 December 2026: the upper road rebuilt from the owner's three vaulted-tunnel templates
+            // (11 wide x 7 high, z -554..-544 / x 6,301..6,311): upper road west narrowed to z -554..-544,
+            // so its pin moved from -557 to -554; upper road north narrowed to the 11-wide tunnel and
+            // landing 208 (x 6,300..6,312), so its pin moved from 6,297 to 6,300.
             Map.entry(Sites.MORIA_IMPERISHABLE_HALL, new BlockPos(6000, 180, -477)),
             Map.entry(Sites.MORIA_UPPER_STAIRS, new BlockPos(6025, 177, -550)),
             Map.entry(Sites.MORIA_MINE_A, new BlockPos(6038, 232, -556)),
@@ -319,9 +323,9 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_MINE_DEAD_END_3, new BlockPos(6149, 208, -631)),
             Map.entry(Sites.MORIA_MINE_DEAD_END_4, new BlockPos(6069, 232, -540)),
             Map.entry(Sites.MORIA_MINE_DEAD_END_5, new BlockPos(6199, 208, -600)),
-            Map.entry(Sites.MORIA_UPPER_ROAD_WEST, new BlockPos(6230, 226, -557)),
+            Map.entry(Sites.MORIA_UPPER_ROAD_WEST, new BlockPos(6230, 226, -554)),
             Map.entry(Sites.MORIA_GATEHOUSE, new BlockPos(6255, 226, -563)),
-            Map.entry(Sites.MORIA_UPPER_ROAD_NORTH, new BlockPos(6297, 208, -713)),
+            Map.entry(Sites.MORIA_UPPER_ROAD_NORTH, new BlockPos(6300, 208, -713)),
             Map.entry(Sites.MORIA_HIGH_CISTERN, new BlockPos(6229, 228, -711)),
             Map.entry(Sites.MORIA_SHAFT_LOBBY, new BlockPos(6299, 240, -709)),
             Map.entry(Sites.MORIA_GALLERY_STAIR, new BlockPos(6301, 239, -699)),
