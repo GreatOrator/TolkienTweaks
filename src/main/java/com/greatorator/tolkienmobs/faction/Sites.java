@@ -1061,11 +1061,13 @@ public final class Sites extends SavedData {
     /**
      * Upper road north (Phase 4, 23 December 2026): the road's turn south and the stair down to the shaft's
      * landing 208, and the barred door onto the shaft. Sparse template 24 x 29 x 172 (x 6,299..6,322, y 208..236,
-     * z -713..-542; pin 6,299, 208, -713; centre 6,305, 208, -627), 35,597 cells: 26,978 air, 7,507 brick, 483
-     * smooth, 575 raw rock faces, 34 chisel, 20 iron bars. The 12-wide road (x 6,300..6,311, walls brick at
+     * z -713..-542; pin 6,299, 208, -713; centre 6,305, 208, -627), 27,236 cells: 18,928 air, 7,507 brick, 483
+     * smooth, 264 raw rock faces, 34 chisel, 20 iron bars. The 12-wide road (x 6,300..6,311, walls brick at
      * x 6,299 and 6,312): smooth floor 226 and brick ceiling 236 from the turn (z -554..-543) north to z -670;
      * an 18-step stair z -671..-688 down to floor 208 (brick steps, raw rock under them); the landing 208
-     * z -689..-712 (smooth floor 208, ceiling 213 brick, end wall z -713); the 7-wide passage x 6,312..6,321,
+     * z -689..-712 (smooth floor 208, ceiling 213 brick, end wall z -713, solid rock over the ceiling row: no
+     * pocket above the landing; the rock face at z -689, x 6,300..6,311, y 214..235 closes the stair's end);
+     * the 7-wide passage x 6,312..6,321,
      * z -707..-701, y 209..212 (smooth floor 208, brick ceiling 213, brick sides) cut through the road's east
      * wall and through the built tower's west face (x 6,320) and the shaft's shell (x 6,321) to the shaft door:
      * a chisel frame at x 6,322 (z -708..-700, y 208..213) with iron bars 5 wide, y 209..212 over z -706..-702.
