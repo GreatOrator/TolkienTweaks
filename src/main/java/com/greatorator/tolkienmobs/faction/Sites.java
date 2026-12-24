@@ -2970,8 +2970,18 @@ public final class Sites extends SavedData {
         // The castle's mound reaches past its own footprint, so the ground the ring stands on has to be loaded too: a
         // block written into an unloaded chunk is dropped, and a ring with a bite out of it is worse than a wait.
         int margin = CARN_DUM_CASTLE.equals(site.structure()) ? CARN_MOUND_REACH : 0;
-        if (!chunksLoaded(level, anchor.offset(-margin, 0, -margin),
-                size.getX() + margin * 2, size.getZ() + margin * 2)) return;
+        BlockPos low = anchor.offset(-margin, 0, -margin);
+        int wide = size.getX() + margin * 2;
+        int deep = size.getZ() + margin * 2;
+        if (!chunksLoaded(level, low, wide, deep)) {
+            // A pinned build goes down whole as soon as a player reaches its edge, and a long one can be wider than
+            // the view that brought them: the Moria exit runs 378 blocks east from the Dimrill landing (24 chunks),
+            // so its far end is never loaded while the player stands at its doorway (view distance 12), and it waited
+            // for a look that could never come. Open the footprint's own chunks first, as a cut or a hold does, so no
+            // part of the build is dropped. An unpinned page site still waits for its loaded view.
+            if (pinned == null) return;
+            openChunks(level, low, wide, deep);
+        }
         Seat seat = seatFor(level, site.structure(), size);
         // A pinned building stands at its pin, and nowhere else. The corner the pin names is the corner the
         // template is laid from, so the door the road leaves by and the pin a scout walked are the same block; the
@@ -4860,6 +4870,23 @@ public final class Sites extends SavedData {
         int halfD = size.getZ() / 2 + 1;
         return level.hasChunkAt(centre.offset(-halfW, 0, -halfD))
                 && level.hasChunkAt(centre.offset(halfW, 0, halfD));
+    }
+
+    /**
+     * Opens every chunk a box touches, so a long pinned build has the ground under all of it at once.
+     * <p>
+     * {@link #chunksLoaded} asks for the whole footprint to be loaded already, which a build longer than the
+     * player's view can never satisfy from either end: the Moria exit is 378 blocks (24 chunks) from the Dimrill
+     * doorway to the cutting's end, and a view of 12 chunks from the doorway stops eleven chunks short of the far
+     * end. The chunks are opened only once a player is within {@link #BUILD_REACH} of the footprint, as a cut or a
+     * hold opens its own before laying.
+     */
+    private static void openChunks(ServerLevel level, BlockPos low, int wide, int deep) {
+        for (int cx = low.getX() >> 4; cx <= (low.getX() + wide) >> 4; cx++) {
+            for (int cz = low.getZ() >> 4; cz <= (low.getZ() + deep) >> 4; cz++) {
+                level.getChunk(cx, cz);
+            }
+        }
     }
 
     /**
