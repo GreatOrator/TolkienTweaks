@@ -869,8 +869,10 @@ public final class Sites extends SavedData {
      * The west row x 6,717 is the chasm lip: a 2-high parapet (y 182-183) open above, with the bridge mouth at
      * z -990..-988, 3 wide (stair cells y 182 facing west). North doorway in the wall row z -1040 (x 6,719..6,730,
      * air
-     * y 182..189, chisel jambs x 6,718 and 6,731, lintel y 190-191) onto the Dimrill Stair landing. Built by
-     * {@code build/tmp/make_moria_phase3.py}.
+     * y 182..189, chisel jambs x 6,718 and 6,731, lintel y 190-191) onto the Dimrill Stair landing. East doorway
+     * (24 December 2026) in the wall row x 6,754 for the exit {@link #MORIA_EXIT}: air z -987..-973, y 182..189
+     * (120 cells), chisel jambs z -988 and -972 (y 182..190), chisel lintel y 190 z -988..-972; cut by
+     * {@code build/tmp/make_dimrill_exit.py}. Built by {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_FIRST_HALL = "tolkienmobs:key_structures/moria_first_hall";
     /**
@@ -923,43 +925,40 @@ public final class Sites extends SavedData {
      * Tunnels are 8 high (air F+1..F+8, ceiling F+9), brick walls with chisel bands at F+4..F+5 and F+8..F+9,
      * brick and smooth floor; 6 blue braziers and 9 blue hanging clusters in the tunnels, 10 orange braziers
      * and 6 orange hanging clusters in the gate hall. Built by {@code build/tmp/make_moria_phase3.py}.
-     * 24 December 2026: the landing's north wall row z -1,055 carries the doorway of the exit
-     * ({@link #MORIA_EXIT}): air x 6,724..6,730, y 182..189, chisel jambs x 6,723 (y 182..189) and x 6,731
-     * (y 182..190), chisel lintel y 190; cut by {@code build/tmp/make_moria_exit.py}.
+     * 24 December 2026: the north wall row z -1,055 is solid again; the exit ({@link #MORIA_EXIT}) now opens
+     * through the First Hall east wall at x 6,754.
      */
     public static final String MORIA_DIMRILL_STAIR = "tolkienmobs:key_structures/moria_dimrill_stair";
     /**
-     * The exit north of the Dimrill landing (24 December 2026), built as the mock-up sheet
-     * docs/moria/mockup_exit.png renders it: the old-world exit (vestibule, curved stair, upper landing, rising
-     * tunnel, east mouth and open cutting) moved into our map. Sparse template 378 x 68 x 44 (x 6,723..7,100,
-     * y 181..248, z -1,086..-1,043; pin 6,723, 181, -1,086), 34,355 cells: 23,620 air, 8,414 dwarven stone,
-     * 686 bottom slabs, 624 bricks, 338 maple planks, 186 double slabs, 148 cobbled, 128 smooth, 35 chisel,
-     * 11 standing torches and 165 wall torches (all dwarven maple; wall torches facing north 79, south 77,
-     * west 7, east 2). It is the old exit's measured cells moved by old + (-7,025, +134, -10,114), with our
-     * doorway, tunnel extension, mouth and cutting ({@code build/tmp/make_moria_exit.py}, from
-     * {@code build/tmp/mockup_exit.py}). Moved straight to our bridge the old landing would sit on the chasm
-     * side and the old turn landing would reach inside the First Hall, so the exit hangs off the Dimrill
-     * landing's north wall and sits 3 rows further north. Entry: the doorway at z -1,055 (7 wide x 8 high, laid
-     * by moria_dimrill_stair), corridor x 6,724..6,730 z -1,061..-1,056 (floor 181 brick), vestibule
-     * x 6,724..6,735 z -1,076..-1,062 (floor 181 smooth with brick border, the old slab ring at y 182, two
-     * standing torches), curved stair: south flight x 6,732..6,735 (slab treads 183..186), turn landing 187
-     * round a rock plinth x 6,736..6,739 z -1,060..-1,044 (top 187, three cobble posts with standing torches),
-     * north flight x 6,740..6,745 (188..192), upper landing 192 (x 6,740..6,758, z -1,085..-1,066, four standing
-     * torches), two steps 193, 194 at x 6,756..6,762, cobble posts at the portal z -1,084 and -1,075, and wall
-     * torches on the stair well walls. Tunnel 6 wide (z -1,082..-1,077), 7 clear, floor 194 flat x 6,763..6,834
-     * then 1 per 4 east, 40 steps to floor 234 (x 6,991..6,994), maple plank strip on the north row, brick slab
-     * kerbs, a dwarven maple wall torch on each wall per step. Mouth x 6,995: floor block 235 (walk 236), air
-     * 236..242, chisel arch (jambs z -1,083 and -1,076 y 236..242, lintel y 243..244). Open cutting x 6,996..7,100:
-     * floor 235 brick with the maple strip, 10 wide at the first two rows x 6,996..6,997 with cobble posts
-     * (y 236..239) and standing torches (y 240), wall torches at y 239, and it runs only until it is out of the
-     * mountain: x 7,100 is the last column where the ground on either side (z -1,084..-1,075) still stands above
-     * the cut floor (236); at x 7,101 the hillside is level with the floor (235) and the bare slope runs on. The
-     * cutting is carved air only; its walls are the natural hillside. Rock and cobble shell round every carved
-     * room and tunnel cell; 59 wall torches hang on natural rock from x 6,950 east. The 3 old oak signs are left
-     * out. No cell stands on a listed cell of moria_dimrill_stair, moria_first_hall, moria_chasm or
-     * moria_durins_bridge. Built by {@code build/tmp/make_moria_exit.py}.
+     * The Dimrill exit (24 December 2026), refitted from the owner's cut piece {@code dimrill_exit.nbt} around
+     * the owner's coordinates 6,753.7, 182.0, -979.5 in the First Hall east wall. Sparse template 341 x 71 x 49
+     * (x 6,755..7,095, y 181..251, z -1,002..-954; pin 6,755, 181, -1,002), 39,224 cells: 17,929 air, 19,736
+     * dwarven stone, 687 bottom slabs, 65 double slabs, 308 bricks, 307 maple planks, 30 chisel, 24 cobbled,
+     * 8 orange crystal braziers, 2 standing torches and 128 wall torches (all dwarven maple: south 65, north 62,
+     * west 1). The owner's cut is kept as the hub in x 6,755..6,782, y 181..199, z -1,002..-955 (12,372 cells):
+     * entry landing floor 181 (x 6,755..6,762, z -987..-973, 8 clear, rock roof 190), curved stair (south
+     * flight x 6,759..6,761 z -978..-967, turn landing floor 186 walk 187 x 6,758..6,771 z -966..-955, north
+     * flight x 6,766..6,771, upper landing floor 191 walk 192 x 6,766..6,782 z -992..-977, rock roof 200), the
+     * owner's slabs, bricks, cobble posts (cobbled dwarven stone), 8 orange crystal braziers (x 6,765/6,772 at
+     * y 189/191/193, z -968/-972/-976; x 6,778 y 192 z -993/-988) and wall torch (6,763, 188, -966 facing west,
+     * dwarven maple); the owner's 16 vanilla cobblestone cells become cobbled dwarven stone and the 3 old double
+     * slabs in the cut stay double. Entry: the east doorway cut in {@link #MORIA_FIRST_HALL} at x 6,754 (air
+     * z -987..-973, y 182..189, 15 wide x 8 high; chisel jambs z -988/-972, lintel y 190). Portal steps
+     * x 6,783..6,788, z -993..-988 (six half-steps 192 -> 194.5 to the tunnel walk 195) through the cut's east
+     * face opening; tunnel 6 wide (z -993..-988), 7 clear, floor 194 flat x 6,789..6,860 with maple plank strip
+     * on the north row z -993, then 1 per 4 east, 44 steps to floor 238 (x 7,033..7,036), slab kerbs and
+     * double-slab risers, one dwarven maple wall torch pair per step, plus flat-tunnel and neck torches. Mouth
+     * x 7,037: floor block 239 (walk 240), air 240..246, chisel arch (jambs z -994/-987 y 240..246, lintel
+     * y 247..248 z -994..-987). Open cutting x 7,038..7,095: floor 239 brick with the maple strip, 10 wide at
+     * the first two rows x 7,038..7,039 (z -995..-986) with cobble posts (y 240..243) and standing torches
+     * (y 244), wall torches at y 243; it ends at x 7,095, the last column where the 10-wide band (z -995..-986)
+     * stands above the cut floor (ground 240; 239 flush at x 7,096, hillside out). Rock shell 5,657 cells round
+     * carved room and tunnel cells; cutting carved air only with the natural hillside as its walls. No cell
+     * stands on a listed cell of moria_dimrill_stair, moria_first_hall, moria_chasm or moria_durins_bridge. The
+     * old moria_exit template and the Dimrill stair doorway at z -1,055 are removed. Built by
+     * {@code build/tmp/make_dimrill_exit.py}.
      */
-    public static final String MORIA_EXIT = "tolkienmobs:key_structures/moria_exit";
+    public static final String MORIA_EXIT = "tolkienmobs:key_structures/dimrill_exit";
     /**
      * 24 Great West Cave (Phase 4, 23 December 2026): the cave north of the Road between the west gate and the
      * shaft, built exactly as the mock-up sheet docs/moria/mockup_cave24.png renders it. Sparse template
