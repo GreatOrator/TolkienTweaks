@@ -290,6 +290,10 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_EAST_STREET, new BlockPos(6606, 184, -936)),
             Map.entry(Sites.MORIA_SECOND_HALL, new BlockPos(6605, 183, -1042)),
             Map.entry(Sites.MORIA_CHASM, new BlockPos(6694, 30, -1070)),
+            // Cavern north of the chasm (24 December 2026): box x 6,641..6,777, y -60..241, z -1,330..-1,070,
+            // size 137 x 302 x 261, pin its north-west bottom corner 6,641, -60, -1,330. Its mouth at z -1,070 is
+            // the chasm's last crack section (z -1,069); it raises on approach to the north crack.
+            Map.entry(Sites.MORIA_NORTH_CAVERN, new BlockPos(6641, -60, -1330)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
             Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),

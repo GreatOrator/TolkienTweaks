@@ -859,6 +859,32 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_CHASM = "tolkienmobs:key_structures/moria_chasm";
     /**
+     * The cavern north of the chasm (24 December 2026), idea 1 enlarged with the north end broken up. Sparse
+     * template 137 x 302 x 261 (x 6,641..6,777, y -60..241, z -1,330..-1,070; pin 6,641, -60, -1,330),
+     * 3,674,972 cells: 3,515,274 air and 159,698 raw rock (cobbled dwarven stone 79,943, dwarven stone
+     * 39,440, mossy cobbled dwarven stone 20,387, cracked dwarven stone bricks 19,928). The north end of the
+     * chasm's north crack (its last row is z -1,069, x 6,696..6,723, 28 wide, floor y 38..43, arch to y 240)
+     * opens into this cavern at z -1,070: the mouth is the exact crack section (5,252 air cells, checked cell
+     * for cell against the chasm at z -1,069, 0 differences; the chasm lists no cells at z -1,070, so the two
+     * templates share 0 cells). The throat flares from 28 wide to full width (half-width 68, about 136 wide)
+     * in 46 blocks, the roof comes down from the crack arch to the cavern dome over 40 blocks. The floor
+     * starts on the crack floor per column and drops north in two shelves (0.545 at k 18, 0.75 at k 38, 1.0
+     * at k 58) into a bowl: basin near y -60 under the middle (floor y -59..80, median -37), rim climbing to
+     * the walls. The side walls lean out from 58% of the width at the bowl floor to full width at a third of
+     * the height, then lean in to the dome (about y 160 at the centre, 240 only at the mouth arch). The north
+     * end is not a smooth wall: three alcoves reach north (x 6,678 +22, x 6,712 +32, x 6,746 +28 blocks past
+     * the ellipse end, reaching z -1,330) with buttresses drawn south between them (x 6,694, 6,729, 6,763,
+     * cutting back to z -1,289), a longer dome radius north and extra roof noise there. Eight rock pillars
+     * left standing: (6,687, -1,160) r 4.6, (6,735, -1,184) r 5.4, (6,727, -1,124) r 3.4, (6,668, -1,218)
+     * r 4.2, (6,750, -1,246) r 5.0, (6,698, -1,270) r 3.8, (6,722, -1,304) r 4.6, (6,682, -1,288) r 4.0.
+     * Raw rock floor and one-cell raw rock skin on every air face (the chasm raw_rock hash). No stairs, paths
+     * or light. Built by {@code build/tmp/make_north_cavern.py} from the design carver
+     * {@code build/tmp/carve_north_cavern.py}. The template is large (about 18 MB, 3.67 M listed cells): its
+     * first raise opens the footprint's chunks and places every cell in one go, so expect a long pause on the
+     * approach to the north crack.
+     */
+    public static final String MORIA_NORTH_CAVERN = "tolkienmobs:key_structures/moria_north_cavern";
+    /**
      * Durin's Bridge 6 (Phase 3; reworked 22 December 2026 after the old chasm reference into a thin arched
      * bridge): sparse template 14 x 7 x 5 (x 6,703..6,716, y 176..182, z -991..-987; pin 6,703, 176, -991).
      * A 3-wide deck at y 182 (top 183) across the rift on z -990..-988, chisel edge rows z -990 and -988 and
@@ -1718,7 +1744,7 @@ public final class Sites extends SavedData {
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
@@ -1804,7 +1830,7 @@ public final class Sites extends SavedData {
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
