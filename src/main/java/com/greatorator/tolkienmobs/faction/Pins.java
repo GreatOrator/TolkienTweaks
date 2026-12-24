@@ -262,8 +262,9 @@ public final class Pins extends SavedData {
             // north-west bottom corner; boxes and contents are in the Sites constants. Pins: City Gate 11 hall
             // 6,433, 179, -801; King's Road 6,491, 184, -793; middle street 6,491, 152, -793; lower street
             // 6,491, 120, -793; avenue 6,563, 119, -793; stair shaft A 6,587, 119, -771; King's Hall 6,493,
-            // 147, -867; Armouries 6,511, 131, -927; Balin's Tomb 6,507, 171, -771 (the owner's own tomb,
-            // turned and re-paletted, in place of the old Chamber of Mazarbul, 23 December 2026).
+            // 147, -867; Armouries 6,511, 131, -927; Balin's Tomb 6,507, -64, -771 (the owner's own tomb,
+            // turned and re-paletted, in place of the old Chamber of Mazarbul, 23 December 2026; its well
+            // opening runs down to bedrock, 24 December 2026, so the pin is the shaft foot at -64).
             Map.entry(Sites.MORIA_CITY_GATE_HALL, new BlockPos(6433, 179, -801)),
             Map.entry(Sites.MORIA_KINGS_ROAD, new BlockPos(6491, 184, -793)),
             Map.entry(Sites.MORIA_STREET_MIDDLE, new BlockPos(6491, 152, -793)),
@@ -272,7 +273,7 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_STAIR_SHAFT_A, new BlockPos(6587, 119, -771)),
             Map.entry(Sites.MORIA_KINGS_HALL, new BlockPos(6493, 147, -867)),
             Map.entry(Sites.MORIA_ARMOURIES, new BlockPos(6511, 131, -927)),
-            Map.entry(Sites.MORIA_BALINS_TOMB, new BlockPos(6507, 171, -771)),
+            Map.entry(Sites.MORIA_BALINS_TOMB, new BlockPos(6507, -64, -771)),
             // The Moria Phase 3 east end (22 December 2026; reworked 64 north with a natural rift and the old
             // east gate design; owner fixes 22 December 2026; gate hall and bridge reworked again the same day
             // after the owner's old east gate and chasm screenshots: the gate hall is one tall full-width hall

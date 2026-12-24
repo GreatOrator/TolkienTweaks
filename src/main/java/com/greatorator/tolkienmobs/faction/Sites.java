@@ -777,12 +777,16 @@ public final class Sites extends SavedData {
     /**
      * Balin's Tomb (23 December 2026), south of King's Road in place of the old Chamber of Mazarbul: the owner's
      * own tomb structure, turned 90 degrees so its front (the oak planks) faces north, and re-paletted block by
-     * block into the Moria set. Sparse template 32 x 20 x 50 (x 6,507..6,538, y 171..190, z -771..-722; pin
-     * 6,507, 171, -771), 18,791 cells: 10,054 air, 6,997 dwarven stone, 944 brick (152 where the vanilla
-     * bookshelves stood and 792 in the old passage), 217 cobbled, 205 slab dwarven stone bricks, 118 chiseled
-     * (the tomb lid, the door frames and the threshold), 12 cobbled stairs, 66 brick stairs (the passage's), 61 cobbled slabs, 29 lava, 22 blue
+     * block into the Moria set. Sparse template 32 x 255 x 50 (x 6,507..6,538, y -64..190, z -771..-722; pin
+     * 6,507, -64, -771), 21,623 cells: 10,128 air, 6,997 dwarven stone, 3,154 brick (152 where the vanilla
+     * bookshelves stood, 792 in the old passage and 2,210 lining the well shaft), 217 cobbled, 205 slab dwarven
+     * stone bricks, 268 chiseled (52 the tomb lid, door frames and threshold, 66 the passage and 150 the well's
+     * chisel bands), 12 cobbled stairs, 66 brick stairs (the passage's), 61 cobbled slabs, 29 lava, 22 blue
      * crystal braziers, 22 cobbled walls, 16 morguliron bars (for the 16 glass blocks over the lava slot), 16
-     * blue hanging crystal clusters and 12 smooth slabs. Room 32 x 14 x 39 (x 6,507..6,538, floor 172 (walk
+     * blue hanging crystal clusters, 12 smooth slabs and 2 bedrock. The well (24 December 2026): the owner's
+     * 2 x 1 opening in the floor at x 6,522..6,523, z -730 runs down to bedrock, air y -63..172 (470 cells),
+     * lined with dwarven stone bricks x 6,521..6,524, z -731..-729 with a chisel band every 16 blocks
+     * (y -64, -48, ..., 160) and bedrock at y -64. Room 32 x 14 x 39 (x 6,507..6,538, floor 172 (walk
      * 173), front face z -760, z -760..-722), open to natural rock above the vault ribs; 6-wide front doorway
      * x 6,520..6,525 (air y 173..178, 179 in the middle four), the porch behind it 4 wide, the door frames at
      * x 6,519 and 6,526, the hall 20 wide with the library shelves along both side walls and the tomb on the
@@ -925,18 +929,20 @@ public final class Sites extends SavedData {
      * 24 Great West Cave (Phase 4, 23 December 2026): the cave north of the Road between the west gate and the
      * shaft, built exactly as the mock-up sheet docs/moria/mockup_cave24.png renders it. Sparse template
      * 84 x 101 x 73 (x 6,128..6,211, y 147..247, z -514..-442; pin 6,128, 147, -514; centre 6,170, 147, -478),
-     * 280,689 cells: 216,200 air cells (the carved cave and the Road's tunnel ends), the placed cells, and the raw
+     * 280,786 cells: 215,794 air cells (the carved cave and the Road's tunnel ends), the placed cells, and the raw
      * rock cells that touch carved air (their visible face; rock no carved cell touches stays the natural mountain).
      * Read straight from the mock-up model by {@code build/tmp/make_moria_cave24.py}: rough floor noise 1..3
      * either way; rough roof noise 1..3 either way from z -443 north and rock knobs of 1..3 blocks into the cave on
-     * the walls here and there (the Road rows and its south wall, the ledge rows z -442..-449, the island and its
-     * crystal mound, the hole ring, the bridge and the braziers are kept as they are); raw, cobbled and mossy rock
-     * walls near the floor; ore ammolite specks in the walls and the
-     * island; a dressed south wall around the mouth (smooth plinth rows 1..2, brick face with chisel pilasters
+     * the walls here and there (the Road rows and its south wall, the ledge rows z -442..-449, the island, the
+     * hole ring, the bridge and the braziers are kept as they are); raw, cobbled and mossy rock walls near the
+     * floor; mithril ore (ore_mithril, 24 December 2026, in place of all ammolite): a curved pillar of 613 ore
+     * cells (x 6,173..6,180, y 179..240, z -484..-478; 15-cell base in the island top, 8-cell top in the roof),
+     * bowing about 5 blocks east and north at its bend, plus 345 scattered ore cells in the island's sides and
+     * top, the walls, the roof and a 7-cell vein on the west wall; a dressed south wall around the mouth (smooth plinth rows 1..2, brick face with chisel pilasters
      * rows 3..10, chisel band rows 11..12, raw rock above) open x 6,141..6,198; the Road ledge open to the cave
      * there behind a 1-block chisel kerb at z -448 with gaps x 6,143..6,145, 6,169..6,171 and 6,195..6,197; a
      * 4-wide bridge x 6,173..6,176 over the 31-deep hole (chisel deck, brick under it, chisel brackets); the
-     * ammolite island and its crystal mound; 5 blue crystal braziers. The template owns the Road's stretch
+     * island and its mithril ore pillar; 5 blue crystal braziers. The template owns the Road's stretch
      * x 6,128..6,211, z -448..-442: {@link #MORIA_ROAD_A1} ends at 6,127 and {@link #MORIA_ROAD_A3} starts at
      * 6,212. The cave is raw rock all round: no dressing, no plinth, laid on the pin.
      */
@@ -980,11 +986,11 @@ public final class Sites extends SavedData {
      * Mine A (Phase 4, 23 December 2026): the rough cave tunnel 192 long above the Stairs, x 6,038..6,229,
      * floor 232. Sparse template 192 x 13 x 16 (x 6,038..6,229, y 232..244, z -556..-541; pin 6,038, 232,
      * -556; centre 6,134, 232, -548), 30,065 cells: 14,717 air, 6,003 cobbled, 5,048 mossy cobbled, 2,057 raw
-     * rock faces, 1,782 brick, 405 chisel, 47 ore ammolite, 6 blue crystal braziers. A winding tunnel 9..14 wide
+     * rock faces, 1,782 brick, 405 chisel, 47 ore mithril, 6 blue crystal braziers. A winding tunnel 9..14 wide
      * (mostly 10..14, average 12.2) and 4..9 high (roof top 236..241): the centre wanders +-1.5 in z, the half
      * width is 5.7 +-1.6, an arched vault with roof noise +-1 and rock knobs 1..2 lower, walls that step in 0..2
      * per block of height, plain 12 wide and 8 high in the last 10 blocks at both mouths; raw, cobbled and mossy
-     * rock walls and roof, brick floor with cobble; ammolite in the low walls and a little in the roof; chisel
+     * rock walls and roof, brick floor with cobble; mithril ore in the low walls and a little in the roof; chisel
      * frames every 16 (x 6,042..6,222 step 16) fitted to the rock opening (floor strip, posts, roof beam over
      * the local roof); blue braziers on the north side of every other frame (x 6,042, 6,074, 6,106, 6,138,
      * 6,170, 6,202). West mouth opens from the Stairs top landing (x 6,038, z -548..-547, y 233..239); north
@@ -1001,10 +1007,10 @@ public final class Sites extends SavedData {
      * Mine B (Phase 4, 23 December 2026): the middle mine, a winding cave tunnel like Mine A, x 6,080..6,236,
      * z -586..-571, floor 220. Sparse template 159 x 22 x 32 (x 6,079..6,237, y 220..241, z -586..-555; pin
      * 6,079, 220, -586), 27,365 cells: 12,778 air, 5,541 cobbled, 5,184 mossy cobbled, 1,911 raw rock faces,
-     * 1,392 brick, 500 chisel, 54 ore ammolite, 5 blue crystal braziers. A winding tunnel 8..14 wide and 4..10
+     * 1,392 brick, 500 chisel, 54 ore mithril, 5 blue crystal braziers. A winding tunnel 8..14 wide and 4..10
      * high (the cave shape of Mine A: centre wanders +-1.5 in z, half width 5.7 +-1.6, an arched vault with
      * noise and rock knobs, walls that step in and out), closed by a rock column at each end; raw, cobbled and
-     * mossy rock walls and roof, brick floor with cobble; ammolite in the low walls and a little in the roof;
+     * mossy rock walls and roof, brick floor with cobble; mithril ore in the low walls and a little in the roof;
      * chisel frames every 16 (x 6,084..6,228) fitted to the rock opening; blue braziers on the north side of
      * every other frame (x 6,084, 6,116, 6,148, 6,180, 6,212). Its north wall is opened at x 6,085..6,090,
      * y 221..226 to dead end 2, its south side at x 6,140..6,147 to the stair down from Mine A and its north
@@ -1020,9 +1026,9 @@ public final class Sites extends SavedData {
      * Mine C (Phase 4, 23 December 2026): the lowest mine, a winding cave tunnel like Mine A and Mine B,
      * x 6,110..6,240, z -616..-601, floor 208. Sparse template 133 x 22 x 31 (x 6,109..6,241, y 208..229,
      * z -616..-586; pin 6,109, 208, -616), 23,316 cells: 10,722 air, 4,735 cobbled, 4,567 mossy cobbled,
-     * 1,628 raw rock faces, 1,246 brick, 378 chisel, 36 ore ammolite, 4 blue crystal braziers. A winding tunnel
+     * 1,628 raw rock faces, 1,246 brick, 378 chisel, 36 ore mithril, 4 blue crystal braziers. A winding tunnel
      * 8..14 wide and 4..10 high (the cave shape of Mine A), closed by a rock column at each end; raw, cobbled
-     * and mossy rock walls and roof, brick floor with cobble; ammolite in the low walls and a little in the
+     * and mossy rock walls and roof, brick floor with cobble; mithril ore in the low walls and a little in the
      * roof; chisel frames every 16 (x 6,114..6,226) fitted to the rock opening; blue braziers on the north
      * side of every other frame (x 6,114, 6,146, 6,178, 6,210). Its north wall is opened at x 6,150..6,155,
      * y 209..214 to dead end 3, its south wall at x 6,200..6,205, y 209..214 to dead end 5, and its south side
@@ -1038,7 +1044,7 @@ public final class Sites extends SavedData {
      * Dead end 1 (Phase 4, 23 December 2026): the blind tunnel north off Mine A, x 6,085..6,090, z -570..-555,
      * floor 232, ceiling 239 (7 clear). Sparse template 8 x 8 x 15 (x 6,084..6,091, y 232..239, z -571..-557;
      * pin 6,084, 232, -571), 876 cells: 504 air, 187 raw rock faces, 67 cobbled, 67 brick, 43 mossy cobbled, 8
-     * ore ammolite; raw rock walls and roof, brick floor. Its door through Mine A's north wall (x 6,085..6,090,
+     * ore mithril; raw rock walls and roof, brick floor. Its door through Mine A's north wall (x 6,085..6,090,
      * z -555..-554, y 233..238) is laid by moria_mine_a. Built by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_DEAD_END_1 = "tolkienmobs:key_structures/moria_mine_dead_end_1";
@@ -1057,7 +1063,7 @@ public final class Sites extends SavedData {
      * Dead end 3 (Phase 4, 23 December 2026): the blind tunnel north off Mine C, x 6,150..6,155, z -630..-615,
      * floor 208, ceiling 215 (7 clear). Sparse template 8 x 8 x 15 (x 6,149..6,156, y 208..215, z -631..-617;
      * pin 6,149, 208, -631), 876 cells: 504 air, 140 raw rock faces, 115 mossy cobbled, 72 brick, 44 cobbled, 1
-     * ore ammolite; raw rock walls and roof, brick floor. Its door through Mine C's north wall (x 6,150..6,155,
+     * ore mithril; raw rock walls and roof, brick floor. Its door through Mine C's north wall (x 6,150..6,155,
      * z -615..-614, y 209..214; both rows lie in Mine C's box) is laid by moria_mine_c. Built by
      * {@code build/tmp/make_moria_phase4.py}.
      */
@@ -1067,7 +1073,7 @@ public final class Sites extends SavedData {
      * Dead end 4 (Phase 4, 23 December 2026): the blind tunnel south off Mine A, x 6,070..6,075, z -542..-535,
      * floor 232, ceiling 239 (7 clear). Sparse template 8 x 8 x 7 (x 6,069..6,076, y 232..239, z -540..-534;
      * pin 6,069, 232, -540), 396 cells: 216 air, 77 raw rock faces, 42 cobbled, 30 brick, 29 mossy cobbled, 2
-     * ore ammolite; raw rock walls and roof, brick floor. Its door through Mine A's south wall (x 6,070..6,075,
+     * ore mithril; raw rock walls and roof, brick floor. Its door through Mine A's south wall (x 6,070..6,075,
      * z -543..-541, y 233..238) is laid by moria_mine_a. Built by {@code build/tmp/make_moria_phase4.py}.
      */
     public static final String MORIA_MINE_DEAD_END_4 = "tolkienmobs:key_structures/moria_mine_dead_end_4";
@@ -1076,7 +1082,7 @@ public final class Sites extends SavedData {
      * Dead end 5 (Phase 4, 23 December 2026): the blind tunnel south off Mine C, x 6,200..6,205, z -602..-595,
      * floor 208, ceiling 215 (7 clear). Sparse template 8 x 8 x 7 (x 6,199..6,206, y 208..215, z -600..-594;
      * pin 6,199, 208, -600), 396 cells: 216 air, 69 raw rock faces, 51 cobbled, 33 mossy cobbled, 25 brick, 2
-     * ore ammolite; raw rock walls and roof, brick floor. Its door through Mine C's south wall (x 6,200..6,205,
+     * ore mithril; raw rock walls and roof, brick floor. Its door through Mine C's south wall (x 6,200..6,205,
      * z -603..-602, y 209..214; both rows lie in Mine C's box) is laid by moria_mine_c. Built by
      * {@code build/tmp/make_moria_phase4.py}.
      */
@@ -1194,8 +1200,9 @@ public final class Sites extends SavedData {
      * 15 Great Gallery (Phase 4, 23 December 2026): the long gallery on the high ground south of the shaft,
      * x 6,240..6,319, z -612..-589 (80 x 24), floor 268 smooth, ceiling 283 brick, 15 high. Sparse template
      * 82 x 27 x 26 (x 6,239..6,320, y 268..294, z -613..-588; pin 6,239, 268, -613; centre 6,280, 268, -600),
-     * 35,148 cells: 26,367 air, 5,755 brick, 2,410 smooth, 443 chisel, 98 block ammolite, 64 raw rock faces, 11
-     * blue crystal braziers. West wall face x 6,240 is the mirror wall: block ammolite panels x 6,240,
+     * 35,148 cells: 26,367 air, 5,755 brick, 2,410 smooth, 443 chisel, 98 ore mithril, 64 raw rock faces, 11
+     * blue crystal braziers. West wall face x 6,240 is the mirror wall: mithril ore panels (in place of the
+     * ammolite blocks, 24 December 2026) x 6,240,
      * y 272..278, z -607..-594 in a smooth frame (y 271 and 279, z -608 and -593), chisel columns z -611 and
      * -589 (y 269..282) and chisel rows y 269 and 282 (z -610..-591). Nine pairs of 2 x 2 piers at x 6,248,
      * 6,256, 6,264, 6,272, 6,280, 6,288, 6,296, 6,304 and 6,312, z -607..-606 and -595..-594: chisel base
