@@ -291,6 +291,10 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
             Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),
+            // The exit north of the Dimrill landing (24 December 2026): box x 6,723..7,100, y 181..248,
+            // z -1,086..-1,043, pin its north-west bottom corner 6,723, 181, -1,086. The doorway cut in the
+            // landing's north wall (z -1,055) is carried by moria_dimrill_stair itself.
+            Map.entry(Sites.MORIA_EXIT, new BlockPos(6723, 181, -1086)),
             // 24 Great West Cave (Phase 4, 23 December 2026): the cave north of the Road as docs/moria/
             // mockup_cave24.png renders it, box x 6,128..6,211, y 147..247, z -514..-442, pin its north-west
             // bottom corner 6,128, 147, -514, centre 6,170, 147, -478; the cave owns the Road stretch between.

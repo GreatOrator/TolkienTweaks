@@ -923,8 +923,43 @@ public final class Sites extends SavedData {
      * Tunnels are 8 high (air F+1..F+8, ceiling F+9), brick walls with chisel bands at F+4..F+5 and F+8..F+9,
      * brick and smooth floor; 6 blue braziers and 9 blue hanging clusters in the tunnels, 10 orange braziers
      * and 6 orange hanging clusters in the gate hall. Built by {@code build/tmp/make_moria_phase3.py}.
+     * 24 December 2026: the landing's north wall row z -1,055 carries the doorway of the exit
+     * ({@link #MORIA_EXIT}): air x 6,724..6,730, y 182..189, chisel jambs x 6,723 (y 182..189) and x 6,731
+     * (y 182..190), chisel lintel y 190; cut by {@code build/tmp/make_moria_exit.py}.
      */
     public static final String MORIA_DIMRILL_STAIR = "tolkienmobs:key_structures/moria_dimrill_stair";
+    /**
+     * The exit north of the Dimrill landing (24 December 2026), built as the mock-up sheet
+     * docs/moria/mockup_exit.png renders it: the old-world exit (vestibule, curved stair, upper landing, rising
+     * tunnel, east mouth and open cutting) moved into our map. Sparse template 378 x 68 x 44 (x 6,723..7,100,
+     * y 181..248, z -1,086..-1,043; pin 6,723, 181, -1,086), 34,355 cells: 23,620 air, 8,414 dwarven stone,
+     * 686 bottom slabs, 624 bricks, 338 maple planks, 186 double slabs, 148 cobbled, 128 smooth, 35 chisel,
+     * 11 standing torches and 165 wall torches (all dwarven maple; wall torches facing north 79, south 77,
+     * west 7, east 2). It is the old exit's measured cells moved by old + (-7,025, +134, -10,114), with our
+     * doorway, tunnel extension, mouth and cutting ({@code build/tmp/make_moria_exit.py}, from
+     * {@code build/tmp/mockup_exit.py}). Moved straight to our bridge the old landing would sit on the chasm
+     * side and the old turn landing would reach inside the First Hall, so the exit hangs off the Dimrill
+     * landing's north wall and sits 3 rows further north. Entry: the doorway at z -1,055 (7 wide x 8 high, laid
+     * by moria_dimrill_stair), corridor x 6,724..6,730 z -1,061..-1,056 (floor 181 brick), vestibule
+     * x 6,724..6,735 z -1,076..-1,062 (floor 181 smooth with brick border, the old slab ring at y 182, two
+     * standing torches), curved stair: south flight x 6,732..6,735 (slab treads 183..186), turn landing 187
+     * round a rock plinth x 6,736..6,739 z -1,060..-1,044 (top 187, three cobble posts with standing torches),
+     * north flight x 6,740..6,745 (188..192), upper landing 192 (x 6,740..6,758, z -1,085..-1,066, four standing
+     * torches), two steps 193, 194 at x 6,756..6,762, cobble posts at the portal z -1,084 and -1,075, and wall
+     * torches on the stair well walls. Tunnel 6 wide (z -1,082..-1,077), 7 clear, floor 194 flat x 6,763..6,834
+     * then 1 per 4 east, 40 steps to floor 234 (x 6,991..6,994), maple plank strip on the north row, brick slab
+     * kerbs, a dwarven maple wall torch on each wall per step. Mouth x 6,995: floor block 235 (walk 236), air
+     * 236..242, chisel arch (jambs z -1,083 and -1,076 y 236..242, lintel y 243..244). Open cutting x 6,996..7,100:
+     * floor 235 brick with the maple strip, 10 wide at the first two rows x 6,996..6,997 with cobble posts
+     * (y 236..239) and standing torches (y 240), wall torches at y 239, and it runs only until it is out of the
+     * mountain: x 7,100 is the last column where the ground on either side (z -1,084..-1,075) still stands above
+     * the cut floor (236); at x 7,101 the hillside is level with the floor (235) and the bare slope runs on. The
+     * cutting is carved air only; its walls are the natural hillside. Rock and cobble shell round every carved
+     * room and tunnel cell; 59 wall torches hang on natural rock from x 6,950 east. The 3 old oak signs are left
+     * out. No cell stands on a listed cell of moria_dimrill_stair, moria_first_hall, moria_chasm or
+     * moria_durins_bridge. Built by {@code build/tmp/make_moria_exit.py}.
+     */
+    public static final String MORIA_EXIT = "tolkienmobs:key_structures/moria_exit";
     /**
      * 24 Great West Cave (Phase 4, 23 December 2026): the cave north of the Road between the west gate and the
      * shaft, built exactly as the mock-up sheet docs/moria/mockup_cave24.png renders it. Sparse template
@@ -1644,7 +1679,7 @@ public final class Sites extends SavedData {
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_GREAT_WEST_CAVE,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
@@ -1730,7 +1765,7 @@ public final class Sites extends SavedData {
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_GREAT_WEST_CAVE,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
