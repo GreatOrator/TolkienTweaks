@@ -1200,9 +1200,10 @@ public final class Sites extends SavedData {
      * 15 Great Gallery (Phase 4, 23 December 2026): the long gallery on the high ground south of the shaft,
      * x 6,240..6,319, z -612..-589 (80 x 24), floor 268 smooth, ceiling 283 brick, 15 high. Sparse template
      * 82 x 27 x 26 (x 6,239..6,320, y 268..294, z -613..-588; pin 6,239, 268, -613; centre 6,280, 268, -600),
-     * 35,148 cells: 26,367 air, 5,755 brick, 2,410 smooth, 443 chisel, 98 ore mithril, 64 raw rock faces, 11
-     * blue crystal braziers. West wall face x 6,240 is the mirror wall: mithril ore panels (in place of the
-     * ammolite blocks, 24 December 2026) x 6,240,
+     * 35,148 cells: 26,367 air, 5,755 brick, 2,410 smooth, 443 chisel, 98 block mithril, 64 raw rock faces, 11
+     * blue crystal braziers. West wall face x 6,240 is the mirror wall: polished mithril block panels
+     * (block_mithril, in place of the ammolite blocks, 24 December 2026; the owner's choice, mithril being the
+     * metal such mirrors were made of) x 6,240,
      * y 272..278, z -607..-594 in a smooth frame (y 271 and 279, z -608 and -593), chisel columns z -611 and
      * -589 (y 269..282) and chisel rows y 269 and 282 (z -610..-591). Nine pairs of 2 x 2 piers at x 6,248,
      * 6,256, 6,264, 6,272, 6,280, 6,288, 6,296, 6,304 and 6,312, z -607..-606 and -595..-594: chisel base
