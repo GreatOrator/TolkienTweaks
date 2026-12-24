@@ -828,8 +828,9 @@ public final class Sites extends SavedData {
     public static final String MORIA_SECOND_HALL = "tolkienmobs:key_structures/moria_second_hall";
     /**
      * The chasm 8 (Phase 3; owner rework 22 December 2026: walls flush with the hall lips, the rock under the
-     * halls cut back in a wave, 16 longer each way with the crack carried on in the walls): sparse template
-     * 33 x 217 x 138 (x 6,694..6,726, y 30..246, z -1058..-921; pin 6,694, 30, -1058). A natural rift carved in
+     * halls cut back in a wave, 16 longer each way with the crack carried on in the walls; 24 December 2026:
+     * box extended to z -1,070..-909 with the wall cracks, their downward continuation and the rope bridge):
+     * sparse template 33 x 217 x 162 (x 6,694..6,726, y 30..246, z -1,070..-909; pin 6,694, 30, -1,070). A natural rift carved in
      * the raw rock: between the halls (z -1041..-938) the void is a full 14-wide slot (x 6,703..6,716) flush
      * against the hall lip rows x 6,702 and 6,717, floor to vault every row; in z -1039..-940 the rock under
      * the hall floors is cut back in a wave, up to 7 columns each side (west to x 6,696 under the Second Hall
@@ -844,7 +845,16 @@ public final class Sites extends SavedData {
      * every face of every carved column; the closed north end at z -1042 is a listed raw rock wall from y 181
      * to 246 (the corridor's south wall there is left to the chasm); no light. The cells of the bridge box
      * (x 6,703..6,716, y 176..182, z -991..-987) are owned by the bridge template (its 3-wide deck lies on
-     * z -990..-988 and the rest of the box is listed air). Built by
+     * z -990..-988 and the rest of the box is listed air). 24 December 2026, owner-approved wall cracks and
+     * their downward continuation, written into the template the same day: the north crack (10 wide at the
+     * face z -1042, x 6,705..6,714, widening to 28 wide at z -1,069, through the Dimrill vestibule and its
+     * back wall z -1055), the south crack (14 wide at the face z -937, closing to 1 wide at z -910) with its
+     * new masonry wall across the old opening (raw rock pattern copied from the cap face), both carried down
+     * as a slot of their base-row width from y 181 to the chasm bottom (floor y 33..44, raw rock floor and
+     * one-cell raw rock skin like the rest of the chasm bottom), and the owner's rope bridge across the north
+     * crack (135 cells, x 6,701..6,719, y 179..185, z -1,051..-1,045: dark oak log deck and posts, oak fence
+     * rails, dark oak and spruce slabs). The vestibule cells in that box (floor, air, wall) are listed by this
+     * template, not by the Dimrill stair. Built by
      * {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_CHASM = "tolkienmobs:key_structures/moria_chasm";

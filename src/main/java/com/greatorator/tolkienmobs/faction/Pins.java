@@ -283,11 +283,13 @@ public final class Pins extends SavedData {
             // bridge): the east street, Second Hall 7, the chasm 8, Durin's Bridge 6, First Hall 5 and the
             // Dimrill Stair with the gate hall to the built east gate. Six sparse templates, each pinned on
             // its north-west bottom corner; boxes and contents are in the Sites constants. Pins: east street
-            // 6,606, 184, -936; Second Hall 6,605, 183, -1042; chasm 6,694, 30, -1058; Durin's Bridge 6,703,
+            // 6,606, 184, -936; Second Hall 6,605, 183, -1042; chasm 6,694, 30, -1,070 (box extended 24 December
+            // 2026 from z -1,058..-921 to carry the wall cracks' downward continuation to the chasm bottom, the
+            // south new wall and the owner's rope bridge); Durin's Bridge 6,703,
             // 176, -991; First Hall 6,717, 181, -1040; Dimrill Stair 6,564, 181, -1055 (west edge moved for the v5 hall).
             Map.entry(Sites.MORIA_EAST_STREET, new BlockPos(6606, 184, -936)),
             Map.entry(Sites.MORIA_SECOND_HALL, new BlockPos(6605, 183, -1042)),
-            Map.entry(Sites.MORIA_CHASM, new BlockPos(6694, 30, -1058)),
+            Map.entry(Sites.MORIA_CHASM, new BlockPos(6694, 30, -1070)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
             Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),
