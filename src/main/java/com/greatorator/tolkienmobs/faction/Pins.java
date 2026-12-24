@@ -292,10 +292,10 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
             Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),
             // The Dimrill exit (24 December 2026), refitted from the owner's cut piece dimrill_exit.nbt in the
-            // First Hall east wall around 6,753.7, 182.0, -979.5: box x 6,755..7,095, y 181..251, z -1,002..-954,
-            // pin its north-west bottom corner 6,755, 181, -1,002. The east doorway cut in the First Hall wall
-            // row x 6,754 (z -987..-973, y 182..189) is carried by moria_first_hall itself.
-            Map.entry(Sites.MORIA_EXIT, new BlockPos(6755, 181, -1002)),
+            // First Hall east wall around 6,753.7, 182.0, -979.5: box x 6,754..7,095, y 181..251, z -1,002..-954,
+            // pin its north-west bottom corner 6,754, 181, -1,002. The wall row x 6,754, one block behind the
+            // placed structure, is the owner's arched doorway face, carried by moria_first_hall too.
+            Map.entry(Sites.MORIA_EXIT, new BlockPos(6754, 181, -1002)),
             // 24 Great West Cave (Phase 4, 23 December 2026): the cave north of the Road as docs/moria/
             // mockup_cave24.png renders it, box x 6,128..6,211, y 147..247, z -514..-442, pin its north-west
             // bottom corner 6,128, 147, -514, centre 6,170, 147, -478; the cave owns the Road stretch between.

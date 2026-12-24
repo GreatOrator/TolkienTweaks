@@ -870,9 +870,16 @@ public final class Sites extends SavedData {
      * z -990..-988, 3 wide (stair cells y 182 facing west). North doorway in the wall row z -1040 (x 6,719..6,730,
      * air
      * y 182..189, chisel jambs x 6,718 and 6,731, lintel y 190-191) onto the Dimrill Stair landing. East doorway
-     * (24 December 2026) in the wall row x 6,754 for the exit {@link #MORIA_EXIT}: air z -987..-973, y 182..189
-     * (120 cells), chisel jambs z -988 and -972 (y 182..190), chisel lintel y 190 z -988..-972; cut by
-     * {@code build/tmp/make_dimrill_exit.py}. Built by {@code build/tmp/make_moria_phase3.py}.
+     * (24 December 2026) in the wall row x 6,754 for the exit {@link #MORIA_EXIT}, arched by the owner in
+     * Chapter 2: opening air z -986..-974 y 182..184 (13 wide; dwarven stone at z -987 y 182..185 and z -973
+     * y 182..184), z -986..-973 y 185 (14 wide), z -987..-973 y 186..187 (15 wide, y 187 the chisel row); stone
+     * teeth at y 188 (z -987, -979, -976, -973); stone band y 189 z -987..-973 with two gaps (z -985, -983);
+     * chisel jambs z -988 and -972; chisel lintel y 190..192 (y 190 chisel with chiseled stair tops facing east
+     * at z -985, -983, -977, -975 and dwarven stone at z -984, -976; y 191 chiseled bricks at z -986, -982,
+     * -978, -974 with stair tops at z -984, -976; y 192 chiseled bricks at z -985, -983, -977, -975). The same
+     * 187 cells (x 6,754, y 182..192, z -988..-972) are carried by {@link #MORIA_EXIT}; written by
+     * {@code build/tmp/make_dimrill_exit.py} and updated by {@code build/tmp/apply_dimrill_owner_edits.py}.
+     * Built by {@code build/tmp/make_moria_phase3.py}.
      */
     public static final String MORIA_FIRST_HALL = "tolkienmobs:key_structures/moria_first_hall";
     /**
@@ -931,32 +938,48 @@ public final class Sites extends SavedData {
     public static final String MORIA_DIMRILL_STAIR = "tolkienmobs:key_structures/moria_dimrill_stair";
     /**
      * The Dimrill exit (24 December 2026), refitted from the owner's cut piece {@code dimrill_exit.nbt} around
-     * the owner's coordinates 6,753.7, 182.0, -979.5 in the First Hall east wall. Sparse template 341 x 71 x 49
-     * (x 6,755..7,095, y 181..251, z -1,002..-954; pin 6,755, 181, -1,002), 39,224 cells: 17,929 air, 19,736
-     * dwarven stone, 687 bottom slabs, 65 double slabs, 308 bricks, 307 maple planks, 30 chisel, 24 cobbled,
-     * 8 orange crystal braziers, 2 standing torches and 128 wall torches (all dwarven maple: south 65, north 62,
-     * west 1). The owner's cut is kept as the hub in x 6,755..6,782, y 181..199, z -1,002..-955 (12,372 cells):
-     * entry landing floor 181 (x 6,755..6,762, z -987..-973, 8 clear, rock roof 190), curved stair (south
-     * flight x 6,759..6,761 z -978..-967, turn landing floor 186 walk 187 x 6,758..6,771 z -966..-955, north
-     * flight x 6,766..6,771, upper landing floor 191 walk 192 x 6,766..6,782 z -992..-977, rock roof 200), the
-     * owner's slabs, bricks, cobble posts (cobbled dwarven stone), 8 orange crystal braziers (x 6,765/6,772 at
-     * y 189/191/193, z -968/-972/-976; x 6,778 y 192 z -993/-988) and wall torch (6,763, 188, -966 facing west,
-     * dwarven maple); the owner's 16 vanilla cobblestone cells become cobbled dwarven stone and the 3 old double
-     * slabs in the cut stay double. Entry: the east doorway cut in {@link #MORIA_FIRST_HALL} at x 6,754 (air
-     * z -987..-973, y 182..189, 15 wide x 8 high; chisel jambs z -988/-972, lintel y 190). Portal steps
-     * x 6,783..6,788, z -993..-988 (six half-steps 192 -> 194.5 to the tunnel walk 195) through the cut's east
-     * face opening; tunnel 6 wide (z -993..-988), 7 clear, floor 194 flat x 6,789..6,860 with maple plank strip
-     * on the north row z -993, then 1 per 4 east, 44 steps to floor 238 (x 7,033..7,036), slab kerbs and
-     * double-slab risers, one dwarven maple wall torch pair per step, plus flat-tunnel and neck torches. Mouth
-     * x 7,037: floor block 239 (walk 240), air 240..246, chisel arch (jambs z -994/-987 y 240..246, lintel
-     * y 247..248 z -994..-987). Open cutting x 7,038..7,095: floor 239 brick with the maple strip, 10 wide at
-     * the first two rows x 7,038..7,039 (z -995..-986) with cobble posts (y 240..243) and standing torches
-     * (y 244), wall torches at y 243; it ends at x 7,095, the last column where the 10-wide band (z -995..-986)
-     * stands above the cut floor (ground 240; 239 flush at x 7,096, hillside out). Rock shell 5,657 cells round
-     * carved room and tunnel cells; cutting carved air only with the natural hillside as its walls. No cell
-     * stands on a listed cell of moria_dimrill_stair, moria_first_hall, moria_chasm or moria_durins_bridge. The
-     * old moria_exit template and the Dimrill stair doorway at z -1,055 are removed. Built by
-     * {@code build/tmp/make_dimrill_exit.py}.
+     * the owner's coordinates 6,753.7, 182.0, -979.5 in the First Hall east wall, and shaped by the owner in
+     * Chapter 2 (24 December 2026). Sparse template 342 x 71 x 49 (x 6,754..7,095, y 181..251, z -1,002..-954;
+     * pin 6,754, 181, -1,002), 39,610 cells: 17,697 air, 20,292 dwarven stone, 685 bottom slabs, 65 double
+     * slabs, 330 bricks, 307 maple planks, 67 chisel, 24 cobbled, 8 orange and 2 blue crystal braziers, 2
+     * standing torches, 125 wall torches (dwarven maple: south 63, north 61, west 1) and 6 chiseled stair tops
+     * (facing east, half top, straight). The west layer x 6,754 (y 182..192, z -988..-972, 187 cells) is the
+     * owner's arched doorway face, carried identically by {@link #MORIA_FIRST_HALL} so either placement order
+     * gives the same face: opening 13 wide (z -986..-974) at y 182..184 (14 wide at y 185, z -973 open; 15 wide
+     * at y 186..187), stone teeth y 188 (z -987, -979, -976, -973), stone band y 189 with gaps z -985, -983,
+     * chisel jambs z -988/-972, chisel lintel y 190..192 with chiseled stair tops; the arch continues inside
+     * x 6,755..6,757 (jambs narrowed to z -986/-974 at y 182..185, dentils y 187..188, top row y 189 filled).
+     * The owner's cut is kept as the hub in x 6,755..6,782, y 181..199, z -1,002..-955: entry landing floor
+     * 181 (x 6,755..6,762, z -987..-973, rock roof 190), curved stair (south flight x 6,759..6,761 z -978..-967,
+     * turn landing floor 186 walk 187 x 6,758..6,771 z -966..-955, north flight x 6,766..6,771, upper landing
+     * floor 191 walk 192 x 6,766..6,782 z -992..-977, rock roof 200), the owner's slabs, bricks, cobble posts
+     * (cobbled dwarven stone), 8 orange crystal braziers (x 6,765/6,772 at y 189/191/193, z -968/-972/-976;
+     * x 6,778 y 192 z -993/-988) and wall torch (6,763, 188, -966 facing west, dwarven maple). The owner's
+     * hub edits (24 December 2026): the turn landing north side filled with dwarven stone (x 6,758..6,763,
+     * y 187..199, z -955..-961, 139 cells) with natural stone swapped to dwarven stone at x 6,757 y 187
+     * z -960..-966 and x 6,761..6,768 y 187 z -954; the upper landing north-west pocket filled (x 6,766..6,772,
+     * y 192..199, z -984..-992, 232 cells) with 3 more stone at (6,765, 192, -983/-982) and (6,772, 192, -993);
+     * a new alcove north of the upper landing: the wall row z -993 removed (x 6,773..6,781, y 192..199, 68
+     * cells) and the rock carved to x 6,773..6,781, y 192..200, z -997..-993 (92 rock -> air, 84 rock ->
+     * dwarven stone; interior air x 6,773..6,781, y 193..199, z -996..-993, backed by dwarven stone at z -997,
+     * roofed at y 200); the portal face framed at x 6,783 (side pillars z -993 and -988 at y 192..196, solid
+     * wall y 197..201 across z -993..-988 above the 4-wide opening z -992..-989); wall torch (6,756, 186, -988)
+     * replaced by dwarven stone and wall torches (6,757, 186, -972) and (6,761, 186, -988) replaced by blue
+     * crystal braziers. Portal steps x 6,783..6,788, z -993..-988 (six half-steps 192 -> 194.5 to the tunnel
+     * walk 195) through the cut's east face opening; tunnel 6 wide (z -993..-988), 7 clear, floor 194 flat
+     * x 6,789..6,860 with maple plank strip on the north row z -993, then 1 per 4 east, 44 steps to floor 238
+     * (x 7,033..7,036), slab kerbs and double-slab risers, one dwarven maple wall torch pair per step, plus
+     * flat-tunnel and neck torches. Mouth x 7,037: floor block 239 (walk 240), air 240..246, chisel arch
+     * (jambs z -994/-987 y 240..246, lintel y 247..248 z -994..-987). Open cutting x 7,038..7,095: floor 239
+     * brick with the maple strip, 10 wide at the first two rows x 7,038..7,039 (z -995..-986) with cobble
+     * posts (y 240..243) and standing torches (y 244), wall torches at y 243; it ends at x 7,095, the last
+     * column where the 10-wide band (z -995..-986) stands above the cut floor (ground 240; 239 flush at
+     * x 7,096, hillside out). Rock shell 5,657 cells round carved room and tunnel cells; cutting carved air
+     * only with the natural hillside as its walls. Apart from the 187 shared x 6,754 face cells (same states
+     * in both templates), no cell stands on a listed cell of moria_dimrill_stair, moria_first_hall,
+     * moria_chasm or moria_durins_bridge. The old moria_exit template and the Dimrill stair doorway at
+     * z -1,055 are removed. Built by {@code build/tmp/make_dimrill_exit.py}; the owner's edits are applied by
+     * {@code build/tmp/apply_dimrill_owner_edits.py}.
      */
     public static final String MORIA_EXIT = "tolkienmobs:key_structures/dimrill_exit";
     /**
