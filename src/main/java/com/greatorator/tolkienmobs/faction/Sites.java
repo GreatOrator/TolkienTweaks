@@ -939,11 +939,11 @@ public final class Sites extends SavedData {
     /**
      * The Dimrill exit (24 December 2026), refitted from the owner's cut piece {@code dimrill_exit.nbt} around
      * the owner's coordinates 6,753.7, 182.0, -979.5 in the First Hall east wall, and shaped by the owner in
-     * Chapter 2 (24 December 2026). Sparse template 342 x 71 x 49 (x 6,754..7,095, y 181..251, z -1,002..-954;
-     * pin 6,754, 181, -1,002), 39,610 cells: 17,697 air, 20,292 dwarven stone, 685 bottom slabs, 65 double
-     * slabs, 330 bricks, 307 maple planks, 67 chisel, 24 cobbled, 8 orange and 2 blue crystal braziers, 2
-     * standing torches, 125 wall torches (dwarven maple: south 63, north 61, west 1) and 6 chiseled stair tops
-     * (facing east, half top, straight). The west layer x 6,754 (y 182..192, z -988..-972, 187 cells) is the
+     * Chapter 2 (24 December 2026). Sparse template 394 x 70 x 49 (x 6,754..7,147, y 181..250, z -1,002..-954;
+     * pin 6,754, 181, -1,002), 42,967 cells: 19,643 air, 20,292 dwarven stone, 1,001 snow_block, 685 bottom
+     * slabs, 65 double slabs, 576 stone, 248 maple planks, 136 andesite, 67 chisel, 60 ice, 54 south + 54 north +
+     * 1 west wall torches, 27 bricks, 26 gravel, 16 cobbled, 8 orange and 2 blue crystal braziers, and 6 chiseled
+     * stair tops (facing east, half top, straight). The west layer x 6,754 (y 182..192, z -988..-972, 187 cells) is the
      * owner's arched doorway face, carried identically by {@link #MORIA_FIRST_HALL} so either placement order
      * gives the same face: opening 13 wide (z -986..-974) at y 182..184 (14 wide at y 185, z -973 open; 15 wide
      * at y 186..187), stone teeth y 188 (z -987, -979, -976, -973), stone band y 189 with gaps z -985, -983,
@@ -969,13 +969,20 @@ public final class Sites extends SavedData {
      * walk 195) through the cut's east face opening; tunnel 6 wide (z -993..-988), 7 clear, floor 194 flat
      * x 6,789..6,860 with maple plank strip on the north row z -993, then 1 per 4 east, 44 steps to floor 238
      * (x 7,033..7,036), slab kerbs and double-slab risers, one dwarven maple wall torch pair per step, plus
-     * flat-tunnel and neck torches. Mouth x 7,037: floor block 239 (walk 240), air 240..246, chisel arch
-     * (jambs z -994/-987 y 240..246, lintel y 247..248 z -994..-987). Open cutting x 7,038..7,095: floor 239
-     * brick with the maple strip, 10 wide at the first two rows x 7,038..7,039 (z -995..-986) with cobble
-     * posts (y 240..243) and standing torches (y 244), wall torches at y 243; it ends at x 7,095, the last
-     * column where the 10-wide band (z -995..-986) stands above the cut floor (ground 240; 239 flush at
-     * x 7,096, hillside out). Rock shell 5,657 cells round carved room and tunnel cells; cutting carved air
-     * only with the natural hillside as its walls. Apart from the 187 shared x 6,754 face cells (same states
+     * flat-tunnel and neck torches. Mouth x 7,037: floor block 239 (walk 240; natural rock bed, was brick and maple), air 240..246, chisel arch
+     * (jambs z -994/-987 y 240..246, lintel y 247..248 z -994..-987). East of the arch (24 December 2026) the
+     * old masonry cut x 7,038..7,095 (brick/maple floor, 10-wide bay, cobble posts, standing and wall torches)
+     * is replaced by a drape, built by {@code build/tmp/drape_dimrill_exit_end.py}: a natural trail 6 wide
+     * (z -993..-988) with bed top y 239 at x 7,037..7,097, then 1 block down per 6 east (238 from 7,098, 237
+     * from 7,104, 236 from 7,110, 235 from 7,116, 234 from 7,122, 233 from 7,128, 232 from 7,134) to x 7,140
+     * where it meets the natural slope (ground 231); bed skin natural rock (stone with andesite and gravel
+     * patches), snow covering it from x 7,132 to the end. Either side, columns x 7,038..7,150, z -1,002..-979
+     * outside the trail get ringCap(B, out, 10, natural H), the same rule as {@code Drape.ringCap} (out = square
+     * distance from the trail box 7,038..7,140 x -993..-988): cut where the cap is below the ground, filled
+     * with stone where it is above, and capped with the column's own natural skin (snow_block, stone or ice;
+     * snow_block where the old cut removed it). Columns x <= 7,037 stay untouched (rock shell, arch and hill
+     * over the tunnel), so the hill face at x 7,037 is the gate's wall and the gully opens out to the east of
+     * it. Rock shell 5,657 cells round carved room and tunnel cells. Apart from the 187 shared x 6,754 face cells (same states
      * in both templates), no cell stands on a listed cell of moria_dimrill_stair, moria_first_hall,
      * moria_chasm or moria_durins_bridge. The old moria_exit template and the Dimrill stair doorway at
      * z -1,055 are removed. Built by {@code build/tmp/make_dimrill_exit.py}; the owner's edits are applied by
