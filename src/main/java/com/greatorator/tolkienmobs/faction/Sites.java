@@ -6,6 +6,8 @@ import com.greatorator.tolkienmobs.entity.passive.NazgulSteedEntity;
 import com.greatorator.tolkienmobs.entity.util.Faces;
 import com.greatorator.tolkienmobs.init.TolkienBlocks;
 import com.greatorator.tolkienmobs.init.TolkienEntities;
+import com.greatorator.tolkienmobs.init.TolkienItems;
+import com.greatorator.tolkienmobs.item.custom.KeyItem;
 import com.greatorator.tolkienmobs.world.registration.ArdaMap;
 import com.greatorator.tolkienmobs.world.registration.TolkienDimensions;
 import com.greatorator.tolkienmobs.world.registration.ArdaSurvey;
@@ -28,6 +30,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -893,14 +896,36 @@ public final class Sites extends SavedData {
      * middle branch's cavern end into the cavern (25 December 2026: x 6,655..6,669, y 52..99, z -1,208..-1,185;
      * 3,121 cells: the old hall end and cut frame removed, a new dwarven stone facade with a central doorway, floor,
      * stairs and blue crystal braziers) is overlaid after the branch ends, replacing 2,359 of their middle-branch
-     * cells; its 2 lockable double chests (6,658, 70, -1,203 and -1,190, chest code Enter Code) carry their block
-     * data ({@code build/tmp/scan_mid_hall.py} -> {@code build/tmp/mid_hall_edit.json}). Every listed cell of
+     * cells; its 2 lockable double chests (6,658, 70, -1,203 and -1,190, chest code {@link #MORIA_MIDDLE_CHEST_CODE})
+     * carry their block data ({@code build/tmp/scan_mid_hall.py} -> {@code build/tmp/mid_hall_edit.json}), and
+     * {@link #moriaMiddleChestKey()} builds the key that opens them. Every listed cell of
      * the template equals the Chapter 2 save. The template is large
      * (about 19 MB, 3.82 M listed cells, 19 states): its
      * first raise opens the footprint's chunks and places every cell in one go, so expect a long pause on the
      * approach to the north crack.
      */
     public static final String MORIA_NORTH_CAVERN = "tolkienmobs:key_structures/moria_north_cavern";
+    /**
+     * The lock code on the two lockable double chests the owner built into the middle branch's cavern end
+     * (6,658, 70, -1,203 and 6,658, 70, -1,190; 25 December 2026). The matching key is
+     * {@link #moriaMiddleChestKey()}.
+     */
+    public static final String MORIA_MIDDLE_CHEST_CODE = "MoriaMiddleHall";
+
+    /**
+     * The key that opens the two chests at the middle branch's cavern end: a master key cut to
+     * {@link #MORIA_MIDDLE_CHEST_CODE}, 3 uses and key mode on (each opening spends one use; it breaks at 0), the
+     * same shape as the goblin hall's key. A chest of this kind keeps its loot in the key's own fifteen slots, so
+     * stock the key when it is made (a loot table named after the code, {@code tolkienmobs:chests/moriamiddlehall},
+     * is not written yet; fill the slots directly until then). Nothing drops this key yet: the mob or chest that
+     * gives it is still to be decided (25 December 2026).
+     */
+    public static ItemStack moriaMiddleChestKey() {
+        ItemStack key = new ItemStack(TolkienItems.MASTER_KEY.get());
+        KeyItem.setKeyData(key, MORIA_MIDDLE_CHEST_CODE, 3, true);
+        return key;
+    }
+
     /**
      * Durin's Bridge 6 (Phase 3; reworked 22 December 2026 after the old chasm reference into a thin arched
      * bridge): sparse template 14 x 7 x 5 (x 6,703..6,716, y 176..182, z -991..-987; pin 6,703, 176, -991).
