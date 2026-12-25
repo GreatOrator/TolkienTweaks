@@ -879,9 +879,11 @@ public final class Sites extends SavedData {
      * r 4.2, (6,750, -1,246) r 5.0, (6,698, -1,270) r 3.8, (6,722, -1,304) r 4.6, (6,682, -1,288) r 4.0.
      * Raw rock floor and one-cell raw rock skin on every air face (the chasm raw_rock hash). No stairs, paths
      * or light. Built by {@code build/tmp/make_north_cavern.py} from the design carver
-     * {@code build/tmp/carve_north_cavern.py}. The three hallway branch ends that open into the cavern's west side
-     * (x 6,641..6,706, y 69..94, three 22-wide bands; {@code build/tmp/north_cavern_branches.py}) are overlaid into
-     * the template, so a re-seat of this site rebuilds the branch ends with the cavern. The template is large
+     * {@code build/tmp/carve_north_cavern.py}. The three hallway branches that open into the cavern's west side end flush on vertical cut planes at
+     * the wall's east-most top point (x 6,685 north, 6,669 middle, 6,679 south; y 69..94, three 22-wide bands;
+     * {@code build/tmp/north_cavern_branches.py}) with a 2-thick stone frame at each cut; their kept part
+     * (x 6,641..6,685, y 68..95, 65,236 cells) is overlaid into the template, so a re-seat of this site rebuilds
+     * the trimmed branch ends with the cavern. The template is large
      * (about 18 MB, 3.72 M listed cells): its
      * first raise opens the footprint's chunks and places every cell in one go, so expect a long pause on the
      * approach to the north crack.
