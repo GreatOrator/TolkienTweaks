@@ -882,15 +882,21 @@ public final class Sites extends SavedData {
      * {@code build/tmp/carve_north_cavern.py}. The three hallway branches that open into the cavern's west side end flush on vertical cut planes at
      * the wall's east-most top point (x 6,685 north, 6,669 middle, 6,679 south; y 69..94, three 22-wide bands;
      * {@code build/tmp/north_cavern_branches.py}) with a 2-thick stone frame at each cut; their kept part
-     * (x 6,641..6,685, y 68..95, 65,236 cells) is overlaid into the template, so a re-seat of this site rebuilds
+     * (x 6,641..6,685, y 68..95, 65,236 cells; 62,877 of them stand after the owner's middle-hall rebuild below)
+     * is overlaid into the template, so a re-seat of this site rebuilds
      * the trimmed branch ends with the cavern. The old-platform replica at the north branch of the new hallway
      * (x 6,686..6,761, y 69..149, z -1,320..-1,243), with its smoothed belly, south drape and wall fill, and the cut
      * through the cavern pillar at (6,698, -1,270) and the platform's entry tunnel, is overlaid too (25 December
      * 2026): 179,999 cells, 173,192 rock and 6,807 air, the owner's camo glowstone at 6,703, 69, -1,261 among
      * them; the platform stands inside this template's box, so without the overlay a re-seat would wipe it
-     * (76,732 of its rock cells stood in listed cavern-air cells) and put the pillar back. Every listed cell of
+     * (76,732 of its rock cells stood in listed cavern-air cells) and put the pillar back. The owner's rebuild of the
+     * middle branch's cavern end into the cavern (25 December 2026: x 6,655..6,669, y 52..99, z -1,208..-1,185;
+     * 3,121 cells: the old hall end and cut frame removed, a new dwarven stone facade with a central doorway, floor,
+     * stairs and blue crystal braziers) is overlaid after the branch ends, replacing 2,359 of their middle-branch
+     * cells; its 2 lockable double chests (6,658, 70, -1,203 and -1,190, chest code Enter Code) carry their block
+     * data ({@code build/tmp/scan_mid_hall.py} -> {@code build/tmp/mid_hall_edit.json}). Every listed cell of
      * the template equals the Chapter 2 save. The template is large
-     * (about 19 MB, 3.82 M listed cells): its
+     * (about 19 MB, 3.82 M listed cells, 19 states): its
      * first raise opens the footprint's chunks and places every cell in one go, so expect a long pause on the
      * approach to the north crack.
      */

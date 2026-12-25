@@ -293,8 +293,8 @@ public final class Pins extends SavedData {
             // Cavern north of the chasm (24 December 2026): box x 6,641..6,777, y -60..241, z -1,330..-1,070,
             // size 137 x 302 x 261, pin its north-west bottom corner 6,641, -60, -1,330. Its mouth at z -1,070 is
             // the chasm's last crack section (z -1,069); it raises on approach to the north crack. Its template
-            // carries the three hallway branch ends and the old-platform replica (25 December 2026), so a re-seat
-            // keeps them.
+            // carries the three hallway branch ends, the old-platform replica and the owner's rebuild of the middle
+            // branch's cavern end (25 December 2026), so a re-seat keeps them.
             Map.entry(Sites.MORIA_NORTH_CAVERN, new BlockPos(6641, -60, -1330)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
