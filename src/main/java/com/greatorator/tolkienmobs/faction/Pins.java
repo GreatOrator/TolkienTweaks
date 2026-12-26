@@ -295,7 +295,7 @@ public final class Pins extends SavedData {
             // the chasm's last crack section (z -1,069); it raises on approach to the north crack. Its template
             // carries the three hallway branch ends, the old-platform replica and the owner's rebuild of the middle
             // branch's cavern end (25 December 2026), so a re-seat keeps them.
-            Map.entry(Sites.MORIA_NORTH_CAVERN, new BlockPos(6641, -60, -1330)),
+            Map.entry(Sites.MORIA_NORTH_CAVERN, new BlockPos(6517, -60, -1332)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
             Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),
