@@ -290,11 +290,13 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_EAST_STREET, new BlockPos(6606, 184, -936)),
             Map.entry(Sites.MORIA_SECOND_HALL, new BlockPos(6605, 183, -1042)),
             Map.entry(Sites.MORIA_CHASM, new BlockPos(6694, 30, -1070)),
-            // Cavern north of the chasm (24 December 2026): box x 6,641..6,777, y -60..241, z -1,330..-1,070,
-            // size 137 x 302 x 261, pin its north-west bottom corner 6,641, -60, -1,330. Its mouth at z -1,070 is
-            // the chasm's last crack section (z -1,069); it raises on approach to the north crack. Its template
-            // carries the three hallway branch ends, the old-platform replica and the owner's rebuild of the middle
-            // branch's cavern end (25 December 2026), so a re-seat keeps them.
+            // Cavern north of the chasm: box x 6,517..6,955, y -60..241, z -1,332..-1,069 (439 x 302 x 264), pin
+            // its north-west bottom corner 6,517, -60, -1,332; centre 6,736, -60, -1,200. Its mouth at z -1,070
+            // is the chasm's last crack section (z -1,069); it raises on approach to the north crack. Its template
+            // carries the three y-69 hallway branch ends, the old-platform replica, the owner's middle-hall
+            // rebuild, the west and east side halls with their six doorways (W1..W3, E1..E3), the two east
+            // platforms, the loop hallway and the old floor y 69 hallway (26 December 2026), so a re-seat keeps
+            // them. No stair maze: the two 20-step test stairs were taken out on 27 December 2026.
             Map.entry(Sites.MORIA_NORTH_CAVERN, new BlockPos(6517, -60, -1332)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
