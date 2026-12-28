@@ -313,13 +313,16 @@ public final class Pins extends SavedData {
             // opened in moria_den_of_stars.nbt)
             // and the P3 tunnel from the Den north-east side up to the Caves of Thrym (28 December 2026: pin 6,569,
             // 79, -1,014, box 70 x 56 x 208; rough natural tunnel, floor rows 80 -> 122, 107 Den mouth cells opened
-            // in moria_den_of_stars.nbt).
+            // in moria_den_of_stars.nbt), and the 18 Caves of Thrym Thistledeep (28 December 2026: pin 6,611, 120,
+            // -1,035, box 79 x 22 x 78; cave 1, cave 2, cave 3 and two necks at floor row 122, two pools, 463 P3 cells
+            // opened for the junction at x 6,638 in moria_p3_passage.nbt).
             // Boxes and contents are in the Sites constants.
             Map.entry(Sites.MORIA_WAITING_STAIRS, new BlockPos(6509, 84, -771)),
             Map.entry(Sites.MORIA_DEN_OF_STARS, new BlockPos(6527, 78, -822)),
             Map.entry(Sites.MORIA_P1_PASSAGE, new BlockPos(6520, 80, -764)),
             Map.entry(Sites.MORIA_P2_PASSAGE, new BlockPos(6359, 35, -803)),
             Map.entry(Sites.MORIA_P3_PASSAGE, new BlockPos(6569, 79, -1014)),
+            Map.entry(Sites.MORIA_THRYM_CAVES, new BlockPos(6611, 120, -1035)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
             Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),

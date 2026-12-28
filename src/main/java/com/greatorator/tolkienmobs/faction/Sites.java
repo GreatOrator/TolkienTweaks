@@ -898,12 +898,38 @@ public final class Sites extends SavedData {
      * {@code run/chunk-trim-backup/20261228-phase5-p3/}; {@code make_moria_phase5_den.py} does not reproduce
      * them); the 1,528 Den template cells in the P3 footprint stay with the Den. Thrym side: the 96 P3 columns
      * shared with the Caves of Thrym draft (cave 1: 81, cave 2 west edge: 53; x 6,625..6,637, z -1,013..-997)
-     * are at floor row 122 (walk 123.0 = cave floor 122); the tunnel ends in a closed raw rock cap at x 6,638 and
-     * the Caves of Thrym build will open the junction later. Passes under the Armouries box (x 6,589..6,596,
+     * are at floor row 122 (walk 123.0 = cave floor 122); the closed raw rock cap at x 6,638 was opened on 28 December
+     * 2026 by the Caves of Thrym build (463 P3 cells opened to air; backup in {@code run/chunk-trim-backup/20261228-phase5-thrym/}). Passes under the Armouries box (x 6,589..6,596,
      * z -903..-868, 119 columns): P3 floor rows 92..100, highest P3 cell y 112, Armouries lowest built cell
      * y 131 (18 clear). Built by {@code build/tmp/make_moria_phase5_p3.py}.
      */
     public static final String MORIA_P3_PASSAGE = "tolkienmobs:key_structures/moria_p3_passage";
+    /**
+     * Phase 5 piece 6, 18 Caves of Thrym Thistledeep (28 December 2026), the Deeps: three natural rock caves at
+     * floor row 122 (walk top 123.0, the P3 tunnel top) joined by two necks, under the Second Hall and west of the
+     * chasm (layout shape THRYM in {@code build/tmp/phase5_layout.py}; union 2,545 plan columns: cave 1 785, cave 2
+     * 1,019, cave 3 1,021; x 6,612..6,688, z -1,034..-959). Floor block row 122 (raw rock, base row 121 below) in
+     * every cave column. Two pools, bottom 120, water 121..122 (2 deep, surface flush with walk 123): cave 2
+     * x 6,638..6,648, z -1,006..-999 (88 columns; the draft x 6,636..6,648 took 5 P3 floor columns, so it moved 2
+     * blocks east) and cave 3 x 6,658..6,669, z -980..-971 (120 columns). Dome per cave from the cave's own depth
+     * in its shape: roof block row 132 at the rim (10 clear) to 136 (cave 1), 140 (cave 2) and 136 (cave 3) at the
+     * apex; at the two necks (shape overlap, 116 and 164 columns) the roof is the higher of the two domes, so the
+     * ceiling is smooth everywhere (no neighbour roof step over 2). Raw rock ({@code carve_north_cavern.raw_rock}),
+     * 1-thick walls, roof block + skin, sparse cracked bricks in the roof and walls, ammolite ore and blocks in
+     * the walls, 25 blue hanging crystal clusters under the roof. Sparse template 79 x 22 x 78 (x 6,611..6,689,
+     * y 120..141, z -1,035..-958; pin 6,611, 120, -1,035), 41,323 cells (air 29,011, cobbled 5,799, dwarven stone
+     * 2,882, cracked bricks 2,268, mossy 1,791, water 416, ore_ammolite 89, block_ammolite 42, hanging blue
+     * crystals 25). P3 junction: every P3 template cell stays with P3, and the 463 P3 cells in the cave air are
+     * opened to air in {@code moria_p3_passage.nbt} (the closed raw rock cap at x 6,638: 27 cells at z -1,007..-1,005,
+     * y 123..132; P3 roof and roof skin under the Thrym dome: 436 cells; backup in
+     * {@code run/chunk-trim-backup/20261228-phase5-thrym/}; {@code make_moria_phase5_p3.py} does not reproduce
+     * them); the 96 P3 columns shared with the caves stay at floor row 122. Applied to the Chapter 2 save: 41,786
+     * cells in 22 chunks of {@code r.12.-3.mca}, {@code r.12.-2.mca} and {@code r.13.-2.mca}, 0 outside changes,
+     * {@code check_region} OK; region backups in {@code run/chunk-trim-backup/20261228-phase5-thrym/}. Verified by
+     * {@code build/tmp/verify_moria_phase5_thrym.py} (read only). Not yet built: the rock stair down to the Ledge of
+     * Woe. Built by {@code build/tmp/make_moria_phase5_thrym.py}.
+     */
+    public static final String MORIA_THRYM_CAVES = "tolkienmobs:key_structures/moria_thrym_caves";
     /**
      * Balin's Tomb (23 December 2026), south of King's Road in place of the old Chamber of Mazarbul: the owner's
      * own tomb structure, turned 90 degrees so its front (the oak planks) faces north, and re-paletted block by
@@ -1913,7 +1939,7 @@ public final class Sites extends SavedData {
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
@@ -1999,7 +2025,7 @@ public final class Sites extends SavedData {
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
