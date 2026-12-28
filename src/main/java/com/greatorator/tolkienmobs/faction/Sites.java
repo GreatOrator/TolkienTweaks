@@ -797,14 +797,17 @@ public final class Sites extends SavedData {
     /**
      * Phase 5 Waiting Stairs (27 December 2026), piece 1 of the Deeps: the stair down from the east end of the lower
      * street to the P1 passage toward the Den of Forgotten Stars. Sparse template 12 x 46 x 54 (x 6,509..6,520, y
-     * 84..129, z -771..-718; pin 6,509, 84, -771), 6,480 cells (air 4,360, bricks 1,090, chiseled 509, stairs 360,
-     * cracked 105, smooth 48, crystal braziers 6, hanging crystal clusters 2). Top opening in the lower street's
+     * 84..129, z -771..-718; pin 6,509, 84, -771), 6,480 cells (air 4,342, bricks 1,100, chiseled 515, stairs 360,
+     * cracked 107, smooth 48, crystal braziers 6, hanging crystal clusters 2). Top opening in the lower street's
      * south wall row z -772, 10 wide x 8 high (x 6,510..6,519, y 121..128), chisel jambs x 6,509 / 6,520 and chisel
      * lintel y 129. Three flights of 12 steps, 10 wide, facing north (high side toward the higher row; the stairs
      * were turned 180 degrees on 28 December 2026 from facing south), every drop 0.5, with 6-deep landings at floor
      * 108, 96 and 84 (floor top 121.0 down to 85.0); 4 orange and 2 blue crystal braziers and 2 blue hanging crystal
-     * clusters. The foot landing opens east through the P1 doorway in x 6,520 (z -723..-718, y 85..92, chisel north
-     * jamb z -724) into the P1 passage (moria_p1_passage, piece 3). The street cells for the top opening are hand-patched
+     * clusters. The foot landing opens east through the P1 doorway in x 6,520 (z -723..-718, y 85..89, 6 wide x 5 high;
+     * brick wall y 90..92; chisel jambs z -724 in this template and z -717 in P1, both y 85..92) into the P1 passage
+     * (moria_p1_passage, piece 3). The doorway was lowered from 8 high (y 85..92) to 5 high on 28 December 2026 to
+     * match the vault of the rebuilt P1 tunnel (18 cells, backup in
+     * {@code run/chunk-trim-backup/20261228-phase5-p1-vault/}). The street cells for the top opening are hand-patched
      * into {@code moria_street_lower.nbt} (backup in {@code run/chunk-trim-backup/20261227-phase5-stairs/});
      * {@code make_moria_phase2.py} does not reproduce them. Built by {@code build/tmp/make_moria_phase5_stairs.py}.
      */
@@ -822,27 +825,36 @@ public final class Sites extends SavedData {
      * x 6,556..6,558), hand-patched into {@code moria_street_lower.nbt} (backup in
      * {@code run/chunk-trim-backup/20261227-phase5-den/}); {@code make_moria_phase2.py} does not reproduce it. Below
      * the hole a 5 x 5 shaft (y 81..119) with raw rock ring walls and a north-facing ladder at x 6,557, z -780 (39
-     * rungs y 81..119), open at its foot through a 5-wide x 4-high north doorway (z -785, y 81..84). The P1
-     * south-west mouth was opened to air (144 wall cells, y 81..89) for the P1 passage on 27 December 2026 (backup
-     * in {@code run/chunk-trim-backup/20261227-phase5-p1/}; {@code make_moria_phase5_den.py} does not reproduce
-     * them); the P2 and P3 mouths are not built yet. Built by {@code build/tmp/make_moria_phase5_den.py}.
+     * rungs y 81..119), open at its foot through a 5-wide x 4-high north doorway (z -785, y 81..84). The P1 south
+     * mouth was opened to air for the vaulted P1 tunnel on 28 December 2026 (29 wall cells at z -764, x 6,548..6,553,
+     * y 81..85; backup in {@code run/chunk-trim-backup/20261228-phase5-p1-vault/}; the 144 wall cells opened for the
+     * first rough tunnel on 27 December 2026 are closed again; {@code make_moria_phase5_den.py} does not reproduce
+     * them). The P2 and P3 mouths are not built yet. Built by {@code build/tmp/make_moria_phase5_den.py}.
      */
     public static final String MORIA_DEN_OF_STARS = "tolkienmobs:key_structures/moria_den_of_stars";
     /**
-     * Phase 5 P1 passage (27 December 2026), piece 3 of the Deeps: the rough natural tunnel from the Waiting Stairs
-     * foot doorway east along z -720 and then north to the Den of Forgotten Stars south-west mouth. From the
-     * approved layout draft (path P1 in {@code build/tmp/phase5_layout.py}, 783 shape cells, 720 built plan cells
-     * east of the stair wall x 6,520): floor block row 84 -> 80 in 4 steps of 1 down at x 6,521, 6,524, 6,529 and
-     * 6,534, 2-thick raw rock floor and roof, 9 clear, 1-thick raw rock walls in the {@code carve_north_cavern.raw_rock}
-     * mix; 8 chisel south jamb cells at x 6,520, z -717, y 85..92 (the north jamb z -724 is in the Waiting Stairs).
-     * Sparse template 38 x 16 x 57 (x 6,520..6,557, y 79..94, z -770..-714; pin 6,520, 79, -770), 9,582 cells
-     * (air 5,751, cobbled 1,942, dwarven stone 999, mossy 717, cracked bricks 165, chiseled 8). Where P1 runs into
-     * the Den (x 6,543..6,556, z -774..-756) every cell the Den template holds stays with the Den; the 144 Den wall
-     * rock cells that lie in the P1 air (y 81..89) are opened to air in {@code moria_den_of_stars.nbt} (backup in
-     * {@code run/chunk-trim-backup/20261227-phase5-p1/}; {@code make_moria_phase5_den.py} does not reproduce them).
-     * Built by {@code build/tmp/make_moria_phase5_p1.py}.
+     * Phase 5 P1 passage (27 December 2026, rebuilt 28 December 2026), piece 3 of the Deeps: the tunnel from the
+     * Waiting Stairs foot doorway to the Den of Forgotten Stars south side. The owner asked to make it more like
+     * the tunnel from the Great West Cave to the Endless Stair, so since 28 December 2026 it is the Road's vaulted
+     * tunnel: the owner's straight module, corner and raise/lower step pieces from {@code build/tmp/make_moria_phase1.py}
+     * (STRAIGHT_ROWS, STEP_ROWS, CORNER_ROWS; 11 wide, 7 rows a tile: smooth 3-wide floor between brick, brick walls,
+     * vault of upside-down brick stairs and top slabs stepping in over dy 4..6, chisel band, hanging blue crystal on
+     * the pinch rows, smooth-stair benches on the bench rows). The west leg runs east along z -720 from x 6,521 to
+     * x 6,541 (21 rows, floor row 84); the owner's corner stands turned 180 degrees at the bend point (6,550, -720)
+     * (x 6,542..6,555, z -728..-715; west then north, like Road bends 1 and 3); the north leg runs north along
+     * x 6,550 from z -729 to z -764 (8 module rows and 4 raise/lower step tiles of 7 rows, slab rows at z -738,
+     * -746, -754, -762). Floor rows 84 -> 80: floor top 85.0 at the foot landing, slab tops 84.5, 83.5, 82.5, 81.5,
+     * floors 84.0, 83.0, 82.0, 81.0, Den floor 81.0 (8 drops of 0.5). The stair doorway in x 6,520 was lowered to
+     * 5 high (y 85..89) to match the vault; the 8 chisel south jamb cells stay at x 6,520, z -717, y 85..92 (the
+     * north jamb z -724 is in the Waiting Stairs). Sparse template 36 x 13 x 50 (x 6,520..6,555, y 80..92, z -764..
+     * -715; pin 6,520, 80, -764), 5,978 cells (air 2,402, brick 2,307, smooth 374, brick stairs 303, brick slabs 230,
+     * smooth stairs 180, chiseled 109, chisel stairs 40, smooth slabs 12, chisel slabs 10, blue hanging crystals 11).
+     * Every cell the pre-P1 Den template holds stays with the Den; the 29 Den wall rock cells in the tunnel air at the
+     * mouth row z -764 (x 6,548..6,553, y 81..85) are opened to air in {@code moria_den_of_stars.nbt} (backup in
+     * {@code run/chunk-trim-backup/20261228-phase5-p1-vault/}; {@code make_moria_phase5_den.py} does not reproduce
+     * them). Built by {@code build/tmp/make_moria_phase5_p1.py}.
      */
-    public static final String MORIA_P1_PASSAGE = "tolkienmobs:key_structures/moria_p1_passage";
+    public static final String MORIA_P1_PASSAGE = "tolkienmobs:key_structures/moria_p1_passage";   // pin 6,520, 80, -764 (was 6,520, 79, -770 until 28 December 2026)
     /**
      * Balin's Tomb (23 December 2026), south of King's Road in place of the old Chamber of Mazarbul: the owner's
      * own tomb structure, turned 90 degrees so its front (the oak planks) faces north, and re-paletted block by
