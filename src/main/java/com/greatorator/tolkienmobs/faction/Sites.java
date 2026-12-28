@@ -1247,19 +1247,22 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_EXIT = "tolkienmobs:key_structures/dimrill_exit";
     /**
-     * 24 Great West Cave (Phase 4, 23 December 2026): the cave north of the Road between the west gate and the
-     * shaft, built exactly as the mock-up sheet docs/moria/mockup_cave24.png renders it. Sparse template
-     * 84 x 101 x 73 (x 6,128..6,211, y 147..247, z -514..-442; pin 6,128, 147, -514; centre 6,170, 147, -478),
-     * 280,786 cells: 215,794 air cells (the carved cave and the Road's tunnel ends), the placed cells, and the raw
-     * rock cells that touch carved air (their visible face; rock no carved cell touches stays the natural mountain).
-     * Read straight from the mock-up model by {@code build/tmp/make_moria_cave24.py}: rough floor noise 1..3
-     * either way; rough roof noise 1..3 either way from z -443 north and rock knobs of 1..3 blocks into the cave on
-     * the walls here and there (the Road rows and its south wall, the ledge rows z -442..-449, the island, the
-     * hole ring, the bridge and the braziers are kept as they are); raw, cobbled and mossy rock walls near the
-     * floor; mithril ore (ore_mithril, 24 December 2026, in place of all ammolite): a curved pillar of 613 ore
-     * cells (x 6,173..6,180, y 179..240, z -484..-478; 15-cell base in the island top, 8-cell top in the roof),
-     * bowing about 5 blocks east and north at its bend, plus 345 scattered ore cells in the island's sides and
-     * top, the walls, the roof and a 7-cell vein on the west wall; a dressed south wall around the mouth (smooth plinth rows 1..2, brick face with chisel pilasters
+     * 24 Great West Cave (Phase 4, 23 December 2026; mithril pillar flared 28 December 2026): the cave north
+     * of the Road between the west gate and the shaft, built as the mock-up sheet docs/moria/mockup_cave24.png
+     * renders it. Sparse template 84 x 101 x 73 (x 6,128..6,211, y 147..247, z -514..-442; pin 6,128, 147, -514;
+     * centre 6,170, 147, -478), 280,719 cells: 210,913 air cells (the carved cave and the Road's tunnel ends), the
+     * placed cells, and the raw rock cells that touch carved air (their visible face; rock no carved cell touches
+     * stays the natural mountain). Read straight from the mock-up model by {@code build/tmp/make_moria_cave24.py}:
+     * rough floor noise 1..3 either way; rough roof noise 1..3 either way from z -443 north and rock knobs of 1..3
+     * blocks into the cave on the walls here and there (the Road rows and its south wall, the ledge rows
+     * z -442..-449, the island, the hole ring, the bridge and the braziers are kept as they are); raw, cobbled and
+     * mossy rock walls near the floor; mithril ore (ore_mithril, 24 December 2026, in place of all ammolite): a
+     * curved pillar of 5,775 ore cells (x 6,169..6,188, y 179..240, z -489..-470) that starts as it was at the base
+     * (15 cells in the island top, 4 x 4 at y 179) and widens slowly with height to a 20 x 20 canopy under and in
+     * the lowest roof rock layer at y 234..240, wider than the 16 x 14 island platform it grows from
+     * (x 6,167..6,182, z -489..-476); it bows about 5 blocks east and north; all covered air and the lowest roof
+     * rock layer become ore; plus 331 scattered ore cells in the island's sides and top, the walls, the roof and a
+     * 7-cell vein on the west wall; a dressed south wall around the mouth (smooth plinth rows 1..2, brick face with chisel pilasters
      * rows 3..10, chisel band rows 11..12, raw rock above) open x 6,141..6,198; the Road ledge open to the cave
      * there behind a 1-block chisel kerb at z -448 with gaps x 6,143..6,145, 6,169..6,171 and 6,195..6,197; a
      * 4-wide bridge x 6,173..6,176 over the 31-deep hole (chisel deck, brick under it, chisel brackets); the
