@@ -952,10 +952,36 @@ public final class Sites extends SavedData {
      * after the edit. Applied to the Chapter 2 save: 1,309 cells in 2 chunks of {@code r.13.-2.mca}, 7 palette
      * entries added, read-back 0 bad, 0 outside changes, {@code check_region} OK; backups in
      * {@code run/chunk-trim-backup/20261228-phase5-stair/}. Verified by
-     * {@code build/tmp/verify_moria_phase5_stair.py} (read only). The east end x 6,690 remains natural rock
-     * until the Ledge of Woe is built. Built by {@code build/tmp/make_moria_phase5_stair.py}.
+     * {@code build/tmp/verify_moria_phase5_stair.py} (read only). The east end at x 6,690 opened onto the
+     * Ledge of Woe on 28 December 2026 (built as piece 8, {@link #MORIA_LEDGE_OF_WOE}; the stair template did
+     * not change). Built by {@code build/tmp/make_moria_phase5_stair.py}.
      */
     public static final String MORIA_THRYM_STAIR = "tolkienmobs:key_structures/moria_thrym_stair";
+    /**
+     * Phase 5 piece 8, the 19 Ledge of Woe (28 December 2026), the Deeps: a stone ledge cut 6 blocks into
+     * the chasm's west wall at floor row 104 (walk top 105.0), 60 long at z -1,023..-964, open to the chasm
+     * void on the east. At each z the 6 cells just west of the void edge at y 104 (x a(z)-6..a(z)-1, a(z) the
+     * first chasm air x at y 104, 6,696..6,700) hold the floor row 104: the back row x a(z)-6 is dwarven
+     * stone bricks, the other 5 cells cobbled dwarven stone (60 brick + 300 cobbled). Above it 8 clear air
+     * cells y 105..112 in all 6 columns; 2 blue crystal braziers (lit) stand on the floor against the back row
+     * at z -1,018 and -969 (x a(z)-5, y 105). Raw rock skin ({@code carve_north_cavern.raw_rock}) dresses the
+     * natural stone faces first exposed by the notch: the back wall x a(z)-7 (416 cells; the stair owns the 8
+     * rows at z -987..-980), the ceiling y 113 (300 cells, x a-6..a-2; x a-1 y 113 is chasm rock) and the
+     * end walls at z -1,024 and -963 (88 cells). Sparse template {@code moria_ledge_of_woe.nbt}: box 11 x 10 x
+     * 62 (x 6,689..6,699, y 104..113, z -1,024..-963; pin 6,689, 104, -1,024), 3,504 cells (air 2,398, raw rock
+     * 804, cobbled 240, bricks 60, blue braziers 2). Every cell already listed in {@code moria_chasm.nbt} stays
+     * with the chasm and is edited there: the 540 chasm rock cells of the lip column x a(z)-1, y 104..112 in
+     * the notch are taken, 501 state changes (480 cells open to air, 21 floor cells to cobbled dwarven stone;
+     * the other 39 floor cells were already cobbled). Stair junction: the stair landing at x 6,689, z -986..-981,
+     * floor 104 (walk top 105.0) opens at x 6,690 through the 6 x 8 mouth (y 105..112) straight onto the ledge
+     * floor; the stair's side walls at z -987 and -980 stay with the stair (64 ring cells skipped); no stair
+     * cell changes. The chasm template stays 613,084 cells. Applied to the Chapter 2 save: 4,005 cells in 4
+     * chunks of {@code r.13.-2.mca} (418,-64..-61), 7 palette entries added, read-back 0 bad, 0 outside changes,
+     * {@code check_region} OK; backups in {@code run/chunk-trim-backup/20261228-phase5-ledge/}. Verified by
+     * {@code build/tmp/verify_moria_phase5_ledge.py} (read only). Built by
+     * {@code build/tmp/make_moria_phase5_ledge.py}.
+     */
+    public static final String MORIA_LEDGE_OF_WOE = "tolkienmobs:key_structures/moria_ledge_of_woe";
     /**
      * Balin's Tomb (23 December 2026), south of King's Road in place of the old Chamber of Mazarbul: the owner's
      * own tomb structure, turned 90 degrees so its front (the oak planks) faces north, and re-paletted block by
@@ -1968,7 +1994,7 @@ public final class Sites extends SavedData {
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES, MORIA_THRYM_STAIR,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES, MORIA_THRYM_STAIR, MORIA_LEDGE_OF_WOE,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
@@ -2054,7 +2080,7 @@ public final class Sites extends SavedData {
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES, MORIA_THRYM_STAIR,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES, MORIA_THRYM_STAIR, MORIA_LEDGE_OF_WOE,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
