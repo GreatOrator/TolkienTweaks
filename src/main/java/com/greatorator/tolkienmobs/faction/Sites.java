@@ -800,7 +800,8 @@ public final class Sites extends SavedData {
      * 84..129, z -771..-718; pin 6,509, 84, -771), 6,480 cells (air 4,360, bricks 1,090, chiseled 509, stairs 360,
      * cracked 105, smooth 48, crystal braziers 6, hanging crystal clusters 2). Top opening in the lower street's
      * south wall row z -772, 10 wide x 8 high (x 6,510..6,519, y 121..128), chisel jambs x 6,509 / 6,520 and chisel
-     * lintel y 129. Three flights of 12 steps, 10 wide, facing south, every drop 0.5, with 6-deep landings at floor
+     * lintel y 129. Three flights of 12 steps, 10 wide, facing north (high side toward the higher row; the stairs
+     * were turned 180 degrees on 28 December 2026 from facing south), every drop 0.5, with 6-deep landings at floor
      * 108, 96 and 84 (floor top 121.0 down to 85.0); 4 orange and 2 blue crystal braziers and 2 blue hanging crystal
      * clusters. The foot landing opens east through the P1 doorway in x 6,520 (z -723..-718, y 85..92, chisel north
      * jamb z -724) into the P1 passage (moria_p1_passage, piece 3). The street cells for the top opening are hand-patched
