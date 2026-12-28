@@ -818,7 +818,7 @@ public final class Sites extends SavedData {
      * -818..-762), floor y 80 (103 cells a block higher at 81), roof block y 92 at the rim rising to y 108 at the apex,
      * single-thick raw rock walls and 2-thick roof in the {@code carve_north_cavern.raw_rock} mix. Sparse template
      * 64 x 42 x 67 (x 6,527..6,590, y 78..119, z -822..-756; pin 6,527, 78, -822), 49,096 cells (air 37,372, cobbled
-     * 5,569, dwarven stone 2,993, mossy 1,984, cracked bricks 888, water 90, ore_ammolite 89, block_ammolite 48,
+     * 5,569, dwarven stone 2,993, mossy 1,984, cracked bricks 888, water 90, ore_mithril 137,
      * ladders 39, blue hanging crystal clusters 24). Pool x 6,553..6,561, z -795..-791 (45 cells, bottom 78, water
      * 79..80). Entry from the lower street: a 5 x 5 floor hole at y 120 (x 6,555..6,559, z -784..-780; 24 air + the
      * ladder top rung at 6,557, -780) with a 1-high chisel kerb ring at y 121 (21 cells, 3-wide gap on the north side
@@ -863,13 +863,13 @@ public final class Sites extends SavedData {
      * Forgotten Stars west side to the Foot of the Endless Stair chamber east side (layout spec P2 in
      * {@code build/tmp/phase5_layout.py}; 2,338 plan columns, x 6,360..6,542, z -802..-677, centreline length
      * 228.27). Raw rock ({@code carve_north_cavern.raw_rock}), 1-thick walls, roof block row 9..11 above the floor
-     * cell (8..10 clear) with ammolite ore/blocks and cracked bricks, 13 blue hanging crystal clusters. Walk: 12
+     * cell (8..10 clear) with mithril ore and cracked bricks, 13 blue hanging crystal clusters. Walk: 12
      * level runs and 11 drops of 4 blocks (8 half-steps of 0.5 each, bottom slabs at the floor row), 44 drop from
      * the Den floor top 81.0 (row 80) to the Foot floor top 37.0 (row 36); a 0.5-Lipschitz pass on the plan grid
      * lowers 47 corner-fringe columns (max 1.5) so every neighbouring pair steps 0 or 0.5. Sparse template
      * 175 x 58 x 128 (x 6,359..6,533, y 35..92, z -803..-676; pin 6,359, 35, -803), 33,301 cells (air 20,058,
      * cobbled 6,198, dwarven stone 3,052, mossy 1,833, cracked bricks 1,483, bottom slabs 432: cobbled 226,
-     * dwarven stone 97, mossy 78, cracked 31, ore_ammolite 157, block_ammolite 75, blue hanging crystal clusters
+     * dwarven stone 97, mossy 78, cracked 31, ore_mithril 232, blue hanging crystal clusters
      * 13). Den mouth: the 78 Den wall rock cells in the tunnel air (x 6,531..6,533, z -800..-792, y 81..89) are
      * opened to air in {@code moria_den_of_stars.nbt} (backup in {@code run/chunk-trim-backup/20261228-phase5-p2/};
      * {@code make_moria_phase5_den.py} does not reproduce them); the 1,483 Den template cells in the P2 footprint
@@ -885,14 +885,14 @@ public final class Sites extends SavedData {
      * Forgotten Stars north-east side up to the Caves of Thrym (cave 1 and the cave 2 west edge) (layout spec
      * P3 in {@code build/tmp/phase5_layout.py}; 2,167 plan columns, x 6,570..6,637, z -1,013..-802, centreline
      * length 213.32). Raw rock ({@code carve_north_cavern.raw_rock}), 1-thick walls, roof block row 9..11 above
-     * the floor cell (8..10 clear) with ammolite ore/blocks and cracked bricks, 12 blue hanging crystal clusters.
+     * the floor cell (8..10 clear) with mithril ore and cracked bricks, 12 blue hanging crystal clusters.
      * Climb: 12 level runs (10.484 x11 + 14.0 last) and 11 rises between them (10 rises of 4 blocks and one rise
      * of 2 blocks, 8 half-steps of 0.5 per 4-block rise, bottom slabs at the floor row), 42.0 rise from the Den
      * floor top 81.0 (row 80) to the Caves of Thrym floor top 123.0 (row 122); a 0.5-Lipschitz pass on the plan
      * grid lowers 7 corner-fringe columns by 0.5 so every neighbouring pair steps 0 or 0.5. Sparse template
-     * 70 x 56 x 208 (x 6,569..6,638, y 79..134, z -1,014..-807; pin 6,569, 79, -1,014), 30,749 cells (air 18,568,
-     * cobbled 5,623, dwarven stone 2,952, cracked bricks 1,717, mossy 1,253, bottom slabs 412: cobbled 209,
-     * dwarven stone 108, mossy 52, cracked 43, ore_ammolite 135, block_ammolite 77, blue hanging crystal clusters
+     * 70 x 56 x 208 (x 6,569..6,638, y 79..134, z -1,014..-807; pin 6,569, 79, -1,014), 30,749 cells (air 19,031,
+     * cobbled 5,386, dwarven stone 2,844, cracked bricks 1,616, mossy 1,244, bottom slabs 412: cobbled 209,
+     * dwarven stone 108, mossy 52, cracked 43, ore_mithril 204, blue hanging crystal clusters
      * 12). Den north-east mouth: the 107 Den wall rock cells in the tunnel air (x 6,571..6,580, z -814..-807,
      * y 81..90) are opened to air in {@code moria_den_of_stars.nbt} (backup in
      * {@code run/chunk-trim-backup/20261228-phase5-p3/}; {@code make_moria_phase5_den.py} does not reproduce
@@ -915,21 +915,47 @@ public final class Sites extends SavedData {
      * in its shape: roof block row 132 at the rim (10 clear) to 136 (cave 1), 140 (cave 2) and 136 (cave 3) at the
      * apex; at the two necks (shape overlap, 116 and 164 columns) the roof is the higher of the two domes, so the
      * ceiling is smooth everywhere (no neighbour roof step over 2). Raw rock ({@code carve_north_cavern.raw_rock}),
-     * 1-thick walls, roof block + skin, sparse cracked bricks in the roof and walls, ammolite ore and blocks in
+     * 1-thick walls, roof block + skin, sparse cracked bricks in the roof and walls, mithril ore in
      * the walls, 25 blue hanging crystal clusters under the roof. Sparse template 79 x 22 x 78 (x 6,611..6,689,
-     * y 120..141, z -1,035..-958; pin 6,611, 120, -1,035), 41,323 cells (air 29,011, cobbled 5,799, dwarven stone
-     * 2,882, cracked bricks 2,268, mossy 1,791, water 416, ore_ammolite 89, block_ammolite 42, hanging blue
-     * crystals 25). P3 junction: every P3 template cell stays with P3, and the 463 P3 cells in the cave air are
+     * y 120..141, z -1,035..-958; pin 6,611, 120, -1,035), 41,323 cells (after the stair edit: air 29,079,
+     * cobbled 5,761, dwarven stone 2,868, cracked bricks 2,261, mossy 783, water 416, ore_mithril 130, hanging
+     * blue crystals 25). P3 junction: every P3 template cell stays with P3, and the 463 P3 cells in the cave air are
      * opened to air in {@code moria_p3_passage.nbt} (the closed raw rock cap at x 6,638: 27 cells at z -1,007..-1,005,
      * y 123..132; P3 roof and roof skin under the Thrym dome: 436 cells; backup in
      * {@code run/chunk-trim-backup/20261228-phase5-thrym/}; {@code make_moria_phase5_p3.py} does not reproduce
      * them); the 96 P3 columns shared with the caves stay at floor row 122. Applied to the Chapter 2 save: 41,786
      * cells in 22 chunks of {@code r.12.-3.mca}, {@code r.12.-2.mca} and {@code r.13.-2.mca}, 0 outside changes,
      * {@code check_region} OK; region backups in {@code run/chunk-trim-backup/20261228-phase5-thrym/}. Verified by
-     * {@code build/tmp/verify_moria_phase5_thrym.py} (read only). Not yet built: the rock stair down to the Ledge of
-     * Woe. Built by {@code build/tmp/make_moria_phase5_thrym.py}.
+     * {@code build/tmp/verify_moria_phase5_thrym.py} (read only). The rock stair down to the Ledge of Woe was built
+     * on 28 December 2026 as piece 7, {@link #MORIA_THRYM_STAIR} (88 Thrym cells taken, 73 changed: 52 cave 3
+     * floor/base + 16 east wall cells open to air, 5 roof/skin blocks). Built by
+     * {@code build/tmp/make_moria_phase5_thrym.py}.
      */
     public static final String MORIA_THRYM_CAVES = "tolkienmobs:key_structures/moria_thrym_caves";
+    /**
+     * Phase 5 piece 7, the 19 stair from the Caves of Thrym down to the Ledge of Woe (28 December 2026), the
+     * Deeps: a rough natural rock stair 6 wide at z -986..-981, running east from cave 3's floor at x 6,671
+     * (floor row 122, walk top 123.0) down 18 steps to the ledge landing at x 6,689 (floor row 104, walk top
+     * 105.0; the Ledge of Woe itself is not built yet). x 6,671 is cave 3's existing floor row 122 (base row
+     * 121), unchanged; the 18 steps are x 6,672..6,689, floor row F = 122 - (x - 6,671) = 121..104, 6 wide
+     * z -986..-981 (108 step columns) with raw rock base F-1 and raw rock floor F; 8 clear air cells above
+     * every step. In the 29 cave 3 plan columns inside the stair the stair air opens to the cave above row
+     * 122; in the 79 rock columns east of the cave 3 wall the tunnel has roof block R = F+9 and roof skin
+     * R+1, with 1-thick raw rock walls; roof and walls use the raw rock mix with sparse cracked bricks and
+     * mithril ore (17 cells), floors are plain raw rock. New template {@code moria_thrym_stair.nbt}: box
+     * 18 x 25 x 8 (x 6,672..6,689, y 103..127, z -987..-980; pin 6,672, 103, -987), 1,236 cells (air 654,
+     * cobbled 312, mossy 86, cracked bricks 86, dwarven stone 81, ore_mithril 17). Every cell already listed
+     * in {@code moria_thrym_caves.nbt} stays with Thrym and is edited there: 88 cells taken (x 6,671 stays),
+     * 73 state changes: 52 cave 3 floor/base cells open to air (x 6,672..6,677, rows 121..122), 16 east wall
+     * cells open to air and 5 roof/skin blocks change (x 6,675..6,678, y 123..128); the 6 first-step cells at
+     * x 6,672 row 121 and 9 roof/skin cells already held the stair's state. The Thrym template is 41,323 cells
+     * after the edit. Applied to the Chapter 2 save: 1,309 cells in 2 chunks of {@code r.13.-2.mca}, 7 palette
+     * entries added, read-back 0 bad, 0 outside changes, {@code check_region} OK; backups in
+     * {@code run/chunk-trim-backup/20261228-phase5-stair/}. Verified by
+     * {@code build/tmp/verify_moria_phase5_stair.py} (read only). The east end x 6,690 remains natural rock
+     * until the Ledge of Woe is built. Built by {@code build/tmp/make_moria_phase5_stair.py}.
+     */
+    public static final String MORIA_THRYM_STAIR = "tolkienmobs:key_structures/moria_thrym_stair";
     /**
      * Balin's Tomb (23 December 2026), south of King's Road in place of the old Chamber of Mazarbul: the owner's
      * own tomb structure, turned 90 degrees so its front (the oak planks) faces north, and re-paletted block by
@@ -1939,7 +1965,7 @@ public final class Sites extends SavedData {
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES, MORIA_THRYM_STAIR,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
@@ -2025,7 +2051,7 @@ public final class Sites extends SavedData {
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES, MORIA_THRYM_STAIR,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
