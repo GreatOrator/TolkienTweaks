@@ -306,12 +306,16 @@ public final class Pins extends SavedData {
             // south wall row z -772, hand-patched into moria_street_lower.nbt), the Den of Forgotten Stars under the
             // lower street (pin 6,527, 78, -822, box 64 x 42 x 67; reached by a 5 x 5 ladder shaft whose street hole
             // and chisel kerb are hand-patched into moria_street_lower.nbt; its south mouth opened to air for P1)
-            // and the P1 passage from the stair foot doorway to the Den (the Road's vaulted tunnel since 28 December
-            // 2026: pin 6,520, 80, -764, box 36 x 13 x 50; was a rough tunnel at pin 6,520, 79, -770, box 38 x 16 x 57).
+            // the P1 passage from the stair foot doorway to the Den (the Road's vaulted tunnel since 28 December
+            // 2026: pin 6,520, 80, -764, box 36 x 13 x 50; was a rough tunnel at pin 6,520, 79, -770, box 38 x 16 x 57)
+            // and the P2 tunnel from the Den west side to the Foot of the Endless Stair east side (28 December 2026:
+            // pin 6,359, 35, -803, box 175 x 58 x 128; rough natural tunnel, floor rows 80 -> 36, 78 Den mouth cells
+            // opened in moria_den_of_stars.nbt).
             // Boxes and contents are in the Sites constants.
             Map.entry(Sites.MORIA_WAITING_STAIRS, new BlockPos(6509, 84, -771)),
             Map.entry(Sites.MORIA_DEN_OF_STARS, new BlockPos(6527, 78, -822)),
             Map.entry(Sites.MORIA_P1_PASSAGE, new BlockPos(6520, 80, -764)),
+            Map.entry(Sites.MORIA_P2_PASSAGE, new BlockPos(6359, 35, -803)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
             Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),
