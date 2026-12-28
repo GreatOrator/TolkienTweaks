@@ -301,14 +301,16 @@ public final class Pins extends SavedData {
             // platforms, the loop hallway and the old floor y 69 hallway (26 December 2026), so a re-seat keeps
             // them. No stair maze: the two 20-step test stairs were taken out on 27 December 2026.
             Map.entry(Sites.MORIA_NORTH_CAVERN, new BlockPos(6517, -60, -1332)),
-            // The Moria Phase 5 Deeps (27 December 2026), first two pieces: the Waiting Stairs down from the east end
-            // of the lower street (pin 6,509, 84, -771, box 12 x 46 x 54; its top opening sits in the street's south
-            // wall row z -772, hand-patched into moria_street_lower.nbt) and the Den of Forgotten Stars under the
-            // lower street (pin 6,527, 78, -822, box 64 x 42 x 67), reached by a 5 x 5 ladder shaft whose street
-            // hole and chisel kerb are hand-patched into moria_street_lower.nbt. Boxes and contents are in the Sites
-            // constants.
+            // The Moria Phase 5 Deeps (27 December 2026), first three pieces: the Waiting Stairs down from the east
+            // end of the lower street (pin 6,509, 84, -771, box 12 x 46 x 54; its top opening sits in the street's
+            // south wall row z -772, hand-patched into moria_street_lower.nbt), the Den of Forgotten Stars under the
+            // lower street (pin 6,527, 78, -822, box 64 x 42 x 67; reached by a 5 x 5 ladder shaft whose street hole
+            // and chisel kerb are hand-patched into moria_street_lower.nbt; its south-west mouth opened to air for
+            // P1) and the P1 passage from the stair foot doorway to the Den (pin 6,520, 79, -770, box 38 x 16 x 57).
+            // Boxes and contents are in the Sites constants.
             Map.entry(Sites.MORIA_WAITING_STAIRS, new BlockPos(6509, 84, -771)),
             Map.entry(Sites.MORIA_DEN_OF_STARS, new BlockPos(6527, 78, -822)),
+            Map.entry(Sites.MORIA_P1_PASSAGE, new BlockPos(6520, 79, -770)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
             Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),
