@@ -335,6 +335,7 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_THRYM_STAIR, new BlockPos(6672, 103, -987)),
             Map.entry(Sites.MORIA_LEDGE_OF_WOE, new BlockPos(6689, 104, -1024)),
             Map.entry(Sites.MORIA_FOOT_OF_THE_ENDLESS_STAIR, new BlockPos(6305, 35, -691)),
+            Map.entry(Sites.MORIA_MITHRIL_VEIN, new BlockPos(6357, 27, -671)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
             Map.entry(Sites.MORIA_DIMRILL_STAIR, new BlockPos(6564, 181, -1055)),
