@@ -983,6 +983,37 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_LEDGE_OF_WOE = "tolkienmobs:key_structures/moria_ledge_of_woe";
     /**
+     * Phase 5 piece 23, the Foot of the Endless Stair (29 December 2026), the Deeps: a natural rock cave hall
+     * round the shaft foot, on the approved v2 shapes {@code FOOT} + {@code FOOT_THROAT} (1,739 plan columns,
+     * x 6,306..6,366, z -691..-646). Floor block row 36 (raw rock, base row 35) in every column; vault from roof
+     * block row 50 at the rim to 72 at the middle, cosine on the shape depth (roof block row C = 50 + round(22 *
+     * (1 - cos(pi * u)) / 2), u = (D - 1) / 21; neighbour roof steps 0..2); 1-thick raw rock walls round the
+     * cave air and 2-thick roof (roof block row C with sparse mithril ore and cracked bricks, skin C+1 raw rock),
+     * raw rock mix with mithril ore (204 cells). Pool x 6,345..6,360, z -681..-666 (approved v2): bottom row 36,
+     * water rows 37..42 (6 deep, surface top 43.0) under the planned aqueduct fall; water 244 columns in rows
+     * 37..42 (1,464 cells) held in a raw rock rim rows 37..42 (top flush with the water surface): 1-thick just
+     * outside the pool rect (57 columns) and the 5 pool-rect columns that touch the P2 tunnel mouth; the 7 P2
+     * tunnel-mouth columns in the pool rect keep their P2 floor row 36 and dry air. 6 hanging blue crystal
+     * clusters under the roof. North throat x 6,330..6,335 at z -691 (6 wide = doorway x span): floor row 36,
+     * air y 37..44, chisel frame (lamps: chisel jambs x 6,329 and 6,336, y 37..45, chisel lintel y 45, x
+     * 6,329..6,336 = 24 chisel cells), raw rock wall above the lintel. Doorway to the shaft bottom: the 96
+     * doorway cells x 6,330..6,335, y 37..44 at z -693 ({@code moria_endless_stair_shaft.nbt}, 48 cells) and
+     * z -692 ({@code moria_durin_tower.nbt}, 48 cells) opened to air (backup
+     * {@code run/chunk-trim-backup/20261229-phase5-foot/}). P2 junction: the 59 P2 template columns in the Foot
+     * plan are opened to the Foot cave air in {@code moria_p2_passage.nbt}: 227 P2 cells to air (the closed raw
+     * rock cap at x 6,359: 52 cells; the P2 tunnel roof, skin and walls in the Foot columns: 175 cells); the P2
+     * floor row 36 and base row 35 at the 43 overlap columns stay with P2, and the Foot template adds the raw
+     * rock floor row 36 and base row 35 at the x 6,359 cap columns. New sparse template
+     * {@code moria_foot_of_the_endless_stair.nbt}: box 63 x 39 x 47 (x 6,305..6,367, y 35..73, z -691..-645; pin
+     * 6,305, 35, -691), 42,596 cells (air 31,723, water 1,464, cobbled 4,506, dwarven stone 2,269, cracked
+     * bricks 1,309, mossy 1,093, ore_mithril 204, chisel 24, hanging blue clusters 6). Applied to the Chapter 2
+     * save: 42,919 cells (42,596 Foot + 227 P2 + 48 tower + 48 shaft) in 13 chunks of {@code r.12.-2.mca}, 173
+     * palette entries added, read-back 0 bad, 0 outside changes, {@code check_region} OK. Verified by
+     * {@code build/tmp/verify_moria_phase5_foot.py} (read only). Built by
+     * {@code build/tmp/make_moria_phase5_foot.py}.
+     */
+    public static final String MORIA_FOOT_OF_THE_ENDLESS_STAIR = "tolkienmobs:key_structures/moria_foot_of_the_endless_stair";
+    /**
      * Balin's Tomb (23 December 2026), south of King's Road in place of the old Chamber of Mazarbul: the owner's
      * own tomb structure, turned 90 degrees so its front (the oak planks) faces north, and re-paletted block by
      * block into the Moria set. Sparse template 32 x 255 x 50 (x 6,507..6,538, y -64..190, z -771..-722; pin
@@ -1994,7 +2025,7 @@ public final class Sites extends SavedData {
     private static final Set<String> ON_THE_PIN = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES, MORIA_THRYM_STAIR, MORIA_LEDGE_OF_WOE,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES, MORIA_THRYM_STAIR, MORIA_LEDGE_OF_WOE, MORIA_FOOT_OF_THE_ENDLESS_STAIR,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT);
@@ -2080,7 +2111,7 @@ public final class Sites extends SavedData {
     private static final Set<String> SELF_DRESSED = Set.of(SHELTER_CAMP, GUNDABAD, CARN_DUM_CASTLE, CARN_DUM_BRIDGE,
             CARN_BARROW, HIGH_FELLS, MORIA_WEST_GATE, MORIA_EAST_GATE, MORIA_PHASE0_STREET, MORIA_WEST_GATE_VESTIBULE, MORIA_PHASE0_LIGHTS, MORIA_ROAD_WEST_PORTAL, MORIA_ROAD_A1, MORIA_ROAD_A3, MORIA_ROAD_BEND_1,
             MORIA_ROAD_B0, MORIA_ROAD_B1, MORIA_ROAD_B2, MORIA_ROAD_B3, MORIA_ROAD_C0, MORIA_ROAD_C1,
-            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES, MORIA_THRYM_STAIR, MORIA_LEDGE_OF_WOE,
+            MORIA_ROAD_C2, MORIA_ROAD_D0, MORIA_ROAD_GATE, MORIA_ENDLESS_STAIR_SHAFT, MORIA_DURIN_TOWER, MORIA_CITY_GATE_HALL, MORIA_KINGS_ROAD, MORIA_STREET_MIDDLE, MORIA_STREET_LOWER, MORIA_AVENUE, MORIA_STAIR_SHAFT_A, MORIA_KINGS_HALL, MORIA_ARMOURIES, MORIA_ARMOURIES_STAIR, MORIA_BALINS_TOMB, MORIA_EAST_STREET, MORIA_SECOND_HALL, MORIA_CHASM, MORIA_DURINS_BRIDGE, MORIA_FIRST_HALL, MORIA_DIMRILL_STAIR, MORIA_EXIT, MORIA_GREAT_WEST_CAVE, MORIA_NORTH_CAVERN, MORIA_WAITING_STAIRS, MORIA_DEN_OF_STARS, MORIA_P1_PASSAGE, MORIA_P2_PASSAGE, MORIA_P3_PASSAGE, MORIA_THRYM_CAVES, MORIA_THRYM_STAIR, MORIA_LEDGE_OF_WOE, MORIA_FOOT_OF_THE_ENDLESS_STAIR,
             MORIA_IMPERISHABLE_HALL, MORIA_UPPER_STAIRS, MORIA_MINE_A, MORIA_MINE_B, MORIA_MINE_C, MORIA_MINE_DEAD_END_1, MORIA_MINE_DEAD_END_2, MORIA_MINE_DEAD_END_3, MORIA_MINE_DEAD_END_4, MORIA_MINE_DEAD_END_5, MORIA_UPPER_ROAD_WEST, MORIA_GATEHOUSE, MORIA_UPPER_ROAD_NORTH, MORIA_HIGH_CISTERN, MORIA_SHAFT_LOBBY, MORIA_GALLERY_STAIR, MORIA_GREAT_GALLERY, ORC_RAM, ORC_TENT, ORC_TOWER, ORC_HUT, ORC_FARM,
             ORC_BUTCHER, ORC_HALL,
             ORC_HALL_2, ORC_LAVA_PIT, OLD_MAN_WILLOW, GATH_WOR_HOLD, URUGARTH_RUN, URUGARTH_CORNER, URUGARTH_GATE,
