@@ -983,54 +983,53 @@ public final class Sites extends SavedData {
      */
     public static final String MORIA_LEDGE_OF_WOE = "tolkienmobs:key_structures/moria_ledge_of_woe";
     /**
-     * Phase 5 piece 23, the Foot of the Endless Stair (29 December 2026), the Deeps: a natural rock cave hall
-     * round the shaft foot, on the approved v2 shapes {@code FOOT} + {@code FOOT_THROAT} (1,739 plan columns,
-     * x 6,306..6,366, z -691..-646). Floor block row 36 (raw rock, base row 35) in every column; vault from roof
-     * block row 50 at the rim to 72 at the middle, cosine on the shape depth (roof block row C = 50 + round(22 *
-     * (1 - cos(pi * u)) / 2), u = (D - 1) / 21; neighbour roof steps 0..2); 1-thick raw rock walls round the
-     * cave air and 2-thick roof (roof block row C with sparse mithril ore and cracked bricks, skin C+1 raw rock),
-     * raw rock mix with mithril ore (204 cells). Pool x 6,345..6,360, z -681..-666 (approved v2): bottom row 36,
-     * water rows 37..42 (6 deep, surface top 43.0) under the planned aqueduct fall; water 244 columns in rows
-     * 37..42 (1,464 cells) held in a raw rock rim rows 37..42 (top flush with the water surface): 1-thick just
-     * outside the pool rect (57 columns) and the 5 pool-rect columns that touch the P2 tunnel mouth; the 7 P2
-     * tunnel-mouth columns in the pool rect keep their P2 floor row 36 and dry air. 6 hanging blue crystal
-     * clusters under the roof. North throat x 6,330..6,335 at z -691 (6 wide = doorway x span): floor row 36,
-     * air y 37..44, chisel frame (lamps: chisel jambs x 6,329 and 6,336, y 37..45, chisel lintel y 45, x
-     * 6,329..6,336 = 24 chisel cells), raw rock wall above the lintel. Doorway to the shaft bottom: the 96
-     * doorway cells x 6,330..6,335, y 37..44 at z -693 ({@code moria_endless_stair_shaft.nbt}, 48 cells) and
-     * z -692 ({@code moria_durin_tower.nbt}, 48 cells) opened to air (backup
-     * {@code run/chunk-trim-backup/20261229-phase5-foot/}). P2 junction: the 59 P2 template columns in the Foot
-     * plan are opened to the Foot cave air in {@code moria_p2_passage.nbt}: 227 P2 cells to air (the closed raw
-     * rock cap at x 6,359: 52 cells; the P2 tunnel roof, skin and walls in the Foot columns: 175 cells); the P2
-     * floor row 36 and base row 35 at the 43 overlap columns stay with P2, and the Foot template adds the raw
-     * rock floor row 36 and base row 35 at the x 6,359 cap columns. New sparse template
-     * {@code moria_foot_of_the_endless_stair.nbt}: box 63 x 39 x 47 (x 6,305..6,367, y 35..73, z -691..-645; pin
-     * 6,305, 35, -691), 42,596 cells (air 31,723, water 1,464, cobbled 4,506, dwarven stone 2,269, cracked
-     * bricks 1,309, mossy 1,093, ore_mithril 204, chisel 24, hanging blue clusters 6). Applied to the Chapter 2
-     * save: 42,919 cells (42,596 Foot + 227 P2 + 48 tower + 48 shaft) in 13 chunks of {@code r.12.-2.mca}, 173
-     * palette entries added, read-back 0 bad, 0 outside changes, {@code check_region} OK. Verified by
+     * Phase 5 piece 23, the Foot of the Endless Stair (29 December 2026; cave rework 29 December 2026), the Deeps:
+     * a natural rock cave hall round the shaft foot, on the approved v2 shapes {@code FOOT} + {@code FOOT_THROAT}
+     * (1,733 + 6 = 1,739 plan columns, x 6,306..6,366, z -691..-646). Floor block row 36 (raw rock, base row 35) in
+     * every column; vault from roof block row 50 at the rim to 72 at the middle, cosine on the shape depth (roof
+     * block row C = 50 + round(22 * (1 - cos(pi * u)) / 2), u = (D - 1) / 21; neighbour roof steps 0..2); 1-thick raw
+     * rock walls round the cave air and 2-thick roof (roof block row C with sparse mithril ore and cracked bricks,
+     * skin C+1 raw rock), raw rock mix with mithril ore (203 cells). Pool (reworked 29 December 2026): natural noisy
+     * outline, 271 columns (x 6,342..6,360, z -682..-663), flush with the ground: base row 29, bed row 30, water
+     * rows 31..36 (6 deep, surface top 37.0 = floor top; the old raised pool surface 43.0 and its rock rim and
+     * sluice are gone), raw rock bank liner rows 29..35 in 60 cave columns; the 59 P2 tunnel-mouth columns stay
+     * dry. Floor-level outlet: water row 36 (bed row 35) from the pool east edge east along z -670..-668 to x 6,366
+     * (16 stream columns), then the vein channel. 6 hanging blue crystal clusters under the roof. North throat
+     * x 6,330..6,335 at z -691 (6 wide = doorway x span): floor row 36, air y 37..44, chisel frame (lamps: chisel
+     * jambs x 6,329 and 6,336, y 37..45, chisel lintel y 45, x 6,329..6,336 = 24 chisel cells), raw rock wall above
+     * the lintel. Doorway to the shaft bottom: the 96 doorway cells x 6,330..6,335, y 37..44 at z -693 and z -692
+     * are open in the shaft and tower templates. P2 junction: the 59 P2 template columns in the Foot plan are
+     * open to the Foot cave air in {@code moria_p2_passage.nbt} (227 P2 cells to air); the P2 floor row 36 and base
+     * row 35 stay with P2 where present. New sparse template {@code moria_foot_of_the_endless_stair.nbt}: box
+     * 63 x 45 x 47 (x 6,305..6,367, y 29..73, z -691..-645; pin 6,305, 29, -691), 44,600 cells (air 33,584, water
+     * 1,642, cobbled 4,544, dwarven stone 2,219, cracked bricks 1,252, mossy 1,123, ore_mithril 203, chisel 24,
+     * 3 stair cells at the vein stair foot, hanging blue clusters 6). Applied to the Chapter 2 save; the stair-foot lava that covered the landing and
+     * lowest stair flights was reverted from the pre-vein backup region (0 lava left). Verified by
      * {@code build/tmp/verify_moria_phase5_foot.py} (read only). Built by
      * {@code build/tmp/make_moria_phase5_foot.py}.
      */
     public static final String MORIA_FOOT_OF_THE_ENDLESS_STAIR = "tolkienmobs:key_structures/moria_foot_of_the_endless_stair";
     /**
-     * Mithril Vein (29 December 2026), piece 22 of Phase 5: the 100 x 30 cut east of the Foot of the Endless Stair
-     * chamber (x 6,367..6,466, z -662..-633), floor block row 28 on base row 27 (raw rock), 30 clear (air
-     * 29..58), flat ceiling block row 59 (mithril seams) and skin row 60; 1-thick raw rock walls (x 6,366 / 6,467,
-     * z -663 / -632) with mithril seams (ore_mithril 777 in the walls, 336 in the ceiling); 16 blue hanging crystal
-     * clusters and 8 lit blue crystal braziers (blue-white glow); 8-step cracked dwarven stair from the chamber
-     * floor 36 at x 6,358..6,365 (z -658..-647, stair rows 36..29 facing west) through the opening in the chamber's
-     * east wall x 6,366 (z -658..-647, y 29..42); pool spill from a notch in the Foot pool's east rim (x 6,361,
-     * z -670..-668, sill row 39) over a raw rock sluice on the chamber floor, through a rock-cut aqueduct
-     * (x 6,367..6,374, z -671..-667, water rows 40..42, surface 43.0) and a falling shaft (x 6,372..6,374,
-     * z -664, rows 28..42) under the vein north wall, then a 1-deep flush rill (water row 28, bed row 27) along
-     * the middle: north leg x 6,372..6,374 z -662..-653, stream band x 6,367..6,439 z -652..-648, still pool
-     * x 6,440..6,465 z -652..-641. Template pin 6,357, 27, -671, box 111 x 34 x 40 (x 6,357..6,467, y 27..60,
-     * z -671..-632), 113,016 cells (air 91,014, raw rock mix 19,862, ore_mithril 1,169, water 854, 93 stair cells,
-     * 16 hanging blue clusters, 8 blue crystal braziers); Foot template edit 168 cells (pool rim notch 9 to water,
-     * sluice 132, stair step 1 3 to stair, stair slot 24 to air). Save: 113,184 cells in 24 chunks of
-     * {@code r.12.-2.mca}, 403 palette entries added, read-back 0 bad, 0 outside changes, {@code check_region} OK.
-     * Verified by {@code build/tmp/verify_moria_phase5_vein.py} (read only). Built by
+     * Mithril Vein (29 December 2026; cave rework 29 December 2026), piece 22 of Phase 5: a natural rock cave east
+     * of the Foot of the Endless Stair chamber (clamp x 6,367..6,466, z -662..-633), 2,493 plan columns, floor
+     * block row 28 on base row 27 (raw rock), vault ceiling block row 49 at the rim to 59 at the middle (20..30
+     * clear) and roof skin above; the old hall box (x 6,366..6,467, z -663..-632, rows 27..60) is filled solid
+     * outside the cave outline. 1-thick raw rock walls with mithril seams (10% ore_mithril + 7% cracked in walls,
+     * 10% + 6% in the ceiling; 707 wall and 250 ceiling ore cells; 1,105 ore_mithril in the template), 16 blue
+     * hanging crystal clusters and 8 lit blue crystal braziers on the dry floor. 8-step cracked dwarven stair
+     * from the chamber floor 36 at x 6,358..6,365 (z -658..-647, stair rows 36..29 facing west) through the
+     * opening in the chamber's east rock x 6,366 (z -658..-647, y 29..42). Waterfall now visible in the cave: the
+     * Foot pool is flush with its floor (surface 37.0), the spill runs at floor level row 36 from the Foot outlet
+     * x 6,366 east through a rock-cut channel x 6,367..6,380, z -670..-668, turns south x 6,378..6,380, z -669..-661
+     * (1-deep water row 36, bed row 35, rock cover row 37 and roof row 38), pours through the north rock at z -661
+     * into a 3-wide water column x 6,378..6,380, z -660, rows 28..36 inside a 1-deep tall recess of the north cave
+     * wall open to the cave at z -659, and lands on the cave floor (top 29.0) in a natural plunge basin. Natural
+     * 1-deep rill (water row 28, bed row 27): winding river (289 columns) with the plunge basin (62) from the fall
+     * east-south-east to a natural still pool (220 columns, x 6,440..6,465, z -652..-641). Template pin 6,357, 27,
+     * -671, box 111 x 34 x 40 (x 6,357..6,467, y 27..60, z -671..-632), 113,372 cells (air 58,745, raw rock mix
+     * 52,783, ore_mithril 1,105, water 622, 93 stair cells, 16 hanging blue clusters, 8 blue crystal braziers);
+     * Foot template edit 37 cells. Applied to the Chapter 2 save. Verified by
+     * {@code build/tmp/verify_moria_phase5_vein.py} (read only). Built by
      * {@code build/tmp/make_moria_phase5_vein.py}.
      */
     public static final String MORIA_MITHRIL_VEIN = "tolkienmobs:key_structures/moria_mithril_vein";

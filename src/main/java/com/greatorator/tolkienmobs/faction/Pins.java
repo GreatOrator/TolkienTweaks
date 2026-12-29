@@ -321,10 +321,12 @@ public final class Pins extends SavedData {
             // 1,236-cell stair template), and the 19 Ledge of Woe (28 December 2026: pin 6,689, 104, -1,024, box
             // 11 x 10 x 62, x 6,689..6,699, y 104..113, z -1,024..-963; 3,504-cell ledge template, the 540 chasm
             // lip cells taken / 501 changed in moria_chasm.nbt, stair east end at x 6,690 open onto it), and the
-            // 23 Foot of the Endless Stair (29 December 2026: pin 6,305, 35, -691, box 63 x 39 x 47, x
-            // 6,305..6,367, y 35..73, z -691..-645; 42,596-cell natural cave hall, floor 36, cosine vault 50..72,
-            // pool rows 37..42 in a rock rim, north throat and chisel frame at z -691, doorway cut in the shaft
-            // shell and tower skin, P2 cap at x 6,359 opened).
+            // 23 Foot of the Endless Stair (29 December 2026, cave rework 29 December 2026: pin 6,305, 29, -691,
+            // box 63 x 45 x 47, x 6,305..6,367, y 29..73, z -691..-645; 44,600-cell natural cave hall, floor 36,
+            // cosine vault 50..72, natural 271-column pool lowered flush with the floor (base 29, bed 30, water
+            // rows 31..36, surface 37.0), bank liner, floor-level outlet row 36 along z -670..-668 to x 6,366, north
+            // throat and chisel frame at z -691, doorway cut in the shaft shell and tower skin, P2 cap at x 6,359
+            // opened; stair-foot lava reverted from the pre-vein backup region).
             // Boxes and contents are in the Sites constants.
             Map.entry(Sites.MORIA_WAITING_STAIRS, new BlockPos(6509, 84, -771)),
             Map.entry(Sites.MORIA_DEN_OF_STARS, new BlockPos(6527, 78, -822)),
@@ -334,7 +336,7 @@ public final class Pins extends SavedData {
             Map.entry(Sites.MORIA_THRYM_CAVES, new BlockPos(6611, 120, -1035)),
             Map.entry(Sites.MORIA_THRYM_STAIR, new BlockPos(6672, 103, -987)),
             Map.entry(Sites.MORIA_LEDGE_OF_WOE, new BlockPos(6689, 104, -1024)),
-            Map.entry(Sites.MORIA_FOOT_OF_THE_ENDLESS_STAIR, new BlockPos(6305, 35, -691)),
+            Map.entry(Sites.MORIA_FOOT_OF_THE_ENDLESS_STAIR, new BlockPos(6305, 29, -691)),
             Map.entry(Sites.MORIA_MITHRIL_VEIN, new BlockPos(6357, 27, -671)),
             Map.entry(Sites.MORIA_DURINS_BRIDGE, new BlockPos(6703, 176, -991)),
             Map.entry(Sites.MORIA_FIRST_HALL, new BlockPos(6717, 181, -1040)),
