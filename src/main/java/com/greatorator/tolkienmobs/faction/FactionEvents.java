@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import com.greatorator.tolkienmobs.entity.boss.BalrogEntity;
 import com.greatorator.tolkienmobs.entity.boss.WatcherEntity;
 import com.greatorator.tolkienmobs.entity.boss.WitchKingEntity;
 import com.greatorator.tolkienmobs.entity.monster.NazgulEntity;
@@ -55,6 +56,10 @@ public final class FactionEvents {
         // The pool Watcher's death starts its pool's thirty-minute wait, whoever or whatever struck it down.
         if (event.getEntity() instanceof WatcherEntity watcher) {
             PoolWatcher.killed(watcher);
+        }
+        // The Balrog at the foot of the Endless Stair starts its thirty-minute wait the same way.
+        if (event.getEntity() instanceof BalrogEntity balrog) {
+            StairBalrog.killed(balrog);
         }
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         Entity victim = event.getEntity();
@@ -154,6 +159,8 @@ public final class FactionEvents {
             Places.tick(player);
             // The Watcher of the Moria west-gate pool rises when a player in Arda comes near it.
             PoolWatcher.tick(player);
+            // The Balrog at the foot of the Endless Stair rises when a player in Arda comes near the shaft foot.
+            StairBalrog.tick(player);
         }
     }
 
